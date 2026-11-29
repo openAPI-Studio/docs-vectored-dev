@@ -398,7 +398,8 @@ USER_A = [
             P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for **Publish**. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
             SHOT("covers-page.png", "A page cover in the editor, above the title"),
             SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
-            P("New pages get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → General → Covers on new pages**."),
+            P("Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard."),
+            P("New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → General → Covers on new pages**."),
 
             H("Customise the overview"),
             P("Space admins choose what the overview shows. **Customise overview** (beside **Change cover**) opens the overview in place with a bar at the top; nothing changes for others until you choose **Save**, and **Cancel** throws your changes away."),

@@ -542,11 +542,13 @@ USER_B = [
             STEPS([
                 "Choose **New post** and give it a title. The post starts as a draft that only you, its co-authors and the space's admins see.",
                 "Write it in the editor, as you would a page. Several authors can write at the same time. See [The editor](editor.html).",
-                "In the editor's side panel, under **Post**, add a **Summary** (shown in lists and feeds, at most 300 characters), a **Cover image** and where it stays in view when cropped, whether it **Takes comments**, whether to **Tell followers when it's published**, and its **Authors**.",
+                "Give it a cover above the title, as you would a page: a new post starts with a pattern picked for it; use **Change cover** for another pattern, a brand image or your own image, **Reposition**, **Shuffle**, or the bin to remove it. See [Covers](covers.html#page-covers).",
+                "In the editor's side panel, under **Post**, add a **Summary** (shown in lists and feeds, at most 300 characters), whether it **Takes comments**, whether to **Tell followers when it's published**, and its **Authors**.",
                 "If the space reviews posts, ask for a review (see [Review before publishing](#review-before-publishing)).",
                 "Choose **Publish**. The post appears on the Blog tab, dated the day it was first published; later publishes update it and keep that date.",
             ], howto="write-a-blog-post", task="Write and publish a post on a space's blog"),
-            SHOT("blog-editor-post-settings.png", "The editor for a post: the Post panel with summary, cover, comments and co-authors"),
+            SHOT("blog-editor-post-settings.png", "The editor for a post: its cover above the title, and the Post panel with summary, comments and co-authors"),
+            P("A post written before posts had covers keeps its cover image until someone gives it a cover above the title, which replaces it. Until then the **Post** panel shows it as **Earlier cover image**, with **Remove**."),
             P("Your unpublished posts are listed under **Your drafts** on the Blog tab, to pick up where you left off."),
 
             H("Review before publishing"),

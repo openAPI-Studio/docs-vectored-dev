@@ -233,7 +233,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `page-blog-posts-block.png`
       A Blog posts block: the three latest posts of the space's blog, with their date, authors and summary
 - [ ] `blog-editor-post-settings.png`
-      The editor for a post: the Post panel with summary, cover, comments and co-authors
+      The editor for a post: its cover above the title, and the Post panel with summary, comments and co-authors
 - [ ] `blog-review.png`
       A reviewer reading a draft post, with the review requests under it
 - [ ] `blog-settings.png`
