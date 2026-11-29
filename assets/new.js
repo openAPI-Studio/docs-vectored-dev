@@ -93,6 +93,7 @@ window.VC_NEW = {
   "depotex/admin/kubernetes.html": "2026-11-02",
   "depotex/admin/licensing.html": "2026-11-02",
   "depotex/admin/logging-and-audit.html": "2026-11-02",
+  "depotex/admin/migrate-from-nexus.html": "2026-11-29",
   "depotex/admin/monitoring.html": "2026-11-02",
   "depotex/admin/plugins.html": "2026-11-02",
   "depotex/admin/policies.html": "2026-11-02",
@@ -303,6 +304,7 @@ window.VC_NEW = {
   "wiki/docs/comments.html": "2026-11-19",
   "wiki/docs/connect-ai-apps.html": "2026-11-24",
   "wiki/docs/copies-and-templates.html": "2026-11-19",
+  "wiki/docs/covers.html": "2026-11-29",
   "wiki/docs/drafts-and-publishing.html": "2026-11-19",
   "wiki/docs/editing-together.html": "2026-11-19",
   "wiki/docs/editor.html": "2026-11-19",
@@ -720,6 +722,7 @@ window.VC_NEW = {
    "ask-with-an-agent": "2026-11-24",
    "help-with-the-wiki-itself": "2026-11-24",
    "how-kee-finds-pages": "2026-11-24",
+   "keep-the-panel-beside-the-page": "2026-11-29",
    "proposed-changes": "2026-11-24"
   },
   "wiki/docs/blogs.html": {
