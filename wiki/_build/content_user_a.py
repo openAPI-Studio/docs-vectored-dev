@@ -392,6 +392,7 @@ USER_A = [
             ]),
             SHOT("covers-picker.png", "The cover picker: colours, Soft or Vivid, and the patterns"),
             P("The pencil on the space icon opens the icon's settings. A space without a cover shows **Add cover** to its admins."),
+            P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
 
             H("Page covers"),
             P("Anyone who may edit a page can give it a cover the same way: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
