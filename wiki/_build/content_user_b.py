@@ -835,6 +835,8 @@ USER_B = [
                 ["**Calendars** in a space's sidebar", "The calendars of that space, its page dates, and if you like the rest of your own calendar on top", "[Calendars of a space](space-calendars.html)"],
                 ["**Calendar** in the left menu", "My calendar: the calendars you put in it, from every space", "[My calendar](my-calendar.html)"],
                 ["A calendar app (Outlook, Google Calendar, Apple Calendar)", "One calendar, or your whole calendar, through a secret address", "[Use a calendar in another calendar app](my-calendar.html#use-a-calendar-in-another-calendar-app)"],
+                ["A **Calendar** block on a page", "Chosen calendars as a month, a week or an upcoming list, for everyone who reads the page", "[Calendars on a page](calendar-blocks.html)"],
+                ["A space's overview", "**Coming up this week** in the weekly digest", "[The weekly space digest](kee-space-digest.html#coming-up-this-week)"],
             ]),
             P("Adding, changing and repeating events works the same on both screens: see [Events](calendar-events.html)."),
 
@@ -864,7 +866,7 @@ USER_B = [
             TABLE(["What", "Who"], [
                 ["See a space's calendars and their events", "Anyone signed in who can read the space"],
                 ["Create a calendar, change its settings, archive or delete it", "People who can change the space's settings (space admins)"],
-                ["Add events", "Set per calendar under **Who can add events**: **People who can edit pages** (the default), **Everyone who can read the space**, or **Space administrators only**"],
+                ["Add events", "Set per calendar under **Who can add events**: **People who can edit this space** (the default), **Everyone who can see this space**, or **Only the people who look after this space** (space admins)"],
                 ["Change, move or delete an event", "People who can edit pages in the space. On a calendar where everyone who reads the space may add events, someone who only reads it changes and deletes the events they added themselves"],
                 ["Add leave for someone else", "Nobody in the calendar screens: **My leave** is always your own"],
                 ["Put a calendar in your calendar, star it, show or hide it", "Anyone who can read its space. These are your own choices and nobody else sees them"],
@@ -882,6 +884,7 @@ USER_B = [
                 ["One event", "Up to a year when all day, up to 31 days with times"],
                 ["Changed or cancelled days of one repeating event", "500"],
                 ["What one view shows", "2,000 entries. When there are more, the calendar says so: hide some calendars or pick a shorter range"],
+                ["Calendar blocks", "10 calendars per block, 20 blocks per page. See [Calendars on a page](calendar-blocks.html#limits)"],
             ]),
 
             H("Licence"),
@@ -899,12 +902,14 @@ USER_B = [
             ]),
             UL([
                 "In Ask Kee, the four tools that change something only propose: nothing is added, changed or deleted until you select **Apply**. Kee knows when you ask from a calendar screen.",
+                "A proposed event is a card under Kee's answer, **Proposed event**, with the title, when it is, the calendar and the space. **Apply** adds it as you, **Ask for changes** lets you tell Kee what to change, and **Discard** drops it. Kee reads the calendars first, so it can also answer questions such as what is planned before a freeze.",
                 "An outside AI app changes calendars at once, as you, only when it may change the Wiki (registered for it, and you agreed when signing in) and an administrator set the **Calendar** group to **Read and change**. Its sign-in screen says it may \"create and change pages, comments, labels and calendar events where you can, as you\".",
                 "Every change goes through the same checks as in the calendar screens: the space, the calendar's **Who can add events**, the limits, the audit log and the events. Nothing of a space whose admins turned Kee off is ever read or changed.",
                 "Deleting tools are marked destructive, so apps ask before they run them. An app that retries `save_event` with the same retry key adds the event once.",
                 "Not reachable through any tool: addresses for other calendar apps, your choices (in my calendar, favourite, show or hide), the order of a space's calendars, changing several events at once, and **Download .ics**. Leave added through a tool is always your own.",
             ]),
-            P("See [What Kee can do](kee-tools.html#the-tools)."),
+            SHOT("kee-calendar-proposal.png", "Ask Kee beside a space's calendars: the events before the change freeze, and a Proposed event card for the Gateway 2.0 release with Apply, Ask for changes and Discard"),
+            P("Kee isn't told your browser's time zone, so a time you give it may be read in another zone: check the time on the card before you apply it. See [What Kee can do](kee-tools.html#the-tools)."),
 
             H("Events, audit and API"),
             P("Creating, changing and deleting a calendar raises `calendar.create`, `calendar.update` and `calendar.delete`; events raise `calendar.event.create`, `calendar.event.update` and `calendar.event.delete`, which name the calendar, and for one day of a repeating event the scope and the day. All of them are blocking, so [policies](policies.html) can refuse them. Each change is in the [audit log](logging-and-audit.html). Your own choices (in my calendar, favourite, show or hide) and the order of calendars raise no event. See [Events](events.html#calendar)."),
@@ -936,11 +941,11 @@ USER_B = [
                   "add policy", "archive calendar", "delete calendar", "page dates", "rota", "releases", "time off"],
         blocks=[
             H("Overview"),
-            P("Open a space and select **Calendars** in its sidebar. The space's calendars are listed in the sidebar under **This space's calendars**, each with a box to show or hide it, a star and its menu (**⋯**). The space's page dates are listed apart under **Automatic**, and archived calendars under **Archived**."),
+            P("Open a space and select **Calendars** in its sidebar. The space's calendars are listed in the sidebar under **Calendars in this space**, each with a box to show or hide it, a star and its menu (**⋯**). The space's page dates are listed apart under **Automatic**, and archived calendars under **Archived**."),
             SHOT("space-calendars-month.png", "A space's Calendars: the calendar list in the space's sidebar with three calendars, Page dates under Automatic and New calendar, and the month view with each calendar's colour"),
             UL([
                 "Every space has a first calendar, named after the space. It holds the events the space had before it had several calendars. It can be renamed and recoloured, but not archived or deleted.",
-                "**Show my other calendars** at the bottom of the list lays the rest of [your own calendar](my-calendar.html) over the space's, under **My other calendars**.",
+                "The **My other calendars** switch at the bottom of the list lays the rest of [your own calendar](my-calendar.html) over the space's.",
                 "Unticking a calendar's box hides it on your screen only. See [Show and hide](my-calendar.html#show-hide-and-favourites).",
                 "When the space's sidebar is folded, the list is beside the calendar; on a phone the calendars are chips above it.",
             ]),
@@ -961,29 +966,33 @@ USER_B = [
                 ["**Colour**", "Blue, Teal, Amber, Violet, Coral, Green, Slate or Pink"],
                 ["**Icon**", "Calendar, Rocket, Siren, People, Plane, Palette, Party, Flag, Briefcase, Graduation cap, Wrench, Megaphone, Code, Heart, Star or Book"],
                 ["**What it is for**", "Optional, up to 500 characters. Shown under the calendar's name and searched by the calendar finder"],
-                ["**Who can add events**", "**People who can edit pages** (members with an editor role or higher; the default), **Everyone who can read the space** (good for time off and team events) or **Space administrators only** (for calendars others only read, such as release dates)"],
+                ["**Who can add events**", "**People who can edit this space** (members with an editor role or higher; the default), **Everyone who can see this space** (good for time off and socials; people change only the events they added) or **Only the people who look after this space** (space admins; for release dates and holidays that must not change by accident)"],
                 ["**Add it to members' calendars**", "Off by default. On: it shows in every member's own calendar until they take it out. Calendars made without it are in nobody's calendar until people add them"],
             ]),
             P("The dialog shows how many of the 20 calendars the space has. Archived calendars count too: delete one you no longer need to make room."),
 
             H("A calendar's menu"),
-            P("**⋯** beside a calendar, or right-clicking it, opens its menu. Everyone sees three separate choices; space admins also see the calendar's settings."),
-            SHOT("space-calendars-menu.png", "A calendar's menu: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Settings, Archive and Delete for space admins"),
+            P("**⋯** beside a calendar, or right-clicking it, opens its menu. Everyone sees three separate choices; space admins also see the calendar's settings, its place in the list, **Archive** and **Delete**. **Done** closes it."),
+            SHOT("space-calendars-menu.png", "A calendar's menu as a space admin sees it: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Calendar settings, Move up, Move down, Archive and Delete"),
             TABLE(["Choice", "What it does"], [
                 ["**Show in my calendar**", "Puts the calendar in [My calendar](my-calendar.html), or takes it out"],
                 ["**Favourite**", "Keeps it at the top of your lists and of the calendar finder"],
                 ["**Use in another calendar app**", "**Make an address** gives an address that shows only this calendar. See [Use a calendar in another calendar app](my-calendar.html#use-a-calendar-in-another-calendar-app)"],
-                ["**Settings**", "Space admins: change the name, colour, icon, description, who can add events and **Add it to members' calendars**"],
+                ["**Calendar settings**", "Space admins: change the name, colour, icon, description, who can add events and **Add it to members' calendars**"],
+                ["**Move up** / **Move down**", "Space admins: see [Put the calendars in order](#put-the-calendars-in-order)"],
                 ["**Archive** / **Bring back**", "Space admins: see below. Not for the space's first calendar"],
                 ["**Delete**", "Space admins: see below. Not for the space's first calendar"],
             ]),
+
+            H("Put the calendars in order"),
+            P("The space's calendars are listed in the same order for everyone. Space admins change it with **Move up** and **Move down** in a calendar's menu (the top one has no **Move up**, the bottom one no **Move down**), or by dragging a calendar up or down the list. The new order is saved at once. The first calendar can be moved like the others; page dates always stay under **Automatic**, and archived calendars under **Archived**. Changing the order raises no event."),
 
             H("Archive a calendar"),
             P("**Archive** hides a calendar and keeps its events: they no longer show in the space's calendar or in anyone's calendar, and nobody can add or change them. The calendar is listed under **Archived**; **Bring back** in its menu restores it. An archived calendar still counts toward the space's 20."),
 
             H("Delete a calendar"),
             P("**Delete** asks first and names how many events go with it (**Delete it and 12 events**). The events go for everyone in the space, and addresses other calendar apps use for this calendar stop. It can't be undone. If someone adds an event in the meantime, the Wiki asks again with the new count."),
-            SHOT("space-calendars-delete.png", "Delete Releases?: its 12 events go with it, for everyone in the space, and Delete it and 12 events"),
+            SHOT("space-calendars-delete.png", "Delete Team events?: its 4 events go with it, for everyone in the space, and Delete it and 4 events"),
 
             H("Page dates"),
             P("Each space's scheduled publishes, reviews due and review-by dates are its **Page dates**, under **Automatic**. They have no settings and can't be edited; their menu has **Show in my calendar** and **Favourite** only. See [What shows](calendar.html#what-shows)."),
@@ -1015,7 +1024,7 @@ USER_B = [
             ], howto="add-an-event-in-my-calendar", task="Add an event from My calendar to one of your calendars"),
 
             H("The full form"),
-            SHOT("calendar-new-event.png", "New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Monday, Wednesday and Friday, and the description"),
+            SHOT("calendar-new-event.png", "New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Mon, Wed and Fri that never ends, and the description"),
             TABLE(["Field", "What it does"], [
                 ["**Calendar**", "Which calendar of the space it goes in"],
                 ["**What it is**", "An **Event**, or **My leave**: your own time off, always whole days"],
@@ -1032,22 +1041,22 @@ USER_B = [
                 "Right-click the selection for its menu.",
                 "Escape clears the selection.",
             ]),
-            SHOT("calendar-events-range-menu.png", "Three days selected in the month view with the right-click menu: New event on these days, New event in…, Add time off, the 2 events on these days, and Move these events to other days, Move them to another calendar and Delete them"),
+            SHOT("calendar-events-range-menu.png", "Three days selected in the month view with the right-click menu: New event on these days, New event in, Add time off, the events on these days, and Move these events to other days…, Move to another calendar and Delete these events…"),
             TABLE(["Menu choice", "What it does"], [
                 ["**New event on these days** (or **this day**)", "Quick add for the selected days"],
                 ["**New event in…**", "The same, in a calendar you pick from the list"],
                 ["**Add time off**", "The full form as **My leave** for those days"],
                 ["The events on these days", "Each one opens from here; page dates open their page"],
-                ["**Move these events to other days**", "Moves them all by the same number of days: pick the day the first selected day moves to"],
-                ["**Move them to another calendar**", "Moves them to another calendar of their space. Events from more than one space are moved one space at a time"],
-                ["**Delete them**", "Asks once, naming how many. Repeating events go with every time they repeat. This can't be undone"],
+                ["**Move these events to other days…**", "Moves them all by the same number of days: pick the day the first selected day moves to"],
+                ["**Move to another calendar**", "Moves them to another calendar of their space. Events from more than one space are moved one space at a time"],
+                ["**Delete these events…**", "Asks once, naming how many. Repeating events go with every time they repeat. This can't be undone"],
             ]),
             P("The number beside the last three choices is how many of the events you may change; page dates are never among them. The changes act on whole events, and the message after says how many were left alone because you can't change them. Right-clicking one empty day gives the same menu for that day."),
-            SHOT("calendar-events-shift.png", "Move 2 events: Move Monday 7 December to, with a date picked, 7 days later, and Move"),
+            SHOT("calendar-events-shift.png", "Move 2 events: Move December 8 to, with a date picked, 7 days later, and Move"),
 
             H("Open an event"),
-            P("Click an event and its details open beside it: the calendar and space, when it is, the repeat, the description, the person on leave and the page of a page date."),
-            SHOT("calendar-events-details.png", "An event's details beside it: the title and time, the calendar and space, Edit, Duplicate and Delete, Move to, and Download .ics"),
+            P("Click an event and its details open beside it: the calendar and space, when it is, the repeat, the description, the person on leave and the page of a page date. **Added by** says who added the event and when, and who changed it last (**Added by Priya Nair · changed 3 days ago by Marco**)."),
+            SHOT("calendar-events-details.png", "An event's details beside it: the title and time, the repeat, the description, the calendar and space, Added by and when, Download .ics, and Edit, Duplicate, Move to and Delete"),
             TABLE(["Action", "What it does"], [
                 ["Click the title or the time", "Rename it, or change when it is, right there"],
                 ["**Edit**", "Opens the full form"],
@@ -1077,15 +1086,15 @@ USER_B = [
                 "**Monthly**: **On** the date (**On day 14**), or on its position in the month (**On the 2nd Wednesday**, **On the last Friday**). The last-weekday choice is offered when the first day is the last such weekday of its month. A monthly event on the 31st skips months without one.",
                 "**Ends**: **Never ends**, **Until a date** (at most 20 years on) or **After a number of times** (1 to 500).",
             ]),
-            SHOT("calendar-events-repeat.png", "The Repeat part of the full form: Monthly, every 1 month, On the 2nd Wednesday, and Ends after 10 times"),
+            SHOT("calendar-events-repeat.png", "The full form with a monthly repeat: Monthly, every 1 month, On the 2nd Wednesday, and After a number of times, 10"),
             H("Change or delete one day of a repeating event"),
             P("**Edit**, **Delete** and changing the title or time in the details ask which ones you mean:"),
             TABLE(["Choice", "Changing", "Deleting"], [
-                ["**This event** (with its day)", "Only that day gets the new title, description or time; it shows **(changed for this day)**. The others stay as they are", "Only that day is cancelled"],
-                ["**This and later events**", "The series ends the day before, and a new one starts on that day with the change. Earlier ones keep what they were", "The series ends the day before. Earlier ones stay in the calendar"],
-                ["**All events in the series**", "Every time it repeats changes, past ones too. A new time or repeat drops the changes made to single days", "Every time it repeats goes from the calendar"],
+                ["**Only** and its day (**Only Wed, Dec 9**)", "Only that day gets the new title, description or time; it shows **(changed for this day)**. The others stay as they are", "Only that day is cancelled"],
+                ["**This one and all later ones**", "The series ends the day before, and a new one starts on that day with the change. Earlier ones keep what they were", "The series ends the day before. Earlier ones stay in the calendar"],
+                ["**Every one**", "Every time it repeats changes, past ones too. A new time or repeat drops the changes made to single days", "Every time it repeats goes from the calendar"],
             ]),
-            SHOT("calendar-events-scope.png", "Delete a repeating event: This event (Wed 9 Dec), This and later events, All events in the series, and Continue"),
+            SHOT("calendar-events-scope.png", "Delete this repeating event?: Only Wed, Dec 9, This one and all later ones, Every one, and Delete"),
             P("A cancelled day disappears from the calendar and from other calendar apps; a changed day shows its own title and time there too. One repeating event can have up to 500 changed or cancelled days."),
         ])),
 
@@ -1097,7 +1106,7 @@ USER_B = [
                   "calendar address", "feed", "stop address"],
         blocks=[
             H("Overview"),
-            P("**Calendar** in the left menu is **My calendar**: only the calendars you chose, from any space you can read. The list beside it shows your **Favourites** first, then a group per space, then **Page dates in my spaces**; the line above the calendar says how many are shown."),
+            P("**Calendar** in the left menu is **My calendar**: only the calendars you chose, from any space you can read. The list beside it shows your **Favourites** first, then **My calendars** with a group per space, then under **Automatic** the **Page dates in my spaces**, one row per space; the line above the calendar says how many are shown (**My calendar · 9 of 10 calendars shown**)."),
             P("So that nobody's calendar starts empty, these are in your calendar until you take them out: for every space you are a member of, its first calendar, the calendars made with **Add it to members' calendars**, and its page dates. Any other calendar is in it once you add it. Archived calendars never show."),
 
             H("Choose what is in it"),
@@ -1105,7 +1114,7 @@ USER_B = [
                 "Select **Calendar** in the left menu.",
                 ("Select **Find a calendar**, or press C.", "calendar.find"),
                 "Type part of the calendar's name or description, its space, or the title of an event in it.",
-                "Select **Add** beside the calendar, or press S on it. Its events show in your calendar at once.",
+                "Select **Add to my calendar** beside the calendar, or press S on it. Its events show in your calendar at once.",
             ], howto="put-a-calendar-in-my-calendar", task="Put a calendar of any space you can read in your own calendar"),
             STEPS([
                 ("Open the space and select **Calendars** in its sidebar.", "space-rail.calendars"),
@@ -1122,7 +1131,7 @@ USER_B = [
 
             H("Find and switch calendars"),
             P("Press C on a calendar screen, or select **Find a calendar** in My calendar. The finder searches every calendar of the spaces you can read: names, descriptions, space names and event titles (it then says which event matched)."),
-            SHOT("my-calendar-find.png", "Find a calendar: a search for \"release\", the filters All, In my calendar, Favourites and This space, and results with Add and a star, one matched by an event title"),
+            SHOT("my-calendar-find.png", "Find a calendar: a search for \"release\", the filters All, In my calendar and Favourites, and results with a star and In my calendar or Add to my calendar"),
             UL([
                 "**Show**: **All**, **In my calendar**, **Favourites**, or **This space** when you opened it in a space.",
                 "↑ and ↓ move, Enter opens the calendar in its space, S adds it to or takes it out of your calendar, F makes it a favourite.",
@@ -1138,7 +1147,7 @@ USER_B = [
                 "Copy the address now: it is shown only once.",
                 "In your calendar app, add a calendar from the internet (a subscription) and paste the address. How often the app reads it is up to the app.",
             ], howto="use-a-calendar-in-another-calendar-app", task="Show a calendar, or your whole calendar, in Outlook, Google Calendar or Apple Calendar"),
-            SHOT("calendar-subscribe.png", "Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made and last read and Stop"),
+            SHOT("calendar-subscribe.png", "Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made, whether it was read, and Stop"),
             UL([
                 "**Subscribe** in a space's calendars opens the same dialog with that space's calendars; **Use in another calendar app** in a calendar's menu makes an address for that calendar alone.",
                 "An address is read as you, with your access at that moment: a space you can no longer read empties from it.",
@@ -1147,6 +1156,62 @@ USER_B = [
             ]),
             WARN("Anyone who has an address can read what it shows, so keep it to yourself. Lost one or shared it by mistake? Select **Stop** beside it, then make a new one."),
             P("An address also stops when its calendar is deleted, when you sign out of your other sessions or change your password, and when an administrator ends your sessions; make a new one then. To add just one event to another app, use **Download .ics** in the event's details."),
+        ])),
+
+    ("calendar-blocks", dict(
+        label="Calendars on a page", title="Calendars on a page", icon="calendar",
+        desc="Put one or more calendars on a page as a month, a week or an upcoming list: what readers see, adding events from the page, and exports",
+        keywords=["calendar block", "calendar macro", "team calendar", "calendar on a page", "insert calendar", "upcoming", "coming up",
+                  "agenda", "events on a page", "add to my calendar", "open calendar", "export calendar", "pdf", "word"],
+        blocks=[
+            H("Overview"),
+            P("A **Calendar** block shows events on a page: one or more [calendars](space-calendars.html) of any space you can see, as a month, a week or an upcoming list. It always shows the calendars as they are now, so the page never needs updating when an event changes. Each reader sees only the calendars they are allowed to."),
+            SHOT("calendar-block-page.png", "A published page with a Calendar block: the month of December 2026 with the Releases and Team events calendars, Add to my calendar and Open calendar, and a narrow upcoming list further down"),
+
+            H("Put a calendar on a page"),
+            STEPS([
+                ("Open the page and select **Edit**.", "page.edit"),
+                "On an empty line type **/calendar** and press Enter, or choose **Insert** in the toolbar and then **Calendar**.",
+                "Under **Calendars**, select **Add a calendar…** and pick one or more. Without a choice the block shows **All calendars of this space**, including calendars added later.",
+                "Choose **Show as** (**Month**, **Week** or **Upcoming list**) and where it **Starts at**. Check the **Preview**: it shows the block as you see it.",
+                "Select **Insert calendar**, then publish the page.",
+            ], howto="put-a-calendar-on-a-page", task="Show one or more calendars on a page as a month, a week or an upcoming list"),
+            SHOT("calendar-block-options.png", "The Calendar dialog: the Releases and Team events calendars chosen, Show as Month, Week or Upcoming list, Starts at Today, the switches for readers adding events, page dates and weekends, and the Preview"),
+            TABLE(["Option", "What it does"], [
+                ["**Calendars**", "Up to 10 calendars, from this space or any space you can see. None chosen: **All calendars of this space**, also ones added later"],
+                ["**Show as**", "**Month**, **Week** or **Upcoming list**"],
+                ["**Starts at**", "**Today, moving with the date** (the block always shows the current month, week or days), or **A fixed month** you pick, such as the month of a launch"],
+                ["**List**", "For the upcoming list: the next 5, 10 or 20 events, or the next 7, 30 or 90 days"],
+                ["**Readers can add events from the page**", "People who may add events to the chosen calendars get a **+** on each day"],
+                ["**Show page dates of this space**", "Adds the space's scheduled publishes and review dates"],
+                ["**Show weekends**", "Off: the month and week leave out Saturday and Sunday, and the list leaves out events only on those days"],
+            ]),
+            P("To change the block later, select it in the editor and choose **Calendar settings** (the gear) in the bar above it; the bin removes it. The dialog is the same, with **Save**."),
+
+            H("What readers see"),
+            UL([
+                "Each calendar's events in its colour and icon, with the legend of the calendars shown at the top. Selecting an event opens its details, as in the calendar itself.",
+                "Readers only see calendars of spaces they can read. When some are hidden from a reader, the block says so (**2 calendars are not shown to you.**) without naming them.",
+                "When a chosen calendar was deleted, people who can edit the page see **This calendar was removed. Edit the block to choose another.**; readers just don't see it.",
+                "On a public page, visitors who are not signed in see **Sign in to see this calendar.** instead of the events.",
+                "**Add to my calendar** puts the block's calendars in the reader's [own calendar](my-calendar.html) in one go; it reads **In my calendar** once they are. **Open calendar** opens the calendar the block shows, or the space's calendars when it shows several.",
+                "In a narrow place (a column, or a phone) a month shows as a small month with dots under the days, and a week as the upcoming list, **Coming up**. When the list has more than it shows, a link under it (**3 more events**) opens the calendar.",
+            ]),
+            SHOT("calendar-block-list.png", "An upcoming list in the editor: Coming up, with each event's day, title, time and calendar, and the + to add an event"),
+
+            H("Add events from the page"),
+            P("With **Readers can add events from the page** on, a reader who may add events to one of the chosen calendars (see **Who can add events** in [Calendars of a space](space-calendars.html#create-a-calendar)) gets a **+** on each day. It opens quick add, as on the calendar screen; the event goes in the chosen calendar and shows for everyone at once. Readers who may not add see no **+**."),
+
+            H("Download as PDF or Word"),
+            P("When the page is [downloaded](import-and-export.html) as PDF or Word, a Calendar block becomes a list of the next events the person downloading may see, from the day the file is made (or from the block's fixed month), as many as the block's list size. Times are in the time zone of the browser it was downloaded from."),
+
+            H("Limits"),
+            TABLE(["What", "Limit"], [
+                ["Calendars in one block", "10"],
+                ["Calendar blocks on one page", "20"],
+                ["Events in the upcoming list", "5, 10 or 20, or the next 7, 30 or 90 days"],
+            ]),
+            P("A block raises no event of its own: it is part of the page, saved and published with it. Events added from the page raise the usual calendar events ([Calendars](calendar.html#events-audit-and-api))."),
         ])),
 
     ("analytics", dict(

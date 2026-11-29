@@ -263,6 +263,8 @@ KEE_R3_SHARED = [
                 "When nothing you can read changed, the digest says so.",
                 "There is no mail: the digest is on the overview only.",
             ]),
+            H("Coming up this week"),
+            P("Under the pages, **Coming up this week** lists the events and leave on the space's [calendars](space-calendars.html) from today to six days on: up to 10, each with its day, time and calendar. Selecting one opens it in the space's calendars; **More in the calendar** is there when the week holds more. The list is read when you open the overview, as you: it shows only what you may see in the calendars, is never written by Kee and uses no Kee budget. With nothing planned, it isn't shown."),
             H("Turn it on for a space (space admins)"),
             P("An administrator first turns on **Space digest** in the **Scheduled help** card ([Scheduled help](kee-scheduled-help.html#turn-it-on-administrators)). Then:"),
             STEPS([
