@@ -373,6 +373,63 @@ USER_A = [
         ])),
 
     # ------------------------------------------------------------------
+    ("covers", dict(
+        label="Covers and the overview", title="Covers and the space overview", icon="grid",
+        desc="Cover images on space overviews and pages, patterns, brand images and uploads, repositioning, featured pages and customising the overview",
+        keywords=["cover", "covers", "banner", "header image", "pattern", "shuffle", "reposition", "brand images", "upload", "featured", "featured pages", "customise overview", "overview layout", "cards", "start here", "cover images"],
+        blocks=[
+            H("What a cover is"),
+            P("A cover is the image across the top of a space's overview or of a page. It can be one of the built-in **patterns** (drawn in your theme's colours, so it looks right in light and dark mode), one of your organization's **brand images**, or an image you **upload**. Every cover keeps a point in view when the frame crops it, which you set with **Reposition**."),
+            SHOT("covers-space-overview.png", "A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards"),
+
+            H("Change a space's cover"),
+            P("Space admins see the cover's buttons when they point at it (on a phone they are always shown). Every change applies at once; there is nothing to save."),
+            STEPS([
+                "Open the space's **Overview** and point at the cover.",
+                "Choose **Change cover**. **Patterns** offers a colour, **Soft** or **Vivid**, and a pattern; **Brand images** offers your organization's images; **Upload** takes a PNG, JPEG or WebP of up to 10 MB.",
+                "**Shuffle** picks a pattern in a colour that stands apart from the space icon. **Remove cover** takes the cover away.",
+                "To change which part of the picture shows, choose **Reposition**, drag the picture (or use the arrow keys, Shift for bigger steps), then **Save position**.",
+            ]),
+            SHOT("covers-picker.png", "The cover picker: colours, Soft or Vivid, and the patterns"),
+            P("The pencil on the space icon opens the icon's settings. A space without a cover shows **Add cover** to its admins."),
+            P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
+
+            H("Page covers"),
+            P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for **Publish**. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
+            STEPS([
+                ("Open the page or blog post and choose **Edit**. The cover can't be changed on the published page.", "page.edit"),
+                ("Above the title, choose **Add cover**, or point at the cover and choose **Change cover** for another pattern, a brand image or an upload.", "page-edit.cover"),
+                ("Choose **Reposition** to drag the picture into place and **Save position**, **Shuffle** for another pattern, or the bin to remove the cover. Each change is saved at once.", "page-edit.cover"),
+            ], howto="change-a-page-cover", task="Add or change the cover of a page or blog post"),
+            SHOT("covers-page.png", "A page cover in the editor, above the title"),
+            SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
+            P("Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard."),
+            P("New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → General → Covers on new pages**."),
+
+            H("Customise the overview"),
+            P("Space admins choose what the overview shows. **Customise overview** (beside **Change cover**) opens the overview in place with a bar at the top; nothing changes for others until you choose **Save**, and **Cancel** throws your changes away."),
+            STEPS([
+                "Choose **Customise overview** on the cover.",
+                "Under **Featured**, choose **Add a page** to find a page by its title (up to 12). Use the arrows on a card to move it and **✕** to remove it.",
+                "In **Overview layout**, switch each section of the main and side columns on or off, and move it with the arrows.",
+                "Under **Featured cards**, choose **Cover** (the page's cover on top), **Compact** (a small picture beside the title) or **List**. **Covers on Start here cards** adds covers to the cards of the top of the page tree.",
+                "Choose **Save**.",
+            ]),
+            SHOT("covers-customise.png", "Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel"),
+            P("A featured page without a cover shows a pattern picked for it. Readers only see featured pages they can read. Saving featured pages raises `space_featured.update`, and a change of cover or layout raises `space.update`; see [Events](events.html)."),
+
+            H("Brand images and cover settings"),
+            P("With an Enterprise licence, administrators with the settings permission manage covers for the whole wiki in **Settings → Cover images**."),
+            SHOT("covers-settings.png", "Settings → Cover images: brand images and what people can use"),
+            UL([
+                "**Brand images** are offered first in every cover picker. Upload one or more (PNG, JPEG or WebP, up to 10 MB each, at most 50), rename them, change their order, and pick one with **Use for new spaces**. **Retire** takes an image out of the pickers while covers that use it keep it; **Delete** removes it, and the covers that used it go back to none.",
+                "**Built-in patterns** and **Their own images** (people's uploads) can be turned off. Covers already in use stay until someone changes them.",
+                "**A cover on every new page** turns the automatic cover off for every space, and **Pick from** takes it from your brand images instead of the patterns.",
+            ]),
+            NOTE("Without an Enterprise licence, everyone can use the built-in patterns and their own images, and the settings above aren't available. Changes here raise `cover_images.change`."),
+        ],
+    )),
+    # ------------------------------------------------------------------
     ("pages-and-the-page-tree", dict(
         label="Pages and the page tree", title="Pages and the page tree", icon="file",
         desc="Reading a page, creating pages, page status, moving pages and the trash",

@@ -182,7 +182,7 @@ KEE_USER = [
     ("ask-kee", dict(
         label="Ask Kee", title="Ask Kee", icon="help",
         desc="Ask a question and get an answer from the pages you can read, with its sources, earlier conversations and feedback",
-        keywords=["kee", "ai", "ask", "question", "answer", "chat", "assistant", "sources", "citations", "conversation", "history", "feedback", "search", "page text", "excel", "xlsx", "spreadsheet", "image", "images"],
+        keywords=["kee", "ai", "ask", "question", "answer", "chat", "pin", "dock", "side panel", "assistant", "sources", "citations", "conversation", "history", "feedback", "search", "page text", "excel", "xlsx", "spreadsheet", "image", "images"],
         blocks=[
             P("**Ask Kee**, in the top bar of every screen, opens a panel where you ask a question in your own words. Kee looks through the pages you can read, opens the ones that fit, and answers with numbered links to its sources."),
             SHOT("kee-ask-answer.png", "The Ask Kee panel: a question, the steps Kee took, an answer with a numbered source, and the question box with the model, where to look and requests left today"),
@@ -199,6 +199,17 @@ KEE_USER = [
                 "**Open the editor** appears when you may edit the page you are on.",
                 "With more than one model, the picker under the question box chooses which one answers.",
                 "**Stop** (or **Esc**) ends an answer at once; what was written so far stays in the conversation.",
+            ]),
+            H("Keep the panel beside the page"),
+            P("The Ask Kee panel opens over the right side of the screen. To read the page and Kee's answer side by side, select **Pin beside the page** (the pin at the top of the panel). The panel then sits beside the page under the top bar, and the page moves over to make room, so nothing is covered."),
+            SHOT("kee-ask-pinned.png", "The Ask Kee panel pinned beside a page: the page text reflowed to its left, the pin selected at the top of the panel"),
+            UL([
+                "Drag the panel's left edge to make it wider or narrower. With the keyboard, move to the edge with **Tab** and use the arrow keys.",
+                "The panel stays pinned as you move between pages and spaces, and **On this page** follows the page you are on.",
+                "Closing the panel keeps the pin: it opens beside the page next time. **Unpin from the page** (the same button) makes it open over the page again.",
+                "On a laptop screen, a space's page tree folds away while the panel is pinned; the tree button above the page still opens it.",
+                "On a phone or a narrow window there is no pin: the panel fills the screen as before.",
+                "The pin and the width are kept in your browser, not in your profile.",
             ]),
             H("Proposed changes"),
             P("Ask Kee to change something, such as \"add a Rollback section to this page\" or \"label these runbooks\", and Kee **proposes** the change in a card under its answer. Nothing is written until you select **Apply**."),
@@ -288,7 +299,7 @@ KEE_USER = [
     ("kee-tools", dict(
         label="What Kee can do", title="What Kee can do: the tool reference", icon="list",
         desc="The tools Ask Kee, agents and outside AI apps use to read and change the Wiki, what each one does, its class and the access it needs",
-        keywords=["kee", "ai", "tools", "tool reference", "toolsets", "classes", "read", "change", "proposal", "search_pages", "get_page", "get_page_tree", "list_spaces", "get_space", "list_comments", "list_labels", "create_page", "update_page", "add_comment", "set_page_labels", "list_page_versions", "get_page_version", "list_templates", "get_template", "get_attachment", "get_slides", "create_slides", "update_slides", "slides", "search_docs", "get_doc_page", "find_tools", "call_tool", "list_calendars", "list_events", "save_event", "delete_event", "save_calendar", "delete_calendar", "calendar", "idempotency_key", "outside ai apps", "mcp", "admin", "administration", "wiki administration", "list_space_members", "set_space_access", "set_space_categories", "list_all_labels", "rename_label", "delete_label", "force_unlock_page", "set_library_template", "get_wiki_settings", "update_wiki_settings", "merge_tags", "lock_question_comments", "set_mirror_sync", "list_imports", "get_wiki_analytics", "destructive"],
+        keywords=["kee", "ai", "tools", "tool reference", "toolsets", "classes", "read", "change", "proposal", "search_pages", "get_page", "get_page_tree", "list_spaces", "get_space", "list_comments", "list_labels", "create_page", "update_page", "add_comment", "set_page_labels", "list_page_versions", "get_page_version", "list_templates", "get_template", "get_attachment", "get_slides", "create_slides", "update_slides", "slides", "set_cover", "list_covers", "cover", "banner", "search_docs", "get_doc_page", "find_tools", "call_tool", "list_calendars", "list_events", "save_event", "delete_event", "save_calendar", "delete_calendar", "calendar", "idempotency_key", "outside ai apps", "mcp", "admin", "administration", "wiki administration", "list_space_members", "set_space_access", "set_space_categories", "list_all_labels", "rename_label", "delete_label", "force_unlock_page", "set_library_template", "get_wiki_settings", "update_wiki_settings", "merge_tags", "lock_question_comments", "set_mirror_sync", "list_imports", "get_wiki_analytics", "destructive"],
         blocks=[
             P("Kee doesn't read the whole Wiki at once. To answer, the model asks for what it needs through **tools**, one at a time: search for pages, read a page, propose a change. The same list of tools serves Ask Kee, agents and [outside AI apps](connect-ai-apps.html). Each tool runs as the person who asked, with the same access checks as the Wiki's own screens, so it can never read or change more than that person could."),
             H("How the tools work"),
@@ -334,6 +345,8 @@ KEE_USER = [
                 ["`get_slides`", "Slides", "read", "Lists the slide decks a page shows, or one deck's slides, numbered, with each slide's text (`page_id`, `deck_id`). Reads the page's last published version. `get_page` shows the same text inside the page. For people who may edit the page, a deck the Wiki made also comes with its outline, to change with `update_slides`", "Read the space"],
                 ["`create_slides`", "Slides", "change", "Builds a slide deck from an outline (title, light or dark, one of seven colours, slides of the layouts title, section, bullets, columns, quote, picture, picture beside text, pictures, big numbers, timeline and table, with bold words and speaker notes) and adds it at the end of the page's draft. Pictures are the page's own images. Takes an optional `idempotency_key`", "Edit pages in the space, and add decks"],
                 ["`update_slides`", "Slides", "change", "Changes a deck the page shows: the whole new outline replaces the deck as a new version of its file", "Edit pages in the space, and add decks"],
+                ["`list_covers`", "Covers", "read", "Lists the cover choices: built-in patterns, colours and the organization's brand images", "Read the space"],
+                ["`set_cover`", "Covers", "change", "Puts a cover across the top of a page (`page_id`) or of a space's overview (`space`), or takes it off: `shuffle`, a pattern with an optional colour and `vivid`, `brand <image name>` or `none`. The cover shows to everyone as soon as it is applied; it is not part of the page's draft", "Edit pages in the space (a page); space admin (a space's overview)"],
                 ["`list_space_members`", "Space members", "read", "Lists the people and groups that hold a role in a space, with their roles", "Read the space, and see people's profiles"],
                 ["`list_calendars`", "Calendar", "read", "Lists the calendars the person can see (`space`, `calendar`, `query`, `filter` starred or mine, `cursor`): each one's id, space, colour, who may add events, whether it is archived and whether it is in the person's own calendar", "Read the space"],
                 ["`list_events`", "Calendar", "read", "Lists events, leave and page dates between two days (`from`, `to`, at most 100 days), by `space`, by `calendars` or from the person's own calendar (`mine`), in a `timezone`; or reads one event (`event`) with its repeat and changed days", "Read the space"],

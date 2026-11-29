@@ -39,6 +39,7 @@ USER_B = [
                 ["**Offline. Your changes are kept in this tab and saved when the connection returns.**", "You can keep typing; nothing is lost while the tab stays open."],
                 ["**Editing stopped**", "The page can't be edited from this tab any more (it was deleted, your access changed or your session ended). The message says what to do."],
             ]),
+            P("While you have changes in the editor that aren't published yet, the page's icon in the browser tab shows a small **>** mark, so you can spot it among your tabs. Publishing, or closing the editor, takes the mark off. Changes you made on an earlier visit and never published don't show the mark."),
             P("If you leave the page before everything is saved, the Wiki keeps sending your changes in the background and warns you before you close the site. "
               "See [Editing together](editing-together.html) for working on a page with other people."),
 
@@ -51,7 +52,7 @@ USER_B = [
                 ("Select **Publish**|At the top of the editor, or **Published** under the status.", "page-edit.publish"),
                 "Say what changed (optional)|A short note, such as \"Fixed the escalation steps\", shown with the version in the page's history.",
                 "Tick **Minor change, such as a typo** if it is one|People watching the page aren't told about a minor change.",
-                "Select **Publish**|The draft becomes the page's next version: version 1, 2, 3 and so on. The dialog waits until your latest changes are saved first.",
+                "Select **Publish**|The draft becomes the page's next version: version 1, 2, 3 and so on. The dialog waits until your latest changes are saved first. The editor then closes and you see the page as readers do.",
             ], howto="edit-and-publish-a-page", task="Edit a page and publish the changes"),
             SHOT("drafts-and-publishing-publish.png", "The publish dialog: a note about what changed and the minor change box"),
             UL([
@@ -542,11 +543,13 @@ USER_B = [
             STEPS([
                 "Choose **New post** and give it a title. The post starts as a draft that only you, its co-authors and the space's admins see.",
                 "Write it in the editor, as you would a page. Several authors can write at the same time. See [The editor](editor.html).",
-                "In the editor's side panel, under **Post**, add a **Summary** (shown in lists and feeds, at most 300 characters), a **Cover image** and where it stays in view when cropped, whether it **Takes comments**, whether to **Tell followers when it's published**, and its **Authors**.",
+                "Give it a cover above the title, as you would a page: a new post starts with a pattern picked for it; use **Change cover** for another pattern, a brand image or your own image, **Reposition**, **Shuffle**, or the bin to remove it. See [Covers](covers.html#page-covers).",
+                "In the editor's side panel, under **Post**, add a **Summary** (shown in lists and feeds, at most 300 characters), whether it **Takes comments**, whether to **Tell followers when it's published**, and its **Authors**.",
                 "If the space reviews posts, ask for a review (see [Review before publishing](#review-before-publishing)).",
                 "Choose **Publish**. The post appears on the Blog tab, dated the day it was first published; later publishes update it and keep that date.",
             ], howto="write-a-blog-post", task="Write and publish a post on a space's blog"),
-            SHOT("blog-editor-post-settings.png", "The editor for a post: the Post panel with summary, cover, comments and co-authors"),
+            SHOT("blog-editor-post-settings.png", "The editor for a post: its cover above the title, and the Post panel with summary, comments and co-authors"),
+            P("A post written before posts had covers keeps its cover image until someone gives it a cover above the title, which replaces it. Until then the **Post** panel shows it as **Earlier cover image**, with **Remove**."),
             P("Your unpublished posts are listed under **Your drafts** on the Blog tab, to pick up where you left off."),
 
             H("Review before publishing"),
