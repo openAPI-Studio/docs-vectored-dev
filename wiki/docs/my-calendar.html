@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My calendar — Wiki Docs</title>
+  <meta name="description" content="Choose the calendars in your own calendar, show or hide them, keep favourites, find any calendar with C, and use calendars in Outlook, Google Calendar or Apple Calendar">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h1 class="vc-h1">My calendar</h1>
+      <p class="vc-lede">Choose the calendars in your own calendar, show or hide them, keep favourites, find any calendar with C, and use calendars in Outlook, Google Calendar or Apple Calendar</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Calendar</strong> in the left menu is <strong class="text-text">My calendar</strong>: only the calendars you chose, from any space you can read. The list beside it shows your <strong class="text-text">Favourites</strong> first, then a group per space, then <strong class="text-text">Page dates in my spaces</strong>; the line above the calendar says how many are shown.</p>
+      <p class="text-muted mb-4">So that nobody's calendar starts empty, these are in your calendar until you take them out: for every space you are a member of, its first calendar, the calendars made with <strong class="text-text">Add it to members' calendars</strong>, and its page dates. Any other calendar is in it once you add it. Archived calendars never show.</p>
+      <h2 id="choose-what-is-in-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Choose what is in it</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Calendar</strong> in the left menu.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Find a calendar</strong>, or press C.</span></li><li class="pl-2"><span class="text-text font-medium">Type part of the calendar's name or description, its space, or the title of an event in it.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Add</strong> beside the calendar, or press S on it. Its events show in your calendar at once.</span></li></ol>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Calendars</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Open the calendar's menu (<strong class="text-text">⋯</strong> beside it).</span></li><li class="pl-2"><span class="text-text font-medium">Turn on <strong class="text-text">Show in my calendar</strong>.</span></li></ol>
+      <p class="text-muted mb-4">To take a calendar out, turn off <strong class="text-text">Show in my calendar</strong> in its menu, or select it again in the finder. Nothing changes for anyone else.</p>
+      <h2 id="show-hide-and-favourites" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Show, hide and favourites</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The box beside a calendar only hides it on your screen; it stays in your calendar (and in an address for your whole calendar). Your boxes are remembered for you, on every device.</li><li>The star, or <strong class="text-text">Favourite</strong> in its menu, keeps a calendar at the top of your list and of the finder. A favourite doesn't have to be in your calendar: star a holidays calendar just to reach it quickly.</li></ul>
+      <h2 id="find-and-switch-calendars" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Find and switch calendars</h2>
+      <p class="text-muted mb-4">Press C on a calendar screen, or select <strong class="text-text">Find a calendar</strong> in My calendar. The finder searches every calendar of the spaces you can read: names, descriptions, space names and event titles (it then says which event matched).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/my-calendar-find.png" alt="Find a calendar: a search for &quot;release&quot;, the filters All, In my calendar, Favourites and This space, and results with Add and a star, one matched by an event title" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">my-calendar-find.png</p>
+          <p class="text-xs text-muted max-w-md">Find a calendar: a search for "release", the filters All, In my calendar, Favourites and This space, and results with Add and a star, one matched by an event title</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Find a calendar: a search for "release", the filters All, In my calendar, Favourites and This space, and results with Add and a star, one matched by an event title</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Show</strong>: <strong class="text-text">All</strong>, <strong class="text-text">In my calendar</strong>, <strong class="text-text">Favourites</strong>, or <strong class="text-text">This space</strong> when you opened it in a space.</li><li>↑ and ↓ move, Enter opens the calendar in its space, S adds it to or takes it out of your calendar, F makes it a favourite.</li><li>Calendars are also found by the Wiki's <a href="search.html" class="text-cta hover:underline">search</a>, under <strong class="text-text">Calendars</strong>.</li></ul>
+      <h2 id="use-a-calendar-in-another-calendar-app" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Use a calendar in another calendar app</h2>
+      <p class="text-muted mb-4">An address lets an app such as Outlook, Google Calendar or Apple Calendar show your whole calendar, or one calendar, and keep it up to date.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Calendar</strong> in the left menu.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Use in another calendar app</strong> under your calendars.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">What the address shows</strong>, pick <strong class="text-text">My whole calendar</strong> or one calendar, then select <strong class="text-text">Make an address</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Copy the address now: it is shown only once.</span></li><li class="pl-2"><span class="text-text font-medium">In your calendar app, add a calendar from the internet (a subscription) and paste the address. How often the app reads it is up to the app.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-subscribe.png" alt="Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made and last read and Stop" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-subscribe.png</p>
+          <p class="text-xs text-muted max-w-md">Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made and last read and Stop</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made and last read and Stop</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Subscribe</strong> in a space's calendars opens the same dialog with that space's calendars; <strong class="text-text">Use in another calendar app</strong> in a calendar's menu makes an address for that calendar alone.</li><li>An address is read as you, with your access at that moment: a space you can no longer read empties from it.</li><li>It covers 30 days back to a year ahead. A repeating event is sent as a repeating event, with its changed and cancelled days, so the app shows the same as the Wiki. Page dates are only in an address for your whole calendar.</li><li>You can have 20 addresses. The dialog lists them with when each was made and last read.</li></ul>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Anyone who has an address can read what it shows, so keep it to yourself. Lost one or shared it by mistake? Select <strong class="text-text">Stop</strong> beside it, then make a new one.</p></div>
+      <p class="text-muted mb-4">An address also stops when its calendar is deleted, when you sign out of your other sessions or change your password, and when an administrator ends your sessions; make a new one then. To add just one event to another app, use <strong class="text-text">Download .ics</strong> in the event's details.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

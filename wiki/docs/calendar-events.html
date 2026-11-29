@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar events — Wiki Docs</title>
+  <meta name="description" content="Add events with a click, select several days and right-click, open an event to edit, duplicate, move or delete it, and repeat events">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h1 class="vc-h1">Calendar events</h1>
+      <p class="vc-lede">Add events with a click, select several days and right-click, open an event to edit, duplicate, move or delete it, and repeat events</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="add-an-event" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Add an event</h2>
+      <p class="text-muted mb-4">Everything starts from the calendar itself, in a space's calendars and in My calendar alike. You see quick add only on calendars you may add events to.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Calendars</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Click the day the event is on, or select <strong class="text-text">New event</strong>. In the <strong class="text-text">Week</strong> view, click the hour it starts.</span></li><li class="pl-2"><span class="text-text font-medium">Type a title. The calendar you used last is picked; pick another one if you need to.</span></li><li class="pl-2"><span class="text-text font-medium">Leave it <strong class="text-text">All day</strong>, or choose <strong class="text-text">At a time</strong> and set when it starts and ends. Pick a repeat if it repeats.</span></li><li class="pl-2"><span class="text-text font-medium">Press Enter or select <strong class="text-text">Save</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-events-quick-add.png" alt="Quick add on a day: the title, the calendar, All day or At a time, the repeat, More options and Save" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-events-quick-add.png</p>
+          <p class="text-xs text-muted max-w-md">Quick add on a day: the title, the calendar, All day or At a time, the repeat, More options and Save</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Quick add on a day: the title, the calendar, All day or At a time, the repeat, More options and Save</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">More options</strong> opens the full form with what you typed: a description, the last day of a multi-day event, <strong class="text-text">My leave</strong> and every repeat choice. <strong class="text-text">Add to the calendar</strong> saves it there.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Calendar</strong> in the left menu.</span></li><li class="pl-2"><span class="text-text font-medium">Click the day the event is on, or select <strong class="text-text">New event</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Type a title and pick the calendar it goes in. The list holds the calendars in your calendar that you may add events to.</span></li><li class="pl-2"><span class="text-text font-medium">Press Enter or select <strong class="text-text">Save</strong>.</span></li></ol>
+      <h2 id="the-full-form" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The full form</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-new-event.png" alt="New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Monday, Wednesday and Friday, and the description" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-new-event.png</p>
+          <p class="text-xs text-muted max-w-md">New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Monday, Wednesday and Friday, and the description</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Monday, Wednesday and Friday, and the description</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Calendar</strong></td><td>Which calendar of the space it goes in</td></tr><tr><td><strong class="text-text">What it is</strong></td><td>An <strong class="text-text">Event</strong>, or <strong class="text-text">My leave</strong>: your own time off, always whole days</td></tr><tr><td><strong class="text-text">All day</strong></td><td>Whole days, up to a year; without it a start and an end time, up to 31 days</td></tr><tr><td><strong class="text-text">Starts</strong>, <strong class="text-text">Ends</strong> / <strong class="text-text">Last day</strong></td><td>When it begins and ends. Times are in your browser's time zone, and the event repeats on that clock</td></tr><tr><td><strong class="text-text">Repeat</strong></td><td>See <a href="#repeating-events" class="text-cta hover:underline">Repeating events</a></td></tr><tr><td><strong class="text-text">Description</strong></td><td>Up to 2,000 characters</td></tr></tbody></table></div>
+      <h2 id="select-several-days" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Select several days</h2>
+      <p class="text-muted mb-4">Drag across days, or click the first day and Shift+click the last. The days stay selected:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Start typing, or press N, and quick add opens for the whole range, so a three-day event is one drag and a title.</li><li>Right-click the selection for its menu.</li><li>Escape clears the selection.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-events-range-menu.png" alt="Three days selected in the month view with the right-click menu: New event on these days, New event in…, Add time off, the 2 events on these days, and Move these events to other days, Move them to another calendar and Delete them" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-events-range-menu.png</p>
+          <p class="text-xs text-muted max-w-md">Three days selected in the month view with the right-click menu: New event on these days, New event in…, Add time off, the 2 events on these days, and Move these events to other days, Move them to another calendar and Delete them</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Three days selected in the month view with the right-click menu: New event on these days, New event in…, Add time off, the 2 events on these days, and Move these events to other days, Move them to another calendar and Delete them</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Menu choice</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">New event on these days</strong> (or <strong class="text-text">this day</strong>)</td><td>Quick add for the selected days</td></tr><tr><td><strong class="text-text">New event in…</strong></td><td>The same, in a calendar you pick from the list</td></tr><tr><td><strong class="text-text">Add time off</strong></td><td>The full form as <strong class="text-text">My leave</strong> for those days</td></tr><tr><td>The events on these days</td><td>Each one opens from here; page dates open their page</td></tr><tr><td><strong class="text-text">Move these events to other days</strong></td><td>Moves them all by the same number of days: pick the day the first selected day moves to</td></tr><tr><td><strong class="text-text">Move them to another calendar</strong></td><td>Moves them to another calendar of their space. Events from more than one space are moved one space at a time</td></tr><tr><td><strong class="text-text">Delete them</strong></td><td>Asks once, naming how many. Repeating events go with every time they repeat. This can't be undone</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The number beside the last three choices is how many of the events you may change; page dates are never among them. The changes act on whole events, and the message after says how many were left alone because you can't change them. Right-clicking one empty day gives the same menu for that day.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-events-shift.png" alt="Move 2 events: Move Monday 7 December to, with a date picked, 7 days later, and Move" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-events-shift.png</p>
+          <p class="text-xs text-muted max-w-md">Move 2 events: Move Monday 7 December to, with a date picked, 7 days later, and Move</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Move 2 events: Move Monday 7 December to, with a date picked, 7 days later, and Move</figcaption>
+      </figure>
+      <h2 id="open-an-event" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Open an event</h2>
+      <p class="text-muted mb-4">Click an event and its details open beside it: the calendar and space, when it is, the repeat, the description, the person on leave and the page of a page date.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-events-details.png" alt="An event&#x27;s details beside it: the title and time, the calendar and space, Edit, Duplicate and Delete, Move to, and Download .ics" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-events-details.png</p>
+          <p class="text-xs text-muted max-w-md">An event's details beside it: the title and time, the calendar and space, Edit, Duplicate and Delete, Move to, and Download .ics</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An event's details beside it: the title and time, the calendar and space, Edit, Duplicate and Delete, Move to, and Download .ics</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody><tr><td>Click the title or the time</td><td>Rename it, or change when it is, right there</td></tr><tr><td><strong class="text-text">Edit</strong></td><td>Opens the full form</td></tr><tr><td><strong class="text-text">Duplicate</strong></td><td>Opens the full form with a copy of the event, to save as a new one</td></tr><tr><td><strong class="text-text">Move to</strong></td><td>Moves it to another calendar of the same space you may add events to</td></tr><tr><td><strong class="text-text">Delete</strong></td><td>Asks first, then deletes it for everyone who sees the calendar. There is no undo</td></tr><tr><td><strong class="text-text">Download .ics</strong></td><td>Saves the event as a file to open in another calendar app, with every time it repeats</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Right-clicking an event gives the same actions as a menu, with <strong class="text-text">Open details</strong> first. Without permission to change the event you see the details and <strong class="text-text">Download .ics</strong> only. A page date opens its page instead.</p>
+      <h2 id="keyboard-and-touch" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Keyboard and touch</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td>Arrow keys</td><td>Move between days; Home and End to the start and end of the week</td></tr><tr><td>Shift+arrow</td><td>Select days</td></tr><tr><td>N or Enter</td><td>Quick add on the day, or the selected days</td></tr><tr><td>Delete</td><td>Deletes the event you are on, or the events on the selected days (after asking)</td></tr><tr><td>Menu key or Shift+F10</td><td>Opens the menu of the day, the selection or the event</td></tr><tr><td>Escape</td><td>Clears the selection</td></tr><tr><td>C</td><td>Opens the calendar finder. See <a href="my-calendar.html#find-and-switch-calendars" class="text-cta hover:underline">Find and switch calendars</a></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">On a phone or tablet a long press does what a right-click does, and every action is also in the event's details, so nothing needs a mouse.</p>
+      <h2 id="repeating-events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Repeating events</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">Repeat</strong> in the full form an event repeats daily, weekly, monthly or yearly, <strong class="text-text">Every</strong> 1 to 99 days, weeks, months or years. Quick add offers the simple repeats (every day, every week on that weekday, every month, every year).</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Weekly</strong>: under <strong class="text-text">On these days</strong>, tick the weekdays (Monday, Wednesday and Friday). The event's own day is always included.</li><li><strong class="text-text">Monthly</strong>: <strong class="text-text">On</strong> the date (<strong class="text-text">On day 14</strong>), or on its position in the month (<strong class="text-text">On the 2nd Wednesday</strong>, <strong class="text-text">On the last Friday</strong>). The last-weekday choice is offered when the first day is the last such weekday of its month. A monthly event on the 31st skips months without one.</li><li><strong class="text-text">Ends</strong>: <strong class="text-text">Never ends</strong>, <strong class="text-text">Until a date</strong> (at most 20 years on) or <strong class="text-text">After a number of times</strong> (1 to 500).</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-events-repeat.png" alt="The Repeat part of the full form: Monthly, every 1 month, On the 2nd Wednesday, and Ends after 10 times" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-events-repeat.png</p>
+          <p class="text-xs text-muted max-w-md">The Repeat part of the full form: Monthly, every 1 month, On the 2nd Wednesday, and Ends after 10 times</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Repeat part of the full form: Monthly, every 1 month, On the 2nd Wednesday, and Ends after 10 times</figcaption>
+      </figure>
+      <h2 id="change-or-delete-one-day-of-a-repeating-event" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Change or delete one day of a repeating event</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Edit</strong>, <strong class="text-text">Delete</strong> and changing the title or time in the details ask which ones you mean:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>Changing</th><th>Deleting</th></tr></thead><tbody><tr><td><strong class="text-text">This event</strong> (with its day)</td><td>Only that day gets the new title, description or time; it shows <strong class="text-text">(changed for this day)</strong>. The others stay as they are</td><td>Only that day is cancelled</td></tr><tr><td><strong class="text-text">This and later events</strong></td><td>The series ends the day before, and a new one starts on that day with the change. Earlier ones keep what they were</td><td>The series ends the day before. Earlier ones stay in the calendar</td></tr><tr><td><strong class="text-text">All events in the series</strong></td><td>Every time it repeats changes, past ones too. A new time or repeat drops the changes made to single days</td><td>Every time it repeats goes from the calendar</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-events-scope.png" alt="Delete a repeating event: This event (Wed 9 Dec), This and later events, All events in the series, and Continue" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-events-scope.png</p>
+          <p class="text-xs text-muted max-w-md">Delete a repeating event: This event (Wed 9 Dec), This and later events, All events in the series, and Continue</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Delete a repeating event: This event (Wed 9 Dec), This and later events, All events in the series, and Continue</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A cancelled day disappears from the calendar and from other calendar apps; a changed day shows its own title and time there too. One repeating event can have up to 500 changed or cancelled days.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

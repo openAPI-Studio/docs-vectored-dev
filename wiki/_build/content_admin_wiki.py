@@ -615,7 +615,7 @@ admin:
             TABLE(["Wiki feature", "Tier"], [
                 ["Spaces, pages and the editor with its built-in blocks, drafts, versions, reviews, page restrictions, copies and templates", "Standard"],
                 ["Editing together, comments, attachments and videos, labels and page feedback", "Standard"],
-                ["Q&A, space calendars and calendar feeds", "Standard"],
+                ["Q&A, space calendars (several per space, My calendar, the calendar finder) and addresses for calendar apps", "Standard"],
                 ["Imports (Confluence, Markdown) and exports (Word, PDF)", "Standard"],
                 ["Anonymous access to public spaces and questions", "Standard"],
                 ["Page [analytics](analytics-settings.html)", "Pro"],
@@ -758,7 +758,7 @@ admin:
             TABLE(["What", "Where"], [
                 ["Encryption key, first-boot database URL, ports, proxies, request size", "[Environment variables](environment-variables.html)"],
                 ["Database, Redis, storage, licence when the server can't start", "The [recovery page](recovery.html)"],
-                ["Each person's language, theme, notifications, sessions, tokens and calendar address", "Their profile and the calendar ([Profile & notifications](profile-and-notifications.html), [Calendar feeds](calendar-feeds.html))"],
+                ["Each person's language, theme, notifications, sessions, tokens and calendar addresses", "Their profile and the calendar ([Profile & notifications](profile-and-notifications.html), [Calendar feeds](calendar-feeds.html))"],
             ]),
         ])),
 
@@ -878,33 +878,43 @@ admin:
     # ---------------------------------------------------------- calendar-feeds
     ("calendar-feeds", dict(
         label="Calendar feeds", title="Calendar feeds", icon="calendar",
-        desc="Personal calendar addresses for Outlook, Google Calendar and Apple Calendar: how they work and how to keep them safe",
-        keywords=["calendar", "ical", "ics", "feed", "subscribe", "outlook", "google calendar", "apple calendar", "calendar address", "token", "reset", "stop"],
+        desc="Personal calendar addresses for Outlook, Google Calendar and Apple Calendar: how they work, how to keep them safe, and what the upgrade to named calendars changes",
+        keywords=["calendar", "ical", "ics", "feed", "subscribe", "outlook", "google calendar", "apple calendar", "calendar address", "token", "stop", "upgrade", "named calendars", "default calendar"],
         blocks=[
-            P("Everyone can subscribe to their Wiki calendar from a calendar app: events and leave of their spaces, scheduled publishes and review-by dates. Each person makes their own **calendar address** on the **Calendar** page with **Subscribe**. How people use it is in the user guide's [Calendar](calendar.html); this page is what administrators need to know."),
-            SHOT("calendar-feeds-subscribe.png", "Calendar → Subscribe: making a calendar address for a calendar app"),
+            P("Everyone can show the Wiki's calendars in a calendar app: one calendar, or their whole calendar (the calendars they chose, with the page dates of their spaces). Each person makes their own **calendar addresses** with **Use in another calendar app** on the **Calendar** page, **Subscribe** in a space's calendars, or a calendar's menu. How people use them is in the user guide's [My calendar](my-calendar.html#use-a-calendar-in-another-calendar-app); this page is what administrators need to know."),
+            SHOT("calendar-feeds-subscribe.png", "Use in another calendar app: making an address for one calendar or the whole calendar, and the list of a person's addresses"),
             H("How a feed works"),
             UL([
                 "The address holds a secret. It is shown **once**, when it's made; the Wiki keeps only a hash of it, so nobody, administrators included, can read it back.",
-                "Each person has at most one address. **Make a new address** replaces it (the old one stops at once); **Stop the address** deletes it.",
+                "Each person can have up to 20 addresses, each for one calendar or for their whole calendar. **Stop** deletes one at once.",
                 "A calendar app reads it without signing in, at `/api/calendar/ical`, through the web app like any other address. Keep query strings of that path out of your proxy's access logs: the secret is in the query.",
                 "It shows what the person may see **now**: their current roles decide, so losing access to a space removes its entries from the feed.",
-                "A feed covers 30 days back to a year ahead, at most 2,000 entries. Repeating events are sent as single occurrences.",
-                "An address can only be made or replaced from a browser session, not with an API token.",
+                "A feed covers 30 days back to a year ahead. Repeating events are sent as repeating events, with their cancelled and changed days, and with the time zone they repeat in, so calendar apps show the same as the Wiki.",
+                "An address can only be made from a browser session, not with an API token.",
             ]),
             H("When a feed stops by itself"),
             UL([
                 "The person is suspended or deactivated, their directory is disabled, or they must change a temporary password.",
-                "Their other sessions are signed out: a password change, **Sign out other sessions**, or an administrator ending their sessions.",
+                "Their other sessions are signed out: a password change, **Sign out other sessions**, or an administrator ending their sessions. Every address of theirs stops.",
+                "The calendar the address shows is deleted, or the person can no longer read its space.",
                 "Their personal data is erased.",
             ]),
             P("They then make a new address and give it to their calendar app."),
             H("Keeping feeds private"),
             WARN("The secret travels in the address, because calendar apps can't send headers. The Wiki never logs request queries, but a reverse proxy may: leave queries out of the access log for `/api/calendar/ical`, or protect that log like the feeds themselves."),
             UL([
-                "If an address leaks, the person makes a new one; an administrator can also end the person's sessions, which stops it.",
-                "Requests with an unknown address are limited per network address, so addresses can't be guessed at speed.",
-                "Making, replacing and stopping an address are recorded in the [audit log](logging-and-audit.html), and raise the `calendar.feed.create` and `calendar.feed.delete` [events](events.html); a [policy](policies.html) can refuse new addresses.",
+                "If an address leaks, the person stops it and makes a new one; an administrator can also end the person's sessions, which stops all of theirs.",
+                "Requests with an unknown address are limited per network address, so addresses can't be guessed at speed. Each address can be read 600 times an hour.",
+                "Making and stopping an address are recorded in the [audit log](logging-and-audit.html), and raise the `calendar.feed.create` and `calendar.feed.delete` [events](events.html#calendar); a [policy](policies.html) can refuse new addresses.",
+            ]),
+            H("Upgrading to named calendars"),
+            P("The release of 29 November 2026 gives every space named calendars. Nothing needs doing by hand:"),
+            UL([
+                "Each space's existing events land in its first calendar, named after the space (or \"<space key> calendar\" when a calendar already holds that name). That calendar can be renamed and recoloured, but not archived or deleted.",
+                "Existing calendar addresses keep working, as addresses for the person's whole calendar. People who had one see it in their list of addresses.",
+                "Each person's calendar starts with what it showed before: for every space they are a member of, its first calendar and its page dates.",
+                "Roles need no change: who may add events to the first calendar is **People who can edit pages**, as before.",
+                "During a rolling upgrade, servers still on the previous release keep adding events without a calendar; the new servers show them in the space's first calendar, and a scheduled job (`wiki-calendar-backfill`, every 10 minutes) files them there. Addresses made on a new server aren't read by servers still on the previous release, so finish the upgrade before people make new ones.",
             ]),
         ])),
 
@@ -1253,7 +1263,7 @@ admin:
             TABLE(["Issue", "Workaround"], [
                 ["Analytics retention can't be changed, and recording who read what can't be turned off", "See [Analytics](analytics-settings.html) for what is kept"],
                 ["Analytics days are UTC days", "—"],
-                ["Calendar feeds send at most 2,000 entries over a year and a month; repeats can't have exceptions", "—"],
+                ["A space's page dates have no address of their own: they are only in an address for a person's whole calendar", "—"],
                 ["A calendar feed's secret is in its address, which a proxy may log", "Leave queries out of the proxy log for `/api/calendar/ical`"],
             ]),
             H("Kee"),
@@ -1332,7 +1342,7 @@ admin:
             UL([
                 "**I'm locked out: single sign-on is down.** Start one server with `SSO_ENFORCEMENT_OVERRIDE=true`, sign in with a password as a super admin, fix the provider, then remove the variable.",
                 "**An account is locked after failed sign-ins.** It unlocks after `AUTH_LOCKOUT_DURATION` (15 minutes), or an administrator unlocks it in Settings → Access management → Users.",
-                "**Someone's calendar address leaked.** They make a new one on the Calendar page; ending their sessions also stops it. See [Calendar feeds](calendar-feeds.html).",
+                "**Someone's calendar address leaked.** They stop it under **Use in another calendar app** on the Calendar page and make a new one; ending their sessions also stops it. See [Calendar feeds](calendar-feeds.html).",
                 "**Why does everyone seem to come from the same address?** The web app ignores forwarding headers unless `FRONTEND_BEHIND_PROXY=true` is set on it, and the server trusts them only from the proxies in `TRUSTED_PROXIES` and removes them otherwise. Set both; the system check's **Forwarded headers** line names an address that was refused. See [Install the Wiki](install.html).",
             ]),
             H("Data"),

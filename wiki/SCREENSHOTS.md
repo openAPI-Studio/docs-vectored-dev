@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-262 screenshots. Save each one into `wiki/assets/` using the
+274 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -252,14 +252,47 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `qna-question.png`
       A question with its votes, an accepted answer and comments
 
-## Calendar
+## Calendars
 
 - [ ] `calendar-month.png`
-      The calendar's month view with events, leave and a scheduled publish, and the selected day beside it
+      My calendar, month view: the calendar list on the left with Find a calendar, Favourites, a group per space and Page dates in my spaces; multi-day events as bars across the days
+- [ ] `calendar-week.png`
+      My calendar, week view: hours down the side, the All day row with a two-day bar, timed events side by side and the line at the current time
+
+## Calendars of a space
+
+- [ ] `space-calendars-month.png`
+      A space's Calendars: the calendar list in the space's sidebar with three calendars, Page dates under Automatic and New calendar, and the month view with each calendar's colour
+- [ ] `space-calendars-new-calendar.png`
+      New calendar: name, the eight colours, the icons, what it is for, who can add events, Add it to members' calendars, and 3 of 20 calendars in this space
+- [ ] `space-calendars-menu.png`
+      A calendar's menu: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Settings, Archive and Delete for space admins
+- [ ] `space-calendars-delete.png`
+      Delete Releases?: its 12 events go with it, for everyone in the space, and Delete it and 12 events
+
+## Events
+
+- [ ] `calendar-events-quick-add.png`
+      Quick add on a day: the title, the calendar, All day or At a time, the repeat, More options and Save
 - [ ] `calendar-new-event.png`
-      The New event dialog: space, kind, dates and a weekly repeat
+      New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Monday, Wednesday and Friday, and the description
+- [ ] `calendar-events-range-menu.png`
+      Three days selected in the month view with the right-click menu: New event on these days, New event in…, Add time off, the 2 events on these days, and Move these events to other days, Move them to another calendar and Delete them
+- [ ] `calendar-events-shift.png`
+      Move 2 events: Move Monday 7 December to, with a date picked, 7 days later, and Move
+- [ ] `calendar-events-details.png`
+      An event's details beside it: the title and time, the calendar and space, Edit, Duplicate and Delete, Move to, and Download .ics
+- [ ] `calendar-events-repeat.png`
+      The Repeat part of the full form: Monthly, every 1 month, On the 2nd Wednesday, and Ends after 10 times
+- [ ] `calendar-events-scope.png`
+      Delete a repeating event: This event (Wed 9 Dec), This and later events, All events in the series, and Continue
+
+## My calendar
+
+- [ ] `my-calendar-find.png`
+      Find a calendar: a search for "release", the filters All, In my calendar, Favourites and This space, and results with Add and a star, one matched by an event title
 - [ ] `calendar-subscribe.png`
-      The Subscribe dialog, before an address is made
+      Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made and last read and Stop
 
 ## Analytics
 
@@ -279,7 +312,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `mobile-editor.png`
       The editor on a phone, with the toolbar above the page
 - [ ] `mobile-calendar.png`
-      The calendar's month view on a phone, with a day selected
+      My calendar on a phone: the calendars as chips, the month with dots, and the selected day's events listed below
 - [ ] `mobile-whiteboard.png`
       A whiteboard on a phone: the seven tools at the bottom and the zoom bar
 - [ ] `phone-gallery.png`
@@ -528,7 +561,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Calendar feeds
 
 - [ ] `calendar-feeds-subscribe.png`
-      Calendar → Subscribe: making a calendar address for a calendar app
+      Use in another calendar app: making an address for one calendar or the whole calendar, and the list of a person's addresses
 
 ## Imports from Confluence
 

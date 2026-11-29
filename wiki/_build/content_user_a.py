@@ -43,7 +43,7 @@ USER_A = [
                 "[Home and navigation](home-and-navigation.html): the sidebar, the header and the **Create** button.",
                 "[The editor](editor.html) and [Blocks and macros](macros.html): writing and formatting pages.",
                 "[Comments](comments.html), [Reviews](reviews.html) and [Editing together](editing-together.html): working on a page with others.",
-                "[Q&A](qna.html), [Calendar](calendar.html) and [Analytics](analytics.html).",
+                "[Q&A](qna.html), [Calendars](calendar.html) and [Analytics](analytics.html).",
             ]),
         ])),
 
@@ -64,7 +64,7 @@ USER_A = [
                 ["**Blogs**", "Posts from every space's blog you can read. See [Space blogs](blogs.html#the-company-blogs-page)."],
                 ["**Labels**", "Every label in use, and the pages that carry each one. See [Labels and feedback](labels-and-feedback.html)."],
                 ["**Q&A**", "Questions and answers for your organization, when you may read them. See [Q&A](qna.html)."],
-                ["**Calendar**", "Space calendars, scheduled publishes and review-by dates. See [Calendar](calendar.html)."],
+                ["**Calendar**", "My calendar: the calendars you chose from every space, with scheduled publishes and review-by dates. Each space has its own under **Calendars** in its sidebar. See [Calendars](calendar.html)."],
                 ["**Analytics**", "Who reads what. Shown only when your licence includes analytics. See [Analytics](analytics.html)."],
                 ["**Org settings** / **Settings**", "At the bottom, for people who manage the installation. See [Settings reference](settings-reference.html)."],
             ]),
