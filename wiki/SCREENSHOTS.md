@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-262 screenshots. Save each one into `wiki/assets/` using the
+268 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -57,6 +57,21 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Space categories: the list in the order the space list shows it
 - [ ] `spaces-settings.png`
       Space settings → General: icon, name, description, labels, category, status and visibility
+
+## Covers and the overview
+
+- [ ] `covers-space-overview.png`
+      A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards
+- [ ] `covers-picker.png`
+      The cover picker: colours, Soft or Vivid, and the patterns
+- [ ] `covers-page.png`
+      A page with a cover above its title
+- [ ] `covers-reposition.png`
+      Repositioning a page cover: drag the image, then Save position
+- [ ] `covers-customise.png`
+      Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel
+- [ ] `covers-settings.png`
+      Settings → Cover images: brand images and what people can use
 
 ## Pages and the page tree
 
