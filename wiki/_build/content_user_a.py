@@ -396,6 +396,11 @@ USER_A = [
 
             H("Page covers"),
             P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for **Publish**. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
+            STEPS([
+                ("Open the page or blog post and choose **Edit**. The cover can't be changed on the published page.", "page.edit"),
+                ("Above the title, choose **Add cover**, or point at the cover and choose **Change cover** for another pattern, a brand image or an upload.", "page-edit.cover"),
+                ("Choose **Reposition** to drag the picture into place and **Save position**, **Shuffle** for another pattern, or the bin to remove the cover. Each change is saved at once.", "page-edit.cover"),
+            ], howto="change-a-page-cover", task="Add or change the cover of a page or blog post"),
             SHOT("covers-page.png", "A page cover in the editor, above the title"),
             SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
             P("Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard."),
