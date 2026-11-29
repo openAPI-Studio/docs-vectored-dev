@@ -39,6 +39,7 @@ USER_B = [
                 ["**Offline. Your changes are kept in this tab and saved when the connection returns.**", "You can keep typing; nothing is lost while the tab stays open."],
                 ["**Editing stopped**", "The page can't be edited from this tab any more (it was deleted, your access changed or your session ended). The message says what to do."],
             ]),
+            P("While you have changes in the editor that aren't published yet, the page's icon in the browser tab shows a small **>** mark, so you can spot it among your tabs. Publishing, or closing the editor, takes the mark off. Changes you made on an earlier visit and never published don't show the mark."),
             P("If you leave the page before everything is saved, the Wiki keeps sending your changes in the background and warns you before you close the site. "
               "See [Editing together](editing-together.html) for working on a page with other people."),
 
@@ -51,7 +52,7 @@ USER_B = [
                 ("Select **Publish**|At the top of the editor, or **Published** under the status.", "page-edit.publish"),
                 "Say what changed (optional)|A short note, such as \"Fixed the escalation steps\", shown with the version in the page's history.",
                 "Tick **Minor change, such as a typo** if it is one|People watching the page aren't told about a minor change.",
-                "Select **Publish**|The draft becomes the page's next version: version 1, 2, 3 and so on. The dialog waits until your latest changes are saved first.",
+                "Select **Publish**|The draft becomes the page's next version: version 1, 2, 3 and so on. The dialog waits until your latest changes are saved first. The editor then closes and you see the page as readers do.",
             ], howto="edit-and-publish-a-page", task="Edit a page and publish the changes"),
             SHOT("drafts-and-publishing-publish.png", "The publish dialog: a note about what changed and the minor change box"),
             UL([
