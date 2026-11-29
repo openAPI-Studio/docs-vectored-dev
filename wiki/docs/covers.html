@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covers and the space overview — Wiki Docs</title>
+  <meta name="description" content="Cover images on space overviews and pages, patterns, brand images and uploads, repositioning, featured pages and customising the overview">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Covers and the space overview</h1>
+      <p class="vc-lede">Cover images on space overviews and pages, patterns, brand images and uploads, repositioning, featured pages and customising the overview</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="what-a-cover-is" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What a cover is</h2>
+      <p class="text-muted mb-4">A cover is the image across the top of a space's overview or of a page. It can be one of the built-in <strong class="text-text">patterns</strong> (drawn in your theme's colours, so it looks right in light and dark mode), one of your organization's <strong class="text-text">brand images</strong>, or an image you <strong class="text-text">upload</strong>. Every cover keeps a point in view when the frame crops it, which you set with <strong class="text-text">Reposition</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/covers-space-overview.png" alt="A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">covers-space-overview.png</p>
+          <p class="text-xs text-muted max-w-md">A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards</figcaption>
+      </figure>
+      <h2 id="change-a-space-s-cover" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Change a space's cover</h2>
+      <p class="text-muted mb-4">Space admins see the cover's buttons when they point at it (on a phone they are always shown). Every change applies at once; there is nothing to save.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space's <strong class="text-text">Overview</strong> and point at the cover.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Change cover</strong>. <strong class="text-text">Patterns</strong> offers a colour, <strong class="text-text">Soft</strong> or <strong class="text-text">Vivid</strong>, and a pattern; <strong class="text-text">Brand images</strong> offers your organization's images; <strong class="text-text">Upload</strong> takes a PNG, JPEG or WebP of up to 10 MB.</span></li><li class="pl-2"><span class="text-text font-medium"><strong class="text-text">Shuffle</strong> picks a pattern in a colour that stands apart from the space icon. <strong class="text-text">Remove cover</strong> takes the cover away.</span></li><li class="pl-2"><span class="text-text font-medium">To change which part of the picture shows, choose <strong class="text-text">Reposition</strong>, drag the picture (or use the arrow keys, Shift for bigger steps), then <strong class="text-text">Save position</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/covers-picker.png" alt="The cover picker: colours, Soft or Vivid, and the patterns" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">covers-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The cover picker: colours, Soft or Vivid, and the patterns</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The cover picker: colours, Soft or Vivid, and the patterns</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The pencil on the space icon opens the icon's settings. A space without a cover shows <strong class="text-text">Add cover</strong> to its admins.</p>
+      <p class="text-muted mb-4">You can also ask Kee: "give this page a teal waves banner" or "shuffle the space's cover". Kee proposes the cover and nothing changes until you apply it. Outside AI apps can set covers too. See <a href="kee-tools.html" class="text-cta hover:underline">Tools</a>. Uploading your own image is done in the wiki, not through Kee.</p>
+      <h2 id="page-covers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Page covers</h2>
+      <p class="text-muted mb-4">Anyone who may edit a page can give it a cover in the editor: <strong class="text-text">Add cover</strong> above the title, then <strong class="text-text">Change cover</strong>, <strong class="text-text">Reposition</strong>, <strong class="text-text">Shuffle</strong> or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for <strong class="text-text">Publish</strong>. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the page or blog post and choose <strong class="text-text">Edit</strong>. The cover can't be changed on the published page.</span></li><li class="pl-2"><span class="text-text font-medium">Above the title, choose <strong class="text-text">Add cover</strong>, or point at the cover and choose <strong class="text-text">Change cover</strong> for another pattern, a brand image or an upload.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Reposition</strong> to drag the picture into place and <strong class="text-text">Save position</strong>, <strong class="text-text">Shuffle</strong> for another pattern, or the bin to remove the cover. Each change is saved at once.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/covers-page.png" alt="A page cover in the editor, above the title" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">covers-page.png</p>
+          <p class="text-xs text-muted max-w-md">A page cover in the editor, above the title</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A page cover in the editor, above the title</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/covers-reposition.png" alt="Repositioning a page cover: drag the image, then Save position" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">covers-reposition.png</p>
+          <p class="text-xs text-muted max-w-md">Repositioning a page cover: drag the image, then Save position</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Repositioning a page cover: drag the image, then Save position</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard.</p>
+      <p class="text-muted mb-4">New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in <strong class="text-text">Space settings → General → Covers on new pages</strong>.</p>
+      <h2 id="customise-the-overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Customise the overview</h2>
+      <p class="text-muted mb-4">Space admins choose what the overview shows. <strong class="text-text">Customise overview</strong> (beside <strong class="text-text">Change cover</strong>) opens the overview in place with a bar at the top; nothing changes for others until you choose <strong class="text-text">Save</strong>, and <strong class="text-text">Cancel</strong> throws your changes away.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Customise overview</strong> on the cover.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Featured</strong>, choose <strong class="text-text">Add a page</strong> to find a page by its title (up to 12). Use the arrows on a card to move it and <strong class="text-text">✕</strong> to remove it.</span></li><li class="pl-2"><span class="text-text font-medium">In <strong class="text-text">Overview layout</strong>, switch each section of the main and side columns on or off, and move it with the arrows.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Featured cards</strong>, choose <strong class="text-text">Cover</strong> (the page's cover on top), <strong class="text-text">Compact</strong> (a small picture beside the title) or <strong class="text-text">List</strong>. <strong class="text-text">Covers on Start here cards</strong> adds covers to the cards of the top of the page tree.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Save</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/covers-customise.png" alt="Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">covers-customise.png</p>
+          <p class="text-xs text-muted max-w-md">Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A featured page without a cover shows a pattern picked for it. Readers only see featured pages they can read. Saving featured pages raises <span class="font-mono text-sm break-words">space_featured.update</span>, and a change of cover or layout raises <span class="font-mono text-sm break-words">space.update</span>; see <a href="events.html" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="brand-images-and-cover-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Brand images and cover settings</h2>
+      <p class="text-muted mb-4">With an Enterprise licence, administrators with the settings permission manage covers for the whole wiki in <strong class="text-text">Settings → Cover images</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/covers-settings.png" alt="Settings → Cover images: brand images and what people can use" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">covers-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Cover images: brand images and what people can use</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Cover images: brand images and what people can use</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Brand images</strong> are offered first in every cover picker. Upload one or more (PNG, JPEG or WebP, up to 10 MB each, at most 50), rename them, change their order, and pick one with <strong class="text-text">Use for new spaces</strong>. <strong class="text-text">Retire</strong> takes an image out of the pickers while covers that use it keep it; <strong class="text-text">Delete</strong> removes it, and the covers that used it go back to none.</li><li><strong class="text-text">Built-in patterns</strong> and <strong class="text-text">Their own images</strong> (people's uploads) can be turned off. Covers already in use stay until someone changes them.</li><li><strong class="text-text">A cover on every new page</strong> turns the automatic cover off for every space, and <strong class="text-text">Pick from</strong> takes it from your brand images instead of the patterns.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Without an Enterprise licence, everyone can use the built-in patterns and their own images, and the settings above aren't available. Changes here raise <span class="font-mono text-sm break-words">cover_images.change</span>.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
