@@ -182,7 +182,7 @@ KEE_USER = [
     ("ask-kee", dict(
         label="Ask Kee", title="Ask Kee", icon="help",
         desc="Ask a question and get an answer from the pages you can read, with its sources, earlier conversations and feedback",
-        keywords=["kee", "ai", "ask", "question", "answer", "chat", "assistant", "sources", "citations", "conversation", "history", "feedback", "search", "page text", "excel", "xlsx", "spreadsheet", "image", "images"],
+        keywords=["kee", "ai", "ask", "question", "answer", "chat", "pin", "dock", "side panel", "assistant", "sources", "citations", "conversation", "history", "feedback", "search", "page text", "excel", "xlsx", "spreadsheet", "image", "images"],
         blocks=[
             P("**Ask Kee**, in the top bar of every screen, opens a panel where you ask a question in your own words. Kee looks through the pages you can read, opens the ones that fit, and answers with numbered links to its sources."),
             SHOT("kee-ask-answer.png", "The Ask Kee panel: a question, the steps Kee took, an answer with a numbered source, and the question box with the model, where to look and requests left today"),
@@ -199,6 +199,17 @@ KEE_USER = [
                 "**Open the editor** appears when you may edit the page you are on.",
                 "With more than one model, the picker under the question box chooses which one answers.",
                 "**Stop** (or **Esc**) ends an answer at once; what was written so far stays in the conversation.",
+            ]),
+            H("Keep the panel beside the page"),
+            P("The Ask Kee panel opens over the right side of the screen. To read the page and Kee's answer side by side, select **Pin beside the page** (the pin at the top of the panel). The panel then sits beside the page under the top bar, and the page moves over to make room, so nothing is covered."),
+            SHOT("kee-ask-pinned.png", "The Ask Kee panel pinned beside a page: the page text reflowed to its left, the pin selected at the top of the panel"),
+            UL([
+                "Drag the panel's left edge to make it wider or narrower. With the keyboard, move to the edge with **Tab** and use the arrow keys.",
+                "The panel stays pinned as you move between pages and spaces, and **On this page** follows the page you are on.",
+                "Closing the panel keeps the pin: it opens beside the page next time. **Unpin from the page** (the same button) makes it open over the page again.",
+                "On a laptop screen, a space's page tree folds away while the panel is pinned; the tree button above the page still opens it.",
+                "On a phone or a narrow window there is no pin: the panel fills the screen as before.",
+                "The pin and the width are kept in your browser, not in your profile.",
             ]),
             H("Proposed changes"),
             P("Ask Kee to change something, such as \"add a Rollback section to this page\" or \"label these runbooks\", and Kee **proposes** the change in a card under its answer. Nothing is written until you select **Apply**."),
