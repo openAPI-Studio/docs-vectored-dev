@@ -65,7 +65,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `covers-picker.png`
       The cover picker: colours, Soft or Vivid, and the patterns
 - [ ] `covers-page.png`
-      A page with a cover above its title
+      A page cover in the editor, above the title
 - [ ] `covers-reposition.png`
       Repositioning a page cover: drag the image, then Save position
 - [ ] `covers-customise.png`

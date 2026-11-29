@@ -395,8 +395,8 @@ USER_A = [
             P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
 
             H("Page covers"),
-            P("Anyone who may edit a page can give it a cover the same way: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
-            SHOT("covers-page.png", "A page with a cover above its title"),
+            P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for **Publish**. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
+            SHOT("covers-page.png", "A page cover in the editor, above the title"),
             SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
             P("New pages get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → General → Covers on new pages**."),
 

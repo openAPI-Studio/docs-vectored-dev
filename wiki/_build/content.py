@@ -20,6 +20,7 @@ from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-11-29", "Pages", "A page's cover is now added and changed in the editor only; the published page shows it without controls. See [Page covers](covers.html#page-covers)."),
     ("2026-11-29", "Kee", "Kee can set covers: ask for a pattern, a colour, a brand image, a shuffle or no cover on a page or a space's overview, and apply the proposal. Outside AI apps get **set_cover** and **list_covers**. See [Tools](kee-tools.html)."),
     ("2026-11-29", "Spaces", "Covers: an image across the top of a space's overview and of a page, from built-in patterns, your organization's brand images or your own upload, dragged into position. New pages get a pattern that stands apart from the space icon. Space admins can feature pages as cards and show, hide and reorder the overview's sections with **Customise overview**. See [Covers and the space overview](covers.html)."),
     ("2026-11-29", "Settings", "Settings → **Cover images** (Enterprise): upload brand images offered first in every cover picker, pick one for new spaces, and turn the built-in patterns or people's own images off. See [Brand images and cover settings](covers.html#brand-images-and-cover-settings)."),
