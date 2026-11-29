@@ -26,7 +26,7 @@ KEE_USER = [
                 ["**Writing helpers**", "A section's menu: review against the space's style guide, action items from meeting notes, a diagram from text, and tables", "[Kee's writing helpers](kee-writing-helpers.html)"],
                 ["**Title, label and duplicate suggestions**", "**Suggest a title** and **Suggest labels** in the editor, and **This page may already exist** under a new page's title, with a merge you apply", "[Titles, labels and duplicate pages](kee-suggestions.html)"],
                 ["**Images**", "**Describe with Kee** in the image dialog, and images added to a question in Ask Kee", "[Images and Kee](kee-images.html)"],
-                ["**Page summaries**", "**Summarise with Kee** above a long published page", "[Page summaries](kee-summaries.html)"],
+                ["**Page summaries**", "**Summarise with Kee** in the line under a long published page's title", "[Page summaries](kee-summaries.html)"],
                 ["**Ask Kee**", "**Ask Kee** in the top bar, on every screen: answers from your pages and their attached files, help with the Wiki itself, and changes Kee proposes for you to apply", "[Ask Kee](ask-kee.html)"],
                 ["**Kee studio**", "Agents: Kee with instructions, knowledge and allowed actions, built, tried and shared by you", "[Kee studio](kee-studio.html)"],
                 ["**What changed, in words**", "Comparing two versions in a page's history", "[Page history](page-history-and-versions.html#what-changed-in-words)"],
@@ -158,7 +158,7 @@ KEE_USER = [
         blocks=[
             P("Kee can sum up a long published page in a few points, at the top of the page. A summary is made once for each version of a page and language, then shared by every reader of that version."),
             H("Get a summary"),
-            P("On a long published page (at least four blocks and about 150 words), select **Summarise with Kee** above the text. The summary appears in place as it is written."),
+            P("On a long published page (at least four blocks and about 150 words), select **Summarise with Kee** at the end of the line under the title (after who changed it last, when, and the reading time). The summary appears above the text as it is written."),
             SHOT("kee-summary.png", "Summary by Kee above a page: the main points, and a footer saying which version it was made for, that it was reused, and that Kee can be wrong"),
             UL([
                 "The footer says which version the summary was made for and whether it was **reused, no new request** or **made now, kept for other readers**.",
@@ -299,7 +299,7 @@ KEE_USER = [
     ("kee-tools", dict(
         label="What Kee can do", title="What Kee can do: the tool reference", icon="list",
         desc="The tools Ask Kee, agents and outside AI apps use to read and change the Wiki, what each one does, its class and the access it needs",
-        keywords=["kee", "ai", "tools", "tool reference", "toolsets", "classes", "read", "change", "proposal", "search_pages", "get_page", "get_page_tree", "list_spaces", "get_space", "list_comments", "list_labels", "create_page", "update_page", "add_comment", "set_page_labels", "list_page_versions", "get_page_version", "list_templates", "get_template", "get_attachment", "search_docs", "get_doc_page", "find_tools", "call_tool", "idempotency_key", "outside ai apps", "mcp", "admin", "administration", "wiki administration", "list_space_members", "set_space_access", "set_space_categories", "list_all_labels", "rename_label", "delete_label", "force_unlock_page", "set_library_template", "get_wiki_settings", "update_wiki_settings", "merge_tags", "lock_question_comments", "set_mirror_sync", "list_imports", "get_wiki_analytics", "destructive"],
+        keywords=["kee", "ai", "tools", "tool reference", "toolsets", "classes", "read", "change", "proposal", "search_pages", "get_page", "get_page_tree", "list_spaces", "get_space", "list_comments", "list_labels", "create_page", "update_page", "add_comment", "set_page_labels", "list_page_versions", "get_page_version", "list_templates", "get_template", "get_attachment", "get_slides", "create_slides", "update_slides", "slides", "search_docs", "get_doc_page", "find_tools", "call_tool", "idempotency_key", "outside ai apps", "mcp", "admin", "administration", "wiki administration", "list_space_members", "set_space_access", "set_space_categories", "list_all_labels", "rename_label", "delete_label", "force_unlock_page", "set_library_template", "get_wiki_settings", "update_wiki_settings", "merge_tags", "lock_question_comments", "set_mirror_sync", "list_imports", "get_wiki_analytics", "destructive"],
         blocks=[
             P("Kee doesn't read the whole Wiki at once. To answer, the model asks for what it needs through **tools**, one at a time: search for pages, read a page, propose a change. The same list of tools serves Ask Kee, agents and [outside AI apps](connect-ai-apps.html). Each tool runs as the person who asked, with the same access checks as the Wiki's own screens, so it can never read or change more than that person could."),
             H("How the tools work"),
@@ -342,6 +342,9 @@ KEE_USER = [
                 ["`list_templates`", "Templates", "read", "Lists the templates a space offers", "Edit pages in the space"],
                 ["`get_template`", "Templates", "read", "Reads one template", "Edit pages in the space"],
                 ["`get_attachment`", "Attachments", "read", "Lists a page's attached files, or reads one file's text in parts (`page_id`, `attachment_id`, `part`, `cursor`): PDF text, Word (`.docx`), Excel (`.xlsx`) and plain text. At most about 40,000 characters of files per answer", "Read the space; editors read every file, readers the listed ones"],
+                ["`get_slides`", "Slides", "read", "Lists the slide decks a page shows, or one deck's slides, numbered, with each slide's text (`page_id`, `deck_id`). Reads the page's last published version. `get_page` shows the same text inside the page. For people who may edit the page, a deck the Wiki made also comes with its outline, to change with `update_slides`", "Read the space"],
+                ["`create_slides`", "Slides", "change", "Builds a slide deck from an outline (title, light or dark, one of seven colours, slides of the layouts title, section, bullets, columns, quote, picture, picture beside text, pictures, big numbers, timeline and table, with bold words and speaker notes) and adds it at the end of the page's draft. Pictures are the page's own images. Takes an optional `idempotency_key`", "Edit pages in the space, and add decks"],
+                ["`update_slides`", "Slides", "change", "Changes a deck the page shows: the whole new outline replaces the deck as a new version of its file", "Edit pages in the space, and add decks"],
                 ["`list_space_members`", "Space members", "read", "Lists the people and groups that hold a role in a space, with their roles", "Read the space, and see people's profiles"],
             ]),
             P("When someone may comment on a page but not edit it, `update_page` in Ask Kee becomes a proposed comment carrying the suggested text."),

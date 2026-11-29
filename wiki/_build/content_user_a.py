@@ -115,7 +115,7 @@ USER_A = [
                 ["People and groups", "Name, username, email", "For administrators who may see them"],
             ]),
             NOTE("**In page text** finds pages by the words of their newest published version, within about a minute of publishing. Drafts and earlier versions aren't searched. For questions in your own words, [Ask Kee](ask-kee.html) searches the same text, and by meaning where an administrator set that up."),
-            P("While [anonymous access](anonymous-access.html) is on, visitors who aren't signed in find public spaces and their published pages."),
+            P("While [anonymous access](anonymous-access.html) is on, visitors who aren't signed in get the search box too, in the header beside **Sign in**: it finds public spaces, their published pages by title and text, and their blog posts, and **See all results** opens the Search page. Labels, questions, settings and people aren't searched for them, and they have a smaller search budget (30 a minute per address)."),
 
             H("How matching works"),
             P("Each word you type must start a word of the result: `fail run` finds **Payments failover runbook**, and so does `run`, but `book` doesn't. Dots, dashes, underscores and `@` separate words. Type at least two letters or digits. Case and order don't matter."),
@@ -640,7 +640,7 @@ USER_A = [
                 ["Ctrl+K", "Search"],
                 ["Esc", "Close a menu, let go of a selected section, leave full screen"],
             ]),
-            P("Markdown-style typing works too: `# ` to `### ` at the start of a line make headings, `- ` or `* ` a bulleted list, `1. ` a numbered list, `[ ] ` a checklist item, `> ` a quote, three backticks a code block and `---` a divider. `**bold**`, `*italic*` and `` `code` `` format the text as you type."),
+            P("Markdown-style typing works too: `# ` to `### ` at the start of a line make headings, `- ` or `* ` a bulleted list, `1. ` a numbered list, `[ ] ` a checklist item, `> ` a quote, three backticks a code block (three backticks and a language, such as ```` ```js ````, a code block in that language) and `---` a divider. `**bold**`, `*italic*` and `` `code` `` format the text as you type."),
         ])),
 
     # ------------------------------------------------------------------
@@ -676,7 +676,15 @@ USER_A = [
             P("An invisible mark you can link to. Give it a **Name** (letters, digits, - and _, up to 64); link to it by adding `#` and the name to the page's address. Headings have anchors of their own already."),
 
             H("Code block"),
-            P("Code in a fixed-width font. Its settings add a **File name** above it and **Line numbers**. Example: `failover.sh` with four numbered lines."),
+            P("Code in a fixed-width font, coloured by its language as you type and for readers: keywords, strings, numbers, comments, names and punctuation each in their own colour, in every theme. Its header names the file, the language and whether lines are numbered; its settings (**Block settings** in the toolbar) add a **File name** and **Line numbers**. Example: `failover.sh` with four numbered lines."),
+            UL([
+                "**Language**: select the language in the block's header to change it. **Detect automatically** (the default) colours the code as the language it looks like; or pick one of about 40 (Bash, C, C#, C++, CSS, Go, HTML / XML, Java, JavaScript, JSON, Kotlin, Markdown, PHP, Python, Ruby, Rust, SQL, Swift, TypeScript, YAML and more). The block's caption names the language when it has no file name.",
+                "Typing three backticks and a language name starts a code block in that language, for example ```` ```python ````.",
+                "Very long code (over 200,000 characters) is shown without colours. A block in a language that isn't in the list, for example from an import, keeps it and shows its code uncoloured.",
+                "Word, PDF and Markdown downloads show code without colours.",
+            ]),
+            SHOT("macros-code-highlight.png", "A Python code block coloured by its language, with numbered lines: keywords, strings, numbers and names each in their own colour, the language named in its caption"),
+            SHOT("editor-code-language.png", "The same block in the editor: its header shows the language as a picker, Python, next to Line numbers"),
 
             H("Excerpt and Include excerpt"),
             P("An **Excerpt** marks part of a page so other pages can show it. Give it an optional **Name** when a page has more than one. **Hide on this page** shows it only where it is included."),
