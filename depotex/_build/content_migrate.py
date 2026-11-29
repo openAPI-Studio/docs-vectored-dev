@@ -1,8 +1,8 @@
 """Moving from Nexus: the nx2dx migration tool. Keep in step with the
 akshaykg/Nexus-to-Depotex repository (README.md, nx2dx/cli.py and the
-modules it calls). Known issues below were found by reading the tool and
-running it against Nexus 3.70.1 and a scratch Depotex on 2026-11-27; remove
-each one when the tool fixes it."""
+modules it calls). The issues found running it against Nexus 3.70.1 and a
+scratch Depotex on 2026-11-27 were fixed in the tool on 2026-11-29; Known
+issues lists only what is still open."""
 from engine import H, P, UL, OL, TABLE, NOTE, WARN, STEPS, CODE
 
 REPO = "https://github.com/akshaykg/Nexus-to-Depotex"
@@ -132,9 +132,11 @@ MIGRATE = [
             P("It creates the spaces (or adds formats to existing ones), the upstreams, each space's list of allowed upstreams, the repositories, then the groups (a group that contains another group after it), and sets each repository's settings. Running it again changes only what differs from the plan."),
             UL([
                 "A repository or upstream that already exists in Depotex with another format, type or address is reported as an error and left alone: give it another name or key in the plan.",
-                "Credentials of a Nexus proxy's remote come from `NX2DX_SECRET_<REPOSITORY>`. Without it the upstream is created without credentials (reported as a warning); add them under **Upstreams** in the sidebar ([Upstreams](upstreams.html)).",
+                "Credentials of a Nexus proxy's remote come from `NX2DX_SECRET_<REPOSITORY>`. Without it the upstream is created without credentials (reported as a warning). Set the variable and run `apply` again to add them to the existing upstream, or add them under **Upstreams** in the sidebar ([Upstreams](upstreams.html)).",
+                "A hosted repository that Nexus has **read-only** (write policy Deny) or **offline** is created writable and online, so `copy` can fill it; `apply` lists them at the end. After `copy` and `verify`, run `nx2dx apply --depotex … --finish` to give them Nexus's settings. A later `apply` without `--finish` leaves those settings alone. A bridge's `-local` repository always takes publishes.",
+                "An edited plan's group changes (member order, routing, the write member) are applied to an existing group; write rules, read restrictions and size limits set on the group in Depotex are kept.",
                 "`--only NAME,NAME` limits the run to some Nexus repositories (create a group's members before the group).",
-                "Results are also written to `nx2dx-out/apply-results.json` (`--results`). The exit code is 1 when anything failed.",
+                "Results are also written to `apply-results.json` next to the plan (`--results` for another path; missing folders are created). The exit code is 1 when anything failed.",
             ]),
 
             H("Step 4: Warm the cache"),
@@ -147,7 +149,7 @@ MIGRATE = [
                 ["`--limit N`", "no limit", "At most N files per repository"],
                 ["`--only NAME,NAME`", "", "Some Nexus repositories only"],
             ]),
-            P("Warm-up works for Maven, raw, npm, Helm, APT, YUM, conda and RubyGems, where a file's path in Nexus is the path a client asks Depotex for. Indexes and checksum files are skipped (Depotex refreshes them itself). Other formats fill their cache as clients ask. Files Nexus has never seen downloaded are only fetched with `--all`."),
+            P("Warm-up works for Maven, raw, npm, Helm, APT, YUM, conda and RubyGems, where a file's path in Nexus is the path a client asks Depotex for. Indexes and checksum files are skipped (Depotex refreshes them itself). Other formats fill their cache as clients ask. Files Nexus has never seen downloaded are only fetched with `--all`. A file that can't be fetched is listed with the reason and the run goes on."),
 
             H("Step 5: Copy content"),
             CODE(f"nx2dx copy {C} --dry-run     # how many files, how many bytes\nnx2dx copy {C} -j 4"),
@@ -159,19 +161,25 @@ MIGRATE = [
                 ["Docker", "Over the registry API, with no other tool: each tag's manifest (a multi-platform image with every platform), each layer Depotex doesn't have yet, then the tag, checking that Depotex has the same digest as Nexus"],
                 ["Conan, Git LFS, Hugging Face, Terraform, Go", "Not copied: the repository is created empty. Move [Conan](conan.html) and [RubyGems](rubygems.html) packages with their own clients as those pages show; Nexus has no hosted Go"],
             ]),
-            P("What was copied is recorded in `copy-state.db` next to the plan (`--state` for another file). A second run copies only what is new or changed in Nexus, so a typical sequence is a full copy while Nexus is still in use, then Nexus made read-only, then `copy` once more, or `copy --since 2026-12-01` for files Nexus received since that day."),
+            P("What was copied is recorded in `copy-state.db` next to the plan (`--state` for another file). A second run copies only what is new or changed in Nexus, so a typical sequence is a full copy while Nexus is still in use, then Nexus made read-only, then `copy` once more, or `copy --since 2026-12-01` for files Nexus received since that day (an ISO 8601 time such as `2026-12-01T18:00:00+01:00` works too; times without an offset are UTC)."),
+            UL([
+                "**Versions already in Depotex.** When a version is already there (a run without the earlier `copy-state.db`, or a retry after a time-out), `copy` compares Depotex's file with Nexus's checksum: the same file counts as *already in Depotex*, a different one is reported.",
+                "**Changing a repository's target.** After you change a repository's `space` or `name` in the plan, `copy` copies its files to the new place.",
+                "**Rate limits.** A throttled or busy answer is tried again after the time Depotex asks for (at most a minute). A repository that is read-only or offline in Depotex fails at once.",
+                "**Offline in Nexus.** Nexus serves no files of an offline repository, so put it online in Nexus before the copy; `copy` reports such a repository once, with what to do.",
+            ]),
             P("Packages Depotex refuses (invalid metadata, [upload rules](policies.html), quotas) are listed with the reason, and packages a [quarantine](quarantine.html) rule or content check holds on arrival are counted. The exit code is 1 when a file failed."),
             H("Get Depotex ready for a large copy"),
             UL([
                 "**Rate limits.** Give the migration token an override under **Settings → Security → Rate limits** ([Rate limits](rate-limits.html)), or the copy is throttled. Enterprise allows an exempt override.",
                 "**Quarantine and upload rules.** Copied versions are new to Depotex: their publish date is the day of the copy. A quarantine age rule or cooldown on hosted repositories would hold every copied version; pause it for the copy or exclude these repositories.",
                 "**Size limits.** Check the artifact size limit (**Settings → Repositories**) against the largest file in the report, and any request body limit in a reverse proxy in front of Depotex. Pointing `--depotex` at a Depotex server directly avoids the reverse proxy.",
-                "**Read-only and offline repositories.** See [Known issues](#known-issues): make them writable and online in Depotex for the copy.",
+                "**Read-only and offline repositories.** They are created writable for the copy; run `apply --finish` afterwards ([Step 3](#step-3-apply)).",
             ]),
 
             H("Step 6: Verify"),
             CODE(f"nx2dx verify {C}"),
-            P("It checks every file `copy` takes from Nexus: recorded as copied, present in Depotex, and with the same content (SHA-256, or SHA-1 where Nexus has no SHA-256; for Docker, the manifest digest under each tag). Problems go to `nx2dx-out/verify-problems.csv` with Depotex's reason (`not copied`, `404`, `403 quarantined: …`, a different checksum). Maven metadata that Depotex generates is only checked for presence. The exit code is 1 when there is a problem."),
+            P("It checks every file `copy` takes from Nexus: recorded as copied, present in Depotex, and with the same content (SHA-256, or SHA-1 where Nexus has no SHA-256; for Docker, the manifest digest under each tag). Problems go to `verify-problems.csv` next to the plan (`--report` for another path) with Depotex's reason (`not copied`, `404`, `403 quarantined: …`, a different checksum). Maven metadata that Depotex generates is only checked for presence. The exit code is 1 when there is a problem."),
             CODE("Checking copied content in Depotex against Nexus\n  Raw-Files → nexus/raw-files: 3 match, 0 problems\n  docker-hosted → nexus/docker-hosted: 1 match, 0 problems\n  maven-releases → nexus/maven-releases: 2 match, 0 problems\n  npm → nexus/npm-repo: 3 match, 0 problems\n  pypi-internal → nexus/pypi-internal: 1 match, 0 problems\n\n10 files match, 0 problems"),
 
             H("Step 7: Switch clients"),
@@ -200,9 +208,9 @@ MIGRATE = [
                 ["`nx2dx-out/inventory.json`", "assess", "Nexus's repositories, settings, routing rules and counts; read by `plan`"],
                 ["`nx2dx-out/report.md`", "assess", "The assessment, for people"],
                 ["`nx2dx-out/plan.json`", "plan", "The plan, which you may edit"],
-                ["`nx2dx-out/apply-results.json`", "apply", "What each item did"],
+                ["`nx2dx-out/apply-results.json`", "apply", "What each item did (next to the plan)"],
                 ["`nx2dx-out/copy-state.db`", "copy", "What was copied and where (SQLite). Keep it with the plan: `copy` and `verify` both need it"],
-                ["`nx2dx-out/verify-problems.csv`", "verify", "Each file that doesn't match, with the reason"],
+                ["`nx2dx-out/verify-problems.csv`", "verify", "Each file that doesn't match, with the reason (next to the plan)"],
             ]),
             P("None of them holds a password or token. `inventory.json` and `plan.json` hold Nexus's repository settings, account names and the remotes' addresses."),
 
@@ -231,30 +239,10 @@ MIGRATE = [
             P("Docker repositories reached only through a Nexus Pro subdomain connector can be proxied, but not copied: the copy reads the registry under `/repository/<name>/v2/` or on the connector port. Images with a schema 1 manifest (Docker 1.9 and older) aren't copied. Layers with foreign URLs are left to their own addresses."),
 
             H("Known issues"),
-            P("Problems in the current version of the tool, with what to do until they are fixed:"),
-            TABLE(["Issue", "Workaround"], [
-                ["**Read-only and offline Nexus repositories can't be copied.** A hosted repository Nexus has as *Read-only* (write policy Deny) or offline is created the same way in Depotex, which then refuses every copied file (`405 repository_read_only`, `503 repository_offline`; offline repositories are retried before failing).",
-                 "After `apply`, set the repository to **Allow** and online in Depotex ([Repository settings](repository-settings.html)), run `copy` and `verify`, then run `apply` again to put Nexus's settings back."],
-                ["**`warm` stops at a file name with a space** (or `#`, `?`, `%`) in a proxied raw or Maven repository, with a Python error, and the repositories after it aren't warmed. A network error or time-out during `warm` stops the run the same way.",
-                 "Run `warm` with `--only` for the other repositories; those files are cached the first time a client asks for them."],
-                ["**npm versions already in Depotex count as failed.** When `copy` runs without its earlier `copy-state.db` (another machine, a lost or new `--state` file), or retries a version that reached Depotex before a time-out, Depotex answers `version_exists` and the version is reported as failed.",
-                 "Keep `copy-state.db` with the plan and run every copy from the same place. Check reported versions with `npm view` against Depotex; they are there if the checksum matches."],
-                ["**Versions already in a publish-once Depotex repository show as problems in `verify`** (PyPI, NuGet, Helm and the other formats copied as their clients publish): in the same situation as above they are counted as \"already in Depotex\" without comparing the file, and `verify` lists them as `copy recorded no Depotex path (exists)`.",
-                 "Same as above. Download such a version from Depotex and compare its SHA-256 with Nexus's if you need certainty."],
-                ["**With `--large-bytes` alone, a repository whose count stopped at the limit isn't treated as large**, although the report suggests proxy or bridge for it. It is planned as *copy*.",
-                 "Add `--large-assets` (for example `--large-assets 20000`, the counting limit), name it with `--mode`, or count it fully with `assess --count-limit 0`."],
-                ["**Credentials added later aren't picked up.** An upstream created without credentials (no `NX2DX_SECRET_…` or `NX2DX_UPSTREAM_PASSWORD` at the first `apply`) stays without them when `apply` runs again: an existing upstream is never changed.",
-                 "Add the credentials under **Upstreams** in the sidebar (**Edit** on the upstream)."],
-                ["**Routing changes in an edited plan aren't applied to an existing group** when its members stay the same, and `apply --dry-run` doesn't show a changed write member.",
-                 "Change the group's member routing in Depotex ([Repository groups](repository-groups.html))."],
-                ["**A missing output folder stops `plan` and `apply` with a Python error**: `plan -o` into a folder that doesn't exist, or `apply` from a directory without `nx2dx-out/` (it writes `nx2dx-out/apply-results.json` there after doing the work).",
-                 "Create the folder, or pass `--results` to a path that exists. The report's suggested `plan` command uses paths without `nx2dx-out/`; run it from inside that folder or add the folder to both paths."],
-                ["**Rate limits.** A file refused with 429 or 5xx is tried 3 more times within about 7 seconds, without waiting for the time Depotex asks for.",
-                 "Give the migration token a rate-limit override before a large copy, and lower `-j`."],
-                ["**Changing a repository's target after a copy.** The copy state is kept per Nexus repository and path, so after you change a repository's `space` or `name` in the plan, `copy` thinks its files are done.",
-                 "Use a new state file (`--state`) for that repository with `--only`."],
-                ["**Time zones.** `--since` and `warm --since-days` compare with the dates Nexus reports as text; a Nexus that reports times in another offset than UTC can include or leave out files near the boundary.",
-                 "Give `--since` a day earlier than you need; copying a file twice does no harm."],
+            P("No open issues are known in the current version of the tool. The issues found in testing on 2026-11-27 (read-only and offline repositories, file names with spaces in `warm`, versions already in Depotex, credentials added later, group routing changes, missing output folders, rate limits, changed targets and time zones) were fixed on 2026-11-29; get the latest version from the repository."),
+            UL([
+                "Copying conda, Cargo and Composer content hasn't been tried against a Nexus that hosts them yet: check the result with `verify` and the format's client.",
+                "Counting assets in a large Nexus repository is slow (Nexus lists them ten at a time); use `--count-limit` or `--no-count`. A repository whose count stops at the limit is treated as large.",
             ]),
 
             H("Troubleshooting"),
