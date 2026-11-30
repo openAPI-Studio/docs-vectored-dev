@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendars of a space — Wiki Docs</title>
+  <meta name="description" content="A space's named calendars: create one with a colour and an icon, choose who adds events, archive or delete it, and the space's page dates">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h1 class="vc-h1">Calendars of a space</h1>
+      <p class="vc-lede">A space's named calendars: create one with a colour and an icon, choose who adds events, archive or delete it, and the space's page dates</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">Open a space and select <strong class="text-text">Calendars</strong> in its sidebar. The space's calendars are listed in the sidebar under <strong class="text-text">Calendars in this space</strong>, each with a box to show or hide it, a star and its menu (<strong class="text-text">⋯</strong>). The space's page dates are listed apart under <strong class="text-text">Automatic</strong>, and archived calendars under <strong class="text-text">Archived</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-calendars-month.png" alt="A space&#x27;s Calendars: the calendar list in the space&#x27;s sidebar with three calendars, Page dates under Automatic and New calendar, and the month view with each calendar&#x27;s colour" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-calendars-month.png</p>
+          <p class="text-xs text-muted max-w-md">A space's Calendars: the calendar list in the space's sidebar with three calendars, Page dates under Automatic and New calendar, and the month view with each calendar's colour</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A space's Calendars: the calendar list in the space's sidebar with three calendars, Page dates under Automatic and New calendar, and the month view with each calendar's colour</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Every space has a first calendar, named after the space. It holds the events the space had before it had several calendars. It can be renamed and recoloured, but not archived or deleted.</li><li>The <strong class="text-text">My other calendars</strong> switch at the bottom of the list lays the rest of <a href="my-calendar.html" class="text-cta hover:underline">your own calendar</a> over the space's.</li><li>Unticking a calendar's box hides it on your screen only. See <a href="my-calendar.html#show-hide-and-favourites" class="text-cta hover:underline">Show and hide</a>.</li><li>When the space's sidebar is folded, the list is beside the calendar; on a phone the calendars are chips above it.</li></ul>
+      <h2 id="create-a-calendar" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Create a calendar</h2>
+      <p class="text-muted mb-4">Space admins (people who can change the space's settings) see <strong class="text-text">New calendar</strong> under the list.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Calendars</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">New calendar</strong> under the space's calendars.</span></li><li class="pl-2"><span class="text-text font-medium">Give it a <strong class="text-text">Name</strong>, pick a <strong class="text-text">Colour</strong> and an <strong class="text-text">Icon</strong> (its events carry both), and say <strong class="text-text">What it is for</strong> if you like.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Who can add events</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Turn on <strong class="text-text">Add it to members' calendars</strong> if every member of the space should see it in their own calendar.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Create calendar</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/space-calendars-new-calendar.png" alt="New calendar: name, the eight colours, the icons, what it is for, who can add events, Add it to members&#x27; calendars, and 3 of 20 calendars in this space" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-calendars-new-calendar.png</p>
+          <p class="text-xs text-muted max-w-md">New calendar: name, the eight colours, the icons, what it is for, who can add events, Add it to members' calendars, and 3 of 20 calendars in this space</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">New calendar: name, the eight colours, the icons, what it is for, who can add events, Add it to members' calendars, and 3 of 20 calendars in this space</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>Choices</th></tr></thead><tbody><tr><td><strong class="text-text">Name</strong></td><td>1 to 100 characters, not used by another calendar of the space (whatever the case)</td></tr><tr><td><strong class="text-text">Colour</strong></td><td>Blue, Teal, Amber, Violet, Coral, Green, Slate or Pink</td></tr><tr><td><strong class="text-text">Icon</strong></td><td>Calendar, Rocket, Siren, People, Plane, Palette, Party, Flag, Briefcase, Graduation cap, Wrench, Megaphone, Code, Heart, Star or Book</td></tr><tr><td><strong class="text-text">What it is for</strong></td><td>Optional, up to 500 characters. Shown under the calendar's name and searched by the calendar finder</td></tr><tr><td><strong class="text-text">Who can add events</strong></td><td><strong class="text-text">People who can edit this space</strong> (members with an editor role or higher; the default), <strong class="text-text">Everyone who can see this space</strong> (good for time off and socials; people change only the events they added) or <strong class="text-text">Only the people who look after this space</strong> (space admins; for release dates and holidays that must not change by accident)</td></tr><tr><td><strong class="text-text">Add it to members' calendars</strong></td><td>Off by default. On: it shows in every member's own calendar until they take it out. Calendars made without it are in nobody's calendar until people add them</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The dialog shows how many of the 20 calendars the space has. Archived calendars count too: delete one you no longer need to make room.</p>
+      <h2 id="a-calendar-s-menu" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. A calendar's menu</h2>
+      <p class="text-muted mb-4"><strong class="text-text">⋯</strong> beside a calendar, or right-clicking it, opens its menu. Everyone sees three separate choices; space admins also see the calendar's settings, its place in the list, <strong class="text-text">Archive</strong> and <strong class="text-text">Delete</strong>. <strong class="text-text">Done</strong> closes it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-calendars-menu.png" alt="A calendar&#x27;s menu as a space admin sees it: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Calendar settings, Move up, Move down, Archive and Delete" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-calendars-menu.png</p>
+          <p class="text-xs text-muted max-w-md">A calendar's menu as a space admin sees it: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Calendar settings, Move up, Move down, Archive and Delete</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A calendar's menu as a space admin sees it: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Calendar settings, Move up, Move down, Archive and Delete</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Show in my calendar</strong></td><td>Puts the calendar in <a href="my-calendar.html" class="text-cta hover:underline">My calendar</a>, or takes it out</td></tr><tr><td><strong class="text-text">Favourite</strong></td><td>Keeps it at the top of your lists and of the calendar finder</td></tr><tr><td><strong class="text-text">Use in another calendar app</strong></td><td><strong class="text-text">Make an address</strong> gives an address that shows only this calendar. See <a href="my-calendar.html#use-a-calendar-in-another-calendar-app" class="text-cta hover:underline">Use a calendar in another calendar app</a></td></tr><tr><td><strong class="text-text">Calendar settings</strong></td><td>Space admins: change the name, colour, icon, description, who can add events and <strong class="text-text">Add it to members' calendars</strong></td></tr><tr><td><strong class="text-text">Move up</strong> / <strong class="text-text">Move down</strong></td><td>Space admins: see <a href="#put-the-calendars-in-order" class="text-cta hover:underline">Put the calendars in order</a></td></tr><tr><td><strong class="text-text">Archive</strong> / <strong class="text-text">Bring back</strong></td><td>Space admins: see below. Not for the space's first calendar</td></tr><tr><td><strong class="text-text">Delete</strong></td><td>Space admins: see below. Not for the space's first calendar</td></tr></tbody></table></div>
+      <h2 id="put-the-calendars-in-order" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Put the calendars in order</h2>
+      <p class="text-muted mb-4">The space's calendars are listed in the same order for everyone. Space admins change it with <strong class="text-text">Move up</strong> and <strong class="text-text">Move down</strong> in a calendar's menu (the top one has no <strong class="text-text">Move up</strong>, the bottom one no <strong class="text-text">Move down</strong>), or by dragging a calendar up or down the list. The new order is saved at once. The first calendar can be moved like the others; page dates always stay under <strong class="text-text">Automatic</strong>, and archived calendars under <strong class="text-text">Archived</strong>. Changing the order raises no event.</p>
+      <h2 id="archive-a-calendar" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Archive a calendar</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Archive</strong> hides a calendar and keeps its events: they no longer show in the space's calendar or in anyone's calendar, and nobody can add or change them. The calendar is listed under <strong class="text-text">Archived</strong>; <strong class="text-text">Bring back</strong> in its menu restores it. An archived calendar still counts toward the space's 20.</p>
+      <h2 id="delete-a-calendar" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Delete a calendar</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Delete</strong> asks first and names how many events go with it (<strong class="text-text">Delete it and 12 events</strong>). The events go for everyone in the space, and addresses other calendar apps use for this calendar stop. It can't be undone. If someone adds an event in the meantime, the Wiki asks again with the new count.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-calendars-delete.png" alt="Delete Team events?: its 4 events go with it, for everyone in the space, and Delete it and 4 events" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-calendars-delete.png</p>
+          <p class="text-xs text-muted max-w-md">Delete Team events?: its 4 events go with it, for everyone in the space, and Delete it and 4 events</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Delete Team events?: its 4 events go with it, for everyone in the space, and Delete it and 4 events</figcaption>
+      </figure>
+      <h2 id="page-dates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Page dates</h2>
+      <p class="text-muted mb-4">Each space's scheduled publishes, reviews due and review-by dates are its <strong class="text-text">Page dates</strong>, under <strong class="text-text">Automatic</strong>. They have no settings and can't be edited; their menu has <strong class="text-text">Show in my calendar</strong> and <strong class="text-text">Favourite</strong> only. See <a href="calendar.html#what-shows" class="text-cta hover:underline">What shows</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

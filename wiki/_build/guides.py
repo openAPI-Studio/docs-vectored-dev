@@ -45,7 +45,7 @@ USER_GROUPS = [
                         "labels-and-feedback", "import-and-export", "mirror-spaces", "blogs", "whiteboards"]),
     ("Kee (AI)", ["kee", "kee-editor", "kee-writing-helpers", "kee-suggestions", "kee-images", "kee-summaries", "ask-kee", "kee-studio", "connect-ai-apps", "kee-scheduled-help", "kee-space-digest", "kee-import-cleanup", "kee-tools"]),
     ("Q&A", ["qna"]),
-    ("Calendar & analytics", ["calendar", "analytics"]),
+    ("Calendar & analytics", ["calendar", "space-calendars", "calendar-events", "my-calendar", "calendar-blocks", "analytics"]),
     ("Mobile", ["mobile"]),
     ("Integrations & what's new", ["events", "oauth-applications", "changelog"]),
 ]

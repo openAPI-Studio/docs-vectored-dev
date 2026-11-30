@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-269 screenshots. Save each one into `wiki/assets/` using the
+285 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -267,14 +267,58 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `qna-question.png`
       A question with its votes, an accepted answer and comments
 
-## Calendar
+## Calendars
 
 - [ ] `calendar-month.png`
-      The calendar's month view with events, leave and a scheduled publish, and the selected day beside it
+      My calendar, month view: the calendar list on the left with Find a calendar, Favourites, a group per space and Page dates in my spaces; multi-day events as bars across the days
+- [ ] `calendar-week.png`
+      My calendar, week view: hours down the side, the All day row with a two-day bar, timed events side by side and the line at the current time
+- [ ] `kee-calendar-proposal.png`
+      Ask Kee beside a space's calendars: the events before the change freeze, and a Proposed event card for the Gateway 2.0 release with Apply, Ask for changes and Discard
+
+## Calendars of a space
+
+- [ ] `space-calendars-month.png`
+      A space's Calendars: the calendar list in the space's sidebar with three calendars, Page dates under Automatic and New calendar, and the month view with each calendar's colour
+- [ ] `space-calendars-new-calendar.png`
+      New calendar: name, the eight colours, the icons, what it is for, who can add events, Add it to members' calendars, and 3 of 20 calendars in this space
+- [ ] `space-calendars-menu.png`
+      A calendar's menu as a space admin sees it: Show in my calendar, Favourite, Use in another calendar app with Make an address, and Calendar settings, Move up, Move down, Archive and Delete
+- [ ] `space-calendars-delete.png`
+      Delete Team events?: its 4 events go with it, for everyone in the space, and Delete it and 4 events
+
+## Events
+
+- [ ] `calendar-events-quick-add.png`
+      Quick add on a day: the title, the calendar, All day or At a time, the repeat, More options and Save
 - [ ] `calendar-new-event.png`
-      The New event dialog: space, kind, dates and a weekly repeat
+      New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Mon, Wed and Fri that never ends, and the description
+- [ ] `calendar-events-range-menu.png`
+      Three days selected in the month view with the right-click menu: New event on these days, New event in, Add time off, the events on these days, and Move these events to other days…, Move to another calendar and Delete these events…
+- [ ] `calendar-events-shift.png`
+      Move 2 events: Move December 8 to, with a date picked, 7 days later, and Move
+- [ ] `calendar-events-details.png`
+      An event's details beside it: the title and time, the repeat, the description, the calendar and space, Added by and when, Download .ics, and Edit, Duplicate, Move to and Delete
+- [ ] `calendar-events-repeat.png`
+      The full form with a monthly repeat: Monthly, every 1 month, On the 2nd Wednesday, and After a number of times, 10
+- [ ] `calendar-events-scope.png`
+      Delete this repeating event?: Only Wed, Dec 9, This one and all later ones, Every one, and Delete
+
+## My calendar
+
+- [ ] `my-calendar-find.png`
+      Find a calendar: a search for "release", the filters All, In my calendar and Favourites, and results with a star and In my calendar or Add to my calendar
 - [ ] `calendar-subscribe.png`
-      The Subscribe dialog, before an address is made
+      Use in another calendar app: What the address shows with My whole calendar picked, Make an address, and Your addresses (2 of 20) with when each was made, whether it was read, and Stop
+
+## Calendars on a page
+
+- [ ] `calendar-block-page.png`
+      A published page with a Calendar block: the month of December 2026 with the Releases and Team events calendars, Add to my calendar and Open calendar, and a narrow upcoming list further down
+- [ ] `calendar-block-options.png`
+      The Calendar dialog: the Releases and Team events calendars chosen, Show as Month, Week or Upcoming list, Starts at Today, the switches for readers adding events, page dates and weekends, and the Preview
+- [ ] `calendar-block-list.png`
+      An upcoming list in the editor: Coming up, with each event's day, title, time and calendar, and the + to add an event
 
 ## Analytics
 
@@ -294,7 +338,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `mobile-editor.png`
       The editor on a phone, with the toolbar above the page
 - [ ] `mobile-calendar.png`
-      The calendar's month view on a phone, with a day selected
+      My calendar on a phone: the calendars as chips, the month with dots, and the selected day's events listed below
 - [ ] `mobile-whiteboard.png`
       A whiteboard on a phone: the seven tools at the bottom and the zoom bar
 - [ ] `phone-gallery.png`
@@ -545,7 +589,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Calendar feeds
 
 - [ ] `calendar-feeds-subscribe.png`
-      Calendar → Subscribe: making a calendar address for a calendar app
+      Use in another calendar app: making an address for one calendar or the whole calendar, and the list of a person's addresses
 
 ## Imports from Confluence
 
