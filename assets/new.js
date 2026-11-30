@@ -293,6 +293,7 @@ window.VC_NEW = {
   "wiki/admin/template-library.html": "2026-11-19",
   "wiki/admin/upgrades.html": "2026-11-19",
   "wiki/admin/users-and-directories.html": "2026-11-19",
+  "wiki/docs/access-requests.html": "2026-11-30",
   "wiki/docs/alerts.html": "2026-11-19",
   "wiki/docs/analytics.html": "2026-11-19",
   "wiki/docs/api-tokens.html": "2026-11-19",
@@ -751,6 +752,7 @@ window.VC_NEW = {
    "text-colour-and-highlight": "2026-11-21"
   },
   "wiki/docs/events.html": {
+   "access-requests": "2026-11-30",
    "agents-and-outside-ai-apps": "2026-11-24",
    "kee": "2026-11-22"
   },
