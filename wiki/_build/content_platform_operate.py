@@ -17,7 +17,7 @@ _WIKI_EVENTS = [
         ['`space.archive`', 'before, after', 'yes · policies', 'A wiki space is archived: read-only for everyone until restored. Policies can, for example, keep certain spaces from being archived.'],
         ['`space.label.update`', 'before, after', 'yes · policies', "A wiki space's labels change (the same labels pages carry), with the labels added and removed."],
         ['`space.restore`', 'before, after', 'yes · policies', 'An archived wiki space is restored: its pages can be written again.'],
-        ['`space.update`', 'before, after', 'yes · policies', "A wiki space's name, description, visibility, icon, cover, overview layout, category or status change (archiving and restoring also raise `space.archive` and `space.restore`)."],
+        ['`space.update`', 'before, after', 'yes · policies', "A wiki space's name, description, visibility, icon, cover, overview layout, category, status or whether people may ask for access (`allow_access_requests`) change (archiving and restoring also raise `space.archive` and `space.restore`)."],
         ['`space.ai_help.update`', 'before, after', 'yes · policies', "A space's switches for Kee's scheduled help change: whether the stale page finder reads the space's pages on its schedule, whether its pages may be suggested for new questions, and whether Kee makes its weekly digest (`space_digest`)."],
         ['`space.ai_digest.create`', 'after', 'no', "Kee made the weekly digest of a space: the space, the week and how many pages it is about. It carries no page text; a subscriber reads the digest through the API as a person."],
         ['`space.ai_finding.update`', 'after', 'no', "A finding of the stale page finder about a page of a space (a page that looks out of date) is dismissed, marked done or opened again."],
@@ -25,6 +25,10 @@ _WIKI_EVENTS = [
         ['`space_categories.update`', 'before, after', 'yes', 'The list of space categories (which group the space list) is saved. Removing a category leaves its spaces in none.'],
         ['`space_featured.update`', 'before, after', 'yes · policies', "The pages a space's overview shows as Featured cards are saved, in order."],
         ['`cover_images.change`', 'before, after', 'yes', 'Brand cover images or the cover settings change (an image added, renamed, retired, reordered or deleted, or what people may use for covers).'],
+    ]),
+    ('Access requests', [
+        ['`wiki.access_request.create`', 'after', 'no', "Someone asks for access to a wiki space or page they can't open (level view) or edit (level edit). parts are who is asked: the space's admins (kind space) and the Can edit people of each page lock in the way (kind lock). Not raised for a request that names nothing the person could be given."],
+        ['`wiki.access_request.decide`', 'before, after', 'yes · policies', "Someone answers one part of an access request: approved (the space role or lock level given; the role change itself is access.grant, the lock change page.lock.update) or denied, with the request's status after it (granted once every part is approved). Also raised, after only, with outcome lock_removed when a lock a request waited on is removed and nothing else is left to answer (the request is granted). Policies can refuse an answer."],
     ]),
     ('Mirror spaces', [
         ['`mirror.convert`', 'before, after', 'yes · policies', 'A mirror space is converted into a normal space: its mirrors are removed and its pages can be edited in the wiki.'],

@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-285 screenshots. Save each one into `wiki/assets/` using the
+291 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -90,6 +90,21 @@ realistic but fictional names and figures rather than real people's data.
       A page under a lock: the Locked by badge, and lock marks in the page tree
 - [ ] `page-locks-settings.png`
       Space settings → Locked pages: the locks with who locked each page and Unlock
+
+## Access requests
+
+- [ ] `access-requests-request.png`
+      You don't have access to this page: View or View and edit, a message, and Request access
+- [ ] `access-requests-sent.png`
+      Request sent: when you asked, the message, and Change message and Withdraw request
+- [ ] `access-requests-ask-to-edit.png`
+      Ask to edit: what editing needs, who is asked, a message and Send request
+- [ ] `access-requests-review.png`
+      Access request: who asked and why, the page, Can view or Can edit, who else can answer, Deny and Approve
+- [ ] `access-requests-settings.png`
+      Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve
+- [ ] `access-requests-notification.png`
+      The requester's notifications: Access request denied with the reason and Ask again, and Access granted with Open
 
 ## The editor
 

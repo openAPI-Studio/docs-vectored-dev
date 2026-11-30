@@ -613,7 +613,7 @@ admin:
             H("What each tier turns on"),
             P("Every Wiki feature works on every tier except page analytics and mirror spaces, which need **Pro**, and whiteboards, which need **Enterprise**. Plugin blocks need plugins, which need Pro:"),
             TABLE(["Wiki feature", "Tier"], [
-                ["Spaces, pages and the editor with its built-in blocks, drafts, versions, reviews, page restrictions, copies and templates", "Standard"],
+                ["Spaces, pages and the editor with its built-in blocks, drafts, versions, reviews, page restrictions, [access requests](access-requests.html), copies and templates", "Standard"],
                 ["Editing together, comments, attachments and videos, labels and page feedback", "Standard"],
                 ["Q&A, space calendars (several per space, My calendar, the calendar finder) and addresses for calendar apps", "Standard"],
                 ["Imports (Confluence, Markdown) and exports (Word, PDF)", "Standard"],
