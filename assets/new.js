@@ -299,6 +299,8 @@ window.VC_NEW = {
   "wiki/docs/ask-kee.html": "2026-11-22",
   "wiki/docs/attachments-and-media.html": "2026-11-19",
   "wiki/docs/blogs.html": "2026-11-19",
+  "wiki/docs/calendar-blocks.html": "2026-11-30",
+  "wiki/docs/calendar-events.html": "2026-11-30",
   "wiki/docs/calendar.html": "2026-11-19",
   "wiki/docs/changelog.html": "2026-11-19",
   "wiki/docs/comments.html": "2026-11-19",
@@ -330,6 +332,7 @@ window.VC_NEW = {
   "wiki/docs/macros.html": "2026-11-19",
   "wiki/docs/mirror-spaces.html": "2026-11-19",
   "wiki/docs/mobile.html": "2026-11-19",
+  "wiki/docs/my-calendar.html": "2026-11-30",
   "wiki/docs/oauth-applications.html": "2026-11-19",
   "wiki/docs/page-history-and-versions.html": "2026-11-19",
   "wiki/docs/page-locks.html": "2026-11-20",
@@ -339,6 +342,7 @@ window.VC_NEW = {
   "wiki/docs/reviews.html": "2026-11-19",
   "wiki/docs/search.html": "2026-11-19",
   "wiki/docs/slides.html": "2026-11-22",
+  "wiki/docs/space-calendars.html": "2026-11-30",
   "wiki/docs/spaces.html": "2026-11-19",
   "wiki/docs/tasks.html": "2026-11-21",
   "wiki/docs/whiteboards.html": "2026-11-19",
@@ -694,6 +698,9 @@ window.VC_NEW = {
   "wiki/admin/access-overview.html": {
    "kee": "2026-11-22"
   },
+  "wiki/admin/calendar-feeds.html": {
+   "upgrading-to-named-calendars": "2026-11-30"
+  },
   "wiki/admin/confluence-import.html": {
    "how-confluence-macros-are-imported": "2026-11-21"
   },
@@ -728,6 +735,14 @@ window.VC_NEW = {
   "wiki/docs/blogs.html": {
    "blog-posts-on-a-page": "2026-11-21"
   },
+  "wiki/docs/calendar.html": {
+   "events-audit-and-api": "2026-11-30",
+   "kee-and-outside-ai-apps": "2026-11-30",
+   "licence": "2026-11-30",
+   "limits": "2026-11-30",
+   "views": "2026-11-30",
+   "who-can-do-what": "2026-11-30"
+  },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
    "dates": "2026-11-21",
@@ -747,6 +762,9 @@ window.VC_NEW = {
   },
   "wiki/docs/kee-editor.html": {
    "write-with-an-agent": "2026-11-24"
+  },
+  "wiki/docs/kee-space-digest.html": {
+   "coming-up-this-week": "2026-11-30"
   },
   "wiki/docs/kee-tools.html": {
    "classes-who-does-what": "2026-11-24",
