@@ -71,6 +71,8 @@ USER_A = [
             P("Pages that installed [plugins](plugins.html) add are listed under **Plugins** in the sidebar. The button at the top left folds the sidebar. On a phone the sidebar opens from the menu button instead."),
 
             H("The header"),
+            P("On the left of the header are the Wiki's logo and name (as your administrator set them in **Appearance**). The search box, **Search the wiki**, sits in the middle, and the buttons on the right: **Create** and **Ask Kee**, then help, alerts and your profile. On a phone the search box is a magnifier button."),
+            SHOT("home-and-navigation-header.png", "The header: the Wiki's name, Search the wiki in the middle, then Create, Ask Kee, help, alerts and the profile"),
             UL([
                 "**Search** finds spaces, pages, labels and questions. **/** or **Ctrl+K** opens it from anywhere. See [Search](search.html).",
                 "**Create** starts something new: a **Space** (if you may create spaces) or a **Question** (if you may ask). Each item shows only with its permission.",

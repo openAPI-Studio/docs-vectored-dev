@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-291 screenshots. Save each one into `wiki/assets/` using the
+293 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -17,6 +17,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `home-and-navigation-shell.png`
       A space's overview with the sidebar on the left and the header at the top
+- [ ] `home-and-navigation-header.png`
+      The header: the Wiki's name, Search the wiki in the middle, then Create, Ask Kee, help, alerts and the profile
 - [ ] `home-and-navigation-create.png`
       The Create menu: a new space or a new question
 
@@ -473,7 +475,9 @@ realistic but fictional names and figures rather than real people's data.
 ## Ask Kee
 
 - [ ] `kee-ask-answer.png`
-      The Ask Kee panel: a question, the steps Kee took, an answer with a numbered source, and the question box with the model, where to look and requests left today
+      The Ask Kee panel pinned beside a page: a question, the steps Kee took opened under one line, an answer with numbered sources, and the question box with the agent, where to look, the model and requests left today
+- [ ] `kee-ask-empty.png`
+      A new conversation in Ask Kee: three suggested questions above the question box
 - [ ] `kee-ask-pinned.png`
       The Ask Kee panel pinned beside a page: the page text reflowed to its left, the pin selected at the top of the panel
 - [ ] `kee-ask-proposal.png`
