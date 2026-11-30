@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access requests — Wiki Docs</title>
+  <meta name="description" content="Ask for access to a space or page you can't open, ask to edit one you can only read, and answer requests as a space admin or a lock's editor">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      <h1 class="vc-h1">Access requests</h1>
+      <p class="vc-lede">Ask for access to a space or page you can't open, ask to edit one you can only read, and answer requests as a space admin or a lock's editor</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">When you open a link to a space or a page you can't see, the Wiki lets you ask for access instead of stopping you. When you can read a page but not change it, <strong class="text-text">Ask to edit</strong> does the same for editing. The people who can give what you need are told, in the Wiki and by email, and the first of them to answer decides.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>What stands in the way</th><th>Who answers</th><th>What approving gives</th></tr></thead><tbody><tr><td>You can't read the space, or your role doesn't let you edit its pages</td><td>The space's admins</td><td>A role in the space (Viewer to read, Editor to edit; the admin may pick another)</td></tr><tr><td>A <a href="page-locks.html" class="text-cta hover:underline">page lock</a> keeps the page to some people</td><td>The people on the lock as <strong class="text-text">Can edit</strong> who can still edit the space</td><td>A place on the lock as <strong class="text-text">Can view</strong> or <strong class="text-text">Can edit</strong></td></tr><tr><td>Both</td><td>Both, each for their own part</td><td>The page opens once every part is approved</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Approving never lowers what someone has: if the person already has a higher role or level, it stays. Access requests are part of every licence (Standard) and need you to be signed in: visitors who aren't signed in see the usual page.</p>
+      <h2 id="ask-for-access-to-a-page-or-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Ask for access to a page or a space</h2>
+      <p class="text-muted mb-4">A link to a page or space you can't open shows <strong class="text-text">You don't have access to this page</strong> (or <strong class="text-text">this space</strong>). The Wiki shows the same screen whether the page is restricted, has been deleted or never existed, so the screen itself tells nobody what is there.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/access-requests-request.png" alt="You don&#x27;t have access to this page: View or View and edit, a message, and Request access" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">access-requests-request.png</p>
+          <p class="text-xs text-muted max-w-md">You don't have access to this page: View or View and edit, a message, and Request access</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">You don't have access to this page: View or View and edit, a message, and Request access</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the link to the page or space.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">What do you need?</strong>, pick <strong class="text-text">View</strong> to read the page and the pages under it, or <strong class="text-text">View and edit</strong> to change it too. For a whole space the choices are <strong class="text-text">Read</strong> (see the space and read its pages) and <strong class="text-text">Read and edit</strong> (also write and change pages).</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Message</strong>, say why you need it, if you like (up to 500 characters). The people who answer see it.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Request access</strong>.</span></li></ol>
+      <p class="text-muted mb-4">The screen then shows <strong class="text-text">Request sent</strong>, with when you asked and your message. It stays that way each time you come back to the link, until someone answers.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/access-requests-sent.png" alt="Request sent: when you asked, the message, and Change message and Withdraw request" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">access-requests-sent.png</p>
+          <p class="text-xs text-muted max-w-md">Request sent: when you asked, the message, and Change message and Withdraw request</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Request sent: when you asked, the message, and Change message and Withdraw request</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Change message</strong> updates the message the approvers see. Asking again at the other level (view instead of edit, or the other way round) replaces your request with a new one.</li><li><strong class="text-text">Withdraw request</strong> takes it back. Nobody is told.</li><li>When someone answers, you get a notification and an email (see below), and the link opens the page.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">If the page doesn't exist, or nobody could give it to you, the request looks sent all the same, and nobody is told. It closes by itself after 30 days.</p></div>
+      <h2 id="ask-to-edit" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Ask to edit</h2>
+      <p class="text-muted mb-4">On a page you can read but not edit, the <strong class="text-text">Edit</strong> button in the bar at the top is <strong class="text-text">Ask to edit</strong>. It opens a short form that says what editing needs and who is asked:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Editor role in</strong> the space, when your role there only lets you read. The space's admins are asked; it says your role today.</li><li><strong class="text-text">Can edit on the page's lock</strong>, when the page is locked. It names the people on the lock who are asked (up to five, then how many more).</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/access-requests-ask-to-edit.png" alt="Ask to edit: what editing needs, who is asked, a message and Send request" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">access-requests-ask-to-edit.png</p>
+          <p class="text-xs text-muted max-w-md">Ask to edit: what editing needs, who is asked, a message and Send request</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Ask to edit: what editing needs, who is asked, a message and Send request</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the page and select <strong class="text-text">Ask to edit</strong> in the bar at the top.</span></li><li class="pl-2"><span class="text-text font-medium">Check what is needed and who is asked, and add a message if you like.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Send request</strong>. The button then says <strong class="text-text">Edit access requested</strong>; open it to see when you asked or to withdraw the request.</span></li></ol>
+      <p class="text-muted mb-4">Blog posts are changed by their authors, so you can ask to read a post but not to edit it. Pages of <a href="mirror-spaces.html" class="text-cta hover:underline">mirror spaces</a> and of archived spaces can't be edited in the Wiki, so there is no edit request for them either.</p>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Limits</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Limit</th><th>What happens</th></tr></thead><tbody><tr><td>One open request per page or space</td><td>Asking again changes the message of the open request (or replaces it, at the other level).</td></tr><tr><td>20 new requests a day per person</td><td>The 21st within 24 hours is refused: <strong class="text-text">You've made 20 access requests today. Try again tomorrow.</strong></td></tr><tr><td>A day after a denial</td><td>You can ask for the same page or space again 24 hours after your request for it was denied. Until then the screen says how many hours are left.</td></tr><tr><td>30 days without an answer</td><td>The request closes by itself. You can ask again.</td></tr><tr><td>90 days after an answer</td><td>Answered, withdrawn and closed requests are deleted.</td></tr></tbody></table></div>
+      <h2 id="who-is-asked" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who is asked</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">The space's admins</strong>, for a role in the space: everyone with the space's Admin role, directly or through a group. If the space has no admin, the Wiki's super admins are asked.</li><li><strong class="text-text">The people on the lock as Can edit</strong>, for a locked page: people and members of groups on the lock who can still edit pages in the space and aren't kept out by another lock above it. If nobody on the lock qualifies, super admins are asked instead.</li><li>When both stand in the way, both are asked, each for their part. Each sees only their own part.</li><li>You are never asked about your own request.</li></ul>
+      <p class="text-muted mb-4">A locked page's title goes only to people the lock lets see the page. Space admins and super admins who answer for a locked page see <strong class="text-text">a restricted page</strong> instead of its title, in the notification, the email and the request.</p>
+      <h2 id="answer-a-request" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Answer a request</h2>
+      <p class="text-muted mb-4">The notification <strong class="text-text">Access request</strong> has <strong class="text-text">Review</strong>, which opens the request; the email links to the same screen (it has no approve button of its own). The request shows who asked and when, their message, what they asked for, and the part you answer:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>For a role in the space: <strong class="text-text">Give … a role in …</strong>, with the role they have today and a role to give. The role they asked for is picked; you can choose another.</li><li>For a lock: <strong class="text-text">Add … to the lock as</strong> <strong class="text-text">Can view</strong> or <strong class="text-text">Can edit</strong>, with what the lock covers.</li><li><strong class="text-text">Also needs</strong> names the other parts, if any: the page opens once every part is approved.</li><li>Under it, who else can answer. <strong class="text-text">The first answer counts</strong>: once someone answers, the others see the answer instead of the buttons.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/access-requests-review.png" alt="Access request: who asked and why, the page, Can view or Can edit, who else can answer, Deny and Approve" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">access-requests-review.png</p>
+          <p class="text-xs text-muted max-w-md">Access request: who asked and why, the page, Can view or Can edit, who else can answer, Deny and Approve</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Access request: who asked and why, the page, Can view or Can edit, who else can answer, Deny and Approve</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the notification and select <strong class="text-text">Review</strong>, or follow the link in the email.</span></li><li class="pl-2"><span class="text-text font-medium">Check who asked, their message and what they asked for. Pick the role or the lock level to give.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Approve</strong>. Or select <strong class="text-text">Deny…</strong>, add a reason if you like (the person sees it), and confirm.</span></li></ol>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Approving changes the role or the lock as if you had done it yourself in <strong class="text-text">Members</strong> or the lock's dialog, with the same audit log entries and events.</li><li>If the person already has what you are giving (someone else gave it, or they joined a group), approving changes nothing.</li><li>Denying one part closes the whole request: the other parts are closed too, and the person is told.</li></ul>
+      <h2 id="the-access-requests-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. The Access requests tab</h2>
+      <p class="text-muted mb-4">Space admins also find the open requests for their space in <strong class="text-text">Space settings → Access requests</strong>; the tab shows how many are waiting. Each row says who asked and when, whether they want to join the space or to edit its pages, the role they have today, their message, and the link they came from (<strong class="text-text">a restricted page</strong> for a locked one), with a role to give, <strong class="text-text">Deny</strong> and <strong class="text-text">Approve</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/access-requests-settings.png" alt="Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">access-requests-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Space settings</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Open the <strong class="text-text">Access requests</strong> tab.</span></li><li class="pl-2"><span class="text-text font-medium">Pick the role to give beside the request and select <strong class="text-text">Approve</strong>. Or select <strong class="text-text">Deny</strong> and add a reason if you like.</span></li></ol>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The tab lists only the requests for a role in the space. A request that only waits on a page lock goes to the people on that lock, not here.</li><li>The tab is there for people who manage the space's members (its admins).</li></ul>
+      <h2 id="let-people-ask-for-access" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Let people ask for access</h2>
+      <p class="text-muted mb-4">The switch <strong class="text-text">Let people ask for access</strong> at the top of the tab is on in every space unless an admin turns it off. Turning it on or off needs the right to change the space's settings.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Space settings</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Open the <strong class="text-text">Access requests</strong> tab.</span></li><li class="pl-2"><span class="text-text font-medium">Turn <strong class="text-text">Let people ask for access</strong> on or off. It applies at once.</span></li></ol>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Off, people who can read the space (an internal space, for example) see <strong class="text-text">This space doesn't take access requests</strong> instead of the form, on its locked pages and in <strong class="text-text">Ask to edit</strong>.</li><li>Off, people who can't read the space still see the request form, so that it doesn't show the space exists; nobody is told and nothing can be given.</li><li>Requests already open stay open and can still be answered.</li></ul>
+      <h2 id="notifications-and-emails" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Notifications and emails</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>When</th><th>Who</th><th>What they get</th></tr></thead><tbody><tr><td>Someone asks</td><td>Everyone who can answer a part</td><td>A notification <strong class="text-text">Access request</strong> with <strong class="text-text">Review</strong> (and <strong class="text-text">Open the page</strong> for those who may see it), and an email to the first 50 people for each part</td></tr><tr><td>Every part is approved</td><td>The person who asked</td><td><strong class="text-text">Access granted</strong>: who gave them access, with <strong class="text-text">Open</strong></td></tr><tr><td>A part is denied</td><td>The person who asked</td><td><strong class="text-text">Access request denied</strong>, with the reason if one was given and <strong class="text-text">Ask again</strong>. It doesn't say who denied it</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/access-requests-notification.png" alt="The requester&#x27;s notifications: Access request denied with the reason and Ask again, and Access granted with Open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">access-requests-notification.png</p>
+          <p class="text-xs text-muted max-w-md">The requester's notifications: Access request denied with the reason and Ask again, and Access granted with Open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The requester's notifications: Access request denied with the reason and Ask again, and Access granted with Open</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Emails need email set up for the Wiki (see <a href="../admin/email.html" class="text-cta hover:underline">Email</a>). Without it, everyone gets the notifications only.</li><li>In the notifications page they are under the categories <strong class="text-text">Access requests to answer</strong> and <strong class="text-text">Answers to your access requests</strong>.</li><li>Nothing is sent when a request is withdrawn or closes after 30 days.</li></ul>
+      <h2 id="when-a-lock-is-removed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. When a lock is removed</h2>
+      <p class="text-muted mb-4">Removing a page's lock settles the requests that waited on it: a request that waited only on that lock is granted, and the person is told; one that still needs a role in the space stays open for the space's admins.</p>
+      <h2 id="events-audit-and-api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Events, audit and API</h2>
+      <p class="text-muted mb-4">Asking raises <span class="font-mono text-sm break-words">wiki.access_request.create</span> and each answer <span class="font-mono text-sm break-words">wiki.access_request.decide</span>, with what was given and the request's status after it. <a href="../admin/policies.html" class="text-cta hover:underline">Policies</a> can refuse an answer before it is applied, and <a href="../admin/automation.html" class="text-cta hover:underline">automation</a> can react to both. The role or lock change an approval makes raises its own <span class="font-mono text-sm break-words">access.grant</span> or <span class="font-mono text-sm break-words">page.lock.update</span>, as when done by hand. A request for something that doesn't exist raises nothing. Answers are in the <a href="../admin/logging-and-audit.html" class="text-cta hover:underline">audit log</a> (<span class="font-mono text-sm break-words">wiki_access_requests:approve</span>, <span class="font-mono text-sm break-words">wiki_access_requests:deny</span>), and turning the switch on or off is part of <span class="font-mono text-sm break-words">space.update</span>.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Path</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td>POST</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests</span></td><td>Signed in</td><td>Ask (<span class="font-mono text-sm break-words">space</span>, optional <span class="font-mono text-sm break-words">page</span>, <span class="font-mono text-sm break-words">level</span> <span class="font-mono text-sm break-words">view</span> or <span class="font-mono text-sm break-words">edit</span>, <span class="font-mono text-sm break-words">message</span>); answers <span class="font-mono text-sm break-words">sent</span>, or <span class="font-mono text-sm break-words">granted</span> when you already have it</td></tr><tr><td>GET</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests/mine</span></td><td>Signed in</td><td>Your open request for a space and page (<span class="font-mono text-sm break-words">space</span>, <span class="font-mono text-sm break-words">page</span>)</td></tr><tr><td>PATCH</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests/{id}</span></td><td>The person who asked</td><td>Change the message</td></tr><tr><td>DELETE</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests/{id}</span></td><td>The person who asked</td><td>Withdraw the request</td></tr><tr><td>GET</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests/{id}</span></td><td>Answers a part</td><td>The request, with the parts you answer</td></tr><tr><td>POST</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests/{id}/parts/{part}/approve</span></td><td>Answers the part</td><td>Approve, with <span class="font-mono text-sm break-words">role</span> (a space part) or <span class="font-mono text-sm break-words">level</span> (a lock part)</td></tr><tr><td>POST</td><td><span class="font-mono text-sm break-words">/api/wiki/access-requests/{id}/parts/{part}/deny</span></td><td>Answers the part</td><td>Deny, with an optional <span class="font-mono text-sm break-words">reason</span></td></tr><tr><td>GET</td><td><span class="font-mono text-sm break-words">/api/wiki/spaces/{key}/access-requests</span></td><td><span class="font-mono text-sm break-words">wiki_spaces:members:write</span> (space admins)</td><td>The space's open requests for a role, newest first</td></tr><tr><td>GET</td><td><span class="font-mono text-sm break-words">/api/wiki/spaces/{key}/pages/{id}/edit-access</span></td><td>Read the page</td><td>What an edit request for the page would need and who is asked</td></tr><tr><td>PATCH</td><td><span class="font-mono text-sm break-words">/api/spaces/{key}</span></td><td><span class="font-mono text-sm break-words">wiki_spaces:settings:write</span></td><td>Also sets <span class="font-mono text-sm break-words">allowAccessRequests</span></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">An <a href="api-tokens.html" class="text-cta hover:underline">API token</a> answers only with the permissions it carries: it needs <span class="font-mono text-sm break-words">wiki_spaces:members:write</span> for a space part and <span class="font-mono text-sm break-words">wiki_spaces:pages:write</span> for a lock part. Access requests aren't offered to Kee or to outside AI apps.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">During an upgrade, upgrade every server before people start asking: a server still on the previous release shows the old "not found" screen.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

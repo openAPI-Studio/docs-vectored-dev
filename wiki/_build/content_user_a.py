@@ -366,6 +366,7 @@ USER_A = [
             H("Other tabs"),
             UL([
                 "**Locked pages**: the space's page locks, with who locked each page and **Unlock**, for the space's admins. See [Page locks](page-locks.html#locked-pages-in-space-settings).",
+                "**Access requests**: people asking to join the space or to edit its pages, with **Approve** and **Deny**, and the switch **Let people ask for access**, for the space's admins. See [Access requests](access-requests.html#the-access-requests-tab).",
                 "**Trash**: pages deleted in the space, for people who can edit pages. See [Pages and the page tree](pages-and-the-page-tree.html#deleting-and-the-trash).",
                 "**Import**: bring in a Confluence space export or Markdown files (space admins, when imports are allowed). See [Import and export](import-and-export.html).",
                 "**Analytics**: how the space's pages are read, when your licence includes analytics. See [Analytics](analytics.html).",
@@ -529,7 +530,7 @@ USER_A = [
               "Choose the badge to see what the lock does and whether you can edit; on the page that carries the lock it also lists who is on it. In the page tree, a lock icon marks the page that carries a lock."),
             SHOT("page-locks-badge.png", "A page under a lock: the Locked by badge, and lock marks in the page tree"),
             P("For someone not on an **Only these people can see it** lock, the pages aren't there at all: not in the page tree, search, labels, the calendar, analytics, alerts, page tree and recently updated blocks, includes, templates or exports. "
-              "A link to one answers that the page doesn't exist."),
+              "A link to one shows **You don't have access to this page**, as for a page that doesn't exist, where a signed-in person can ask for access: the people on the lock as **Can edit** answer. See [Access requests](access-requests.html)."),
 
             H("Locks inside locks"),
             P("A page under a locked page can have a lock of its own. Then a person needs both: they see the inner pages only if they see the outer ones and the inner lock lets them, and edit them only if they are **Can edit** on both. "
@@ -569,6 +570,160 @@ USER_A = [
                 ["POST", "`/api/spaces/{key}/locks/{lock}/unlock`", "`wiki_spaces:locks:manage` (space admins)", "Remove a lock from the space's settings, with a `note`"],
             ]),
             NOTE("During an upgrade from a release without page locks, servers still on the previous release don't know about locks. Upgrade every server before locking pages."),
+        ])),
+
+    # ------------------------------------------------------------------
+    ("access-requests", dict(
+        label="Access requests", title="Access requests", icon="send",
+        desc="Ask for access to a space or page you can't open, ask to edit one you can only read, and answer requests as a space admin or a lock's editor",
+        keywords=["access request", "request access", "ask for access", "ask to edit", "no access", "you don't have access", "restricted page", "private space",
+                  "join space", "approve", "deny", "withdraw", "permission", "let people ask for access", "access requests tab", "lock", "can view", "can edit"],
+        blocks=[
+            H("Overview"),
+            P("When you open a link to a space or a page you can't see, the Wiki lets you ask for access instead of stopping you. "
+              "When you can read a page but not change it, **Ask to edit** does the same for editing. "
+              "The people who can give what you need are told, in the Wiki and by email, and the first of them to answer decides."),
+            TABLE(["What stands in the way", "Who answers", "What approving gives"], [
+                ["You can't read the space, or your role doesn't let you edit its pages", "The space's admins", "A role in the space (Viewer to read, Editor to edit; the admin may pick another)"],
+                ["A [page lock](page-locks.html) keeps the page to some people", "The people on the lock as **Can edit** who can still edit the space", "A place on the lock as **Can view** or **Can edit**"],
+                ["Both", "Both, each for their own part", "The page opens once every part is approved"],
+            ]),
+            P("Approving never lowers what someone has: if the person already has a higher role or level, it stays. "
+              "Access requests are part of every licence (Standard) and need you to be signed in: visitors who aren't signed in see the usual page."),
+
+            H("Ask for access to a page or a space"),
+            P("A link to a page or space you can't open shows **You don't have access to this page** (or **this space**). "
+              "The Wiki shows the same screen whether the page is restricted, has been deleted or never existed, so the screen itself tells nobody what is there."),
+            SHOT("access-requests-request.png", "You don't have access to this page: View or View and edit, a message, and Request access"),
+            STEPS([
+                "Open the link to the page or space.",
+                "Under **What do you need?**, pick **View** to read the page and the pages under it, or **View and edit** to change it too. For a whole space the choices are **Read** (see the space and read its pages) and **Read and edit** (also write and change pages).",
+                "Under **Message**, say why you need it, if you like (up to 500 characters). The people who answer see it.",
+                "Select **Request access**.",
+            ], howto="request-access-to-a-page", task="Ask for access to a page or a space you can't open"),
+            P("The screen then shows **Request sent**, with when you asked and your message. It stays that way each time you come back to the link, until someone answers."),
+            SHOT("access-requests-sent.png", "Request sent: when you asked, the message, and Change message and Withdraw request"),
+            UL([
+                "**Change message** updates the message the approvers see. Asking again at the other level (view instead of edit, or the other way round) replaces your request with a new one.",
+                "**Withdraw request** takes it back. Nobody is told.",
+                "When someone answers, you get a notification and an email (see below), and the link opens the page.",
+            ]),
+            NOTE("If the page doesn't exist, or nobody could give it to you, the request looks sent all the same, and nobody is told. It closes by itself after 30 days."),
+
+            H("Ask to edit"),
+            P("On a page you can read but not edit, the **Edit** button in the bar at the top is **Ask to edit**. It opens a short form that says what editing needs and who is asked:"),
+            UL([
+                "**Editor role in** the space, when your role there only lets you read. The space's admins are asked; it says your role today.",
+                "**Can edit on the page's lock**, when the page is locked. It names the people on the lock who are asked (up to five, then how many more).",
+            ]),
+            SHOT("access-requests-ask-to-edit.png", "Ask to edit: what editing needs, who is asked, a message and Send request"),
+            STEPS([
+                "Open the page and select **Ask to edit** in the bar at the top.",
+                "Check what is needed and who is asked, and add a message if you like.",
+                "Select **Send request**. The button then says **Edit access requested**; open it to see when you asked or to withdraw the request.",
+            ], howto="ask-to-edit-a-page", task="Ask for permission to edit a page you can only read"),
+            P("Blog posts are changed by their authors, so you can ask to read a post but not to edit it. Pages of [mirror spaces](mirror-spaces.html) and of archived spaces can't be edited in the Wiki, so there is no edit request for them either."),
+
+            H("Limits"),
+            TABLE(["Limit", "What happens"], [
+                ["One open request per page or space", "Asking again changes the message of the open request (or replaces it, at the other level)."],
+                ["20 new requests a day per person", "The 21st within 24 hours is refused: **You've made 20 access requests today. Try again tomorrow.**"],
+                ["A day after a denial", "You can ask for the same page or space again 24 hours after your request for it was denied. Until then the screen says how many hours are left."],
+                ["30 days without an answer", "The request closes by itself. You can ask again."],
+                ["90 days after an answer", "Answered, withdrawn and closed requests are deleted."],
+            ]),
+
+            H("Who is asked"),
+            UL([
+                "**The space's admins**, for a role in the space: everyone with the space's Admin role, directly or through a group. If the space has no admin, the Wiki's super admins are asked.",
+                "**The people on the lock as Can edit**, for a locked page: people and members of groups on the lock who can still edit pages in the space and aren't kept out by another lock above it. If nobody on the lock qualifies, super admins are asked instead.",
+                "When both stand in the way, both are asked, each for their part. Each sees only their own part.",
+                "You are never asked about your own request.",
+            ]),
+            P("A locked page's title goes only to people the lock lets see the page. Space admins and super admins who answer for a locked page see **a restricted page** instead of its title, in the notification, the email and the request."),
+
+            H("Answer a request"),
+            P("The notification **Access request** has **Review**, which opens the request; the email links to the same screen (it has no approve button of its own). The request shows who asked and when, their message, what they asked for, and the part you answer:"),
+            UL([
+                "For a role in the space: **Give … a role in …**, with the role they have today and a role to give. The role they asked for is picked; you can choose another.",
+                "For a lock: **Add … to the lock as** **Can view** or **Can edit**, with what the lock covers.",
+                "**Also needs** names the other parts, if any: the page opens once every part is approved.",
+                "Under it, who else can answer. **The first answer counts**: once someone answers, the others see the answer instead of the buttons.",
+            ]),
+            SHOT("access-requests-review.png", "Access request: who asked and why, the page, Can view or Can edit, who else can answer, Deny and Approve"),
+            STEPS([
+                "Open the notification and select **Review**, or follow the link in the email.",
+                "Check who asked, their message and what they asked for. Pick the role or the lock level to give.",
+                ("Select **Approve**. Or select **Deny…**, add a reason if you like (the person sees it), and confirm.", "access-request.approve"),
+            ], howto="answer-an-access-request", task="Approve or deny an access request from its notification or email"),
+            UL([
+                "Approving changes the role or the lock as if you had done it yourself in **Members** or the lock's dialog, with the same audit log entries and events.",
+                "If the person already has what you are giving (someone else gave it, or they joined a group), approving changes nothing.",
+                "Denying one part closes the whole request: the other parts are closed too, and the person is told.",
+            ]),
+
+            H("The Access requests tab"),
+            P("Space admins also find the open requests for their space in **Space settings → Access requests**; the tab shows how many are waiting. Each row says who asked and when, whether they want to join the space or to edit its pages, the role they have today, their message, and the link they came from (**a restricted page** for a locked one), with a role to give, **Deny** and **Approve**."),
+            SHOT("access-requests-settings.png", "Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve"),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Open the **Access requests** tab.", "space-tabs.access-requests"),
+                ("Pick the role to give beside the request and select **Approve**. Or select **Deny** and add a reason if you like.", "space-access-requests.approve"),
+            ], howto="answer-access-requests-in-space-settings", task="See and answer the open access requests of a space as a space admin"),
+            UL([
+                "The tab lists only the requests for a role in the space. A request that only waits on a page lock goes to the people on that lock, not here.",
+                "The tab is there for people who manage the space's members (its admins).",
+            ]),
+
+            H("Let people ask for access"),
+            P("The switch **Let people ask for access** at the top of the tab is on in every space unless an admin turns it off. Turning it on or off needs the right to change the space's settings."),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Open the **Access requests** tab.", "space-tabs.access-requests"),
+                "Turn **Let people ask for access** on or off. It applies at once.",
+            ], howto="turn-access-requests-on-or-off", task="Let people ask for access to a space, or stop them"),
+            UL([
+                "Off, people who can read the space (an internal space, for example) see **This space doesn't take access requests** instead of the form, on its locked pages and in **Ask to edit**.",
+                "Off, people who can't read the space still see the request form, so that it doesn't show the space exists; nobody is told and nothing can be given.",
+                "Requests already open stay open and can still be answered.",
+            ]),
+
+            H("Notifications and emails"),
+            TABLE(["When", "Who", "What they get"], [
+                ["Someone asks", "Everyone who can answer a part", "A notification **Access request** with **Review** (and **Open the page** for those who may see it), and an email to the first 50 people for each part"],
+                ["Every part is approved", "The person who asked", "**Access granted**: who gave them access, with **Open**"],
+                ["A part is denied", "The person who asked", "**Access request denied**, with the reason if one was given and **Ask again**. It doesn't say who denied it"],
+            ]),
+            SHOT("access-requests-notification.png", "The requester's notifications: Access request denied with the reason and Ask again, and Access granted with Open"),
+            UL([
+                "Emails need email set up for the Wiki (see [Email](email.html)). Without it, everyone gets the notifications only.",
+                "In the notifications page they are under the categories **Access requests to answer** and **Answers to your access requests**.",
+                "Nothing is sent when a request is withdrawn or closes after 30 days.",
+            ]),
+
+            H("When a lock is removed"),
+            P("Removing a page's lock settles the requests that waited on it: a request that waited only on that lock is granted, and the person is told; one that still needs a role in the space stays open for the space's admins."),
+
+            H("Events, audit and API"),
+            P("Asking raises `wiki.access_request.create` and each answer `wiki.access_request.decide`, with what was given and the request's status after it. "
+              "[Policies](policies.html) can refuse an answer before it is applied, and [automation](automation.html) can react to both. "
+              "The role or lock change an approval makes raises its own `access.grant` or `page.lock.update`, as when done by hand. "
+              "A request for something that doesn't exist raises nothing. "
+              "Answers are in the [audit log](logging-and-audit.html) (`wiki_access_requests:approve`, `wiki_access_requests:deny`), and turning the switch on or off is part of `space.update`."),
+            TABLE(["Method", "Path", "Permission", "What it does"], [
+                ["POST", "`/api/wiki/access-requests`", "Signed in", "Ask (`space`, optional `page`, `level` `view` or `edit`, `message`); answers `sent`, or `granted` when you already have it"],
+                ["GET", "`/api/wiki/access-requests/mine`", "Signed in", "Your open request for a space and page (`space`, `page`)"],
+                ["PATCH", "`/api/wiki/access-requests/{id}`", "The person who asked", "Change the message"],
+                ["DELETE", "`/api/wiki/access-requests/{id}`", "The person who asked", "Withdraw the request"],
+                ["GET", "`/api/wiki/access-requests/{id}`", "Answers a part", "The request, with the parts you answer"],
+                ["POST", "`/api/wiki/access-requests/{id}/parts/{part}/approve`", "Answers the part", "Approve, with `role` (a space part) or `level` (a lock part)"],
+                ["POST", "`/api/wiki/access-requests/{id}/parts/{part}/deny`", "Answers the part", "Deny, with an optional `reason`"],
+                ["GET", "`/api/wiki/spaces/{key}/access-requests`", "`wiki_spaces:members:write` (space admins)", "The space's open requests for a role, newest first"],
+                ["GET", "`/api/wiki/spaces/{key}/pages/{id}/edit-access`", "Read the page", "What an edit request for the page would need and who is asked"],
+                ["PATCH", "`/api/spaces/{key}`", "`wiki_spaces:settings:write`", "Also sets `allowAccessRequests`"],
+            ]),
+            P("An [API token](api-tokens.html) answers only with the permissions it carries: it needs `wiki_spaces:members:write` for a space part and `wiki_spaces:pages:write` for a lock part. Access requests aren't offered to Kee or to outside AI apps."),
+            NOTE("During an upgrade, upgrade every server before people start asking: a server still on the previous release shows the old \"not found\" screen."),
         ])),
 
     ("editor", dict(
