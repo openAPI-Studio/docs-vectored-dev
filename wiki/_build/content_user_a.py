@@ -702,7 +702,8 @@ USER_A = [
             ]),
 
             H("When a lock is removed"),
-            P("Removing a page's lock settles the requests that waited on it: a request that waited only on that lock is granted, and the person is told; one that still needs a role in the space stays open for the space's admins."),
+            P("Removing a page's lock settles the requests that waited on it: a request that waited only on that lock is granted, and the person is told; one that still needs a role in the space stays open for the space's admins. "
+              "When a locked page is deleted for good, its lock goes with it: within a day, a request that waited only on that lock is granted if the page it asked for is still there (the person is told they can open it now), and closed otherwise."),
 
             H("Events, audit and API"),
             P("Asking raises `wiki.access_request.create` and each answer `wiki.access_request.decide`, with what was given and the request's status after it. "
