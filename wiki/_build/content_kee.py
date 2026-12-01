@@ -22,7 +22,7 @@ KEE_USER = [
             P("Kee is the Wiki's AI. It helps you write in the editor, sums up long pages, and answers questions from the pages you can read, with links to where it found each answer. Kee runs on your organisation's own account with a model provider, set up by an administrator."),
             H("What Kee does"),
             TABLE(["Feature", "Where", "Docs"], [
-                ["**Writing help in the editor**", "A section's menu, a text selection, and **Write the page with Kee** on an empty page: rewrite, shorten, lengthen, fix spelling and grammar, change the tone, translate, write a new section or a first draft", "[Writing with Kee](kee-editor.html)"],
+                ["**Writing help in the editor**", "A section's menu, a text selection, **Ask Kee** under a comment, and **Write the page with Kee** on an empty page: rewrite, shorten, lengthen, fix spelling and grammar, change the tone, translate, write a new section or a first draft", "[Writing with Kee](kee-editor.html)"],
                 ["**Writing helpers**", "A section's menu: review against the space's style guide, action items from meeting notes, a diagram from text, and tables", "[Kee's writing helpers](kee-writing-helpers.html)"],
                 ["**Title, label and duplicate suggestions**", "**Suggest a title** and **Suggest labels** in the editor, and **This page may already exist** under a new page's title, with a merge you apply", "[Titles, labels and duplicate pages](kee-suggestions.html)"],
                 ["**Images**", "**Describe with Kee** in the image dialog, and images added to a question in Ask Kee", "[Images and Kee](kee-images.html)"],
@@ -127,6 +127,10 @@ KEE_USER = [
                 "Empty lines between blocks are not kept in a rewritten section.",
                 "A long section may be too much to send in one go: **This is very long**. Rewrite it a part at a time.",
             ]),
+            H("Rewrite a comment"),
+            P("The same help works on a comment you are writing: **Ask Kee** under the comment box offers **Improve writing**, **Shorten**, **Fix spelling and grammar**, a tone, a translation and your own request. "
+              "You need to be able to comment on the page, not to edit it. **Use this** puts the result in the comment box (in the formatting editor when it has formatting), **Keep mine** leaves your text as it was; you still post the comment yourself. "
+              "It is part of writing help in the editor: when an administrator turns that off, comments don't offer Kee either. See [Comments](comments.html#rewrite-a-comment-with-kee)."),
             H("Write a new section"),
             P("**Write a section below…** in a section's menu asks **What should the new section say?** Kee writes it from your request, the page's title and the text above. When it is done, **Insert below** adds it under the section (one **Undo** removes it), **Discard** closes the panel, and **Try again** writes it again."),
             SHOT("kee-editor-write-section.png", "Write with Kee: a new section drafted under Roll back, with Insert below, Discard and Try again"),
