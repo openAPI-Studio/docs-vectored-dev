@@ -62,7 +62,6 @@ USER_A = [
                 ["**Dashboard**", "Your dashboard: the newest posts of the blogs you follow and of your spaces, and widgets from plugins."],
                 ["**Spaces**", "Every space you can see. See [Spaces](spaces.html)."],
                 ["**Blogs**", "Posts from every space's blog you can read. See [Space blogs](blogs.html#the-company-blogs-page)."],
-                ["**Labels**", "Every label in use, and the pages that carry each one. See [Labels and feedback](labels-and-feedback.html)."],
                 ["**Q&A**", "Questions and answers for your organization, when you may read them. See [Q&A](qna.html)."],
                 ["**Calendar**", "My calendar: the calendars you chose from every space, with scheduled publishes and review-by dates. Each space has its own under **Calendars** in its sidebar. See [Calendars](calendar.html)."],
                 ["**Analytics**", "Who reads what. Shown only when your licence includes analytics. See [Analytics](analytics.html)."],
@@ -74,7 +73,7 @@ USER_A = [
             P("On the left of the header are the Wiki's logo and name (as your administrator set them in **Appearance**). The search box, **Search the wiki**, sits in the middle, and the buttons on the right: **Create** and **Ask Kee**, then help, alerts and your profile. On a phone the search box is a magnifier button."),
             SHOT("home-and-navigation-header.png", "The header: the Wiki's name, Search the wiki in the middle, then Create, Ask Kee, help, alerts and the profile"),
             UL([
-                "**Search** finds spaces, pages, labels and questions. **/** or **Ctrl+K** opens it from anywhere. See [Search](search.html).",
+                "**Search** finds spaces, pages, labels and questions as you type, and **See all results** opens the results page with filters. **/** or **Ctrl+K** opens it from anywhere. See [Search](search.html).",
                 "**Create** starts something new: a **Space** (if you may create spaces) or a **Question** (if you may ask). Each item shows only with its permission.",
                 "The **?** button opens help.",
                 "The bell shows your alerts, with the number of unread ones. See [Alerts](alerts.html).",
@@ -92,46 +91,96 @@ USER_A = [
     # ------------------------------------------------------------------
     ("search", dict(
         label="Search", title="Search", icon="search",
-        desc="Find spaces, pages by their title or their text, labels and questions from the search box at the top of every screen",
-        keywords=["search", "find", "palette", "ctrl+k", "cmd+k", "shortcut", "spaces", "pages", "posts", "labels", "questions", "api"],
+        desc="Find pages, blog posts, comments, files, whiteboards, events and questions, narrow them with filters, share a search by its link, and get Kee's answer above the results",
+        keywords=["search", "find", "palette", "ctrl+k", "cmd+k", "shortcut", "spaces", "pages", "posts", "blog posts", "comments", "attachments", "files", "whiteboards", "calendar events", "questions",
+                  "filters", "filter", "type", "space", "archived", "label", "labels", "people", "worked on", "created", "groups", "date", "updated", "sort", "newest", "oldest", "relevance",
+                  "copy link", "share search", "phone", "kee", "answer", "get an answer", "api"],
         blocks=[
             H("Overview"),
-            P("The search box at the top of every screen finds what you can open across the Wiki: spaces, pages, labels and questions, and for administrators settings, people and groups. Open it by clicking the box, with **Ctrl+K** (**⌘K** on a Mac), or with **/** when you aren't typing in a field. On a phone, tap the search button in the header; the search fills the screen."),
+            P("The search box at the top of every screen, **Search the wiki**, finds what you can open across the Wiki. Open it by clicking the box, with **Ctrl+K** (**⌘K** on a Mac), or with **/** when you aren't typing in a field. On a phone, tap the search button in the header; the search fills the screen."),
+            P("As you type, the box shows quick matches: spaces, pages, labels and questions, and for administrators settings, people and groups. **Enter** on **See all results** opens the **search results page**, which searches every kind of content and lets you narrow the results with filters."),
             SHOT("search-palette.png", "Search: spaces, pages and labels matching what was typed"),
-            P("Results appear as you type, grouped by kind, with the first one highlighted. A page shows the space it is in; a question shows **Answered** when it has an accepted answer."),
+            P("Inside a space, the box offers **See all results for “…” in** followed by the space's name: the results page then opens already filtered to that space. Remove the space filter to search everywhere."),
 
-            H("All results"),
-            P("The box shows the first five results of each kind. **See all results** at the bottom (or **Enter** on it) opens the **Search** page: every kind under **All**, each with **Show more** when there are more, and a tab per kind that found something. A kind's tab lists its results 20 at a time with **Load more**. The address holds the words and the tab (`/search?q=failover&kind=pages`), so a search can be bookmarked or shared; others see only what they may open."),
-            SHOT("search-results.png", "The Search page: every kind of result, with a tab per kind"),
-
-            H("What it finds"),
-            P("Only what you could open yourself is found: a space you can't see never appears, nor do its pages, even by name. Drafts, archived pages and pages in the trash aren't found."),
-            TABLE(["Kind", "Matches", "Opens"], [
-                ["Spaces", "Name and key", "The space's overview"],
-                ["Pages", "Words of the page's title (published pages only)", "The page"],
-                ["In page text", "Words inside published pages, all of them, with a passage around the match. Pages under a lock you are not on are never found", "The page"],
-                ["Labels", "Labels that start with what you typed, on pages you can read", "The label's list of pages"],
-                ["Posts", "Words of a blog post's title (published posts only)", "The post. See [Space blogs](blogs.html)"],
-                ["Questions", "Title and text of a question", "The question in [Q&A](qna.html)"],
-                ["Settings", "A setting's label, tab or page", "For people who can open Settings"],
-                ["People and groups", "Name, username, email", "For administrators who may see them"],
+            H("The search results page"),
+            P("The results page (`/search`) lists everything that matches, best matches first, 20 at a time with **Load more**. Each result shows what it is (a page, a comment, a file…), the space and page it is in, a passage with the words you searched for marked, who made it and when. Type in the search field at the top of the page to change the words; the results follow as you type."),
+            SHOT("search-results.png", "The search results page: the filters on the left with counts, the applied filters as chips above the results, and results of two types"),
+            TABLE(["Type", "What is found"], [
+                ["**Pages**", "Title and text of the newest published version"],
+                ["**Blog posts**", "Title and text of published posts, in spaces whose blog is on"],
+                ["**Comments**", "The text of page comments; opens the page at the comment. A resolved thread is marked **Resolved**"],
+                ["**Attachments**", "Files attached to pages, by their file name (not the text inside them)"],
+                ["**Whiteboards**", "A whiteboard's title and the text on it (needs a licence with whiteboards)"],
+                ["**Calendar events**", "An event's title and description, in the calendars you can see"],
+                ["**Calendars**", "A calendar's name and description"],
+                ["**Questions**", "Title and text of a question in [Q&A](qna.html), when you may read Q&A. Marked **Answered** when it has an accepted answer"],
             ]),
-            NOTE("**In page text** finds pages by the words of their newest published version, within about a minute of publishing. Drafts and earlier versions aren't searched. For questions in your own words, [Ask Kee](ask-kee.html) searches the same text, and by meaning where an administrator set that up."),
-            P("While [anonymous access](anonymous-access.html) is on, visitors who aren't signed in get the search box too, in the header beside **Sign in**: it finds public spaces, their published pages by title and text, and their blog posts, and **See all results** opens the Search page. Labels, questions, settings and people aren't searched for them, and they have a smaller search budget (30 a minute per address)."),
+            P("Only what you could open yourself is found: nothing of a space you can't see, no page under a lock you aren't on (nor its comments, files or whiteboards), no drafts, and nothing in the trash. Results from a mirror space are marked **Mirror**, and from an archived space **Archived**."),
+
+            H("Filters"),
+            P("On a wide screen the filters are a column beside the results; on a narrower one they are a row of buttons above them; on a phone they open from **Filters** (below). Each filter you apply shows as a chip above the results: the **×** on a chip removes it, **Clear all** removes them all. **Sort** next to the result count orders the results by **Relevance**, **Newest** or **Oldest**."),
+            TABLE(["Filter", "What it does"], [
+                ["**Type**", "One or more of the types above. Each shows how many results it has"],
+                ["**Space**", "One or more spaces, with counts. **More spaces** finds others by name. **Include archived spaces** adds results from archived spaces, which are left out otherwise"],
+                ["**Label**", "Pages and posts with a label. With more than one label, **Has every label** finds only those that carry all of them; otherwise any of them is enough"],
+                ["**People**", "**Worked on**: created or changed by the people you pick (a page's versions, a whiteboard's editors, the author of anything else). **Created**: created by them. **People or groups** opens a picker with a **People** and a **Groups** tab; a group finds results by anyone now in it. Needs permission to see people's profiles"],
+                ["**Date**", "**Past week**, **Past 30 days**, **Past 90 days**, **Past year** or **Custom range…**, by when it was **Last changed** or **Created**"],
+            ]),
+            SHOT("search-filters-people.png", "The People filter: Worked on or Created, with two people picked in the People and groups picker"),
+            P("Signed in, you can also browse without words: pick a filter and the results list everything that matches it, newest first. When nothing has every word you typed, results with some of them are shown, with a note saying so."),
+            STEPS([
+                ("Type what you're looking for in the search box at the top of the screen and press **Enter** on **See all results**. On the results page, change the words in the search field at any time.", "search.field"),
+                ("Use the filters beside the results (on a phone, select **Filters**) to narrow them.", "search.filters"),
+                ("Under **Type**, tick the kinds of content you want, such as **Pages** and **Comments**. The numbers show how many results each has.", "search.type"),
+                "Pick spaces under **Space**, labels under **Label**, people or groups under **People** and a period under **Date**. Each filter shows as a chip above the results; select its **×** to remove it.",
+                ("Choose **Relevance**, **Newest** or **Oldest** under **Sort**.", "search.sort"),
+                "Select **Copy link** to share the search with its filters.",
+            ], howto="find-with-filters", task="Find pages, comments, files and other content with search filters"),
+
+            H("When nothing is found"),
+            P("With filters applied, the page tries leaving each one out and offers up to two buttons, such as **Remove “Past 30 days”**, for those that would find something. Without filters it suggests checking the spelling or using fewer words. Searching for words alone also shows **Also found:** settings, people and groups that match, for people who may see them."),
+
+            H("Share a search"),
+            P("The words, the filters and the sort are part of the page's address, so **Copy link** (or the browser's address bar) shares the search exactly, **Back** undoes the last filter you applied, and a bookmark keeps the search. Whoever opens the link sees only what they may open: filters they can't use (a space they can't see, a person whose profile they may not see, a group they aren't in) are left out, and the page says **Some filters in this link don't apply to you and were left out.**, with **Clean up link** to drop them from the address."),
+
+            H("On a phone"),
+            P("On a phone the applied filters are a row of chips under the search field. **Filters**, with the number applied, opens a sheet from the bottom of the screen: each filter on its own line with what it is set to, **Sort**, and a **Show N results** button that counts the results as you change the filters. **Clear all** removes every filter."),
+            SHOT("search-phone-filters.png", "On a phone: the Filters sheet with Type, Space, Label, People and Date, Sort, and Show 10 results"),
+
+            H("Kee's answer on the results"),
+            P("While [Kee](kee.html) is on and you may use Ask Kee, the results page offers **Ask Kee about these results** above them. **Get an answer** has Kee read the results you can see and answer your search in a few sentences, with numbered links to its sources; the results it cites are marked **Cited in the answer**. Kee reads only within the search's filters: the spaces, labels, people, dates and types you chose."),
+            SHOT("search-kee-answer.png", "Kee's answer above the search results, with its three sources and Continue in Ask Kee; the cited result is marked below"),
+            UL([
+                "Nothing is sent to Kee until you select **Get an answer**, unless an administrator chose **Answer questions automatically**: then a search that reads as a question (such as `how do we rotate certificates`) is answered once you press Enter, never while you are typing. See [Search and search by meaning](kee-search.html#answers-on-the-search-results).",
+                "**Continue in Ask Kee** opens the conversation in the Ask Kee panel to ask more; it then stays in your Ask Kee history. An answer you don't continue isn't kept in your history.",
+                "Each answer counts against your daily Kee limit; once it is used up the card says so and when it starts again, and the results still work.",
+                "Kee leaves out spaces where it is switched off: the card says which results it didn't read. When every space you filtered on has Kee off, no answer is offered.",
+                "The arrow at the top right hides the card; it stays hidden in this browser until you show it again.",
+                "Visitors who aren't signed in never get an answer.",
+            ]),
+            STEPS([
+                ("Search for something and open the results page.", "search.field"),
+                ("Above the results, select **Get an answer**.", "search.ask"),
+                "Read the answer and its numbered sources; select **Continue in Ask Kee** to ask a follow-up question.",
+            ], howto="get-an-answer-from-search", task="Get Kee's answer to a search, from the search results"),
+
+            H("Visitors who aren't signed in"),
+            P("While [anonymous access](anonymous-access.html) is on, visitors get the search box too, in the header beside **Sign in**. They find published pages and blog posts in public spaces, can filter by type (pages or posts), space and date and sort the results, and must type words to search. Archived spaces, labels, people, comments, files and questions aren't searched for them. A strip on the results page leads to sign-in, keeping the search. Visitors have a smaller search budget (30 a minute per address)."),
 
             H("How matching works"),
-            P("Each word you type must start a word of the result: `fail run` finds **Payments failover runbook**, and so does `run`, but `book` doesn't. Dots, dashes, underscores and `@` separate words. Type at least two letters or digits. Case and order don't matter."),
+            P("Each word you type must start a word of the result: `fail run` finds **Payments failover runbook**, and so does `run`, but `book` doesn't. Dots, dashes, underscores and `@` separate words. Type at least two letters or digits, and at most 200 characters. Case and order don't matter. Pages and posts are found within about a minute of publishing; comments, files, events and whiteboards within about a minute of a change."),
 
             H("Using the keyboard"),
             UL([
-                "**↑** and **↓** move through the results, **Enter** opens the highlighted one, **Esc** closes the search.",
+                "In the search box, **↑** and **↓** move through the results, **Enter** opens the highlighted one, **Esc** closes the search.",
                 "With the box empty, your last five searches are offered. They are kept in this browser only; **Clear** forgets them.",
                 "**Ctrl+K** opens the search even while you are typing in a page.",
             ]),
 
             H("Searching through the API"),
-            P("`GET /api/search` takes the same words in `q` and answers with the kinds your [API token](api-tokens.html) allows; it never finds more than its owner could. Add `kind` (`spaces`, `pages`, `page-text`, `labels` or `questions`) for one kind, 20 a page, and pass each group's `next` back as `cursor` for the next page."),
-            CODE('curl -H "Authorization: Bearer $WIKI_TOKEN" "https://wiki.example.com/api/search?q=failover&kind=pages"'),
+            P("`GET /api/wiki/search` is the results page's search: `q` for the words, and `type`, `space`, `label` (with `labels=all`), `author`, `contributor`, `group`, `updated` (`7d`, `30d`, `90d`, `1y` or `YYYY-MM-DD..YYYY-MM-DD`) with `date=updated|created`, `sort=relevance|new|old` and `archived=1` as filters. It answers 20 results a page (`limit` up to 50) with counts per type and space; pass `pagination.nextCursor` back as `cursor` for the next page. It never finds more than the [API token](api-tokens.html)'s owner could, and `dropped` names filters that were left out for them."),
+            CODE('curl -H "Authorization: Bearer $WIKI_TOKEN" "https://wiki.example.com/api/wiki/search?q=failover&type=page,comment&space=ops"'),
+            P("`GET /api/search` still answers the search box's quick matches (`kind`: `spaces`, `pages`, `page-text`, `labels` or `questions`)."),
         ])),
 
     # ------------------------------------------------------------------
@@ -322,7 +371,7 @@ USER_A = [
             P("The preview shows the icon as it will appear. **Use this icon** saves it at once."),
             SHOT("spaces-icon.png", "Space icon: the gallery with its style filters, and the preview"),
             UL([
-                "**Labels**: up to 10 per space. They are the same labels pages carry, so a label's page lists the spaces with it as well as its pages. See [Labels and feedback](labels-and-feedback.html).",
+                "**Labels**: up to 10 per space. They are the same labels pages carry; the space list can be filtered by one. See [Labels and feedback](labels-and-feedback.html).",
                 "**Category**: one per space, or none. Categories group the space list; the list of categories is kept by administrators in **Settings → Space categories** (below).",
             ]),
 
