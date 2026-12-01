@@ -1568,8 +1568,8 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
 
     ("personal-data", dict(
         label="Personal data", title="Personal data (GDPR)", icon="shield",
-        desc="Download everything the Wiki stores about a person, or anonymize them for good: what each covers in pages, Q&A, the calendar and analytics",
-        keywords=["gdpr", "privacy", "personal data", "export", "download my data", "erase", "erasure", "anonymize", "right to be forgotten", "data subject request", "deleted user"],
+        desc="Download everything the Wiki stores about a person, anonymize them for good, or erase someone an import named who has no account: what each covers, and what stays",
+        keywords=["gdpr", "privacy", "personal data", "export", "download my data", "erase", "erasure", "anonymize", "right to be forgotten", "data subject request", "deleted user", "imported people", "confluence import", "backups", "logs"],
         blocks=[
             H("Overview"),
             P("The Wiki answers the two most common data-protection requests from a user's page: **Download personal data** (access) and **Anonymize…** (erasure). Both are on the user's **Privacy** tab under **Settings → Users**, and need permissions super admins hold: `users:export` and `users:anonymize`. Available on every license tier."),
@@ -1577,15 +1577,20 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
             H("Access: download a person's data"),
             P("**Download personal data** saves a JSON file with everything the Wiki stores about the person: their profile and directory, role, groups, preferences, avatar choice, sessions, sign-in history, API tokens (never the secrets), alert preferences and the actions they performed (latest 5,000 audit entries), plus what the Wiki's own parts keep:"),
             TABLE(["Part", "In the download"], [
-                ["Pages", "The publishes they scheduled and the review-by dates they set"],
+                ["Pages", "The pages they created, the versions they published, their comments (with the text), their likes and dislikes (with notes), the pages they watch and were mentioned on, the reviews they were asked for and asked others for (with their own notes), the page locks they are on, the labels they added to pages and spaces, the templates they made, the publishes they scheduled, the review-by dates they set and the tasks assigned to them"],
+                ["Blog", "The posts they wrote and the posts they are a co-author of"],
+                ["Files", "The files they uploaded to pages and the new versions of files they uploaded, each with a link to download it"],
+                ["Drafts", "The drafts they edited and the saved points of draft history they are in"],
+                ["Imports and mirrors", "The imports they ran, the mirror spaces they own and the changes they suggested to mirrored pages"],
+                ["HTML blocks and slides", "The HTML blocks they added (which and how large, not the HTML) and the slide decks they added (format and number of slides)"],
                 ["Q&A", "The questions, answers and comments they wrote, their votes and what they follow"],
                 ["Calendar", "The events they wrote, edited or are on leave in, their choices for each calendar (in their calendar, favourite, hidden), and their addresses for calendar apps (never the address itself)"],
                 ["Analytics", "The pages they read, by day, as far back as reading history is kept (about 25 months)"],
                 ["Kee", "Their Ask Kee conversations (questions, answers, sources), proposed changes and feedback on answers, their agents, their outside AI app connections, and how many Kee requests they made per day, by feature and model"],
                 ["Access requests", "The [access requests](access-requests.html) they made: space, page, level, message, status, and the reason when one was denied"],
             ]),
+            P("Pages, posts and files are listed by title, space, date and a link, not copied whole: the download says what the person did and where, and the link opens it for anyone who may still see it. Comments and notes are included, because they are the person's own words. Each list holds the newest 20,000 entries of its kind."),
             P("People can download their own data under **Profile → Security → Download my data**. Every download is recorded in the audit log."),
-            NOTE("Page comments and review requests aren't in the download yet."),
 
             H("Erasure: anonymize a person"),
             STEPS([
@@ -1597,7 +1602,9 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
             P("**What is removed from the account:** name, email, username, directory ID, password, avatar image, theme and language, sign-in and failed-attempt details, sessions (they're signed out everywhere), sign-in history, API tokens and keys, group memberships, roles and alert preferences. In the audit log and in stored events, their email address, network addresses and browser are removed."),
             P("**What the Wiki's own parts do:**"),
             TABLE(["Part", "Removed", "Kept"], [
-                ["Pages", "The publishes they scheduled (nobody would publish them), review requests they were asked to answer, their name on the review-by dates they set and on the review requests they made", "Pages, versions, comments and the dates and requests themselves, which belong to the page; their comments show without their name"],
+                ["Pages", "What only concerned them: the pages they watched, their mention notices, the page locks they were on, their stars and recent spaces, the publishes they scheduled (nobody would publish them), open review requests they were asked to answer, and the notes they wrote on reviews. Their likes and dislikes are removed with their notes", "Pages, versions, comments and blog posts, which belong to the space: they show **Deleted user** as their author. Likes and dislikes still count, as anonymous ones, so a page's numbers don't change"],
+                ["Mentions", "Their name in every mention of them, in page versions, drafts, templates and task reports: within about a minute of the erasure, a background job renames each mention **Deleted user**, and search and Kee's summaries of those pages follow", "The mention itself, pointing at the anonymized account"],
+                ["Drafts, imports and mirrors", "Their name in the list of a draft's editors, the import people matched to their account, them as owner of mirror spaces and as the person who suggested changes to mirrored pages", "The drafts, imported pages, mirrors and suggestions themselves"],
                 ["Q&A", "Their votes (scores drop with them), follows, reputation and drafts; their name on their questions, answers, comments and earlier versions; mentions of them in every post; images they uploaded that no post shows", "The posts themselves, since other people's answers and votes hang on them; a moderator removes a post whose text names the person"],
                 ["Calendar", "Their leave, their choices for each calendar and their addresses for calendar apps; their name on the events they wrote or edited", "The events, which belong to the space (its editors change a title that names the person)"],
                 ["Analytics", "Who read what, by day", "Their views, as anonymous ones, so page and space numbers don't change"],
@@ -1606,15 +1613,34 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
             ]),
             P("**What stays:** the account itself, renamed **Deleted user** with an unusable address, so the audit log and what they wrote still make sense. It can never sign in or be enabled again, and it doesn't use a license seat."),
             P("**Directories:** if the person still exists in an LDAP or Active Directory directory, sync doesn't bring them back; the run lists them as skipped (*anonymized*). The Wiki keeps only a keyed hash of their directory ID for that, not the ID itself."),
-            WARN("Anonymizing erases the data inside the Wiki. Page text that names the person, database backups, exported files and logs you keep elsewhere still contain it: include them in your erasure process."),
+            WARN("Anonymizing erases the data inside the Wiki. Page text that names the person in words (not as a mention), database backups, exported files and logs you keep elsewhere still contain it: include them in your erasure process."),
+
+            H("Backups and logs after an erasure"),
+            UL([
+                "**Backups:** a backup taken before the erasure still holds the person's data. Keep backups only as long as you need them (the `backup-cleanup` job deletes them after 7 days unless you keep one permanently; see [Backups](backups.html)). If you restore an older backup, everyone erased since it was taken is erased again before the Wiki starts, mentions included.",
+                "**Logs:** server log files can hold a person's name or address from requests. Keep log files for a short, fixed period (Settings → Logging, see [Logging & audit](logging-and-audit.html)), and delete exports you made of them.",
+                "**Audit log:** entries stay, attributed to the anonymized account; their email address, network address and browser are removed. Entries older than the audit retention (90 days by default) are removed every night.",
+                "**Files you downloaded:** personal data downloads and page exports saved outside the Wiki are yours to delete.",
+            ]),
+
+            H("Imported people without an account"),
+            P("A Confluence import keeps the name of an author it can't match to an account here on the versions and comments they wrote. Such a person never had an account, so there is nobody to anonymize: erase their name from **Settings → Security → Imported people** instead. It needs `users:anonymize`, the permission that anonymizes accounts."),
+            SHOT("personal-data-imported-people.png", "Settings → Security → Imported people: the names imports kept with no account, with how many versions and comments carry each, and Erase"),
+            STEPS([
+                "Open Settings → Security → Imported people|The list shows every such name in your organization, with how many versions and comments carry it. Imports still under way are included. Search by part of the name.",
+                "Select Erase next to the name|Check the counts: every version and comment with this exact name is changed.",
+                "Confirm|Type the name exactly as the list shows it and your own password, then select **Erase for good**.",
+            ]),
+            P("The name becomes **Deleted user** on every version and comment in your organization's spaces, and imports under way stop using it, so pages they write later don't name the person either. A very large import is changed in batches; if the erasure stops halfway, erasing the same name again finishes it. Names in page text are not changed: edit those pages."),
+            P("Erasing raises `imported_person.erase`, which [policies](policies.html) can refuse; neither the event nor the audit log entry contains the name."),
 
             H("Events"),
-            P("Anonymizing raises `user.anonymize`. Plugins and automation can react to it to erase what they hold about the user ID, and [policies](policies.html) can restrict who anonymizes whom. See [Events](events.html)."),
+            P("Anonymizing raises `user.anonymize`. Plugins and automation can react to it to erase what they hold about the user ID, and [policies](policies.html) can restrict who anonymizes whom. Erasing an imported person raises `imported_person.erase` (without the name). See [Events](events.html)."),
 
             H("Permissions"),
             TABLE(["Permission", "Who", "Allows"], [
                 ["`users:export`", "Super admins", "Downloading another person's data"],
-                ["`users:anonymize`", "Super admins", "Anonymizing a disabled person"],
+                ["`users:anonymize`", "Super admins", "Anonymizing a disabled person, and listing and erasing imported people without an account"],
             ]),
         ])),
 ]

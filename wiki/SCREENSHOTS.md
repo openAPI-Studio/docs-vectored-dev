@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-294 screenshots. Save each one into `wiki/assets/` using the
+295 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -789,6 +789,11 @@ realistic but fictional names and figures rather than real people's data.
       Profile → API tokens: your tokens, when they expire and when they were last used
 - [ ] `profile-api-token-create.png`
       Profile → API tokens → New token: expiration, templates and permissions
+
+## Personal data
+
+- [ ] `personal-data-imported-people.png`
+      Settings → Security → Imported people: the names imports kept with no account, with how many versions and comments carry each, and Erase
 
 ## System check
 
