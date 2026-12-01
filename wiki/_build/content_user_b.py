@@ -897,7 +897,7 @@ USER_B = [
             P("[Ask Kee](ask-kee.html) and [outside AI apps](connect-ai-apps.html) can read and change calendars for you, with your access, through six tools in the **Calendar** group:"),
             TABLE(["Tool", "What it does"], [
                 ["`list_calendars`", "Lists the calendars you can see, with their space, colour, who may add events and whether they are in your calendar"],
-                ["`list_events`", "Lists events, leave and page dates between two days (up to 100 days), by space, by calendar or from your own calendar; or reads one event"],
+                ["`list_events`", "Lists events, leave and page dates between two days (up to 100 days), by space, by calendar or from your own calendar, or as a short summary by day; or reads one event"],
                 ["`save_event`", "Adds an event, or changes one: the whole series, one day of a repeating event, or that day and the later ones"],
                 ["`delete_event`", "Deletes an event, one day of a repeating event, or that day and the later ones"],
                 ["`save_calendar`", "Creates a calendar or changes its settings, including archiving it, for people who can change the space's settings"],
