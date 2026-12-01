@@ -286,6 +286,15 @@ USER_A = [
             ], howto="add-a-space-member", task="Add a person or a group to a space, or change their role"),
             P("Only the space's admins can add members or change roles. Only the space's members, and people allowed to view profiles, can see who has a role in it."),
 
+            H("Who can open a space"),
+            P("Who can open a space comes from two things: its **visibility** and its **members**. A private space is open to its members only. An internal space is also open, for reading, to everyone signed in from its organization, and a public space to everyone signed in (and to visitors while anonymous access is on). Wiki administrators can open every space."),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar. **General** shows its visibility.", "space-rail.settings"),
+                ("Open the **Members** tab to see each person, service account and group with a role, and the role.", "space-tabs.members"),
+                "A group's role covers everyone in it. Open the group under **Settings → Groups** to see who that is.",
+            ], howto="see-who-can-open-a-space", task="See who can open or edit a space: its visibility, its members and their roles"),
+            P("You can also ask Kee **Who has access to this space?**: it answers with the visibility, the members by role and how many people each group holds, as far as you may see them."),
+
             H("Creating a space"),
             P("**Create → Space** in the header, or **New space** on the space list, opens the form. By default only super admins may create spaces. Creating a space gives nobody a role in it: add members, and an admin, right after."),
             SHOT("spaces-new.png", "New space: name, key, description and visibility"),
@@ -454,8 +463,8 @@ USER_A = [
             H("Creating a page"),
             STEPS([
                 ("In the space, choose **New page** above the tree (a top-level page), or **Add a page** on a page (a page under it).", "space-rail.new-page"),
-                "Enter the **Title**. Under **Start from**, keep **Empty page** or pick a template: one of the space's or one from the library. A template can create a whole tree of pages. See [Copies and templates](copies-and-templates.html).",
-                "**Create page** (or **Create 6 pages** for a template with pages). The page opens in the [editor](editor.html).",
+                ("Enter the **Title**. Under **Start from**, keep **Empty page** or pick a template: one of the space's or one from the library. A template can create a whole tree of pages. See [Copies and templates](copies-and-templates.html).", "new-page.fields"),
+                ("**Create page** (or **Create 6 pages** for a template with pages). The page opens in the [editor](editor.html).", "new-page.create"),
                 ("Write the page, then select **Publish** so readers can see it.", "page-edit.publish"),
             ], howto="create-a-page", task="Create a page in a space"),
             P("A new page starts as a draft: only people who can edit pages in the space see it until it is published. See [Drafts and publishing](drafts-and-publishing.html)."),
