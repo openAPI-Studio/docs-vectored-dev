@@ -719,6 +719,10 @@ window.VC_NEW = {
   "wiki/admin/known-issues.html": {
    "kee": "2026-11-22"
   },
+  "wiki/admin/personal-data.html": {
+   "backups-and-logs-after-an-erasure": "2026-12-01",
+   "imported-people-without-an-account": "2026-12-01"
+  },
   "wiki/admin/scheduler.html": {
    "kee-jobs": "2026-11-22"
   },
@@ -735,6 +739,9 @@ window.VC_NEW = {
   },
   "wiki/docs/blogs.html": {
    "blog-posts-on-a-page": "2026-11-21"
+  },
+  "wiki/docs/calendar-events.html": {
+   "event-types": "2026-12-01"
   },
   "wiki/docs/calendar.html": {
    "events-audit-and-api": "2026-11-30",
@@ -787,6 +794,9 @@ window.VC_NEW = {
   "wiki/docs/slides.html": {
    "change-a-deck-with-kee": "2026-11-26",
    "make-slides-with-kee": "2026-11-26"
+  },
+  "wiki/docs/spaces.html": {
+   "who-can-open-a-space": "2026-12-01"
   }
  }
 };
