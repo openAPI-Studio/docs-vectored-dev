@@ -751,6 +751,10 @@ window.VC_NEW = {
    "views": "2026-11-30",
    "who-can-do-what": "2026-11-30"
   },
+  "wiki/docs/comments.html": {
+   "formatting-links-and-images": "2026-12-01",
+   "rewrite-a-comment-with-kee": "2026-12-01"
+  },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
    "copy-and-paste-between-pages": "2026-12-01",
@@ -771,6 +775,7 @@ window.VC_NEW = {
    "what-the-import-report-says": "2026-11-21"
   },
   "wiki/docs/kee-editor.html": {
+   "rewrite-a-comment": "2026-12-01",
    "write-with-an-agent": "2026-11-24"
   },
   "wiki/docs/kee-space-digest.html": {
