@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-299 screenshots. Save each one into `wiki/assets/` using the
+301 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -195,6 +195,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `comments-threads.png`
       Comments under a page: a thread with a reply, and a resolved thread
+- [ ] `comments-rich-editor.png`
+      A comment opened in the formatting editor: bold text, a list, a link and a screenshot
+- [ ] `comments-kee-rewrite.png`
+      Kee rewriting a comment: the changes marked, Use this, Keep mine and Try again
 
 ## Editing together
 

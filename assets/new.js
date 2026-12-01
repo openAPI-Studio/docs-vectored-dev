@@ -72,7 +72,6 @@ window.VC_NEW = {
   "apistudio/docs/version-control.html": "2026-08-23",
   "apistudio/docs/websocket.html": "2026-06-21",
   "depotex/admin/access-overview.html": "2026-11-02",
-  "depotex/admin/ai-settings.html": "2026-11-22",
   "depotex/admin/alert-tuning.html": "2026-11-06",
   "depotex/admin/alerts-admin.html": "2026-11-02",
   "depotex/admin/automation.html": "2026-11-02",
@@ -751,8 +750,13 @@ window.VC_NEW = {
    "views": "2026-11-30",
    "who-can-do-what": "2026-11-30"
   },
+  "wiki/docs/comments.html": {
+   "formatting-links-and-images": "2026-12-01",
+   "rewrite-a-comment-with-kee": "2026-12-01"
+  },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
+   "copy-and-paste-between-pages": "2026-12-01",
    "dates": "2026-11-21",
    "page-width": "2026-11-21",
    "sections": "2026-11-21",
@@ -770,6 +774,7 @@ window.VC_NEW = {
    "what-the-import-report-says": "2026-11-21"
   },
   "wiki/docs/kee-editor.html": {
+   "rewrite-a-comment": "2026-12-01",
    "write-with-an-agent": "2026-11-24"
   },
   "wiki/docs/kee-space-digest.html": {

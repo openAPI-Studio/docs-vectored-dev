@@ -789,8 +789,8 @@ USER_A = [
 
     ("editor", dict(
         label="The editor", title="The editor", icon="terminal",
-        desc="Formatting, text colour and highlight, sections you can move, columns, headings and heading numbers, lists, tables, images, the \"/\" menu, keyboard shortcuts and full screen",
-        keywords=["editor", "edit", "format", "bold", "heading", "numbered headings", "list", "checklist", "table", "image", "video", "link", "slash", "/", "shortcut", "keyboard", "full screen", "table of contents", "mention", "figure", "section", "move", "move up", "move down", "select section", "columns", "layout", "three columns", "colour", "color", "highlight", "date", "//", "due date"],
+        desc="Formatting, text colour and highlight, sections you can move, columns, copy and paste between pages, headings and heading numbers, lists, tables, images, the \"/\" menu, keyboard shortcuts and full screen",
+        keywords=["editor", "edit", "format", "copy", "paste", "copy between pages", "cut", "bold", "heading", "numbered headings", "list", "checklist", "table", "image", "video", "link", "slash", "/", "shortcut", "keyboard", "full screen", "table of contents", "mention", "figure", "section", "move", "move up", "move down", "select section", "columns", "layout", "three columns", "colour", "color", "highlight", "date", "//", "due date"],
         blocks=[
             H("Overview"),
             P("Editors of a space open a page straight into the editor. Your changes are saved as you type (**All changes saved** at the top), and everyone editing the page sees them at once; see [Editing together](editing-together.html). Readers keep seeing the published version until someone chooses **Publish**; see [Drafts and publishing](drafts-and-publishing.html)."),
@@ -856,6 +856,18 @@ USER_A = [
             ]),
             SHOT("editor-columns-reading.png", "The same page as readers see it: three columns, and a highlighted paragraph"),
             NOTE("A row of columns can't be put inside another row, a table or a panel. Word and PDF exports print the columns one after the other."),
+
+            H("Copy and paste between pages"),
+            P("Copy a selection in one page's editor and paste it into another page's editor, in the same tab or in a second tab, and it comes across as it was: headings, text and its colours, rows of [columns](#columns), tables, panels and other macros, plugin blocks, images, videos, files, galleries and slide decks. Select some text, a whole section with **Select section**, or the whole page with **Ctrl+A** (**⌘A** on a Mac), copy or cut it, then paste in the other editor."),
+            UL([
+                "**Files come too.** Images, videos with their poster and subtitles, file cards, gallery images and slide decks are copied to the page you paste into, so they belong to that page from then on: deleting or replacing the original doesn't change them. They show at once and are copied in a moment; pasting the same content again in the same editor reuses the copies.",
+                "**Between spaces.** You can paste into a page of any space where you can edit pages. Blocks that show other pages (child pages, includes, page lists, calendars, whiteboards) keep pointing at what they showed, so readers see them only if they can see that content.",
+                "**What you can see.** Files are copied only if you can see them on the page you copied from. If you can only read that page, you get each file as its latest published version shows it, and a file that is only in its unpublished draft is left out. You can't paste into a page whose [lock](page-locks.html) doesn't let you edit it.",
+                "**What you may add.** A slide deck is pasted only where you may add decks, and an [HTML block](macros.html) from another space only where you may add HTML blocks (it is saved again as a block of this space). Anything left out is counted in a message; a block whose file couldn't be copied is left out too.",
+                "**Limits.** At most 100 files and 256 MB of them are copied in one paste, and the page's own limits apply (500 files and 1 GB).",
+            ]),
+            P("Pasting into the page you copied from copies nothing. **Undo** takes the whole paste back. Each copied file counts as an upload: it raises `page.attachment.create`, so a policy that refuses uploads in a space refuses these too, and it takes from your upload allowance."),
+            NOTE("Content copied from a page you are reading (not editing), from another browser or from another application pastes as text and formatting, and the other page's images show as missing: open the page in the editor and copy from there."),
 
             H("Page width"),
             P("A page is as wide as its editors choose. The width menu at the end of the toolbar, beside **Figures**, offers **Narrow** (the width for reading text, and what every page has until you change it), **Medium** (room for tables and rows of columns, with a margin on both sides) and **Full width** (the whole screen, for wide tables, diagrams and dashboards)."),
