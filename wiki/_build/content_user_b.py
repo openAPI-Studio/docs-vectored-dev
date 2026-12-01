@@ -509,7 +509,7 @@ USER_B = [
             SHOT("blog-tab.png", "A space's Blog tab: the featured post, the posts newest first, your drafts and the archive by month"),
             P("Open a post to read it: its cover, title, date and authors, the published text, its labels and its comments. When the authors closed comments, the post says so, and the comments it already has stay."),
             SHOT("blog-post.png", "A post as readers see it, with Edit for its authors and Feature for the space's admins"),
-            P("If the blog is off, the tab says the space has no blog. Posts written while it was on aren't shown in the list, but links to them still work."),
+            P("If the blog is off, the space shows no **Blog** tab in its side bar, and an address that goes to the blog says the space has no blog. Posts written while it was on aren't shown in a list, but links to them still work. Space admins turn the blog on again in **Space settings → Blog**."),
 
             H("Following a blog"),
             P("**Follow** on the Blog tab adds you to the blog's followers; the tab shows how many there are. **Unfollow** takes you off again. You need to be signed in."),
@@ -1072,12 +1072,13 @@ USER_B = [
             ], howto="add-an-event-in-my-calendar", task="Add an event from My calendar to one of your calendars"),
 
             H("The full form"),
-            SHOT("calendar-new-event.png", "New event: the calendar, What it is (the type: Release), the title, All day, the days, a weekly repeat on Mon, Wed and Fri that never ends, and the description"),
+            SHOT("calendar-new-event.png", "New event: the title, What it is (the type: Release) and the calendar, then the days with All day and a weekly repeat on Mon, Wed and Fri that never ends, and the description"),
             TABLE(["Field", "What it does"], [
-                ["**Calendar**", "Which calendar of the space it goes in"],
-                ["**What it is**", "The event's type (see [Event types](#event-types)); **Leave** is your own time off, always whole days"],
-                ["**All day**", "Whole days, up to a year; without it a start and an end time, up to 31 days"],
+                ["**Title**", "What the calendar shows for the event (for leave, what to show, such as Holiday)"],
+                ["**What it is**", "The event's type (see [Event types](#event-types)); **Leave** is your own time off, always whole days. The types open in a grid over the form"],
+                ["**Calendar**", "Which calendar of the space it goes in, shown with its icon and colour"],
                 ["**Starts**, **Ends** / **Last day**", "When it begins and ends. Times are in your browser's time zone, and the event repeats on that clock"],
+                ["**All day**", "A switch beside the dates: whole days, up to a year; off, a start and an end time, up to 31 days"],
                 ["**Repeat**", "See [Repeating events](#repeating-events)"],
                 ["**Description**", "Up to 2,000 characters"],
             ]),

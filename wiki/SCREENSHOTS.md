@@ -315,7 +315,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `calendar-events-type-picker.png`
       Quick add with the Type picker open: Meeting, Release, Deadline, Milestone, Holiday, Leave, Training, Maintenance, On call, Travel, Birthday and Other, each with its icon
 - [ ] `calendar-new-event.png`
-      New event: the calendar, What it is (the type: Release), the title, All day, the days, a weekly repeat on Mon, Wed and Fri that never ends, and the description
+      New event: the title, What it is (the type: Release) and the calendar, then the days with All day and a weekly repeat on Mon, Wed and Fri that never ends, and the description
 - [ ] `calendar-events-range-menu.png`
       Three days selected in the month view with the right-click menu: New event on these days, New event in, Add time off, the events on these days, and Move these events to other days…, Move to another calendar and Delete these events…
 - [ ] `calendar-events-shift.png`
