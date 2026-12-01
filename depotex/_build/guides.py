@@ -30,7 +30,7 @@ MOVED = [
 ADMIN_NEW = [
     "index", "install-planning", "install", "helm-chart", "environment-variables", "setup-wizard", "headless-setup",
     "settings-reference", "access-overview", "security-hardening", "upgrades", "known-issues", "faq", "support",
-    "alert-tuning", "database-credentials", "ai-settings", "migrate-from-nexus",
+    "alert-tuning", "database-credentials", "migrate-from-nexus",
 ]
 
 # In docs/, listed in both sidebars.
@@ -57,7 +57,7 @@ ADMIN_GROUPS = [
                  "environment-variables"]),
     ("Set up", ["setup-wizard", "headless-setup", "licensing", "recovery", "migrate-from-nexus"]),
     ("Configure", ["settings-reference", "access-overview", "users-and-directories", "single-sign-on", "oauth-applications", "api-tokens",
-                   "rate-limits", "storage", "database-credentials", "email", "branding-and-banners", "ai-settings"]),
+                   "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),
     ("Repositories", ["spaces", "repositories", "upstreams", "repository-settings"]),
     ("Security", ["security-hardening", "quarantine", "blocklist", "integrity", "sbom", "vibe-artifacts",
                   "policies", "logging-and-audit", "security-advisories"]),
