@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-291 screenshots. Save each one into `wiki/assets/` using the
+292 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -305,15 +305,17 @@ realistic but fictional names and figures rather than real people's data.
 ## Events
 
 - [ ] `calendar-events-quick-add.png`
-      Quick add on a day: the title, the calendar, All day or At a time, the repeat, More options and Save
+      Quick add on a day: the title, the type, the calendar, All day or At a time, the repeat, More options and Save
+- [ ] `calendar-events-type-picker.png`
+      Quick add with the Type picker open: Meeting, Release, Deadline, Milestone, Holiday, Leave, Training, Maintenance, On call, Travel, Birthday and Other, each with its icon
 - [ ] `calendar-new-event.png`
-      New event: the calendar, What it is (Event or My leave), the title, All day, the days, a weekly repeat on Mon, Wed and Fri that never ends, and the description
+      New event: the calendar, What it is (the type: Release), the title, All day, the days, a weekly repeat on Mon, Wed and Fri that never ends, and the description
 - [ ] `calendar-events-range-menu.png`
       Three days selected in the month view with the right-click menu: New event on these days, New event in, Add time off, the events on these days, and Move these events to other days…, Move to another calendar and Delete these events…
 - [ ] `calendar-events-shift.png`
       Move 2 events: Move December 8 to, with a date picked, 7 days later, and Move
 - [ ] `calendar-events-details.png`
-      An event's details beside it: the title and time, the repeat, the description, the calendar and space, Added by and when, Download .ics, and Edit, Duplicate, Move to and Delete
+      An event's details beside it: the title and time, its type (Release), the repeat, the description, the calendar and space, Added by and when, Download .ics, and Edit, Duplicate, Move to and Delete
 - [ ] `calendar-events-repeat.png`
       The full form with a monthly repeat: Monthly, every 1 month, On the 2nd Wednesday, and After a number of times, 10
 - [ ] `calendar-events-scope.png`
