@@ -72,7 +72,6 @@ window.VC_NEW = {
   "apistudio/docs/version-control.html": "2026-08-23",
   "apistudio/docs/websocket.html": "2026-06-21",
   "depotex/admin/access-overview.html": "2026-11-02",
-  "depotex/admin/ai-settings.html": "2026-11-22",
   "depotex/admin/alert-tuning.html": "2026-11-06",
   "depotex/admin/alerts-admin.html": "2026-11-02",
   "depotex/admin/automation.html": "2026-11-02",
