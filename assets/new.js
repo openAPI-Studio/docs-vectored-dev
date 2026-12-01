@@ -753,6 +753,7 @@ window.VC_NEW = {
   },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
+   "copy-and-paste-between-pages": "2026-12-01",
    "dates": "2026-11-21",
    "page-width": "2026-11-21",
    "sections": "2026-11-21",
