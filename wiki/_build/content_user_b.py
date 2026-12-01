@@ -195,7 +195,8 @@ USER_B = [
     ("comments", dict(
         label="Comments", title="Comments", icon="list",
         desc="Comment on a page or on part of it, reply, mention people and resolve threads",
-        keywords=["comment", "comments", "reply", "thread", "inline comment", "resolve", "reopen", "mention", "@"],
+        keywords=["comment", "comments", "reply", "thread", "inline comment", "resolve", "reopen", "mention", "@",
+                  "rich comment", "formatting", "image in a comment", "screenshot", "link", "code block", "rewrite comment", "kee"],
         blocks=[
             H("Overview"),
             P("People signed in who can read a page see its comments under it. Anyone with the space's Commenter, Editor or Admin role can comment and reply; Viewers read them."),
@@ -211,8 +212,25 @@ USER_B = [
                 "Write in **Add a comment…** under the page and select **Comment**.",
                 "**Reply** answers a thread. Replies go one level deep, up to 50 per thread.",
                 "Type **@** to mention someone (when you may see people in the space): they get an alert. Mentions reach only people the space allows.",
-                "A comment is plain text, up to 5,000 characters.",
+                "A comment is plain text, up to 5,000 characters, unless you open the formatting editor (below).",
             ]),
+
+            H("Formatting, links and images"),
+            P("The comment box stays a simple text box. When a comment needs more, open the full editor: **Formatting** under the box takes what you wrote into it."),
+            SHOT("comments-rich-editor.png", "A comment opened in the formatting editor: bold text, a list, a link and a screenshot"),
+            UL([
+                "The editor's toolbar has bold, italic, underline, strikethrough, code, link, bulleted and numbered lists, quote and code block. **@** mentions people as in the box.",
+                "**Add an image** (beside **Formatting**), the image button in the editor, pasting a screenshot or dropping an image adds it: PNG, JPEG, GIF or WebP, up to 20 MB and 10 images per comment.",
+                "**Plain text** folds the editor back into the box while the comment has no formatting or images.",
+                "On a phone the editor opens full screen. Close it to see the page; your comment is kept until you post it.",
+                "Formatted comments work for comments under a page, replies, comments on part of a page and the editor's Comments tab. Comments on a whiteboard stay plain text.",
+                "Images you add are seen only by you until you post the comment, then by everyone who can read the page's comments. Images in a comment you never post are deleted after a day.",
+            ]),
+
+            H("Rewrite a comment with Kee"),
+            P("Where Kee's writing help is on, **Ask Kee** under the comment box rewrites what you wrote: **Improve writing**, **Shorten** or **Fix spelling and grammar**, a tone, a translation, or your own request such as *make it more direct*. "
+              "You see what changed, can ask for more changes, then choose **Use this** to put the result in the box or **Keep mine**. Nothing is posted until you post it. See [Writing with Kee](kee-editor.html#rewrite-a-comment)."),
+            SHOT("comments-kee-rewrite.png", "Kee rewriting a comment: the changes marked, Use this, Keep mine and Try again"),
 
             H("Comment on part of a page"),
             P("People who edit the page can comment on text in the editor: select the text, then use the comment button in the toolbar. "
