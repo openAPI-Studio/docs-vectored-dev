@@ -1,0 +1,25 @@
+# Depotex: refuses repository names with a blocked prefix, fills in a
+# missing description, and alerts administrators about new proxy repositories.
+name: repo-rules
+id: com.example.repo-rules
+version: 1.0.0
+type: embedded
+description: Refuses repository names with a blocked prefix, fills in a missing description and tells administrators about new proxy repositories.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [events:intercept, events:subscribe, alerts:create]
+hooks:
+  - {event: depot.repository.create, phase: before, priority: 10}
+  - {event: depot.repository.create, phase: after}
+settings:
+  - key: blocked_prefixes
+    title: Blocked prefixes
+    description: Comma-separated name prefixes that new repositories can't start with.
+    type: string
+    default: "tmp-,test-"
+    maxLength: 200
+  - key: alert_on_proxy
+    title: Alert on new proxy repositories
+    description: Tell super admins when someone adds a proxy repository.
+    type: boolean
+    default: true

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test and debug — Plugin Developers</title>
+  <meta name="description" content="Unit-test handlers with plain Go, try the plugin on a test server, and read its logs and health.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Test and debug</h1>
+      <p class="vc-lede">Unit-test handlers with plain Go, try the plugin on a test server, and read its logs and health.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="test-the-logic-with-plain-go" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Test the logic with plain Go</h2>
+      <p class="text-muted mb-4">Handlers are functions from a struct to a struct. Keep the logic in functions without the build tag, and test them with <span class="font-mono text-sm break-words">go test</span> on your machine; only the small <span class="font-mono text-sm break-words">init</span> that registers them needs <span class="font-mono text-sm break-words">wasip1</span>.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">rules.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">package main
+
+import &quot;strings&quot;
+
+// blocked reports the prefix name starts with, if any.
+func blocked(name, prefixes string) string {
+	for _, p := range strings.Split(prefixes, &quot;,&quot;) {
+		if p = strings.TrimSpace(p); p != &quot;&quot; &amp;&amp; strings.HasPrefix(name, p) {
+			return p
+		}
+	}
+	return &quot;&quot;
+}
+</code></pre></div>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">rules_test.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">package main
+
+import &quot;testing&quot;
+
+func TestBlocked(t *testing.T) {
+	for name, want := range map[string]string{&quot;tmp-x&quot;: &quot;tmp-&quot;, &quot;test-y&quot;: &quot;test-&quot;, &quot;builds&quot;: &quot;&quot;, &quot;tmpfiles&quot;: &quot;&quot;} {
+		if got := blocked(name, &quot;tmp-, test-&quot;); got != want {
+			t.Errorf(&quot;blocked(%q) = %q, want %q&quot;, name, got, want)
+		}
+	}
+}
+</code></pre></div>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">go test ./...                                     # logic, on your machine
+GOOS=wasip1 GOARCH=wasm go vet ./...              # the plugin as it is built</code></pre>
+      <h2 id="try-it-on-a-server" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Try it on a server</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Upload each build as a new version (raise the patch number); the plugin page shows which version each server runs.</li><li>Do the operation your plugin handles and check the outcome in the product.</li><li>For screens, open the browser's developer tools on the frame: errors and <span class="font-mono text-sm break-words">console</span> output appear there.</li></ul>
+      <h2 id="logs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Logs</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">guest.Log(level, message)</span> writes to the server's log with <span class="font-mono text-sm break-words">component</span> set to <span class="font-mono text-sm break-words">plugin:&lt;name&gt;</span>. Administrators can raise a plugin's level to <span class="font-mono text-sm break-words">debug</span> for half an hour in <strong class="text-text">Settings → Logging</strong>, so log details at <span class="font-mono text-sm break-words">debug</span> and keep <span class="font-mono text-sm break-words">info</span> for what operators want to see. Never log secrets or personal data. A plugin can write a few hundred lines a second; more are counted and dropped.</p>
+      <h2 id="health" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Health</h2>
+      <p class="text-muted mb-4">The plugin's page in <strong class="text-text">Settings → Plugins</strong> shows, for each server, whether the plugin is loaded, its recent failures, and whether the circuit breaker has paused it. Five failures in a row pause the plugin on that server for a minute and alert super admins.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/plugins-list.png" alt="Settings → Plugins: plugins by status, with what needs attention" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">plugins-list.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Plugins: plugins by status, with what needs attention</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Plugins: plugins by status, with what needs attention</figcaption>
+      </figure>
+      <h2 id="when-something-doesn-t-work" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. When something doesn't work</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>You see</th><th>Look at</th></tr></thead><tbody><tr><td>The upload is refused</td><td>The message names the manifest key or file. <span class="font-mono text-sm break-words">pluginpack verify</span> locally.</td></tr><tr><td><span class="font-mono text-sm break-words">permission_denied</span> from a host call</td><td>The permission isn't in the manifest, or wasn't approved, or the call isn't allowed in this kind of call (artifact reads outside an AI tool).</td></tr><tr><td><span class="font-mono text-sm break-words">not_allowed</span> from <span class="font-mono text-sm break-words">Fetch</span></td><td>The URL isn't on <span class="font-mono text-sm break-words">network.outbound</span>, isn't HTTPS, or resolves to a private address.</td></tr><tr><td>A before-event is slow or times out</td><td>Network calls in a before-handler. Move them to an after-handler or cache the answer.</td></tr><tr><td>An after-event runs twice</td><td>Expected: delivery is at least once. Key work on <span class="font-mono text-sm break-words">DeliveryID</span>.</td></tr><tr><td>The plugin forgets things</td><td>Package variables don't last between calls. Use the database or key-value store.</td></tr><tr><td>A screen is blank</td><td>The page's console: a missing file in <span class="font-mono text-sm break-words">ui/</span>, or <span class="font-mono text-sm break-words">connect()</span> timing out because the page isn't the slot's <span class="font-mono text-sm break-words">entry</span>.</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

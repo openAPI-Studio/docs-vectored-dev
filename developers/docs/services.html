@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services: answering a product — Plugin Developers</title>
+  <meta name="description" content="When a product asks plugins for an answer: search text for a block, a vulnerability scan, an imported macro.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      <h1 class="vc-h1">Services: answering a product</h1>
+      <p class="vc-lede">When a product asks plugins for an answer: search text for a block, a vulnerability scan, an imported macro.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Events tell a plugin what happened. Services are the other way round: a product asks the plugins that provide a service for an answer, and uses it. The product decides what each call carries and what the answer means; the plugin only answers.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">permissions: [services:provide]
+provides:
+  - sbom.scan
+</code></pre></div>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">guest.Serve(&quot;sbom.scan&quot;, func(c guest.ServiceCall) guest.ServiceResult {
+	var in struct {
+		Packages []pkg `json:&quot;packages&quot;`
+	}
+	if err := json.Unmarshal(c.Input, &amp;in); err != nil {
+		return guest.ServiceError(&quot;unexpected input&quot;)
+	}
+	// …
+	return guest.Answer(map[string]any{&quot;findings&quot;: out})
+})</code></pre>
+      <h2 id="services-today" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Services today</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Service</th><th>Product</th><th>Read</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">sbom.scan</span></td><td>Depotex</td><td><a href="depotex-tutorial-scanner.html" class="text-cta hover:underline">Tutorial: a vulnerability scanner</a></td></tr><tr><td><span class="font-mono text-sm break-words">wiki_pages.macro_render</span></td><td>Wiki</td><td><a href="wiki-blocks.html#search-text" class="text-cta hover:underline">Blocks</a></td></tr><tr><td><span class="font-mono text-sm break-words">wiki_imports.macro</span></td><td>Wiki</td><td><a href="wiki-imports.html" class="text-cta hover:underline">Imports</a></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The <a href="reference-slots-services.html#services" class="text-cta hover:underline">Slots and services reference</a> lists them with what each call carries.</p>
+      <h2 id="good-answers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Good answers</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A service call carries only what the service needs: never people, pages or files beyond what the product documents.</li><li>Treat the input as untrusted. Wiki block parameters, for example, are whatever a page's writers stored: answer what you can and ignore the rest rather than failing.</li><li>An error (<span class="font-mono text-sm break-words">ServiceError</span>) counts against the plugin's health, like a crash. Use it for real failures (a service you depend on is down), not for "this isn't mine": answer empty instead.</li><li>The product picks the time limit and may call several plugins: be quick.</li><li>Inside a service call the plugin's own host calls work (its database, key-value store, outbound requests); calls that act for a person don't, because there is none.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

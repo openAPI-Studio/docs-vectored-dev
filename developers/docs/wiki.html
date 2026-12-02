@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plugins for the Wiki — Plugin Developers</title>
+  <meta name="description" content="What the Wiki offers plugins on top of the basics: blocks in pages, search text, import conversion, the blog sidebar and automation steps.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h1 class="vc-h1">Plugins for the Wiki</h1>
+      <p class="vc-lede">What the Wiki offers plugins on top of the basics: blocks in pages, search text, import conversion, the blog sidebar and automation steps.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The Wiki is a self-hosted team wiki. Plugins for it usually add a kind of block people put in pages, bring content from another tool, or add steps to space automations.</p>
+      <p class="text-muted mb-4">Everything in <a href="what-is-a-plugin.html" class="text-cta hover:underline">Plugin basics</a> works in the Wiki. This part covers what the Wiki adds.</p>
+      <h2 id="what-the-wiki-adds" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What the Wiki adds</h2>
+      <div class="tbl-wrap"><table><thead><tr><th></th><th>What</th><th>Read</th></tr></thead><tbody><tr><td>Blocks in pages</td><td>A <span class="font-mono text-sm break-words">content.macro</span> screen becomes an item in the editor's <strong class="text-text">/</strong> menu, drawn wherever a page holds it</td><td><a href="wiki-first-block.html" class="text-cta hover:underline">Your first block</a>, <a href="wiki-blocks.html" class="text-cta hover:underline">Blocks</a></td></tr><tr><td>Search text</td><td>The <span class="font-mono text-sm break-words">wiki_pages.macro_render</span> service: the text search finds for each of the plugin's blocks</td><td><a href="wiki-blocks.html#search-text" class="text-cta hover:underline">Blocks</a></td></tr><tr><td>Imports</td><td>The <span class="font-mono text-sm break-words">wiki_imports.macro</span> service: turn another wiki's macros into the plugin's blocks</td><td><a href="wiki-imports.html" class="text-cta hover:underline">Imports</a></td></tr><tr><td>The blog sidebar</td><td>A <span class="font-mono text-sm break-words">blog.sidebar</span> panel beside a space's blog posts</td><td><a href="wiki-other-places.html" class="text-cta hover:underline">Other places</a></td></tr><tr><td>Automation steps</td><td>Triggers, conditions and actions in space automations</td><td><a href="wiki-tutorial-automation-action.html" class="text-cta hover:underline">Tutorial: an automation action</a></td></tr><tr><td>Events</td><td>Pages, comments, labels, reviews, spaces, blogs, Q&amp;A, calendars</td><td><a href="wiki-events.html" class="text-cta hover:underline">Wiki events</a></td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/wiki-block-progress-bar.png" alt="Three progress bar blocks from a plugin in a wiki page, drawn in the Wiki&#x27;s own styles" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">wiki-block-progress-bar.png</p>
+          <p class="text-xs text-muted max-w-md">Three progress bar blocks from a plugin in a wiki page, drawn in the Wiki's own styles</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Three progress bar blocks from a plugin in a wiki page, drawn in the Wiki's own styles</figcaption>
+      </figure>
+      <h2 id="tutorials" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Tutorials</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="wiki-first-block.html" class="text-cta hover:underline">Your first block</a>: a progress bar people insert from the <strong class="text-text">/</strong> menu, with search text.</li><li><a href="wiki-tutorial-automation-action.html" class="text-cta hover:underline">An automation action</a>: "Open a ticket" in an issue tracker, from a space automation.</li></ul>
+      <h2 id="coming-next" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Coming next</h2>
+      <p class="text-muted mb-4">Being built now, and documented here when it ships:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Block settings from the manifest.</strong> A block declares its parameters, and the Wiki draws the settings panel and an edit dialog for it, so a block no longer needs its own form.</li><li><strong class="text-text">Blocks with data.</strong> Blocks that keep data while people read (votes, check-ins, laps), store files as page attachments, and update live for everyone viewing the page.</li><li><strong class="text-text">Imports from Forge apps.</strong> Macros of Confluence apps reach <span class="font-mono text-sm break-words">wiki_imports.macro</span> like built-in macros do.</li><li><strong class="text-text">Tools for Kee and AI apps.</strong> Wiki plugins offering tools to Kee and to AI apps outside the Wiki, as Depotex plugins do today.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

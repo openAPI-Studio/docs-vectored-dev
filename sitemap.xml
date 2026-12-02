@@ -391,4 +391,41 @@
   <url><loc>https://docs.vectored.dev/wiki/admin/template-library.html</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/upgrades.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/users-and-directories.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/ai-tools.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/automation-steps.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/compatibility.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/data-and-network.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/depotex-events.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/depotex-tutorial-ai-tool.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/depotex-tutorial-repo-rules.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/depotex-tutorial-scanner.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/depotex.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/events.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/how-a-plugin-runs.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/limits-and-clusters.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/manifest.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/package-sign-ship.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/plugin-api-changelog.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/quickstart.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-go-sdk.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-host-calls.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-limits.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-manifest.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-permissions.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-slots-services.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/reference-ui-sdk.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/screens.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/services.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/set-up.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/settings-and-secrets.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/test-and-debug.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/what-is-a-plugin.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki-blocks.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki-events.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki-first-block.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki-imports.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki-other-places.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki-tutorial-automation-action.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/wiki.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 </urlset>

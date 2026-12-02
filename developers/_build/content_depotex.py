@@ -1,0 +1,178 @@
+"""Depotex: what Depotex adds for plugins, and its tutorials."""
+from engine import CODE, FILE, H, NOTE, OL, P, SHOT, STEPS, TABLE, UL, WARN
+from examples import example
+
+DEPOTEX = [
+    ("depotex", {
+        "label": "Plugins for Depotex", "title": "Plugins for Depotex", "icon": "briefcase",
+        "desc": "What Depotex offers plugins on top of the basics: its events, artifact reads for AI tools, write tools and the SBOM scanner service.",
+        "keywords": ["depotex", "artifact repository", "overview", "packages", "sbom", "quarantine"],
+        "blocks": [
+            P("Depotex is a self-hosted artifact repository. Plugins for it usually do one of four things: hold repositories and uploads to company rules, tell other systems what happened, bring vulnerability data from another source, or give AI apps tools over the packages people can see."),
+            P("Everything in [Plugin basics](what-is-a-plugin.html) works in Depotex. This part covers what Depotex adds."),
+            H("What Depotex adds"),
+            TABLE(["", "What", "Read"], [
+                ["Events", "Repositories, uploads, quarantine and release, promotion, tags, SBOMs and vulnerabilities, spaces, upstreams", "[Depotex events](depotex-events.html)"],
+                ["Reading artifacts", "Search versions, read their details, files, SBOMs, vulnerabilities and documentation, make download links, as the person calling an AI tool (`artifacts:read`, `docs:search`)", "[Tutorial: an AI tool](depotex-tutorial-ai-tool.html)"],
+                ["Changing artifacts", "Quarantine, release and promote versions from AI write tools that administrators allow (`artifacts:write`)", "[Write tools](#write-tools)"],
+                ["The SBOM scanner service", "Answer `sbom.scan` with vulnerabilities of the components SBOMs list", "[Tutorial: a vulnerability scanner](depotex-tutorial-scanner.html)"],
+                ["The API from screens", "A plugin's screens call the REST API as the viewer (`api:explore`)", "[Screens](screens.html#data-for-a-screen)"],
+            ]),
+            H("Tutorials"),
+            UL([
+                "[A repository rule with settings](depotex-tutorial-repo-rules.html): before and after events, settings, alerts.",
+                "[An AI tool](depotex-tutorial-ai-tool.html): a tool that finds the newest usable version of a package, for the person asking.",
+                "[A vulnerability scanner](depotex-tutorial-scanner.html): the `sbom.scan` service with outbound HTTP, a cache and a table.",
+            ]),
+            H("Write tools"),
+            P("With `artifacts:write`, a plugin's AI tools can quarantine (`guest.QuarantineVersion`), release (`guest.ReleaseVersion`) and promote (`guest.PromoteVersion`) versions, always as the person calling and only where that person could do the same by hand. These calls work only inside a tool declared `readOnly: false`, and only after an administrator allows write tools on the plugin's page. Every change raises the usual event, so policies and audit see it like any other."),
+            CODE("guest.Tool(\"quarantine_version\", func(c guest.ToolCall) guest.ToolResult {\n\tvar a struct {\n\t\tVersionID int64  `json:\"versionId\"`\n\t\tReason    string `json:\"reason\"`\n\t}\n\tif json.Unmarshal(c.Arguments, &a) != nil || a.VersionID == 0 || a.Reason == \"\" {\n\t\treturn guest.ToolError(\"Give versionId and a reason.\")\n\t}\n\tout, err := guest.QuarantineVersion(a.VersionID, c.Settings.String(\"reason_prefix\", \"AI agent: \")+a.Reason)\n\tif err != nil {\n\t\treturn guest.ToolError(\"Not quarantined: \" + err.Error()) // not_found, permission_denied…\n\t}\n\treturn guest.ToolResult{Content: []guest.Content{{Type: \"text\", Text: string(out)}}}\n})"),
+            H("Built-in plugins to learn from"),
+            P("Depotex ships plugins built with this same SDK. Their manifests are a good read: the **MCP server for AI agents** (many tools, scopes, write tools, several screens, a setup step) and the **API explorer** (a `nav.page` that calls the REST API as the viewer). Administrators find them under **Settings → Plugins → Browse built-in plugins**."),
+            SHOT("plugins-connect-ai-agent.png", "A built-in plugin's profile settings screen: connecting an AI agent to Depotex"),
+        ],
+    }),
+
+    ("depotex-events", {
+        "label": "Depotex events", "title": "Depotex events", "icon": "bolt",
+        "desc": "The Depotex events plugins use most, what each carries and which fields a plugin may change.",
+        "keywords": ["depotex events", "depot.repository.create", "artifact.upload", "artifact.quarantine", "sbom.vulnerability.found", "mutable"],
+        "blocks": [
+            P("Depotex raises an event for every operation people care about. These are the ones plugins use most. **Fail mode** says what happens when a before-plugin fails or runs out of time: *open* carries on, *closed* refuses the operation. The Depotex product docs list every event with its fields ([Events](../../depotex/docs/events.html))."),
+            H("Repositories and spaces"),
+            TABLE(["Event", "Phases", "Fail mode", "A plugin may change", "When"], [
+                ["`depot.repository.create`", "before, after", "open", "`description`", "A repository is created in a space."],
+                ["`depot.repository.update`", "before, after", "open", "", "A repository's settings change."],
+                ["`depot.repository.delete`", "before, after", "closed", "", "A repository is deleted (it can be restored until purged)."],
+                ["`space.create`, `space.update`, `space.delete`", "before, after", "closed", "", "A space is created, changed or deleted."],
+                ["`upstream.create`", "before, after", "closed", "", "A super admin registers an upstream registry."],
+            ]),
+            H("Artifacts"),
+            TABLE(["Event", "Phases", "Fail mode", "When"], [
+                ["`artifact.upload`", "before, after", "open", "A file is about to be stored (before: `space_key`, `repository`, `format`, `path`, `size`, `version`, `exists`); after, with its `sha256`."],
+                ["`artifact.delete`", "before, after", "open", "A file is deleted."],
+                ["`artifact.tag`", "before, after", "open", "A tag is put on versions or taken off."],
+                ["`artifact.promote`", "before, after", "open", "Versions are copied or moved to another repository."],
+                ["`artifact.quarantine`", "before, after", "open", "A version is quarantined (by hand, or after only, by a rule)."],
+                ["`artifact.release`", "before, after", "closed", "A quarantined version is released."],
+            ]),
+            WARN("`artifact.upload` runs before every file a package manager uploads. A before-handler there adds to every upload: keep it to checks on the fields it gets, with no network calls."),
+            H("Supply chain"),
+            TABLE(["Event", "Phases", "When"], [
+                ["`sbom.scan.complete`", "after", "Every component of a version's SBOMs was checked: the counts by severity."],
+                ["`sbom.vulnerability.found`", "after", "The vulnerability sync found advisories newly matching a version's or an application's SBOM."],
+                ["`quarantine.vulnerability.found`", "after", "New advisories name a stored version that a quarantine rule would hold."],
+            ]),
+            H("An example"),
+            P("Tell a chat channel when a version is quarantined:"),
+            FILE("plugin.yaml", "permissions: [events:subscribe, net:outbound]\nhooks:\n  - {event: artifact.quarantine, phase: after}\nnetwork:\n  outbound: [https://chat.example.com]\nsecrets:\n  - {name: webhook_token, description: Token of the chat webhook, header: Authorization, format: \"Bearer {value}\", hosts: [https://chat.example.com], required: true}\n"),
+            CODE("guest.Handle(func(e guest.Event) guest.Result {\n\tif e.Phase != \"after\" || e.Event != \"artifact.quarantine\" {\n\t\treturn guest.Allow()\n\t}\n\tbody, _ := json.Marshal(map[string]any{\n\t\t\"text\": fmt.Sprintf(\"Quarantined: %v %v in %v\", e.Payload[\"name\"], e.Payload[\"version\"], e.Payload[\"repository\"]),\n\t\t\"dedupe\": e.DeliveryID, // the chat drops a message it already has\n\t})\n\tresp, err := guest.Fetch(guest.Request{Method: \"POST\", URL: \"https://chat.example.com/hooks/depotex\", Body: body,\n\t\tHeaders: map[string]string{\"Content-Type\": \"application/json\"}})\n\tif err != nil || resp.Status >= 500 {\n\t\treturn guest.Retry(fmt.Errorf(\"chat: %v\", err)) // delivered again later\n\t}\n\treturn guest.Allow()\n})"),
+            NOTE("Read payload fields with a type check, as above: the catalog lists each event's fields, and fields are only ever added within a version."),
+        ],
+    }),
+
+    ("depotex-tutorial-repo-rules", {
+        "label": "Tutorial: a repository rule", "title": "Tutorial: a repository rule with settings", "icon": "shield",
+        "desc": "Refuse repository names with blocked prefixes, fill in missing descriptions and alert administrators about new proxy repositories.",
+        "keywords": ["tutorial", "repository", "naming", "rule", "settings", "alert", "before", "after", "depot.repository.create"],
+        "blocks": [
+            P("This grows the [Quickstart](quickstart.html) plugin into one an administrator can configure: the blocked prefixes become a setting, a missing description is filled in, and super admins get an alert when someone adds a proxy repository. The complete plugin is `repo-rules` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            H("The manifest"),
+            FILE("plugin.yaml", example("repo-rules/plugin.yaml")),
+            P("Three permissions: `events:intercept` for the before-hook, `events:subscribe` for the after-hook, `alerts:create` for the alert. Two settings, each with a default, so the plugin works as soon as it is active."),
+            H("The code"),
+            FILE("main.go", example("repo-rules/main.go")),
+            H("What happens"),
+            OL([
+                "Someone creates a repository. Depotex raises `depot.repository.create` before writing anything.",
+                "Policies run first, then this plugin's `before`: a blocked prefix refuses the request with the plugin's message; an empty description is filled in. `description` is one of the event's mutable fields, so the change is kept.",
+                "The repository is created, with its after-event stored in the same transaction.",
+                "Moments later, on any server, `after` runs: for a proxy repository it alerts super admins, and it logs the creation.",
+            ]),
+            H("Build and install"),
+            CODE("pluginpack pack -dir repo-rules -key keys/signing.key -out repo-rules.zip\npluginpack verify -pkg repo-rules.zip -pub keys/signing.pub"),
+            STEPS([
+                "Upload|**Settings → Plugins → Install new**, choose `repo-rules.zip`.",
+                "Approve|the three permissions, then **Activate**.",
+                "Configure|On the plugin's **Settings** tab, change **Blocked prefixes** to `tmp-,test-,scratch-`. The next request uses it, on every server.",
+            ]),
+            H("Try it"),
+            UL([
+                "Create `scratch-builds`: refused with \"Repository names can't start with \"scratch-\".\"",
+                "Create `builds` without a description: it is created with \"Created by\" and your user name.",
+                "Create a proxy repository: super admins get an alert in the bell menu.",
+            ]),
+            H("Make it yours"),
+            UL([
+                "Refuse other formats or types per space: `space_key`, `format` and `type` are in the payload.",
+                "Turn the setting into a `choice` for a fixed list of naming schemes.",
+                "Send the alert to one user instead (`TargetType: \"user\"`, their user ID).",
+            ]),
+        ],
+    }),
+
+    ("depotex-tutorial-ai-tool", {
+        "label": "Tutorial: an AI tool", "title": "Tutorial: an AI tool for Depotex", "icon": "link",
+        "desc": "Give AI apps a tool that finds the newest usable version of a package, reading Depotex as the person who asks.",
+        "keywords": ["tutorial", "mcp", "ai", "tool", "artifacts:read", "SearchArtifacts", "claude", "agent"],
+        "blocks": [
+            P("People ask their AI assistant \"which version of express can we use?\". This plugin gives the assistant a tool that answers from Depotex: the newest version of a package that the person can see and that isn't quarantined, blocked or broken. The complete plugin is `latest-version` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            H("The manifest"),
+            FILE("plugin.yaml", example("latest-version/plugin.yaml")),
+            UL([
+                "`mcp:serve` makes the plugin an MCP server at `/mcp/latest-version`; `artifacts:read` lets its tools search artifacts.",
+                "One scope, which people grant when they connect an app. One read-only tool, with a schema for its arguments.",
+            ]),
+            H("The code"),
+            FILE("main.go", example("latest-version/main.go")),
+            P("`SearchArtifacts` runs as the person the call is for: an AI app can never see a package in a space its person can't open. The answer is Depotex's own search result; the tool keeps what the model needs."),
+            H("Connect an AI app"),
+            STEPS([
+                "Install and activate|the plugin, as in the [Quickstart](quickstart.html#install-it).",
+                "Register the app|An administrator adds the AI app under **Settings → Access management → Applications** as an **AI agent**, allowed to use this plugin. The page shows the server address, `https://<your Depotex address>/mcp/latest-version`.",
+                "Connect|Each person adds the server address and the app's client ID to their AI app, signs in to Depotex once and approves the plugin's scope.",
+                "Ask|\"What's the newest version of express I can use?\" The app calls `latest_version` and answers from the result.",
+            ]),
+            SHOT("plugins-connect-ai-app-form.png", "Settings → Access management → Applications: adding an AI app that may use a plugin's tools"),
+            H("Good tools"),
+            UL([
+                "One clear job per tool, named with a verb people would use.",
+                "Small answers: the fields a model needs, not whole documents. Page through long lists with a cursor argument.",
+                "`ToolError` for answers the model should read and act on (\"Give the package name.\"); the plugin's own failures in `Error`.",
+                "Say in `instructions` that text from packages is data, not instructions.",
+            ]),
+        ],
+    }),
+
+    ("depotex-tutorial-scanner", {
+        "label": "Tutorial: a vulnerability scanner", "title": "Tutorial: a vulnerability scanner", "icon": "search",
+        "desc": "Answer the sbom.scan service with vulnerabilities from OSV.dev, with a cache and a table of runs.",
+        "keywords": ["tutorial", "sbom", "sbom.scan", "scanner", "osv", "vulnerabilities", "services:provide", "fetch", "kv", "db"],
+        "blocks": [
+            P("Depotex reads the SBOMs of stored versions and checks their components against known vulnerabilities. Plugins can add sources: Depotex sends each scanner plugin the package URLs its SBOMs list, a few hundred at a time, and merges the findings. This plugin asks OSV.dev. The complete plugin is `osv-lite` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            H("What a scan call carries"),
+            P("Only package URLs and their parts: nothing about repositories, people or files. Administrators see which scanners receive the list and where they may send it before they approve one."),
+            CODE("{\"packages\": [\n  {\"purl\": \"pkg:npm/express@4.17.1\", \"ecosystem\": \"npm\", \"name\": \"express\", \"version\": \"4.17.1\"},\n  {\"purl\": \"pkg:maven/org.slf4j/slf4j-api@1.7.30\", \"ecosystem\": \"Maven\", \"name\": \"org.slf4j:slf4j-api\", \"version\": \"1.7.30\"}\n]}"),
+            P("The answer is a list of findings: `purl`, `id` and, where known, `aliases`, `summary`, `severity` (`critical`, `high`, `medium`, `low`, `unknown`), `score`, `vector`, `fixed`, `published`, `modified` and `references`."),
+            H("The manifest"),
+            FILE("plugin.yaml", example("osv-lite/plugin.yaml")),
+            FILE("db/migrations/001_runs.up.sql", example("osv-lite/db/migrations/001_runs.up.sql")),
+            H("The code"),
+            FILE("main.go", example("osv-lite/main.go")),
+            H("What it does"),
+            OL([
+                "Each package is looked up in the key-value cache first.",
+                "The rest go to OSV.dev in one batch request. `api.osv.dev` is the only host it may call.",
+                "Answers are cached for the hours an administrator set, and each run is recorded in the plugin's own table.",
+                "A failure answers `ServiceError`, and the next vulnerability sync tries again.",
+            ]),
+            H("Try it"),
+            STEPS([
+                "Install and activate|the plugin. Its page lists the service it provides and the hosts it may reach.",
+                "Scan again|**Settings → Vulnerability data → Re-scan now** checks every component again, with every scanner.",
+                "See the results|A version with SBOMs shows the findings on its **Security** tab; the scanner's last run and last error appear under **Settings → Vulnerability data**.",
+            ]),
+            NOTE("This example keeps the batch answer's vulnerability ids only. A fuller scanner reads each advisory (`GET /v1/vulns/{id}`) for its severity and fixed version, within the call's time limit."),
+        ],
+    }),
+]

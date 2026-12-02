@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial: your first block — Plugin Developers</title>
+  <meta name="description" content="Build a progress bar block people insert from the editor's / menu, that search can find.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Tutorial: your first block</h1>
+      <p class="vc-lede">Build a progress bar block people insert from the editor's / menu, that search can find.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">This builds a <strong class="text-text">Progress bar</strong> block: writers insert it from the editor's <strong class="text-text">/</strong> menu, set a label and a percentage, and readers see the bar. Search finds it by its label. The complete plugin is <span class="font-mono text-sm break-words">progress-bar</span> in the <a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">examples</a>; it is the Wiki's own sample plugin, built with the public SDK.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/wiki-block-progress-bar-edit.png" alt="The block in the editor: the bar and its form, drawn by the plugin in a frame" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">wiki-block-progress-bar-edit.png</p>
+          <p class="text-xs text-muted max-w-md">The block in the editor: the bar and its form, drawn by the plugin in a frame</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The block in the editor: the bar and its form, drawn by the plugin in a frame</figcaption>
+      </figure>
+      <h2 id="the-manifest" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The manifest</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted"># Wiki: a block people insert from the editor&#x27;s &quot;/&quot; menu. It also gives
+# search the bar&#x27;s text, and turns another wiki&#x27;s &quot;progress&quot; macro into
+# this block when a space is imported.
+name: progress-bar
+id: com.example.progress-bar
+version: 1.0.0
+type: embedded
+description: Adds a progress bar block to wiki pages, gives search its label and percentage, and converts imported progress macros.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [services:provide]
+provides:
+  - wiki_pages.macro_render
+  - wiki_imports.macro
+ui:
+  slots:
+    - id: bar
+      slot: content.macro
+      label: {en: Progress bar, de: Fortschrittsbalken}
+      entry: ui/index.html
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The <span class="font-mono text-sm break-words">content.macro</span> slot named <span class="font-mono text-sm break-words">bar</span> becomes <strong class="text-text">Progress bar</strong> in the <strong class="text-text">/</strong> menu (in German, <strong class="text-text">Fortschrittsbalken</strong>).</li><li><span class="font-mono text-sm break-words">services:provide</span> with <span class="font-mono text-sm break-words">wiki_pages.macro_render</span> gives search its text; <span class="font-mono text-sm break-words">wiki_imports.macro</span> is for <a href="wiki-imports.html" class="text-cta hover:underline">imports</a>.</li><li>No other permission: a block needs none to be drawn.</li></ul>
+      <h2 id="the-block-s-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The block's page</h2>
+      <p class="text-muted mb-4">The page is drawn sandboxed wherever a page holds the block. It gets the block's parameters and whether it is being read or edited in <span class="font-mono text-sm break-words">dx.context</span>. In the editor it saves with the host method <span class="font-mono text-sm break-words">macro.update</span>: the new parameters, and one line of text for readers who can't see the frame and for search.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">ui/index.html</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">&lt;!doctype html&gt;
+&lt;!--
+  Sample wiki plugin block (the wiki&#x27;s content.macro slot). The host draws
+  this page sandboxed wherever a page holds the block, and tells it the
+  block&#x27;s parameters in its context: { mode: &quot;view&quot; | &quot;edit&quot;, params }.
+  In the editor it changes them with the host method macro.update, which
+  stores them in the page with a line of text for readers without the frame.
+  Style only with --dx-* variables; text comes from messages.js in the
+  user&#x27;s language; set text with textContent, never markup.
+--&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Progress bar&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: transparent; }
+    body {
+      font-family: var(--dx-font-sans, system-ui, sans-serif);
+      font-size: var(--dx-text-sm);
+      line-height: var(--dx-text-sm-line-height);
+      color: var(--dx-color-text);
+      padding: var(--dx-space-3) var(--dx-space-4);
+    }
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--dx-space-2); margin-bottom: var(--dx-space-2); }
+    .label { font-weight: var(--dx-font-weight-semibold); overflow-wrap: anywhere; }
+    .value { color: var(--dx-color-text-muted); font-variant-numeric: tabular-nums; }
+    .track { height: var(--dx-space-3); border-radius: var(--dx-radius-full); background: var(--dx-color-border); overflow: hidden; }
+    .fill { height: 100%; border-radius: var(--dx-radius-full); background: var(--dx-color-primary); transition: inline-size var(--dx-duration-normal) var(--dx-ease-standard); }
+    form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--dx-space-3); margin-top: var(--dx-space-4); }
+    form[hidden] { display: none; }
+    label { display: flex; flex-direction: column; gap: var(--dx-space-1); color: var(--dx-color-text-muted); font-size: var(--dx-text-xs); }
+    label.grow { flex: 1 1 12rem; }
+    input {
+      min-height: var(--dx-size-touch-target);
+      padding: var(--dx-space-2) var(--dx-space-3);
+      border-radius: var(--dx-radius-sm);
+      border: 1px solid var(--dx-color-border);
+      background: var(--dx-color-background);
+      color: var(--dx-color-text);
+      font: inherit;
+      font-size: var(--dx-text-sm);
+    }
+    input[type=&quot;number&quot;] { inline-size: 7rem; }
+    input:focus-visible, button:focus-visible { outline: var(--dx-focus-ring-width) solid var(--dx-color-primary); outline-offset: var(--dx-focus-ring-offset); }
+    button {
+      min-height: var(--dx-size-touch-target);
+      padding: var(--dx-space-2) var(--dx-space-4);
+      border-radius: var(--dx-radius-sm);
+      border: 1px solid var(--dx-color-primary);
+      background: var(--dx-color-primary);
+      color: var(--dx-color-primary-fg);
+      font: inherit;
+      font-weight: var(--dx-font-weight-semibold);
+      cursor: pointer;
+    }
+    .note { margin: var(--dx-space-2) 0 0; color: var(--dx-color-text-muted); font-size: var(--dx-text-xs); min-height: 1lh; }
+    .note.error { color: var(--dx-color-error); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;head&quot;&gt;
+    &lt;span class=&quot;label&quot; id=&quot;label&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;value&quot; id=&quot;value&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;track&quot; role=&quot;progressbar&quot; id=&quot;bar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;form id=&quot;form&quot; hidden&gt;
+    &lt;label class=&quot;grow&quot;&gt;&lt;span data-t=&quot;label&quot;&gt;Label&lt;/span&gt;&lt;input id=&quot;in-label&quot; maxlength=&quot;200&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;span data-t=&quot;percent&quot;&gt;Done (%)&lt;/span&gt;&lt;input id=&quot;in-percent&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot; data-t=&quot;save&quot;&gt;Save&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p class=&quot;note&quot; id=&quot;note&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;
+
+  &lt;script type=&quot;module&quot;&gt;
+    import { connect } from &#x27;./sdk.js&#x27;;
+    import { catalogs } from &#x27;./messages.js&#x27;;
+
+    const $ = (id) =&gt; document.getElementById(id);
+    const dx = await connect();
+    let m = catalogs.en;
+    const t = (key, values = {}) =&gt; (m[key] ?? catalogs.en[key]).replace(/\{(\w+)\}/g, (_, k) =&gt; String(values[k] ?? &#x27;&#x27;));
+
+    // The block&#x27;s parameters, from the page: anything a writer put there, so read with care.
+    const p = dx.context.params &amp;&amp; typeof dx.context.params === &#x27;object&#x27; ? dx.context.params : {};
+    let label = typeof p.label === &#x27;string&#x27; ? p.label.slice(0, 200) : &#x27;&#x27;;
+    let percent = Number.isFinite(p.percent) ? Math.min(100, Math.max(0, Math.round(p.percent))) : 0;
+    const editing = dx.context.mode === &#x27;edit&#x27;;
+
+    const draw = () =&gt; {
+      m = catalogs[dx.pickLocale(Object.keys(catalogs))];
+      document.querySelectorAll(&#x27;[data-t]&#x27;).forEach((el) =&gt; { el.textContent = t(el.dataset.t); });
+      const shown = new Intl.NumberFormat(dx.locale, { style: &#x27;percent&#x27;, maximumFractionDigits: 0 }).format(percent / 100);
+      $(&#x27;label&#x27;).textContent = label || t(&#x27;untitled&#x27;);
+      $(&#x27;value&#x27;).textContent = t(&#x27;done&#x27;, { percent: shown });
+      $(&#x27;fill&#x27;).style.inlineSize = percent + &#x27;%&#x27;;
+      $(&#x27;bar&#x27;).setAttribute(&#x27;aria-valuenow&#x27;, String(percent));
+      $(&#x27;bar&#x27;).setAttribute(&#x27;aria-label&#x27;, label || t(&#x27;untitled&#x27;));
+    };
+
+    if (editing) {
+      $(&#x27;form&#x27;).hidden = false;
+      $(&#x27;in-label&#x27;).value = label;
+      $(&#x27;in-percent&#x27;).value = String(percent);
+      $(&#x27;form&#x27;).addEventListener(&#x27;submit&#x27;, async (e) =&gt; {
+        e.preventDefault();
+        const nextLabel = $(&#x27;in-label&#x27;).value.trim().slice(0, 200);
+        const nextPercent = Math.min(100, Math.max(0, Math.round(Number($(&#x27;in-percent&#x27;).value) || 0)));
+        const note = $(&#x27;note&#x27;);
+        note.hidden = false;
+        try {
+          // The text is what readers without the frame see, and what search finds.
+          await dx.request(&#x27;macro.update&#x27;, { params: { label: nextLabel, percent: nextPercent }, text: (nextLabel ? nextLabel + &#x27; &#x27; : &#x27;&#x27;) + nextPercent + &#x27;%&#x27; });
+          label = nextLabel;
+          percent = nextPercent;
+          draw();
+          note.className = &#x27;note&#x27;;
+          note.textContent = t(&#x27;saved&#x27;);
+        } catch (err) {
+          note.className = &#x27;note error&#x27;;
+          note.textContent = t(&#x27;failed&#x27;, { code: err.code });
+        }
+      });
+    }
+    draw();
+    dx.onLocaleChange(draw);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">ui/messages.js</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">// The plugin&#x27;s own translations: the host tells the frame the user&#x27;s
+// language (dx.locale) and it picks the closest one with dx.pickLocale().
+// A JS module, not JSON: the sandbox CSP allows scripts from the host but
+// no fetch().
+export const catalogs = {
+  en: {
+    label: &#x27;Label&#x27;,
+    percent: &#x27;Done (%)&#x27;,
+    untitled: &#x27;Progress&#x27;,
+    done: &#x27;{percent} done&#x27;,
+    save: &#x27;Save&#x27;,
+    saved: &#x27;Saved&#x27;,
+    failed: &#x27;Not saved: {code}&#x27;,
+  },
+  de: {
+    label: &#x27;Bezeichnung&#x27;,
+    percent: &#x27;Erledigt (%)&#x27;,
+    untitled: &#x27;Fortschritt&#x27;,
+    done: &#x27;{percent} erledigt&#x27;,
+    save: &#x27;Speichern&#x27;,
+    saved: &#x27;Gespeichert&#x27;,
+    failed: &#x27;Nicht gespeichert: {code}&#x27;,
+  },
+};
+</code></pre></div>
+      <h2 id="the-plugin-code" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The plugin code</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">main.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">//go:build wasip1
+
+// progress-bar: a wiki block drawn by the plugin (ui/index.html, slot
+// content.macro), the text search finds for it (wiki_pages.macro_render),
+// and the conversion of imported macros (wiki_imports.macro).
+package main
+
+import (
+	&quot;encoding/json&quot;
+	&quot;fmt&quot;
+	&quot;strconv&quot;
+	&quot;strings&quot;
+	&quot;unicode/utf8&quot;
+
+	&quot;vectored.dev/plugin-sdk/go/guest&quot;
+)
+
+// params are the block&#x27;s parameters, as the frame stores them.
+type params struct {
+	Label   string  `json:&quot;label&quot;`
+	Percent float64 `json:&quot;percent&quot;`
+}
+
+func init() {
+	// Search text: called when a page with the block is published.
+	guest.Serve(&quot;wiki_pages.macro_render&quot;, func(c guest.ServiceCall) guest.ServiceResult {
+		var in struct {
+			Slot   string `json:&quot;slot&quot;`
+			Params params `json:&quot;params&quot;`
+		}
+		// Parameters are whatever a page&#x27;s writers stored: anything this
+		// plugin can&#x27;t read gets no text (an error would count against it).
+		if err := json.Unmarshal(c.Input, &amp;in); err != nil || in.Slot != &quot;bar&quot; {
+			return guest.Answer(map[string]string{&quot;text&quot;: &quot;&quot;})
+		}
+		return guest.Answer(map[string]string{&quot;text&quot;: text(in.Params)})
+	})
+
+	// Imports: called for each macro the import doesn&#x27;t convert itself.
+	guest.Serve(&quot;wiki_imports.macro&quot;, func(c guest.ServiceCall) guest.ServiceResult {
+		var in struct {
+			Name   string            `json:&quot;name&quot;`
+			Params map[string]string `json:&quot;params&quot;`
+			Body   string            `json:&quot;body&quot;`
+		}
+		if err := json.Unmarshal(c.Input, &amp;in); err != nil || in.Name != &quot;progress&quot; {
+			return guest.Answer(map[string]string{}) // not ours: empty answer
+		}
+		pct, _ := strconv.ParseFloat(strings.TrimSuffix(in.Params[&quot;percentage&quot;], &quot;%&quot;), 64)
+		p := params{Label: in.Params[&quot;title&quot;], Percent: pct}
+		return guest.Answer(map[string]any{&quot;slot&quot;: &quot;bar&quot;, &quot;params&quot;: p, &quot;text&quot;: text(p)})
+	})
+}
+
+// text is what search finds for a bar, and what readers without the
+// frame see: its label and percentage.
+func text(p params) string {
+	label := strings.Join(strings.Fields(p.Label), &quot; &quot;)
+	if utf8.RuneCountInString(label) &gt; 200 {
+		label = string([]rune(label)[:200])
+	}
+	pct := min(max(int(p.Percent+0.5), 0), 100)
+	if label == &quot;&quot; {
+		return fmt.Sprintf(&quot;%d%%&quot;, pct)
+	}
+	return fmt.Sprintf(&quot;%s %d%%&quot;, label, pct)
+}
+
+func main() {}
+</code></pre></div>
+      <p class="text-muted mb-4">When a page with the block is published, the Wiki asks the plugin for each of its blocks' search text. Parameters are whatever writers stored, so the code reads them with care and answers empty text, never an error, for anything it can't read.</p>
+      <h2 id="build-and-try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Build and try it</h2>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">pluginpack pack -dir progress-bar -key keys/signing.key -out progress-bar.zip</code></pre>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install</span> &mdash; In the Wiki, <strong class="text-text">Settings → Plugins → Install new</strong>, upload <span class="font-mono text-sm break-words">progress-bar.zip</span>, approve <span class="font-mono text-sm break-words">services:provide</span> and activate.</li><li class="pl-2"><span class="text-text font-medium">Insert</span> &mdash; Open a page in the editor, type <strong class="text-text">/</strong> and choose <strong class="text-text">Progress bar</strong>. Set a label and a percentage and choose <strong class="text-text">Save</strong>.</li><li class="pl-2"><span class="text-text font-medium">Publish and search</span> &mdash; Publish the page, then search for the label: the page is found.</li><li class="pl-2"><span class="text-text font-medium">Deactivate</span> &mdash; Deactivate the plugin and open the page: each block shows its saved text instead. Activate it again and the bars come back.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/macros-plugin-block.png" alt="A plugin block on a published wiki page" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">macros-plugin-block.png</p>
+          <p class="text-xs text-muted max-w-md">A plugin block on a published wiki page</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A plugin block on a published wiki page</figcaption>
+      </figure>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

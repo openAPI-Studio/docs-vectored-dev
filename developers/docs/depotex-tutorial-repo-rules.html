@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial: a repository rule with settings — Plugin Developers</title>
+  <meta name="description" content="Refuse repository names with blocked prefixes, fill in missing descriptions and alert administrators about new proxy repositories.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></div>
+      <h1 class="vc-h1">Tutorial: a repository rule with settings</h1>
+      <p class="vc-lede">Refuse repository names with blocked prefixes, fill in missing descriptions and alert administrators about new proxy repositories.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">This grows the <a href="quickstart.html" class="text-cta hover:underline">Quickstart</a> plugin into one an administrator can configure: the blocked prefixes become a setting, a missing description is filled in, and super admins get an alert when someone adds a proxy repository. The complete plugin is <span class="font-mono text-sm break-words">repo-rules</span> in the <a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">examples</a>.</p>
+      <h2 id="the-manifest" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The manifest</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted"># Depotex: refuses repository names with a blocked prefix, fills in a
+# missing description, and alerts administrators about new proxy repositories.
+name: repo-rules
+id: com.example.repo-rules
+version: 1.0.0
+type: embedded
+description: Refuses repository names with a blocked prefix, fills in a missing description and tells administrators about new proxy repositories.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [events:intercept, events:subscribe, alerts:create]
+hooks:
+  - {event: depot.repository.create, phase: before, priority: 10}
+  - {event: depot.repository.create, phase: after}
+settings:
+  - key: blocked_prefixes
+    title: Blocked prefixes
+    description: Comma-separated name prefixes that new repositories can&#x27;t start with.
+    type: string
+    default: &quot;tmp-,test-&quot;
+    maxLength: 200
+  - key: alert_on_proxy
+    title: Alert on new proxy repositories
+    description: Tell super admins when someone adds a proxy repository.
+    type: boolean
+    default: true
+</code></pre></div>
+      <p class="text-muted mb-4">Three permissions: <span class="font-mono text-sm break-words">events:intercept</span> for the before-hook, <span class="font-mono text-sm break-words">events:subscribe</span> for the after-hook, <span class="font-mono text-sm break-words">alerts:create</span> for the alert. Two settings, each with a default, so the plugin works as soon as it is active.</p>
+      <h2 id="the-code" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The code</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">main.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">//go:build wasip1
+
+// repo-rules: a Depotex plugin that checks repositories as they are created.
+package main
+
+import (
+	&quot;strings&quot;
+
+	&quot;vectored.dev/plugin-sdk/go/guest&quot;
+)
+
+func init() {
+	guest.Handle(func(e guest.Event) guest.Result {
+		if e.Event != &quot;depot.repository.create&quot; {
+			return guest.Allow()
+		}
+		if e.Phase == &quot;before&quot; {
+			return before(e)
+		}
+		return after(e)
+	})
+}
+
+// before runs inside the request: it may refuse the repository or change
+// its mutable fields (here: description).
+func before(e guest.Event) guest.Result {
+	name, _ := e.Payload[&quot;name&quot;].(string)
+	for _, p := range strings.Split(e.Settings.String(&quot;blocked_prefixes&quot;, &quot;&quot;), &quot;,&quot;) {
+		if p = strings.TrimSpace(p); p != &quot;&quot; &amp;&amp; strings.HasPrefix(name, p) {
+			return guest.Deny(&quot;Repository names can&#x27;t start with \&quot;&quot; + p + &quot;\&quot;.&quot;)
+		}
+	}
+	if d, _ := e.Payload[&quot;description&quot;].(string); d == &quot;&quot; {
+		e.Payload[&quot;description&quot;] = &quot;Created by &quot; + e.Actor
+		return guest.Modify(e.Payload)
+	}
+	return guest.Allow()
+}
+
+// after runs once the repository exists, outside the request, and may be
+// delivered more than once: DeliveryID is the same on every retry.
+func after(e guest.Event) guest.Result {
+	name, _ := e.Payload[&quot;name&quot;].(string)
+	kind, _ := e.Payload[&quot;type&quot;].(string)
+	if kind == &quot;proxy&quot; &amp;&amp; e.Settings.Bool(&quot;alert_on_proxy&quot;, true) {
+		guest.CreateAlert(guest.Alert{
+			Severity:   &quot;info&quot;,
+			TargetType: &quot;role&quot;,
+			TargetValue: []string{&quot;super_admin&quot;},
+			Title:      &quot;New proxy repository &quot; + name,
+			Message:    &quot;Created by &quot; + e.Actor + &quot;.&quot;,
+			Category:   &quot;repo-rules&quot;,
+		})
+	}
+	guest.Log(&quot;info&quot;, &quot;repository created: &quot;+name)
+	return guest.Allow()
+}
+
+func main() {}
+</code></pre></div>
+      <h2 id="what-happens" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. What happens</h2>
+      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>Someone creates a repository. Depotex raises <span class="font-mono text-sm break-words">depot.repository.create</span> before writing anything.</li><li>Policies run first, then this plugin's <span class="font-mono text-sm break-words">before</span>: a blocked prefix refuses the request with the plugin's message; an empty description is filled in. <span class="font-mono text-sm break-words">description</span> is one of the event's mutable fields, so the change is kept.</li><li>The repository is created, with its after-event stored in the same transaction.</li><li>Moments later, on any server, <span class="font-mono text-sm break-words">after</span> runs: for a proxy repository it alerts super admins, and it logs the creation.</li></ol>
+      <h2 id="build-and-install" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Build and install</h2>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">pluginpack pack -dir repo-rules -key keys/signing.key -out repo-rules.zip
+pluginpack verify -pkg repo-rules.zip -pub keys/signing.pub</code></pre>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Upload</span> &mdash; <strong class="text-text">Settings → Plugins → Install new</strong>, choose <span class="font-mono text-sm break-words">repo-rules.zip</span>.</li><li class="pl-2"><span class="text-text font-medium">Approve</span> &mdash; the three permissions, then <strong class="text-text">Activate</strong>.</li><li class="pl-2"><span class="text-text font-medium">Configure</span> &mdash; On the plugin's <strong class="text-text">Settings</strong> tab, change <strong class="text-text">Blocked prefixes</strong> to <span class="font-mono text-sm break-words">tmp-,test-,scratch-</span>. The next request uses it, on every server.</li></ol>
+      <h2 id="try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Try it</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Create <span class="font-mono text-sm break-words">scratch-builds</span>: refused with "Repository names can't start with "scratch-"."</li><li>Create <span class="font-mono text-sm break-words">builds</span> without a description: it is created with "Created by" and your user name.</li><li>Create a proxy repository: super admins get an alert in the bell menu.</li></ul>
+      <h2 id="make-it-yours" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Make it yours</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Refuse other formats or types per space: <span class="font-mono text-sm break-words">space_key</span>, <span class="font-mono text-sm break-words">format</span> and <span class="font-mono text-sm break-words">type</span> are in the payload.</li><li>Turn the setting into a <span class="font-mono text-sm break-words">choice</span> for a fixed list of naming schemes.</li><li>Send the alert to one user instead (<span class="font-mono text-sm break-words">TargetType: "user"</span>, their user ID).</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

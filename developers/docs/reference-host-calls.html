@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host calls and errors — Plugin Developers</title>
+  <meta name="description" content="Every host call, the permission it needs, and the error codes it can return.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <h1 class="vc-h1">Host calls and errors</h1>
+      <p class="vc-lede">Every host call, the permission it needs, and the error codes it can return.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Host calls are how a plugin reaches anything outside its sandbox. The Go SDK wraps each one in a function; plugins in other languages send the JSON request themselves through the <span class="font-mono text-sm break-words">depotex.call</span> import (see <a href="how-a-plugin-runs.html#the-abi" class="text-cta hover:underline">How a plugin runs</a>).</p>
+      <h2 id="calls" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Calls</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Call</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">artifacts.advisory</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: what an advisory affects (<span class="font-mono text-sm break-words">Advisory</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.attachments</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: a version's files (<span class="font-mono text-sm break-words">ArtifactAttachments</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.components</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: find a component across SBOMs (<span class="font-mono text-sm break-words">SearchComponents</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.download_link</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: a short-lived download link for the caller (<span class="font-mono text-sm break-words">ArtifactDownloadLink</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.promote</span></td><td><span class="font-mono text-sm break-words">artifacts:write</span></td><td>Depotex: promote a version, from a write tool (<span class="font-mono text-sm break-words">PromoteVersion</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.quarantine</span></td><td><span class="font-mono text-sm break-words">artifacts:write</span></td><td>Depotex: quarantine a version, from a write tool (<span class="font-mono text-sm break-words">QuarantineVersion</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.release</span></td><td><span class="font-mono text-sm break-words">artifacts:write</span></td><td>Depotex: release a version, from a write tool (<span class="font-mono text-sm break-words">ReleaseVersion</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.sbom</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: a version's SBOMs and components (<span class="font-mono text-sm break-words">ArtifactSBOM</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.search</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: find versions the caller can see (<span class="font-mono text-sm break-words">SearchArtifacts</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.version</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: one version's details (<span class="font-mono text-sm break-words">ArtifactVersion</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">artifacts.vulnerabilities</span></td><td><span class="font-mono text-sm break-words">artifacts:read</span></td><td>Depotex: what is known about a version's components (<span class="font-mono text-sm break-words">ArtifactVulnerabilities</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">automation.trigger</span></td><td><span class="font-mono text-sm break-words">automation:triggers</span></td><td>Start the automations waiting for one of the plugin's triggers (<span class="font-mono text-sm break-words">RaiseTrigger</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">db.query</span></td><td><span class="font-mono text-sm break-words">db:own</span></td><td>One SQL statement in the plugin's own schema (<span class="font-mono text-sm break-words">DBQuery</span>, <span class="font-mono text-sm break-words">DBExec</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">db.tx</span></td><td><span class="font-mono text-sm break-words">db:own</span></td><td>Several statements in one transaction (<span class="font-mono text-sm break-words">DBTx</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">docs.get</span></td><td><span class="font-mono text-sm break-words">docs:search</span></td><td>Depotex: read one document (<span class="font-mono text-sm break-words">GetDoc</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">docs.search</span></td><td><span class="font-mono text-sm break-words">docs:search</span></td><td>Depotex: search documentation inside artifacts (<span class="font-mono text-sm break-words">SearchDocs</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">docs.sources</span></td><td><span class="font-mono text-sm break-words">docs:search</span></td><td>Depotex: which artifacts carry documentation (<span class="font-mono text-sm break-words">DocSources</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">http.fetch</span></td><td><span class="font-mono text-sm break-words">net:outbound</span></td><td>HTTPS to a host on <span class="font-mono text-sm break-words">network.outbound</span> (<span class="font-mono text-sm break-words">Fetch</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">kv.delete</span></td><td><span class="font-mono text-sm break-words">kv:own</span></td><td>Remove a key (<span class="font-mono text-sm break-words">KVDelete</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">kv.get</span></td><td><span class="font-mono text-sm break-words">kv:own</span></td><td>Read a key (<span class="font-mono text-sm break-words">KVGet</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">kv.incr</span></td><td><span class="font-mono text-sm break-words">kv:own</span></td><td>Add to a counter (<span class="font-mono text-sm break-words">KVIncr</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">kv.list</span></td><td><span class="font-mono text-sm break-words">kv:own</span></td><td>List keys by prefix (<span class="font-mono text-sm break-words">KVList</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">kv.set</span></td><td><span class="font-mono text-sm break-words">kv:own</span></td><td>Write a key with an expiry (<span class="font-mono text-sm break-words">KVSet</span>).</td></tr></tbody></table></div>
+      <h2 id="errors" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Errors</h2>
+      <p class="text-muted mb-4">A refused or failed call returns a <span class="font-mono text-sm break-words">*guest.HostError</span> with one of these codes. Check it with <span class="font-mono text-sm break-words">errors.As</span>.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">var he *guest.HostError
+if errors.As(err, &amp;he) &amp;&amp; he.Code == &quot;rate_limited&quot; {
+	return guest.Retry(err) // an after-event is delivered again later
+}</code></pre>
+      <div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">failed</span></td><td>Something else failed; the product logged it.</td></tr><tr><td><span class="font-mono text-sm break-words">invalid</span></td><td>The request is malformed: a bad key, SQL that isn't one statement, a payload key that isn't declared.</td></tr><tr><td><span class="font-mono text-sm break-words">kv_full</span></td><td>The plugin already has its <span class="font-mono text-sm break-words">maxKeys</span> keys.</td></tr><tr><td><span class="font-mono text-sm break-words">not_allowed</span></td><td>The URL isn't on the outbound list, or resolves to a private address.</td></tr><tr><td><span class="font-mono text-sm break-words">not_found</span></td><td>What the call names doesn't exist, or the caller can't see it.</td></tr><tr><td><span class="font-mono text-sm break-words">permission_denied</span></td><td>The plugin wasn't given the permission the call needs, or the call isn't allowed here (an artifact call outside an AI tool call).</td></tr><tr><td><span class="font-mono text-sm break-words">quota_exceeded</span></td><td>The plugin's database is over its quota: only deletes run until it shrinks.</td></tr><tr><td><span class="font-mono text-sm break-words">rate_limited</span></td><td>Over a calls-per-second or per-minute budget.</td></tr><tr><td><span class="font-mono text-sm break-words">sql_error</span></td><td>Postgres refused the statement; the message says why.</td></tr><tr><td><span class="font-mono text-sm break-words">timeout</span></td><td>The call ran out of time (statement timeout, request timeout).</td></tr><tr><td><span class="font-mono text-sm break-words">too_large</span></td><td>A value, request or answer is over its limit.</td></tr><tr><td><span class="font-mono text-sm break-words">unavailable</span></td><td>The store behind the call is down (Redis in a cluster, the database). Retry later.</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

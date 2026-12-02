@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screens: pages, cards, widgets and blocks — Plugin Developers</title>
+  <meta name="description" content="Add your own HTML screens in the places a product offers, styled like the product and in the person's language.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Screens: pages, cards, widgets and blocks</h1>
+      <p class="vc-lede">Add your own HTML screens in the places a product offers, styled like the product and in the person's language.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A plugin adds screens by naming a <strong class="text-text">slot</strong> (a place the product offers) and an HTML page in its <span class="font-mono text-sm break-words">ui/</span> folder. The product draws the page in a sandboxed frame while the plugin is active, and removes it when the plugin is deactivated.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">ui:
+  slots:
+    - id: page
+      slot: nav.page                 # its own page, under Plugins in the left menu
+      label: {en: Scan history, de: Scan-Verlauf}
+      icon: shield
+      entry: ui/index.html
+    - id: widget
+      slot: dashboard.widget
+      label: {en: Recent scans}
+      entry: ui/widget.html
+      permission: plugins:read     # only people with this permission see it
+</code></pre></div>
+      <h2 id="places" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Places</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Slot</th><th>Where</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">nav.page</span></td><td>The plugin's own full page, listed under <strong class="text-text">Plugins</strong> in the left menu.</td></tr><tr><td><span class="font-mono text-sm break-words">dashboard.widget</span></td><td>A card on the dashboard.</td></tr><tr><td><span class="font-mono text-sm break-words">settings.page</span></td><td>Its own entry under Settings.</td></tr><tr><td><span class="font-mono text-sm break-words">settings.section</span></td><td>A card on an existing settings page (<span class="font-mono text-sm break-words">page:</span> names it, such as <span class="font-mono text-sm break-words">applications</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">plugin.details</span></td><td>A card on the plugin's own page in Settings → Plugins.</td></tr><tr><td><span class="font-mono text-sm break-words">profile.menu</span></td><td>An item in the avatar menu that opens a dialog, or the plugin's page (<span class="font-mono text-sm break-words">opens:</span>).</td></tr><tr><td><span class="font-mono text-sm break-words">profile.settings</span></td><td>A section of the person's profile settings.</td></tr><tr><td><span class="font-mono text-sm break-words">setup.step</span></td><td>A step of the plugin's own setup wizard, shown after it is activated.</td></tr><tr><td><span class="font-mono text-sm break-words">content.macro</span></td><td>Wiki only: a block in pages. See <a href="wiki-blocks.html" class="text-cta hover:underline">Blocks</a>.</td></tr><tr><td><span class="font-mono text-sm break-words">blog.sidebar</span></td><td>Wiki only: a panel beside a space's blog. See <a href="wiki-other-places.html" class="text-cta hover:underline">Other places</a>.</td></tr></tbody></table></div>
+      <h2 id="a-screen" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. A screen</h2>
+      <p class="text-muted mb-4">A screen is an ordinary HTML page. <span class="font-mono text-sm break-words">connect()</span> from the UI SDK says hello to the product, applies its theme and the person's language, and keeps the frame's height right. Then the page talks to the product only through host methods.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">ui/index.html</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;kit.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main id=&quot;app&quot;&gt;&lt;/main&gt;
+  &lt;script type=&quot;module&quot;&gt;
+    import { connect } from &#x27;./sdk.js&#x27;;
+    import { h, render, messages, button } from &#x27;./kit.js&#x27;;
+
+    const dx = await connect();
+    const m = messages({
+      en: { title: &#x27;Scan history&#x27;, copy: &#x27;Copy summary&#x27;, copied: &#x27;Copied&#x27; },
+      de: { title: &#x27;Scan-Verlauf&#x27;, copy: &#x27;Zusammenfassung kopieren&#x27;, copied: &#x27;Kopiert&#x27; },
+    }, dx);
+
+    const draw = () =&gt; render(document.getElementById(&#x27;app&#x27;),
+      h(&#x27;h1&#x27;, { text: m.t(&#x27;title&#x27;) }),
+      button(m.t(&#x27;copy&#x27;), { onClick: async () =&gt; {
+        await dx.request(&#x27;ui.copy&#x27;, { text: &#x27;Last scan: 3 findings&#x27; });
+        await dx.notify(m.t(&#x27;copied&#x27;), &#x27;success&#x27;);
+      } }),
+    );
+    draw();
+    m.onChange(draw);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+      <h2 id="looking-like-the-product" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Looking like the product</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Style only with the product's <span class="font-mono text-sm break-words">--dx-*</span> variables (<span class="font-mono text-sm break-words">--dx-color-text</span>, <span class="font-mono text-sm break-words">--dx-color-primary</span>, <span class="font-mono text-sm break-words">--dx-space-4</span>…). <span class="font-mono text-sm break-words">connect()</span> sets them on the page and updates them when the person switches between light, dark and high contrast. <span class="font-mono text-sm break-words">kit.css</span> styles common elements with them.</li><li>Never hard-code colours: the screen would break in dark mode.</li><li>Text comes from your own catalogs, picked for the person's language (<span class="font-mono text-sm break-words">messages</span> in <span class="font-mono text-sm break-words">kit.js</span>, or <span class="font-mono text-sm break-words">dx.pickLocale</span>). <span class="font-mono text-sm break-words">lang</span> and <span class="font-mono text-sm break-words">dir</span> are set for you, so right-to-left languages work.</li><li>Set text with <span class="font-mono text-sm break-words">textContent</span> (or <span class="font-mono text-sm break-words">kit.js</span>'s <span class="font-mono text-sm break-words">h</span>), never by building HTML from data.</li><li><span class="font-mono text-sm break-words">mobile: false</span> in the manifest hides the plugin's screens on small screens if they don't work there.</li></ul>
+      <h2 id="data-for-a-screen" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Data for a screen</h2>
+      <p class="text-muted mb-4">A screen can't call the product's API itself: the frame has no session. It gets data three ways:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Context</strong> from the slot (<span class="font-mono text-sm break-words">dx.context</span>): what the place knows, such as a wiki block's parameters. Never secret.</li><li><strong class="text-text">Host methods</strong> (<span class="font-mono text-sm break-words">dx.request</span>), each checking the person viewing the frame. Every frame has <span class="font-mono text-sm break-words">ui.notify</span>, <span class="font-mono text-sm break-words">ui.copy</span> and <span class="font-mono text-sm break-words">ui.download</span>; others come with a slot or a permission. See <a href="reference-ui-sdk.html" class="text-cta hover:underline">UI SDK and host methods</a>.</li><li><strong class="text-text">The REST API as the viewer</strong>, with the <span class="font-mono text-sm break-words">api:explore</span> permission (<span class="font-mono text-sm break-words">api.request</span>): the person confirms every change in a dialog the product draws, and routes that return secrets are refused.</li></ul>
+      <h2 id="the-sandbox" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. The sandbox</h2>
+      <p class="text-muted mb-4">Frames run sandboxed on their own origin: no access to the product's page, cookies or storage, no pop-ups, no downloads (use <span class="font-mono text-sm break-words">ui.download</span>), no top-level navigation (a <span class="font-mono text-sm break-words">nav.page</span> changes its own address with <span class="font-mono text-sm break-words">nav.setPath</span>). Files are served from your package's <span class="font-mono text-sm break-words">ui/</span> folder; anything else the page loads must be in the package too.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/plugins-mcp-dashboard-widget.png" alt="A plugin&#x27;s dashboard widget in Depotex, drawn in a frame with the product&#x27;s styles" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">plugins-mcp-dashboard-widget.png</p>
+          <p class="text-xs text-muted max-w-md">A plugin's dashboard widget in Depotex, drawn in a frame with the product's styles</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A plugin's dashboard widget in Depotex, drawn in a frame with the product's styles</figcaption>
+      </figure>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

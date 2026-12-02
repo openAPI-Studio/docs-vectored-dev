@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quickstart: your first plugin — Plugin Developers</title>
+  <meta name="description" content="Build, sign and install a plugin that refuses repository names starting with tmp-, in about fifteen minutes.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91 0z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/></svg></div>
+      <h1 class="vc-h1">Quickstart: your first plugin</h1>
+      <p class="vc-lede">Build, sign and install a plugin that refuses repository names starting with tmp-, in about fifteen minutes.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">This builds the smallest useful plugin: in Depotex it refuses repositories whose name starts with <span class="font-mono text-sm break-words">tmp-</span>, and logs each repository created. A wiki plugin is built the same way; only the events differ (the <a href="wiki-first-block.html" class="text-cta hover:underline">first block tutorial</a> does it for the Wiki).</p>
+      <p class="text-muted mb-4">You need Go 1.26 or later, and a Depotex server where you are a super admin, with a Pro licence or higher (plugins need Pro). Nothing else: the SDK uses the standard library only.</p>
+      <h2 id="get-the-sdk" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Get the SDK</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Download the Go SDK</span> &mdash; <a href="../downloads/plugin-sdk-go-1.1.0.zip" class="text-cta hover:underline">plugin-sdk-go-1.1.0.zip</a> and unzip it into a work folder, so you have <span class="font-mono text-sm break-words">work/plugin-sdk-go/</span>.</li><li class="pl-2"><span class="text-text font-medium">Install pluginpack</span> &mdash; the tool that builds, signs and checks packages: <span class="font-mono text-sm break-words">cd work/plugin-sdk-go &amp;&amp; go install ./cmd/pluginpack</span>.</li><li class="pl-2"><span class="text-text font-medium">Make a signing key</span> &mdash; <span class="font-mono text-sm break-words">cd work &amp;&amp; pluginpack keygen -out keys</span>. This writes <span class="font-mono text-sm break-words">keys/signing.key</span> (keep it secret, out of version control) and <span class="font-mono text-sm break-words">keys/signing.pub</span> (give it to administrators).</li></ol>
+      <h2 id="write-the-plugin" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Write the plugin</h2>
+      <p class="text-muted mb-4">Start from the example in the SDK: <span class="font-mono text-sm break-words">cp -r plugin-sdk-go/examples/hello hello</span>, then fix the path in its <span class="font-mono text-sm break-words">go.mod</span> (<span class="font-mono text-sm break-words">replace vectored.dev/plugin-sdk/go =&gt; ../plugin-sdk-go</span>). It holds three files.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">hello/plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">name: hello
+id: com.example.hello
+version: 1.0.0
+type: embedded
+description: Refuses repository names that start with tmp- and logs every repository created.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [events:intercept, events:subscribe]
+hooks:
+  - {event: depot.repository.create, phase: before, priority: 10}
+  - {event: depot.repository.create, phase: after}
+</code></pre></div>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">hello/main.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">//go:build wasip1
+
+// The smallest plugin (Depotex): it refuses repository names that start
+// with &quot;tmp-&quot;, and logs every repository created.
+package main
+
+import (
+	&quot;strings&quot;
+
+	&quot;vectored.dev/plugin-sdk/go/guest&quot;
+)
+
+func init() {
+	guest.Handle(func(e guest.Event) guest.Result {
+		name, _ := e.Payload[&quot;name&quot;].(string)
+		if e.Phase == &quot;before&quot; {
+			if strings.HasPrefix(name, &quot;tmp-&quot;) {
+				return guest.Deny(&quot;Names starting with tmp- aren&#x27;t allowed here.&quot;)
+			}
+			return guest.Allow()
+		}
+		guest.Log(&quot;info&quot;, &quot;created &quot;+name)
+		return guest.Allow()
+	})
+}
+
+func main() {}
+</code></pre></div>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">hello/go.mod</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">module example.com/hello
+
+go 1.26
+
+require vectored.dev/plugin-sdk/go v1.1.0
+
+replace vectored.dev/plugin-sdk/go =&gt; ../plugin-sdk-go
+</code></pre></div>
+      <p class="text-muted mb-4">What it says: the manifest asks for two permissions, <span class="font-mono text-sm break-words">events:intercept</span> (check operations before they happen) and <span class="font-mono text-sm break-words">events:subscribe</span> (hear about them after), and subscribes to <span class="font-mono text-sm break-words">depot.repository.create</span> in both phases. The code registers one handler with <span class="font-mono text-sm break-words">guest.Handle</span>: before, it refuses names starting with <span class="font-mono text-sm break-words">tmp-</span>; after, it logs.</p>
+      <h2 id="build-and-sign" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Build and sign</h2>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">cd hello
+pluginpack pack -dir . -key ../keys/signing.key -out hello.zip
+pluginpack verify -pkg hello.zip -pub ../keys/signing.pub</code></pre>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">pack</span> builds <span class="font-mono text-sm break-words">plugin.wasm</span> for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>, zips it with the manifest, and signs the lot. <span class="font-mono text-sm break-words">verify</span> checks the package the way a server will.</p>
+      <h2 id="install-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Install it</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Trust your key</span> &mdash; In Depotex, go to <strong class="text-text">Settings → Plugins → Trusted signing keys</strong> and paste the contents of <span class="font-mono text-sm break-words">keys/signing.pub</span>.</li><li class="pl-2"><span class="text-text font-medium">Upload</span> &mdash; <strong class="text-text">Settings → Plugins → Install new → Upload a package</strong>, and choose <span class="font-mono text-sm break-words">hello.zip</span>.</li><li class="pl-2"><span class="text-text font-medium">Approve and activate</span> &mdash; Read the two permissions it asks for, approve them and choose <strong class="text-text">Activate</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/plugins-install-new.png" alt="Settings → Plugins → Install new: upload a package, or browse built-in plugins" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">plugins-install-new.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Plugins → Install new: upload a package, or browse built-in plugins</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Plugins → Install new: upload a package, or browse built-in plugins</figcaption>
+      </figure>
+      <h2 id="try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Try it</h2>
+      <p class="text-muted mb-4">Create a repository named <span class="font-mono text-sm break-words">tmp-builds</span> in any space. Depotex refuses it with your message. Create <span class="font-mono text-sm break-words">builds</span> instead: it works, and the plugin's log line appears in the server log with the plugin's name.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">{&quot;level&quot;:&quot;info&quot;,&quot;component&quot;:&quot;plugin:hello&quot;,&quot;message&quot;:&quot;created builds&quot;}</code></pre>
+      <h2 id="change-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Change it</h2>
+      <p class="text-muted mb-4">Edit <span class="font-mono text-sm break-words">main.go</span>, raise <span class="font-mono text-sm break-words">version</span> in <span class="font-mono text-sm break-words">plugin.yaml</span> (say to <span class="font-mono text-sm break-words">1.0.1</span>), pack again and upload the new zip on the plugin's page. The permissions are the same, so it stays active; every server switches to the new version.</p>
+      <h2 id="next" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Next</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="how-a-plugin-runs.html" class="text-cta hover:underline">How a plugin runs</a>: what happens inside the server.</li><li><a href="events.html" class="text-cta hover:underline">Events</a>: before and after, mutable fields, retries.</li><li><a href="depotex-tutorial-repo-rules.html" class="text-cta hover:underline">Tutorial: a repository rule with settings</a>, the same plugin grown up.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

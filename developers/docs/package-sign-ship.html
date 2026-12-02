@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package, sign and ship — Plugin Developers</title>
+  <meta name="description" content="Build a signed package with pluginpack, version it, publish your key, and upgrade installations safely.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <h1 class="vc-h1">Package, sign and ship</h1>
+      <p class="vc-lede">Build a signed package with pluginpack, version it, publish your key, and upgrade installations safely.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <figure class="shot mb-6">
+        <img src="../assets/diagram-package-and-ship.png" alt="From your folder to a signed package, installed, approved and loaded on every server" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">diagram-package-and-ship.png</p>
+          <p class="text-xs text-muted max-w-md">From your folder to a signed package, installed, approved and loaded on every server</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">From your folder to a signed package, installed, approved and loaded on every server</figcaption>
+      </figure>
+      <h2 id="pluginpack" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. pluginpack</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">pluginpack keygen -out DIR</span></td><td>Makes an Ed25519 key pair: <span class="font-mono text-sm break-words">signing.key</span> and <span class="font-mono text-sm break-words">signing.pub</span>.</td></tr><tr><td><span class="font-mono text-sm break-words">pluginpack pack -dir DIR -key KEY -out FILE.zip</span></td><td>Builds <span class="font-mono text-sm break-words">plugin.wasm</span> from the Go code in <span class="font-mono text-sm break-words">DIR</span>, adds <span class="font-mono text-sm break-words">plugin.yaml</span>, <span class="font-mono text-sm break-words">ui/</span> (with the UI SDK copied in) and everything else the manifest names, zips and signs.</td></tr><tr><td><span class="font-mono text-sm break-words">pluginpack verify -pkg FILE.zip -pub KEY.pub</span></td><td>Checks the files and the signature as a server does.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A package holds at most 500 files of 32 MiB each, and 20 MiB in all by default. Leave out anything a server doesn't need: source maps, tests, notes.</p>
+      <h2 id="what-is-signed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What is signed</h2>
+      <p class="text-muted mb-4">The signature covers every file in the package: the SHA-256 of each file and its path, sorted, signed with Ed25519. Change one byte of any file and the package no longer verifies. Servers check it on install and every time they load the plugin.</p>
+      <h2 id="keys" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Keys</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Administrators trust your public key once (<strong class="text-text">Settings → Plugins → Trusted signing keys</strong>). Publish it where they can check it: your website, your README.</li><li>Sign in CI with the private key from your CI's secrets, never on a laptop that builds anything else.</li><li>A plugin with data (<span class="font-mono text-sm break-words">db:own</span>, <span class="font-mono text-sm break-words">kv:own</span>) is bound to the key that signed its first install. An upgrade signed by another key is refused, so nobody else can take over its data. Keep your key safe and backed up.</li></ul>
+      <h2 id="releasing-a-version" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Releasing a version</h2>
+      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>Raise <span class="font-mono text-sm break-words">version</span> in <span class="font-mono text-sm break-words">plugin.yaml</span> (semantic versioning: a new permission or a breaking change in settings is a new major version).</li><li>If you use something added in a newer plugin API, raise <span class="font-mono text-sm break-words">requires.pluginApi</span> too.</li><li>Add migrations for schema changes; never edit one that has shipped.</li><li>Pack, verify, and test the upgrade on a server that runs the previous version with data.</li><li>Publish the zip with a short changelog: what changed for the people using it, and any new permission and why.</li></ol>
+      <h2 id="what-an-upgrade-does" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. What an upgrade does</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Same permissions: an active plugin stays active, and every server switches to the new package.</li><li>New permissions: the plugin goes back to waiting for approval and stops until an administrator approves them. Say why in your changelog.</li><li>New migrations run first; if one fails, the upgrade is refused and the old version keeps running.</li><li>Settings and secrets are kept.</li></ul>
+      <h2 id="unsigned-packages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Unsigned packages</h2>
+      <p class="text-muted mb-4">An installation may turn signing off for development (<span class="font-mono text-sm break-words">PLUGIN_SIGNING_REQUIRED=false</span>). Unsigned packages then install, flagged as untrusted everywhere they appear. Never ask users to turn signing off for your plugin.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
