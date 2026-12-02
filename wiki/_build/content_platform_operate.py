@@ -1342,6 +1342,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             TABLE(["Field", "Meaning"], [
                 ["`name`", "3–64 lowercase letters, digits and dashes; unique per server"],
                 ["`version`", "Semantic version, such as `1.2.0`"],
+                ["`title`", "The plugin's display name per language (`en` required, one line of at most 60 characters), for example `{en: Scanner tools, de: Scanner-Werkzeuge}`. Places that group the plugin's screens, such as the editor's Insert and / menus and a block's settings, show it instead of `name`"],
                 ["`id`", "Permanent id such as `com.example.charts`; required with `db:own` or `kv:own`. Never change it: its data is tied to it"],
                 ["`hooks`", "Events to receive: `phase: before` (needs `events:intercept`, only for events that can be blocked) or `after` (needs `events:subscribe`); `priority` 0–1000, lower runs first"],
                 ["`provides`", "Services it answers (needs `services:provide`): `wiki_pages.macro_render`, `wiki_imports.macro`"],
