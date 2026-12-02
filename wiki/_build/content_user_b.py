@@ -389,8 +389,8 @@ USER_B = [
 
     ("labels-and-feedback", dict(
         label="Labels &amp; feedback", title="Labels and \"Was this page helpful?\"", icon="tag",
-        desc="Label pages and spaces across the Wiki, and tell a page's owner whether it helped",
-        keywords=["label", "labels", "tag", "tags", "helpful", "was this page helpful", "like", "dislike", "feedback",
+        desc="Label pages and spaces across the Wiki, find pages by label, manage labels in Settings, and tell a page's owner whether it helped",
+        keywords=["label", "labels", "tag", "tags", "settings labels", "rename label", "merge labels", "remove label", "label filter", "helpful", "was this page helpful", "like", "dislike", "feedback",
                   "rating", "vote"],
         blocks=[
             H("Labels"),
@@ -398,9 +398,8 @@ USER_B = [
             UL([
                 "People who edit a page add labels under **Labels** in Page details: type one and press Enter or a comma, or pick a suggestion. Up to 50 per page.",
                 "A label is letters, digits, `-`, `_` or `.`, without spaces, up to 50 characters, and is kept in lower case.",
-                "Labels show at the end of a published page. Signed in, select one to see every published page with it, in the spaces you can read.",
-                "**Labels** (at `/labels`) finds a label by its first letters.",
-                "Spaces carry labels too, up to 10 each, set by the space's admins in its settings ([Spaces](spaces.html#icon-labels-and-category)). A label's page lists the spaces you can see with it above its pages, and the space list can be filtered by a label.",
+                "Labels show at the end of a published page. Signed in, select one to open the [search results](search.html) filtered by that label: every published page and post with it, in the spaces you can read. Add more labels or other filters there.",
+                "Spaces carry labels too, up to 10 each, set by the space's admins in its settings ([Spaces](spaces.html#icon-labels-and-category)), and the space list can be filtered by a label.",
             ]),
             STEPS([
                 ("Open the page and select **Edit**.", "page.edit"),
@@ -409,15 +408,24 @@ USER_B = [
                 "To take a label off, select the **×** next to it.",
             ], howto="label-a-page", task="Add a label to a page or remove one"),
             STEPS([
-                "Select **Labels** in the left navigation.",
-                "Type the first letters under **Find a label**, then select the label.",
-                "The label's page lists the spaces you can see with it, then its published pages with their space. **Filter by title** narrows the pages; **More pages** loads more.",
-            ], howto="find-pages-with-a-label", task="Find every page and space that carries a label"),
-            SHOT("labels-and-feedback-label-page.png", "A label's page: the spaces with the label, then published pages with it, with their space"),
-            P("Administrators who manage labels see every label there with how many pages and spaces carry it, and can **Rename** one on every page and space (renaming to a label that exists merges the two) or **Remove** it from every page and space."),
+                "Select a label at the end of a page, or search for something and open the results page.",
+                ("Open the filters (on a phone, **Filters**).", "search.filters"),
+                "Under **Label**, select **Add a label**, type the first letters and pick the label. Add more labels the same way; tick **Has every label** to find only pages with all of them.",
+            ], howto="find-pages-with-a-label", task="Find every page that carries a label"),
+            NOTE("**Labels** is no longer in the left navigation: a label's own page and `/labels` addresses open the search results with that label. Managing labels moved to **Settings → Labels** (below)."),
+
+            H("Manage labels in Settings"),
+            P("Administrators who manage labels (`wiki_labels:manage`, super admins by default) open **Settings → Labels**. It lists every label with how many pages and spaces carry it; **Find a label** finds one by its first letters, and selecting a label opens the search results with it."),
+            SHOT("settings-labels.png", "Settings → Labels: every label with its pages and spaces, and Rename and Remove beside each"),
+            UL([
+                "**Rename** changes a label on every page and space. Renaming to a label that exists merges the two; the dialog warns before it does.",
+                "**Remove** takes the label off every page and space, after you confirm. This can't be undone.",
+                "Selecting a space count opens the space list filtered by the label.",
+            ]),
             STEPS([
-                "Select **Labels** in the left navigation. Administrators who manage labels see every label with how many pages and spaces carry it.",
-                "Select **Rename** beside a label, type the **New name** and confirm. Renaming to a label that exists merges the two.",
+                "Open **Settings** and select **Labels**.",
+                "Find the label under **Find a label**.",
+                "Select **Rename** beside it, type the **New name** and select **Rename**. If a label with that name exists, the two become one.",
                 "Or select **Remove** and confirm: the label comes off every page and space.",
             ], howto="rename-or-remove-a-label", task="Rename, merge or remove a label everywhere in the Wiki"),
 

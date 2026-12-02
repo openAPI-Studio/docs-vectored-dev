@@ -72,7 +72,6 @@ window.VC_NEW = {
   "apistudio/docs/version-control.html": "2026-08-23",
   "apistudio/docs/websocket.html": "2026-06-21",
   "depotex/admin/access-overview.html": "2026-11-02",
-  "depotex/admin/ai-settings.html": "2026-11-22",
   "depotex/admin/alert-tuning.html": "2026-11-06",
   "depotex/admin/alerts-admin.html": "2026-11-02",
   "depotex/admin/automation.html": "2026-11-02",
@@ -716,6 +715,9 @@ window.VC_NEW = {
    "assume-a-role": "2026-11-24",
    "your-own-endpoint": "2026-11-24"
   },
+  "wiki/admin/kee-search.html": {
+   "answers-on-the-search-results": "2026-12-02"
+  },
   "wiki/admin/known-issues.html": {
    "kee": "2026-11-22"
   },
@@ -751,6 +753,10 @@ window.VC_NEW = {
    "views": "2026-11-30",
    "who-can-do-what": "2026-11-30"
   },
+  "wiki/docs/comments.html": {
+   "formatting-links-and-images": "2026-12-01",
+   "rewrite-a-comment-with-kee": "2026-12-01"
+  },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
    "copy-and-paste-between-pages": "2026-12-01",
@@ -771,6 +777,7 @@ window.VC_NEW = {
    "what-the-import-report-says": "2026-11-21"
   },
   "wiki/docs/kee-editor.html": {
+   "rewrite-a-comment": "2026-12-01",
    "write-with-an-agent": "2026-11-24"
   },
   "wiki/docs/kee-space-digest.html": {
@@ -782,6 +789,9 @@ window.VC_NEW = {
    "not-built-yet": "2026-11-24",
    "wiki-administration-tools": "2026-11-24"
   },
+  "wiki/docs/labels-and-feedback.html": {
+   "manage-labels-in-settings": "2026-12-02"
+  },
   "wiki/docs/mobile.html": {
    "galleries-and-task-reports": "2026-11-21"
   },
@@ -791,6 +801,15 @@ window.VC_NEW = {
   },
   "wiki/docs/qna.html": {
    "suggestions-from-kee": "2026-11-24"
+  },
+  "wiki/docs/search.html": {
+   "filters": "2026-12-02",
+   "kee-s-answer-on-the-results": "2026-12-02",
+   "on-a-phone": "2026-12-02",
+   "share-a-search": "2026-12-02",
+   "the-search-results-page": "2026-12-02",
+   "visitors-who-aren-t-signed-in": "2026-12-02",
+   "when-nothing-is-found": "2026-12-02"
   },
   "wiki/docs/slides.html": {
    "change-a-deck-with-kee": "2026-11-26",

@@ -135,7 +135,7 @@ _WIKI_EVENTS = [
         ['`html_block_settings.update`', 'before, after', 'yes', "The HTML blocks setting changes: on or off, who may add blocks, and the sites blocks may reach. Taking a site off stops it in every block."],
         ['`import_settings.update`', 'before, after', 'yes', "The installation's wiki import settings (imports allowed, largest export) change."],
         ['`slides_settings.update`', 'before, after', 'yes', "The Slides setting changes: who adds decks, the largest deck and the hosts HTML decks may load libraries from."],
-        ['`wiki.ai_settings.update`', 'before, after', 'yes', 'The Wiki\'s Kee settings change: how many days a person\'s Ask Kee conversations are kept after their last message.'],
+        ['`wiki.ai_settings.update`', 'before, after', 'yes', 'The Wiki\'s Kee settings change: how many days a person\'s Ask Kee conversations are kept after their last message, and whether questions typed into the search are answered automatically (`search_answers_auto`).'],
         ['`link_previews.update`', 'before, after', 'yes', "Link previews are turned on or off, or the hosts they never read change (with the previous values). While on, the server reads a page an editor links to, to fill in a link card."],
         ['`robots.update`', 'before, after', 'yes', "What the wiki's robots.txt tells search engines changes (block all, allow public spaces, or custom text)."],
         ['`video_sites.update`', 'before, after', 'yes', 'The sites wiki pages may embed videos from change (YouTube, Vimeo, other hosts). Embeds from a site taken off stop playing in every page.'],
