@@ -339,11 +339,11 @@ KEE_R2_SHARED = [
             H("Turn it on for a space (space admins)"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Kee** tab.", "space-tabs.ai"),
-                ("Under **Scheduled help**, tick **Look for pages that are out of date**, **Suggest this space's pages for new questions**, **Make a weekly digest of what changed**, or any of them. Each is saved at once.", "space-ai.stale-pages"),
+                ("Select **Scheduled help** under **Kee** in the settings list.", "space-tabs.help"),
+                ("Tick **Look for pages that are out of date**, **Suggest this space's pages for new questions**, **Make a weekly digest of what changed**, or any of them. Each is saved at once.", "space-help.stale-pages"),
             ], howto="turn-on-scheduled-help-in-a-space", task="Turn on the stale page finder or question suggestions for a space"),
-            SHOT("kee-scheduled-help-space.png", "A space's Kee tab, Scheduled help: Look for pages that are out of date, and Suggest this space's pages for new questions"),
-            P("If the tab says **Your wiki's administrators have not turned this on**, ask them. Changing the switches raises `space.ai_help.update`, which a [policy](policies.html) can refuse."),
+            SHOT("kee-scheduled-help-space.png", "Space settings → Kee → Scheduled help: Look for pages that are out of date, and Suggest this space's pages for new questions"),
+            P("If the page says **Your wiki's administrators have not turned this on**, ask them. Changing the switches raises `space.ai_help.update`, which a [policy](policies.html) can refuse."),
             H("The stale page finder"),
             UL([
                 "It looks at published pages that haven't changed for six months, or that link to pages that are gone.",
@@ -351,8 +351,8 @@ KEE_R2_SHARED = [
                 "It runs on Mondays at 06:00 (`wiki-ai-stale-pages`). An administrator can change the schedule or run it now under **Settings → Scheduler**.",
             ]),
             H("Findings"),
-            P("A space's admins see **Pages that may be out of date** at the bottom of the space's **Kee** tab, with when the finder last ran."),
-            SHOT("kee-scheduled-help-findings.png", "Pages that may be out of date in a space's Kee tab: a finding with its reason, the suggestion, the page's age and views, Mark as done and Dismiss"),
+            P("A space's admins see **Pages that may be out of date** at the bottom of the space's **Kee → Scheduled help** settings page, with when the finder last ran."),
+            SHOT("kee-scheduled-help-findings.png", "Pages that may be out of date in a space's Scheduled help settings: a finding with its reason, the suggestion, the page's age and views, Mark as done and Dismiss"),
             UL([
                 "Each finding names the page, why it looks stale, the suggestion, when it was published, its views in 90 days and its broken links.",
                 "**Mark as done** or **Dismiss** closes it; **Open again** brings it back. The tabs **Open**, **Done** and **Dismissed** filter the list. Changing a finding raises `space.ai_finding.update`.",

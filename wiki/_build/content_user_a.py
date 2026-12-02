@@ -328,7 +328,7 @@ USER_A = [
             SHOT("spaces-members.png", "Members: each member's kind and role, with the role comparison open"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Members** tab.", "space-tabs.members"),
+                ("Select **Members** under **People & access** in the settings list.", "space-tabs.members"),
                 ("Under **Add member**, search for a person, service account or group and pick it from the list.", "space-members.search"),
                 ("Pick a **Role** and select **Add**. It takes effect at once.", "space-members.add"),
                 "To change a role, pick another one next to the member. To take a member out, **Remove** and confirm. Roles they have through a group stay.",
@@ -338,8 +338,8 @@ USER_A = [
             H("Who can open a space"),
             P("Who can open a space comes from two things: its **visibility** and its **members**. A private space is open to its members only. An internal space is also open, for reading, to everyone signed in from its organization, and a public space to everyone signed in (and to visitors while anonymous access is on). Wiki administrators can open every space."),
             STEPS([
-                ("Open the space and select **Space settings** in its sidebar. **General** shows its visibility.", "space-rail.settings"),
-                ("Open the **Members** tab to see each person, service account and group with a role, and the role.", "space-tabs.members"),
+                ("Open the space and select **Space settings** in its sidebar. **Details** shows its visibility.", "space-rail.settings"),
+                ("Select **Members** in the settings list to see each person, service account and group with a role, and the role.", "space-tabs.members"),
                 "A group's role covers everyone in it. Open the group under **Settings → Groups** to see who that is.",
             ], howto="see-who-can-open-a-space", task="See who can open or edit a space: its visibility, its members and their roles"),
             P("You can also ask Kee **Who has access to this space?**: it answers with the visibility, the members by role and how many people each group holds, as far as you may see them."),
@@ -352,7 +352,7 @@ USER_A = [
                 ("Enter the **Name**. The **Key** is filled in from it; change it now if you want another, because it can't be changed later.", "space-new.name"),
                 "Add a **Description** and pick the **Visibility**.",
                 ("Select **Create space**. The space opens, still without members.", "space-new.create"),
-                "Add members, and at least one admin, in **Space settings → Members**.",
+                "Add members, and at least one admin, in **Space settings → People & access → Members**.",
             ], howto="create-a-space", task="Create a space"),
             TABLE(["Field", "What to enter"], [
                 ["**Name**", "What people call the space, such as **Engineering handbook**."],
@@ -362,7 +362,7 @@ USER_A = [
             ]),
 
             H("Icon, labels and category"),
-            P("Each space has an icon, which shows next to its name on the space list, its overview and the space switcher. Until an admin picks one, the space shows the first letters of its name. Space admins change it in **Settings → General** with **Change icon…**:"),
+            P("Each space has an icon, which shows next to its name on the space list, its overview and the space switcher. Until an admin picks one, the space shows the first letters of its name. Space admins change it in **Space settings → Details** with **Change icon…**:"),
             TABLE(["Kind", "What it is"], [
                 ["**Gallery**", "One of 24 built-in abstract images, grouped by style (gradients, rings, stripes, waves, shapes, dots). **Surprise me** picks one at random."],
                 ["**Initials**", "Up to 8 characters, such as two letters or an emoji, on one of six theme colours. Left empty, the letters come from the space's name."],
@@ -376,12 +376,17 @@ USER_A = [
             ]),
 
             H("Archiving a space"),
-            P("A space that is no longer worked on can be archived instead of deleted. Space admins set **Status** to **Archived** in **Settings → General** and save."),
+            P("A space that is no longer worked on can be archived instead of deleted. Space admins select **Archive space** in **Space settings → Archive or delete** and confirm."),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Select **Archive or delete** under **Danger zone** in the settings list.", "space-tabs.danger"),
+                "Select **Archive space** and confirm. To bring it back, select **Make active again** on the same page.",
+            ], howto="archive-a-space", task="Archive a space, or make an archived space active again"),
             UL([
                 "Its pages stay readable by the same people, but nobody can create, edit, move or delete pages, write blog posts, comment or import into it, admins included.",
                 "It is left out of the space list (unless **Show archived** is on) and of the space switcher. Links and search still find its pages.",
                 "Its overview says it is archived and since when.",
-                "To restore it, set **Status** back to **Active**. Members, roles and settings are kept while it is archived.",
+                "To restore it, select **Make active again** in **Space settings → Archive or delete**, or **Restore** in the notice on its overview. Members, roles and settings are kept while it is archived.",
             ]),
 
             H("Space categories"),
@@ -391,23 +396,46 @@ USER_A = [
                 "Open **Settings** and select **Space categories**.",
                 "Select **Add a category** and type its name, or change a name in place. The arrows move a category up or down; the cross removes it.",
                 "Select **Save**. **Discard** drops your changes. Spaces in a removed category are left in none.",
-                "To put a space in a category, its admins choose it in the space's **Space settings → General**.",
+                "To put a space in a category, its admins choose it in the space's **Space settings → Details**.",
             ], howto="change-space-categories", task="Add, rename, reorder or remove space categories"),
 
             H("Space settings"),
-            P("The space's admins see a **Settings** tab:"),
-            UL([
-                "**General**: the name, description, visibility, icon, labels, category and status. **Save** applies them; **Discard** puts back what is saved. The key is fixed.",
-                "**Templates**: the space's own templates, and which of the library's templates it offers. See [Copies and templates](copies-and-templates.html).",
-                "**Kee** (while Kee is on for the Wiki): whether Kee works in this space, and whether readers are told when a page holds text written with Kee. See [Kee in a space](kee-data.html#kee-in-a-space).",
-                "**Delete space**: removes the space, its pages and its members' roles for good. Type the space's key to confirm.",
+            P("The space's admins see **Space settings** at the bottom of the space's sidebar. On a wide screen the settings list sits on the left, grouped, with the page you picked beside it; on a phone the list fills the screen and each page has a back link to it. Each person sees only the pages their role allows."),
+            TABLE(["Group", "Pages"], [
+                ["**General**", "**Details**: name, description, visibility, icon, labels and category. **Look & feel**: the cover, **Covers on new pages**, and a link to customise the overview"],
+                ["**People & access**", "**Members**, **Access requests**, **Page locks**"],
+                ["**Content**", "**Blog**, **Templates**, **Mirror** (mirror spaces), **Trash**"],
+                ["**Kee** (while Kee is on for the Wiki)", "**Assistant**: whether Kee works in this space, the notice for readers, the style guide. **Scheduled help**: the stale page finder, question suggestions, the weekly digest and its findings. See [Kee in a space](kee-data.html#kee-in-a-space)"],
+                ["**Automation**", "**Automations** and their **Runs**"],
+                ["**Data**", "**Analytics**, **Import**"],
+                ["**Danger zone**", "**Archive or delete**: archive the space or make it active again, convert a mirror space, delete the space"],
             ]),
-            SHOT("spaces-settings.png", "Space settings → General: icon, name, description, labels, category, status and visibility"),
+            SHOT("spaces-settings.png", "Space settings: the grouped settings list with Find a setting, and Details open beside it"),
+            H("Find a setting"),
+            P("**Find a setting** at the top of the list searches every setting by its name and what it does, such as **cover**, **digest** or **archive**. Pick a result with the arrow keys and Enter, or select it: its page opens and the setting is outlined for a moment."),
+            SHOT("spaces-settings-find.png", "Find a setting: results for “cover”, each naming its group and page"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                "On **General**, change the name, description, visibility, icon, labels, category or status.",
-                ("Select **Save**. **Discard** puts back what is saved.", "space-settings.save"),
+                ("Type what you are looking for in **Find a setting**.", "space-tabs.find"),
+                "Select a result. Its page opens with the setting outlined.",
+            ], howto="find-a-space-setting", task="Find a space setting by name"),
+            H("Details"),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                "On **Details**, change the name, description, visibility, icon, labels or category.",
+                ("Select **Save**. **Discard** puts back what is saved. The key is fixed.", "space-settings.save"),
             ], howto="change-space-settings", task="Change a space's name, description, visibility or other settings"),
+            H("Look & feel"),
+            P("**Look & feel** shows the overview's cover, with a link to change it on the overview, and **Covers on new pages**: while it is on, new pages and blog posts get a pattern that stands apart from the space icon. It is saved at once. **Customise overview** opens the overview ready to arrange."),
+            SHOT("spaces-settings-appearance.png", "Space settings → Look & feel: the cover, Covers on new pages, and Customise overview"),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Select **Look & feel** under **General** in the settings list.", "space-tabs.appearance"),
+                "Turn **Covers on new pages** on or off, or select **Customise overview**.",
+            ], howto="change-space-look-and-feel", task="Change a space's cover and overview"),
+            H("Archive or delete"),
+            P("**Archive or delete** holds the changes that are hard to take back. **Archive space** makes the space read-only ([Archiving a space](#archiving-a-space)); a mirror space can be converted to a normal space here; **Delete space** removes the space, its pages and its members' roles for good, once you type the space's key. Deleting needs the space delete permission."),
+            SHOT("spaces-settings-danger.png", "Space settings → Archive or delete: Archive space and Delete space"),
             WARN("Deleting a space can't be undone. Its pages don't go to the trash."),
 
             H("Events and API for space properties"),
@@ -465,7 +493,7 @@ USER_A = [
             SHOT("covers-page.png", "A page cover in the editor, above the title"),
             SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
             P("Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard."),
-            P("New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → General → Covers on new pages**."),
+            P("New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → Look & feel → Covers on new pages**."),
 
             H("Customise the overview"),
             P("Space admins choose what the overview shows. **Customise overview** (beside **Change cover**) opens the overview in place with a bar at the top; nothing changes for others until you choose **Save**, and **Cancel** throws your changes away."),
@@ -727,7 +755,7 @@ USER_A = [
             SHOT("access-requests-settings.png", "Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Access requests** tab.", "space-tabs.access-requests"),
+                ("Select **Access requests** under **People & access** in the settings list.", "space-tabs.access-requests"),
                 ("Pick the role to give beside the request and select **Approve**. Or select **Deny** and add a reason if you like.", "space-access-requests.approve"),
             ], howto="answer-access-requests-in-space-settings", task="See and answer the open access requests of a space as a space admin"),
             UL([
@@ -739,7 +767,7 @@ USER_A = [
             P("The switch **Let people ask for access** at the top of the tab is on in every space unless an admin turns it off. Turning it on or off needs the right to change the space's settings."),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Access requests** tab.", "space-tabs.access-requests"),
+                ("Select **Access requests** under **People & access** in the settings list.", "space-tabs.access-requests"),
                 "Turn **Let people ask for access** on or off. It applies at once.",
             ], howto="turn-access-requests-on-or-off", task="Let people ask for access to a space, or stop them"),
             UL([
@@ -814,7 +842,7 @@ USER_A = [
             SHOT("automation-builder.png", "The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Automations** tab.", "space-tabs.automations"),
+                ("Select **Automations** under **Automation** in the settings list.", "space-tabs.automations"),
                 ("Select **New automation**.", "space-automations.new"),
                 ("Give it a name at the top.", "automation.name"),
                 ("Select the trigger card, then pick what starts it under **When**, and narrow it under **Only when** if you like.", "automation.trigger-pick"),
@@ -849,7 +877,7 @@ USER_A = [
             ]),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Automations** tab.", "space-tabs.automations"),
+                ("Select **Automations** under **Automation** in the settings list.", "space-tabs.automations"),
                 ("Select **From a template**.", "space-automations.templates"),
                 ("Pick a template.", "automation-templates.card"),
                 "Fill in the steps outlined on the canvas: select each and make the choice in the side panel.",
@@ -909,13 +937,13 @@ USER_A = [
             UL([
                 "Comments Kee writes are posted in the owner's name and marked **Written with Kee**.",
                 "Each step needs **Kee steps of automations** on in **Settings → Kee → Features** (off until an administrator turns it on), Kee on in the space, and an owner who may use Kee. **Summarise page** and **Suggest labels** also need **Page summaries** and **Title and label suggestions** on.",
-                "Each space has a **daily budget** of Kee requests for its automations, 50 by default, set in the space's **Settings → Kee** tab. A summary reused from earlier doesn't count, and neither does a request the model didn't answer.",
+                "Each space has a **daily budget** of Kee requests for its automations, 50 by default, set in the space's **Space settings → Kee → Assistant**. A summary reused from earlier doesn't count, and neither does a request the model didn't answer.",
                 "When Kee can't run (turned off, budget used up, no model), the builder and the list say why, and the step fails the run without retrying. Tick **Carry on without Kee** on a step to skip it instead: the run goes on, and the step returns `skipped` with the reason.",
                 "On a Pro licence the Kee group isn't listed, and an automation with Kee steps can't be saved.",
             ]),
             SHOT("automate-a-space-kee-steps.png", "The builder with Proofread page selected: where the findings go, Carry on without Kee, and today's Kee requests"),
             STEPS([
-                ("Open the automation from the **Automations** tab.", "space-tabs.automations"),
+                ("Select **Automations** in the settings list and open the automation.", "space-tabs.automations"),
                 ("Select **+** where the step goes and pick a step under **Kee**.", "automation.add-step"),
                 "Fill in the step in the side panel; tick **Carry on without Kee** if the run should go on when Kee can't run.",
                 ("Select **Save**.", "automation.save"),
@@ -929,7 +957,7 @@ USER_A = [
             SHOT("automation-run-failed.png", "A failed run on the canvas: the failed step outlined, what went wrong, Retry and Export run"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Run log** tab.", "space-tabs.automation-runs"),
+                ("Select **Run log** under **Automation** in the settings list.", "space-tabs.automation-runs"),
                 ("Pick the automation and **Failed** under the filters.", "space-automation-runs.filters"),
                 ("Select the run, then **Open on the canvas**.", "space-automation-runs.open"),
                 "Select the step outlined in red to see what went wrong, and fix the cause: the step, or what it acts on.",
@@ -949,7 +977,7 @@ USER_A = [
             P("Each save keeps a version. The builder's **History** tab lists them with who saved each and when; select one to see it on the canvas, and **Restore** to save it again as the newest version. Restoring doesn't turn the automation on or off."),
             SHOT("automation-history.png", "History: saved versions, one shown on the canvas with Restore"),
             STEPS([
-                ("Open the automation from the **Automations** tab.", "space-tabs.automations"),
+                ("Select **Automations** in the settings list and open the automation.", "space-tabs.automations"),
                 ("Open **History** and select the version.", "automation.history"),
                 "Select **Restore** and confirm.",
             ], howto="restore-an-automation-version", task="Go back to an earlier version of an automation"),
@@ -959,7 +987,7 @@ USER_A = [
             P("**Export** in a row's **⋯** downloads one automation as a JSON file; **Export all** downloads every automation of the space. **Import** adds an automation from such a file, switched off, acting as you; a name the space already uses gets a number, like *Review new policies (2)*. "
               "Pages are matched by their place in the space: a page that isn't found is named so you can pick it again. An incoming request gets a new address and secret, and header values need entering again."),
             STEPS([
-                ("Open the **Automations** tab of the space's settings.", "space-tabs.automations"),
+                ("Select **Automations** in the space's settings list.", "space-tabs.automations"),
                 ("Select **Import** and choose the file.", "space-automations.import"),
                 "Open the imported automation, check its steps, and turn it on.",
             ], howto="import-a-space-automation", task="Copy an automation from a file into a space"),
