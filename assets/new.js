@@ -715,6 +715,9 @@ window.VC_NEW = {
    "assume-a-role": "2026-11-24",
    "your-own-endpoint": "2026-11-24"
   },
+  "wiki/admin/kee-search.html": {
+   "answers-on-the-search-results": "2026-12-02"
+  },
   "wiki/admin/known-issues.html": {
    "kee": "2026-11-22"
   },
@@ -786,6 +789,9 @@ window.VC_NEW = {
    "not-built-yet": "2026-11-24",
    "wiki-administration-tools": "2026-11-24"
   },
+  "wiki/docs/labels-and-feedback.html": {
+   "manage-labels-in-settings": "2026-12-02"
+  },
   "wiki/docs/mobile.html": {
    "galleries-and-task-reports": "2026-11-21"
   },
@@ -795,6 +801,15 @@ window.VC_NEW = {
   },
   "wiki/docs/qna.html": {
    "suggestions-from-kee": "2026-11-24"
+  },
+  "wiki/docs/search.html": {
+   "filters": "2026-12-02",
+   "kee-s-answer-on-the-results": "2026-12-02",
+   "on-a-phone": "2026-12-02",
+   "share-a-search": "2026-12-02",
+   "the-search-results-page": "2026-12-02",
+   "visitors-who-aren-t-signed-in": "2026-12-02",
+   "when-nothing-is-found": "2026-12-02"
   },
   "wiki/docs/slides.html": {
    "change-a-deck-with-kee": "2026-11-26",

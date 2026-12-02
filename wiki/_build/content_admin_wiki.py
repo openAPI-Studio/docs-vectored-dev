@@ -748,7 +748,7 @@ admin:
             TABLE(["Screen", "What it configures", "Who", "Docs"], [
                 ["**Templates**", "The template library every space starts pages from: ready-made and your own templates", "`wiki_templates:manage`: super admins", "[Template library](template-library.html)"],
                 ["**Settings → Space categories**", "The categories that group the space list; each space is in one or none", "`settings:write`: super admins", "[Spaces](spaces.html#space-categories)"],
-                ["**Labels** (left navigation)", "Rename, merge or remove a label on every page and space of the installation", "`wiki_labels:manage`: super admins", "[Labels & feedback](labels-and-feedback.html)"],
+                ["**Settings → Labels**", "Rename, merge or remove a label on every page and space of the installation", "`wiki_labels:manage`: super admins", "[Labels & feedback](labels-and-feedback.html)"],
                 ["**Q&A → Settings**", "Allow public questions in the organization", "Q&A moderators: organization admins", "[Q&A moderation](qna-moderation.html)"],
                 ["A space's **Settings**, **Members** and **Import** tabs", "Name, description, visibility, icon, labels, category and archiving; who has which role; imports", "The space's admins", "[Spaces](spaces.html)"],
                 ["A space's **Settings → Kee** tab", "Whether Kee works in the space, the notice for readers, scheduled help for the space and its findings", "The space's admins", "[Kee in a space](kee-data.html#kee-in-a-space), [Scheduled help](kee-scheduled-help.html)"],
@@ -1120,7 +1120,7 @@ admin:
                 "The list of public spaces (active ones: an archived public space isn't listed or found, but still opens from a link), a public space's overview, its published pages and their history, and the space categories that public spaces are in.",
                 "**Public questions** in Q&A, with their answers and comments, when Q&A moderators allow them (see [Q&A moderation](qna-moderation.html)).",
                 "People's names as the authors typed them in mentions, but not who created or changed pages.",
-                "**Search** at the top of every page they can open: public spaces, page titles and text, and blog posts, with the full **Search** page behind **See all results**. Pages under a lock, drafts, labels and anything outside public spaces are never found or named.",
+                "**Search** at the top of every page they can open: public spaces, page titles and text, and blog posts, with the search results page behind **See all results**, where they can filter by type (pages or posts), space and date and sort the results. Archived spaces' pages aren't found. Pages under a lock, drafts, labels and anything outside public spaces are never found or named.",
                 "For a [mirror space](mirror-spaces.html), the mirror's name, the page on the published site and when it last synced, but not the repository, branch, file, commit or links to the git host.",
                 "Not drafts, members, labels or settings. Treat everything in a public space as findable, since search finds it too.",
                 "Something they may not read stays on the page instead of taking them to the sign-in page: a space that isn't public says **Sign in to see this space.**, and a whiteboard from one is left out of the page. A browser still holding a sign-in that has ended reads as a visitor.",
