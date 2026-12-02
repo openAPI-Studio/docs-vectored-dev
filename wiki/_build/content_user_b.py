@@ -647,6 +647,7 @@ USER_B = [
                 "Tick **Hide notes until revealed** when people should write without seeing each other's notes first (a retrospective, a silent brainstorm). See [Private mode](#private-mode).",
                 "Choose **Create whiteboard**. It is live at once: there is no draft and nothing to publish.",
             ], howto="make-a-whiteboard", task="Make a whiteboard in a space"),
+            P("You can also ask Kee **Open a whiteboard for our retro in this space**: it proposes a whiteboard with a name, a canvas type and where it goes, and makes it when you select **Apply**. Open it from the link on the card."),
             SHOT("whiteboard-new.png", "The new whiteboard form: name, space, location, and the canvas types to start from"),
             TABLE(["Canvas type", "Starts with"], [
                 ["**Blank**", "An empty canvas"],

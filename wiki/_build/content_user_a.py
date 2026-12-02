@@ -565,12 +565,13 @@ USER_A = [
             P("The pages under it move with it. A page can't go under itself or one of its own pages, and a published page can only go under a published page. Its address stays the same."),
 
             H("Deleting and the trash"),
-            P("**Delete** on a page moves it, and every page under it, to the space's trash. The **Trash** tab of the space's settings lists them, with how many pages each holds, when they were deleted and when they will be removed for good."),
+            P("**Delete** on a page moves it, and every page under it, to the space's trash. Deleted blog posts and whiteboards go there too. The **Trash** tab of the space's settings lists them, with how many pages each holds, when they were deleted and when they will be removed for good. Search it by title (a page deleted together with its parent is found too) and show only pages, blog posts or whiteboards."),
             SHOT("pages-trash.png", "Trash: deleted pages with Restore and Delete for good"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                "Open the **Trash** tab.",
-                "Find the page and select **Restore**. It goes back with the pages that were deleted with it.",
+                ("Open the **Trash** tab.", "space-tabs.trash"),
+                ("Type part of the title in **Search the trash**, or pick what to show.", "space-trash.search"),
+                ("Select **Restore** next to it. It goes back with the pages that were deleted with it.", "space-trash.restore"),
                 "To remove a page at once instead, select **Delete for good** and confirm. This can't be undone.",
             ], howto="restore-a-page-from-the-trash", task="Restore a deleted page from a space's trash, or delete it for good"),
             UL([
@@ -578,6 +579,8 @@ USER_A = [
                 "**Restore** puts a page back under its old parent, or at the top level if that parent is gone or no longer published. It fails if another page took its title meanwhile: rename that page first.",
                 "**Delete for good** removes it at once. It needs the space's Admin role and can't be undone.",
                 "Only people who can edit pages in the space see its trash.",
+                "Comments, attachments, calendar events and whole spaces don't go to the trash: deleted on their own, they are gone for good. A page's comments and attachments come back when the page is restored.",
+                "Ask Kee **Find the page I deleted about the roadmap**: it searches the trash of every space you can edit and offers to restore what it finds, for you to apply.",
             ]),
         ])),
 
