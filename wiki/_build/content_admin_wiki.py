@@ -729,7 +729,7 @@ admin:
                 ["**Rate limits**", "Request budgets and overrides", "`settings:write`", "[Rate limits](rate-limits.html)"],
                 ["**Search engines**", "What robots.txt tells crawlers", "`settings:write`", "[Search engines](search-engines-and-robots.html)"],
                 ["**Video sites**", "YouTube, Vimeo and other sites whose players pages may embed; taking a site off stops it on every page", "`settings:write`", "[Attachments & media](attachments-and-media.html)"],
-                ["**HTML blocks**", "Whether pages may hold HTML blocks (off by default), who adds them, and the only sites they may reach", "`settings:write`", "[Blocks and macros](macros.html#html-blocks)"],
+                ["**HTML blocks and allowed sites**", "Whether pages may hold HTML blocks (off by default), who adds them, and the allowed sites with a tick per use: HTML blocks, automations or both", "`settings:write`", "[Blocks and macros](macros.html#html-blocks), [Space automations](space-automations.html#sites-automations-may-call)"],
                 ["**Slides**", "Who adds slide decks to pages (page editors by default), the largest deck, and the only hosts HTML decks may load libraries from", "`settings:write`", "[Slides](slides.html#for-administrators)"],
                 ["**Attachments**", "The largest PDF or other file attached to a page, and the file extensions no page takes", "`settings:write`", "[Files and attachments](files-and-attachments.html#for-administrators)"],
                 ["**Imports**", "Whether space admins may import, and the largest export", "`settings:write`", "[Imports](confluence-import.html)"],
@@ -748,6 +748,7 @@ admin:
             TABLE(["Screen", "What it configures", "Who", "Docs"], [
                 ["**Templates**", "The template library every space starts pages from: ready-made and your own templates", "`wiki_templates:manage`: super admins", "[Template library](template-library.html)"],
                 ["**Settings → Space categories**", "The categories that group the space list; each space is in one or none", "`settings:write`: super admins", "[Spaces](spaces.html#space-categories)"],
+                ["**Settings → Space automations**", "Whether space automations run, their hourly limits and whether moving pages to the trash is offered (Pro)", "`settings:write`: super admins", "[Space automations](space-automations.html)"],
                 ["**Settings → Labels**", "Rename, merge or remove a label on every page and space of the installation", "`wiki_labels:manage`: super admins", "[Labels & feedback](labels-and-feedback.html)"],
                 ["**Q&A → Settings**", "Allow public questions in the organization", "Q&A moderators: organization admins", "[Q&A moderation](qna-moderation.html)"],
                 ["A space's **Settings**, **Members** and **Import** tabs", "Name, description, visibility, icon, labels, category and archiving; who has which role; imports", "The space's admins", "[Spaces](spaces.html)"],
@@ -1098,6 +1099,52 @@ admin:
             ]),
             P("`GET /api/openapi.json` describes every template route with its fields."),
         ])),
+
+    # -------------------------------------------------------- space-automations
+    ("space-automations", dict(
+        label="Space automations", title="Space automations", icon="zap",
+        desc="Let space admins automate their spaces: the switch, the runaway limits, the sites automations may call, and who manages them",
+        keywords=["automation", "automations", "space automations", "rules", "triggers", "when this happens", "webhook", "runaway", "limits", "allowed sites", "wiki_automations:manage", "Pro"],
+        blocks=[
+            P("Space automations let a space's admins say *when this happens in the space, do that*: when a page is published under a section, when a review is answered, every Monday at 9, when someone presses **Run**, or when another system calls in. You decide here whether they run at all and the limits they work in; space admins build them in their own spaces."),
+            NOTE("Space automations need a **Pro** licence or higher. Below Pro their screens and API answer that a licence is needed, and nothing runs."),
+            H("Who manages them"),
+            UL([
+                "**Space admins** manage their space's automations: the `wiki_automations:manage` permission comes with the space's admin role. Super admins hold it in every space through their global role.",
+                "**Settings → Space automations** needs `settings:write` (super admins).",
+                "An automation acts as the person who last saved it, with what that person may do *when it runs*: if they lose access to a page, the automation can no longer read or change it. When a person's data is erased, their automations are turned off.",
+            ]),
+            H("Settings → Space automations"),
+            SHOT("settings-space-automations.png", "Settings → Space automations: on, the hourly limits and the trash action"),
+            TABLE(["Setting", "Default", "What it does"], [
+                ["**Run space automations**", "On", "Off stops every space automation at once. Nobody can add or change one, and nothing runs; the lists stay readable and automations can still be paused."],
+                ["**Runs of one automation per hour**", "200 (1 to 10,000)", "An automation that runs more often in an hour is paused, and its space's admins are told. Someone resumes it once the cause is fixed."],
+                ["**Runs of one space's automations per hour**", "2,000 (1 to 50,000)", "Beyond this, further runs in the space are skipped until the hour has passed."],
+                ["**Offer “Move page to trash”**", "Off", "Whether space admins can add an action that moves pages to the space's trash."],
+            ]),
+            P("Every change of the setting is audited and raises `wiki.automation_settings.update`."),
+            H("Sites automations may call"),
+            P("Automations send web requests only to sites you allow in **Settings → Security → HTML blocks and allowed sites**. Each site has a tick per use: **HTML blocks**, **Automations**, or both. `*.example.com` allows any subdomain of `example.com` (not `example.com` itself). Up to 50 sites. Untick a site and every automation that calls it fails at its next run."),
+            SHOT("settings-allowed-sites.png", "Allowed sites: each site ticked for HTML blocks, automations or both"),
+            H("What can start an automation"),
+            TABLE(["Group", "Triggers"], [
+                ["Pages", "Page created, published, changed, moved, moved to trash, restored, an earlier version restored, labels changed, a reader liked or disliked it"],
+                ["Reviews", "Review requested, review answered, review-by date set, review-by date reached"],
+                ["Blog", "Post published, changed, featured"],
+                ["Comments", "Comment added, edited, deleted"],
+                ["Files", "File added, new version, deleted"],
+                ["Whiteboards", "Whiteboard created, version saved"],
+                ["Calendars", "Event added, changed, removed"],
+                ["People and access", "Member added, role changed, member removed; access requested or answered; page lock added, changed or removed"],
+                ["Other", "An incoming web request from another system, a schedule, or run by hand"],
+            ]),
+            P("Most triggers can be narrowed: pages **under** a page, pages with **labels**, changes **by** people or Kee, minor or not, file type and size, which calendar, which role, and who may run one by hand. Archived spaces run nothing. Q&A, space settings, sign-in and other security events don't start automations."),
+            H("Events and audit"),
+            P("Adding, changing (pausing and resuming too) and deleting an automation raise `space.automation.create`, `space.automation.update` and `space.automation.delete`, before and after, so a [policy](policies.html) can, for example, refuse automations that call outside sites. Every change, a new secret for an incoming request and every run by hand is in the audit log. See [Events](events.html)."),
+            H("API"),
+            P("Under `/api/spaces/{key}/automations` (list, add, check, read, change, delete, pause, resume, new secret, run), and `/api/wiki/automation-settings` for the setting. The API explorer lists every route with its permission; the address of an incoming request and its secret are shown once, when it is made or given a new secret."),
+        ],
+    )),
 
     # -------------------------------------------------------- anonymous-access
     ("anonymous-access", dict(

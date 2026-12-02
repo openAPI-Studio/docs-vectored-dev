@@ -65,6 +65,7 @@ _WIKI_EVENTS = [
         ['`page.review.decide`', 'before, after', 'yes · policies', 'A review request on a wiki page is answered by its reviewer (state approved or changes) or cancelled by the person who asked or a space admin (cancelled).'],
         ['`page.review.request`', 'before, after', 'yes · policies', 'Someone who edits a wiki page asks another editor of the space to review its draft, optionally by a date (one event per reviewer).'],
         ['`page.review_by.set`', 'before, after', 'yes · policies', 'Someone who edits a wiki page sets the date it should be reviewed by, or clears it.'],
+        ['`page.review_by.due`', 'after', 'no', "A wiki page's review-by date is reached (once per date, by the hourly reminder job). Space automations can start on it."],
         ['`page.schedule.cancel`', 'before, after', 'yes · policies', 'Someone who edits a wiki page cancels its scheduled publish, or the scheduled publish is dropped without being made (its draft or title changed, its maker no longer edits the space, the publish was refused); a drop raises the after-event only.'],
         ['`page.schedule.set`', 'before, after', 'yes · policies', 'Someone who edits a wiki page schedules its draft to be published at a time (or moves the time). The publish itself raises page.publish, as the person who scheduled it.'],
         ['`page.template.create`', 'before, after', 'yes · policies', 'A wiki template is made, in a space or in the template library (scope): written in the template editor, from a page (from_page), with the pages under it when asked, as a customised copy of a library template, or of a whiteboard (kind board, from_board).'],
@@ -122,6 +123,9 @@ _WIKI_EVENTS = [
         ['`qna.vote`', 'after', 'no', "Someone votes a question or an answer up or down, or takes their vote back. The voter isn't in the event."],
     ]),
     ('Agents and outside AI apps', [
+        ['`space.automation.create`', 'before, after', 'yes · policies', "A space admin adds an automation to a space: its trigger, the actions and sites it uses, who it acts as. Policies can refuse it."],
+        ['`space.automation.update`', 'before, after', 'yes · policies', 'A space automation is changed, paused or resumed (it then acts as the person who saved it).'],
+        ['`space.automation.delete`', 'before, after', 'yes · policies', 'A space automation is deleted with its run log.'],
         ['`wiki.agent.create`', 'before, after', 'yes · policies', 'A person creates an agent in Kee studio (also by duplicating or importing one): saved settings for Kee (instructions, a model, actions, pages to start from). An agent runs with the access of whoever uses it.'],
         ['`wiki.agent.update`', 'before, after', 'yes · policies', "An agent's settings are saved, it is published, an earlier version is restored, it is paused or resumed, or it gets another owner (change: save, publish, restore, pause, resume or owner)."],
         ['`wiki.agent.share`', 'before, after', 'yes · policies', 'Who an agent is shared with changes: people, groups, spaces (everyone who can read them) or everyone in the organization, with how many of each. Sharing gives the agent, never anyone\'s access.'],
@@ -132,7 +136,8 @@ _WIKI_EVENTS = [
     ('Wiki settings', [
         ['`wiki.search_settings.update`', 'before, after', 'yes · policies', "The embeddings model of search by meaning changes. Every page that may have vectors is then sent to the new model's provider again, so a policy can refuse the change."],
         ['`attachment_settings.update`', 'before, after', 'yes', 'Which files wiki pages take changes: the blocked file name extensions and the largest PDF or other file. Files already attached stay.'],
-        ['`html_block_settings.update`', 'before, after', 'yes', "The HTML blocks setting changes: on or off, who may add blocks, and the sites blocks may reach. Taking a site off stops it in every block."],
+        ['`html_block_settings.update`', 'before, after', 'yes', "The HTML blocks and allowed sites setting changes: on or off, who may add blocks, and the allowed sites with their uses (`hosts` for HTML blocks, `automation_hosts` for space automations, with the previous lists). Taking a site off a use stops it there at once."],
+        ['`wiki.automation_settings.update`', 'before, after', 'yes', 'Settings → Space automations changes: on or off, the hourly limits, whether moving pages to the trash is offered, and the templates turned off (with the previous values).'],
         ['`import_settings.update`', 'before, after', 'yes', "The installation's wiki import settings (imports allowed, largest export) change."],
         ['`slides_settings.update`', 'before, after', 'yes', "The Slides setting changes: who adds decks, the largest deck and the hosts HTML decks may load libraries from."],
         ['`wiki.ai_settings.update`', 'before, after', 'yes', 'The Wiki\'s Kee settings change: how many days a person\'s Ask Kee conversations are kept after their last message, and whether questions typed into the search are answered automatically (`search_answers_auto`).'],

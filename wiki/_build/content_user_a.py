@@ -1042,13 +1042,13 @@ USER_A = [
             SHOT("macros-html-block.png", "A page with a Mermaid diagram and an HTML block showing a live release train"),
             P("HTML blocks are off until an administrator turns them on:"),
             STEPS([
-                "Open the setting|Go to **Settings → Security → HTML blocks** (needs `settings:write`).",
+                "Open the setting|Go to **Settings → Security → HTML blocks and allowed sites** (needs `settings:write`).",
                 "Turn them on|Tick **Allow HTML blocks**.",
                 "Choose who adds them|**Space admins** (in the spaces they manage; recommended) or **Installation admins only** (space admins can then only move or remove blocks).",
-                "List the sites|Under **Sites blocks may reach**, add each host name blocks may load from or call, such as `status.example.com`. HTTPS only; up to 20. Everything else is blocked, including the Wiki itself.",
+                "List the sites|Under **Allowed sites**, add each host name blocks may load from or call, such as `status.example.com`, and leave **HTML blocks** ticked. HTTPS only; up to 50 sites in all; `*.example.com` allows any subdomain. Everything else is blocked, including the Wiki itself. A site ticked only for **Automations** is for [space automations](space-automations.html#sites-automations-may-call) and blocks can't reach it.",
                 "Save|Use the page's **Save** bar.",
             ]),
-            SHOT("settings-html-blocks.png", "Settings → Security → HTML blocks: on, space admins add them, one allowed site"),
+            SHOT("settings-html-blocks.png", "Settings → Security → HTML blocks and allowed sites: on, space admins add them, sites ticked per use"),
             P("To add a block, type `/html` in the editor (the item shows only to people who may add blocks), paste the HTML, and press **Run preview**: the block runs exactly as readers will see it, and any call to a site that isn't allowed is listed under the preview. Set a **Height** in pixels (60 to 1,200), or leave it empty to fit the content. **Save block** puts it on the page."),
             SHOT("macros-html-dialog.png", "Adding an HTML block: the preview runs, and a call to a site that isn't allowed is listed as blocked"),
             UL([

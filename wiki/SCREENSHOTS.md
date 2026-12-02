@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-301 screenshots. Save each one into `wiki/assets/` using the
+303 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -160,7 +160,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `macros-html-block.png`
       A page with a Mermaid diagram and an HTML block showing a live release train
 - [ ] `settings-html-blocks.png`
-      Settings → Security → HTML blocks: on, space admins add them, one allowed site
+      Settings → Security → HTML blocks and allowed sites: on, space admins add them, sites ticked per use
 - [ ] `macros-html-dialog.png`
       Adding an HTML block: the preview runs, and a call to a site that isn't allowed is listed as blocked
 - [ ] `macros-plugin-block.png`
@@ -640,6 +640,13 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `template-library.png`
       Settings → Templates: the library with each template's group, pages, last change, use in spaces and its switch
+
+## Space automations
+
+- [ ] `settings-space-automations.png`
+      Settings → Space automations: on, the hourly limits and the trash action
+- [ ] `settings-allowed-sites.png`
+      Allowed sites: each site ticked for HTML blocks, automations or both
 
 ## Anonymous access
 
