@@ -33,6 +33,7 @@ KEE_USER = [
                 ["**Suggestions for new questions**", "Under a question you asked in Q&A", "[Q&A](qna.html#suggestions-from-kee)"],
                 ["**Space digest**", "**This week in the space** on a space's overview: what was new or changed, made once a week", "[The weekly space digest](kee-space-digest.html)"],
                 ["**Import cleanup**", "**Tidy the imported pages** under a finished import on a space's **Import** tab: tidy-ups you review and apply", "[Tidy imported pages](kee-import-cleanup.html)"],
+                ["**Kee steps of automations**", "Space automations that proofread, summarise, suggest labels, classify or comment with Kee (Enterprise)", "[Automate a space](automate-a-space.html#kee-steps)"],
                 ["**Your own AI app**", "Connect Claude, Cursor or another AI app to the Wiki as you", "[Connect AI apps](connect-ai-apps.html)"],
             ]),
             P("Kee never changes anything on its own. In the editor you see the result first and choose whether to put it on the page. In Ask Kee, a change Kee proposes (also a merge of two pages) waits for you to **Apply** it. Summaries, suggestions and answers are only shown to you."),
@@ -566,6 +567,7 @@ KEE_ADMIN = [
                 ["**Images**", "Off by default. **Describe with Kee** proposes alt text and a caption in the image dialog, and people add images to questions in Ask Kee. Only models marked **Reads images** are sent images. See [Images and Kee](kee-images.html)", "The default to describe; people choose in Ask Kee"],
                 ["**Import cleanup**", "After an import, offers to tidy the pages it made: imported blocks that did not come across, empty layout, headings, and links that had no target. Each tidy-up is a proposal the person applies. Also needs **Ask Kee** on. See [Tidy imported pages](kee-import-cleanup.html)", "Always the default"],
             ]),
+            P("**Kee steps of automations** (Enterprise) is listed with the scheduled features: it is off until you turn it on, its requests count against the scheduled monthly budget and each space's daily budget, and nobody's own daily limit. See [Automate a space](automate-a-space.html#kee-steps)."),
             P("These are on once Kee is on, except the two marked off by default. A feature that is off isn't shown to anyone, and its requests are refused. Each switch applies on every server at once. The writing helpers (style review, action items, diagrams, tables) belong to **Writing help in the editor**."),
             P("Below them, the **Scheduled help** card holds the features that run without anyone asking (the stale page finder, suggestions for new questions, the space digest and, where the database offers it, search by meaning), off by default, and their own monthly budget. See [Scheduled help](kee-scheduled-help.html)."),
             H("Permissions"),
@@ -665,6 +667,7 @@ KEE_ADMIN = [
                 ["**Images**", "The image, made smaller and without its metadata (camera, place, time), with the page's title and the text around it. In Ask Kee, the images added to that question", "When someone asks for a description, or asks a question with images. Never stored"],
                 ["**Space digest**", "The text of each page published in the week, one page per request, with the paragraphs that changed", "Once a week, in spaces whose admins turned it on. Never pages under a page lock"],
                 ["**Import cleanup**", "One imported page at a time: its text, the text of its imported blocks, the addresses of the links found for it, and what was found wrong with it", "Only when someone who may import into the space asks for a page, or all of them, to be tidied"],
+                ["**Kee steps of automations**", "What a step works on: the page's published text and title, the text or categories the automation gives, and for a comment the owner's prompt and up to five pages of the space the owner can read", "Only when an automation of a space that has Kee on runs a Kee step, as its owner"],
                 ["**Search by meaning**", "The text of published pages cut into passages (not locked pages, not spaces with Kee off), then the words of each search Kee makes", "In the background after a page changes, and when Kee searches. Choosing another embeddings model sends every page again"],
             ]),
             P("Outside AI apps send nothing to your provider: they read through the Wiki's tools and use their own model, under the agreement between the person and that app's maker."),
@@ -707,7 +710,13 @@ KEE_ADMIN = [
             TABLE(["Setting", "Default", "Meaning"], [
                 ["**Kee works in this space**", "On", "Off: nothing of this space is sent to a model, for everyone, whatever their permissions. Rewriting, writing and summaries are refused here, Ask Kee leaves its pages out, and its menus say that Kee is off"],
                 ["**Tell readers when a page holds text written with Kee**", "Off", "Readers see one line above such a page: \"Parts of this page were written with Kee and checked by its authors.\" Editors see the mark in the page history either way"],
+                ["**Kee requests of automations a day**", "50", "Enterprise. How many Kee steps the space's [automations](automate-a-space.html#kee-steps) may run each day (UTC), with today's count; 0 stops them. When it is used up, Kee steps fail or are skipped until the next day"],
             ]),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Open the **Kee** tab.", "space-tabs.ai"),
+                ("Under **Kee requests of automations a day**, enter a number from 0 to 10,000 and select **Save budget**.", "space-ai.automation-budget"),
+            ], howto="set-the-kee-budget-of-automations", task="Change how many Kee requests a space's automations may make a day"),
             P("The change applies on every server at once. It raises `space.ai_settings.update`, which a [policy](policies.html) can refuse, and is in the audit log."),
             H("Personal data"),
             UL([

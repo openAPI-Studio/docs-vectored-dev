@@ -1104,7 +1104,7 @@ admin:
     ("space-automations", dict(
         label="Space automations", title="Space automations", icon="zap",
         desc="Let space admins automate their spaces: the switch, the runaway limits, the sites automations may call, and who manages them",
-        keywords=["automation", "automations", "space automations", "rules", "triggers", "when this happens", "webhook", "runaway", "limits", "allowed sites", "wiki_automations:manage", "Pro", "actions", "create page", "send email", "find pages", "for each"],
+        keywords=["automation", "automations", "space automations", "rules", "triggers", "when this happens", "webhook", "runaway", "limits", "allowed sites", "wiki_automations:manage", "Pro", "templates", "templates offered", "actions", "create page", "send email", "find pages", "for each"],
         blocks=[
             P("Space automations let a space's admins say *when this happens in the space, do that*: when a page is published under a section, when a review is answered, every Monday at 9, when someone presses **Run**, or when another system calls in. You decide here whether they run at all and the limits they work in; space admins build them in their own spaces."),
             NOTE("Space automations need a **Pro** licence or higher. Below Pro their screens and API answer that a licence is needed, and nothing runs."),
@@ -1122,8 +1122,12 @@ admin:
                 ["**Runs of one space's automations per hour**", "2,000 (1 to 50,000)", "Beyond this, further runs in the space are skipped until the hour has passed."],
                 ["**Offer “Move page to trash”**", "Off", "Whether space admins can add an action that moves pages to the space's trash."],
                 ["**Keep runs for**", "90 days (30 to 365)", "How long the run log keeps each run, with its steps' inputs and outputs. Older runs are removed every night."],
+                ["**Templates offered**", "All 14", "The ready-made automations space admins can start from. Untick one to hide it in every space; automations already made from it stay as they are."],
             ]),
             P("Every change of the setting is audited and raises `wiki.automation_settings.update`."),
+            H("Templates"),
+            P("Space admins can start an automation from one of 14 ready-made templates: welcoming new members, weekly meeting notes, review-by reminders, flagging stale pages, policy sign-off, incidents from alerts and more; four use Kee steps and are offered only with an Enterprise licence while Kee steps can run. "
+              "Untick a template under **Templates offered** to hide it in every space. See [Automate a space](automate-a-space.html#start-from-a-template)."),
             H("Sites automations may call"),
             P("Automations send web requests only to sites you allow in **Settings → Security → HTML blocks and allowed sites**. Each site has a tick per use: **HTML blocks**, **Automations**, or both. `*.example.com` allows any subdomain of `example.com` (not `example.com` itself). Up to 50 sites. Untick a site and every automation that calls it fails at its next run."),
             SHOT("settings-allowed-sites.png", "Allowed sites: each site ticked for HTML blocks, automations or both"),
@@ -1159,6 +1163,7 @@ admin:
                 ["**Send web request**", "To a site allowed for automations"],
                 ["**Find pages**", "Up to 100 pages (under a page, with labels, changed before or after, by a person, pages or blog posts) for a **For each** step"],
                 ["**Write to the run log**", "A line in the run's log"],
+                ["**Kee steps** (Enterprise)", "Proofread page, Refine text, Write a comment with Kee, Summarise page, Suggest labels, Check against the style guide and Classify. They need **Kee steps of automations** on in Settings → Kee → Features, Kee on in the space, and count against the space's daily budget of Kee requests. See [Kee steps](automate-a-space.html#kee-steps)"],
             ]),
             P("Alerts, emails and new watchers only reach people who may read the page (or the space) at that moment: drafts only reach people who edit the space, and locked pages only people the lock lets in. One step reaches at most 500 people. Automations can't change permissions, delete for good, empty the trash or edit a published page's text."),
             H("Events and audit"),
