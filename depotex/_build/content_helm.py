@@ -88,6 +88,7 @@ deploy/helm/prime-secrets.sh init -n depotex -r depotex \\
                 ["`--force`", "Overwrite existing secrets. **Never on an installed instance**: a new `CONFIG_ENCRYPTION_KEY` makes every stored setting unreadable"],
             ]),
             WARN("Keep the keys file outside the cluster, with your database backups. It holds `CONFIG_ENCRYPTION_KEY`, the setup and recovery keys and the first administrator's password. Without the encryption key the installation can't start and its backups can't be restored."),
+            P("To keep these values in AWS Secrets Manager or Azure Key Vault instead of a Secret you created by hand, run `init` with `--manifest` and let the External Secrets Operator create the app secret: see [Encryption key → Kubernetes](encryption-key.html#kubernetes-external-secrets)."),
 
             H("3. Install"),
             CODE("""helm install depotex deploy/helm/depotex -n depotex -f my-values.yaml
@@ -127,7 +128,7 @@ kubectl -n depotex logs -f depotex-backend-0"""),
                 ["`global.imageRegistry`", "empty", "Registry prepended to every image (air-gapped mirrors)"],
                 ["`global.imagePullSecrets`", "`[]`", "Existing docker-registry secrets"],
                 ["`nameOverride`, `fullnameOverride`", "empty", "Resource names; never change them on an installed instance"],
-                ["`secrets.app`, `secrets.infra`, `secrets.dev`", "`<fullname>-app` …", "Names of the secrets `prime-secrets.sh` created, when you named them yourself"],
+                ["`secrets.app`, `secrets.infra`, `secrets.dev`", "`<fullname>-app` …", "Names of the secrets `prime-secrets.sh` created, when you named them yourself, or of a Secret an external secrets operator keeps (see [Encryption key](encryption-key.html))"],
                 ["`serviceAccount.create`, `.name`, `.annotations`", "`true`", "The pods' service account; annotate it for IAM roles (EKS IRSA, GKE Workload Identity)"],
                 ["`setup.mode`", "`auto`", "`auto`, `passive`, `wizard` or `none` (above)"],
                 ["`setup.admin.email`, `setup.admin.name`", "`admin@example.com`, `Administrator`", "The first administrator in unattended setup"],

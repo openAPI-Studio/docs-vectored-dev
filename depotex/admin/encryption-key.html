@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encryption Key — Depotex Admin Guide</title>
+  <meta name="description" content="What CONFIG_ENCRYPTION_KEY protects, and how to keep it in AWS Secrets Manager or Azure Key Vault on Kubernetes, Docker or virtual machines">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="admin">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Depotex is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=depotex&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h1 class="vc-h1">Encryption Key</h1>
+      <p class="vc-lede">What CONFIG_ENCRYPTION_KEY protects, and how to keep it in AWS Secrets Manager or Azure Key Vault on Kubernetes, Docker or virtual machines</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">Every Depotex server needs <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY</span> to start. It encrypts the server's bootstrap file (the saved database address) and every credential Depotex stores in its database: Redis, storage, email and single sign-on settings, the license, webhook secrets and headers, plugin secrets, the backup passphrase and the backup signing key. Available on every license tier.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Required on every start</strong>, on every server, with the <strong class="text-text">same value</strong> on all servers of one installation.</li><li><strong class="text-text">Chosen once.</strong> It can't be changed on an installed instance: a server started with another value can't read its configuration and starts in <a href="recovery.html" class="text-cta hover:underline">recovery mode</a>, and a backup only restores with the key it was made with.</li><li><strong class="text-text">No way back.</strong> If the key is lost, stored credentials and backups made with it can't be read by anyone, including Vectored.</li></ul>
+      <p class="text-muted mb-4">Depotex reads the key from its environment. It doesn't call a key store itself, so you keep the key in the store your platform already uses and hand it to the server when it starts. This page shows how for AWS Secrets Manager and Azure Key Vault.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">openssl rand -base64 32   # a new key: 32 random bytes</code></pre>
+      <h2 id="where-to-keep-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Where to keep it</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>You run Depotex on</th><th>Keep the key in</th><th>How the server gets it</th></tr></thead><tbody><tr><td>Kubernetes with the Helm chart</td><td>AWS Secrets Manager or Azure Key Vault</td><td><a href="#kubernetes-external-secrets" class="text-cta hover:underline">The External Secrets Operator</a> copies it into the chart's app secret</td></tr><tr><td>Docker, Compose, EC2 or Azure virtual machines</td><td>AWS Secrets Manager or Azure Key Vault</td><td><a href="#docker-and-virtual-machines" class="text-cta hover:underline">A start script reads it</a> with the machine's own identity</td></tr><tr><td>Anywhere, without a cloud store</td><td>The keys file <span class="font-mono text-sm break-words">prime-secrets.<wbr>sh</span> writes, or your password manager</td><td>The chart's app secret, or the environment</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Wherever it lives, keep a copy with your database backups: a backup restores only with its key.</p>
+      <h2 id="kubernetes-external-secrets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Kubernetes: External Secrets</h2>
+      <p class="text-muted mb-4">The <a href="helm-chart.html" class="text-cta hover:underline">Helm chart</a> reads <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY</span> and the other server secrets from one Kubernetes Secret, the app secret (<span class="font-mono text-sm break-words">&lt;release&gt;-app</span>, or the name in <span class="font-mono text-sm break-words">secrets.<wbr>app</span>). The <a href="https://external-secrets.io" class="text-cta hover:underline">External Secrets Operator</a> can create that Secret from AWS Secrets Manager or Azure Key Vault and keep it in step, so the values never live in your values files or in Git. The <a href="https://secrets-store-csi-driver.sigs.k8s.io" class="text-cta hover:underline">Secrets Store CSI Driver</a> with secret sync works the same way.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Generate the values</span> &mdash; Run <span class="font-mono text-sm break-words">deploy/<wbr>helm/<wbr>prime-secrets.<wbr>sh init -n depotex -r depotex --public-url https:/<wbr>/<wbr>depotex.<wbr>example.<wbr>com --manifest</span> with your usual options. It prints the Secret manifests instead of creating them, and still writes the keys file. You copy the values from the app secret into your store in the next step; the infra secret (built-in PostgreSQL, Redis, MinIO) can stay a plain Secret: <span class="font-mono text-sm break-words">kubectl apply</span> that part of the output.</li><li class="pl-2"><span class="text-text font-medium">Store them</span> &mdash; Create one secret in the store whose value is a JSON object with one field per key of the app secret (below). Restrict who can read it to the cluster's identity and the people who administer Depotex.</li><li class="pl-2"><span class="text-text font-medium">Let the cluster read the store</span> &mdash; Install the External Secrets Operator and create a <span class="font-mono text-sm break-words">SecretStore</span> in the <span class="font-mono text-sm break-words">depotex</span> namespace that signs in with the cluster's own identity: an IAM role for the service account on EKS, workload identity on AKS (examples below).</li><li class="pl-2"><span class="text-text font-medium">Create the app secret from the store</span> &mdash; Apply an <span class="font-mono text-sm break-words">ExternalSecret</span> whose target is the app secret's name (example below). Check it with <span class="font-mono text-sm break-words">kubectl -n depotex get externalsecret</span>: <strong class="text-text">SecretSynced</strong> means the Secret exists.</li><li class="pl-2"><span class="text-text font-medium">Install or upgrade the chart</span> &mdash; <span class="font-mono text-sm break-words">helm upgrade --install depotex deploy/<wbr>helm/<wbr>depotex -n depotex -f my-values.<wbr>yaml</span>. Set <span class="font-mono text-sm break-words">secrets.<wbr>app</span> only when the target has another name than <span class="font-mono text-sm break-words">&lt;release&gt;-app</span>.</li></ol>
+      <p class="text-muted mb-4">The keys the app secret holds:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Key</th><th>Needed</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY</span>, <span class="font-mono text-sm break-words">RECOVERY_TOKEN</span>, <span class="font-mono text-sm break-words">PAGINATION_CURSOR_SECRET</span></td><td>Always</td></tr><tr><td><span class="font-mono text-sm break-words">DATABASE_URL</span></td><td>Always; <span class="font-mono text-sm break-words">DATABASE_URL_STANDBY</span> too when you use <a href="database-credentials.html#two-logins" class="text-cta hover:underline">two logins</a></td></tr><tr><td><span class="font-mono text-sm break-words">SETUP_TOKEN</span></td><td>Until <span class="font-mono text-sm break-words">setup.<wbr>mode: none</span></td></tr><tr><td><span class="font-mono text-sm break-words">ADMIN_PASSWORD</span>, <span class="font-mono text-sm break-words">REDIS_URL</span>, <span class="font-mono text-sm break-words">STORAGE_ACCESS_KEY</span>, <span class="font-mono text-sm break-words">STORAGE_SECRET_KEY</span>, <span class="font-mono text-sm break-words">DEPOTEX_LICENSE</span></td><td>Unattended setup (<span class="font-mono text-sm break-words">setup.<wbr>mode: auto</span> or <span class="font-mono text-sm break-words">passive</span>) only; <span class="font-mono text-sm break-words">REDIS_URL</span> and the storage keys only when you use them</td></tr></tbody></table></div>
+      <h2 id="aws-secrets-manager" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. AWS Secrets Manager</h2>
+      <p class="text-muted mb-4">Store the JSON as one secret, for example <span class="font-mono text-sm break-words">depotex/<wbr>app</span>. The role the operator uses needs <span class="font-mono text-sm break-words">secretsmanager:GetSecretValue</span> on that secret only (and <span class="font-mono text-sm break-words">kms:Decrypt</span> on its key, when the secret is encrypted with your own KMS key).</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata: { name: aws, namespace: depotex }
+spec:
+  provider:
+    aws:
+      service: SecretsManager
+      region: eu-west-1
+      auth:
+        jwt:
+          serviceAccountRef: { name: external-secrets-depotex }   # annotated with eks.amazonaws.com/role-arn
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: depotex-app, namespace: depotex }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { kind: SecretStore, name: aws }
+  target:
+    name: depotex-app          # the chart&#x27;s app secret: &lt;release&gt;-app
+    creationPolicy: Owner
+    deletionPolicy: Retain     # keep the Secret if the store can&#x27;t be read
+  dataFrom:
+    - extract: { key: depotex/app }</code></pre>
+      <h2 id="azure-key-vault" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Azure Key Vault</h2>
+      <p class="text-muted mb-4">Key Vault secret names can't contain underscores, so store the JSON as one secret, for example <span class="font-mono text-sm break-words">depotex-app</span>, and let the operator unpack it. The managed identity the operator uses needs the <strong class="text-text">Key Vault Secrets User</strong> role on the vault.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata: { name: azure, namespace: depotex }
+spec:
+  provider:
+    azurekv:
+      vaultUrl: https://my-vault.vault.azure.net
+      authType: WorkloadIdentity
+      serviceAccountRef: { name: external-secrets-depotex }   # annotated with azure.workload.identity/client-id
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: depotex-app, namespace: depotex }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { kind: SecretStore, name: azure }
+  target:
+    name: depotex-app
+    creationPolicy: Owner
+    deletionPolicy: Retain
+  dataFrom:
+    - extract: { key: depotex-app }</code></pre>
+      <p class="text-muted mb-4">To keep the encryption key under its own access rules, store it as a separate secret and map it with a <span class="font-mono text-sm break-words">data</span> entry (<span class="font-mono text-sm break-words">secretKey: CONFIG_ENCRYPTION_KEY</span>, <span class="font-mono text-sm break-words">remoteRef: { key: depotex-encryption-key }</span>) next to <span class="font-mono text-sm break-words">dataFrom</span>.</p>
+      <h2 id="living-with-a-synced-secret" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Living with a synced secret</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">The store is now the source.</strong> The operator puts back what the store holds at every refresh. <span class="font-mono text-sm break-words">prime-secrets.<wbr>sh license</span> and <span class="font-mono text-sm break-words">prime-secrets.<wbr>sh rotate-db</span> write the Kubernetes Secret directly: after either, copy the new value (<span class="font-mono text-sm break-words">DEPOTEX_LICENSE</span>, <span class="font-mono text-sm break-words">DATABASE_URL</span>) into the store before the next refresh, or the old one comes back.</li><li><strong class="text-text">Never change the encryption key in the store.</strong> Servers read it when they start, so a new value does nothing until a pod restarts, and then that pod can't read the installation. Allow writes to that secret only to the people who administer Depotex.</li><li><strong class="text-text">Protect it from deletion.</strong> AWS Secrets Manager keeps a deleted secret for a recovery window (7 to 30 days): keep the longest. In Azure, turn on soft delete and purge protection for the vault. <span class="font-mono text-sm break-words">deletionPolicy: Retain</span> keeps the Kubernetes Secret, so running and restarting pods keep working while you restore it.</li><li><strong class="text-text">Database passwords</strong> can rotate in the store too: give the server the URL as a file instead (<span class="font-mono text-sm break-words">backend.<wbr>database.<wbr>secretAsFile: true</span>), see <a href="database-credentials.html#secret-managers" class="text-cta hover:underline">Database password → Secret managers</a>.</li><li>The key also sits in the Kubernetes Secret and in the server's environment. Turn on encryption at rest for Secrets in your cluster (on EKS, envelope encryption with a KMS key; AKS encrypts etcd by default), and limit who can read Secrets in the namespace.</li></ul>
+      <h2 id="docker-and-virtual-machines" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Docker and virtual machines</h2>
+      <p class="text-muted mb-4">Without Kubernetes, read the key from the store in the script that starts the server, signed in as the machine itself (an EC2 instance role, an Azure managed identity), so no cloud credentials are stored on it either.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted"># AWS (the instance role needs secretsmanager:GetSecretValue on the secret)
+CONFIG_ENCRYPTION_KEY=&quot;$(aws secretsmanager get-secret-value \
+  --secret-id depotex/encryption-key --query SecretString --output text)&quot;
+
+# Azure (the managed identity needs Key Vault Secrets User)
+az login --identity &gt;/dev/null
+CONFIG_ENCRYPTION_KEY=&quot;$(az keyvault secret show --vault-name my-vault \
+  --name depotex-encryption-key --query value -o tsv)&quot;</code></pre>
+      <p class="text-muted mb-4">With systemd, start the server through a small script that does this and then runs it, so the key is never written to disk:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">#!/bin/sh
+# /usr/local/bin/depotex-start  (root:depotex, mode 750)
+set -eu
+CONFIG_ENCRYPTION_KEY=&quot;$(aws secretsmanager get-secret-value \
+  --secret-id depotex/encryption-key --query SecretString --output text)&quot;
+export CONFIG_ENCRYPTION_KEY
+exec /opt/depotex/server
+
+# in the unit:  ExecStart=/usr/local/bin/depotex-start</code></pre>
+      <p class="text-muted mb-4">With Docker or Compose, run the same command in the shell that starts the container and pass the variable through (<span class="font-mono text-sm break-words">-e CONFIG_ENCRYPTION_KEY</span> with no value, or <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY: ${CONFIG_ENCRYPTION_KEY}</span> in the Compose file). Anyone who can use the Docker socket can still read it with <span class="font-mono text-sm break-words">docker inspect</span>.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">If the store can't be reached, the server doesn't start: the script stops before it. Servers that are already running keep running, since they read the key only at start.</p></div>
+      <h2 id="if-the-key-is-lost-or-changed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. If the key is lost or changed</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What happened</th><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td>A server started with another key</td><td><a href="recovery.html" class="text-cta hover:underline">Recovery mode</a>: <strong class="text-text">Stored configuration</strong> failed, wrong encryption key</td><td>Restart it with the original key</td></tr><tr><td>The key is in the store but changed there</td><td>Pods that restart go into recovery mode; running ones keep working</td><td>Put the original value back (from the keys file or your backup records), then restart the pods that failed</td></tr><tr><td>The key is lost everywhere</td><td>Nothing that was encrypted with it can be read</td><td>Set up a new installation with a new key. Backups made with the old key can't be restored into it</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
