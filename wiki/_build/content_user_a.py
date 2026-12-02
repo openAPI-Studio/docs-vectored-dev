@@ -832,21 +832,26 @@ USER_A = [
             NOTE("Space automations need a **Pro** licence and must be on in **Settings → Space automations** (see [Space automations](space-automations.html)). The tabs are there for the space's admins, and not in mirror spaces."),
 
             H("The Automations tab"),
-            P("The tab lists the space's automations: the switch that turns each on or off, its name with its trigger and steps, how its last run went and whose name it acts in. "
+            P("The tab lists the space's automations: the switch that turns each on or off, its name, one sentence saying what it does (*When a page is published, request a review and add a comment.*), how its last run went and whose name it acts in. "
+              "A row is marked **Paused**, **Last run failed**, **Plugin off** or **Kee is off** when it needs a look; point at the mark to see why. "
               "Filter by **All**, **On** or **Needs attention** (paused, or the last run failed), or search by name. The **⋯** of a row offers **Edit**, **Run now** (for an automation run by hand), **Runs**, **History**, **Duplicate**, **Export** and **Delete**."),
-            SHOT("space-automations-list.png", "Space settings → Automations: each automation with its switch, trigger and steps, last run and owner"),
+            SHOT("space-automations-list.png", "Space settings → Automations: each automation with its switch, the sentence saying what it does, last run and owner"),
+            P("**New automation** opens a short menu: **Start blank**, four templates, and **Browse all templates**. The **⋯** beside it holds **Import** and **Export all**. A space with no automations yet shows **Start blank** and **Import** with the templates below them."),
             UL([
                 "An automation acts as the person who saved it last. Saving someone else's automation makes it act as you.",
                 "An automation stopped by the runaway brake (too many runs in an hour) shows why; check its trigger, then turn it on again.",
             ]),
 
             H("Build an automation"),
-            P("**New automation** opens the builder: a canvas with the trigger at the top and the steps below, and a side panel for the part you selected (a sheet that slides up on a phone)."),
-            SHOT("automation-builder.png", "The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel"),
+            P("**New automation** → **Start blank** opens the builder, which takes the whole width of the page: a canvas with the **When** card (the trigger) at the top, the steps below and **End** after the last, and the settings of the part you selected in a panel on the right, with **×** to close it (a sheet that slides up on a phone). "
+              "Each step card says in a line what it does, such as *Asks Sam Okafor · due in 7 days*; an **If** shows its **Then** and **Else** steps side by side, one above the other on a narrow screen. The header holds the name, the **Build** and **History** tabs, the **Run log**, and **⋯** with **Settings** and **Run now**."),
+            SHOT("automation-builder.png", "The builder: the When card, an If with Then and Else side by side, and the selected step's settings in the panel"),
+            P("The **+** menu lists every step by kind, with a search box at the top: type part of a step's name to find it. An **If** checks values with **All checks pass** or **Any check passes**; **Switch to an expression** writes the condition as an expression instead, and **Switch to checks** goes back."),
+            SHOT("automation-add-step.png", "The + menu with a search: typing label lists Add labels, Remove labels and Suggest labels"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
                 ("Select **Automations** under **Automation** in the settings list.", "space-tabs.automations"),
-                ("Select **New automation**.", "space-automations.new"),
+                ("Select **New automation**, then **Start blank**.", "space-automations.new"),
                 ("Give it a name at the top.", "automation.name"),
                 ("Select the trigger card, then pick what starts it under **When**, and narrow it under **Only when** if you like.", "automation.trigger-pick"),
                 ("Select **+** under the trigger and pick a step, or a condition or loop. Fill in the step in the side panel.", "automation.add-step"),
@@ -855,7 +860,7 @@ USER_A = [
             ], howto="create-a-space-automation", task="Create an automation for a space (when something happens, do something)"),
 
             H("Start from a template"),
-            P("**From a template** on the Automations tab opens a gallery of ready-made automations, filtered by kind. Picking one opens the builder with everything filled in; the choices left to you (a page, a parent, an address) are outlined. Nothing runs until you save it and turn it on."),
+            P("**New automation** offers four templates at once; **Browse all templates** opens a gallery of ready-made automations, filtered by kind. Picking one opens the builder with everything filled in; the choices left to you (a page, a parent, an address) are outlined. Nothing runs until you save it and turn it on."),
             SHOT("automation-templates.png", "Space settings → Automations → Start from a template: the templates as cards, filtered by kind"),
             TABLE(["Template", "What it does"], [
                 ["**Welcome new members**", "When someone joins the space, sends them a notification and an email with a link to the space"],
@@ -881,7 +886,8 @@ USER_A = [
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
                 ("Select **Automations** under **Automation** in the settings list.", "space-tabs.automations"),
-                ("Select **From a template**.", "space-automations.templates"),
+                ("Select **New automation**.", "space-automations.new"),
+                ("Select **Browse all templates**.", "space-automations.templates"),
                 ("Pick a template.", "automation-templates.card"),
                 "Fill in the steps outlined on the canvas: select each and make the choice in the side panel.",
                 ("Turn it **On** if it should run once saved.", "automation.switch"),
@@ -953,15 +959,16 @@ USER_A = [
             ], howto="add-a-kee-step-to-an-automation", task="Let an automation proofread, summarise, classify or comment with Kee"),
 
             H("Find out what went wrong"),
-            P("The **Run log** tab lists every run of the space's automations, newest first, skipped runs too, with why: a step's error, a chain of automations stopped, an automation started by its own change. "
-              "Filter by automation, result and dates; **Download CSV** gives the same list as a file. Select a run to see each step's outcome."),
+            P("The **Run log** lists every run of the space's automations, newest first and grouped by day (**Today**, **Yesterday**, then the date), skipped runs too, with why: a step's error, a chain of automations stopped, an automation started by its own change. "
+              "Each run says what started it: a schedule, an incoming web request, the person whose change caused it, or the automation itself. "
+              "Filter by automation, result and dates, and **Clear filters** to see everything again; **Download CSV** gives the same list as a file. Select a run to see each step's outcome, and **Edit the automation** to open it in the builder."),
             SHOT("space-automation-runs.png", "Space settings → Run log: runs with their result and reason, one opened to its steps"),
             P("**Open on the canvas** shows the run on the automation as it was saved then: each step marked done, failed or not run. Select a step to see what went wrong, what it read and what it returned, item by item inside a **For each**."),
             SHOT("automation-run-failed.png", "A failed run on the canvas: the failed step outlined, what went wrong, Retry and Export run"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
                 ("Select **Run log** under **Automation** in the settings list.", "space-tabs.automation-runs"),
-                ("Pick the automation and **Failed** under the filters.", "space-automation-runs.filters"),
+                ("Pick the automation, and **Failed** under the results.", "space-automation-runs.filters"),
                 ("Select the run, then **Open on the canvas**.", "space-automation-runs.open"),
                 "Select the step outlined in red to see what went wrong, and fix the cause: the step, or what it acts on.",
                 ("Select **Retry from the failed step**, or **Run again with the same event**.", "automation-run.retry"),
@@ -981,16 +988,17 @@ USER_A = [
             SHOT("automation-history.png", "History: saved versions, one shown on the canvas with Restore"),
             STEPS([
                 ("Select **Automations** in the settings list and open the automation.", "space-tabs.automations"),
-                ("Open **History** and select the version.", "automation.history"),
+                ("Open the **History** tab in the header and select the version.", "automation.history"),
                 "Select **Restore** and confirm.",
             ], howto="restore-an-automation-version", task="Go back to an earlier version of an automation"),
             P("Secrets and web request header values aren't kept in versions: a restored step keeps the values it has now, and a header that was removed since needs its value again."),
 
             H("Export and import"),
-            P("**Export** in a row's **⋯** downloads one automation as a JSON file; **Export all** downloads every automation of the space. **Import** adds an automation from such a file, switched off, acting as you; a name the space already uses gets a number, like *Review new policies (2)*. "
+            P("**Export** in a row's **⋯** downloads one automation as a JSON file; **Export all**, in the **⋯** beside **New automation**, downloads every automation of the space. **Import** adds an automation from such a file, switched off, acting as you; a name the space already uses gets a number, like *Review new policies (2)*. "
               "Pages are matched by their place in the space: a page that isn't found is named so you can pick it again. An incoming request gets a new address and secret, and header values need entering again."),
             STEPS([
                 ("Select **Automations** in the space's settings list.", "space-tabs.automations"),
+                ("Select **⋯** beside **New automation**.", "space-automations.more"),
                 ("Select **Import** and choose the file.", "space-automations.import"),
                 "Open the imported automation, check its steps, and turn it on.",
             ], howto="import-a-space-automation", task="Copy an automation from a file into a space"),
