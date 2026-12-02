@@ -232,7 +232,7 @@ ADMIN_WIKI = [
             H("First boot"),
             P("Set `DATABASE_URL` and `CONFIG_ENCRYPTION_KEY`, then start the server. After the first boot the database URL is saved encrypted on the server, so later boots only need the encryption key."),
             CODE("export CONFIG_ENCRYPTION_KEY=\"$(cat /run/secrets/wiki-encryption-key)\"\nexport DATABASE_URL='postgres://wiki:…@db.internal:5432/wiki?sslmode=verify-full'\n./wiki-server"),
-            NOTE("`CONFIG_ENCRYPTION_KEY` is required on every start and protects every stored credential. Use a long random value (for example `openssl rand -base64 32`), the same on every server, and keep it somewhere safe: without it the installation can't start."),
+            NOTE("`CONFIG_ENCRYPTION_KEY` is required on every start and protects every stored credential. Use a long random value (for example `openssl rand -base64 32`), the same on every server, and keep it somewhere safe: without it the installation can't start. To keep it in AWS Secrets Manager or Azure Key Vault, see [Encryption key](encryption-key.html)."),
             H("The setup key"),
             P("A fresh installation starts in setup mode and prints a one-time setup key in its log, in a line like `open the setup wizard … setup_url=https://…/setup?token=…`. Open that address: setup only proceeds with the key, so nobody else who can reach the server can take it over first. The page removes the key from the address bar as soon as it has read it. The key changes on every restart; set `SETUP_TOKEN` to choose it yourself."),
             P("The [setup wizard](setup-wizard.html) then asks for the licence, the database, storage, the optional Redis cache and the first administrator. To set up with nobody at a browser, see [Set up without the UI](headless-setup.html)."),
@@ -382,7 +382,7 @@ location / {
             WARN("In a cluster, give every server the same values, except the per-server ones (`PORT`, `BIND_ADDR`, `NODE_DISPLAY_NAME`, directories, `LOG_LEVEL`)."),
             H("Bootstrap"),
             TABLE(T, [
-                ["`CONFIG_ENCRYPTION_KEY`", "none, **required**", "Encrypts the bootstrap file and every credential stored in the database. Required on every start; the same on every server; keep it with your backups"],
+                ["`CONFIG_ENCRYPTION_KEY`", "none, **required**", "Encrypts the bootstrap file and every credential stored in the database. Required on every start; the same on every server; keep it with your backups. To keep it in AWS Secrets Manager or Azure Key Vault, see [Encryption key](encryption-key.html)"],
                 ["`DATABASE_URL`", "none", "PostgreSQL URL. Needed on a server's first start (and for setup); then saved, encrypted, in the bootstrap file. When set on a later start it wins over the saved one, as long as it reaches the same installation: that is how a [changed password](database-credentials.html) is rolled out. Add `pool_max_conns=N` and `sslmode=verify-full` as needed"],
                 ["`DATABASE_URL_FILE`", "none", "A file holding the database URL (a mounted secret), instead of `DATABASE_URL`. Read again while the server runs, so a password a secret manager changes needs no restart"],
                 ["`DATABASE_URL_STANDBY`, `DATABASE_URL_STANDBY_FILE`", "none", "A second login for the same database. The server moves to it when the first is refused; see [Database password](database-credentials.html#two-logins)"],

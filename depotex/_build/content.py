@@ -24,6 +24,7 @@ from content_groups import GROUPS
 from content_upstreams import UPSTREAMS
 from content_storage import STORAGE
 from content_database import DATABASE
+from content_encryptionkey import ENCRYPTION_KEY
 from content_backups import BACKUPS
 from content_integrity import INTEGRITY
 from content_quarantine import QUARANTINE
@@ -266,7 +267,7 @@ PAGES = [
             SHOT("setup-wizard.png", "The setup wizard's first step: the installation ID to request a license with, and the license"),
             P("The wizard asks for the license, the PostgreSQL connection, storage, the optional Redis cache and the first administrator, in that order. Each step is described, with screenshots, in [Setup wizard](setup-wizard.html). To bring back a lost installation, its last step offers **Restore from a backup** (see [Backups → Disaster recovery](backups.html#disaster-recovery))."),
             P("Credentials entered in the wizard are stored encrypted in the database, not in environment variables."),
-            NOTE("`CONFIG_ENCRYPTION_KEY` is required on every start and protects every stored credential. Use a long random value (for example `openssl rand -base64 32`) and keep it somewhere safe: without it the installation cannot start."),
+            NOTE("`CONFIG_ENCRYPTION_KEY` is required on every start and protects every stored credential. Use a long random value (for example `openssl rand -base64 32`) and keep it somewhere safe: without it the installation cannot start. To keep it in AWS Secrets Manager or Azure Key Vault, see [Encryption key](encryption-key.html)."),
             H("Unattended setup"),
             P("To set up without the wizard (scripts, containers, configuration management), describe the installation in a YAML file and pass it at first start with `--setup-config`. The file, every key and the Helm chart's equivalent are in [Set up without the UI](headless-setup.html)."),
             CODE("chmod 600 setup.yaml\nCONFIG_ENCRYPTION_KEY=... ADMIN_PASSWORD=... ./server --setup-config setup.yaml"),
@@ -443,6 +444,7 @@ location / {
     *REPO_SETTINGS,
     *STORAGE,
     *DATABASE,
+    *ENCRYPTION_KEY,
     *MIGRATE,
     *BACKUPS,
     *INTEGRITY,

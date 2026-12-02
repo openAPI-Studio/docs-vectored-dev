@@ -20,7 +20,7 @@ import os
 
 # Pages written for the admin guide.
 ADMIN = [
-    "index", "install-planning", "sizing", "install", "deployment-modes", "environment-variables",
+    "index", "install-planning", "sizing", "install", "deployment-modes", "environment-variables", "encryption-key",
     "setup-wizard", "headless-setup", "licensing", "recovery",
     "settings-reference", "access-overview", "users-and-directories", "single-sign-on", "rate-limits",
     "storage", "database-credentials", "email", "branding-and-banners",
@@ -52,7 +52,7 @@ USER_GROUPS = [
 
 ADMIN_GROUPS = [
     ("Admin guide", ["index", "@user"]),
-    ("Install", ["install-planning", "sizing", "install", "deployment-modes", "environment-variables"]),
+    ("Install", ["install-planning", "sizing", "install", "deployment-modes", "environment-variables", "encryption-key"]),
     ("Set up", ["setup-wizard", "headless-setup", "licensing", "recovery"]),
     ("Configure", ["settings-reference", "access-overview", "users-and-directories", "single-sign-on",
                    "oauth-applications", "api-tokens", "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),

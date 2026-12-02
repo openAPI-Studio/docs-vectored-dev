@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encryption Key — Wiki Admin Guide</title>
+  <meta name="description" content="What CONFIG_ENCRYPTION_KEY protects, and how to keep it in AWS Secrets Manager or Azure Key Vault on virtual machines, Docker or Kubernetes">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="admin">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h1 class="vc-h1">Encryption Key</h1>
+      <p class="vc-lede">What CONFIG_ENCRYPTION_KEY protects, and how to keep it in AWS Secrets Manager or Azure Key Vault on virtual machines, Docker or Kubernetes</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">Every Wiki server needs <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY</span> to start. It encrypts the server's bootstrap file (the saved database address) and every credential the Wiki stores in its database: Redis, storage, email and single sign-on settings, the license, AI provider keys, webhook secrets, plugin secrets and the backup passphrase. Available on every license tier.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Required on every start</strong>, on every server, with the <strong class="text-text">same value</strong> on all servers of one installation.</li><li><strong class="text-text">Chosen once.</strong> It can't be changed on an installed instance: a server started with another value can't read its configuration and starts in <a href="recovery.html" class="text-cta hover:underline">recovery mode</a>, and a backup only restores with the key it was made with.</li><li><strong class="text-text">No way back.</strong> If the key is lost, stored credentials and backups made with it can't be read by anyone, including Vectored.</li></ul>
+      <p class="text-muted mb-4">The Wiki reads the key from its environment. It doesn't call a key store itself, so you keep the key in the store your platform already uses and hand it to the server when it starts. This page shows how for AWS Secrets Manager and Azure Key Vault.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">openssl rand -base64 32   # a new key: 32 random bytes</code></pre>
+      <h2 id="where-to-keep-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Where to keep it</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>You run the Wiki on</th><th>Keep the key in</th><th>How the server gets it</th></tr></thead><tbody><tr><td>EC2, Azure virtual machines or your own hosts</td><td>AWS Secrets Manager or Azure Key Vault</td><td><a href="#virtual-machines-and-docker" class="text-cta hover:underline">A start script reads it</a> with the machine's own identity</td></tr><tr><td>Containers on Kubernetes</td><td>AWS Secrets Manager or Azure Key Vault</td><td><a href="#kubernetes-external-secrets" class="text-cta hover:underline">The External Secrets Operator</a> copies it into a Secret your manifests read</td></tr><tr><td>Anywhere, without a cloud store</td><td>Your password manager, or a file only the service can read</td><td>The environment, as in <a href="install.html" class="text-cta hover:underline">Install the Wiki</a></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Wherever it lives, keep a copy with your database backups: a backup restores only with its key.</p>
+      <h2 id="virtual-machines-and-docker" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Virtual machines and Docker</h2>
+      <p class="text-muted mb-4">Read the key from the store in the script that starts the server, signed in as the machine itself (an EC2 instance role, an Azure managed identity), so no cloud credentials are stored on it either.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted"># AWS (the instance role needs secretsmanager:GetSecretValue on the secret,
+# and kms:Decrypt on its key when it is encrypted with your own KMS key)
+CONFIG_ENCRYPTION_KEY=&quot;$(aws secretsmanager get-secret-value \
+  --secret-id wiki/encryption-key --query SecretString --output text)&quot;
+
+# Azure (the managed identity needs the Key Vault Secrets User role)
+az login --identity &gt;/dev/null
+CONFIG_ENCRYPTION_KEY=&quot;$(az keyvault secret show --vault-name my-vault \
+  --name wiki-encryption-key --query value -o tsv)&quot;</code></pre>
+      <p class="text-muted mb-4">With systemd, start the server through a small script that does this and then runs it, so the key is never written to disk:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">#!/bin/sh
+# /usr/local/bin/wiki-start  (root:wiki, mode 750)
+set -eu
+CONFIG_ENCRYPTION_KEY=&quot;$(aws secretsmanager get-secret-value \
+  --secret-id wiki/encryption-key --query SecretString --output text)&quot;
+export CONFIG_ENCRYPTION_KEY
+exec /opt/wiki/wiki-server
+
+# in the unit:  ExecStart=/usr/local/bin/wiki-start</code></pre>
+      <p class="text-muted mb-4">In a container you build, run the same command in the shell that starts it and pass the variable through (<span class="font-mono text-sm break-words">-e CONFIG_ENCRYPTION_KEY</span> with no value, or <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY: ${CONFIG_ENCRYPTION_KEY}</span> in a Compose file). Anyone who can use the Docker socket can still read it with <span class="font-mono text-sm break-words">docker inspect</span>.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">If the store can't be reached, the server doesn't start: the script stops before it. Servers that are already running keep running, since they read the key only at start.</p></div>
+      <p class="text-muted mb-4">Key Vault secret names can't contain underscores: name the secret <span class="font-mono text-sm break-words">wiki-encryption-key</span> and map it to <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY</span> as above.</p>
+      <h2 id="kubernetes-external-secrets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Kubernetes: External Secrets</h2>
+      <p class="text-muted mb-4">There's no Helm chart for the Wiki yet. When you run its containers on Kubernetes with your own manifests, let the <a href="https://external-secrets.io" class="text-cta hover:underline">External Secrets Operator</a> create the Secret the server reads from AWS Secrets Manager or Azure Key Vault, so the key never lives in your manifests or in Git. The <a href="https://secrets-store-csi-driver.sigs.k8s.io" class="text-cta hover:underline">Secrets Store CSI Driver</a> with secret sync works the same way.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Store the values</span> &mdash; Create one secret in the store whose value is a JSON object with a field per variable: <span class="font-mono text-sm break-words">CONFIG_ENCRYPTION_KEY</span>, <span class="font-mono text-sm break-words">DATABASE_URL</span>, and <span class="font-mono text-sm break-words">RECOVERY_TOKEN</span>, <span class="font-mono text-sm break-words">PAGINATION_CURSOR_SECRET</span> or <span class="font-mono text-sm break-words">SETUP_TOKEN</span> when you set them. Restrict who can read it to the cluster's identity and the people who administer the Wiki.</li><li class="pl-2"><span class="text-text font-medium">Let the cluster read the store</span> &mdash; Install the External Secrets Operator and create a <span class="font-mono text-sm break-words">SecretStore</span> in the Wiki's namespace that signs in with the cluster's own identity: an IAM role for the service account on EKS, workload identity on AKS.</li><li class="pl-2"><span class="text-text font-medium">Create the Secret from the store</span> &mdash; Apply an <span class="font-mono text-sm break-words">ExternalSecret</span> (below) and check it with <span class="font-mono text-sm break-words">kubectl get externalsecret</span>: <strong class="text-text">SecretSynced</strong> means the Secret exists.</li><li class="pl-2"><span class="text-text font-medium">Read it in the server's pod</span> &mdash; <span class="font-mono text-sm break-words">envFrom: [{ secretRef: { name: wiki-server } }]</span> on the server container, or one <span class="font-mono text-sm break-words">secretKeyRef</span> per variable.</li></ol>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata: { name: aws, namespace: wiki }
+spec:
+  provider:
+    aws:
+      service: SecretsManager
+      region: eu-west-1
+      auth:
+        jwt:
+          serviceAccountRef: { name: external-secrets-wiki }   # annotated with eks.amazonaws.com/role-arn
+# Azure instead:
+#   provider:
+#     azurekv:
+#       vaultUrl: https://my-vault.vault.azure.net
+#       authType: WorkloadIdentity
+#       serviceAccountRef: { name: external-secrets-wiki }   # annotated with azure.workload.identity/client-id
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: wiki-server, namespace: wiki }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { kind: SecretStore, name: aws }
+  target:
+    name: wiki-server
+    creationPolicy: Owner
+    deletionPolicy: Retain     # keep the Secret if the store can&#x27;t be read
+  dataFrom:
+    - extract: { key: wiki/server }   # in Key Vault: wiki-server</code></pre>
+      <p class="text-muted mb-4">To keep the encryption key under its own access rules, store it as a separate secret and map it with a <span class="font-mono text-sm break-words">data</span> entry (<span class="font-mono text-sm break-words">secretKey: CONFIG_ENCRYPTION_KEY</span>, <span class="font-mono text-sm break-words">remoteRef: { key: wiki-encryption-key }</span>) next to <span class="font-mono text-sm break-words">dataFrom</span>.</p>
+      <h2 id="living-with-a-key-in-a-store" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Living with a key in a store</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Never change the encryption key in the store.</strong> Servers read it when they start, so a new value does nothing until a server restarts, and then that server can't read the installation. Allow writes to that secret only to the people who administer the Wiki.</li><li><strong class="text-text">Protect it from deletion.</strong> AWS Secrets Manager keeps a deleted secret for a recovery window (7 to 30 days): keep the longest. In Azure, turn on soft delete and purge protection for the vault. On Kubernetes, <span class="font-mono text-sm break-words">deletionPolicy: Retain</span> keeps the Secret, so restarting pods keep working while you restore it.</li><li><strong class="text-text">Database passwords</strong> can rotate in the store too: give the server the URL as a file instead, see <a href="database-credentials.html#secret-managers" class="text-cta hover:underline">Database password → Secret managers</a>.</li><li>On Kubernetes the key also sits in the Secret and in the server's environment. Turn on encryption at rest for Secrets in your cluster (on EKS, envelope encryption with a KMS key; AKS encrypts etcd by default), and limit who can read Secrets in the namespace.</li></ul>
+      <h2 id="if-the-key-is-lost-or-changed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. If the key is lost or changed</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What happened</th><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td>A server started with another key</td><td><a href="recovery.html" class="text-cta hover:underline">Recovery mode</a>: <strong class="text-text">Stored configuration</strong> failed, wrong encryption key</td><td>Restart it with the original key</td></tr><tr><td>The key is in the store but changed there</td><td>Servers that restart go into recovery mode; running ones keep working</td><td>Put the original value back (from your backup records), then restart the servers that failed</td></tr><tr><td>The key is lost everywhere</td><td>Nothing that was encrypted with it can be read</td><td>Set up a new installation with a new key. Backups made with the old key can't be restored into it</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
