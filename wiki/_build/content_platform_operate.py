@@ -1179,7 +1179,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             SHOT("plugins-list.png", "Settings → Plugins: plugins that need attention, the list by status, the upload area and the side column"),
             OL([
                 "If the plugin is signed by a key your server doesn't trust yet, go to **Settings → Plugins → Trusted signing keys** and add its public key (you get it from the plugin's author).",
-                "Go to **Settings → Plugins**, choose **Upload plugin** and pick the `.zip` package, or drop the package on the upload area under the list.",
+                "Go to **Settings → Plugins**, choose **Install new → Upload a package** and pick the `.zip` package, or drop the package on the upload area under the list.",
                 "The plugin's page opens with **Set up**: a summary of what the plugin needs, then only what's missing (see [Finishing setup](#finishing-setup)). Review the events it receives, the permissions it asks for, the services it answers and, for data and network permissions, its limits and the web addresses it may call. Tick **I approve these permissions** and choose **Activate**.",
             ]),
             P("Uploading a plugin that's already installed upgrades it. If the new version asks for permissions that weren't approved before, it waits for approval again; otherwise it stays active. Its data and settings are kept."),
