@@ -853,7 +853,7 @@ USER_A = [
                 ("Select **Retry from the failed step**, or **Run again with the same event**.", "automation-run.retry"),
             ], howto="check-a-failed-automation-run", task="Find out why an automation failed and run it again"),
             UL([
-                "**Retry** carries on from the step that failed; steps that were done aren't done twice. **Run again** starts a new run with the same event.",
+                "A step that keeps failing is tried again a few times on its own; after the last try the run is marked failed. **Retry** carries on from the step that failed; steps that were done aren't done twice. **Run again** starts a new run with the same event.",
                 "**Export run** downloads the run (its steps, inputs and outputs) as a file, to share with whoever looks after the other system. Secrets are left out.",
                 "Runs are kept for 90 days by default; super admins choose 30 to 365 days in **Settings → Space automations**.",
             ]),
@@ -873,7 +873,7 @@ USER_A = [
             P("Secrets and web request header values aren't kept in versions: a restored step keeps the values it has now, and a header that was removed since needs its value again."),
 
             H("Export and import"),
-            P("**Export** in a row's **⋯** downloads one automation as a JSON file; **Export all** downloads every automation of the space. **Import** adds an automation from such a file, switched off, acting as you. "
+            P("**Export** in a row's **⋯** downloads one automation as a JSON file; **Export all** downloads every automation of the space. **Import** adds an automation from such a file, switched off, acting as you; a name the space already uses gets a number, like *Review new policies (2)*. "
               "Pages are matched by their place in the space: a page that isn't found is named so you can pick it again. An incoming request gets a new address and secret, and header values need entering again."),
             STEPS([
                 ("Open the **Automations** tab of the space's settings.", "space-tabs.automations"),
