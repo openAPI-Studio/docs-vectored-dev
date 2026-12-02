@@ -791,7 +791,7 @@ USER_A = [
     ("automate-a-space", dict(
         label="Automate a space", title="Automate a space", icon="zap",
         desc="Build automations for your space on a canvas: what starts one, its steps and conditions, the run log, failed runs, versions, export and import",
-        keywords=["automation", "automations", "automate", "builder", "canvas", "trigger", "when this happens", "if", "branches", "for each",
+        keywords=["automation", "automations", "automate", "builder", "canvas", "trigger", "when this happens", "if", "branches", "for each", "plugin steps", "from plugins",
                   "smart values", "{{page.title}}", "run log", "failed run", "retry", "run again", "history", "versions", "restore",
                   "export", "import", "csv", "loop", "webhook", "incoming request", "schedule", "run now"],
         blocks=[
@@ -837,6 +837,16 @@ USER_A = [
                 "**Save** checks the automation first: a step that needs fixing is outlined on the canvas with what is wrong.",
             ]),
             P("To see where an automation fires, add steps one at a time and keep it off until it does what you want; **Run now** runs one that is started by hand."),
+
+            H("Steps from plugins"),
+            P("[Plugins](plugins.html#automation-steps) an administrator installed can add their own triggers, conditions and actions. Conditions and actions are listed under **From plugins** in the **+** menu, each with its plugin's icon, and a plugin's triggers are in the trigger list with the plugin's name beside them. A plugin's condition is a whole **If**: it can't be combined with other checks."),
+            SHOT("automate-a-space-plugin-steps.png", "A plugin's action in the builder: its settings, the plugin's limits and the values later steps can use"),
+            UL([
+                "The panel shows which plugin a step comes from, the plugin's own description, and its limits: how long a call may take, how many calls a minute and a day it may make. Over a limit, the step fails with **plugin limit reached**.",
+                "The settings are the ones the plugin declares; text fields take values like any other step. What a step returns is listed under the step, such as `{{steps.s2.id}}`; a plugin trigger's values are `{{payload.input.…}}`.",
+                "An action that can raise one of its plugin's triggers says so. A trigger a step raises never starts the automation that ran it.",
+                "While the plugin is off, automations that use its steps don't run, and the list says **Plugin … is off**. They start again when the plugin is back.",
+            ]),
 
             H("Find out what went wrong"),
             P("The **Run log** tab lists every run of the space's automations, newest first, skipped runs too, with why: a step's error, a chain of automations stopped, an automation started by its own change. "
