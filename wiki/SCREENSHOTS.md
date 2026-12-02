@@ -125,7 +125,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-automations-list.png`
       Space settings → Automations: each automation with its switch, the sentence saying what it does, last run and owner
 - [ ] `automation-builder.png`
-      The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel
+      The builder: the When card, an If with Then and Else side by side, and the selected step's settings in the panel
 - [ ] `automation-add-step.png`
       The + menu with a search: typing label lists Add labels, Remove labels and Suggest labels
 - [ ] `automation-templates.png`

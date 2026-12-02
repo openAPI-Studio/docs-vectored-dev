@@ -840,9 +840,9 @@ USER_A = [
             ]),
 
             H("Build an automation"),
-            P("**New automation** → **Start blank** opens the builder, which takes the whole width of the page: a canvas with the trigger at the top, the steps below and **End** after the last, and a side panel for the part you selected (a sheet that slides up on a phone). "
-              "Each step card says in a line what it does, such as *Asks Sam Okafor · due in 7 days*. The header holds the name, the **Build** and **History** tabs, the **Run log**, and **⋯** with **Settings** and **Run now**."),
-            SHOT("automation-builder.png", "The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel"),
+            P("**New automation** → **Start blank** opens the builder, which takes the whole width of the page: a canvas with the **When** card (the trigger) at the top, the steps below and **End** after the last, and the settings of the part you selected in a panel on the right, with **×** to close it (a sheet that slides up on a phone). "
+              "Each step card says in a line what it does, such as *Asks Sam Okafor · due in 7 days*; an **If** shows its **Then** and **Else** steps side by side, one above the other on a narrow screen. The header holds the name, the **Build** and **History** tabs, the **Run log**, and **⋯** with **Settings** and **Run now**."),
+            SHOT("automation-builder.png", "The builder: the When card, an If with Then and Else side by side, and the selected step's settings in the panel"),
             P("The **+** menu lists every step by kind, with a search box at the top: type part of a step's name to find it. An **If** checks values with **All checks pass** or **Any check passes**; **Switch to an expression** writes the condition as an expression instead, and **Switch to checks** goes back."),
             SHOT("automation-add-step.png", "The + menu with a search: typing label lists Add labels, Remove labels and Suggest labels"),
             STEPS([
