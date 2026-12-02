@@ -55,6 +55,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-02", "Plugins", "Depotex now comes with its plugins built in (the API explorer and the MCP server for AI applications), none installed by default: **Settings → Plugins → Install new → Browse built-in plugins** installs one with a click, then it is set up like any other ([Built-in plugins](plugins.html#built-in-plugins))."),
     ("2026-11-29", "Migration", "The nx2dx migration tool now copies read-only and offline Nexus repositories (finished with `apply --finish`), counts versions already in Depotex by checksum, adds credentials and group changes on a re-run, honours rate limits and no longer stops at unusual file names or missing folders ([Move from Nexus](migrate-from-nexus.html))."),
     ("2026-11-27", "Migration", "New [Move from Nexus](migrate-from-nexus.html) guide for nx2dx, the tool that moves a Nexus Repository 3 installation to Depotex: assessment, plan, repositories and groups, content copy and verification, or Nexus kept behind a Depotex cache; with its limitations and known issues."),
     ("2026-11-26", "Search", "Callers who aren't signed in get a smaller search budget of their own: 30 searches a minute per address, in bursts of 10."),

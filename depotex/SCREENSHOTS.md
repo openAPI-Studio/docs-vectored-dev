@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-235 screenshots. Save each one into `depotex/assets/` using the
+238 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -571,7 +571,13 @@ realistic but fictional names and figures rather than real people's data.
 ## Plugins
 
 - [ ] `plugins-list.png`
-      Settings → Plugins: plugins that need attention, the list by status, the upload area and the side column
+      Settings → Plugins: a built-in plugin waiting for approval, the list by status, the upload area and the side column
+- [ ] `plugins-install-new.png`
+      Settings → Plugins → Install new: Upload a package, or Browse built-in plugins
+- [ ] `plugins-builtin.png`
+      Settings → Plugins → Browse built-in plugins: a card for each plugin with what it brings, the permissions it asks for and Install
+- [ ] `plugins-builtin-installed.png`
+      A built-in plugin just installed: Installed, waiting for setup, with Set up
 - [ ] `plugins-mcp-ai-tools.png`
       A plugin's AI tools tab: tools by permission with switches, the server address and the mode
 - [ ] `plugins-connect-ai-app-form.png`
