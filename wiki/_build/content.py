@@ -21,6 +21,7 @@ from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-01", "Navigation", "With the left menu folded to icons, the **Spaces** menu now opens on top of the settings menu instead of behind it, and it closes as soon as you pick a space. See [Spaces](spaces.html)."),
     ("2026-12-01", "Search", "**See all results** opens a new search results page that finds pages, blog posts, comments, attachments (by file name), whiteboards, calendar events, calendars and questions, with filters for type, space (archived spaces on request), labels (any or all), people (**Worked on** or **Created**), groups and date, and sorting by relevance, newest or oldest. See [Search](search.html)."),
     ("2026-12-01", "Search", "The filters are part of the search's address: **Copy link** shares a search as it is, **Back** undoes a filter, and a link with filters that don't apply to the person opening it says so and offers **Clean up link**. On a phone, **Filters** opens a sheet with a live **Show N results**. See [Share a search](search.html#share-a-search)."),
     ("2026-12-01", "Search", "Opened inside a space, the search box offers **See all results for “…” in** that space, which opens the results filtered to it. Visitors who aren't signed in get the results page for public pages and posts, with type, space, date and sort. See [Search](search.html)."),
