@@ -787,6 +787,113 @@ USER_A = [
             NOTE("During an upgrade, upgrade every server before people start asking: a server still on the previous release shows the old \"not found\" screen."),
         ])),
 
+    # ------------------------------------------------------------------
+    ("automate-a-space", dict(
+        label="Automate a space", title="Automate a space", icon="zap",
+        desc="Build automations for your space on a canvas: what starts one, its steps and conditions, the run log, failed runs, versions, export and import",
+        keywords=["automation", "automations", "automate", "builder", "canvas", "trigger", "when this happens", "if", "branches", "for each",
+                  "smart values", "{{page.title}}", "run log", "failed run", "retry", "run again", "history", "versions", "restore",
+                  "export", "import", "csv", "loop", "webhook", "incoming request", "schedule", "run now"],
+        blocks=[
+            P("A space's admins can make the space do things on its own: *when a page is published under Policies, ask the policy owners to review it*, *every Monday, list the pages nobody changed in a year*, *when another system calls in, write a page*. "
+              "Each automation is a trigger and the steps that follow it, built on a canvas in **Space settings → Automations**. Every run is kept in the **Run log**, with what each step did."),
+            NOTE("Space automations need a **Pro** licence and must be on in **Settings → Space automations** (see [Space automations](space-automations.html)). The tabs are there for the space's admins, and not in mirror spaces."),
+
+            H("The Automations tab"),
+            P("The tab lists the space's automations: the switch that turns each on or off, its name with its trigger and steps, how its last run went and whose name it acts in. "
+              "Filter by **All**, **On** or **Needs attention** (paused, or the last run failed), or search by name. The **⋯** of a row offers **Edit**, **Run now** (for an automation run by hand), **Runs**, **History**, **Duplicate**, **Export** and **Delete**."),
+            SHOT("space-automations-list.png", "Space settings → Automations: each automation with its switch, trigger and steps, last run and owner"),
+            UL([
+                "An automation acts as the person who saved it last. Saving someone else's automation makes it act as you.",
+                "An automation stopped by the runaway brake (too many runs in an hour) shows why; check its trigger, then turn it on again.",
+            ]),
+
+            H("Build an automation"),
+            P("**New automation** opens the builder: a canvas with the trigger at the top and the steps below, and a side panel for the part you selected (a sheet that slides up on a phone)."),
+            SHOT("automation-builder.png", "The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel"),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Open the **Automations** tab.", "space-tabs.automations"),
+                ("Select **New automation**.", "space-automations.new"),
+                ("Give it a name at the top.", "automation.name"),
+                ("Select the trigger card, then pick what starts it under **When**, and narrow it under **Only when** if you like.", "automation.trigger-pick"),
+                ("Select **+** under the trigger and pick a step, or a condition or loop. Fill in the step in the side panel.", "automation.add-step"),
+                ("Turn it **On** if it should run once saved.", "automation.switch"),
+                ("Select **Save**.", "automation.save"),
+            ], howto="create-a-space-automation", task="Create an automation for a space (when something happens, do something)"),
+            H("Steps, conditions and loops"),
+            TABLE(["Part", "What it does"], [
+                ["**Step**", "One action: create, copy, move, archive a page, labels, reviews, a comment, a blog post, a calendar event, watchers, a notification or email, find pages, a web request, a line in the run log. See [what an automation can do](space-automations.html#what-an-automation-can-do)."],
+                ["**If / else**", "Checks a value (*is*, *contains*, *is more than*, *is empty*…), all checks or any of them, or an expression; runs **Then** or **Else**."],
+                ["**Branches**", "Up to several conditions in order; the first that passes runs its steps, **Otherwise** runs when none does."],
+                ["**For each**", "Runs its steps once per item of a list, such as the pages **Find pages** found, up to 100."],
+            ]),
+            P("Text fields take **values** that are filled in when the step runs: type `{{` or select the braces beside a field, and pick one: the page's title, address or author, the space, who caused the event, what an earlier step returned (`{{steps.s1.count}}`), the item of a **For each**, the time. "
+              "Up to 60 parts per automation, nested 4 deep."),
+            UL([
+                "A step's own changes never start the same automation again. When a step causes the event that starts it, a note above the canvas says so.",
+                "**Run on changes other automations make** (in **Settings** of the builder) is off by default; when it is on, a chain stops after 5 automations.",
+                "An automation started by an **incoming web request** gets its address and secret when you save it. The secret is shown once; **New secret** makes another.",
+                "**Save** checks the automation first: a step that needs fixing is outlined on the canvas with what is wrong.",
+            ]),
+            P("To see where an automation fires, add steps one at a time and keep it off until it does what you want; **Run now** runs one that is started by hand."),
+
+            H("Find out what went wrong"),
+            P("The **Run log** tab lists every run of the space's automations, newest first, skipped runs too, with why: a step's error, a chain of automations stopped, an automation started by its own change. "
+              "Filter by automation, result and dates; **Download CSV** gives the same list as a file. Select a run to see each step's outcome."),
+            SHOT("space-automation-runs.png", "Space settings → Run log: runs with their result and reason, one opened to its steps"),
+            P("**Open on the canvas** shows the run on the automation as it was saved then: each step marked done, failed or not run. Select a step to see what went wrong, what it read and what it returned, item by item inside a **For each**."),
+            SHOT("automation-run-failed.png", "A failed run on the canvas: the failed step outlined, what went wrong, Retry and Export run"),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Open the **Run log** tab.", "space-tabs.automation-runs"),
+                ("Pick the automation and **Failed** under the filters.", "space-automation-runs.filters"),
+                ("Select the run, then **Open on the canvas**.", "space-automation-runs.open"),
+                "Select the step outlined in red to see what went wrong, and fix the cause: the step, or what it acts on.",
+                ("Select **Retry from the failed step**, or **Run again with the same event**.", "automation-run.retry"),
+            ], howto="check-a-failed-automation-run", task="Find out why an automation failed and run it again"),
+            UL([
+                "**Retry** carries on from the step that failed; steps that were done aren't done twice. **Run again** starts a new run with the same event.",
+                "**Export run** downloads the run (its steps, inputs and outputs) as a file, to share with whoever looks after the other system. Secrets are left out.",
+                "Runs are kept for 90 days by default; super admins choose 30 to 365 days in **Settings → Space automations**.",
+            ]),
+            STEPS([
+                ("Open the run on the canvas.", "space-automation-runs.open"),
+                ("Select **Export run**.", "automation-run.export"),
+            ], howto="export-an-automation-run", task="Download one automation run with its steps as a file"),
+
+            H("Versions"),
+            P("Each save keeps a version. The builder's **History** tab lists them with who saved each and when; select one to see it on the canvas, and **Restore** to save it again as the newest version. Restoring doesn't turn the automation on or off."),
+            SHOT("automation-history.png", "History: saved versions, one shown on the canvas with Restore"),
+            STEPS([
+                ("Open the automation from the **Automations** tab.", "space-tabs.automations"),
+                ("Open **History** and select the version.", "automation.history"),
+                "Select **Restore** and confirm.",
+            ], howto="restore-an-automation-version", task="Go back to an earlier version of an automation"),
+            P("Secrets and web request header values aren't kept in versions: a restored step keeps the values it has now, and a header that was removed since needs its value again."),
+
+            H("Export and import"),
+            P("**Export** in a row's **⋯** downloads one automation as a JSON file; **Export all** downloads every automation of the space. **Import** adds an automation from such a file, switched off, acting as you. "
+              "Pages are matched by their place in the space: a page that isn't found is named so you can pick it again. An incoming request gets a new address and secret, and header values need entering again."),
+            STEPS([
+                ("Open the **Automations** tab of the space's settings.", "space-tabs.automations"),
+                ("Select **Import** and choose the file.", "space-automations.import"),
+                "Open the imported automation, check its steps, and turn it on.",
+            ], howto="import-a-space-automation", task="Copy an automation from a file into a space"),
+
+            H("API"),
+            TABLE(["Method", "Path", "What it does"], [
+                ["GET", "`/api/spaces/{key}/automations/catalog`", "The triggers and steps on offer"],
+                ["GET", "`/api/spaces/{key}/automations/{id}/versions`", "Saved versions, newest first; `…/versions/{v}` one; `POST …/versions/{v}/restore` restores it"],
+                ["GET", "`/api/spaces/{key}/automations/export`, `…/{id}/export`", "Every automation, or one, as a file"],
+                ["POST", "`/api/spaces/{key}/automations/import`", "Adds an automation from a file, switched off"],
+                ["GET", "`/api/spaces/{key}/automation-runs`", "Runs, newest first (`automation`, `status`, `from`, `to`, `cursor`); `.csv` as a file"],
+                ["GET", "`/api/spaces/{key}/automation-runs/{run}`", "One run with each step's outcome"],
+                ["POST", "`/api/spaces/{key}/automation-runs/{run}/retry`", "Retry from the failed step, or `{\"fresh\": true}` to run again"],
+            ]),
+            P("Every route needs `wiki_automations:manage` in the space. See [Space automations](space-automations.html) for the rest."),
+        ])),
+
     ("editor", dict(
         label="The editor", title="The editor", icon="terminal",
         desc="Formatting, text colour and highlight, sections you can move, columns, copy and paste between pages, headings and heading numbers, lists, tables, images, the \"/\" menu, keyboard shortcuts and full screen",

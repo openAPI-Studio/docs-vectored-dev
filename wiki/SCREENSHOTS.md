@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-303 screenshots. Save each one into `wiki/assets/` using the
+308 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -113,6 +113,19 @@ realistic but fictional names and figures rather than real people's data.
       Space settings → Access requests: the switch, and each open request with the role to give, Deny and Approve
 - [ ] `access-requests-notification.png`
       The requester's notifications: Access request denied with the reason and Ask again, and Access granted with Open
+
+## Automate a space
+
+- [ ] `space-automations-list.png`
+      Space settings → Automations: each automation with its switch, trigger and steps, last run and owner
+- [ ] `automation-builder.png`
+      The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel
+- [ ] `space-automation-runs.png`
+      Space settings → Run log: runs with their result and reason, one opened to its steps
+- [ ] `automation-run-failed.png`
+      A failed run on the canvas: the failed step outlined, what went wrong, Retry and Export run
+- [ ] `automation-history.png`
+      History: saved versions, one shown on the canvas with Restore
 
 ## The editor
 

@@ -1121,11 +1121,13 @@ admin:
                 ["**Runs of one automation per hour**", "200 (1 to 10,000)", "An automation that runs more often in an hour is paused, and its space's admins are told. Someone resumes it once the cause is fixed."],
                 ["**Runs of one space's automations per hour**", "2,000 (1 to 50,000)", "Beyond this, further runs in the space are skipped until the hour has passed."],
                 ["**Offer “Move page to trash”**", "Off", "Whether space admins can add an action that moves pages to the space's trash."],
+                ["**Keep runs for**", "90 days (30 to 365)", "How long the run log keeps each run, with its steps' inputs and outputs. Older runs are removed every night."],
             ]),
             P("Every change of the setting is audited and raises `wiki.automation_settings.update`."),
             H("Sites automations may call"),
             P("Automations send web requests only to sites you allow in **Settings → Security → HTML blocks and allowed sites**. Each site has a tick per use: **HTML blocks**, **Automations**, or both. `*.example.com` allows any subdomain of `example.com` (not `example.com` itself). Up to 50 sites. Untick a site and every automation that calls it fails at its next run."),
             SHOT("settings-allowed-sites.png", "Allowed sites: each site ticked for HTML blocks, automations or both"),
+            P("Space admins build automations on a canvas in their space's settings, and follow every run in its run log: see [Automate a space](automate-a-space.html)."),
             H("What can start an automation"),
             TABLE(["Group", "Triggers"], [
                 ["Pages", "Page created, published, changed, moved, moved to trash, restored, an earlier version restored, labels changed, a reader liked or disliked it"],
@@ -1162,7 +1164,7 @@ admin:
             H("Events and audit"),
             P("Adding, changing (pausing and resuming too) and deleting an automation raise `space.automation.create`, `space.automation.update` and `space.automation.delete`, before and after, so a [policy](policies.html) can, for example, refuse automations that call outside sites. Every change, a new secret for an incoming request and every run by hand is in the audit log. See [Events](events.html)."),
             H("API"),
-            P("Under `/api/spaces/{key}/automations` (list, add, check, read, change, delete, pause, resume, new secret, run), and `/api/wiki/automation-settings` for the setting. The API explorer lists every route with its permission; the address of an incoming request and its secret are shown once, when it is made or given a new secret."),
+            P("Under `/api/spaces/{key}/automations` (list, add, check, read, change, delete, pause, resume, new secret, run, versions, export and import) and `/api/spaces/{key}/automation-runs` (the run log, one run, retry; [details](automate-a-space.html#api)), and `/api/wiki/automation-settings` for the setting. The API explorer lists every route with its permission; the address of an incoming request and its secret are shown once, when it is made or given a new secret."),
         ],
     )),
 
