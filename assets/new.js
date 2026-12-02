@@ -288,6 +288,7 @@ window.VC_NEW = {
   "wiki/admin/setup-wizard.html": "2026-11-19",
   "wiki/admin/single-sign-on.html": "2026-11-19",
   "wiki/admin/sizing.html": "2026-11-20",
+  "wiki/admin/space-automations.html": "2026-12-02",
   "wiki/admin/storage.html": "2026-11-19",
   "wiki/admin/support.html": "2026-11-19",
   "wiki/admin/system-check.html": "2026-11-19",
@@ -300,6 +301,7 @@ window.VC_NEW = {
   "wiki/docs/api-tokens.html": "2026-11-19",
   "wiki/docs/ask-kee.html": "2026-11-22",
   "wiki/docs/attachments-and-media.html": "2026-11-19",
+  "wiki/docs/automate-a-space.html": "2026-12-02",
   "wiki/docs/blogs.html": "2026-11-19",
   "wiki/docs/calendar-blocks.html": "2026-11-30",
   "wiki/docs/calendar-events.html": "2026-11-30",
@@ -726,6 +728,9 @@ window.VC_NEW = {
   "wiki/admin/personal-data.html": {
    "backups-and-logs-after-an-erasure": "2026-12-01",
    "imported-people-without-an-account": "2026-12-01"
+  },
+  "wiki/admin/plugins.html": {
+   "automation-steps": "2026-12-02"
   },
   "wiki/admin/scheduler.html": {
    "kee-jobs": "2026-11-22"
