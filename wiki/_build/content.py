@@ -21,6 +21,7 @@ from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-02", "Search", "The **Space** filter and the results on the search page now show each space's own icon instead of its initials."),
     ("2026-12-02", "Automations", "Space admins build automations on a canvas in **Space settings → Automations**: pick what starts one, add steps, conditions, branches and loops, and insert values like `{{page.title}}`. The new **Run log** tab shows every run with what each step did; a failed run opens on the canvas with what went wrong, **Retry** and **Run again**. Automations keep their versions, export and import as files, and runs are kept 30 to 365 days. See [Automate a space](automate-a-space.html)."),
     ("2026-12-02", "Automations", "Plugins can now add their own triggers, conditions and actions to space automations, listed under **From plugins** in the builder, with limits per call, per minute and per day that administrators can lower on the plugin's page. Automations using a plugin that is off wait until it is back. See [Automate a space](automate-a-space.html#steps-from-plugins) and [Plugins](plugins.html#automation-steps)."),
     ("2026-12-02", "Events", "New event `automation.plugin_trigger` when a plugin starts the automations waiting for one of its triggers. See [Events](events.html)."),
