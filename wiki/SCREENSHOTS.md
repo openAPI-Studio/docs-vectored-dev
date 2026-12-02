@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-312 screenshots. Save each one into `wiki/assets/` using the
+315 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -64,7 +64,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `spaces-categories.png`
       Settings → Space categories: the list in the order the space list shows it
 - [ ] `spaces-settings.png`
-      Space settings → General: icon, name, description, labels, category, status and visibility
+      Space settings: the grouped settings list with Find a setting, and Details open beside it
+- [ ] `spaces-settings-find.png`
+      Find a setting: results for “cover”, each naming its group and page
+- [ ] `spaces-settings-appearance.png`
+      Space settings → Look & feel: the cover, Covers on new pages, and Customise overview
+- [ ] `spaces-settings-danger.png`
+      Space settings → Archive or delete: Archive space and Delete space
 
 ## Covers and the overview
 
@@ -551,16 +557,16 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-scheduled-help-settings.png`
       The Scheduled help card: Suggestions for new questions and Stale page finder, each with its switch
 - [ ] `kee-scheduled-help-space.png`
-      A space's Kee tab, Scheduled help: Look for pages that are out of date, and Suggest this space's pages for new questions
+      Space settings → Kee → Scheduled help: Look for pages that are out of date, and Suggest this space's pages for new questions
 - [ ] `kee-scheduled-help-findings.png`
-      Pages that may be out of date in a space's Kee tab: a finding with its reason, the suggestion, the page's age and views, Mark as done and Dismiss
+      Pages that may be out of date in a space's Scheduled help settings: a finding with its reason, the suggestion, the page's age and views, Mark as done and Dismiss
 
 ## Kee's writing helpers
 
 - [ ] `kee-helper-review.png`
       Style review under a section: checked against House style, three findings with the suggested change marked, each with Apply and Dismiss, then Done and Try again
 - [ ] `kee-style-guide-setting.png`
-      A space's Kee tab: Kee works in this space, Tell readers when a page holds text written with Kee, and Style guide: House style with Choose another page and Remove
+      Space settings → Kee → Assistant: Kee works in this space, Tell readers when a page holds text written with Kee, and Style guide: House style with Choose another page and Remove
 - [ ] `kee-helper-items.png`
       Action items from meeting notes: Update the runbook for Mira Okafor due Nov 27, 2026, Check the alert thresholds for Tom Reyes, Order the new badges with no owner, and Insert below
 - [ ] `kee-helper-diagram.png`
@@ -604,7 +610,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-space-digest.png`
       This week in the space on a space's overview: a new page, a new style page with its decisions, and a changed runbook with what changed and what was decided
 - [ ] `kee-space-digest-switch.png`
-      A space's Kee tab, Scheduled help: Look for pages that are out of date, Suggest this space's pages for new questions, and Make a weekly digest of what changed
+      Space settings → Kee → Scheduled help: Look for pages that are out of date, Suggest this space's pages for new questions, and Make a weekly digest of what changed
 
 ## Setup wizard
 
@@ -720,7 +726,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-settings-data.png`
       Data handling: what leaves the server for each feature and when, usage record retention, and whether usage reports name people
 - [ ] `kee-space-settings.png`
-      Space settings → Kee: Kee works in this space, and Tell readers when a page holds text written with Kee
+      Space settings → Kee → Assistant: Kee works in this space, and Tell readers when a page holds text written with Kee
 
 ## Outside AI apps
 

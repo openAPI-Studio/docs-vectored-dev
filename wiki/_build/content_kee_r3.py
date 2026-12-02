@@ -50,10 +50,10 @@ KEE_R3_USER = [
             H("Choose the style guide (space admins)"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Kee** tab.", "space-tabs.ai"),
+                ("Select **Assistant** under **Kee** in the settings list.", "space-tabs.ai"),
                 ("Under **Style guide**, choose a published page of this space. **Choose another page** changes it and **Remove** takes it away.", "space-ai.style-guide"),
             ], howto="choose-a-style-guide-for-a-space", task="Choose the style guide page Kee reviews a space's pages against"),
-            SHOT("kee-style-guide-setting.png", "A space's Kee tab: Kee works in this space, Tell readers when a page holds text written with Kee, and Style guide: House style with Choose another page and Remove"),
+            SHOT("kee-style-guide-setting.png", "Space settings → Kee → Assistant: Kee works in this space, Tell readers when a page holds text written with Kee, and Style guide: House style with Choose another page and Remove"),
             P("A good guide page is short and lists one rule a line, with an example of each. Only a published page of the same space can be the guide; a draft or another space's page is refused. Changing it raises `space.ai_settings.update` with the page chosen and the one before."),
             H("Meeting notes to action items"),
             STEPS([
@@ -269,10 +269,10 @@ KEE_R3_SHARED = [
             P("An administrator first turns on **Space digest** in the **Scheduled help** card ([Scheduled help](kee-scheduled-help.html#turn-it-on-administrators)). Then:"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Kee** tab.", "space-tabs.ai"),
-                ("Under **Scheduled help**, tick **Make a weekly digest of what changed**. It is saved at once.", "space-ai.space-digest"),
+                ("Select **Scheduled help** under **Kee** in the settings list.", "space-tabs.help"),
+                ("Tick **Make a weekly digest of what changed**. It is saved at once.", "space-help.space-digest"),
             ], howto="turn-on-the-space-digest", task="Turn on the weekly digest for a space"),
-            SHOT("kee-space-digest-switch.png", "A space's Kee tab, Scheduled help: Look for pages that are out of date, Suggest this space's pages for new questions, and Make a weekly digest of what changed"),
+            SHOT("kee-space-digest-switch.png", "Space settings → Kee → Scheduled help: Look for pages that are out of date, Suggest this space's pages for new questions, and Make a weekly digest of what changed"),
             P("Changing the switch raises `space.ai_help.update` (with `space_digest`), which a [policy](policies.html) can refuse, and is in the audit log. Unticking it stops a run before the next page."),
             H("What is sent"),
             P("The text of each page published in the week, one page per request, with the paragraphs that changed. Kee reads each page as the space, never pages under a page lock, and never anything of a space where Kee is off. Requests come from the scheduled help budget, not from anyone's daily limit."),

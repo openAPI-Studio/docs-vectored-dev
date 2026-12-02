@@ -700,11 +700,11 @@ KEE_ADMIN = [
             P("Images sent to Kee are never stored: a question keeps only their names, and a description is shown to the editor only."),
             P("Neither the text of a request nor an answer is in an event, a log line or an alert. The `ai.request` event carries the feature, model, tokens, cost and outcome only."),
             H("Kee in a space"),
-            P("A space's admins decide whether Kee works in their space, in the space's **Settings → Kee** tab:"),
-            SHOT("kee-space-settings.png", "Space settings → Kee: Kee works in this space, and Tell readers when a page holds text written with Kee"),
+            P("A space's admins decide whether Kee works in their space, in the space's **Space settings → Kee → Assistant**:"),
+            SHOT("kee-space-settings.png", "Space settings → Kee → Assistant: Kee works in this space, and Tell readers when a page holds text written with Kee"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Kee** tab. It is there while Kee is on for the Wiki.", "space-tabs.ai"),
+                ("Select **Assistant** under **Kee** in the settings list. It is there while Kee is on for the Wiki.", "space-tabs.ai"),
                 ("Clear **Kee works in this space** to turn Kee off here, or tick it to turn it back on. It is saved at once.", "space-ai.switch"),
             ], howto="turn-kee-off-in-a-space", task="Turn Kee off or on in one space"),
             TABLE(["Setting", "Default", "Meaning"], [
@@ -714,7 +714,7 @@ KEE_ADMIN = [
             ]),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Kee** tab.", "space-tabs.ai"),
+                ("Select **Assistant** under **Kee** in the settings list.", "space-tabs.ai"),
                 ("Under **Kee requests of automations a day**, enter a number from 0 to 10,000 and select **Save budget**.", "space-ai.automation-budget"),
             ], howto="set-the-kee-budget-of-automations", task="Change how many Kee requests a space's automations may make a day"),
             P("The change applies on every server at once. It raises `space.ai_settings.update`, which a [policy](policies.html) can refuse, and is in the audit log."),

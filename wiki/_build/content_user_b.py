@@ -324,7 +324,7 @@ USER_B = [
             SHOT("copies-and-templates-editor.png", "The template editor: the template's pages and details on the left, the selected page's content on the right"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
-                ("Open the **Templates** tab.", "space-tabs.templates"),
+                ("Select **Templates** under **Content** in the settings list.", "space-tabs.templates"),
                 ("Select **New template**. The template editor opens on an empty template.", "space-templates.new"),
                 "Give it a name under **Details**, write the top page, and add more pages under **Pages** if the template should create several.",
                 ("Select **Save**. The template is offered under **New page** in this space at once.", "space-template.save"),

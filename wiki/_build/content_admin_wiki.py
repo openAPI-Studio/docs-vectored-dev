@@ -752,7 +752,7 @@ admin:
                 ["**Settings → Labels**", "Rename, merge or remove a label on every page and space of the installation", "`wiki_labels:manage`: super admins", "[Labels & feedback](labels-and-feedback.html)"],
                 ["**Q&A → Settings**", "Allow public questions in the organization", "Q&A moderators: organization admins", "[Q&A moderation](qna-moderation.html)"],
                 ["A space's **Settings**, **Members** and **Import** tabs", "Name, description, visibility, icon, labels, category and archiving; who has which role; imports", "The space's admins", "[Spaces](spaces.html)"],
-                ["A space's **Settings → Kee** tab", "Whether Kee works in the space, the notice for readers, scheduled help for the space and its findings", "The space's admins", "[Kee in a space](kee-data.html#kee-in-a-space), [Scheduled help](kee-scheduled-help.html)"],
+                ["A space's **Space settings → Kee** (**Assistant** and **Scheduled help**)", "Whether Kee works in the space, the notice for readers, the style guide, scheduled help for the space and its findings", "The space's admins", "[Kee in a space](kee-data.html#kee-in-a-space), [Scheduled help](kee-scheduled-help.html)"],
                 ["**Analytics** (left navigation)", "Nothing to set: views, readers and content health", "Pro licence", "[Analytics](analytics-settings.html)"],
             ]),
             H("Settings that aren't in Settings"),
