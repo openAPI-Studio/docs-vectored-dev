@@ -291,8 +291,8 @@ KEE_R3_ADMIN = [
     # ---------------------------------------------------------------- kee-search
     ("kee-search", dict(
         label="Search & search by meaning", title="Search and search by meaning", icon="search",
-        desc="The index of page text every search uses, and the optional search by meaning: what it needs (the vector extension, an embeddings model), its switch, model, progress, cost and what happens without it",
-        keywords=["kee", "ai", "search", "search tab", "full text", "page text", "index", "search by meaning", "semantic search", "embeddings", "embeddings model", "vectors", "pgvector", "vector extension", "create extension"],
+        desc="The index of page text every search uses, Kee's answers on the search results, and the optional search by meaning: what it needs (the vector extension, an embeddings model), its switch, model, progress, cost and what happens without it",
+        keywords=["kee", "ai", "search", "search tab", "full text", "page text", "index", "search by meaning", "semantic search", "embeddings", "embeddings model", "vectors", "pgvector", "vector extension", "create extension", "answers on the search results", "answer questions automatically", "search answers", "get an answer"],
         blocks=[
             P("Every search of page text, by people in the search box and by Kee, uses an index of what published pages say. It is built and kept current on its own. On top of it, **search by meaning** lets Kee also find passages that say the same thing in other words. It is optional and needs a database extension and an embeddings model."),
             H("Where it is"),
@@ -344,6 +344,15 @@ KEE_R3_ADMIN = [
                 "The text of published pages, cut into passages: never pages under a page lock, and nothing of a space where Kee is off. Vectors of a page are removed when it is deleted, locked, or its space turns Kee off.",
                 "The words of each search Kee makes, to find passages close to them. These count against the scheduled budget too.",
                 "Nothing of what people type in the search box: it searches words only.",
+            ]),
+            H("Answers on the search results"),
+            P("While Kee is on, people who may use Ask Kee can have Kee answer their search on the [search results page](search.html#kee-s-answer-on-the-results), with **Get an answer**. The answer reads only within the search's filters, as the person, and leaves out spaces where Kee is off. Each answer counts against the person's daily limit, like any Ask Kee question."),
+            P("The **Answers on the search results** card on the **Search** tab has one switch, **Answer questions automatically** (off by default). On, a search that reads as a question (it ends with a question mark, or has four words or more and starts with a word such as *how*, *what* or *why*) is answered without the click, once the person presses Enter, never while they type. Off, Kee answers only when asked. Turning it on can use people's daily limits faster."),
+            SHOT("kee-settings-search-answers.png", "Settings → Kee → Search: the Answers on the search results card with Answer questions automatically"),
+            UL([
+                "Kee's master switch, Ask Kee being on, the permission to use Kee and a space's own Kee switch all apply: with any of them off for a person or a space, no answer is offered or read from there.",
+                "Such a conversation stays out of the person's Ask Kee history and is removed after a day, unless they select **Continue in Ask Kee**; it is then kept like any other conversation.",
+                "Changing the switch raises `wiki.ai_settings.update` (with `search_answers_auto`), which a [policy](policies.html) can refuse, and is in the audit log.",
             ]),
             H("Events, audit and jobs"),
             TABLE(["What", "Details"], [

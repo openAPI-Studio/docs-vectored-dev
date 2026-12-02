@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-297 screenshots. Save each one into `wiki/assets/` using the
+301 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -27,7 +27,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `search-palette.png`
       Search: spaces, pages and labels matching what was typed
 - [ ] `search-results.png`
-      The Search page: every kind of result, with a tab per kind
+      The search results page: the filters on the left with counts, the applied filters as chips above the results, and results of two types
+- [ ] `search-filters-people.png`
+      The People filter: Worked on or Created, with two people picked in the People and groups picker
+- [ ] `search-phone-filters.png`
+      On a phone: the Filters sheet with Type, Space, Label, People and Date, Sort, and Show 10 results
+- [ ] `search-kee-answer.png`
+      Kee's answer above the search results, with its three sources and Continue in Ask Kee; the cited result is marked below
 
 ## Profile and notifications
 
@@ -221,8 +227,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Labels &amp; feedback
 
-- [ ] `labels-and-feedback-label-page.png`
-      A label's page: the spaces with the label, then published pages with it, with their space
+- [ ] `settings-labels.png`
+      Settings → Labels: every label with its pages and spaces, and Rename and Remove beside each
 - [ ] `labels-and-feedback-helpful.png`
       Was this page helpful? after a reader answered No, with the note field
 
@@ -709,6 +715,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `kee-settings-search.png`
       Settings → Kee → Search on a database server without the vector extension: the index of page text with all pages indexed, and the note that search by meaning needs the extension
+- [ ] `kee-settings-search-answers.png`
+      Settings → Kee → Search: the Answers on the search results card with Answer questions automatically
 
 ## Users &amp; directories
 
