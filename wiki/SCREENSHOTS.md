@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-315 screenshots. Save each one into `wiki/assets/` using the
+316 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -123,9 +123,11 @@ realistic but fictional names and figures rather than real people's data.
 ## Automate a space
 
 - [ ] `space-automations-list.png`
-      Space settings → Automations: each automation with its switch, trigger and steps, last run and owner
+      Space settings → Automations: each automation with its switch, the sentence saying what it does, last run and owner
 - [ ] `automation-builder.png`
       The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel
+- [ ] `automation-add-step.png`
+      The + menu with a search: typing label lists Add labels, Remove labels and Suggest labels
 - [ ] `automation-templates.png`
       Space settings → Automations → Start from a template: the templates as cards, filtered by kind
 - [ ] `page-run-automation.png`
