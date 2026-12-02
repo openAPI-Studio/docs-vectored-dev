@@ -839,7 +839,7 @@ USER_A = [
                 ["**Release event → blog draft**", "When a *Release* event is added to a calendar, starts a draft blog post for it"],
                 ["**Kee: proofread new pages**", "When someone publishes a page, Kee proofreads it and lists what it found in one comment"],
                 ["**Kee: summary for watchers**", "When someone publishes a page, Kee summarises it and emails the summary to the page's watchers"],
-                ["**Kee: suggest labels**", "When someone creates a page, Kee suggests labels from the space's own in a comment"],
+                ["**Kee: suggest labels**", "When someone publishes a page, Kee suggests labels from the space's own in a comment"],
                 ["**Kee: route feedback**", "When a form calls in, Kee sorts the message into bug, idea or question and creates a page under the parent you pick for each"],
             ]),
             UL([
@@ -909,7 +909,7 @@ USER_A = [
             UL([
                 "Comments Kee writes are posted in the owner's name and marked **Written with Kee**.",
                 "Each step needs **Kee steps of automations** on in **Settings → Kee → Features** (off until an administrator turns it on), Kee on in the space, and an owner who may use Kee. **Summarise page** and **Suggest labels** also need **Page summaries** and **Title and label suggestions** on.",
-                "Each space has a **daily budget** of Kee requests for its automations, 50 by default, set in the space's **Settings → Kee** tab. A summary reused from earlier doesn't count.",
+                "Each space has a **daily budget** of Kee requests for its automations, 50 by default, set in the space's **Settings → Kee** tab. A summary reused from earlier doesn't count, and neither does a request the model didn't answer.",
                 "When Kee can't run (turned off, budget used up, no model), the builder and the list say why, and the step fails the run without retrying. Tick **Carry on without Kee** on a step to skip it instead: the run goes on, and the step returns `skipped` with the reason.",
                 "On a Pro licence the Kee group isn't listed, and an automation with Kee steps can't be saved.",
             ]),
