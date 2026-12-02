@@ -366,6 +366,9 @@ window.VC_NEW = {
   "depotex/admin/deployment-modes.html": {
    "add-redis-to-a-running-installation": "2026-11-21"
   },
+  "depotex/admin/plugins.html": {
+   "built-in-plugins": "2026-12-02"
+  },
   "depotex/admin/setup-wizard.html": {
    "a-database-that-is-already-set-up": "2026-11-13"
   },
