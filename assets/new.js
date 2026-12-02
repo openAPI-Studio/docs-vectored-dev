@@ -823,6 +823,10 @@ window.VC_NEW = {
    "make-slides-with-kee": "2026-11-26"
   },
   "wiki/docs/spaces.html": {
+   "archive-or-delete": "2026-12-02",
+   "details": "2026-12-02",
+   "find-a-setting": "2026-12-02",
+   "look-feel": "2026-12-02",
    "who-can-open-a-space": "2026-12-01"
   }
  }
