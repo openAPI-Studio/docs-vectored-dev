@@ -793,7 +793,7 @@ USER_A = [
         desc="Build automations for your space on a canvas: what starts one, its steps and conditions, the run log, failed runs, versions, export and import",
         keywords=["automation", "automations", "automate", "builder", "canvas", "trigger", "when this happens", "if", "branches", "for each", "plugin steps", "from plugins",
                   "kee steps", "proofread", "classify", "summarise", "suggest labels", "style guide", "written with kee", "carry on without kee", "daily budget",
-                  "smart values", "{{page.title}}", "run log", "failed run", "retry", "run again", "history", "versions", "restore",
+                  "smart values", "{{page.title}}", "template", "templates", "ready-made", "run from a page", "run on this page", "run log", "failed run", "retry", "run again", "history", "versions", "restore",
                   "export", "import", "csv", "loop", "webhook", "incoming request", "schedule", "run now"],
         blocks=[
             P("A space's admins can make the space do things on its own: *when a page is published under Policies, ask the policy owners to review it*, *every Monday, list the pages nobody changed in a year*, *when another system calls in, write a page*. "
@@ -822,6 +822,52 @@ USER_A = [
                 ("Turn it **On** if it should run once saved.", "automation.switch"),
                 ("Select **Save**.", "automation.save"),
             ], howto="create-a-space-automation", task="Create an automation for a space (when something happens, do something)"),
+
+            H("Start from a template"),
+            P("**From a template** on the Automations tab opens a gallery of ready-made automations, filtered by kind. Picking one opens the builder with everything filled in; the choices left to you (a page, a parent, an address) are outlined. Nothing runs until you save it and turn it on."),
+            SHOT("automation-templates.png", "Space settings → Automations → Start from a template: the templates as cards, filtered by kind"),
+            TABLE(["Template", "What it does"], [
+                ["**Welcome new members**", "When someone joins the space, sends them a notification and an email with a link to the space"],
+                ["**Weekly meeting notes**", "Every Monday at 9:00, creates a dated meeting notes page under the parent you pick and tells the space"],
+                ["**Review-by reminders**", "When a page reaches its review-by date, tells its author and adds a comment"],
+                ["**Flag stale pages**", "Every Sunday, labels pages nobody changed in a year *stale* and tells their authors"],
+                ["**Policy sign-off**", "When a page labelled *policy* is published, asks the reviewers you pick to review it within 7 days"],
+                ["**Share new blog posts**", "When a blog post is published, sends it to another system's address"],
+                ["**Incident page from alerts**", "When an alerting system calls in with severity P1 or P2, creates an incident page and tells the people you pick"],
+                ["**New runbook announced**", "When a page is created under the page you pick, tells the space's editors and admins"],
+                ["**Access request nudge**", "When someone asks for access, emails the space's admins with a link to the requests"],
+                ["**Release event → blog draft**", "When a *Release* event is added to a calendar, starts a draft blog post for it"],
+                ["**Kee: proofread new pages**", "When someone publishes a page, Kee proofreads it and lists what it found in one comment"],
+                ["**Kee: summary for watchers**", "When someone publishes a page, Kee summarises it and emails the summary to the page's watchers"],
+                ["**Kee: suggest labels**", "When someone creates a page, Kee suggests labels from the space's own in a comment"],
+                ["**Kee: route feedback**", "When a form calls in, Kee sorts the message into bug, idea or question and creates a page under the parent you pick for each"],
+            ]),
+            UL([
+                "Templates with Kee steps are offered with an **Enterprise** licence while Kee steps can run; on Pro they aren't listed.",
+                "Super admins can hide templates for every space in **Settings → Space automations** (see [Space automations](space-automations.html#templates)).",
+                "A template is only a start: change its trigger and steps like any automation before you save it.",
+            ]),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Open the **Automations** tab.", "space-tabs.automations"),
+                ("Select **From a template**.", "space-automations.templates"),
+                ("Pick a template.", "automation-templates.card"),
+                "Fill in the steps outlined on the canvas: select each and make the choice in the side panel.",
+                ("Turn it **On** if it should run once saved.", "automation.switch"),
+                ("Select **Save**.", "automation.save"),
+            ], howto="start-an-automation-from-a-template", task="Start an automation from a ready-made template"),
+
+            H("Run an automation on a page"),
+            P("An automation that starts **when someone runs it** can be run on the page you are reading: the page's **⋯** menu has **Automations**, which lists the space's automations you may run. Pick one and it starts with that page; the run log shows how it went."),
+            SHOT("page-run-automation.png", "A page's ⋯ menu with Automations open: the automations you may run on this page"),
+            UL([
+                "Only automations that are on and started by hand are listed, and only those the trigger's **Who can run it** lets you run (admins, editors or everyone who can see the space).",
+                "Admins of the space also get **Manage automations**, which opens the Automations tab.",
+            ]),
+            STEPS([
+                ("Open the page and select **⋯** in its top bar.", "page.more"),
+                ("Select **Automations**, then the automation to run.", "page.automations"),
+            ], howto="run-an-automation-on-a-page", task="Run an automation on the page I am reading"),
             H("Steps, conditions and loops"),
             TABLE(["Part", "What it does"], [
                 ["**Step**", "One action: create, copy, move, archive a page, labels, reviews, a comment, a blog post, a calendar event, watchers, a notification or email, find pages, a web request, a line in the run log. See [what an automation can do](space-automations.html#what-an-automation-can-do)."],
@@ -921,6 +967,8 @@ USER_A = [
             H("API"),
             TABLE(["Method", "Path", "What it does"], [
                 ["GET", "`/api/spaces/{key}/automations/catalog`", "The triggers and steps on offer"],
+                ["GET", "`/api/spaces/{key}/automations/runnable`", "The automations you may run by hand on a page of the space"],
+                ["POST", "`/api/spaces/{key}/automations/{id}/run`", "Runs an automation started by hand, on a page (`{\"pageId\": …}`)"],
                 ["GET", "`/api/spaces/{key}/automations/{id}/versions`", "Saved versions, newest first; `…/versions/{v}` one; `POST …/versions/{v}/restore` restores it"],
                 ["GET", "`/api/spaces/{key}/automations/export`, `…/{id}/export`", "Every automation, or one, as a file"],
                 ["POST", "`/api/spaces/{key}/automations/import`", "Adds an automation from a file, switched off"],

@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-310 screenshots. Save each one into `wiki/assets/` using the
+312 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -120,6 +120,10 @@ realistic but fictional names and figures rather than real people's data.
       Space settings → Automations: each automation with its switch, trigger and steps, last run and owner
 - [ ] `automation-builder.png`
       The builder: the trigger, an If with steps on both sides, and the step's settings in the side panel
+- [ ] `automation-templates.png`
+      Space settings → Automations → Start from a template: the templates as cards, filtered by kind
+- [ ] `page-run-automation.png`
+      A page's ⋯ menu with Automations open: the automations you may run on this page
 - [ ] `automate-a-space-plugin-steps.png`
       A plugin's action in the builder: its settings, the plugin's limits and the values later steps can use
 - [ ] `automate-a-space-kee-steps.png`
