@@ -1159,6 +1159,7 @@ admin:
                 ["**Send web request**", "To a site allowed for automations"],
                 ["**Find pages**", "Up to 100 pages (under a page, with labels, changed before or after, by a person, pages or blog posts) for a **For each** step"],
                 ["**Write to the run log**", "A line in the run's log"],
+                ["**Kee steps** (Enterprise)", "Proofread page, Refine text, Write a comment with Kee, Summarise page, Suggest labels, Check against the style guide and Classify. They need **Kee steps of automations** on in Settings → Kee → Features, Kee on in the space, and count against the space's daily budget of Kee requests. See [Kee steps](automate-a-space.html#kee-steps)"],
             ]),
             P("Alerts, emails and new watchers only reach people who may read the page (or the space) at that moment: drafts only reach people who edit the space, and locked pages only people the lock lets in. One step reaches at most 500 people. Automations can't change permissions, delete for good, empty the trash or edit a published page's text."),
             H("Events and audit"),

@@ -792,6 +792,7 @@ USER_A = [
         label="Automate a space", title="Automate a space", icon="zap",
         desc="Build automations for your space on a canvas: what starts one, its steps and conditions, the run log, failed runs, versions, export and import",
         keywords=["automation", "automations", "automate", "builder", "canvas", "trigger", "when this happens", "if", "branches", "for each", "plugin steps", "from plugins",
+                  "kee steps", "proofread", "classify", "summarise", "suggest labels", "style guide", "written with kee", "carry on without kee", "daily budget",
                   "smart values", "{{page.title}}", "run log", "failed run", "retry", "run again", "history", "versions", "restore",
                   "export", "import", "csv", "loop", "webhook", "incoming request", "schedule", "run now"],
         blocks=[
@@ -847,6 +848,32 @@ USER_A = [
                 "An action that can raise one of its plugin's triggers says so. A trigger a step raises never starts the automation that ran it.",
                 "While the plugin is off, automations that use its steps don't run, and the list says **Plugin … is off**. They start again when the plugin is back.",
             ]),
+
+            H("Kee steps"),
+            P("With an **Enterprise** licence, the **+** menu has a **Kee** group: steps that ask Kee to read a page or some text and act on what it finds. Kee reads only what the automation's owner can read, writes comments and labels directly, and never changes a page's text."),
+            TABLE(["Step", "What it does", "Later steps can use"], [
+                ["**Proofread page**", "Finds clear spelling, grammar and punctuation mistakes and posts them as comments: one per finding, or one listing them all", "`count`, `id`, `url`"],
+                ["**Refine text**", "Applies an instruction (*make it shorter and friendlier*) to a text, usually a value from an earlier step", "`text`"],
+                ["**Write a comment with Kee**", "Writes a comment from your prompt, using the page and up to four more pages of the space, citing them by number with links", "`id`, `url`, `text`"],
+                ["**Summarise page**", "The page's summary in a language you choose; a summary already made for that version is reused", "`summary`"],
+                ["**Suggest labels**", "Picks up to five of the labels the space carries that fit the page, and adds them or lists them in a comment", "`labels`"],
+                ["**Check against the style guide**", "Checks the page against the [space's style guide](kee-writing-helpers.html) and posts the findings as comments", "`count`, `id`, `url`"],
+                ["**Classify**", "Picks one of your categories for a text or a page, or none when nothing fits; follow it with an **If** or **Branches** on `{{steps.s1.category}}`", "`category`"],
+            ]),
+            UL([
+                "Comments Kee writes are posted in the owner's name and marked **Written with Kee**.",
+                "Each step needs **Kee steps of automations** on in **Settings → Kee → Features** (off until an administrator turns it on), Kee on in the space, and an owner who may use Kee. **Summarise page** and **Suggest labels** also need **Page summaries** and **Title and label suggestions** on.",
+                "Each space has a **daily budget** of Kee requests for its automations, 50 by default, set in the space's **Settings → Kee** tab. A summary reused from earlier doesn't count.",
+                "When Kee can't run (turned off, budget used up, no model), the builder and the list say why, and the step fails the run without retrying. Tick **Carry on without Kee** on a step to skip it instead: the run goes on, and the step returns `skipped` with the reason.",
+                "On a Pro licence the Kee group isn't listed, and an automation with Kee steps can't be saved.",
+            ]),
+            SHOT("automate-a-space-kee-steps.png", "The builder with Proofread page selected: where the findings go, Carry on without Kee, and today's Kee requests"),
+            STEPS([
+                ("Open the automation from the **Automations** tab.", "space-tabs.automations"),
+                ("Select **+** where the step goes and pick a step under **Kee**.", "automation.add-step"),
+                "Fill in the step in the side panel; tick **Carry on without Kee** if the run should go on when Kee can't run.",
+                ("Select **Save**.", "automation.save"),
+            ], howto="add-a-kee-step-to-an-automation", task="Let an automation proofread, summarise, classify or comment with Kee"),
 
             H("Find out what went wrong"),
             P("The **Run log** tab lists every run of the space's automations, newest first, skipped runs too, with why: a step's error, a chain of automations stopped, an automation started by its own change. "
