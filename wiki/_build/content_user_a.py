@@ -1293,13 +1293,18 @@ USER_A = [
             WARN("The sandbox protects the Wiki and its readers, but a block's JavaScript can still send anything it shows or a reader types to the sites you list. Only list sites you trust."),
 
             H("Plugin blocks"),
-            P("[Plugins](plugins.html) can add their own blocks, such as a progress bar or a diagram. While such a plugin is active, its blocks are listed in the \"/\" menu under their own names; the block is drawn by the plugin, inside the page, and its settings are inside the block."),
+            P("[Plugins](plugins.html) can add their own blocks, such as a poll, a chart or a progress bar. While such a plugin is active, its blocks are listed in the **Insert** menu and the \"/\" menu, grouped under the plugin, each with a line on what it is for. The Wiki comes with one such plugin, the [Macro toolkit](macro-toolkit.html), with twelve blocks."),
             SHOT("macros-plugin-block.png", "A plugin block on a page: a progress bar from a sample plugin"),
             UL([
-                "If the plugin is turned off or removed, or the licence is below Pro (plugins need Pro), readers see the block's short text description instead, and the block is kept on the page.",
+                "**Settings:** select **Settings** in the block's header to open its settings in the side panel's **Block** tab. The Wiki draws them from what the plugin declares: text, lists you can reorder, switches, choices, colours, dates and time zones, and files of the page. Changes show in the block at once and are undone with the rest of your edits.",
+                "**Edit dialog:** a block can also have a larger editor of its own, such as a chart's data or a Markdown source, opened from its header (**Edit data**, **Edit source**). Its changes reach the block when you select **Save**; **Cancel** asks before dropping them.",
+                "**Actions:** some blocks have buttons in their settings, such as **Download results** or **Clear all votes**; the Wiki asks before one that can't be undone.",
+                "**Data of its own:** a block can keep what readers do with it, such as votes or laps. It belongs to the block on the published page: editing the page or moving it keeps it, while a copy of the page or a copied and pasted block starts empty. A block added in the editor takes part once the page is published.",
+                "If the plugin is turned off or removed, the block is switched off by an administrator, or the licence is below Pro (plugins need Pro), readers see the block's short text description instead, and the block is kept on the page.",
                 "Visitors who aren't signed in, and pages that include another page, see the text too.",
                 "A page can hold up to 50 plugin blocks; the first 20 are drawn, the rest show their text.",
             ]),
+            SHOT("editor-block-settings.png", "A Poll block selected in the editor, with its settings in the side panel's Block tab"),
             P("A macro from another wiki that an import couldn't convert shows as **Imported macro**, with **What it held**. You can leave it or replace it with a block."),
         ])),
 ]

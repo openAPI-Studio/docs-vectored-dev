@@ -9,6 +9,7 @@ from engine import H, P, UL, TABLE, NOTE, SHOT
 from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
+from content_macro_toolkit import MACRO_TOOLKIT
 from content_admin_wiki import ADMIN_WIKI
 from content_platform_config import PLATFORM_CONFIG
 from content_platform_operate import PLATFORM_OPERATE
@@ -21,6 +22,12 @@ from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-03", "Plugins", "The Wiki comes with the **Macro toolkit** plugin (Pro), installed from **Settings → Plugins → Browse built-in plugins**: twelve blocks for pages, Poll, Mood check-in, Stopwatch, Chart, Markdown, OpenAPI reference, 3D model, Typewriter, Sticky note, Reveal, Clock and Countdown. Votes, answers and shared stopwatches update live for every reader. See [Macro toolkit](macro-toolkit.html)."),
+    ("2026-12-03", "Editor", "Plugin blocks have their settings in the side panel's **Block** tab, opened with **Settings** in the block's header, and can have a larger **Edit** dialog of their own, such as a chart's data or a Markdown source. The **Insert** and **/** menus group plugin blocks under their plugin. A block keeps its data when the page is edited or moved, not when it is copied. See [Plugin blocks](macros.html#plugin-blocks)."),
+    ("2026-12-03", "Images", "Images can have a frame: **Polaroid**, **Shadow** or **Circle**, chosen in the image dialog. See [Images](attachments-and-media.html#images)."),
+    ("2026-12-03", "Imports", "Macros of Confluence Cloud apps are offered to the Wiki's plugins on import; with the Macro toolkit active, its Confluence app's polls, charts, Markdown, API docs, framed pictures, 3D viewers and small macros become its blocks. Votes and uploaded files the app kept outside the pages can't be imported. See [Plugin macros](confluence-import.html#plugin-macros)."),
+    ("2026-12-03", "Plugins", "Administrators can switch single screens of a plugin off on its **Settings** tab, under **Screens**: a switched-off block can't be added any more, while blocks already in pages keep working. See [Switching single screens off](plugins.html#switching-single-screens-off)."),
+    ("2026-12-03", "Events", "New event `page.block.action` when someone changes a plugin block's own data (votes in a poll, starts a stopwatch); `plugin.settings.update` now says which screens were switched off. See [Events](events.html)."),
     ("2026-12-02", "Automations", "The Automations page now says what each automation does in one sentence and marks the ones that need a look; **New automation** offers a blank start or a template, with **Import** and **Export all** under **⋯**. The builder takes the full width, its **+** menu has a search box, and the run log is grouped by day with what started each run. See [Automate a space](automate-a-space.html)."),
     ("2026-12-02", "Trash", "The trash of a space can be searched by title (a page deleted together with its parent is found too) and narrowed to pages, blog posts or whiteboards. See [Deleting and the trash](pages-and-the-page-tree.html#deleting-and-the-trash)."),
     ("2026-12-02", "Kee", "Ask Kee can find what you deleted in the trash of every space you can edit and propose to restore it, and can propose a new whiteboard in a space for you to apply. **Show me** walks through restoring from the trash step by step. See [What Kee can do](kee-tools.html#the-tools)."),
@@ -196,4 +203,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE

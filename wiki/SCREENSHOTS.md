@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-316 screenshots. Save each one into `wiki/assets/` using the
+337 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -194,6 +194,8 @@ realistic but fictional names and figures rather than real people's data.
       Adding an HTML block: the preview runs, and a call to a site that isn't allowed is listed as blocked
 - [ ] `macros-plugin-block.png`
       A plugin block on a page: a progress bar from a sample plugin
+- [ ] `editor-block-settings.png`
+      A Poll block selected in the editor, with its settings in the side panel's Block tab
 
 ## Drafts &amp; publishing
 
@@ -249,8 +251,10 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Images &amp; videos
 
+- [ ] `page-image-frames.png`
+      Four images on a page: Polaroid, Shadow, Circle and no frame
 - [ ] `attachments-and-media-image.png`
-      The image settings dialog: alternative text, caption, width and position
+      The image settings dialog: alternative text, caption, width, position and frame
 - [ ] `attachments-and-media-video.png`
       The Video dialog: upload a file or link from an allowed video site
 
@@ -483,6 +487,43 @@ realistic but fictional names and figures rather than real people's data.
       A deck on a phone: full width, with dots, the counter and the full-screen button
 - [ ] `slides-settings.png`
       Settings → Security → Slides: page editors add decks, 20 MB, the five default library hosts
+
+## Macro toolkit
+
+- [ ] `editor-insert-plugin-group.png`
+      The editor's Insert menu with the Macro toolkit's twelve blocks grouped under the plugin
+- [ ] `editor-block-settings.png`
+      A Poll block selected in the editor, with its settings in the side panel's Block tab: question, type, answers and results
+- [ ] `toolkit-poll.png`
+      A poll after voting: four answers with counts and percentages, the voters' initials and Change vote
+- [ ] `toolkit-mood.png`
+      Two mood check-ins: one with named answers shown as counts with initials, and an anonymous one shown as bubbles
+- [ ] `toolkit-stopwatch.png`
+      A running shared stopwatch as a ring, with three laps, the best one marked, and who started it
+- [ ] `toolkit-chart.png`
+      A bar chart of tickets closed per quarter by two teams, with values, grid lines and a legend
+- [ ] `toolkit-chart-edit.png`
+      The Edit data dialog of a chart: the grid of quarters and two series, with the chart's preview under it
+- [ ] `toolkit-markdown.png`
+      A Markdown block: a heading, a numbered list with a link, a quote and a table
+- [ ] `editor-block-edit-dialog.png`
+      The Edit Markdown dialog: the source, its preview and Convert to page content
+- [ ] `toolkit-openapi.png`
+      An OpenAPI reference: the API's title and servers, and an endpoint opened with its parameters and responses
+- [ ] `toolkit-openapi-pasted.png`
+      Edit source with a pasted OpenAPI description, checked as valid
+- [ ] `toolkit-3d-model.png`
+      A 3D model of a lighthouse with its file name, Reset view, the keyboard hint, Turn slowly and its caption
+- [ ] `toolkit-typewriter.png`
+      A typewriter block on a terminal background, with its text typed out and Replay
+- [ ] `toolkit-sticky.png`
+      A sticky note with tape: two lines of office reminders
+- [ ] `toolkit-reveal.png`
+      A reveal block with its blurred cover and its button, Show the Wi-Fi password
+- [ ] `toolkit-clock.png`
+      Three analog clocks, Berlin, New York and Tokyo, with day and night hints and +1 day
+- [ ] `toolkit-countdown.png`
+      A countdown to a launch as four cards: days, hours, minutes and seconds
 
 ## Kee: AI in the Wiki
 
@@ -894,6 +935,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `plugins-list.png`
       Settings → Plugins: plugins that need attention, the list by status, the upload area and the side column
+- [ ] `settings-plugins-builtin.png`
+      Settings → Plugins → Browse built-in plugins: the Macro toolkit's card with its screens, events and permissions, and Install
+- [ ] `settings-plugin-screens.png`
+      The Screens card on a plugin's Settings tab: the Macro toolkit's twelve blocks, each with a switch
 
 ## Database password
 
