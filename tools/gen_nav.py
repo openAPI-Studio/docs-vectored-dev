@@ -133,6 +133,10 @@ PRODUCTS = [
       dir='wiki', icon='wiki/assets/icon.svg',
       cta='support.html?tool=wiki&type=access', ctaLabel='Request access',
       homeLabel='Wiki Overview', docsHome='wiki/', soon=True, external=True),
+ dict(key='developers', label='Plugin developers', blurb='Build plugins for Depotex and the Wiki',
+      dir='developers', icon='developers/assets/icon.svg',
+      cta='support.html?tool=developers&type=access', ctaLabel='Request access',
+      homeLabel='Plugin developers', docsHome='developers/', soon=True, external=True),
 ]
 
 

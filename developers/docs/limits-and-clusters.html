@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limits and clusters — Plugin Developers</title>
+  <meta name="description" content="The resources a plugin may use, how to ask for more or less, and what changes when an installation runs many servers.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+      <h1 class="vc-h1">Limits and clusters</h1>
+      <p class="vc-lede">The resources a plugin may use, how to ask for more or less, and what changes when an installation runs many servers.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="resources" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Resources</h2>
+      <p class="text-muted mb-4">A plugin runs within limits the installation sets. The manifest can ask for its own values under <span class="font-mono text-sm break-words">resources</span> and <span class="font-mono text-sm break-words">storage</span>; anything over the installation's caps is cut to them, silently, and the plugin's page shows the values it runs with.</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">resources:
+  memoryMiB: 32          # per instance (cap: 64 MiB by default)
+  timeoutMs: 20000       # shortens every call kind&#x27;s own limit
+  concurrency: 2         # calls at once, per server
+  callsPerSecond: 50     # across the installation
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Ask for what you need, not the most you can get: administrators read these numbers.</li><li>Calls over <span class="font-mono text-sm break-words">callsPerSecond</span> fail with <span class="font-mono text-sm break-words">rate_limited</span> and don't count as failures. One AI app may use half of the plugin's calls by default, so one busy app can't starve the others.</li><li>Administrators can lower calls per second, the share per app and one app's calls on the plugin's page.</li><li>All limits with their defaults: <a href="reference-limits.html" class="text-cta hover:underline">Limits reference</a>.</li></ul>
+      <h2 id="clusters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Clusters</h2>
+      <p class="text-muted mb-4">An installation may run one server or many behind a load balancer. A plugin works the same on both if it follows three rules:</p>
+      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li><strong class="text-text">No state in memory.</strong> The next call may run on another server. The platform already makes this true by resetting instances; don't work around it.</li><li><strong class="text-text">Shared data goes through host calls.</strong> The database and the key-value store are shared by every server. On a single server without Redis, the key-value store lives in that server's memory and is emptied by a restart.</li><li><strong class="text-text">Expect duplicates.</strong> After-events are delivered at least once, automation steps may be retried: use <span class="font-mono text-sm break-words">DeliveryID</span> and <span class="font-mono text-sm break-words">CallID</span> as keys.</li></ol>
+      <p class="text-muted mb-4">Every server loads every active plugin, checks its signature and runs its calls. Installing, upgrading or deactivating on one server reaches the others within seconds. Migrations run once for the whole installation.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

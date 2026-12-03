@@ -1,0 +1,45 @@
+# Wiki: a block with data of its own. Readers send kudos with one click
+# (one per person, a second click takes it back), everyone viewing the page
+# sees the count go up live, and the page's editors can clear it from the
+# block's settings. The count lives in the plugin's own database.
+name: kudos
+id: com.example.kudos
+version: 1.0.0
+title: {en: Kudos, de: Kudos}
+type: embedded
+description: A kudos button for wiki pages, counted once per person and updated live.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [services:provide, db:own]
+provides:
+  - wiki_pages.macro_action
+  - wiki_pages.macro_render
+storage:
+  database: {migrations: db/migrations, quotaMiB: 16, maxRows: 500}
+ui:
+  slots:
+    - id: kudos
+      slot: content.macro
+      label: {en: Kudos, de: Kudos}
+      description: {en: "A button readers click to say thanks", de: "Ein Knopf, mit dem Lesende Danke sagen"}
+      icon: zap
+      entry: ui/index.html
+      settings:
+        fields:
+          - key: label
+            type: text
+            label: {en: Button text, de: Beschriftung}
+            maxLength: 60
+            default: Nice work
+        actions:
+          - key: reset
+            kind: call
+            action: reset
+            label: {en: Clear all kudos, de: Alle Kudos löschen}
+            confirm: {en: "Clear every kudos on this block? This can't be undone.", de: "Alle Kudos dieses Blocks löschen? Das kann nicht rückgängig gemacht werden."}
+      data:
+        actions:
+          - {name: get}
+          - {name: toggle, write: true}
+          - {name: reset, write: true, editor: true}
+        live: true

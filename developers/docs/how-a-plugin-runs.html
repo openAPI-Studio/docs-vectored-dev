@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a plugin runs — Plugin Developers</title>
+  <meta name="description" content="The sandbox, the calls into a plugin, host calls out of it, instances, timeouts and the circuit breaker.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <h1 class="vc-h1">How a plugin runs</h1>
+      <p class="vc-lede">The sandbox, the calls into a plugin, host calls out of it, instances, timeouts and the circuit breaker.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Every server in an installation runs the plugin engine. It loads each active plugin's package, checks its signature, compiles its WebAssembly once and calls it whenever something the plugin subscribed to happens.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/diagram-how-a-plugin-runs.png" alt="What calls a plugin, what it can reach through host calls, and its screens in the browser" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">diagram-how-a-plugin-runs.png</p>
+          <p class="text-xs text-muted max-w-md">What calls a plugin, what it can reach through host calls, and its screens in the browser</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">What calls a plugin, what it can reach through host calls, and its screens in the browser</figcaption>
+      </figure>
+      <h2 id="calls-into-a-plugin" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Calls into a plugin</h2>
+      <p class="text-muted mb-4">Every call is one JSON message in and one JSON answer out. The SDK decodes it and calls the handler you registered for that kind of call:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Kind</th><th>Registered with</th><th>Answers with</th><th>Time limit</th></tr></thead><tbody><tr><td>An event, before</td><td><span class="font-mono text-sm break-words">guest.Handle</span></td><td><span class="font-mono text-sm break-words">Allow</span>, <span class="font-mono text-sm break-words">Deny</span>, <span class="font-mono text-sm break-words">Modify</span></td><td>5 seconds (inside the request)</td></tr><tr><td>An event, after</td><td><span class="font-mono text-sm break-words">guest.Handle</span></td><td><span class="font-mono text-sm break-words">Allow</span> or <span class="font-mono text-sm break-words">Retry</span></td><td>30 seconds</td></tr><tr><td>A service a product asks for</td><td><span class="font-mono text-sm break-words">guest.Serve</span></td><td><span class="font-mono text-sm break-words">Answer</span> or <span class="font-mono text-sm break-words">ServiceError</span></td><td>Set by the service</td></tr><tr><td>An automation condition or action</td><td><span class="font-mono text-sm break-words">guest.Condition</span>, <span class="font-mono text-sm break-words">guest.Action</span></td><td><span class="font-mono text-sm break-words">Check</span>, <span class="font-mono text-sm break-words">Done</span>, <span class="font-mono text-sm break-words">StepError</span></td><td>500 ms for a condition, 5 seconds for an action</td></tr><tr><td>An AI tool call</td><td><span class="font-mono text-sm break-words">guest.Tool</span></td><td><span class="font-mono text-sm break-words">Text</span>, <span class="font-mono text-sm break-words">JSON</span>, <span class="font-mono text-sm break-words">ToolError</span></td><td>10 seconds</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A manifest can ask for a shorter limit (<span class="font-mono text-sm break-words">resources.timeoutMs</span>), and administrators can lower the installation's caps; see <a href="limits-and-clusters.html" class="text-cta hover:underline">Limits and clusters</a>.</p>
+      <h2 id="no-memory-between-calls" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. No memory between calls</h2>
+      <p class="text-muted mb-4">A plugin keeps no state in memory you can rely on. Event and service calls run in a small pool of instances that are reset between calls; AI tool calls get a fresh instance each time, so nothing one person's call leaves behind reaches the next. Package variables start from their initial values every call. Keep anything that must last in the plugin's <a href="data-and-network.html" class="text-cta hover:underline">database or key-value store</a>.</p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Don't cache in package variables. It may seem to work on your test server and then fail on a cluster, where the next call runs on another server, or after a restart.</p></div>
+      <h2 id="host-calls" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Host calls</h2>
+      <p class="text-muted mb-4">The sandbox has no files, network or environment; it has a clock and random numbers. Everything else is a host call: the plugin sends a JSON request naming an operation (<span class="font-mono text-sm break-words">db.query</span>, <span class="font-mono text-sm break-words">kv.get</span>, <span class="font-mono text-sm break-words">http.fetch</span>…), the host checks the plugin was given the permission it needs and that the call is within its limits, and answers. The Go SDK wraps each one in a function (<span class="font-mono text-sm break-words">guest.DBQuery</span>, <span class="font-mono text-sm break-words">guest.KVGet</span>, <span class="font-mono text-sm break-words">guest.Fetch</span>). One plugin call can make up to 1,000 host calls.</p>
+      <p class="text-muted mb-4">A refused or failed host call returns a <span class="font-mono text-sm break-words">*guest.HostError</span> with a stable code, such as <span class="font-mono text-sm break-words">permission_denied</span>, <span class="font-mono text-sm break-words">rate_limited</span> or <span class="font-mono text-sm break-words">not_allowed</span>: see <a href="reference-host-calls.html" class="text-cta hover:underline">Host calls and errors</a>.</p>
+      <h2 id="failures" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Failures</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A plugin that panics, runs out of memory or time, or answers something that isn't JSON fails that one call. The server never crashes because of a plugin.</li><li>What a failed call means depends on the call: a before-event follows the event's fail mode (most fail open, security events fail closed and refuse the operation), an after-event is retried, an AI tool answers with an error.</li><li>After 5 failures in a row a plugin is paused on that server for a minute (the circuit breaker), and super admins get an alert. The plugin's page shows its health on each server.</li></ul>
+      <h2 id="lifecycle" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Lifecycle</h2>
+      <p class="text-muted mb-4">Installed → active ⇄ inactive → uninstalled. A plugin receives calls only while active. Deactivating keeps its data and settings; uninstalling asks the administrator whether to delete its data too. Upgrading replaces the package: with the same permissions an active plugin stays active, and its new database migrations run first, so a failing migration refuses the upgrade and the old version keeps running.</p>
+      <h2 id="the-abi" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. The ABI</h2>
+      <p class="text-muted mb-4">You only need this to write a plugin in another language than Go. A plugin is a WASI preview 1 reactor module (<span class="font-mono text-sm break-words">-buildmode=c-shared</span> in Go) that exports:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">dx_alloc(size u32) u32</span></td><td>Allocates <span class="font-mono text-sm break-words">size</span> bytes the host writes the call into, and returns the address.</td></tr><tr><td><span class="font-mono text-sm break-words">dx_handle(ptr u32, len u32) u64</span></td><td>Handles one call (JSON at <span class="font-mono text-sm break-words">ptr</span>), and returns the answer's address and length as <span class="font-mono text-sm break-words">ptr&lt;&lt;32 | len</span>.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">And may import, from the module <span class="font-mono text-sm break-words">depotex</span>:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Import</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">log(level u32, ptr u32, len u32)</span></td><td>Writes a log line.</td></tr><tr><td><span class="font-mono text-sm break-words">create_alert(ptr u32, len u32) u32</span></td><td>Creates an alert (JSON); 0 means created.</td></tr><tr><td><span class="font-mono text-sm break-words">call(ptr u32, len u32) u32</span></td><td>Makes a host call (JSON <span class="font-mono text-sm break-words">{op, …}</span>) and returns the answer's length.</td></tr><tr><td><span class="font-mono text-sm break-words">call_result(ptr u32)</span></td><td>Copies the last answer (<span class="font-mono text-sm break-words">{result}</span> or <span class="font-mono text-sm break-words">{error: {code, message}}</span>) to <span class="font-mono text-sm break-words">ptr</span>.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The JSON of each call kind is what the Go SDK's types describe; see the <a href="reference-go-sdk.html#types" class="text-cta hover:underline">Go SDK reference</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

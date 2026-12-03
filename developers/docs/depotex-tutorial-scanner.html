@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial: a vulnerability scanner — Plugin Developers</title>
+  <meta name="description" content="Answer the sbom.scan service with vulnerabilities from OSV.dev, with a cache and a table of runs.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <h1 class="vc-h1">Tutorial: a vulnerability scanner</h1>
+      <p class="vc-lede">Answer the sbom.scan service with vulnerabilities from OSV.dev, with a cache and a table of runs.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Depotex reads the SBOMs of stored versions and checks their components against known vulnerabilities. Plugins can add sources: Depotex sends each scanner plugin the package URLs its SBOMs list, a few hundred at a time, and merges the findings. This plugin asks OSV.dev. The complete plugin is <span class="font-mono text-sm break-words">osv-lite</span> in the <a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">examples</a>.</p>
+      <h2 id="what-a-scan-call-carries" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What a scan call carries</h2>
+      <p class="text-muted mb-4">Only package URLs and their parts: nothing about repositories, people or files. Administrators see which scanners receive the list and where they may send it before they approve one.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">{&quot;packages&quot;: [
+  {&quot;purl&quot;: &quot;pkg:npm/express@4.17.1&quot;, &quot;ecosystem&quot;: &quot;npm&quot;, &quot;name&quot;: &quot;express&quot;, &quot;version&quot;: &quot;4.17.1&quot;},
+  {&quot;purl&quot;: &quot;pkg:maven/org.slf4j/slf4j-api@1.7.30&quot;, &quot;ecosystem&quot;: &quot;Maven&quot;, &quot;name&quot;: &quot;org.slf4j:slf4j-api&quot;, &quot;version&quot;: &quot;1.7.30&quot;}
+]}</code></pre>
+      <p class="text-muted mb-4">The answer is a list of findings: <span class="font-mono text-sm break-words">purl</span>, <span class="font-mono text-sm break-words">id</span> and, where known, <span class="font-mono text-sm break-words">aliases</span>, <span class="font-mono text-sm break-words">summary</span>, <span class="font-mono text-sm break-words">severity</span> (<span class="font-mono text-sm break-words">critical</span>, <span class="font-mono text-sm break-words">high</span>, <span class="font-mono text-sm break-words">medium</span>, <span class="font-mono text-sm break-words">low</span>, <span class="font-mono text-sm break-words">unknown</span>), <span class="font-mono text-sm break-words">score</span>, <span class="font-mono text-sm break-words">vector</span>, <span class="font-mono text-sm break-words">fixed</span>, <span class="font-mono text-sm break-words">published</span>, <span class="font-mono text-sm break-words">modified</span> and <span class="font-mono text-sm break-words">references</span>.</p>
+      <h2 id="the-manifest" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The manifest</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted"># Depotex: a vulnerability scanner for SBOM components. Depotex sends the
+# package URLs its SBOMs list (sbom.scan); the plugin asks OSV.dev about
+# them, caches answers for six hours and keeps a small history of its runs.
+name: osv-lite
+id: com.example.osv-lite
+version: 1.0.0
+type: embedded
+description: Checks the components listed in SBOMs against OSV.dev and reports their known vulnerabilities.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [services:provide, net:outbound, kv:own, db:own]
+provides:
+  - sbom.scan
+resources: {memoryMiB: 32, timeoutMs: 20000, concurrency: 2}
+network:
+  outbound: [https://api.osv.dev]
+storage:
+  kv: {maxKeys: 50000, maxValueKiB: 16, maxTtl: 1d}
+  database: {migrations: db/migrations, quotaMiB: 16, maxRows: 100}
+settings:
+  - key: cache_hours
+    title: Keep answers for (hours)
+    description: How long an answer from OSV.dev is reused before asking again.
+    type: integer
+    default: 6
+    min: 1
+    max: 24
+</code></pre></div>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">db/migrations/001_runs.up.sql</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">-- Runs in the plugin&#x27;s own schema, as the plugin&#x27;s own database role.
+CREATE TABLE scan_runs (
+    id         BIGSERIAL PRIMARY KEY,
+    packages   INT NOT NULL,
+    findings   INT NOT NULL,
+    cached     INT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX scan_runs_created_at ON scan_runs (created_at);
+</code></pre></div>
+      <h2 id="the-code" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The code</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">main.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">//go:build wasip1
+
+// osv-lite: answers Depotex&#x27;s sbom.scan service with OSV.dev.
+package main
+
+import (
+	&quot;encoding/json&quot;
+	&quot;fmt&quot;
+	&quot;time&quot;
+
+	&quot;vectored.dev/plugin-sdk/go/guest&quot;
+)
+
+// pkg is one component Depotex asks about (sbom.scan input).
+type pkg struct {
+	PURL      string `json:&quot;purl&quot;`
+	Ecosystem string `json:&quot;ecosystem&quot;`
+	Name      string `json:&quot;name&quot;`
+	Version   string `json:&quot;version&quot;`
+}
+
+// finding is one vulnerability in the answer.
+type finding struct {
+	PURL     string   `json:&quot;purl&quot;`
+	ID       string   `json:&quot;id&quot;`
+	Aliases  []string `json:&quot;aliases,omitempty&quot;`
+	Summary  string   `json:&quot;summary,omitempty&quot;`
+	Severity string   `json:&quot;severity,omitempty&quot;` // critical, high, medium, low, unknown
+	Fixed    string   `json:&quot;fixed,omitempty&quot;`
+}
+
+func init() {
+	guest.Serve(&quot;sbom.scan&quot;, func(c guest.ServiceCall) guest.ServiceResult {
+		var in struct {
+			Packages []pkg `json:&quot;packages&quot;`
+		}
+		if err := json.Unmarshal(c.Input, &amp;in); err != nil {
+			return guest.ServiceError(&quot;unexpected input&quot;)
+		}
+		ttl := time.Duration(c.Settings.Int(&quot;cache_hours&quot;, 6)) * time.Hour
+
+		out := []finding{}
+		var ask []pkg
+		cached := 0
+		for _, p := range in.Packages {
+			if b, ok, err := guest.KVGet(&quot;purl:&quot; + p.PURL); err == nil &amp;&amp; ok {
+				var fs []finding
+				if json.Unmarshal(b, &amp;fs) == nil {
+					out = append(out, fs...)
+					cached++
+					continue
+				}
+			}
+			ask = append(ask, p)
+		}
+		if len(ask) &gt; 0 {
+			fresh, err := query(ask)
+			if err != nil {
+				// An error is retried with the next vulnerability sync.
+				return guest.ServiceError(&quot;OSV.dev: &quot; + err.Error())
+			}
+			for _, p := range ask {
+				fs := fresh[p.PURL]
+				b, _ := json.Marshal(fs)
+				_ = guest.KVSet(&quot;purl:&quot;+p.PURL, b, ttl) // a full store only means no cache
+				out = append(out, fs...)
+			}
+		}
+		_, _ = guest.DBExec(&quot;INSERT INTO scan_runs (packages, findings, cached) VALUES ($1, $2, $3)&quot;,
+			len(in.Packages), len(out), cached)
+		return guest.Answer(map[string]any{&quot;findings&quot;: out})
+	})
+}
+
+// query asks OSV.dev about packages, one batch request.
+func query(ps []pkg) (map[string][]finding, error) {
+	type q struct {
+		Package struct {
+			PURL string `json:&quot;purl&quot;`
+		} `json:&quot;package&quot;`
+	}
+	body := struct {
+		Queries []q `json:&quot;queries&quot;`
+	}{}
+	for _, p := range ps {
+		var one q
+		one.Package.PURL = p.PURL
+		body.Queries = append(body.Queries, one)
+	}
+	b, _ := json.Marshal(body)
+	resp, err := guest.Fetch(guest.Request{
+		Method:  &quot;POST&quot;,
+		URL:     &quot;https://api.osv.dev/v1/querybatch&quot;,
+		Headers: map[string]string{&quot;Content-Type&quot;: &quot;application/json&quot;},
+		Body:    b,
+	})
+	if err != nil {
+		return nil, err
+	}
+	if resp.Status != 200 {
+		return nil, fmt.Errorf(&quot;status %d&quot;, resp.Status)
+	}
+	var res struct {
+		Results []struct {
+			Vulns []struct {
+				ID string `json:&quot;id&quot;`
+			} `json:&quot;vulns&quot;`
+		} `json:&quot;results&quot;`
+	}
+	if err := json.Unmarshal(resp.Body, &amp;res); err != nil {
+		return nil, err
+	}
+	out := map[string][]finding{}
+	for i, r := range res.Results {
+		if i &gt;= len(ps) {
+			break
+		}
+		for _, v := range r.Vulns {
+			// The batch answer names vulnerabilities only. A fuller scanner
+			// reads each one (GET /v1/vulns/{id}) for its severity and fix.
+			out[ps[i].PURL] = append(out[ps[i].PURL], finding{PURL: ps[i].PURL, ID: v.ID, Severity: &quot;unknown&quot;})
+		}
+	}
+	return out, nil
+}
+
+func main() {}
+</code></pre></div>
+      <h2 id="what-it-does" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. What it does</h2>
+      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>Each package is looked up in the key-value cache first.</li><li>The rest go to OSV.dev in one batch request. <span class="font-mono text-sm break-words">api.osv.dev</span> is the only host it may call.</li><li>Answers are cached for the hours an administrator set, and each run is recorded in the plugin's own table.</li><li>A failure answers <span class="font-mono text-sm break-words">ServiceError</span>, and the next vulnerability sync tries again.</li></ol>
+      <h2 id="try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Try it</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install and activate</span> &mdash; the plugin. Its page lists the service it provides and the hosts it may reach.</li><li class="pl-2"><span class="text-text font-medium">Scan again</span> &mdash; <strong class="text-text">Settings → Vulnerability data → Re-scan now</strong> checks every component again, with every scanner.</li><li class="pl-2"><span class="text-text font-medium">See the results</span> &mdash; A version with SBOMs shows the findings on its <strong class="text-text">Security</strong> tab; the scanner's last run and last error appear under <strong class="text-text">Settings → Vulnerability data</strong>.</li></ol>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">This example keeps the batch answer's vulnerability ids only. A fuller scanner reads each advisory (<span class="font-mono text-sm break-words">GET /v1/vulns/{id}</span>) for its severity and fixed version, within the call's time limit.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

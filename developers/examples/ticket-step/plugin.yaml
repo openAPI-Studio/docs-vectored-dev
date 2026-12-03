@@ -1,0 +1,43 @@
+# Wiki: an action for space automations, "Open a ticket", which files an
+# issue in a tracker and hands its link to later steps.
+name: ticket-step
+id: com.example.ticket-step
+version: 1.0.0
+type: embedded
+description: Adds an "Open a ticket" action to space automations, which files an issue in the team's tracker.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [automation:actions, net:outbound]
+network:
+  outbound: [https://tracker.example.com]
+secrets:
+  - name: tracker_token
+    description: An API token of the tracker, for the account tickets are filed as
+    header: Authorization
+    format: "Bearer {value}"
+    hosts: [https://tracker.example.com]
+    required: true
+automation:
+  actions:
+    - key: open_ticket
+      title: {en: Open a ticket, de: Ticket anlegen}
+      description: {en: Files an issue in the tracker and passes its link on., de: Legt ein Ticket im Tracker an und gibt den Link weiter.}
+      scopes: [space]
+      fields:
+        - key: project
+          label: {en: Project}
+          type: choice
+          required: true
+          options:
+            - {value: DOCS, label: {en: Documentation}}
+            - {value: OPS, label: {en: Operations}}
+        - key: title
+          label: {en: Title}
+          help: {en: "You can insert values such as {{page.title}}."}
+          type: text
+          required: true
+        - key: details
+          label: {en: Details}
+          type: long
+      outputs: [ticket_key, ticket_url]
+      limits: {timeoutMs: 8000, callsPerDay: 200}

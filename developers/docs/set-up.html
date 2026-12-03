@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set up your machine — Plugin Developers</title>
+  <meta name="description" content="The SDK downloads, a test server, signing keys and an editor that understands wasip1.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+      <h1 class="vc-h1">Set up your machine</h1>
+      <p class="vc-lede">The SDK downloads, a test server, signing keys and an editor that understands wasip1.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="the-sdk" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The SDK</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Download</th><th>What it is</th></tr></thead><tbody><tr><td><a href="../downloads/plugin-sdk-go-1.1.0.zip" class="text-cta hover:underline">plugin-sdk-go-1.1.0.zip</a></td><td>The Go module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span>: the <span class="font-mono text-sm break-words">guest</span> package, the <span class="font-mono text-sm break-words">pluginpack</span> tool and an example.</td></tr><tr><td><a href="../downloads/vectored-plugin-sdk-1.1.0.tgz" class="text-cta hover:underline">vectored-plugin-sdk-1.1.0.tgz</a></td><td>The npm package <span class="font-mono text-sm break-words">@vectored/plugin-sdk</span>: the UI SDK for screens, with TypeScript types.</td></tr><tr><td><a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">plugin-examples-1.1.0.zip</a></td><td>Every complete example from these docs.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">SDK 1.1.0 implements plugin API 1. The SDK's minor version follows the plugin API, so an SDK of the same major version always builds plugins older servers of that API accept.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The SDK isn't on the Go module proxy or npm yet. Until it is, use it from the downloads as below: a <span class="font-mono text-sm break-words">replace</span> line for Go, and the tarball's address for npm.</p></div>
+      <h2 id="go" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Go</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Go 1.26 or later. Nothing else is needed: Go builds WebAssembly for WASI on its own.</li><li>Unzip the SDK beside your plugins and point each plugin's module at it:</li></ul>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">go mod init example.com/my-plugin
+go mod edit -require=vectored.dev/plugin-sdk/go@v1.1.0 -replace=vectored.dev/plugin-sdk/go=../plugin-sdk-go</code></pre>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Install the packaging tool once: <span class="font-mono text-sm break-words">cd plugin-sdk-go &amp;&amp; go install ./cmd/pluginpack</span>.</li><li>Plugin files start with <span class="font-mono text-sm break-words">//go:build wasip1</span>. Tell your editor to build for that target, or it will mark the SDK's calls as missing. For VS Code with gopls, in the workspace settings: <span class="font-mono text-sm break-words">"go.toolsEnvVars": {"GOOS": "wasip1", "GOARCH": "wasm"}</span>.</li></ul>
+      <h2 id="screens" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Screens</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">pluginpack</span> copies the UI SDK (<span class="font-mono text-sm break-words">sdk.js</span>, <span class="font-mono text-sm break-words">kit.js</span>, <span class="font-mono text-sm break-words">kit.css</span>) into every package's <span class="font-mono text-sm break-words">ui/</span> folder, so plain HTML pages need nothing else. Install the npm package when you want its types in your editor, or bundle your pages with a build tool:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">npm install https://docs.vectored.dev/developers/downloads/vectored-plugin-sdk-1.1.0.tgz</code></pre>
+      <h2 id="a-server-to-test-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. A server to test on</h2>
+      <p class="text-muted mb-4">Use a Depotex or Wiki server where you are a super admin and that nobody depends on: a trial installation on your machine is ideal. Then:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Paste your public key under <strong class="text-text">Settings → Plugins → Trusted signing keys</strong>, once.</li><li>Leave package signing required (the default). Testing the way your users will install catches signing mistakes early.</li><li>Keep the server's log in view: everything a plugin logs appears there with <span class="font-mono text-sm break-words">component</span> set to <span class="font-mono text-sm break-words">plugin:&lt;name&gt;</span>, and administrators can raise a plugin's log level in <strong class="text-text">Settings → Logging</strong>.</li></ul>
+      <h2 id="signing-keys" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Signing keys</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">pluginpack keygen -out keys</span> makes an Ed25519 key pair. The private key signs your packages; the public key is what administrators trust. Treat the private key like a password:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Never commit it. Keep it in your CI's secrets and sign there.</li><li>Use one key per publisher, not per plugin: administrators trust it once.</li><li>A plugin that keeps data is bound to the key that signed its first install, so another publisher can't ship an "upgrade" that reads it. Losing the key means users must reinstall to move to a new one. See <a href="package-sign-ship.html#keys" class="text-cta hover:underline">Package, sign and ship</a>.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

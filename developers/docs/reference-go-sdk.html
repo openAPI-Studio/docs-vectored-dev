@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go SDK reference — Plugin Developers</title>
+  <meta name="description" content="Every function and type of the guest package.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+      <h1 class="vc-h1">Go SDK reference</h1>
+      <p class="vc-lede">Every function and type of the guest package.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.1.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm .
+# or let pluginpack build, then zip and sign:
+pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
+      <p class="text-muted mb-4">Register handlers in <span class="font-mono text-sm break-words">init</span>; <span class="font-mono text-sm break-words">main</span> stays empty. Every call runs in a fresh or reset instance, so package variables don't carry anything from one call to the next: keep state with the database or key-value calls.</p>
+      <h2 id="handlers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Handlers</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Handle(fn func(Event) Result)</span></td><td>Registers the plugin's event handler.</td></tr><tr><td><span class="font-mono text-sm break-words">Tool(name string, fn func(ToolCall) ToolResult)</span></td><td>Registers the handler for a tool the manifest declares.</td></tr><tr><td><span class="font-mono text-sm break-words">Serve(name string, fn func(ServiceCall) ServiceResult)</span></td><td>Registers the handler of a provided service.</td></tr><tr><td><span class="font-mono text-sm break-words">Action(key string, fn func(StepCall) StepResult)</span></td><td>Registers the handler of a manifest's automation action.</td></tr><tr><td><span class="font-mono text-sm break-words">Condition(key string, fn func(StepCall) StepResult)</span></td><td>Registers the handler of a manifest's automation condition.</td></tr></tbody></table></div>
+      <h2 id="answers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Answers</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Allow() Result</span></td><td></td></tr><tr><td><span class="font-mono text-sm break-words">Deny(message string) Result</span></td><td></td></tr><tr><td><span class="font-mono text-sm break-words">Modify(payload map[string]any) Result</span></td><td></td></tr><tr><td><span class="font-mono text-sm break-words">Retry(err error) Result</span></td><td></td></tr><tr><td><span class="font-mono text-sm break-words">Text(s string) ToolResult</span></td><td>A result with one text block.</td></tr><tr><td><span class="font-mono text-sm break-words">JSON(v any) ToolResult</span></td><td>A result with v as structured content and as JSON text.</td></tr><tr><td><span class="font-mono text-sm break-words">ToolError(msg string) ToolResult</span></td><td>A failure the AI application sees and can act on.</td></tr><tr><td><span class="font-mono text-sm break-words">Answer(v any) ServiceResult</span></td><td>A service result carrying v.</td></tr><tr><td><span class="font-mono text-sm break-words">ServiceError(msg string) ServiceResult</span></td><td>A failed service call.</td></tr><tr><td><span class="font-mono text-sm break-words">Done(output map[string]any) StepResult</span></td><td>An action's result.</td></tr><tr><td><span class="font-mono text-sm break-words">Check(ok bool) StepResult</span></td><td>A condition's result.</td></tr><tr><td><span class="font-mono text-sm break-words">StepError(msg string, permanent bool) StepResult</span></td><td>A failed step; permanent when retrying won't help.</td></tr></tbody></table></div>
+      <h2 id="logs-alerts-and-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Logs, alerts and settings</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Log(level, msg string)</span></td><td>Writes to the host's log at the given level (debug, info, warn, error).</td></tr><tr><td><span class="font-mono text-sm break-words">CreateAlert(a Alert) bool</span></td><td>Asks the host to create an alert. Returns false if the host refused it (missing permission or invalid alert).</td></tr><tr><td><span class="font-mono text-sm break-words">(s Settings) Bool(key string, def bool) bool</span></td><td>Returns a boolean setting, or def.</td></tr><tr><td><span class="font-mono text-sm break-words">(s Settings) Int(key string, def int64) int64</span></td><td>Returns an integer setting, or def.</td></tr><tr><td><span class="font-mono text-sm break-words">(s Settings) String(key, def string) string</span></td><td>Returns a string setting, or def.</td></tr></tbody></table></div>
+      <h2 id="database" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Database</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">DBQuery(sql string, params ...any) (*Rows, error)</span></td><td>Runs one statement in the plugin's own schema and returns its rows. One statement per call; parameters are bound, never interpolated.</td></tr><tr><td><span class="font-mono text-sm break-words">DBExec(sql string, params ...any) (int64, error)</span></td><td>Runs one statement and returns the rows it changed.</td></tr><tr><td><span class="font-mono text-sm break-words">DBTx(statements ...Statement) ([]Rows, error)</span></td><td>Runs statements in one transaction: all of them or none.</td></tr></tbody></table></div>
+      <h2 id="key-value-store" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Key-value store</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">KVGet(key string) (value []byte, found bool, err error)</span></td><td>Reads a key. found is false when it doesn't exist or expired.</td></tr><tr><td><span class="font-mono text-sm break-words">KVSet(key string, value []byte, ttl time.Duration) error</span></td><td>Writes a key that expires after ttl (at most the manifest's maxTtl).</td></tr><tr><td><span class="font-mono text-sm break-words">KVDelete(key string) error</span></td><td>Removes a key.</td></tr><tr><td><span class="font-mono text-sm break-words">KVIncr(key string, by int64, ttl time.Duration) (int64, error)</span></td><td>Adds by to an integer key and returns the new value. A missing key starts at 0 and expires after ttl.</td></tr><tr><td><span class="font-mono text-sm break-words">KVList(prefix string, limit int) ([]string, error)</span></td><td>Lists up to limit keys that start with prefix (order not defined).</td></tr></tbody></table></div>
+      <h2 id="outbound-http" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Outbound HTTP</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Fetch(r Request) (*Response, error)</span></td><td>Makes the request through the host. The host refuses URLs not on the outbound list and adds the credentials an administrator set for that host (plugin secrets), which the plugin never sees.</td></tr></tbody></table></div>
+      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Automations</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">RaiseTrigger(trigger string, scope Scope, payload map[string]any) error</span></td><td>Starts the automations waiting for one of the manifest's triggers in a place. Payload holds only the trigger's declared outputs (at most its maxBytes, 16 KB by default) and reaches the runs as payload.input. Raised from inside an action, it carries that run's chain, so an automation never runs again on what it caused. Over the trigger's triggersPerMinute in the place it fails with rate_limited.</td></tr></tbody></table></div>
+      <h2 id="product-calls" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Product calls</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">ModuleCall(op string, args any) (json.RawMessage, error)</span></td><td>Sends one of the product's own host calls, op "&lt;module&gt;.&lt;name&gt;" (the product documents its calls and their args), for the person calling the tool: reads need artifacts:read, writes artifacts:write and run only in write tools that are switched on. An op the product doesn't have is invalid.</td></tr></tbody></table></div>
+      <h2 id="depotex-artifacts-and-documentation-ai-tools-only" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Depotex: artifacts and documentation (AI tools only)</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">SearchArtifacts(q ArtifactQuery) (json.RawMessage, error)</span></td><td>Finds versions: {"results": [...], "nextCursor": "..."}.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactVersion(versionID int64) (json.RawMessage, error)</span></td><td>One version: details, files, format metadata and dependencies. A HostError with code not_found when it doesn't exist or the person can't see it.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactAttachments(versionID int64) (json.RawMessage, error)</span></td><td>Lists a version's SBOMs, signatures and attestations.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactSBOM(versionID int64, n int, q SBOMQuery) (json.RawMessage, error)</span></td><td>What SBOM attachment n of a version lists (n from ArtifactAttachments): {"document": {...}, "components": [...], "nextCursor"}.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactVulnerabilities(versionID int64, n int) (json.RawMessage, error)</span></td><td>Reports the known vulnerabilities of SBOM attachment n's components, worst first, with any assessments (VEX): {"summary": {...}, "data": [...], "checked", "pending", "enabled"}.</td></tr><tr><td><span class="font-mono text-sm break-words">SearchComponents(q ComponentQuery) (json.RawMessage, error)</span></td><td>Finds components across every SBOM the person may see, each with the artifact and application versions holding it: {"data": [...], "nextCursor"}.</td></tr><tr><td><span class="font-mono text-sm break-words">Advisory(id, cursor string, limit int) (json.RawMessage, error)</span></td><td>One vulnerability advisory (CVE, GHSA, …) with everything it affects that the person may see: {"advisory": {...}, "data": [...], "nextCursor"}.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactDownloadLink(versionID int64, path string) (*DownloadLink, error)</span></td><td>Makes a link to a version's file (path empty: its main file, with the others listed in Files when it has several). The link works for a few minutes, only for that file, and checks the person's access again when used.</td></tr><tr><td><span class="font-mono text-sm break-words">QuarantineVersion(versionID int64, reason string) (json.RawMessage, error)</span></td><td>Quarantines a version for the person calling (permission artifacts:write, in write tools only: readOnly: false, run only while write tools are switched on for the installation, the plugin and the AI application). The person needs the right to quarantine in the version's space. reason is required.</td></tr><tr><td><span class="font-mono text-sm break-words">ReleaseVersion(versionID int64, note string) (json.RawMessage, error)</span></td><td>Releases a quarantined version for the person calling (like QuarantineVersion). note is optional.</td></tr><tr><td><span class="font-mono text-sm break-words">PromoteVersion(versionID int64, targetSpace, targetRepository string, move bool) (json.RawMessage, error)</span></td><td>Copies a version into another repository of its format for the person calling (like QuarantineVersion): targetSpace and targetRepository name it; move also takes the version out of its own repository (to its trash). The person needs to download the version and publish to the target.</td></tr><tr><td><span class="font-mono text-sm break-words">SearchDocs(q DocQuery) (json.RawMessage, error)</span></td><td>Finds passages of documentation the person can read: {"results": [{chunkId, docId, versionId, title, heading, snippet, score, retrieval, …}], "nextCursor": "..."}.</td></tr><tr><td><span class="font-mono text-sm break-words">GetDoc(ref DocRef) (json.RawMessage, error)</span></td><td>Reads a document (or from a passage or section on): {"doc": {…}, "text": "...", "nextChunkId": n, "outline": [...]}.</td></tr><tr><td><span class="font-mono text-sm break-words">DocSources(space string) (json.RawMessage, error)</span></td><td>Says what documentation is indexed where the person can look (space "" for every space).</td></tr></tbody></table></div>
+      <h2 id="errors" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Errors</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">(e *HostError) Error() string</span></td><td></td></tr></tbody></table></div>
+      <h2 id="types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Types</h2>
+      <p class="text-muted mb-4">The types handlers receive and return, as declared in the SDK.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Alert</strong>: An alert the plugin sends (needs the alerts:create permission).</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Alert struct {
+	Severity    string   `json:&quot;severity&quot;`
+	TargetType  string   `json:&quot;targetType&quot;`
+	TargetValue []string `json:&quot;targetValue,omitempty&quot;`
+	Title       string   `json:&quot;title&quot;`
+	Message     string   `json:&quot;message&quot;`
+	Category    string   `json:&quot;category,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ArtifactQuery</strong>: A search; empty fields don't filter.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ArtifactQuery struct {
+	Query      string `json:&quot;query,omitempty&quot;`
+	Space      string `json:&quot;space,omitempty&quot;`
+	Repository string `json:&quot;repository,omitempty&quot;` // needs Space
+	Format     string `json:&quot;format,omitempty&quot;`
+	Status     string `json:&quot;status,omitempty&quot;`     // ok, quarantined, blocked, broken, attention
+	LatestOnly bool   `json:&quot;latestOnly,omitempty&quot;` // one result per package, its newest version
+	Limit      int    `json:&quot;limit,omitempty&quot;`      // at most 50, default 20
+	Cursor     string `json:&quot;cursor,omitempty&quot;`     // the previous page&#x27;s nextCursor
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Caller</strong>: Who the tool call is for.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Caller struct {
+	UserID int64    `json:&quot;userId&quot;`
+	OrgID  *int64   `json:&quot;orgId,omitempty&quot;`
+	Client string   `json:&quot;client&quot;` // the AI application&#x27;s name
+	Scopes []string `json:&quot;scopes&quot;` // the plugin&#x27;s scopes the person granted
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ComponentQuery</strong>: A cross-SBOM search: a name fragment or a package URL.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ComponentQuery struct {
+	Text      string `json:&quot;query,omitempty&quot;`
+	PURL      string `json:&quot;purl,omitempty&quot;`
+	Ecosystem string `json:&quot;ecosystem,omitempty&quot;`
+	Limit     int    `json:&quot;limit,omitempty&quot;`
+	Cursor    string `json:&quot;cursor,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Content</strong>: One block of a tool result.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Content struct {
+	Type string `json:&quot;type&quot;` // &quot;text&quot;
+	Text string `json:&quot;text,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">DocQuery</strong>: A documentation search (permission docs:search, in MCP tool calls only). Query is required: words, "quoted phrases", OR, -word.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type DocQuery struct {
+	Query      string `json:&quot;query&quot;`
+	Space      string `json:&quot;space,omitempty&quot;`
+	Repository string `json:&quot;repository,omitempty&quot;` // needs Space
+	Package    string `json:&quot;package,omitempty&quot;`    // a package name
+	Version    string `json:&quot;version,omitempty&quot;`    // with Package
+	VersionID  int64  `json:&quot;versionId,omitempty&quot;`  // one version&#x27;s documents
+	Limit      int    `json:&quot;limit,omitempty&quot;`      // at most 20, default 8
+	Cursor     string `json:&quot;cursor,omitempty&quot;`     // the previous page&#x27;s nextCursor
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">DocRef</strong>: Names a document and where to start reading it.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type DocRef struct {
+	DocID   int64  `json:&quot;docId&quot;`
+	ChunkID int64  `json:&quot;chunkId,omitempty&quot;` // a passage from SearchDocs
+	Heading string `json:&quot;heading,omitempty&quot;` // or a section heading
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">DownloadLink</strong>: A short-lived link to one file, for the person calling.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type DownloadLink struct {
+	URL         string    `json:&quot;url&quot;`
+	ExpiresAt   time.Time `json:&quot;expiresAt&quot;`
+	Path        string    `json:&quot;path&quot;`
+	Size        int64     `json:&quot;size&quot;`
+	SHA256      string    `json:&quot;sha256&quot;`
+	ContentType string    `json:&quot;contentType&quot;`
+	// Files: asked without a path, a version with several files to choose
+	// from (platform builds, a jar and its POM) lists them in path order,
+	// the linked one among them (FilesTruncated: the list was cut, still
+	// holding the linked one); ask again with a path for another.
+	Files          []VersionFile `json:&quot;files,omitempty&quot;`
+	FilesTruncated bool          `json:&quot;filesTruncated,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Event</strong>: What the host sends for each subscribed event.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Event struct {
+	Phase      string         `json:&quot;phase&quot;` // &quot;before&quot; or &quot;after&quot;
+	Event      string         `json:&quot;event&quot;`
+	Payload    map[string]any `json:&quot;payload&quot;`
+	Actor      string         `json:&quot;actor,omitempty&quot;`
+	OrgID      *int64         `json:&quot;orgId,omitempty&quot;`
+	DeliveryID int64          `json:&quot;deliveryId,omitempty&quot;` // after: stable across retries
+	Attempt    int            `json:&quot;attempt,omitempty&quot;`
+	Settings   Settings       `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">HostError</strong>: A host call the host refused or that failed. Code is stable: permission_denied (the manifest doesn't ask for it, or it isn't approved), invalid, too_large, unavailable (Redis or the database can't be reached), rate_limited, quota_exceeded, kv_full, not_allowed (a host not on the manifest's outbound list), timeout, sql_error (the statement failed; Message starts with the SQLSTATE), not_found (artifacts and documents: missing or not visible to the person), failed.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type HostError struct {
+	Code    string `json:&quot;code&quot;`
+	Message string `json:&quot;message&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Request</strong>: An HTTP request to a URL on the manifest's outbound list.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Request struct {
+	Method  string            `json:&quot;method&quot;`
+	URL     string            `json:&quot;url&quot;`
+	Headers map[string]string `json:&quot;headers,omitempty&quot;`
+	Body    []byte            `json:&quot;body,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Response</strong>: The answer; Truncated is set when the body was cut at the host's size limit.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Response struct {
+	Status    int               `json:&quot;status&quot;`
+	Headers   map[string]string `json:&quot;headers&quot;`
+	Body      []byte            `json:&quot;body&quot;`
+	Truncated bool              `json:&quot;truncated,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Result</strong>: The plugin's answer. Before: Allow, Deny(message) or Modify(payload) (only the event's mutable fields are kept). After: nil error or Retry(err).</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Result struct {
+	Action  string         `json:&quot;action,omitempty&quot;` // allow, deny, modify
+	Message string         `json:&quot;message,omitempty&quot;`
+	Payload map[string]any `json:&quot;payload,omitempty&quot;`
+	Error   string         `json:&quot;error,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Rows</strong>: A query's result. Values are JSON: numbers and booleans as such, json and jsonb columns as their JSON, NULL as nil, everything else as Postgres's text form (timestamps, UUIDs, numeric). Truncated is set when the result was cut at the manifest's maxRows or the call size limit.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Rows struct {
+	Columns      []string `json:&quot;columns&quot;`
+	Rows         [][]any  `json:&quot;rows&quot;`
+	RowsAffected int64    `json:&quot;rowsAffected&quot;`
+	Truncated    bool     `json:&quot;truncated,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">SBOMQuery</strong>: Pages one SBOM's components.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type SBOMQuery struct {
+	Text   string `json:&quot;query,omitempty&quot;`  // a name or purl fragment; empty lists all
+	Limit  int    `json:&quot;limit,omitempty&quot;`  // at most 100, default 50
+	Cursor string `json:&quot;cursor,omitempty&quot;` // the previous page&#x27;s nextCursor
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Scope</strong>: A place an automation belongs to, as the step calls name it (StepCall.Scope): Type is the product's full name ("wiki.space").</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Scope struct {
+	Type string `json:&quot;type&quot;`
+	ID   int64  `json:&quot;id&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ServiceCall</strong>: A call to a module service the manifest provides (its provides list, permission services:provide), such as "sbom.scan": the module decides what Input carries and what the answer means.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ServiceCall struct {
+	Service  string          `json:&quot;service&quot;`
+	Input    json.RawMessage `json:&quot;input&quot;`
+	Settings Settings        `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ServiceResult</strong>: The answer: Output (any JSON value), or Error.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ServiceResult struct {
+	Output any    `json:&quot;output,omitempty&quot;`
+	Error  string `json:&quot;error,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Settings</strong>: The values of the manifest's settings, as an administrator set them on the plugin's page (else their defaults). JSON numbers arrive as float64; use Int.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Settings map[string]any</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Statement</strong>: One SQL statement with its $1, $2… parameters.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Statement struct {
+	SQL    string `json:&quot;sql&quot;`
+	Params []any  `json:&quot;params,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">StepCall</strong>: A call of one of the manifest's automation conditions or actions: Input are its settings with smart values filled in, checked against the declared fields. The step acts for Owner, the automation's owner, only through host calls; CallID is the same on every retry of the same step in the same run, for deduplication.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type StepCall struct {
+	StepKind   string         `json:&quot;stepKind&quot;` // condition or action
+	Step       string         `json:&quot;step&quot;`
+	Input      map[string]any `json:&quot;input&quot;`
+	Scope      Scope          `json:&quot;scope&quot;`
+	Automation int64          `json:&quot;automation&quot;`
+	Run        int64          `json:&quot;run&quot;`
+	CallID     string         `json:&quot;callId&quot;`
+	Owner      int64          `json:&quot;owner&quot;`
+	Settings   Settings       `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">StepResult</strong>: A step's answer: an action's Output (only declared outputs reach later steps), a condition's Result, or Error. Permanent marks an error retrying won't fix; others are retried with the run.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type StepResult struct {
+	Output    map[string]any `json:&quot;output,omitempty&quot;`
+	Result    *bool          `json:&quot;result,omitempty&quot;`
+	Error     string         `json:&quot;error,omitempty&quot;`
+	Permanent bool           `json:&quot;permanent,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ToolCall</strong>: An MCP tool call: an AI application calls one of the tools the manifest declares, for the person who signed in to it.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ToolCall struct {
+	Tool      string          `json:&quot;tool&quot;`
+	Arguments json.RawMessage `json:&quot;arguments&quot;` // a JSON object matching the tool&#x27;s inputSchema
+	Caller    Caller          `json:&quot;caller&quot;`
+	RequestID string          `json:&quot;requestId,omitempty&quot;`
+	Settings  Settings        `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ToolResult</strong>: A tool's answer. IsError reports a failure the AI application should see (bad arguments, nothing found); Error reports a plugin failure, which the host logs and counts against the plugin.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ToolResult struct {
+	Content           []Content `json:&quot;content,omitempty&quot;`
+	StructuredContent any       `json:&quot;structuredContent,omitempty&quot;`
+	IsError           bool      `json:&quot;isError,omitempty&quot;`
+	Error             string    `json:&quot;error,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">VersionFile</strong>: One file of a version a link can be made for.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type VersionFile struct {
+	Path        string `json:&quot;path&quot;`
+	Size        int64  `json:&quot;size&quot;`
+	SHA256      string `json:&quot;sha256&quot;`
+	ContentType string `json:&quot;contentType&quot;`
+}</code></pre>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki events — Plugin Developers</title>
+  <meta name="description" content="The Wiki events plugins use most, what each carries, and how they fail.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <h1 class="vc-h1">Wiki events</h1>
+      <p class="vc-lede">The Wiki events plugins use most, what each carries, and how they fail.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The Wiki raises an event for every operation people care about. These are the ones plugins use most. <strong class="text-text">Fail mode</strong> says what happens when a before-plugin fails or runs out of time: *open* carries on, *closed* refuses the operation. Most page events fail closed. The Wiki's product docs list every event with its fields (<a href="../../wiki/docs/events.html" class="text-cta hover:underline">Events</a>).</p>
+      <h2 id="pages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Pages</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Phases</th><th>Fail mode</th><th>When</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">page.create</span></td><td>before, after</td><td>closed</td><td>A page is created as a draft: blank, from a template or as a copy.</td></tr><tr><td><span class="font-mono text-sm break-words">page.publish</span></td><td>before, after</td><td>closed</td><td>A draft becomes the page's next version, which every reader sees.</td></tr><tr><td><span class="font-mono text-sm break-words">page.update</span></td><td>before, after</td><td>closed</td><td>The title, status, numbering, width or cover changes.</td></tr><tr><td><span class="font-mono text-sm break-words">page.move</span></td><td>before, after</td><td>closed</td><td>A page moves to another parent.</td></tr><tr><td><span class="font-mono text-sm break-words">page.delete</span></td><td>before, after</td><td>closed</td><td>A page and the pages under it go to the trash.</td></tr><tr><td><span class="font-mono text-sm break-words">page.label.update</span></td><td>before, after</td><td>closed</td><td>Labels are added or removed.</td></tr><tr><td><span class="font-mono text-sm break-words">page.comment.create</span></td><td>before, after</td><td>closed</td><td>Someone comments, on the page or inline, or replies.</td></tr><tr><td><span class="font-mono text-sm break-words">page.review.request</span></td><td>before, after</td><td>closed</td><td>An editor asks another to review a draft.</td></tr><tr><td><span class="font-mono text-sm break-words">page.attachment.create</span></td><td>before, after</td><td>closed</td><td>A file is uploaded to a page.</td></tr><tr><td><span class="font-mono text-sm break-words">page.block.action</span></td><td>after</td><td></td><td>A block's write action changed its data (<a href="wiki-block-data.html" class="text-cta hover:underline">Blocks with data</a>).</td></tr></tbody></table></div>
+      <h2 id="spaces-and-the-rest" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Spaces and the rest</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Phases</th><th>When</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">space.create</span>, <span class="font-mono text-sm break-words">space.update</span>, <span class="font-mono text-sm break-words">space.archive</span>, <span class="font-mono text-sm break-words">space.delete</span></td><td>before, after</td><td>A space is created, changed, archived or deleted.</td></tr><tr><td><span class="font-mono text-sm break-words">space.import.complete</span></td><td>after</td><td>An import ended, with what it created, updated and left out.</td></tr><tr><td><span class="font-mono text-sm break-words">blog.post.publish</span></td><td>before, after</td><td>A blog post is published.</td></tr><tr><td><span class="font-mono text-sm break-words">qna.question.create</span>, <span class="font-mono text-sm break-words">qna.answer.accept</span></td><td>before, after</td><td>A question is asked; an answer is accepted.</td></tr><tr><td><span class="font-mono text-sm break-words">calendar.event.create</span></td><td>before, after</td><td>An event is added to a space's calendar.</td></tr></tbody></table></div>
+      <h2 id="an-example" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. An example</h2>
+      <p class="text-muted mb-4">Refuse publishing a page in the <span class="font-mono text-sm break-words">handbook</span> space without a note saying what changed, and post every published page to a chat after:</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">permissions: [events:intercept, events:subscribe, net:outbound]
+hooks:
+  - {event: page.publish, phase: before, priority: 20}
+  - {event: page.publish, phase: after}
+network:
+  outbound: [https://chat.example.com]
+</code></pre></div>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">guest.Handle(func(e guest.Event) guest.Result {
+	space, _ := e.Payload[&quot;space_key&quot;].(string)
+	title, _ := e.Payload[&quot;title&quot;].(string)
+	if e.Phase == &quot;before&quot; {
+		note, _ := e.Payload[&quot;note&quot;].(string)
+		if space == &quot;handbook&quot; &amp;&amp; strings.TrimSpace(note) == &quot;&quot; {
+			return guest.Deny(&quot;Say what changed in the version note: handbook pages need one.&quot;)
+		}
+		return guest.Allow()
+	}
+	body, _ := json.Marshal(map[string]any{&quot;text&quot;: &quot;Published: &quot; + title, &quot;dedupe&quot;: e.DeliveryID})
+	if _, err := guest.Fetch(guest.Request{Method: &quot;POST&quot;, URL: &quot;https://chat.example.com/hooks/wiki&quot;, Body: body}); err != nil {
+		return guest.Retry(err)
+	}
+	return guest.Allow()
+})</code></pre>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90"><span class="font-mono text-sm break-words">page.publish</span> fails closed: if your before-handler errors or runs out of time, nobody can publish in that space. Keep it to checks on the payload, and test it with the space's real content.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

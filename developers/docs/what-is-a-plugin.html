@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What a plugin is — Plugin Developers</title>
+  <meta name="description" content="A signed package that adds rules, data, screens and tools to Depotex or the Wiki, without changing the product.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h1 class="vc-h1">What a plugin is</h1>
+      <p class="vc-lede">A signed package that adds rules, data, screens and tools to Depotex or the Wiki, without changing the product.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A plugin is a package an administrator installs in Depotex or the Wiki. It adds something the product doesn't do on its own: a rule your company needs, a link to a tool you already use, a block for pages, a tool an AI app can call. The product stays the same for everyone else; the plugin brings the feature.</p>
+      <p class="text-muted mb-4">Both products run on the same platform, so a plugin is built the same way for either. What differs is which events, places and services each product offers: those are in the <a href="depotex.html" class="text-cta hover:underline">Depotex</a> and <a href="wiki.html" class="text-cta hover:underline">Wiki</a> parts of these docs.</p>
+      <h2 id="what-a-plugin-can-do" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What a plugin can do</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>A plugin can…</th><th>For example</th><th>Read</th></tr></thead><tbody><tr><td>Check an operation before it happens, and refuse or adjust it</td><td>Refuse repository names starting with <span class="font-mono text-sm break-words">tmp-</span>; fill in a missing description</td><td><a href="events.html" class="text-cta hover:underline">Events</a></td></tr><tr><td>React after something happened</td><td>Tell a chat channel a page was published; open a ticket when a version is quarantined</td><td><a href="events.html" class="text-cta hover:underline">Events</a></td></tr><tr><td>Keep its own data</td><td>A table of scan results; a cache of answers from another service</td><td><a href="data-and-network.html" class="text-cta hover:underline">Data and network</a></td></tr><tr><td>Call another service on the internet</td><td>Ask a vulnerability database; file an issue in a tracker</td><td><a href="data-and-network.html" class="text-cta hover:underline">Data and network</a></td></tr><tr><td>Add screens</td><td>Its own page in the left menu, a settings card, a dashboard widget, a block in wiki pages</td><td><a href="screens.html" class="text-cta hover:underline">Screens</a></td></tr><tr><td>Answer when a product asks</td><td>Give search the text of a block; scan SBOM components</td><td><a href="services.html" class="text-cta hover:underline">Services</a></td></tr><tr><td>Add steps to automations</td><td>An action "Open a ticket" in wiki space automations</td><td><a href="automation-steps.html" class="text-cta hover:underline">Automation steps</a></td></tr><tr><td>Offer tools to AI apps</td><td>A tool that finds the newest usable version of a package</td><td><a href="ai-tools.html" class="text-cta hover:underline">Tools for AI apps</a></td></tr></tbody></table></div>
+      <h2 id="what-a-plugin-is-made-of" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What a plugin is made of</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text"><span class="font-mono text-sm break-words">plugin.yaml</span></strong>, the manifest: its name and version, the permissions it asks for, the events it listens to, its screens, settings and limits.</li><li><strong class="text-text"><span class="font-mono text-sm break-words">plugin.wasm</span></strong>, its code compiled to WebAssembly. You write it in Go with the <a href="reference-go-sdk.html" class="text-cta hover:underline">Go SDK</a>; any language that builds a WASI module with the same exports works.</li><li><strong class="text-text"><span class="font-mono text-sm break-words">ui/</span></strong> (optional): HTML pages for its screens, which use the <a href="reference-ui-sdk.html" class="text-cta hover:underline">UI SDK</a>.</li><li><strong class="text-text"><span class="font-mono text-sm break-words">db/migrations/</span></strong> (optional): SQL for its own database tables.</li><li><strong class="text-text"><span class="font-mono text-sm break-words">plugin.sig</span></strong>: the signature over all of the above, made with your signing key.</li></ul>
+      <h2 id="why-it-is-safe-to-install" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Why it is safe to install</h2>
+      <p class="text-muted mb-4">Administrators install plugins written by people they may not know, so the platform assumes nothing about a plugin's good behaviour:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Sandboxed.</strong> The code runs in a WebAssembly sandbox: no files, no network, no environment. Everything it reaches goes through the host, which checks every call.</li><li><strong class="text-text">Permissions approved up front.</strong> The manifest lists what the plugin needs; an administrator approves exactly that list. A new version that asks for more waits for approval again.</li><li><strong class="text-text">Signed.</strong> Packages are signed, and the signature is checked on install and every time a server loads the plugin. Removing the signer's key stops its plugins everywhere.</li><li><strong class="text-text">Limited.</strong> Memory, time per call, calls per second, database size and network hosts are capped by the installation. A plugin that keeps failing is paused on its own.</li><li><strong class="text-text">Screens in frames.</strong> A plugin's pages run in sandboxed frames and never see the product's pages, cookies or secrets.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/diagram-how-a-plugin-runs.png" alt="How a plugin runs: what calls it, what it can reach through host calls, and its screens in the browser" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">diagram-how-a-plugin-runs.png</p>
+          <p class="text-xs text-muted max-w-md">How a plugin runs: what calls it, what it can reach through host calls, and its screens in the browser</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">How a plugin runs: what calls it, what it can reach through host calls, and its screens in the browser</figcaption>
+      </figure>
+      <h2 id="where-to-start" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Where to start</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>New to plugins: the <a href="quickstart.html" class="text-cta hover:underline">Quickstart</a> builds and installs one in about fifteen minutes.</li><li>Building for one product: <a href="depotex.html" class="text-cta hover:underline">Depotex</a> or <a href="wiki.html" class="text-cta hover:underline">Wiki</a>, each with tutorials.</li><li>Looking something up: the <a href="reference-manifest.html" class="text-cta hover:underline">Reference</a>, generated from the code.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Plugins are in active development along with Depotex and the Wiki. The plugin API is versioned (this is plugin API 1): see <a href="compatibility.html" class="text-cta hover:underline">Compatibility</a> for what that promises.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

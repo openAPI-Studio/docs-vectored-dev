@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plugin developers: build plugins for Depotex and the Wiki | Vectored</title>
+  <meta name="description" content="Build plugins for Depotex and the Wiki: sandboxed WebAssembly with events, data, screens, automation steps and AI tools, packaged and signed with the plugin SDK.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../assets/nav.js"></script>
+<script src="assets/nav-local.js"></script>
+<script src="../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <h1 class="vc-h1">Plugin developers</h1>
+      <p class="vc-lede">Build plugins for Depotex and the Wiki: one SDK, one package format, and the places each product lets a plugin in.</p>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Plugins add what a team needs to Depotex and the Wiki without changing the products: rules, links to other tools, blocks for pages, steps for automations, tools for AI apps. They are sandboxed WebAssembly, signed, and approved by an administrator, so they are safe to install on a server everyone depends on.</p>
+      <div class="grid gap-3 sm:grid-cols-2 mb-6"><a href="docs/what-is-a-plugin.html" class="block rounded-xl border border-border bg-surface/60 p-4 hover:border-cta/50 no-underline"><span class="block text-text font-semibold mb-1">Plugin basics</span><span class="block text-sm text-muted">What every plugin uses, in both products: the manifest, events, data, screens, services, automation steps, AI tools, packaging.</span></a><a href="docs/quickstart.html" class="block rounded-xl border border-border bg-surface/60 p-4 hover:border-cta/50 no-underline"><span class="block text-text font-semibold mb-1">Quickstart</span><span class="block text-sm text-muted">Build, sign and install your first plugin in about fifteen minutes.</span></a><a href="docs/depotex.html" class="block rounded-xl border border-border bg-surface/60 p-4 hover:border-cta/50 no-underline"><span class="block text-text font-semibold mb-1">Depotex</span><span class="block text-sm text-muted">Repository and upload rules, vulnerability scanners, AI tools over artifacts.</span></a><a href="docs/wiki.html" class="block rounded-xl border border-border bg-surface/60 p-4 hover:border-cta/50 no-underline"><span class="block text-text font-semibold mb-1">Wiki</span><span class="block text-sm text-muted">Blocks for pages, search text, import conversion, automation actions.</span></a></div>
+      <h2 class="text-2xl font-semibold mt-10 mb-4">1. Get the SDK</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="../downloads/plugin-sdk-go-1.1.0.zip" class="text-cta hover:underline">Go SDK 1.1.0</a>: the <span class="font-mono text-sm break-words">guest</span> package, <span class="font-mono text-sm break-words">pluginpack</span> and an example.</li><li><a href="../downloads/vectored-plugin-sdk-1.1.0.tgz" class="text-cta hover:underline">UI SDK 1.1.0</a>: <span class="font-mono text-sm break-words">@vectored/plugin-sdk</span> for screens, with types.</li><li><a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">Examples</a>: every complete plugin from these docs.</li></ul>
+      <p class="text-muted mb-4">This is plugin API 1. Everything is listed in the <a href="docs/reference-manifest.html" class="text-cta hover:underline">Reference</a>, generated from the code, and changes are in the <a href="docs/plugin-api-changelog.html" class="text-cta hover:underline">Plugin API changelog</a>.</p>
+      <figure class="shot mb-6">
+        <img src="assets/diagram-how-a-plugin-runs.png" alt="How a plugin runs: what calls it, what it reaches through host calls, and its screens in the browser" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">diagram-how-a-plugin-runs.png</p>
+          <p class="text-xs text-muted max-w-md">How a plugin runs: what calls it, what it reaches through host calls, and its screens in the browser</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">How a plugin runs: what calls it, what it reaches through host calls, and its screens in the browser</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Plugins need a Pro licence or higher in the installation they run in. Depotex and the Wiki are in early access: <a href="/support.html?tool=developers&amp;type=access" class="text-cta hover:underline">contact us for access</a>.</p></div>
+      </article>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../assets/footer.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

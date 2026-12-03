@@ -1,0 +1,27 @@
+# Depotex: a vulnerability scanner for SBOM components. Depotex sends the
+# package URLs its SBOMs list (sbom.scan); the plugin asks OSV.dev about
+# them, caches answers for six hours and keeps a small history of its runs.
+name: osv-lite
+id: com.example.osv-lite
+version: 1.0.0
+type: embedded
+description: Checks the components listed in SBOMs against OSV.dev and reports their known vulnerabilities.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [services:provide, net:outbound, kv:own, db:own]
+provides:
+  - sbom.scan
+resources: {memoryMiB: 32, timeoutMs: 20000, concurrency: 2}
+network:
+  outbound: [https://api.osv.dev]
+storage:
+  kv: {maxKeys: 50000, maxValueKiB: 16, maxTtl: 1d}
+  database: {migrations: db/migrations, quotaMiB: 16, maxRows: 100}
+settings:
+  - key: cache_hours
+    title: Keep answers for (hours)
+    description: How long an answer from OSV.dev is reused before asking again.
+    type: integer
+    default: 6
+    min: 1
+    max: 24

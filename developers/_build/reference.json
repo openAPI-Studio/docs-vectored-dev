@@ -1,0 +1,1597 @@
+{
+  "pluginApi": 1,
+  "sdkVersion": "1.1.0",
+  "sdkModule": "vectored.dev/plugin-sdk/go",
+  "sdkPackage": "@vectored/plugin-sdk",
+  "permissions": [
+    {
+      "name": "events:intercept",
+      "doc": "before-hooks: can block or change operations"
+    },
+    {
+      "name": "events:subscribe",
+      "doc": "after-hooks: read events after they happened"
+    },
+    {
+      "name": "alerts:create",
+      "doc": "host call create_alert"
+    },
+    {
+      "name": "mcp:serve",
+      "doc": "serves MCP tools to AI applications at /mcp/{name}"
+    },
+    {
+      "name": "db:own",
+      "doc": "its own Postgres schema (host calls db.*)"
+    },
+    {
+      "name": "kv:own",
+      "doc": "its own key space in the key-value store (host calls kv.*)"
+    },
+    {
+      "name": "net:outbound",
+      "doc": "HTTP to the hosts in network.outbound (host call http.fetch)"
+    },
+    {
+      "name": "artifacts:read",
+      "doc": "PermArtifacts reads artifacts for the person an MCP tool call is for, with their access (host calls artifacts.*)."
+    },
+    {
+      "name": "docs:search",
+      "doc": "PermDocs searches and reads the documentation artifacts carry, for the person an MCP tool call is for (host calls docs.*)."
+    },
+    {
+      "name": "artifacts:write",
+      "doc": "PermArtifactsWrite changes artifacts for the person an MCP tool call is for, with their access (host calls artifacts.quarantine, artifacts.release and artifacts.promote), and only from a write tool that is switched on."
+    },
+    {
+      "name": "api:explore",
+      "doc": "PermAPIExplore lets the plugin's screens call the REST API as the person viewing them, through the host (host method api.request): the host sends the request with that person's session, refuses routes that answer with a secret, and asks the person before every write."
+    },
+    {
+      "name": "services:provide",
+      "doc": "PermServices answers the module services listed under provides (module.PluginServiceProvider): the module sends each call's data and uses the answers."
+    },
+    {
+      "name": "automation:triggers",
+      "doc": "raises its triggers (host call automation.trigger)"
+    },
+    {
+      "name": "automation:conditions",
+      "doc": "answers its conditions"
+    },
+    {
+      "name": "automation:actions",
+      "doc": "runs its actions"
+    }
+  ],
+  "manifest": [
+    {
+      "name": "Manifest",
+      "key": "",
+      "doc": "Manifest is plugin.yaml.",
+      "fields": [
+        {
+          "key": "id",
+          "type": "string",
+          "doc": "ID is the plugin's permanent identity, such as com.example.scanner. It never changes across versions; the plugin's storage is named after a hash of it (Key), and the first install binds it to its signing key. Optional unless the plugin asks for db:own or kv:own; Name stands in."
+        },
+        {
+          "key": "name",
+          "type": "string"
+        },
+        {
+          "key": "version",
+          "type": "string"
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "doc": "embedded (external gRPC plugins aren't supported yet)"
+        },
+        {
+          "key": "description",
+          "type": "string"
+        },
+        {
+          "key": "title",
+          "type": "map[string]string",
+          "doc": "Title is the plugin's display name by locale (en required when set), shown where people meet the plugin's screens (a product's menus group them under it). Empty: places show Name."
+        },
+        {
+          "key": "author",
+          "type": "string"
+        },
+        {
+          "key": "permissions",
+          "type": "[]string"
+        },
+        {
+          "key": "hooks",
+          "type": "[]Hook"
+        },
+        {
+          "key": "mcp",
+          "type": "*MCP"
+        },
+        {
+          "key": "provides",
+          "type": "[]string",
+          "doc": "Provides are the module services the plugin answers (\"sbom.scan\"), with the services:provide permission; each must be one this installation's modules declare when the plugin is activated."
+        },
+        {
+          "key": "automation",
+          "type": "*Automation",
+          "doc": "Automation are the triggers, conditions and actions the plugin adds to automations (automation.go), with the automation:* permissions."
+        },
+        {
+          "key": "resources",
+          "type": "*Resources",
+          "doc": "Resources are the plugin's limits, capped by the installation's."
+        },
+        {
+          "key": "storage",
+          "type": "*Storage"
+        },
+        {
+          "key": "network",
+          "type": "*Network"
+        },
+        {
+          "key": "secrets",
+          "type": "[]Secret",
+          "doc": "Secrets are credentials an administrator enters on the plugin's page; the host adds them to requests to their hosts, and the plugin never sees them."
+        },
+        {
+          "key": "settings",
+          "type": "[]Setting",
+          "doc": "Settings are options an administrator sets on the plugin's page; the plugin receives their values with every call."
+        },
+        {
+          "key": "requires",
+          "type": "*Requires",
+          "doc": "Requires is what the plugin needs of the server it runs on."
+        },
+        {
+          "key": "docsUrl",
+          "type": "string",
+          "doc": "DocsURL is the plugin's documentation (https), shown when setting it up."
+        },
+        {
+          "key": "ui",
+          "type": "*UI",
+          "doc": "UI are the screens the plugin adds to the host (ui.go)."
+        },
+        {
+          "key": "icon",
+          "type": "string",
+          "doc": "Icon is the plugin's icon: an SVG file under ui/ (CheckIcon), drawn in the theme's colour wherever the plugin shows (its menu and nav entries, Settings → Plugins). Empty: the host's generic icon."
+        },
+        {
+          "key": "mobile",
+          "type": "*bool",
+          "doc": "Mobile false: the plugin's screens don't work on small screens, so below the host's mobile breakpoint only its Settings slots are drawn (MobileSlots). Default true."
+        }
+      ]
+    },
+    {
+      "name": "Hook",
+      "key": "hooks",
+      "doc": "Hook subscribes the plugin to one phase of an event.",
+      "fields": [
+        {
+          "key": "event",
+          "type": "string"
+        },
+        {
+          "key": "phase",
+          "type": "string",
+          "doc": "before, after"
+        },
+        {
+          "key": "priority",
+          "type": "int",
+          "doc": "before-hooks: lower runs first (0–1000)"
+        }
+      ]
+    },
+    {
+      "name": "MCP",
+      "key": "mcp",
+      "doc": "MCP makes the plugin an MCP server at /mcp/{name}: AI applications an administrator registered call its tools for the person who signed in.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "string",
+          "doc": "shown to people approving an AI application"
+        },
+        {
+          "key": "instructions",
+          "type": "string",
+          "doc": "sent to the AI application on initialize"
+        },
+        {
+          "key": "scopes",
+          "type": "[]MCPScope"
+        },
+        {
+          "key": "tools",
+          "type": "[]Tool"
+        }
+      ]
+    },
+    {
+      "name": "MCPScope",
+      "key": "mcp.scopes",
+      "doc": "MCPScope is a permission an AI application asks for to use some tools.",
+      "fields": [
+        {
+          "key": "key",
+          "type": "string",
+          "doc": "mcp:\u003cplugin-defined\u003e, such as mcp:artifacts:read"
+        },
+        {
+          "key": "description",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Tool",
+      "key": "mcp.tools",
+      "doc": "Tool is an MCP tool.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "string"
+        },
+        {
+          "key": "title",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "type": "string"
+        },
+        {
+          "key": "scope",
+          "type": "string",
+          "doc": "one of the MCP scopes; callers without it don't see the tool"
+        },
+        {
+          "key": "readOnly",
+          "type": "bool",
+          "doc": "ReadOnly is false for a tool that changes something. Write tools are listed and callable only while writes are allowed for AI agents, the plugin is switched to read-write and the AI application may write."
+        },
+        {
+          "key": "inputSchema",
+          "type": "map[string]any"
+        },
+        {
+          "key": "feature",
+          "type": "string",
+          "doc": "Feature names an optional feature of the installation (a key of GET /api/features, such as one outside the licence or turned off): the tool is listed and runs only while the feature is available."
+        }
+      ]
+    },
+    {
+      "name": "Automation",
+      "key": "automation",
+      "doc": "Automation is the manifest's automation section.",
+      "fields": [
+        {
+          "key": "triggers",
+          "type": "[]AutomationStep"
+        },
+        {
+          "key": "conditions",
+          "type": "[]AutomationStep"
+        },
+        {
+          "key": "actions",
+          "type": "[]AutomationStep"
+        }
+      ]
+    },
+    {
+      "name": "AutomationStep",
+      "key": "automation.triggers, automation.conditions, automation.actions",
+      "doc": "AutomationStep is one trigger, condition or action.",
+      "fields": [
+        {
+          "key": "key",
+          "type": "string",
+          "doc": "Key is unique among the plugin's steps of its kind: lowercase letters, digits, _ and ."
+        },
+        {
+          "key": "title",
+          "type": "map[string]string"
+        },
+        {
+          "key": "description",
+          "type": "map[string]string"
+        },
+        {
+          "key": "scopes",
+          "type": "[]string",
+          "doc": "Scopes are the kinds of place it works in (\"space\"); empty: every one."
+        },
+        {
+          "key": "fields",
+          "type": "[]AutomationField",
+          "doc": "Fields are the settings form of a condition or an action."
+        },
+        {
+          "key": "outputs",
+          "type": "[]string",
+          "doc": "Outputs: what an action returns, or the payload fields a trigger carries (a payload with others is refused)."
+        },
+        {
+          "key": "causes",
+          "type": "[]string",
+          "doc": "Causes: what an action can set off (its own triggers, or events)."
+        },
+        {
+          "key": "limits",
+          "type": "*AutomationLimits"
+        }
+      ]
+    },
+    {
+      "name": "AutomationField",
+      "key": "automation.triggers.fields",
+      "doc": "AutomationField is one field of a step's settings form.",
+      "fields": [
+        {
+          "key": "key",
+          "type": "string"
+        },
+        {
+          "key": "label",
+          "type": "map[string]string"
+        },
+        {
+          "key": "help",
+          "type": "map[string]string"
+        },
+        {
+          "key": "type",
+          "type": "string"
+        },
+        {
+          "key": "required",
+          "type": "bool"
+        },
+        {
+          "key": "options",
+          "type": "[]AutomationOption"
+        },
+        {
+          "key": "default",
+          "type": "any"
+        }
+      ]
+    },
+    {
+      "name": "AutomationOption",
+      "key": "automation.triggers.fields.options",
+      "doc": "AutomationOption is one choice of a choice field.",
+      "fields": [
+        {
+          "key": "value",
+          "type": "string"
+        },
+        {
+          "key": "label",
+          "type": "map[string]string"
+        }
+      ]
+    },
+    {
+      "name": "AutomationLimits",
+      "key": "automation.triggers.limits",
+      "doc": "AutomationLimits are what a step asks for; zero keeps the default.",
+      "fields": [
+        {
+          "key": "timeoutMs",
+          "type": "int"
+        },
+        {
+          "key": "callsPerMinute",
+          "type": "int"
+        },
+        {
+          "key": "callsPerDay",
+          "type": "int"
+        },
+        {
+          "key": "triggersPerMinute",
+          "type": "int"
+        },
+        {
+          "key": "maxBytes",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "Resources",
+      "key": "resources",
+      "doc": "Resources limit the plugin on each server, Lambda-style. Zero fields take the installation's defaults; larger values are cut to its maximums.",
+      "fields": [
+        {
+          "key": "memoryMiB",
+          "type": "int",
+          "doc": "per instance"
+        },
+        {
+          "key": "timeoutMs",
+          "type": "int",
+          "doc": "per call"
+        },
+        {
+          "key": "concurrency",
+          "type": "int",
+          "doc": "calls at once per server"
+        },
+        {
+          "key": "callsPerSecond",
+          "type": "int",
+          "doc": "across the cluster (per server without Redis)"
+        }
+      ]
+    },
+    {
+      "name": "Storage",
+      "key": "storage",
+      "doc": "Storage is what the plugin keeps between calls.",
+      "fields": [
+        {
+          "key": "database",
+          "type": "*DatabaseSpec",
+          "doc": "needs db:own"
+        },
+        {
+          "key": "kv",
+          "type": "*KVSpec",
+          "doc": "needs kv:own"
+        }
+      ]
+    },
+    {
+      "name": "DatabaseSpec",
+      "key": "storage.database",
+      "doc": "DatabaseSpec is the plugin's own Postgres schema.",
+      "fields": [
+        {
+          "key": "migrations",
+          "type": "string",
+          "doc": "Migrations is the package directory holding NNN_name.up.sql files, run once per cluster as the plugin's role (default db/migrations)."
+        },
+        {
+          "key": "quotaMiB",
+          "type": "int"
+        },
+        {
+          "key": "statementTimeoutMs",
+          "type": "int"
+        },
+        {
+          "key": "maxConnections",
+          "type": "int",
+          "doc": "per server"
+        },
+        {
+          "key": "maxRows",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "KVSpec",
+      "key": "storage.kv",
+      "doc": "KVSpec is the plugin's own key space.",
+      "fields": [
+        {
+          "key": "maxKeys",
+          "type": "int"
+        },
+        {
+          "key": "maxValueKiB",
+          "type": "int"
+        },
+        {
+          "key": "maxTtl",
+          "type": "string",
+          "doc": "such as 7d, 12h, 30m"
+        }
+      ]
+    },
+    {
+      "name": "Network",
+      "key": "network",
+      "doc": "Network lists where the plugin may send HTTP requests: entries like https://api.osv.dev, https://*.github.com (any subdomain) or https://example.com:8443. Needs net:outbound.",
+      "fields": [
+        {
+          "key": "outbound",
+          "type": "[]string"
+        }
+      ]
+    },
+    {
+      "name": "Secret",
+      "key": "secrets",
+      "doc": "Secret is a credential for some of the outbound hosts.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "type": "string"
+        },
+        {
+          "key": "header",
+          "type": "string",
+          "doc": "such as Authorization"
+        },
+        {
+          "key": "format",
+          "type": "string",
+          "doc": "such as \"Bearer {value}\" (default \"{value}\")"
+        },
+        {
+          "key": "hosts",
+          "type": "[]string",
+          "doc": "entries of network.outbound"
+        },
+        {
+          "key": "required",
+          "type": "bool",
+          "doc": "Required secrets must be set before the plugin can be activated."
+        },
+        {
+          "key": "placeholder",
+          "type": "string",
+          "doc": "shown in the empty field"
+        },
+        {
+          "key": "helpUrl",
+          "type": "string",
+          "doc": "where to get the value (https)"
+        }
+      ]
+    },
+    {
+      "name": "Setting",
+      "key": "settings",
+      "doc": "Setting is one option on the plugin's page.",
+      "fields": [
+        {
+          "key": "key",
+          "type": "string",
+          "doc": "like a secret name: lowercase, digits and _"
+        },
+        {
+          "key": "title",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "type": "string"
+        },
+        {
+          "key": "type",
+          "type": "string"
+        },
+        {
+          "key": "default",
+          "type": "any"
+        },
+        {
+          "key": "options",
+          "type": "[]string",
+          "doc": "choice"
+        },
+        {
+          "key": "min",
+          "type": "*int64",
+          "doc": "integer"
+        },
+        {
+          "key": "max",
+          "type": "*int64",
+          "doc": "integer"
+        },
+        {
+          "key": "maxLength",
+          "type": "int",
+          "doc": "string (default 500, at most 2000)"
+        },
+        {
+          "key": "required",
+          "type": "bool",
+          "doc": "Required settings need a value saved by an administrator (the default only fills the form) before the plugin can be activated."
+        }
+      ]
+    },
+    {
+      "name": "Requires",
+      "key": "requires",
+      "doc": "Requires is the manifest's requires section.",
+      "fields": [
+        {
+          "key": "pluginApi",
+          "type": "int",
+          "doc": "PluginAPI is the lowest plugin API version (pkgfile.PluginAPI) the plugin needs; a server with an older one refuses the package."
+        }
+      ]
+    },
+    {
+      "name": "UI",
+      "key": "ui",
+      "doc": "UI is the manifest's ui section.",
+      "fields": [
+        {
+          "key": "slots",
+          "type": "[]UISlot"
+        }
+      ]
+    },
+    {
+      "name": "UISlot",
+      "key": "ui.slots",
+      "doc": "UISlot is one screen the plugin adds to the host.",
+      "fields": [
+        {
+          "key": "id",
+          "type": "string",
+          "doc": "unique in the plugin"
+        },
+        {
+          "key": "slot",
+          "type": "string",
+          "doc": "one of UISlots"
+        },
+        {
+          "key": "label",
+          "type": "map[string]string",
+          "doc": "Label by locale (en required); the host picks the viewer's language, falling back to en."
+        },
+        {
+          "key": "icon",
+          "type": "string",
+          "doc": "one of UIIcons"
+        },
+        {
+          "key": "entry",
+          "type": "string",
+          "doc": "Entry is the page the frame opens, a .html file under ui/."
+        },
+        {
+          "key": "permission",
+          "type": "string",
+          "doc": "Permission a viewer needs to see the slot (an RBAC permission key); empty: everyone signed in."
+        },
+        {
+          "key": "footer",
+          "type": "*bool",
+          "doc": "Footer shows the app footer under a nav.page (default true)."
+        },
+        {
+          "key": "page",
+          "type": "string",
+          "doc": "Page is the settings page a settings.section is drawn in: its path under /settings, such as applications or application/email (general for /settings itself)."
+        },
+        {
+          "key": "opens",
+          "type": "string",
+          "doc": "Opens is the id of the plugin's nav.page slot that a profile.menu item goes to instead of opening a dialog; such an item has no entry."
+        },
+        {
+          "key": "description",
+          "type": "map[string]string",
+          "doc": "Description by locale (en required when set): one line saying what the screen is, shown where a product lists screens to choose from."
+        },
+        {
+          "key": "edit",
+          "type": "string",
+          "doc": "Edit is a second page of a screen in a product's slot, an .html file under ui/, which the product opens in a dialog of its own."
+        },
+        {
+          "key": "settings",
+          "type": "*module.UISlotSettings",
+          "doc": "Settings is the settings schema of a screen in a product's slot: the product draws it with its own controls (module.UISlotSettings)."
+        },
+        {
+          "key": "data",
+          "type": "*module.UISlotData",
+          "doc": "Data are the data actions of a screen in a product's slot: what its frame may ask the plugin's backend to read or change, through the product (module.UISlotData)."
+        }
+      ]
+    }
+  ],
+  "guest": {
+    "doc": "Package guest is the Go SDK for embedded Depotex plugins. Build a plugin with:\n\nGOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm .\n\nand register handlers in main's init:\n\nfunc init() { guest.Handle(func(e guest.Event) guest.Result { ... }) // events guest.Tool(\"search\", func(c guest.ToolCall) guest.ToolResult { ... }) // MCP tools } func main() {}\n\nA tool call runs in a fresh instance: package variables start from their initial values on every call, so nothing one caller sees reaches the next. State that must last goes through host calls declared in the manifest: DBQuery, DBExec and DBTx (the plugin's own schema), KVGet, KVSet and the rest (its own keys), and Fetch (hosts on its outbound list). In tool calls, SearchArtifacts and the other artifact calls, and SearchDocs, GetDoc and DocSources, read Depotex for the person calling; write tools change it with QuarantineVersion and ReleaseVersion. Every call gets the plugin's settings (Event.Settings, ToolCall.Settings). A refused or failed call returns a *HostError.",
+    "funcs": [
+      {
+        "name": "Action",
+        "decl": "func Action(key string, fn func(StepCall) StepResult)",
+        "doc": "Action registers the handler of a manifest's automation action.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Allow",
+        "decl": "func Allow() Result",
+        "file": "guest.go"
+      },
+      {
+        "name": "Answer",
+        "decl": "func Answer(v any) ServiceResult",
+        "doc": "Answer is a service result carrying v.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Check",
+        "decl": "func Check(ok bool) StepResult",
+        "doc": "Check is a condition's result.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Condition",
+        "decl": "func Condition(key string, fn func(StepCall) StepResult)",
+        "doc": "Condition registers the handler of a manifest's automation condition.",
+        "file": "guest.go"
+      },
+      {
+        "name": "CreateAlert",
+        "decl": "func CreateAlert(a Alert) bool",
+        "doc": "CreateAlert asks the host to create an alert. Returns false if the host refused it (missing permission or invalid alert).",
+        "file": "guest.go"
+      },
+      {
+        "name": "Deny",
+        "decl": "func Deny(message string) Result",
+        "file": "guest.go"
+      },
+      {
+        "name": "Done",
+        "decl": "func Done(output map[string]any) StepResult",
+        "doc": "Done is an action's result.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Handle",
+        "decl": "func Handle(fn func(Event) Result)",
+        "doc": "Handle registers the plugin's event handler.",
+        "file": "guest.go"
+      },
+      {
+        "name": "JSON",
+        "decl": "func JSON(v any) ToolResult",
+        "doc": "JSON is a result with v as structured content and as JSON text.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Log",
+        "decl": "func Log(level, msg string)",
+        "doc": "Log writes to the host's log at the given level (debug, info, warn, error).",
+        "file": "guest.go"
+      },
+      {
+        "name": "Modify",
+        "decl": "func Modify(payload map[string]any) Result",
+        "file": "guest.go"
+      },
+      {
+        "name": "Retry",
+        "decl": "func Retry(err error) Result",
+        "file": "guest.go"
+      },
+      {
+        "name": "Serve",
+        "decl": "func Serve(name string, fn func(ServiceCall) ServiceResult)",
+        "doc": "Serve registers the handler of a provided service.",
+        "file": "guest.go"
+      },
+      {
+        "name": "ServiceError",
+        "decl": "func ServiceError(msg string) ServiceResult",
+        "doc": "ServiceError is a failed service call.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Settings.Bool",
+        "decl": "func (s Settings) Bool(key string, def bool) bool",
+        "doc": "Bool returns a boolean setting, or def.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Settings.Int",
+        "decl": "func (s Settings) Int(key string, def int64) int64",
+        "doc": "Int returns an integer setting, or def.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Settings.String",
+        "decl": "func (s Settings) String(key, def string) string",
+        "doc": "String returns a string setting, or def.",
+        "file": "guest.go"
+      },
+      {
+        "name": "StepError",
+        "decl": "func StepError(msg string, permanent bool) StepResult",
+        "doc": "StepError is a failed step; permanent when retrying won't help.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Text",
+        "decl": "func Text(s string) ToolResult",
+        "doc": "Text is a result with one text block.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Tool",
+        "decl": "func Tool(name string, fn func(ToolCall) ToolResult)",
+        "doc": "Tool registers the handler for a tool the manifest declares.",
+        "file": "guest.go"
+      },
+      {
+        "name": "ToolError",
+        "decl": "func ToolError(msg string) ToolResult",
+        "doc": "ToolError is a failure the AI application sees and can act on.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Advisory",
+        "decl": "func Advisory(id, cursor string, limit int) (json.RawMessage, error)",
+        "doc": "Advisory is one vulnerability advisory (CVE, GHSA, …) with everything it affects that the person may see: {\"advisory\": {...}, \"data\": [...], \"nextCursor\"}.",
+        "file": "host.go"
+      },
+      {
+        "name": "ArtifactAttachments",
+        "decl": "func ArtifactAttachments(versionID int64) (json.RawMessage, error)",
+        "doc": "ArtifactAttachments lists a version's SBOMs, signatures and attestations.",
+        "file": "host.go"
+      },
+      {
+        "name": "ArtifactDownloadLink",
+        "decl": "func ArtifactDownloadLink(versionID int64, path string) (*DownloadLink, error)",
+        "doc": "ArtifactDownloadLink makes a link to a version's file (path empty: its main file, with the others listed in Files when it has several). The link works for a few minutes, only for that file, and checks the person's access again when used.",
+        "file": "host.go"
+      },
+      {
+        "name": "ArtifactSBOM",
+        "decl": "func ArtifactSBOM(versionID int64, n int, q SBOMQuery) (json.RawMessage, error)",
+        "doc": "ArtifactSBOM is what SBOM attachment n of a version lists (n from ArtifactAttachments): {\"document\": {...}, \"components\": [...], \"nextCursor\"}.",
+        "file": "host.go"
+      },
+      {
+        "name": "ArtifactVersion",
+        "decl": "func ArtifactVersion(versionID int64) (json.RawMessage, error)",
+        "doc": "ArtifactVersion is one version: details, files, format metadata and dependencies. A HostError with code not_found when it doesn't exist or the person can't see it.",
+        "file": "host.go"
+      },
+      {
+        "name": "ArtifactVulnerabilities",
+        "decl": "func ArtifactVulnerabilities(versionID int64, n int) (json.RawMessage, error)",
+        "doc": "ArtifactVulnerabilities reports the known vulnerabilities of SBOM attachment n's components, worst first, with any assessments (VEX): {\"summary\": {...}, \"data\": [...], \"checked\", \"pending\", \"enabled\"}.",
+        "file": "host.go"
+      },
+      {
+        "name": "DBExec",
+        "decl": "func DBExec(sql string, params ...any) (int64, error)",
+        "doc": "DBExec runs one statement and returns the rows it changed.",
+        "file": "host.go"
+      },
+      {
+        "name": "DBQuery",
+        "decl": "func DBQuery(sql string, params ...any) (*Rows, error)",
+        "doc": "DBQuery runs one statement in the plugin's own schema and returns its rows. One statement per call; parameters are bound, never interpolated.",
+        "file": "host.go"
+      },
+      {
+        "name": "DBTx",
+        "decl": "func DBTx(statements ...Statement) ([]Rows, error)",
+        "doc": "DBTx runs statements in one transaction: all of them or none.",
+        "file": "host.go"
+      },
+      {
+        "name": "DocSources",
+        "decl": "func DocSources(space string) (json.RawMessage, error)",
+        "doc": "DocSources says what documentation is indexed where the person can look (space \"\" for every space).",
+        "file": "host.go"
+      },
+      {
+        "name": "Fetch",
+        "decl": "func Fetch(r Request) (*Response, error)",
+        "doc": "Fetch makes the request through the host. The host refuses URLs not on the outbound list and adds the credentials an administrator set for that host (plugin secrets), which the plugin never sees.",
+        "file": "host.go"
+      },
+      {
+        "name": "GetDoc",
+        "decl": "func GetDoc(ref DocRef) (json.RawMessage, error)",
+        "doc": "GetDoc reads a document (or from a passage or section on): {\"doc\": {…}, \"text\": \"...\", \"nextChunkId\": n, \"outline\": [...]}.",
+        "file": "host.go"
+      },
+      {
+        "name": "HostError.Error",
+        "decl": "func (e *HostError) Error() string",
+        "file": "host.go"
+      },
+      {
+        "name": "KVDelete",
+        "decl": "func KVDelete(key string) error",
+        "doc": "KVDelete removes a key.",
+        "file": "host.go"
+      },
+      {
+        "name": "KVGet",
+        "decl": "func KVGet(key string) (value []byte, found bool, err error)",
+        "doc": "KVGet reads a key. found is false when it doesn't exist or expired.",
+        "file": "host.go"
+      },
+      {
+        "name": "KVIncr",
+        "decl": "func KVIncr(key string, by int64, ttl time.Duration) (int64, error)",
+        "doc": "KVIncr adds by to an integer key and returns the new value. A missing key starts at 0 and expires after ttl.",
+        "file": "host.go"
+      },
+      {
+        "name": "KVList",
+        "decl": "func KVList(prefix string, limit int) ([]string, error)",
+        "doc": "KVList lists up to limit keys that start with prefix (order not defined).",
+        "file": "host.go"
+      },
+      {
+        "name": "KVSet",
+        "decl": "func KVSet(key string, value []byte, ttl time.Duration) error",
+        "doc": "KVSet writes a key that expires after ttl (at most the manifest's maxTtl).",
+        "file": "host.go"
+      },
+      {
+        "name": "ModuleCall",
+        "decl": "func ModuleCall(op string, args any) (json.RawMessage, error)",
+        "doc": "ModuleCall sends one of the product's own host calls, op \"\u003cmodule\u003e.\u003cname\u003e\" (the product documents its calls and their args), for the person calling the tool: reads need artifacts:read, writes artifacts:write and run only in write tools that are switched on. An op the product doesn't have is invalid.",
+        "file": "host.go"
+      },
+      {
+        "name": "PromoteVersion",
+        "decl": "func PromoteVersion(versionID int64, targetSpace, targetRepository string, move bool) (json.RawMessage, error)",
+        "doc": "PromoteVersion copies a version into another repository of its format for the person calling (like QuarantineVersion): targetSpace and targetRepository name it; move also takes the version out of its own repository (to its trash). The person needs to download the version and publish to the target.",
+        "file": "host.go"
+      },
+      {
+        "name": "QuarantineVersion",
+        "decl": "func QuarantineVersion(versionID int64, reason string) (json.RawMessage, error)",
+        "doc": "QuarantineVersion quarantines a version for the person calling (permission artifacts:write, in write tools only: readOnly: false, run only while write tools are switched on for the installation, the plugin and the AI application). The person needs the right to quarantine in the version's space. reason is required.",
+        "file": "host.go"
+      },
+      {
+        "name": "RaiseTrigger",
+        "decl": "func RaiseTrigger(trigger string, scope Scope, payload map[string]any) error",
+        "doc": "RaiseTrigger starts the automations waiting for one of the manifest's triggers in a place. Payload holds only the trigger's declared outputs (at most its maxBytes, 16 KB by default) and reaches the runs as payload.input. Raised from inside an action, it carries that run's chain, so an automation never runs again on what it caused. Over the trigger's triggersPerMinute in the place it fails with rate_limited.",
+        "file": "host.go"
+      },
+      {
+        "name": "ReleaseVersion",
+        "decl": "func ReleaseVersion(versionID int64, note string) (json.RawMessage, error)",
+        "doc": "ReleaseVersion releases a quarantined version for the person calling (like QuarantineVersion). note is optional.",
+        "file": "host.go"
+      },
+      {
+        "name": "SearchArtifacts",
+        "decl": "func SearchArtifacts(q ArtifactQuery) (json.RawMessage, error)",
+        "doc": "SearchArtifacts finds versions: {\"results\": [...], \"nextCursor\": \"...\"}.",
+        "file": "host.go"
+      },
+      {
+        "name": "SearchComponents",
+        "decl": "func SearchComponents(q ComponentQuery) (json.RawMessage, error)",
+        "doc": "SearchComponents finds components across every SBOM the person may see, each with the artifact and application versions holding it: {\"data\": [...], \"nextCursor\"}.",
+        "file": "host.go"
+      },
+      {
+        "name": "SearchDocs",
+        "decl": "func SearchDocs(q DocQuery) (json.RawMessage, error)",
+        "doc": "SearchDocs finds passages of documentation the person can read: {\"results\": [{chunkId, docId, versionId, title, heading, snippet, score, retrieval, …}], \"nextCursor\": \"...\"}.",
+        "file": "host.go"
+      }
+    ],
+    "types": [
+      {
+        "name": "Alert",
+        "decl": "type Alert struct {\n\tSeverity    string   `json:\"severity\"`\n\tTargetType  string   `json:\"targetType\"`\n\tTargetValue []string `json:\"targetValue,omitempty\"`\n\tTitle       string   `json:\"title\"`\n\tMessage     string   `json:\"message\"`\n\tCategory    string   `json:\"category,omitempty\"`\n}",
+        "doc": "Alert is an alert the plugin sends (needs the alerts:create permission).",
+        "file": "guest.go"
+      },
+      {
+        "name": "ArtifactQuery",
+        "decl": "type ArtifactQuery struct {\n\tQuery      string `json:\"query,omitempty\"`\n\tSpace      string `json:\"space,omitempty\"`\n\tRepository string `json:\"repository,omitempty\"` // needs Space\n\tFormat     string `json:\"format,omitempty\"`\n\tStatus     string `json:\"status,omitempty\"`     // ok, quarantined, blocked, broken, attention\n\tLatestOnly bool   `json:\"latestOnly,omitempty\"` // one result per package, its newest version\n\tLimit      int    `json:\"limit,omitempty\"`      // at most 50, default 20\n\tCursor     string `json:\"cursor,omitempty\"`     // the previous page's nextCursor\n}",
+        "doc": "ArtifactQuery is a search; empty fields don't filter.",
+        "file": "host.go"
+      },
+      {
+        "name": "Caller",
+        "decl": "type Caller struct {\n\tUserID int64    `json:\"userId\"`\n\tOrgID  *int64   `json:\"orgId,omitempty\"`\n\tClient string   `json:\"client\"` // the AI application's name\n\tScopes []string `json:\"scopes\"` // the plugin's scopes the person granted\n}",
+        "doc": "Caller is who the tool call is for.",
+        "file": "guest.go"
+      },
+      {
+        "name": "ComponentQuery",
+        "decl": "type ComponentQuery struct {\n\tText      string `json:\"query,omitempty\"`\n\tPURL      string `json:\"purl,omitempty\"`\n\tEcosystem string `json:\"ecosystem,omitempty\"`\n\tLimit     int    `json:\"limit,omitempty\"`\n\tCursor    string `json:\"cursor,omitempty\"`\n}",
+        "doc": "ComponentQuery is a cross-SBOM search: a name fragment or a package URL.",
+        "file": "host.go"
+      },
+      {
+        "name": "Content",
+        "decl": "type Content struct {\n\tType string `json:\"type\"` // \"text\"\n\tText string `json:\"text,omitempty\"`\n}",
+        "doc": "Content is one block of a tool result.",
+        "file": "guest.go"
+      },
+      {
+        "name": "DocQuery",
+        "decl": "type DocQuery struct {\n\tQuery      string `json:\"query\"`\n\tSpace      string `json:\"space,omitempty\"`\n\tRepository string `json:\"repository,omitempty\"` // needs Space\n\tPackage    string `json:\"package,omitempty\"`    // a package name\n\tVersion    string `json:\"version,omitempty\"`    // with Package\n\tVersionID  int64  `json:\"versionId,omitempty\"`  // one version's documents\n\tLimit      int    `json:\"limit,omitempty\"`      // at most 20, default 8\n\tCursor     string `json:\"cursor,omitempty\"`     // the previous page's nextCursor\n}",
+        "doc": "DocQuery is a documentation search (permission docs:search, in MCP tool calls only). Query is required: words, \"quoted phrases\", OR, -word.",
+        "file": "host.go"
+      },
+      {
+        "name": "DocRef",
+        "decl": "type DocRef struct {\n\tDocID   int64  `json:\"docId\"`\n\tChunkID int64  `json:\"chunkId,omitempty\"` // a passage from SearchDocs\n\tHeading string `json:\"heading,omitempty\"` // or a section heading\n}",
+        "doc": "DocRef names a document and where to start reading it.",
+        "file": "host.go"
+      },
+      {
+        "name": "DownloadLink",
+        "decl": "type DownloadLink struct {\n\tURL         string    `json:\"url\"`\n\tExpiresAt   time.Time `json:\"expiresAt\"`\n\tPath        string    `json:\"path\"`\n\tSize        int64     `json:\"size\"`\n\tSHA256      string    `json:\"sha256\"`\n\tContentType string    `json:\"contentType\"`\n\t// Files: asked without a path, a version with several files to choose\n\t// from (platform builds, a jar and its POM) lists them in path order,\n\t// the linked one among them (FilesTruncated: the list was cut, still\n\t// holding the linked one); ask again with a path for another.\n\tFiles          []VersionFile `json:\"files,omitempty\"`\n\tFilesTruncated bool          `json:\"filesTruncated,omitempty\"`\n}",
+        "doc": "DownloadLink is a short-lived link to one file, for the person calling.",
+        "file": "host.go"
+      },
+      {
+        "name": "Event",
+        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\tSettings   Settings       `json:\"settings\"`\n}",
+        "doc": "Event is what the host sends for each subscribed event.",
+        "file": "guest.go"
+      },
+      {
+        "name": "HostError",
+        "decl": "type HostError struct {\n\tCode    string `json:\"code\"`\n\tMessage string `json:\"message\"`\n}",
+        "doc": "HostError is a host call the host refused or that failed. Code is stable: permission_denied (the manifest doesn't ask for it, or it isn't approved), invalid, too_large, unavailable (Redis or the database can't be reached), rate_limited, quota_exceeded, kv_full, not_allowed (a host not on the manifest's outbound list), timeout, sql_error (the statement failed; Message starts with the SQLSTATE), not_found (artifacts and documents: missing or not visible to the person), failed.",
+        "file": "host.go"
+      },
+      {
+        "name": "Request",
+        "decl": "type Request struct {\n\tMethod  string            `json:\"method\"`\n\tURL     string            `json:\"url\"`\n\tHeaders map[string]string `json:\"headers,omitempty\"`\n\tBody    []byte            `json:\"body,omitempty\"`\n}",
+        "doc": "Request is an HTTP request to a URL on the manifest's outbound list.",
+        "file": "host.go"
+      },
+      {
+        "name": "Response",
+        "decl": "type Response struct {\n\tStatus    int               `json:\"status\"`\n\tHeaders   map[string]string `json:\"headers\"`\n\tBody      []byte            `json:\"body\"`\n\tTruncated bool              `json:\"truncated,omitempty\"`\n}",
+        "doc": "Response is the answer; Truncated is set when the body was cut at the host's size limit.",
+        "file": "host.go"
+      },
+      {
+        "name": "Result",
+        "decl": "type Result struct {\n\tAction  string         `json:\"action,omitempty\"` // allow, deny, modify\n\tMessage string         `json:\"message,omitempty\"`\n\tPayload map[string]any `json:\"payload,omitempty\"`\n\tError   string         `json:\"error,omitempty\"`\n}",
+        "doc": "Result is the plugin's answer. Before: Allow, Deny(message) or Modify(payload) (only the event's mutable fields are kept). After: nil error or Retry(err).",
+        "file": "guest.go"
+      },
+      {
+        "name": "Rows",
+        "decl": "type Rows struct {\n\tColumns      []string `json:\"columns\"`\n\tRows         [][]any  `json:\"rows\"`\n\tRowsAffected int64    `json:\"rowsAffected\"`\n\tTruncated    bool     `json:\"truncated,omitempty\"`\n}",
+        "doc": "Rows is a query's result. Values are JSON: numbers and booleans as such, json and jsonb columns as their JSON, NULL as nil, everything else as Postgres's text form (timestamps, UUIDs, numeric). Truncated is set when the result was cut at the manifest's maxRows or the call size limit.",
+        "file": "host.go"
+      },
+      {
+        "name": "SBOMQuery",
+        "decl": "type SBOMQuery struct {\n\tText   string `json:\"query,omitempty\"`  // a name or purl fragment; empty lists all\n\tLimit  int    `json:\"limit,omitempty\"`  // at most 100, default 50\n\tCursor string `json:\"cursor,omitempty\"` // the previous page's nextCursor\n}",
+        "doc": "SBOMQuery pages one SBOM's components.",
+        "file": "host.go"
+      },
+      {
+        "name": "Scope",
+        "decl": "type Scope struct {\n\tType string `json:\"type\"`\n\tID   int64  `json:\"id\"`\n}",
+        "doc": "Scope is a place an automation belongs to, as the step calls name it (StepCall.Scope): Type is the product's full name (\"wiki.space\").",
+        "file": "host.go"
+      },
+      {
+        "name": "ServiceCall",
+        "decl": "type ServiceCall struct {\n\tService  string          `json:\"service\"`\n\tInput    json.RawMessage `json:\"input\"`\n\tSettings Settings        `json:\"settings\"`\n}",
+        "doc": "ServiceCall is a call to a module service the manifest provides (its provides list, permission services:provide), such as \"sbom.scan\": the module decides what Input carries and what the answer means.",
+        "file": "guest.go"
+      },
+      {
+        "name": "ServiceResult",
+        "decl": "type ServiceResult struct {\n\tOutput any    `json:\"output,omitempty\"`\n\tError  string `json:\"error,omitempty\"`\n}",
+        "doc": "ServiceResult is the answer: Output (any JSON value), or Error.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Settings",
+        "decl": "type Settings map[string]any",
+        "doc": "Settings are the values of the manifest's settings, as an administrator set them on the plugin's page (else their defaults). JSON numbers arrive as float64; use Int.",
+        "file": "guest.go"
+      },
+      {
+        "name": "Statement",
+        "decl": "type Statement struct {\n\tSQL    string `json:\"sql\"`\n\tParams []any  `json:\"params,omitempty\"`\n}",
+        "doc": "Statement is one SQL statement with its $1, $2… parameters.",
+        "file": "host.go"
+      },
+      {
+        "name": "StepCall",
+        "decl": "type StepCall struct {\n\tStepKind   string         `json:\"stepKind\"` // condition or action\n\tStep       string         `json:\"step\"`\n\tInput      map[string]any `json:\"input\"`\n\tScope      Scope          `json:\"scope\"`\n\tAutomation int64          `json:\"automation\"`\n\tRun        int64          `json:\"run\"`\n\tCallID     string         `json:\"callId\"`\n\tOwner      int64          `json:\"owner\"`\n\tSettings   Settings       `json:\"settings\"`\n}",
+        "doc": "StepCall is a call of one of the manifest's automation conditions or actions: Input are its settings with smart values filled in, checked against the declared fields. The step acts for Owner, the automation's owner, only through host calls; CallID is the same on every retry of the same step in the same run, for deduplication.",
+        "file": "guest.go"
+      },
+      {
+        "name": "StepResult",
+        "decl": "type StepResult struct {\n\tOutput    map[string]any `json:\"output,omitempty\"`\n\tResult    *bool          `json:\"result,omitempty\"`\n\tError     string         `json:\"error,omitempty\"`\n\tPermanent bool           `json:\"permanent,omitempty\"`\n}",
+        "doc": "StepResult is a step's answer: an action's Output (only declared outputs reach later steps), a condition's Result, or Error. Permanent marks an error retrying won't fix; others are retried with the run.",
+        "file": "guest.go"
+      },
+      {
+        "name": "ToolCall",
+        "decl": "type ToolCall struct {\n\tTool      string          `json:\"tool\"`\n\tArguments json.RawMessage `json:\"arguments\"` // a JSON object matching the tool's inputSchema\n\tCaller    Caller          `json:\"caller\"`\n\tRequestID string          `json:\"requestId,omitempty\"`\n\tSettings  Settings        `json:\"settings\"`\n}",
+        "doc": "ToolCall is an MCP tool call: an AI application calls one of the tools the manifest declares, for the person who signed in to it.",
+        "file": "guest.go"
+      },
+      {
+        "name": "ToolResult",
+        "decl": "type ToolResult struct {\n\tContent           []Content `json:\"content,omitempty\"`\n\tStructuredContent any       `json:\"structuredContent,omitempty\"`\n\tIsError           bool      `json:\"isError,omitempty\"`\n\tError             string    `json:\"error,omitempty\"`\n}",
+        "doc": "ToolResult is a tool's answer. IsError reports a failure the AI application should see (bad arguments, nothing found); Error reports a plugin failure, which the host logs and counts against the plugin.",
+        "file": "guest.go"
+      },
+      {
+        "name": "VersionFile",
+        "decl": "type VersionFile struct {\n\tPath        string `json:\"path\"`\n\tSize        int64  `json:\"size\"`\n\tSHA256      string `json:\"sha256\"`\n\tContentType string `json:\"contentType\"`\n}",
+        "doc": "VersionFile is one file of a version a link can be made for.",
+        "file": "host.go"
+      }
+    ]
+  },
+  "hostMethods": [
+    {
+      "name": "ui.notify",
+      "params": "{ message: string; level: NotifyLevel }",
+      "result": "null",
+      "where": "every frame"
+    },
+    {
+      "name": "ui.copy",
+      "params": "{ text: string }",
+      "result": "null",
+      "doc": "Copies text to the clipboard (1 to 10000 characters), right after the person clicks.",
+      "where": "every frame"
+    },
+    {
+      "name": "ui.download",
+      "params": "{ path: string; filename?: string }",
+      "result": "null",
+      "doc": "Saves a .zip file of the plugin's own ui/ folder (`path`, such as `files/tool.zip`), right after the person clicks: a sandboxed frame can't download, so the host does. `filename` names the saved file (default: the path's last part). Rejected `not_found` when the package has no such file.",
+      "where": "every frame"
+    },
+    {
+      "name": "ui.openLink",
+      "params": "{ url: string }",
+      "result": "null",
+      "doc": "Opens a web address (http or https, at most 2,000 characters) in a new tab, right after the person clicks: a sandboxed frame can't open anything, so the host does, without handing the new page a way back (noopener, no referrer). At most one a second. Rejected `invalid_url` for any other address, `needs_user_action` without a click and `too_fast` when asked too often.",
+      "where": "every frame"
+    },
+    {
+      "name": "nav.setPath",
+      "params": "",
+      "result": "",
+      "where": "nav.page"
+    },
+    {
+      "name": "api.request",
+      "params": "",
+      "result": "",
+      "where": "api:explore"
+    },
+    {
+      "name": "endpoint.info",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "endpoint.apps.list",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "endpoint.apps.create",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "endpoint.apps.register",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "endpoint.apps.link",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "endpoint.usage",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "plugin.writes.get",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "plugin.writes.set",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "plugin.writes.setAllowed",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "plugin.tools.list",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "plugin.tools.set",
+      "params": "",
+      "result": "",
+      "where": "mcp:serve"
+    },
+    {
+      "name": "macro.update",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (edit mode)"
+    },
+    {
+      "name": "macro.params",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (edit mode)"
+    },
+    {
+      "name": "macro.edit.open",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (edit mode)"
+    },
+    {
+      "name": "macro.dialog.set",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (edit dialog)"
+    },
+    {
+      "name": "macro.replace",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (edit dialog)"
+    },
+    {
+      "name": "macro.data.call",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (a screen with data or a file field)"
+    },
+    {
+      "name": "macro.data.wait",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (a screen with data or a file field)"
+    },
+    {
+      "name": "macro.file.info",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (a screen with data or a file field)"
+    },
+    {
+      "name": "macro.file.read",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (a screen with data or a file field)"
+    },
+    {
+      "name": "macro.file.pick",
+      "params": "",
+      "result": "",
+      "where": "wiki content.macro (a screen with data or a file field)"
+    }
+  ],
+  "slots": [
+    {
+      "name": "dashboard.widget",
+      "product": "platform",
+      "doc": "a widget on the dashboard"
+    },
+    {
+      "name": "nav.page",
+      "product": "platform",
+      "doc": "SlotNavPage is the plugin's own full page at /plugins/{name}: a sub-item of the left nav's Plugins entry, framed beside the left nav and under the top nav."
+    },
+    {
+      "name": "plugin.details",
+      "product": "platform",
+      "doc": "a card on the plugin's own details page"
+    },
+    {
+      "name": "profile.menu",
+      "product": "platform",
+      "doc": "an item in the avatar menu that opens a dialog, or the plugin's page (Opens)"
+    },
+    {
+      "name": "profile.settings",
+      "product": "platform",
+      "doc": "a section of the profile settings dialog"
+    },
+    {
+      "name": "settings.page",
+      "product": "platform",
+      "doc": "its own entry under Settings"
+    },
+    {
+      "name": "settings.section",
+      "product": "platform",
+      "doc": "a card in an existing settings page (Page)"
+    },
+    {
+      "name": "setup.step",
+      "product": "platform",
+      "doc": "a page of the plugin's setup wizard, once it is active"
+    },
+    {
+      "name": "blog.sidebar",
+      "product": "wiki",
+      "doc": "A panel beside a space's blog posts, under the drafts and the months. The frame gets the space's key and the month shown, if any (context: space, month as YYYY-MM or empty); it is drawn for every reader of the blog, guests included."
+    },
+    {
+      "name": "content.macro",
+      "product": "wiki",
+      "doc": "A block in wiki pages, inserted from the editor's \"/\" and Insert menus. The frame gets the block's parameters (context: mode \"view\" or \"edit\", params) and, in the editor, may change them and the block's text for readers without the frame (host method macro.update). A screen may declare settings: the wiki draws them beside the page and keeps the block's parameters within them, in the editor and when the page is published. It may also name an edit page, which the wiki opens in a dialog of its own (context: mode \"dialog\", params; host methods macro.dialog.set and macro.replace; the block's frame opens it with macro.edit.open). A screen may declare data actions: while people read or edit the page, its frame asks the plugin to read or change the block's own data as the viewer (macro.data.call, through wiki_pages.macro_action) and waits for other readers' changes (macro.data.wait). File fields name files of the page, which the frame reads through macro.file.info and macro.file.read (and, in the editor, picks with macro.file.pick)."
+    }
+  ],
+  "services": [
+    {
+      "name": "sbom.scan",
+      "product": "depotex",
+      "doc": "Receives the package URLs of every component SBOMs list (ecosystem, name and version; nothing about repositories, people or files), a few hundred at a time, and answers the vulnerabilities affecting them."
+    },
+    {
+      "name": "wiki_imports.macro",
+      "product": "wiki",
+      "doc": "When a space is imported from another wiki, a plugin gets each macro the import doesn't convert itself (its name, parameters and body as the other wiki stored them, and for a Cloud app's macro its extension key and the app's own settings; nothing about the page, the space or the person importing) and answers with one of its own content.macro slots and parameters to draw it with, or plain text, or an image of one of the same page's imported files, or a Mermaid diagram, or nothing when the macro isn't its own."
+    },
+    {
+      "name": "wiki_pages.macro_action",
+      "product": "wiki",
+      "doc": "While people read or edit a page, a block may ask its plugin to read or change the block's own data. The plugin gets the block's id, the page's id, the block's parameters, the action with its input, and the id of the person (and whether they can edit the page, and whether they may see the space's people: when not, the answer must not name or identify anyone, no user ids, counts only)."
+    },
+    {
+      "name": "wiki_pages.macro_render",
+      "product": "wiki",
+      "doc": "When a page is published, a plugin gets each of its own blocks on the page (its content.macro slot and the block's parameters, nothing else) and answers with plain text search should find for it. The parameters are whatever a page's writers stored: answer empty text, not an error, for ones the plugin can't read."
+    }
+  ],
+  "moduleHostCalls": [
+    {
+      "name": "vibe.search",
+      "product": "depotex"
+    },
+    {
+      "name": "vibe.checkins",
+      "product": "depotex"
+    },
+    {
+      "name": "vibe.pull",
+      "product": "depotex"
+    },
+    {
+      "name": "vibe.files",
+      "product": "depotex"
+    },
+    {
+      "name": "vibe.file",
+      "product": "depotex"
+    },
+    {
+      "name": "vibe.diff",
+      "product": "depotex"
+    },
+    {
+      "name": "vibe.push_begin",
+      "product": "depotex",
+      "write": true
+    },
+    {
+      "name": "vibe.push_commit",
+      "product": "depotex",
+      "write": true
+    }
+  ],
+  "hostCallOps": [
+    "artifacts.advisory",
+    "artifacts.attachments",
+    "artifacts.components",
+    "artifacts.download_link",
+    "artifacts.promote",
+    "artifacts.quarantine",
+    "artifacts.release",
+    "artifacts.sbom",
+    "artifacts.search",
+    "artifacts.version",
+    "artifacts.vulnerabilities",
+    "automation.trigger",
+    "db.query",
+    "db.tx",
+    "docs.get",
+    "docs.search",
+    "docs.sources",
+    "http.fetch",
+    "kv.delete",
+    "kv.get",
+    "kv.incr",
+    "kv.list",
+    "kv.set"
+  ],
+  "hostCallErrorCodes": [
+    "failed",
+    "invalid",
+    "kv_full",
+    "not_allowed",
+    "not_found",
+    "permission_denied",
+    "quota_exceeded",
+    "rate_limited",
+    "sql_error",
+    "timeout",
+    "too_large",
+    "unavailable"
+  ],
+  "limits": [
+    {
+      "env": "PLUGIN_BREAKER_COOLDOWN",
+      "doc": "A plugin whose calls fail BreakerFailures times in a row (PLUGIN_BREAKER_FAILURES, 5) is not called on this node for BreakerCooldown (PLUGIN_BREAKER_COOLDOWN, 60s)."
+    },
+    {
+      "env": "PLUGIN_BREAKER_FAILURES",
+      "doc": "A plugin whose calls fail BreakerFailures times in a row (PLUGIN_BREAKER_FAILURES, 5) is not called on this node for BreakerCooldown (PLUGIN_BREAKER_COOLDOWN, 60s)."
+    },
+    {
+      "env": "PLUGIN_CACHE_TTL",
+      "doc": "PLUGIN_CACHE_TTL, 10s"
+    },
+    {
+      "env": "PLUGIN_CALLER_SHARE_PCT",
+      "doc": "CallerShare is the percentage of a plugin's calls per second one caller may use (PLUGIN_CALLER_SHARE_PCT, 50), until an admin saves another in Settings → Security → Rate limits or on the plugin."
+    },
+    {
+      "env": "PLUGIN_DATABASE_URL",
+      "doc": "Plugin databases (db:own). DatabaseURL (PLUGIN_DATABASE_URL) puts plugin schemas on another Postgres; empty: Depotex's own database. The rest cap what a manifest may ask for and are the defaults."
+    },
+    {
+      "env": "PLUGIN_DATA_CHECK_INTERVAL",
+      "doc": "PLUGIN_DATA_CHECK_INTERVAL, 5m: measure usage, finish deletions"
+    },
+    {
+      "env": "PLUGIN_DB_MAX_CONNECTIONS",
+      "doc": "PLUGIN_DB_MAX_CONNECTIONS, 4 per plugin per server"
+    },
+    {
+      "env": "PLUGIN_DB_MAX_QUOTA",
+      "doc": "PLUGIN_DB_MAX_QUOTA, 1 GiB"
+    },
+    {
+      "env": "PLUGIN_DB_MAX_ROWS",
+      "doc": "PLUGIN_DB_MAX_ROWS, 1000"
+    },
+    {
+      "env": "PLUGIN_DB_STATEMENT_TIMEOUT",
+      "doc": "PLUGIN_DB_STATEMENT_TIMEOUT, 5s"
+    },
+    {
+      "env": "PLUGIN_DOWNLOAD_LINK_TTL",
+      "doc": "DownloadLinkTTL is how long a download link an MCP tool makes works (PLUGIN_DOWNLOAD_LINK_TTL, 5m)."
+    },
+    {
+      "env": "PLUGIN_EGRESS",
+      "doc": "Outbound HTTP (net:outbound). EgressDisabled (PLUGIN_EGRESS=false) blocks every plugin request; EgressProxy (PLUGIN_EGRESS_PROXY) sends them through an HTTP proxy."
+    },
+    {
+      "env": "PLUGIN_EGRESS_PROXY",
+      "doc": "Outbound HTTP (net:outbound). EgressDisabled (PLUGIN_EGRESS=false) blocks every plugin request; EgressProxy (PLUGIN_EGRESS_PROXY) sends them through an HTTP proxy."
+    },
+    {
+      "env": "PLUGIN_EXEC_TIMEOUT",
+      "doc": "PLUGIN_EXEC_TIMEOUT, 30s per after-event call"
+    },
+    {
+      "env": "PLUGIN_HTTP_ALLOW_HTTP",
+      "doc": "PLUGIN_HTTP_ALLOW_HTTP, false"
+    },
+    {
+      "env": "PLUGIN_HTTP_ALLOW_PRIVATE",
+      "doc": "PLUGIN_HTTP_ALLOW_PRIVATE, false"
+    },
+    {
+      "env": "PLUGIN_HTTP_MAX_RESPONSE",
+      "doc": "PLUGIN_HTTP_MAX_RESPONSE, 2 MiB"
+    },
+    {
+      "env": "PLUGIN_HTTP_TIMEOUT",
+      "doc": "PLUGIN_HTTP_TIMEOUT, 10s"
+    },
+    {
+      "env": "PLUGIN_INSTANCES",
+      "doc": "PLUGIN_INSTANCES, 2 per plugin per node"
+    },
+    {
+      "env": "PLUGIN_KV_MAX_KEYS",
+      "doc": "Key-value stores (kv:own). PLUGIN_KV_MAX_KEYS, 100000"
+    },
+    {
+      "env": "PLUGIN_KV_MAX_TTL",
+      "doc": "PLUGIN_KV_MAX_TTL, 7 days"
+    },
+    {
+      "env": "PLUGIN_KV_MAX_VALUE",
+      "doc": "PLUGIN_KV_MAX_VALUE, 256 KiB"
+    },
+    {
+      "env": "PLUGIN_MAX_CALLS_PER_SECOND",
+      "doc": "MaxCallsPerSecond caps a plugin's resources.callsPerSecond and is its default (PLUGIN_MAX_CALLS_PER_SECOND, 100)."
+    },
+    {
+      "env": "PLUGIN_MAX_CONCURRENT",
+      "doc": "MaxConcurrent is how many plugin calls run at once on this node, all plugins together (PLUGIN_MAX_CONCURRENT): half the CPUs, at least 2."
+    },
+    {
+      "env": "PLUGIN_MAX_HOST_CALLS",
+      "doc": "MaxHostCalls caps the host calls (database, key-value, HTTP) one plugin call makes (PLUGIN_MAX_HOST_CALLS, 1000)."
+    },
+    {
+      "env": "PLUGIN_MAX_MEMORY",
+      "doc": "PLUGIN_MAX_MEMORY (bytes), 64 MiB"
+    },
+    {
+      "env": "PLUGIN_MAX_PACKAGE_SIZE",
+      "doc": "PLUGIN_MAX_PACKAGE_SIZE (bytes), 20 MiB"
+    },
+    {
+      "env": "PLUGIN_SIGNING_REQUIRED",
+      "doc": "PLUGIN_SIGNING_REQUIRED, true"
+    },
+    {
+      "env": "PLUGIN_TOOL_CONCURRENCY",
+      "doc": "ToolConcurrency is how many MCP tool calls run at once on this node (PLUGIN_TOOL_CONCURRENCY): half of MaxConcurrent, at least 1, so tool calls never take every slot from event hooks."
+    },
+    {
+      "env": "PLUGIN_TOOL_TIMEOUT",
+      "doc": "PLUGIN_TOOL_TIMEOUT, 10s per tool call"
+    },
+    {
+      "env": "PLUGIN_TRUST_STORE_PATH",
+      "doc": "PLUGIN_TRUST_STORE_PATH, keys shipped with the product"
+    }
+  ]
+}

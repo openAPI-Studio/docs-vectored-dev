@@ -271,6 +271,26 @@
       nextSteps: [{ label: 'Wiki documentation', href: 'https://docs.vectored.dev/wiki/' }],
     },
 
+    developers: {
+      id: 'developers',
+      name: 'Plugin developers',
+      platform: 'self-hosted',
+      tagline: 'Build plugins for Depotex and the Wiki: events, screens, blocks, automation steps and AI tools.',
+      badge: 'COMING SOON',
+      docs: 'https://docs.vectored.dev/developers/',
+      marketplace: null,
+      icon: 'developers/assets/icon.svg',
+      accent: '#8B5CF6',
+      initial: 'P',
+      ratingLabel: 'How interested are you in building plugins?',
+      areas: ['Go SDK', 'Plugin screens (UI SDK)', 'Depotex plugins', 'Wiki blocks', 'Automation steps', 'AI tools', 'Packaging & signing', 'Something else'],
+      questions: [
+        { id: 'earlyAccess', label: 'Want early access?', type: 'radio', options: ['Yes, I want early access', 'No, just leaving feedback'] },
+        { id: 'plugin', label: 'What would you like to build?', type: 'text', placeholder: 'e.g. a scanner, a wiki block, a ticket step' },
+      ],
+      nextSteps: [{ label: 'Plugin developer docs', href: 'https://docs.vectored.dev/developers/' }],
+    },
+
     frontdoor: {
       id: 'frontdoor',
       name: 'Front Door',
