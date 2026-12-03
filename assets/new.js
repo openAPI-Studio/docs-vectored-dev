@@ -745,6 +745,9 @@ window.VC_NEW = {
   "wiki/admin/upgrades.html": {
    "new-blocks-during-an-upgrade": "2026-11-21"
   },
+  "wiki/docs/analytics.html": {
+   "tidy-a-space": "2026-12-03"
+  },
   "wiki/docs/ask-kee.html": {
    "ask-about-images": "2026-11-24",
    "ask-with-an-agent": "2026-11-24",
@@ -806,6 +809,9 @@ window.VC_NEW = {
   "wiki/docs/labels-and-feedback.html": {
    "manage-labels-in-settings": "2026-12-02"
   },
+  "wiki/docs/macros.html": {
+   "write-an-html-block-with-kee": "2026-12-03"
+  },
   "wiki/docs/mobile.html": {
    "galleries-and-task-reports": "2026-11-21"
   },
@@ -831,6 +837,7 @@ window.VC_NEW = {
   },
   "wiki/docs/spaces.html": {
    "archive-or-delete": "2026-12-02",
+   "check-why-someone-can-see-a-page": "2026-12-03",
    "details": "2026-12-02",
    "find-a-setting": "2026-12-02",
    "look-feel": "2026-12-02",
