@@ -344,6 +344,23 @@ USER_A = [
             ], howto="see-who-can-open-a-space", task="See who can open or edit a space: its visibility, its members and their roles"),
             P("You can also ask Kee **Who has access to this space?**: it answers with the visibility, the members by role and how many people each group holds, as far as you may see them."),
 
+            H("Check why someone can see a page"),
+            P("**Check access** on the **Members** tab answers why a person can or can't read, comment on or edit the space, or one page of it. The answer is the Wiki's own check, run as that person, with the steps it comes from: the space's visibility, their role and whether it is theirs directly or through a group (the highest one marked), a role that covers every space, an archived or mirror space, each page lock above the page, blog authorship and whether the page is a draft."),
+            SHOT("spaces-members-check-access.png", "Check access: a viewer through the Support group can't read a page under a view lock"),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Select **Members** under **People & access** in the settings list.", "space-tabs.members"),
+                ("Under **Check access**, pick the **Person**, and paste a page's link or id under **Page** to ask about a page rather than the whole space.", "space-members.check-access"),
+                ("Select **Check**.", "space-members.check"),
+                ("Read the answer: whether they can read, comment and edit, and the steps that decide it.", "space-members.check-result"),
+            ], howto="check-why-someone-can-see", task="Check why a person can or can't see or edit a space or a page"),
+            UL([
+                "Anyone can check their own access. Asking about someone else is for the space's admins, who can pick anyone with a role in the space; it is recorded in the audit log.",
+                "A page you can't see yourself can't be checked, whoever you ask about. A lock on a page you can't see is shown without its page's name.",
+                "Someone in another organization, or without a role here, can't be looked up: the answer is the same as for someone who doesn't exist.",
+                "You can also ask Kee **Why can't Robin see this page?** on the page, or about the space.",
+            ]),
+
             H("Creating a space"),
             P("**Create → Space** in the header, or **New space** on the space list, opens the form. By default only super admins may create spaces. Creating a space gives nobody a role in it: add members, and an admin, right after."),
             SHOT("spaces-new.png", "New space: name, key, description and visibility"),
@@ -1291,6 +1308,21 @@ USER_A = [
                 "Saving a block raises the `html_block.create` event and changing the setting `html_block_settings.update`, so a [policy](policies.html) can, for example, refuse HTML that loads scripts. See [Events](events.html).",
             ]),
             WARN("The sandbox protects the Wiki and its readers, but a block's JavaScript can still send anything it shows or a reader types to the sites you list. Only list sites you trust."),
+
+            H("Write an HTML block with Kee"),
+            P("While Kee is on in the editor, the HTML block dialog has a **Write with Kee** box: say what the block should show or do, and Kee writes the code into the box below. Once there is code, the box becomes **Change with Kee**: say what to change, and Kee rewrites the code you have. Nothing is saved until you press **Run preview** and **Save block** yourself, as for code you wrote."),
+            SHOT("macros-html-kee.png", "The HTML block dialog with Write with Kee: the code it wrote, ready to preview"),
+            STEPS([
+                "Open the dialog|Type `/html` in the editor, or select the pencil on an HTML block.",
+                ("Ask Kee|Under **Write with Kee**, say what the block should do, such as a countdown to the launch date, and select **Write code**.", "page-edit.html-kee"),
+                "Check it|Read the code, then **Run preview** to see it as readers will.",
+                "Save|Select **Save block**.",
+            ], howto="write-an-html-block-with-kee", task="Write or change an HTML block's code with Kee"),
+            UL([
+                "Kee sees only what you type and the code in the box: not the page, other pages or the space.",
+                "If the code calls a site that isn't allowed, a warning names it: the block can't reach it until an administrator adds it to the allowed sites.",
+                "Only people who may add HTML blocks get the dialog. Kee can't add or change a block by itself, from Ask Kee or from any app.",
+            ]),
 
             H("Plugin blocks"),
             P("[Plugins](plugins.html) can add their own blocks, such as a poll, a chart or a progress bar. While such a plugin is active, its blocks are listed in the **Insert** menu and the \"/\" menu, grouped under the plugin, each with a line on what it is for. The Wiki comes with one such plugin, the [Macro toolkit](macro-toolkit.html), with twelve blocks."),

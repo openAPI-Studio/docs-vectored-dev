@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-337 screenshots. Save each one into `wiki/assets/` using the
+339 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -57,6 +57,8 @@ realistic but fictional names and figures rather than real people's data.
       Spaces: starred spaces as cards, category chips, and each space's icon, labels and role
 - [ ] `spaces-members.png`
       Members: each member's kind and role, with the role comparison open
+- [ ] `spaces-members-check-access.png`
+      Check access: a viewer through the Support group can't read a page under a view lock
 - [ ] `spaces-new.png`
       New space: name, key, description and visibility
 - [ ] `spaces-icon.png`
@@ -192,6 +194,8 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Security → HTML blocks and allowed sites: on, space admins add them, sites ticked per use
 - [ ] `macros-html-dialog.png`
       Adding an HTML block: the preview runs, and a call to a site that isn't allowed is listed as blocked
+- [ ] `macros-html-kee.png`
+      The HTML block dialog with Write with Kee: the code it wrote, ready to preview
 - [ ] `macros-plugin-block.png`
       A plugin block on a page: a progress bar from a sample plugin
 - [ ] `editor-block-settings.png`

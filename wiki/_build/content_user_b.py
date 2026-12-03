@@ -1281,7 +1281,7 @@ USER_B = [
         label="Analytics", title="Analytics", icon="activity",
         desc="How pages and spaces are read, who publishes, and which pages need looking after (Pro)",
         keywords=["analytics", "views", "readers", "statistics", "stats", "reading time", "popular pages", "content health",
-                  "stale", "broken links", "search misses", "csv", "export", "pro"],
+                  "stale", "broken links", "search misses", "csv", "export", "pro", "clean up", "cleanup", "tidy", "tidy up", "archive pages", "old pages", "out of date"],
         blocks=[
             NOTE("Analytics needs a Pro or Enterprise licence. Without one, the Analytics entries don't show and no views are recorded. See [Licensing](licensing.html)."),
             H("Overview"),
@@ -1331,6 +1331,17 @@ USER_B = [
                 ["**Questions and answers**", "Questions asked in the period, answered and with an accepted answer, and all still open (in Analytics in the left menu)"],
             ]),
             SHOT("analytics-health.png", "Content health: stale pages, drafts left open, broken links and searches with no results"),
+
+            H("Tidy a space"),
+            P("Content health is where tidying a space starts. Archive pages that are no longer needed: an archived page leaves readers' view and the page tree's published pages, but stays in the space, and its editors can set it back to **Published** at any time. Nothing is deleted."),
+            STEPS([
+                ("Open the space and choose **Space settings** in its left menu.", "space-rail.settings"),
+                ("Open the **Analytics** tab.", "space-tabs.analytics"),
+                ("Under **Content health**, look through **Not updated in 180 days**, **Drafts left open** and **Broken links**, and open a page that needs looking after.", "space-analytics.health"),
+                ("To put a page away, open it in the editor and set **Status** to **Archived** in the page details. Archive the pages under a published page first.", "page-edit.status"),
+                ("To have Kee look for pages that seem out of date every week, open **Kee › Scheduled help** in the space's settings and tick **Look for pages that are out of date**.", "space-help.stale-pages"),
+            ], howto="tidy-a-space", task="Tidy a space: find stale pages, old drafts and broken links, and archive what is no longer needed"),
+            P("Or ask Kee **Help me clean up this space**. It reads the space's content health, says what needs looking after and can propose archiving the clearly stale pages, up to 25 at a time, for you to apply. Kee never deletes pages, and it fixes neither old drafts nor broken links: those need a person."),
 
             H("Export"),
             P("**Export CSV** downloads the most viewed published pages of the period (up to 10,000): space, page, title, views, views by readers not signed in, readers and average reading time, for the spaces in view."),
