@@ -39,26 +39,28 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">This builds a <strong class="text-text">Progress bar</strong> block: writers insert it from the editor's <strong class="text-text">/</strong> menu, set a label and a percentage, and readers see the bar. Search finds it by its label. The complete plugin is <span class="font-mono text-sm break-words">progress-bar</span> in the <a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">examples</a>; it is the Wiki's own sample plugin, built with the public SDK.</p>
+      <p class="text-muted mb-4">This builds a <strong class="text-text">Progress bar</strong> block: writers insert it from the editor's <strong class="text-text">/</strong> or <strong class="text-text">Insert</strong> menu, set a label, a percentage and a colour in the block's settings, and readers see the bar. Search finds it by its label. The complete plugin is <span class="font-mono text-sm break-words">progress-bar</span> in the <a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">examples</a>; it is the Wiki's own sample plugin, built with the public SDK.</p>
       <figure class="shot mb-6">
-        <img src="../assets/wiki-block-progress-bar-edit.png" alt="The block in the editor: the bar and its form, drawn by the plugin in a frame" loading="lazy"
+        <img src="../assets/wiki-block-progress-bar.png" alt="Progress bar blocks in a wiki page, drawn in the Wiki&#x27;s own styles" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">wiki-block-progress-bar-edit.png</p>
-          <p class="text-xs text-muted max-w-md">The block in the editor: the bar and its form, drawn by the plugin in a frame</p>
+          <p class="font-mono text-xs text-cta break-all">wiki-block-progress-bar.png</p>
+          <p class="text-xs text-muted max-w-md">Progress bar blocks in a wiki page, drawn in the Wiki's own styles</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The block in the editor: the bar and its form, drawn by the plugin in a frame</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Progress bar blocks in a wiki page, drawn in the Wiki's own styles</figcaption>
       </figure>
       <h2 id="the-manifest" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The manifest</h2>
-      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted"># Wiki: a block people insert from the editor&#x27;s &quot;/&quot; menu. It also gives
-# search the bar&#x27;s text, and turns another wiki&#x27;s &quot;progress&quot; macro into
-# this block when a space is imported.
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted"># Wiki: a block people insert from the editor&#x27;s &quot;/&quot; and Insert menus. The
+# Wiki draws its settings in the editor&#x27;s side panel from the schema below,
+# so the frame only draws the bar. It also gives search the bar&#x27;s text, and
+# turns another wiki&#x27;s &quot;progress&quot; macro into this block on import.
 name: progress-bar
 id: com.example.progress-bar
 version: 1.0.0
+title: {en: Progress bars, de: Fortschrittsbalken}
 type: embedded
 description: Adds a progress bar block to wiki pages, gives search its label and percentage, and converts imported progress macros.
 author: Example Ltd
@@ -73,17 +75,40 @@ ui:
       slot: content.macro
       label: {en: Progress bar, de: Fortschrittsbalken}
       entry: ui/index.html
+      icon: chart
+      description: {en: &quot;A bar that shows how far something is done&quot;, de: &quot;Ein Balken, der zeigt, wie weit etwas erledigt ist&quot;}
+      settings:
+        fields:
+          - key: label
+            type: text
+            label: {en: Label, de: Bezeichnung}
+            maxLength: 200
+          - key: percent
+            type: number
+            as: slider
+            label: {en: Done (%), de: Erledigt (%)}
+            min: 0
+            max: 100
+            step: 1
+            default: 0
+          - key: color
+            type: color
+            label: {en: Colour, de: Farbe}
+            default: default
 </code></pre></div>
-      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The <span class="font-mono text-sm break-words">content.macro</span> slot named <span class="font-mono text-sm break-words">bar</span> becomes <strong class="text-text">Progress bar</strong> in the <strong class="text-text">/</strong> menu (in German, <strong class="text-text">Fortschrittsbalken</strong>).</li><li><span class="font-mono text-sm break-words">services:provide</span> with <span class="font-mono text-sm break-words">wiki_pages.macro_render</span> gives search its text; <span class="font-mono text-sm break-words">wiki_imports.macro</span> is for <a href="wiki-imports.html" class="text-cta hover:underline">imports</a>.</li><li>No other permission: a block needs none to be drawn.</li></ul>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The <span class="font-mono text-sm break-words">content.macro</span> slot named <span class="font-mono text-sm break-words">bar</span> becomes <strong class="text-text">Progress bar</strong> in the menus (in German, <strong class="text-text">Fortschrittsbalken</strong>), with its <span class="font-mono text-sm break-words">icon</span> and <span class="font-mono text-sm break-words">description</span>, under the plugin's <span class="font-mono text-sm break-words">title</span>.</li><li><span class="font-mono text-sm break-words">settings</span> is the block's form. The Wiki draws it in the editor's side panel with its own controls, and keeps the parameters to it: the frame has no form at all (<a href="wiki-block-settings.html" class="text-cta hover:underline">Block settings</a>).</li><li><span class="font-mono text-sm break-words">services:provide</span> with <span class="font-mono text-sm break-words">wiki_pages.macro_render</span> gives search its text; <span class="font-mono text-sm break-words">wiki_imports.macro</span> is for <a href="wiki-imports.html" class="text-cta hover:underline">imports</a>.</li><li>No other permission: a block needs none to be drawn.</li></ul>
       <h2 id="the-block-s-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The block's page</h2>
-      <p class="text-muted mb-4">The page is drawn sandboxed wherever a page holds the block. It gets the block's parameters and whether it is being read or edited in <span class="font-mono text-sm break-words">dx.context</span>. In the editor it saves with the host method <span class="font-mono text-sm break-words">macro.update</span>: the new parameters, and one line of text for readers who can't see the frame and for search.</p>
+      <p class="text-muted mb-4">The page is drawn sandboxed wherever a page holds the block. It gets the block's parameters and whether it is being read or edited in <span class="font-mono text-sm break-words">dx.context</span>, and draws the bar. When the writer changes a setting, the Wiki starts the frame again with the new parameters; in the editor the frame then sends one line of text for readers who can't see the frame and for search, with the host method <span class="font-mono text-sm break-words">macro.update</span>.</p>
       <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">ui/index.html</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">&lt;!doctype html&gt;
 &lt;!--
   Sample wiki plugin block (the wiki&#x27;s content.macro slot). The host draws
   this page sandboxed wherever a page holds the block, and tells it the
   block&#x27;s parameters in its context: { mode: &quot;view&quot; | &quot;edit&quot;, params }.
-  In the editor it changes them with the host method macro.update, which
-  stores them in the page with a line of text for readers without the frame.
+  The manifest declares the block&#x27;s settings (label, percent, colour): the
+  wiki draws them in the editor&#x27;s side panel and restarts this frame with
+  the new parameters. In the editor the frame then sends the block&#x27;s line
+  of text for readers without the frame (macro.update with text only, which
+  the wiki takes once right after its panel changed the block).
   Style only with --dx-* variables; text comes from messages.js in the
   user&#x27;s language; set text with textContent, never markup.
 --&gt;
@@ -107,35 +132,6 @@ ui:
     .value { color: var(--dx-color-text-muted); font-variant-numeric: tabular-nums; }
     .track { height: var(--dx-space-3); border-radius: var(--dx-radius-full); background: var(--dx-color-border); overflow: hidden; }
     .fill { height: 100%; border-radius: var(--dx-radius-full); background: var(--dx-color-primary); transition: inline-size var(--dx-duration-normal) var(--dx-ease-standard); }
-    form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--dx-space-3); margin-top: var(--dx-space-4); }
-    form[hidden] { display: none; }
-    label { display: flex; flex-direction: column; gap: var(--dx-space-1); color: var(--dx-color-text-muted); font-size: var(--dx-text-xs); }
-    label.grow { flex: 1 1 12rem; }
-    input {
-      min-height: var(--dx-size-touch-target);
-      padding: var(--dx-space-2) var(--dx-space-3);
-      border-radius: var(--dx-radius-sm);
-      border: 1px solid var(--dx-color-border);
-      background: var(--dx-color-background);
-      color: var(--dx-color-text);
-      font: inherit;
-      font-size: var(--dx-text-sm);
-    }
-    input[type=&quot;number&quot;] { inline-size: 7rem; }
-    input:focus-visible, button:focus-visible { outline: var(--dx-focus-ring-width) solid var(--dx-color-primary); outline-offset: var(--dx-focus-ring-offset); }
-    button {
-      min-height: var(--dx-size-touch-target);
-      padding: var(--dx-space-2) var(--dx-space-4);
-      border-radius: var(--dx-radius-sm);
-      border: 1px solid var(--dx-color-primary);
-      background: var(--dx-color-primary);
-      color: var(--dx-color-primary-fg);
-      font: inherit;
-      font-weight: var(--dx-font-weight-semibold);
-      cursor: pointer;
-    }
-    .note { margin: var(--dx-space-2) 0 0; color: var(--dx-color-text-muted); font-size: var(--dx-text-xs); min-height: 1lh; }
-    .note.error { color: var(--dx-color-error); }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -144,13 +140,6 @@ ui:
     &lt;span class=&quot;value&quot; id=&quot;value&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class=&quot;track&quot; role=&quot;progressbar&quot; id=&quot;bar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;form id=&quot;form&quot; hidden&gt;
-    &lt;label class=&quot;grow&quot;&gt;&lt;span data-t=&quot;label&quot;&gt;Label&lt;/span&gt;&lt;input id=&quot;in-label&quot; maxlength=&quot;200&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
-    &lt;label&gt;&lt;span data-t=&quot;percent&quot;&gt;Done (%)&lt;/span&gt;&lt;input id=&quot;in-percent&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
-    &lt;button type=&quot;submit&quot; data-t=&quot;save&quot;&gt;Save&lt;/button&gt;
-  &lt;/form&gt;
-  &lt;p class=&quot;note&quot; id=&quot;note&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;
-
   &lt;script type=&quot;module&quot;&gt;
     import { connect } from &#x27;./sdk.js&#x27;;
     import { catalogs } from &#x27;./messages.js&#x27;;
@@ -162,44 +151,29 @@ ui:
 
     // The block&#x27;s parameters, from the page: anything a writer put there, so read with care.
     const p = dx.context.params &amp;&amp; typeof dx.context.params === &#x27;object&#x27; ? dx.context.params : {};
-    let label = typeof p.label === &#x27;string&#x27; ? p.label.slice(0, 200) : &#x27;&#x27;;
-    let percent = Number.isFinite(p.percent) ? Math.min(100, Math.max(0, Math.round(p.percent))) : 0;
+    const label = typeof p.label === &#x27;string&#x27; ? p.label.slice(0, 200) : &#x27;&#x27;;
+    const percent = Number.isFinite(p.percent) ? Math.min(100, Math.max(0, Math.round(p.percent))) : 0;
     const editing = dx.context.mode === &#x27;edit&#x27;;
+    // A colour name from the settings, drawn with the host&#x27;s chart tokens.
+    const colors = { blue: 1, teal: 2, amber: 3, violet: 4, pink: 5, slate: 6 };
+    const fill = typeof p.color === &#x27;string&#x27; &amp;&amp; Object.hasOwn(colors, p.color) ? `var(--dx-color-chart-${colors[p.color]})` : &#x27;var(--dx-color-primary)&#x27;;
 
     const draw = () =&gt; {
       m = catalogs[dx.pickLocale(Object.keys(catalogs))];
-      document.querySelectorAll(&#x27;[data-t]&#x27;).forEach((el) =&gt; { el.textContent = t(el.dataset.t); });
       const shown = new Intl.NumberFormat(dx.locale, { style: &#x27;percent&#x27;, maximumFractionDigits: 0 }).format(percent / 100);
       $(&#x27;label&#x27;).textContent = label || t(&#x27;untitled&#x27;);
       $(&#x27;value&#x27;).textContent = t(&#x27;done&#x27;, { percent: shown });
       $(&#x27;fill&#x27;).style.inlineSize = percent + &#x27;%&#x27;;
+      $(&#x27;fill&#x27;).style.background = fill;
       $(&#x27;bar&#x27;).setAttribute(&#x27;aria-valuenow&#x27;, String(percent));
       $(&#x27;bar&#x27;).setAttribute(&#x27;aria-label&#x27;, label || t(&#x27;untitled&#x27;));
     };
 
+    // The text is what readers without the frame see, and what search finds.
+    // The wiki takes it only right after its panel changed the block; any
+    // other time it refuses, and the block keeps the text it has.
     if (editing) {
-      $(&#x27;form&#x27;).hidden = false;
-      $(&#x27;in-label&#x27;).value = label;
-      $(&#x27;in-percent&#x27;).value = String(percent);
-      $(&#x27;form&#x27;).addEventListener(&#x27;submit&#x27;, async (e) =&gt; {
-        e.preventDefault();
-        const nextLabel = $(&#x27;in-label&#x27;).value.trim().slice(0, 200);
-        const nextPercent = Math.min(100, Math.max(0, Math.round(Number($(&#x27;in-percent&#x27;).value) || 0)));
-        const note = $(&#x27;note&#x27;);
-        note.hidden = false;
-        try {
-          // The text is what readers without the frame see, and what search finds.
-          await dx.request(&#x27;macro.update&#x27;, { params: { label: nextLabel, percent: nextPercent }, text: (nextLabel ? nextLabel + &#x27; &#x27; : &#x27;&#x27;) + nextPercent + &#x27;%&#x27; });
-          label = nextLabel;
-          percent = nextPercent;
-          draw();
-          note.className = &#x27;note&#x27;;
-          note.textContent = t(&#x27;saved&#x27;);
-        } catch (err) {
-          note.className = &#x27;note error&#x27;;
-          note.textContent = t(&#x27;failed&#x27;, { code: err.code });
-        }
-      });
+      dx.request(&#x27;macro.update&#x27;, { text: (label ? label + &#x27; &#x27; : &#x27;&#x27;) + percent + &#x27;%&#x27; }).catch(() =&gt; {});
     }
     draw();
     dx.onLocaleChange(draw);
@@ -213,22 +187,12 @@ ui:
 // no fetch().
 export const catalogs = {
   en: {
-    label: &#x27;Label&#x27;,
-    percent: &#x27;Done (%)&#x27;,
     untitled: &#x27;Progress&#x27;,
     done: &#x27;{percent} done&#x27;,
-    save: &#x27;Save&#x27;,
-    saved: &#x27;Saved&#x27;,
-    failed: &#x27;Not saved: {code}&#x27;,
   },
   de: {
-    label: &#x27;Bezeichnung&#x27;,
-    percent: &#x27;Erledigt (%)&#x27;,
     untitled: &#x27;Fortschritt&#x27;,
     done: &#x27;{percent} erledigt&#x27;,
-    save: &#x27;Speichern&#x27;,
-    saved: &#x27;Gespeichert&#x27;,
-    failed: &#x27;Nicht gespeichert: {code}&#x27;,
   },
 };
 </code></pre></div>
@@ -306,7 +270,7 @@ func main() {}
       <p class="text-muted mb-4">When a page with the block is published, the Wiki asks the plugin for each of its blocks' search text. Parameters are whatever writers stored, so the code reads them with care and answers empty text, never an error, for anything it can't read.</p>
       <h2 id="build-and-try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Build and try it</h2>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">pluginpack pack -dir progress-bar -key keys/signing.key -out progress-bar.zip</code></pre>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install</span> &mdash; In the Wiki, <strong class="text-text">Settings → Plugins → Install new</strong>, upload <span class="font-mono text-sm break-words">progress-bar.zip</span>, approve <span class="font-mono text-sm break-words">services:provide</span> and activate.</li><li class="pl-2"><span class="text-text font-medium">Insert</span> &mdash; Open a page in the editor, type <strong class="text-text">/</strong> and choose <strong class="text-text">Progress bar</strong>. Set a label and a percentage and choose <strong class="text-text">Save</strong>.</li><li class="pl-2"><span class="text-text font-medium">Publish and search</span> &mdash; Publish the page, then search for the label: the page is found.</li><li class="pl-2"><span class="text-text font-medium">Deactivate</span> &mdash; Deactivate the plugin and open the page: each block shows its saved text instead. Activate it again and the bars come back.</li></ol>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install</span> &mdash; In the Wiki, <strong class="text-text">Settings → Plugins → Install new</strong>, upload <span class="font-mono text-sm break-words">progress-bar.zip</span>, approve <span class="font-mono text-sm break-words">services:provide</span> and activate.</li><li class="pl-2"><span class="text-text font-medium">Insert</span> &mdash; Open a page in the editor, type <strong class="text-text">/</strong> and choose <strong class="text-text">Progress bar</strong>. The <strong class="text-text">Block</strong> tab opens beside the page: set a label, drag the percentage and pick a colour. The bar follows each change.</li><li class="pl-2"><span class="text-text font-medium">Publish and search</span> &mdash; Publish the page, then search for the label: the page is found.</li><li class="pl-2"><span class="text-text font-medium">Deactivate</span> &mdash; Deactivate the plugin and open the page: each block shows its saved text instead. Activate it again and the bars come back.</li></ol>
       <figure class="shot mb-6">
         <img src="../assets/macros-plugin-block.png" alt="A plugin block on a published wiki page" loading="lazy"
              class="rounded-lg border border-border"

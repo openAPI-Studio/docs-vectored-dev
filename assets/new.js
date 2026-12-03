@@ -333,6 +333,7 @@ window.VC_NEW = {
   "wiki/docs/labels-and-feedback.html": "2026-11-19",
   "wiki/docs/link-cards.html": "2026-11-21",
   "wiki/docs/lists-of-pages.html": "2026-11-21",
+  "wiki/docs/macro-toolkit.html": "2026-12-03",
   "wiki/docs/macros.html": "2026-11-19",
   "wiki/docs/mirror-spaces.html": "2026-11-19",
   "wiki/docs/mobile.html": "2026-11-19",
@@ -709,7 +710,8 @@ window.VC_NEW = {
    "upgrading-to-named-calendars": "2026-11-30"
   },
   "wiki/admin/confluence-import.html": {
-   "how-confluence-macros-are-imported": "2026-11-21"
+   "how-confluence-macros-are-imported": "2026-11-21",
+   "plugin-macros": "2026-12-03"
   },
   "wiki/admin/deployment-modes.html": {
    "add-redis-to-a-running-installation": "2026-11-21"
@@ -733,13 +735,18 @@ window.VC_NEW = {
    "imported-people-without-an-account": "2026-12-01"
   },
   "wiki/admin/plugins.html": {
-   "automation-steps": "2026-12-02"
+   "automation-steps": "2026-12-02",
+   "built-in-plugins": "2026-12-03",
+   "switching-single-screens-off": "2026-12-03"
   },
   "wiki/admin/scheduler.html": {
    "kee-jobs": "2026-11-22"
   },
   "wiki/admin/upgrades.html": {
    "new-blocks-during-an-upgrade": "2026-11-21"
+  },
+  "wiki/docs/analytics.html": {
+   "tidy-a-space": "2026-12-03"
   },
   "wiki/docs/ask-kee.html": {
    "ask-about-images": "2026-11-24",
@@ -802,6 +809,9 @@ window.VC_NEW = {
   "wiki/docs/labels-and-feedback.html": {
    "manage-labels-in-settings": "2026-12-02"
   },
+  "wiki/docs/macros.html": {
+   "write-an-html-block-with-kee": "2026-12-03"
+  },
   "wiki/docs/mobile.html": {
    "galleries-and-task-reports": "2026-11-21"
   },
@@ -827,6 +837,7 @@ window.VC_NEW = {
   },
   "wiki/docs/spaces.html": {
    "archive-or-delete": "2026-12-02",
+   "check-why-someone-can-see-a-page": "2026-12-03",
    "details": "2026-12-02",
    "find-a-setting": "2026-12-02",
    "look-feel": "2026-12-02",

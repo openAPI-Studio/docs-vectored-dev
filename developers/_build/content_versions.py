@@ -6,7 +6,7 @@ from content_reference import PLUGIN_API, SDK_VERSION
 # the plugin contract; raise pkgfile.PluginAPI (depotex repo) when something
 # is added, never for a fix.
 API_CHANGELOG = [
-    ("2026-12-02", 1, "First published plugin API: the manifest (`requires.pluginApi`), events, host calls, services, automation steps, MCP tools and UI slots as described in these docs. Plugin SDK " + SDK_VERSION + " (Go module and UI package) is the first public SDK."),
+    ("2026-12-02", 1, "First published plugin API: the manifest (`requires.pluginApi`), events, host calls, services, automation steps, MCP tools and UI slots as described in these docs, including the Wiki's block settings, edit dialogs and blocks with data. Plugin SDK " + SDK_VERSION + " (Go module and UI package) is the first public SDK."),
 ]
 
 VERSIONS = [

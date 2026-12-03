@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial: a kudos block — Plugin Developers</title>
+  <meta name="description" content="Build a block with data of its own: a kudos button counted once per person, updated live, that editors can clear.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <h1 class="vc-h1">Tutorial: a kudos block</h1>
+      <p class="vc-lede">Build a block with data of its own: a kudos button counted once per person, updated live, that editors can clear.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">This builds <strong class="text-text">Kudos</strong>: a button readers click to say thanks, counted once per person (a second click takes it back), with the count updated live for everyone on the page. Editors can clear it from the block's settings. The complete plugin is <span class="font-mono text-sm break-words">kudos</span> in the <a href="../downloads/plugin-examples-1.1.0.zip" class="text-cta hover:underline">examples</a>.</p>
+      <h2 id="the-manifest" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The manifest</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted"># Wiki: a block with data of its own. Readers send kudos with one click
+# (one per person, a second click takes it back), everyone viewing the page
+# sees the count go up live, and the page&#x27;s editors can clear it from the
+# block&#x27;s settings. The count lives in the plugin&#x27;s own database.
+name: kudos
+id: com.example.kudos
+version: 1.0.0
+title: {en: Kudos, de: Kudos}
+type: embedded
+description: A kudos button for wiki pages, counted once per person and updated live.
+author: Example Ltd
+requires: {pluginApi: 1}
+permissions: [services:provide, db:own]
+provides:
+  - wiki_pages.macro_action
+  - wiki_pages.macro_render
+storage:
+  database: {migrations: db/migrations, quotaMiB: 16, maxRows: 500}
+ui:
+  slots:
+    - id: kudos
+      slot: content.macro
+      label: {en: Kudos, de: Kudos}
+      description: {en: &quot;A button readers click to say thanks&quot;, de: &quot;Ein Knopf, mit dem Lesende Danke sagen&quot;}
+      icon: zap
+      entry: ui/index.html
+      settings:
+        fields:
+          - key: label
+            type: text
+            label: {en: Button text, de: Beschriftung}
+            maxLength: 60
+            default: Nice work
+        actions:
+          - key: reset
+            kind: call
+            action: reset
+            label: {en: Clear all kudos, de: Alle Kudos löschen}
+            confirm: {en: &quot;Clear every kudos on this block? This can&#x27;t be undone.&quot;, de: &quot;Alle Kudos dieses Blocks löschen? Das kann nicht rückgängig gemacht werden.&quot;}
+      data:
+        actions:
+          - {name: get}
+          - {name: toggle, write: true}
+          - {name: reset, write: true, editor: true}
+        live: true
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">db:own</span> and <span class="font-mono text-sm break-words">storage.database</span> give the plugin its own schema; <span class="font-mono text-sm break-words">id</span> names it.</li><li>Three data actions: <span class="font-mono text-sm break-words">get</span> reads, <span class="font-mono text-sm break-words">toggle</span> writes (a click), <span class="font-mono text-sm break-words">reset</span> writes and is for editors only. <span class="font-mono text-sm break-words">live: true</span> tells other readers.</li><li>The settings' <span class="font-mono text-sm break-words">kind: call</span> button runs <span class="font-mono text-sm break-words">reset</span> after the confirmation.</li></ul>
+      <h2 id="the-table" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The table</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">db/migrations/001_kudos.up.sql</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">-- One row per person and block: the block&#x27;s data key is (page, block).
+CREATE TABLE kudos (
+    page       TEXT   NOT NULL,
+    block      TEXT   NOT NULL,
+    user_id    BIGINT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (page, block, user_id)
+);
+</code></pre></div>
+      <p class="text-muted mb-4">The primary key makes a double click from two tabs count once. <span class="font-mono text-sm break-words">pluginpack</span> puts the migrations in the package; the Wiki runs them once per cluster when the plugin is activated.</p>
+      <h2 id="the-plugin-code" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The plugin code</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">main.go</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">//go:build wasip1
+
+// kudos: a wiki block that keeps data of its own (wiki_pages.macro_action)
+// and gives search its text (wiki_pages.macro_render).
+package main
+
+import (
+	&quot;encoding/json&quot;
+	&quot;fmt&quot;
+	&quot;strings&quot;
+
+	&quot;vectored.dev/plugin-sdk/go/guest&quot;
+)
+
+func init() {
+	guest.Serve(&quot;wiki_pages.macro_action&quot;, action)
+	guest.Serve(&quot;wiki_pages.macro_render&quot;, func(c guest.ServiceCall) guest.ServiceResult {
+		var in struct {
+			Params params `json:&quot;params&quot;`
+		}
+		_ = json.Unmarshal(c.Input, &amp;in) // unreadable parameters: the default text
+		return guest.Answer(map[string]string{&quot;text&quot;: in.Params.text()})
+	})
+}
+
+// params are the block&#x27;s settings; the Wiki fits them to the manifest&#x27;s
+// schema before the plugin sees them.
+type params struct {
+	Label string `json:&quot;label&quot;`
+}
+
+func (p params) text() string {
+	if l := strings.TrimSpace(p.Label); l != &quot;&quot; {
+		return &quot;Kudos: &quot; + l
+	}
+	return &quot;Kudos&quot;
+}
+
+// state is what every action answers: the count, and whether the person
+// asking gave kudos. Counts only: it never names anyone.
+type state struct {
+	Count int64 `json:&quot;count&quot;`
+	Mine  bool  `json:&quot;mine&quot;`
+}
+
+func action(c guest.ServiceCall) guest.ServiceResult {
+	var in struct {
+		Action string `json:&quot;action&quot;`
+		Block  string `json:&quot;block&quot;`
+		Page   string `json:&quot;page&quot;`
+		Viewer struct {
+			ID      int64 `json:&quot;id&quot;`
+			CanEdit bool  `json:&quot;canEdit&quot;`
+		} `json:&quot;viewer&quot;`
+	}
+	if err := json.Unmarshal(c.Input, &amp;in); err != nil || in.Block == &quot;&quot; || in.Page == &quot;&quot; {
+		return guest.ServiceError(&quot;unreadable call&quot;)
+	}
+	// The Wiki already checked the action is declared, that write actions
+	// came from a click, and that editor actions come from an editor.
+	notify := false
+	switch in.Action {
+	case &quot;get&quot;:
+	case &quot;toggle&quot;:
+		n, err := guest.DBExec(&quot;DELETE FROM kudos WHERE page = $1 AND block = $2 AND user_id = $3&quot;, in.Page, in.Block, in.Viewer.ID)
+		if err != nil {
+			return guest.ServiceError(err.Error())
+		}
+		if n == 0 {
+			// ON CONFLICT: a double click from two tabs counts once.
+			if _, err := guest.DBExec(&quot;INSERT INTO kudos (page, block, user_id) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING&quot;, in.Page, in.Block, in.Viewer.ID); err != nil {
+				return guest.ServiceError(err.Error())
+			}
+		}
+		notify = true
+	case &quot;reset&quot;:
+		if _, err := guest.DBExec(&quot;DELETE FROM kudos WHERE page = $1 AND block = $2&quot;, in.Page, in.Block); err != nil {
+			return guest.ServiceError(err.Error())
+		}
+		notify = true
+	default:
+		return guest.ServiceError(fmt.Sprintf(&quot;unknown action %q&quot;, in.Action))
+	}
+	s, err := read(in.Page, in.Block, in.Viewer.ID)
+	if err != nil {
+		return guest.ServiceError(err.Error())
+	}
+	// notify: other readers of the page read the block again.
+	return guest.Answer(map[string]any{&quot;result&quot;: s, &quot;notify&quot;: notify})
+}
+
+func read(page, block string, viewer int64) (state, error) {
+	rows, err := guest.DBQuery(&quot;SELECT COUNT(*), COUNT(*) FILTER (WHERE user_id = $3) FROM kudos WHERE page = $1 AND block = $2&quot;, page, block, viewer)
+	if err != nil || len(rows.Rows) == 0 {
+		return state{}, err
+	}
+	return state{Count: toInt(rows.Rows[0][0]), Mine: toInt(rows.Rows[0][1]) &gt; 0}, nil
+}
+
+// toInt reads a number the host sent as JSON (a float64 or a string).
+func toInt(v any) int64 {
+	switch n := v.(type) {
+	case float64:
+		return int64(n)
+	case string:
+		var i int64
+		_, _ = fmt.Sscan(n, &amp;i)
+		return i
+	}
+	return 0
+}
+
+func main() {}
+</code></pre></div>
+      <p class="text-muted mb-4">The Wiki has already checked the action, the click and the editor before the call reaches the plugin, and <span class="font-mono text-sm break-words">page</span> and <span class="font-mono text-sm break-words">block</span> come from the published page. The answer holds counts only, so it is safe for every reader.</p>
+      <h2 id="the-block-s-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. The block's page</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">ui/index.html</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">&lt;!doctype html&gt;
+&lt;!--
+  Kudos block. The Wiki draws this page sandboxed wherever a page holds the
+  block, in the reading view and in the editor. It never sees who the
+  reader is: it asks the plugin through the Wiki (macro.data.call), which
+  runs the action as the reader on the published block. Style only with
+  --dx-* variables; set text with textContent, never markup.
+--&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Kudos&lt;/title&gt;
+  &lt;style&gt;
+    html, body { margin: 0; background: transparent; }
+    body {
+      font-family: var(--dx-font-sans, system-ui, sans-serif);
+      font-size: var(--dx-text-sm);
+      color: var(--dx-color-text);
+      padding: var(--dx-space-3) var(--dx-space-4);
+      display: flex; align-items: center; gap: var(--dx-space-3); flex-wrap: wrap;
+    }
+    button {
+      font: inherit; cursor: pointer;
+      padding: var(--dx-space-2) var(--dx-space-4);
+      border-radius: var(--dx-radius-full);
+      border: 1px solid var(--dx-color-border);
+      background: var(--dx-color-surface); color: var(--dx-color-text);
+    }
+    button[aria-pressed=&quot;true&quot;] { background: var(--dx-color-primary); border-color: var(--dx-color-primary); color: var(--dx-color-primary-fg); }
+    button:disabled { cursor: default; opacity: .6; }
+    button:focus-visible { outline: 2px solid var(--dx-color-primary); outline-offset: 2px; }
+    .note { color: var(--dx-color-text-muted); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id=&quot;give&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+  &lt;span id=&quot;count&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;note&quot; id=&quot;note&quot;&gt;&lt;/span&gt;
+  &lt;script type=&quot;module&quot;&gt;
+    import { connect } from &#x27;./sdk.js&#x27;;
+
+    const text = {
+      en: { count: (n) =&gt; (n === 1 ? &#x27;1 kudos&#x27; : `${n} kudos`), publish: &#x27;Publish the page to collect kudos.&#x27;, busy: &#x27;Kudos are paused. Try again in a moment.&#x27; },
+      de: { count: (n) =&gt; `${n} Kudos`, publish: &#x27;Veröffentlichen Sie die Seite, um Kudos zu sammeln.&#x27;, busy: &#x27;Kudos sind pausiert. Versuchen Sie es gleich noch einmal.&#x27; },
+    };
+    const $ = (id) =&gt; document.getElementById(id);
+    const dx = await connect();
+    const t = () =&gt; text[dx.pickLocale(Object.keys(text))];
+
+    // The parameters come from the page: read them with care.
+    const p = dx.context.params &amp;&amp; typeof dx.context.params === &#x27;object&#x27; ? dx.context.params : {};
+    const label = typeof p.label === &#x27;string&#x27; &amp;&amp; p.label.trim() ? p.label.slice(0, 60) : &#x27;Nice work&#x27;;
+    $(&#x27;give&#x27;).textContent = label;
+
+    const show = (s) =&gt; {
+      $(&#x27;give&#x27;).setAttribute(&#x27;aria-pressed&#x27;, String(Boolean(s.mine)));
+      $(&#x27;count&#x27;).textContent = t().count(Number(s.count) || 0);
+      $(&#x27;note&#x27;).textContent = &#x27;&#x27;;
+    };
+    const fail = (err) =&gt; {
+      // A block that isn&#x27;t published yet has no data: not_published.
+      $(&#x27;note&#x27;).textContent = err?.code === &#x27;not_published&#x27; ? t().publish : t().busy;
+    };
+    const get = () =&gt; dx.request(&#x27;macro.data.call&#x27;, { action: &#x27;get&#x27; }).then((r) =&gt; show(r.result), fail);
+
+    // A write action needs the reader&#x27;s click: the Wiki refuses it otherwise.
+    $(&#x27;give&#x27;).addEventListener(&#x27;click&#x27;, async () =&gt; {
+      $(&#x27;give&#x27;).disabled = true;
+      try {
+        show((await dx.request(&#x27;macro.data.call&#x27;, { action: &#x27;toggle&#x27; })).result);
+      } catch (err) {
+        fail(err);
+      } finally {
+        $(&#x27;give&#x27;).disabled = false;
+      }
+    });
+
+    await get();
+
+    // Live: wait until the Wiki says the block changed (someone else gave
+    // kudos), then read again as this reader. Stop when waiting fails.
+    while (dx.context.live) {
+      try {
+        const { changed } = await dx.request(&#x27;macro.data.wait&#x27;, {}, { timeoutMs: 30000 });
+        if (changed) await get();
+      } catch {
+        break;
+      }
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>It reads once on start, writes on a click, and then waits for changes with <span class="font-mono text-sm break-words">macro.data.wait</span>, reading again as its own reader.</li><li>Until the page is published the block has no data: the frame says so (<span class="font-mono text-sm break-words">not_published</span>).</li></ul>
+      <h2 id="build-and-try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Build and try it</h2>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">pluginpack pack -dir kudos -key keys/signing.key -out kudos.zip</code></pre>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install</span> &mdash; <strong class="text-text">Settings → Plugins → Install new</strong>, upload <span class="font-mono text-sm break-words">kudos.zip</span>, approve <span class="font-mono text-sm break-words">services:provide</span> and <span class="font-mono text-sm break-words">db:own</span>, and activate.</li><li class="pl-2"><span class="text-text font-medium">Insert and publish</span> &mdash; Insert <strong class="text-text">Kudos</strong> from the editor's <strong class="text-text">/</strong> menu, set the button text on the <strong class="text-text">Block</strong> tab, and publish the page.</li><li class="pl-2"><span class="text-text font-medium">Give kudos</span> &mdash; Open the page in two browsers as two people and click in one: the count goes up in both.</li><li class="pl-2"><span class="text-text font-medium">Clear</span> &mdash; In the editor, select the block and choose <strong class="text-text">Clear all kudos</strong> on the <strong class="text-text">Block</strong> tab.</li></ol>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

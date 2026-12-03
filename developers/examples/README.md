@@ -18,7 +18,8 @@ Build, sign and check one:
 | repo-rules | Depotex | Before and after events, settings, alerts |
 | latest-version | Depotex | An AI tool that reads artifacts for the person calling |
 | osv-lite | Depotex | The sbom.scan service, outbound HTTP, a secret, the key-value store, its own database |
-| progress-bar | Wiki | A block in pages, the text search finds for it, converting imported macros |
+| progress-bar | Wiki | A block in pages with settings the Wiki draws, the text search finds for it, converting imported macros |
+| kudos | Wiki | A block with data of its own: data actions, its own database, live updates, a settings button |
 | ticket-step | Wiki | An action for space automations that calls an issue tracker |
 
 The data in these examples is fictional.

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block settings and edit dialogs — Plugin Developers</title>
+  <meta name="description" content="Declare a block's settings in the manifest and the Wiki draws them beside the page; open a page of your own in a dialog for longer editing.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
+      <h1 class="vc-h1">Block settings and edit dialogs</h1>
+      <p class="vc-lede">Declare a block's settings in the manifest and the Wiki draws them beside the page; open a page of your own in a dialog for longer editing.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A block with a settings schema needs no form of its own. The Wiki draws the settings in the editor's side panel, on a <strong class="text-text">Block</strong> tab, with its own controls: they look like the rest of the Wiki, work in every language and theme, and keep the parameters to the schema. The frame only draws the block.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/editor-block-settings.png" alt="The Block tab beside the editor: settings the Wiki draws from a plugin&#x27;s schema (here the built-in Macro toolkit&#x27;s poll), with a button that runs one of its data actions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">editor-block-settings.png</p>
+          <p class="text-xs text-muted max-w-md">The Block tab beside the editor: settings the Wiki draws from a plugin's schema (here the built-in Macro toolkit's poll), with a button that runs one of its data actions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Block tab beside the editor: settings the Wiki draws from a plugin's schema (here the built-in Macro toolkit's poll), with a button that runs one of its data actions</figcaption>
+      </figure>
+      <h2 id="the-schema" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The schema</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">settings</span> goes on a <span class="font-mono text-sm break-words">content.macro</span> slot. It has <span class="font-mono text-sm break-words">fields</span>, optional <span class="font-mono text-sm break-words">sections</span> to group them, and optional <span class="font-mono text-sm break-words">actions</span> (buttons):</p>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml (excerpt)</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">ui:
+  slots:
+    - id: chart
+      slot: content.macro
+      label: {en: Chart}
+      description: {en: A bar or line chart of a small table}
+      icon: chart
+      entry: ui/chart.html
+      edit: ui/chart-edit.html        # opened in the Wiki&#x27;s dialog
+      settings:
+        sections:
+          - {key: look, label: {en: Look}}
+        fields:
+          - {key: title, type: text, label: {en: Title}, maxLength: 120}
+          - key: type
+            type: choice
+            as: segmented
+            label: {en: Type}
+            options:
+              - {value: bar, label: {en: Bar}}
+              - {value: line, label: {en: Line}}
+            default: bar
+          - {key: legend, type: switch, section: look, label: {en: Show legend}, default: true}
+          - {key: color, type: color, section: look, label: {en: Colour}, default: default}
+          - {key: data, type: json, maxBytes: 6000}   # kept for the edit page, never drawn
+        actions:
+          - {key: edit, kind: edit, label: {en: Edit data}}
+</code></pre></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Field type</th><th>Value</th><th>Options</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">text</span>, <span class="font-mono text-sm break-words">long</span></td><td>A string; one line or several</td><td><span class="font-mono text-sm break-words">maxLength</span></td></tr><tr><td><span class="font-mono text-sm break-words">number</span></td><td>A number</td><td><span class="font-mono text-sm break-words">min</span>, <span class="font-mono text-sm break-words">max</span>, <span class="font-mono text-sm break-words">step</span>, <span class="font-mono text-sm break-words">as: slider</span> or <span class="font-mono text-sm break-words">stepper</span></td></tr><tr><td><span class="font-mono text-sm break-words">switch</span></td><td><span class="font-mono text-sm break-words">true</span> or <span class="font-mono text-sm break-words">false</span></td><td></td></tr><tr><td><span class="font-mono text-sm break-words">choice</span></td><td>One of the options' <span class="font-mono text-sm break-words">value</span>s</td><td><span class="font-mono text-sm break-words">options</span> (<span class="font-mono text-sm break-words">value</span>, <span class="font-mono text-sm break-words">label</span>, <span class="font-mono text-sm break-words">icon</span>), <span class="font-mono text-sm break-words">as: segmented</span> or <span class="font-mono text-sm break-words">select</span></td></tr><tr><td><span class="font-mono text-sm break-words">multi</span></td><td>A list of option values</td><td><span class="font-mono text-sm break-words">options</span></td></tr><tr><td><span class="font-mono text-sm break-words">color</span></td><td><span class="font-mono text-sm break-words">default</span>, <span class="font-mono text-sm break-words">blue</span>, <span class="font-mono text-sm break-words">teal</span>, <span class="font-mono text-sm break-words">amber</span>, <span class="font-mono text-sm break-words">violet</span>, <span class="font-mono text-sm break-words">pink</span> or <span class="font-mono text-sm break-words">slate</span></td><td>Draw it with <span class="font-mono text-sm break-words">--dx-color-chart-1</span> to <span class="font-mono text-sm break-words">-6</span> (blue is 1), <span class="font-mono text-sm break-words">--dx-color-primary</span> for default: it then follows every theme</td></tr><tr><td><span class="font-mono text-sm break-words">datetime</span></td><td><span class="font-mono text-sm break-words">YYYY-MM-DDTHH:MM</span></td><td></td></tr><tr><td><span class="font-mono text-sm break-words">timezone</span></td><td>An IANA zone, or empty for the reader's</td><td></td></tr><tr><td><span class="font-mono text-sm break-words">file</span></td><td>The id of one of the page's files</td><td><span class="font-mono text-sm break-words">accept</span> (extensions), <span class="font-mono text-sm break-words">maxMb</span>; the Wiki's file picker fills it. Read it with <a href="wiki-block-data.html#page-files" class="text-cta hover:underline"><span class="font-mono text-sm break-words">macro.file.read</span></a></td></tr><tr><td><span class="font-mono text-sm break-words">list</span></td><td>A list of objects</td><td><span class="font-mono text-sm break-words">item</span> (its fields), <span class="font-mono text-sm break-words">minItems</span>, <span class="font-mono text-sm break-words">maxItems</span>, <span class="font-mono text-sm break-words">addLabel</span></td></tr><tr><td><span class="font-mono text-sm break-words">json</span></td><td>Any JSON your edit page keeps</td><td><span class="font-mono text-sm break-words">maxBytes</span>; never drawn in the panel</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Every field can also have <span class="font-mono text-sm break-words">label</span> and <span class="font-mono text-sm break-words">help</span> (per language), <span class="font-mono text-sm break-words">section</span>, <span class="font-mono text-sm break-words">default</span>, <span class="font-mono text-sm break-words">required</span> (flagged in the panel, never blocking) and <span class="font-mono text-sm break-words">showIf: {key, equals}</span> to show it only when another field has a value.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The server checks the schema on install: field keys, types, limits, and defaults that fit their fields.</li><li>The Wiki <strong class="text-text">fits</strong> parameters to the schema whenever it writes them and again when the page is published: unknown keys are dropped, a value that doesn't fit its field gets the field's default, lists are cut to <span class="font-mono text-sm break-words">maxItems</span>. Your frame still reads <span class="font-mono text-sm break-words">params</span> with care: a block written before the schema changed keeps its old parameters until someone edits it.</li><li>A new block starts with every field's <span class="font-mono text-sm break-words">default</span>.</li><li>Changing the schema in a new version is fine: add fields with defaults; never reuse a key for a different meaning.</li></ul>
+      <h2 id="the-block-in-the-editor" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The block in the editor</h2>
+      <p class="text-muted mb-4">When a writer changes a setting, the Wiki writes the block's parameters and starts its frame again with them. In the 2 seconds after that, the frame may send its line of text once without a click, so the block's text follows the panel:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">if (dx.context.mode === &#x27;edit&#x27;) {
+  dx.request(&#x27;macro.update&#x27;, { text: label + &#x27; &#x27; + percent + &#x27;%&#x27; }).catch(() =&gt; {});
+}</code></pre>
+      <div class="tbl-wrap"><table><thead><tr><th>Host method (editor)</th><th>Does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">macro.update({params?, text?})</span></td><td>Changes this block. Needs a click in the frame, except the one text update after a panel change. Parameters are fitted to the schema.</td></tr><tr><td><span class="font-mono text-sm break-words">macro.params()</span></td><td>The block's current parameters, fitted.</td></tr><tr><td><span class="font-mono text-sm break-words">macro.edit.open()</span></td><td>Opens the slot's <span class="font-mono text-sm break-words">edit</span> page in the Wiki's dialog, right after a click. Answers <span class="font-mono text-sm break-words">{saved}</span> when it closes; <span class="font-mono text-sm break-words">no_edit_page</span> without one.</td></tr></tbody></table></div>
+      <h2 id="edit-dialogs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Edit dialogs</h2>
+      <p class="text-muted mb-4">Some blocks need more room than a side panel: a table of numbers, a Markdown source, a picker with a preview. Give the slot an <span class="font-mono text-sm break-words">edit</span> page (an <span class="font-mono text-sm break-words">.html</span> file under <span class="font-mono text-sm break-words">ui/</span>) and a <span class="font-mono text-sm break-words">kind: edit</span> action. The Wiki opens it in its own dialog, with Save and Cancel, and context <span class="font-mono text-sm break-words">{mode: "dialog", params}</span>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/editor-block-edit-dialog.png" alt="An edit page in the Wiki&#x27;s dialog: the plugin draws the editor and the preview; the Wiki draws the frame, Save and Cancel" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">editor-block-edit-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">An edit page in the Wiki's dialog: the plugin draws the editor and the preview; the Wiki draws the frame, Save and Cancel</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An edit page in the Wiki's dialog: the plugin draws the editor and the preview; the Wiki draws the frame, Save and Cancel</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Host method (dialog)</th><th>Does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">macro.dialog.set({params?, text?, valid?})</span></td><td>Stages what <strong class="text-text">Save</strong> stores. <span class="font-mono text-sm break-words">valid: false</span> turns Save off while the input is wrong. At most 20 calls a second.</td></tr><tr><td><span class="font-mono text-sm break-words">macro.replace({content})</span></td><td>Turns the block into ordinary page content after the person confirms in a Wiki dialog. Needs a click.</td></tr></tbody></table></div>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">// ui/chart-edit.html: stage the edited table; the Wiki stores it on Save
+const dx = await connect();
+let data = dx.context.params.data ?? { labels: [], series: [] };
+grid.onchange = () =&gt; {
+  data = readGrid();
+  const ok = data.labels.length &gt; 0;
+  dx.request(&#x27;macro.dialog.set&#x27;, { params: { ...dx.context.params, data }, text: chartText(data), valid: ok });
+};</code></pre>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">macro.replace</span> takes the editor's JSON for plain content: <span class="font-mono text-sm break-words">paragraph</span>, <span class="font-mono text-sm break-words">heading</span> (levels 1 to 3), <span class="font-mono text-sm break-words">bulletList</span>, <span class="font-mono text-sm break-words">orderedList</span>, <span class="font-mono text-sm break-words">listItem</span>, <span class="font-mono text-sm break-words">blockquote</span>, <span class="font-mono text-sm break-words">codeBlock</span>, <span class="font-mono text-sm break-words">horizontalRule</span>, <span class="font-mono text-sm break-words">table</span> with its rows and cells, <span class="font-mono text-sm break-words">hardBreak</span> and <span class="font-mono text-sm break-words">text</span>, with the marks <span class="font-mono text-sm break-words">bold</span>, <span class="font-mono text-sm break-words">italic</span>, <span class="font-mono text-sm break-words">strike</span>, <span class="font-mono text-sm break-words">code</span> and <span class="font-mono text-sm break-words">link</span>. Anything else is dropped; at most 500 nodes and 200 KB. Cancel, Escape and a click outside ask before dropping staged changes.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">await dx.request(&#x27;macro.replace&#x27;, { content: [
+  { type: &#x27;heading&#x27;, attrs: { level: 2 }, content: [{ type: &#x27;text&#x27;, text: &#x27;Before the release&#x27; }] },
+  { type: &#x27;paragraph&#x27;, content: [{ type: &#x27;text&#x27;, text: &#x27;Freeze the &#x27; }, { type: &#x27;text&#x27;, text: &#x27;main&#x27;, marks: [{ type: &#x27;bold&#x27; }] }, { type: &#x27;text&#x27;, text: &#x27; branch.&#x27; }] },
+] });</code></pre>
+      <h2 id="buttons-that-run-an-action" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Buttons that run an action</h2>
+      <p class="text-muted mb-4">An action of <span class="font-mono text-sm break-words">kind: call</span> is a button in the panel that runs one of the block's <a href="wiki-block-data.html" class="text-cta hover:underline">data actions</a> as the person, on the published block: clearing votes, say. <span class="font-mono text-sm break-words">confirm</span> asks first. With <span class="font-mono text-sm break-words">result: file</span>, the action answers <span class="font-mono text-sm break-words">{filename, text}</span> and the Wiki saves it as a CSV file (at most 1 MB).</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

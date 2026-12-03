@@ -350,7 +350,7 @@ USER_B = [
     ("attachments-and-media", dict(
         label="Images &amp; videos", title="Images and Videos", icon="grid",
         desc="Add images with captions and videos (uploaded or from an allowed site) to a page; other files are in Files and attachments",
-        keywords=["image", "images", "picture", "upload", "paste", "drag", "caption", "alt text", "figure", "video", "youtube",
+        keywords=["image", "images", "picture", "frame", "frames", "polaroid", "shadow", "circle", "upload", "paste", "drag", "caption", "alt text", "figure", "video", "youtube",
                   "vimeo", "subtitles", "attachment", "attachments", "file"],
         blocks=[
             H("Images"),
@@ -361,8 +361,11 @@ USER_B = [
                 ["**Caption**", "One line under the image. With **Figure numbers** on in Page details, captioned images are numbered Figure 1, Figure 2, … for readers."],
                 ["**Width**", "Small (a quarter), Medium (half), Large (three quarters) or Full width."],
                 ["**Position**", "Left, Center or Right."],
+                ["**Frame**", "**Plain** (the default), **Polaroid** (a white card with the caption inside), **Shadow** (the picture lifted off the page) or **Circle** (cropped to a round, at most half the column wide, for portraits and logos)."],
             ]),
-            SHOT("attachments-and-media-image.png", "The image settings dialog: alternative text, caption, width and position"),
+            SHOT("page-image-frames.png", "Four images on a page: Polaroid, Shadow, Circle and no frame"),
+            P("Frames are offered once every server of the installation runs the version that brought them (see [Upgrades](upgrades.html#new-blocks-during-an-upgrade)). Framed pictures imported from Confluence keep their frame (see [Plugin macros](confluence-import.html#plugin-macros))."),
+            SHOT("attachments-and-media-image.png", "The image settings dialog: alternative text, caption, width, position and frame"),
             P("**Remove image** takes it out of the draft; readers keep seeing it in the versions that have it. Images pasted from other websites aren't taken: download and add the file."),
 
             H("Videos"),
@@ -499,7 +502,7 @@ USER_B = [
                 ["**N attachments lists have file name filters the wiki can't express**", "The list shows every file of its page. Edit its **File name filter** after the import if needed."],
                 ["**N lists of pages or posts had filters the wiki doesn't have**", "An excluded label, a space that isn't in the Wiki, an author or a date range was dropped from a list of pages, of posts or of tasks: it may list more than in Confluence."],
             ]),
-            P("Which macros become which blocks is listed in [How Confluence macros are imported](confluence-import.html#how-confluence-macros-are-imported)."),
+            P("Which macros become which blocks is listed in [How Confluence macros are imported](confluence-import.html#how-confluence-macros-are-imported). Macros of Confluence Cloud apps are offered to the Wiki's active plugins; the [Macro toolkit](macro-toolkit.html) turns its own app's macros into its blocks (see [Plugin macros](confluence-import.html#plugin-macros))."),
             NOTE("Imports are for the space's admins, and your administrator can turn them off or limit the upload size."),
         ])),
 
@@ -1278,7 +1281,7 @@ USER_B = [
         label="Analytics", title="Analytics", icon="activity",
         desc="How pages and spaces are read, who publishes, and which pages need looking after (Pro)",
         keywords=["analytics", "views", "readers", "statistics", "stats", "reading time", "popular pages", "content health",
-                  "stale", "broken links", "search misses", "csv", "export", "pro"],
+                  "stale", "broken links", "search misses", "csv", "export", "pro", "clean up", "cleanup", "tidy", "tidy up", "archive pages", "old pages", "out of date"],
         blocks=[
             NOTE("Analytics needs a Pro or Enterprise licence. Without one, the Analytics entries don't show and no views are recorded. See [Licensing](licensing.html)."),
             H("Overview"),
@@ -1328,6 +1331,17 @@ USER_B = [
                 ["**Questions and answers**", "Questions asked in the period, answered and with an accepted answer, and all still open (in Analytics in the left menu)"],
             ]),
             SHOT("analytics-health.png", "Content health: stale pages, drafts left open, broken links and searches with no results"),
+
+            H("Tidy a space"),
+            P("Content health is where tidying a space starts. Archive pages that are no longer needed: an archived page leaves readers' view and the page tree's published pages, but stays in the space, and its editors can set it back to **Published** at any time. Nothing is deleted."),
+            STEPS([
+                ("Open the space and choose **Space settings** in its left menu.", "space-rail.settings"),
+                ("Open the **Analytics** tab.", "space-tabs.analytics"),
+                ("Under **Content health**, look through **Not updated in 180 days**, **Drafts left open** and **Broken links**, and open a page that needs looking after.", "space-analytics.health"),
+                ("To put a page away, open it in the editor and set **Status** to **Archived** in the page details. Archive the pages under a published page first.", "page-edit.status"),
+                ("To have Kee look for pages that seem out of date every week, open **Kee › Scheduled help** in the space's settings and tick **Look for pages that are out of date**.", "space-help.stale-pages"),
+            ], howto="tidy-a-space", task="Tidy a space: find stale pages, old drafts and broken links, and archive what is no longer needed"),
+            P("Or ask Kee **Help me clean up this space**. It reads the space's content health, says what needs looking after and can propose archiving the clearly stale pages, up to 25 at a time, for you to apply. Kee never deletes pages, and it fixes neither old drafts nor broken links: those need a person."),
 
             H("Export"),
             P("**Export CSV** downloads the most viewed published pages of the period (up to 10,000): space, page, title, views, views by readers not signed in, readers and average reading time, for the spaces in view."),

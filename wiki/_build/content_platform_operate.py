@@ -59,6 +59,7 @@ _WIKI_EVENTS = [
         ['`page.lock.update`', 'before, after', 'yes · policies', "A wiki page's lock changes mode (previous_mode) or who is on it."],
         ['`page.move`', 'before, after', 'yes · policies', 'A wiki page moves to another parent in its space (a change of order among siblings raises nothing).'],
         ['`page.publish`', 'before, after', 'yes · policies', 'A wiki page is published: its draft becomes its next version, which every reader of its space sees. Policies can, for example, require a review first.'],
+        ['`page.block.action`', 'after', 'no', "Someone changed a plugin block's own data on a wiki page (voted in a poll, started a timer): a write action of the block that its plugin carried out. Carries the page, the block, the plugin, its screen, the action and the person; never what they entered or the result."],
         ['`page.purge`', 'before, after', 'yes · policies', 'A deleted wiki page and the pages deleted with it are removed for good: by a space admin (before and after), or by the trash retention job (after only).'],
         ['`page.reaction`', 'after', 'no', 'Someone likes or dislikes a published wiki page ("Was this page helpful?"), changes their answer or takes it back.'],
         ['`page.restore`', 'before, after', 'yes · policies', 'A wiki page comes back from the trash with the pages deleted with it.'],
@@ -288,7 +289,7 @@ _PLATFORM_EVENTS = [
         ['`cluster.redis.update`', 'before, after', 'yes', "A super admin saves, changes or removes Redis in Settings → Clustering → Redis: the Redis servers it points at, the mode, the previous ones and whether credentials changed (never the URL or a password). Servers use it after their next restart."],
         ['`license.apply`', 'after', 'no', 'An admin applies a new license.'],
         ['`plugin.data.delete`', 'before, after', 'yes', "A plugin's stored data (its database schema, key-value keys and, unless it is reset, its secrets) is deleted: when it is uninstalled with its data, restarted with its data reset, or its leftover data is deleted."],
-        ['`plugin.settings.update`', 'before, after', 'yes', "A plugin's settings are changed on its page: the values of its own settings, its call limits (calls per second, each caller's share, per AI application), and for an MCP plugin whether its write tools are on (read-write) and which tools are switched off."],
+        ['`plugin.settings.update`', 'before, after', 'yes', "A plugin's settings are changed on its page: the values of its own settings, its call limits (calls per second, each caller's share, per AI application), for an MCP plugin whether its write tools are on (read-write) and which tools are switched off, and which of its screens are switched off (`disabled_slots`, `previous_disabled_slots`)."],
     ]),
 ]
 
@@ -1169,7 +1170,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
     ("plugins", dict(
         label="Plugins", title="Plugins", icon="grid",
         desc="Install signed plugins that check or react to actions, add blocks to pages, convert imported macros, keep their own data and bring their own screens",
-        keywords=["plugins", "extensions", "plugin blocks", "macros", "content.macro", "wasm", "webassembly", "signing", "hooks", "events", "setup", "finish setup", "circuit breaker", "restart", "health", "plugin database", "plugin data", "key-value", "outbound", "secrets", "plugin settings", "leftover data", "limits", "services", "import macros", "mcp", "automation", "automation steps", "triggers", "conditions", "actions"],
+        keywords=["plugins", "extensions", "plugin blocks", "macros", "content.macro", "wasm", "webassembly", "signing", "hooks", "events", "setup", "finish setup", "circuit breaker", "restart", "health", "plugin database", "plugin data", "key-value", "outbound", "secrets", "plugin settings", "leftover data", "built-in plugins", "macro toolkit", "screen switches", "block settings", "limits", "services", "import macros", "mcp", "automation", "automation steps", "triggers", "conditions", "actions"],
         blocks=[
             P("Plugins extend the Wiki with your own logic. A plugin is a signed package that runs in a sandbox and receives [events](events.html): it can check an action before it happens (and block it or adjust allowed values), or react after it happened (for example send an alert). A plugin can also add **blocks** people insert into pages, convert macros when another wiki is imported, keep its own data, call web services you allow, take settings and bring its own screens."),
             P("**License:** Pro or higher. **Permissions:** `plugins:read` to see installed plugins; `plugins:admin` to install, approve, activate and remove them, change their settings and manage signing keys (super admins)."),
@@ -1185,6 +1186,22 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             P("Uploading a plugin that's already installed upgrades it. If the new version asks for permissions that weren't approved before, it waits for approval again; otherwise it stays active. Its data and settings are kept."),
             P("Changes to one plugin run one at a time. If someone else upgrades, activates, deactivates or uninstalls it while you do, your change is refused (`plugin_changed`): reload the page to see its current state, then try again."),
             P("**Deactivate** stops a plugin but keeps it installed, with its data; **Uninstall** removes it and its package (see [Data, network and secrets](#data-network-and-secrets) for what happens to its data). Blocks it added to pages stay in the pages and show their text while the plugin isn't active."),
+
+            H("Built-in plugins"),
+            P("The Wiki comes with plugins of its own, inside its server: today the [Macro toolkit](macro-toolkit.html), with twelve blocks for pages. None is installed by default. Install one from **Settings → Plugins → Install new → Browse built-in plugins**: each card says what the plugin brings (screens, events, permissions) and whether it is installed. **Install** adds it like an uploaded plugin, then it waits for your approval and setup like any other. No signing key is needed: the server vouches for its own packages, and the plugin is marked built-in."),
+            SHOT("settings-plugins-builtin.png", "Settings → Plugins → Browse built-in plugins: the Macro toolkit's card with its screens, events and permissions, and Install"),
+            UL([
+                "A newer Wiki can bring a newer version of a built-in plugin: its card offers **Update to** that version, and the plugin's data and settings are kept. The plugin is marked **Built-in** in the list.",
+                "Uninstalling a built-in plugin works as for any other (keep or delete its data), and it can be installed again from the same page.",
+                "If an uploaded plugin of the same name is installed, the card says so and the built-in one can't be installed until it is uninstalled.",
+            ]),
+            P("The Macro toolkit asks for three permissions:"),
+            TABLE(["Permission", "What it uses it for"], [
+                ["`services:provide`", "Answering the Wiki for its blocks: their text for search (`wiki_pages.macro_render`), readers' votes, answers and stopwatch presses (`wiki_pages.macro_action`), and turning its Confluence app's macros into blocks on import (`wiki_imports.macro`)"],
+                ["`events:subscribe`", "`page.purge` and `user.anonymize`, after they happen: it deletes a purged page's votes, answers and stopwatches, and an anonymized person's votes and named answers"],
+                ["`db:own`", "Its own database schema for votes, mood answers and shared stopwatches (quota 50 MiB)"],
+            ]),
+            P("**Data it keeps:** votes (person, answer, time), named mood answers, counts and one-way marks of anonymous answers, and shared stopwatches with their laps and the person who started them. Uninstalling with **Delete data** deletes all of it; **Keep data** keeps it under **Leftover data** for a later install. Its blocks stay in pages either way and show their text."),
 
             H("Finishing setup"),
             P("After you upload a plugin that isn't running yet, its page opens a setup guide. It starts with a summary of everything the plugin needs, each marked done, needed, optional or blocked, and a link to the plugin's documentation when it has one. Then it asks only for what's missing:"),
@@ -1217,6 +1234,9 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             UL([
                 "**What a block stores:** which plugin and screen draws it, its parameters (a JSON object, at most 8 KB) and one line of text (at most 1,000 characters) for readers who can't see the plugin's frame and for search. A page holds at most 50 plugin blocks.",
                 "**Where it's drawn:** in the reading view and the editor, in a sandboxed frame that gets only the block's parameters. In the editor the frame can change its own block's parameters and text, only right after the writer acted in it.",
+                "**Settings:** a screen can declare its settings in the package (`settings`: sections, fields and buttons). The Wiki draws them in the editor's side panel and keeps the block's parameters within them; the frame only draws the block. A screen can also name an `edit` page, a larger editor the Wiki opens in a dialog and saves when the writer selects **Save**.",
+                "**Data of its own:** a screen can declare `data` actions (such as `vote` or `reset`), which the Wiki runs for readers through the plugin's `wiki_pages.macro_action` service, as the reader, on the block of the published page. Actions that change data need a click in the frame; `editor` actions need the right to edit the page. With `live`, other readers' blocks update within seconds. The block's data is the plugin's, keyed by the page and the block: editing or moving the page keeps it, a copy starts empty.",
+                "**Files:** a `file` setting lets the writer pick or upload a file of the page; the frame can read that file as the reader (up to 50 MB) and nothing else.",
                 "**When the text shows instead:** while the plugin is inactive or uninstalled, for a screen the plugin no longer has, for readers who aren't signed in, inside included pages, in exports, and past the first 20 blocks of a page.",
                 "**Search:** when a page is published, each active plugin that answers `wiki_pages.macro_render` is asked once for each of its own blocks and gives back text search should find. At most 20 calls, 2 seconds each, 5 seconds in all. A slow or failing plugin never stops the publish.",
             ]),
@@ -1226,6 +1246,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             P("A plugin that lists a service under `provides` and has `services:provide` is asked by the Wiki when the feature needs it:"),
             TABLE(["Service", "When it's asked", "What it gets and answers"], [
                 ["`wiki_pages.macro_render`", "A page with the plugin's blocks is published", "The block's screen and parameters (nothing about the page, the space or the person publishing); answers plain text for search. It should answer empty text, not an error, for parameters it can't read"],
+                ["`wiki_pages.macro_action`", "A reader uses a block that declares `data` actions (votes, presses Start), or an editor runs one of its setting buttons", "The block's screen, its parameters from the published page, the action and its input, the page and block ids, the reader's user id, whether they may edit the page and whether they may see the space's people, and the time. Answers a result for the frame (at most 64 KB), whether other readers should update, and up to 50 user ids the Wiki turns into names, only for readers who may see people"],
                 ["`wiki_imports.macro`", "A space is imported from another wiki ([Confluence import](confluence-import.html)) and a macro isn't converted by the Wiki itself", "The macro's name, parameters and body as the other wiki stored them (at most 64 KB; nothing about the page, the space or the person importing); answers one of its own `content.macro` screens and parameters to draw it with, plain text, or nothing when the macro isn't its own. 2 seconds per call and 30 seconds per import"],
             ]),
             WARN("Activating a plugin that answers `wiki_imports.macro` lets it see the bodies of macros in every import from then on. A macro no plugin converts stays in the page as an imported macro, shown as text."),
@@ -1271,6 +1292,11 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
                 ["The setup guide", "A step of its own after activation"],
             ]),
             P("The Wiki itself never draws a screen for one particular plugin: everything a plugin's feature needs is a screen of that plugin. Secrets the host makes for a plugin screen (a key, for example) are shown by the Wiki in its own dialog and never handed to the frame, and risky changes are confirmed by the Wiki before they happen."),
+
+            H("Switching single screens off"),
+            P("A plugin with several screens can have single screens switched off on its **Settings** tab, under **Screens**: each screen with where it goes and a switch. A screen that is off isn't drawn and can't be added anywhere new; where it is already used, it keeps working. For the Macro toolkit, a switched-off block leaves the editor's menus while the blocks already in pages stay as they are."),
+            SHOT("settings-plugin-screens.png", "The Screens card on a plugin's Settings tab: the Macro toolkit's twelve blocks, each with a switch"),
+            P("The change reaches every server at once, is kept through upgrades and is removed with the plugin. It raises `plugin.settings.update` with the screens switched off before and after."),
 
             H("Data, network and secrets"),
             P("The plugin's page has a tab for each screen the plugin adds there, then **Settings** (its secrets, settings and call limits) and **Details** (who made and signed it, the permissions it was approved for, the screens it adds and where people find them, the events it receives, the services it answers, its id, the limits it runs with, how much storage it uses and the web addresses it called on this server). A deactivated plugin can be activated again from the top of its page; it keeps the permissions it was approved for."),
@@ -1320,8 +1346,13 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
                 ["POST", "`/api/plugins/{name}/restart`", "admin", "Load an active plugin again on every server; `{\"resetData\": true, \"confirm\": \"<name>\"}` also empties its data"],
                 ["DELETE", "`/api/plugins/{name}`", "admin", "Uninstall; a plugin with data needs `{\"deleteData\": true|false}` and, to delete, `\"confirm\": \"<name>\"`"],
                 ["PUT / DELETE", "`/api/plugins/{name}/secrets/{secret}`", "admin", "Set `{\"value\"}` / remove a secret"],
-                ["PUT", "`/api/plugins/{name}/settings`", "admin", "Its settings (`null` resets one)"],
-                ["GET", "`/api/plugins/ui`", "signed in", "The screens of active plugins you may see, by slot"],
+                ["PUT", "`/api/plugins/{name}/settings`", "admin", "Its settings (`null` resets one), call limits and `disabledSlots` (screens switched off)"],
+                ["GET", "`/api/plugins/ui`", "signed in", "The screens of active plugins you may see, by slot (switched-off ones marked `off`)"],
+                ["GET", "`/api/plugins/ui/{plugin}/{slot}/settings`", "signed in", "The settings a screen declares (sections, fields, actions), for a screen you may see"],
+                ["GET", "`/api/plugin-catalog`", "admin", "The built-in plugins, with whether each is installed"],
+                ["POST", "`/api/plugin-catalog/{name}/install`", "admin", "Install or update a built-in plugin"],
+                ["POST", "`/api/spaces/{key}/pages/{id}/blocks/{block}/actions/{action}`", "read access to the page", "Run a block's data action as you: `{\"input\": {…}}` → `{result, people?, serverNow}`. Browser sessions only (not API tokens); `editor` actions need edit access; refused on archived spaces and trashed pages for actions that change data"],
+                ["GET (WebSocket)", "`/api/ws/spaces/{key}/pages/{id}/blocks`", "read access to the page", "Tells the page's open views which block's data changed. Browser sessions only"],
                 ["GET", "`/api/plugin-ui/{name}/{file}`", "—", "An active plugin's screen files, served sandboxed"],
                 ["GET", "`/api/plugins/data`", "admin", "Leftover data"],
                 ["DELETE", "`/api/plugins/data/{key}`", "admin", "`{\"confirm\": \"<plugin name>\"}`: delete leftover data"],
@@ -1333,7 +1364,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             H("Events"),
             TABLE(["Event", "When"], [
                 ["`plugin.data.delete`", "A plugin's data is deleted: uninstalled with its data, restarted with its data reset, or its leftover data deleted. Policies can refuse it"],
-                ["`plugin.settings.update`", "A plugin's settings or call limits change"],
+                ["`plugin.settings.update`", "A plugin's settings, call limits or switched-off screens change"],
             ]),
             P("Both can be refused by policies, and are refused if a check fails. See [Events](events.html)."),
 

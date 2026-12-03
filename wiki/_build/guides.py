@@ -39,7 +39,7 @@ SHARED = ["changelog", "api-tokens", "oauth-applications", "spaces", "access-req
 USER_GROUPS = [
     ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "alerts",
                     "api-tokens", "@admin"]),
-    ("Spaces & pages", ["spaces", "covers", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "drafts-and-publishing", "reviews",
+    ("Spaces & pages", ["spaces", "covers", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
                         "page-history-and-versions", "comments", "editing-together", "copies-and-templates",
                         "attachments-and-media", "files-and-attachments", "slides", "lists-of-pages", "tasks", "link-cards",
                         "labels-and-feedback", "import-and-export", "mirror-spaces", "blogs", "whiteboards"]),

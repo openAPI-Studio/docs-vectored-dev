@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blocks with data — Plugin Developers</title>
+  <meta name="description" content="Blocks that keep data of their own while people read: data actions, the macro_action service, page files and live updates.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+      <h1 class="vc-h1">Blocks with data</h1>
+      <p class="vc-lede">Blocks that keep data of their own while people read: data actions, the macro_action service, page files and live updates.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A poll keeps votes, a check-in keeps answers, a stopwatch keeps laps. Such a block keeps its data in its plugin (the plugin's own database or key-value store), and its frame asks for it through the Wiki. The frame never learns who is reading; the Wiki decides who may ask for what, and calls the plugin as the reader.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">frame ── macro.data.call ──► Wiki: who is reading, may they? ──► plugin: wiki_pages.macro_action
+                                 (published block, its params)        (your code, your data)</code></pre>
+      <h2 id="declare-the-actions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Declare the actions</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml (excerpt)</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">permissions: [services:provide, db:own]
+provides:
+  - wiki_pages.macro_action
+ui:
+  slots:
+    - id: kudos
+      slot: content.macro
+      entry: ui/index.html
+      data:
+        actions:
+          - {name: get}                              # a read
+          - {name: toggle, write: true}              # needs a click
+          - {name: reset, write: true, editor: true} # only people who can edit the page
+        live: true                                   # tell other readers when it changes
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>1 to 12 actions per slot; names are lowercase letters, digits and <span class="font-mono text-sm break-words">_</span>.</li><li><span class="font-mono text-sm break-words">write</span> actions change data: the Wiki asks for a click in the frame, and refuses them on an archived space or a page in the trash.</li><li><span class="font-mono text-sm break-words">editor</span> actions are only for people who may edit the page.</li><li><span class="font-mono text-sm break-words">live: true</span> makes the Wiki tell everyone viewing the page when a write changed the block.</li></ul>
+      <h2 id="every-block-has-an-id" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Every block has an id</h2>
+      <p class="text-muted mb-4">The editor gives every block an id (12 to 22 letters and digits), and keeps it while the block is moved or edited. A copied, pasted or duplicated block gets a new one, so it starts with no data. Key your data by page and block: the same block id on two pages is two blocks.</p>
+      <h2 id="the-service" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The service</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Input</th><th></th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">slot</span>, <span class="font-mono text-sm break-words">action</span></td><td>The screen and the action, both declared</td></tr><tr><td><span class="font-mono text-sm break-words">block</span>, <span class="font-mono text-sm break-words">page</span></td><td>The block's id and the page's id</td></tr><tr><td><span class="font-mono text-sm break-words">params</span></td><td>The block's parameters from the <strong class="text-text">published</strong> page, never from the browser</td></tr><tr><td><span class="font-mono text-sm break-words">input</span></td><td>What the frame sent: a JSON object, at most 8 KB. Untrusted</td></tr><tr><td><span class="font-mono text-sm break-words">viewer</span></td><td><span class="font-mono text-sm break-words">id</span> (the person), <span class="font-mono text-sm break-words">canEdit</span> (may edit the page), <span class="font-mono text-sm break-words">people</span> (may see the space's people)</td></tr><tr><td><span class="font-mono text-sm break-words">now</span></td><td>The server's time</td></tr></tbody></table></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Answer</th><th></th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">result</span></td><td>Any JSON, at most 64 KB. The frame gets it as it is</td></tr><tr><td><span class="font-mono text-sm break-words">notify</span></td><td>For write actions: <span class="font-mono text-sm break-words">true</span> tells the block's other readers to read again</td></tr><tr><td><span class="font-mono text-sm break-words">people</span></td><td>Up to 50 user ids the result mentions. The Wiki answers their names and initials to readers who may see the space's people, and leaves them out for others</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">When <span class="font-mono text-sm break-words">viewer.people</span> is false, the result must not name or identify anyone: no ids, no names, counts only. Guests and people who can't see the space's members read pages too.</p></div>
+      <p class="text-muted mb-4">An error answer, or no answer within 3 seconds, reaches the frame as <span class="font-mono text-sm break-words">unavailable</span>. Refusals your block expects (a closed poll, a full list) belong in <span class="font-mono text-sm break-words">result</span>, so the frame can say why.</p>
+      <h2 id="in-the-frame" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. In the frame</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Host method</th><th>Does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">macro.data.call({action, input?})</span></td><td>Runs an action. Answers <span class="font-mono text-sm break-words">{result, people?, serverNow}</span>. At most 4 at once</td></tr><tr><td><span class="font-mono text-sm break-words">macro.data.wait()</span></td><td>Waits up to 25 seconds; answers <span class="font-mono text-sm break-words">{changed: true}</span> as soon as the block changed. Call it with <span class="font-mono text-sm break-words">timeoutMs: 30000</span>, one at a time</td></tr><tr><td><span class="font-mono text-sm break-words">macro.file.info({field})</span></td><td>The file a <span class="font-mono text-sm break-words">file</span> field names: <span class="font-mono text-sm break-words">{id, name, size, type, version}</span> or <span class="font-mono text-sm break-words">null</span></td></tr><tr><td><span class="font-mono text-sm break-words">macro.file.read({field, offset?, length?})</span></td><td>Reads that file in slices of up to 1 MB: <span class="font-mono text-sm break-words">{data (base64), size, done}</span></td></tr><tr><td><span class="font-mono text-sm break-words">macro.file.pick({field})</span></td><td>Editor and dialog only, after a click: opens the Wiki's file picker</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Errors have stable codes: <span class="font-mono text-sm break-words">forbidden</span>, <span class="font-mono text-sm break-words">not_published</span> (the page has no published version with this block yet), <span class="font-mono text-sm break-words">too_fast</span>, <span class="font-mono text-sm break-words">read_only</span>, <span class="font-mono text-sm break-words">needs_user_action</span>, <span class="font-mono text-sm break-words">no_id</span> and <span class="font-mono text-sm break-words">unavailable</span>. The context adds <span class="font-mono text-sm break-words">canEdit</span> and <span class="font-mono text-sm break-words">live</span>, never who the reader is.</p>
+      <h2 id="page-files" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Page files</h2>
+      <p class="text-muted mb-4">A <span class="font-mono text-sm break-words">file</span> field holds the id of one of the page's files. The Wiki links it to the version when the page is published, so readers read the file that version showed, and the frame reads it as the reader: the plugin's backend never sees it. Files are at most 50 MB, of the field's <span class="font-mono text-sm break-words">accept</span> types.</p>
+      <h2 id="live-updates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Live updates</h2>
+      <p class="text-muted mb-4">While a page with a <span class="font-mono text-sm break-words">live</span> block is open and visible, the Wiki keeps one connection for the page. After a write that answered <span class="font-mono text-sm break-words">notify: true</span>, every viewer's <span class="font-mono text-sm break-words">macro.data.wait</span> answers <span class="font-mono text-sm break-words">changed</span>, and each frame reads the block again as its own reader. The notice is only a hint: it may come twice, late or not at all, and frames are also told to read again every minute. Never put data in it.</p>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Limits</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Per person and page: 120 reads and 30 writes a minute; per page, 600 calls a minute. Over that the frame gets <span class="font-mono text-sm break-words">too_fast</span>.</li><li>Only signed-in people in a browser: an API token can't call block actions, and guests' frames get no data methods.</li><li>Blocks inside included pages, version previews and blocks past the first 20 on a page show their text and get no data.</li></ul>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <p class="text-muted mb-4">A write action that succeeded raises <span class="font-mono text-sm break-words">page.block.action</span> (after only): the page, the block, the plugin, the slot, the action and who did it, never the input or the result. Reads raise nothing.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

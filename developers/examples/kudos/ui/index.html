@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  Kudos block. The Wiki draws this page sandboxed wherever a page holds the
+  block, in the reading view and in the editor. It never sees who the
+  reader is: it asks the plugin through the Wiki (macro.data.call), which
+  runs the action as the reader on the published block. Style only with
+  --dx-* variables; set text with textContent, never markup.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kudos</title>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body {
+      font-family: var(--dx-font-sans, system-ui, sans-serif);
+      font-size: var(--dx-text-sm);
+      color: var(--dx-color-text);
+      padding: var(--dx-space-3) var(--dx-space-4);
+      display: flex; align-items: center; gap: var(--dx-space-3); flex-wrap: wrap;
+    }
+    button {
+      font: inherit; cursor: pointer;
+      padding: var(--dx-space-2) var(--dx-space-4);
+      border-radius: var(--dx-radius-full);
+      border: 1px solid var(--dx-color-border);
+      background: var(--dx-color-surface); color: var(--dx-color-text);
+    }
+    button[aria-pressed="true"] { background: var(--dx-color-primary); border-color: var(--dx-color-primary); color: var(--dx-color-primary-fg); }
+    button:disabled { cursor: default; opacity: .6; }
+    button:focus-visible { outline: 2px solid var(--dx-color-primary); outline-offset: 2px; }
+    .note { color: var(--dx-color-text-muted); }
+  </style>
+</head>
+<body>
+  <button id="give" type="button" aria-pressed="false"></button>
+  <span id="count" aria-live="polite"></span>
+  <span class="note" id="note"></span>
+  <script type="module">
+    import { connect } from './sdk.js';
+
+    const text = {
+      en: { count: (n) => (n === 1 ? '1 kudos' : `${n} kudos`), publish: 'Publish the page to collect kudos.', busy: 'Kudos are paused. Try again in a moment.' },
+      de: { count: (n) => `${n} Kudos`, publish: 'Veröffentlichen Sie die Seite, um Kudos zu sammeln.', busy: 'Kudos sind pausiert. Versuchen Sie es gleich noch einmal.' },
+    };
+    const $ = (id) => document.getElementById(id);
+    const dx = await connect();
+    const t = () => text[dx.pickLocale(Object.keys(text))];
+
+    // The parameters come from the page: read them with care.
+    const p = dx.context.params && typeof dx.context.params === 'object' ? dx.context.params : {};
+    const label = typeof p.label === 'string' && p.label.trim() ? p.label.slice(0, 60) : 'Nice work';
+    $('give').textContent = label;
+
+    const show = (s) => {
+      $('give').setAttribute('aria-pressed', String(Boolean(s.mine)));
+      $('count').textContent = t().count(Number(s.count) || 0);
+      $('note').textContent = '';
+    };
+    const fail = (err) => {
+      // A block that isn't published yet has no data: not_published.
+      $('note').textContent = err?.code === 'not_published' ? t().publish : t().busy;
+    };
+    const get = () => dx.request('macro.data.call', { action: 'get' }).then((r) => show(r.result), fail);
+
+    // A write action needs the reader's click: the Wiki refuses it otherwise.
+    $('give').addEventListener('click', async () => {
+      $('give').disabled = true;
+      try {
+        show((await dx.request('macro.data.call', { action: 'toggle' })).result);
+      } catch (err) {
+        fail(err);
+      } finally {
+        $('give').disabled = false;
+      }
+    });
+
+    await get();
+
+    // Live: wait until the Wiki says the block changed (someone else gave
+    // kudos), then read again as this reader. Stop when waiting fails.
+    while (dx.context.live) {
+      try {
+        const { changed } = await dx.request('macro.data.wait', {}, { timeoutMs: 30000 });
+        if (changed) await get();
+      } catch {
+        break;
+      }
+    }
+  </script>
+</body>
+</html>

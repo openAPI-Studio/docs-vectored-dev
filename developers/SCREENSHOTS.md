@@ -1,6 +1,6 @@
 # Plugin developer docs — screenshots needed
 
-16 screenshots. Save each one into `developers/assets/` using the
+19 screenshots. Save each one into `developers/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -70,10 +70,22 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Tutorial: your first block
 
-- [ ] `wiki-block-progress-bar-edit.png`
-      The block in the editor: the bar and its form, drawn by the plugin in a frame
+- [ ] `wiki-block-progress-bar.png`
+      Progress bar blocks in a wiki page, drawn in the Wiki's own styles
 - [ ] `macros-plugin-block.png`
       A plugin block on a published wiki page
+
+## Blocks
+
+- [ ] `editor-insert-plugin-group.png`
+      The editor's Insert menu: a plugin's blocks grouped under its title, each with its icon and description
+
+## Block settings and edit dialogs
+
+- [ ] `editor-block-settings.png`
+      The Block tab beside the editor: settings the Wiki draws from a plugin's schema (here the built-in Macro toolkit's poll), with a button that runs one of its data actions
+- [ ] `editor-block-edit-dialog.png`
+      An edit page in the Wiki's dialog: the plugin draws the editor and the preview; the Wiki draws the frame, Save and Cancel
 
 ## Tutorial: an automation action
 

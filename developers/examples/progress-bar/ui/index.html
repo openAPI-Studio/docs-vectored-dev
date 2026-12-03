@@ -3,8 +3,11 @@
   Sample wiki plugin block (the wiki's content.macro slot). The host draws
   this page sandboxed wherever a page holds the block, and tells it the
   block's parameters in its context: { mode: "view" | "edit", params }.
-  In the editor it changes them with the host method macro.update, which
-  stores them in the page with a line of text for readers without the frame.
+  The manifest declares the block's settings (label, percent, colour): the
+  wiki draws them in the editor's side panel and restarts this frame with
+  the new parameters. In the editor the frame then sends the block's line
+  of text for readers without the frame (macro.update with text only, which
+  the wiki takes once right after its panel changed the block).
   Style only with --dx-* variables; text comes from messages.js in the
   user's language; set text with textContent, never markup.
 -->
@@ -28,35 +31,6 @@
     .value { color: var(--dx-color-text-muted); font-variant-numeric: tabular-nums; }
     .track { height: var(--dx-space-3); border-radius: var(--dx-radius-full); background: var(--dx-color-border); overflow: hidden; }
     .fill { height: 100%; border-radius: var(--dx-radius-full); background: var(--dx-color-primary); transition: inline-size var(--dx-duration-normal) var(--dx-ease-standard); }
-    form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--dx-space-3); margin-top: var(--dx-space-4); }
-    form[hidden] { display: none; }
-    label { display: flex; flex-direction: column; gap: var(--dx-space-1); color: var(--dx-color-text-muted); font-size: var(--dx-text-xs); }
-    label.grow { flex: 1 1 12rem; }
-    input {
-      min-height: var(--dx-size-touch-target);
-      padding: var(--dx-space-2) var(--dx-space-3);
-      border-radius: var(--dx-radius-sm);
-      border: 1px solid var(--dx-color-border);
-      background: var(--dx-color-background);
-      color: var(--dx-color-text);
-      font: inherit;
-      font-size: var(--dx-text-sm);
-    }
-    input[type="number"] { inline-size: 7rem; }
-    input:focus-visible, button:focus-visible { outline: var(--dx-focus-ring-width) solid var(--dx-color-primary); outline-offset: var(--dx-focus-ring-offset); }
-    button {
-      min-height: var(--dx-size-touch-target);
-      padding: var(--dx-space-2) var(--dx-space-4);
-      border-radius: var(--dx-radius-sm);
-      border: 1px solid var(--dx-color-primary);
-      background: var(--dx-color-primary);
-      color: var(--dx-color-primary-fg);
-      font: inherit;
-      font-weight: var(--dx-font-weight-semibold);
-      cursor: pointer;
-    }
-    .note { margin: var(--dx-space-2) 0 0; color: var(--dx-color-text-muted); font-size: var(--dx-text-xs); min-height: 1lh; }
-    .note.error { color: var(--dx-color-error); }
   </style>
 </head>
 <body>
@@ -65,13 +39,6 @@
     <span class="value" id="value"></span>
   </div>
   <div class="track" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="fill"></div></div>
-  <form id="form" hidden>
-    <label class="grow"><span data-t="label">Label</span><input id="in-label" maxlength="200" autocomplete="off"></label>
-    <label><span data-t="percent">Done (%)</span><input id="in-percent" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
-    <button type="submit" data-t="save">Save</button>
-  </form>
-  <p class="note" id="note" role="status" hidden></p>
-
   <script type="module">
     import { connect } from './sdk.js';
     import { catalogs } from './messages.js';
@@ -83,44 +50,29 @@
 
     // The block's parameters, from the page: anything a writer put there, so read with care.
     const p = dx.context.params && typeof dx.context.params === 'object' ? dx.context.params : {};
-    let label = typeof p.label === 'string' ? p.label.slice(0, 200) : '';
-    let percent = Number.isFinite(p.percent) ? Math.min(100, Math.max(0, Math.round(p.percent))) : 0;
+    const label = typeof p.label === 'string' ? p.label.slice(0, 200) : '';
+    const percent = Number.isFinite(p.percent) ? Math.min(100, Math.max(0, Math.round(p.percent))) : 0;
     const editing = dx.context.mode === 'edit';
+    // A colour name from the settings, drawn with the host's chart tokens.
+    const colors = { blue: 1, teal: 2, amber: 3, violet: 4, pink: 5, slate: 6 };
+    const fill = typeof p.color === 'string' && Object.hasOwn(colors, p.color) ? `var(--dx-color-chart-${colors[p.color]})` : 'var(--dx-color-primary)';
 
     const draw = () => {
       m = catalogs[dx.pickLocale(Object.keys(catalogs))];
-      document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
       const shown = new Intl.NumberFormat(dx.locale, { style: 'percent', maximumFractionDigits: 0 }).format(percent / 100);
       $('label').textContent = label || t('untitled');
       $('value').textContent = t('done', { percent: shown });
       $('fill').style.inlineSize = percent + '%';
+      $('fill').style.background = fill;
       $('bar').setAttribute('aria-valuenow', String(percent));
       $('bar').setAttribute('aria-label', label || t('untitled'));
     };
 
+    // The text is what readers without the frame see, and what search finds.
+    // The wiki takes it only right after its panel changed the block; any
+    // other time it refuses, and the block keeps the text it has.
     if (editing) {
-      $('form').hidden = false;
-      $('in-label').value = label;
-      $('in-percent').value = String(percent);
-      $('form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const nextLabel = $('in-label').value.trim().slice(0, 200);
-        const nextPercent = Math.min(100, Math.max(0, Math.round(Number($('in-percent').value) || 0)));
-        const note = $('note');
-        note.hidden = false;
-        try {
-          // The text is what readers without the frame see, and what search finds.
-          await dx.request('macro.update', { params: { label: nextLabel, percent: nextPercent }, text: (nextLabel ? nextLabel + ' ' : '') + nextPercent + '%' });
-          label = nextLabel;
-          percent = nextPercent;
-          draw();
-          note.className = 'note';
-          note.textContent = t('saved');
-        } catch (err) {
-          note.className = 'note error';
-          note.textContent = t('failed', { code: err.code });
-        }
-      });
+      dx.request('macro.update', { text: (label ? label + ' ' : '') + percent + '%' }).catch(() => {});
     }
     draw();
     dx.onLocaleChange(draw);

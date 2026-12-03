@@ -1,9 +1,11 @@
-# Wiki: a block people insert from the editor's "/" menu. It also gives
-# search the bar's text, and turns another wiki's "progress" macro into
-# this block when a space is imported.
+# Wiki: a block people insert from the editor's "/" and Insert menus. The
+# Wiki draws its settings in the editor's side panel from the schema below,
+# so the frame only draws the bar. It also gives search the bar's text, and
+# turns another wiki's "progress" macro into this block on import.
 name: progress-bar
 id: com.example.progress-bar
 version: 1.0.0
+title: {en: Progress bars, de: Fortschrittsbalken}
 type: embedded
 description: Adds a progress bar block to wiki pages, gives search its label and percentage, and converts imported progress macros.
 author: Example Ltd
@@ -18,3 +20,23 @@ ui:
       slot: content.macro
       label: {en: Progress bar, de: Fortschrittsbalken}
       entry: ui/index.html
+      icon: chart
+      description: {en: "A bar that shows how far something is done", de: "Ein Balken, der zeigt, wie weit etwas erledigt ist"}
+      settings:
+        fields:
+          - key: label
+            type: text
+            label: {en: Label, de: Bezeichnung}
+            maxLength: 200
+          - key: percent
+            type: number
+            as: slider
+            label: {en: Done (%), de: Erledigt (%)}
+            min: 0
+            max: 100
+            step: 1
+            default: 0
+          - key: color
+            type: color
+            label: {en: Colour, de: Farbe}
+            default: default
