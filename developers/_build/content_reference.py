@@ -78,6 +78,10 @@ GROUPS = [
     ("Automations", ["RaiseTrigger"]),
     ("Product calls", ["ModuleCall"]),
     ("Depotex: artifacts and documentation (AI tools only)", ["SearchArtifacts", "ArtifactVersion", "ArtifactAttachments", "ArtifactSBOM", "ArtifactVulnerabilities", "SearchComponents", "Advisory", "ArtifactDownloadLink", "QuarantineVersion", "ReleaseVersion", "PromoteVersion", "SearchDocs", "GetDoc", "DocSources"]),
+    ("Extension points (products that offer them)", ["Extend", "Extended", "ExtensionError"]),
+    ("Inbound endpoints (products that offer them)", ["Inbound", "Delivery.Body", "Delivery.Read", "Received", "Reject", "RetryDelivery"]),
+    ("Scheduled tasks (products that offer them)", ["RunTask", "Continue", "Again", "TaskDone", "TaskError"]),
+    ("Files on items (products that offer them)", ["PutFile", "ListFiles", "GetFile", "ReadFile", "LinkFile", "DeleteFile", "FilesUsage"]),
     ("Errors", ["HostError.Error"]),
 ]
 
@@ -147,7 +151,7 @@ def host_methods_blocks():
             ["`onThemeChange(fn)`, `onLocaleChange(fn)`", "Called after the person changes theme or language."],
             ["`resize(height)`", "Reports the height now; the SDK does it for you as the page changes."],
         ]),
-        P("`kit.js` (`@vectored/plugin-sdk/kit`) adds small helpers built on the client: `h` and `render` to build elements, `messages` for catalogs with plurals, `date` and `list` in the person's language, and form parts (`button`, `field`, `choice`, `alert`, `badge`) styled with the product's tokens. Their types ship in `kit.d.ts`."),
+        P("`kit.js` (`@vectored/plugin-sdk/kit`) adds small helpers built on the client: `h` and `render` to build elements, `messages` for catalogs with plurals, `date` and `list` in the person's language, form parts (`button`, `field`, `input`, `select`, `choice`, `alert`) and display parts (`badge` in every tone, `table`, `empty`, `progress`) styled with the product's tokens. Their types ship in `kit.d.ts`."),
     ]
 
 
@@ -168,7 +172,57 @@ def slots_blocks():
         H("Product host calls"),
         P("Calls a product adds on top of the platform's, made with `guest.ModuleCall(op, args)` from an AI tool call, with the permissions that product documents."),
         TABLE(["Call", "Product", "Kind"], mod_rows),
+    ] + declarative_blocks()
+
+
+# --- declarative data ---------------------------------------------------------------
+
+def schema_limits(prop):
+    """One schema property as a short line: its type and the limits it has."""
+    parts = []
+    t = prop.get("type")
+    if t:
+        parts.append("/".join(t) if isinstance(t, list) else t)
+    if "enum" in prop:
+        parts.append("one of " + ", ".join(f"`{e}`" for e in prop["enum"]))
+    for key, word in (("minLength", "at least {} characters"), ("maxLength", "at most {} characters"),
+                      ("minItems", "at least {} items"), ("maxItems", "at most {} items"),
+                      ("minimum", "at least {}"), ("maximum", "at most {}"), ("format", "format {}")):
+        if key in prop:
+            parts.append(word.format(prop[key]))
+    if prop.get("type") == "array" and isinstance(prop.get("items"), dict):
+        inner = prop["items"]
+        if "properties" in inner:
+            parts.append("items: " + "; ".join(f"`{k}` " + schema_limits(v) for k, v in inner["properties"].items()))
+        else:
+            parts.append("items: " + schema_limits(inner))
+    return ", ".join(parts)
+
+
+def declarative_blocks():
+    r = REF.get("renderers")
+    if not r:
+        return []
+    blocks = [
+        H("Declarative data"),
+        P("The shapes a product draws for a plugin at its declarative extension points, with its own components (products that offer extension points only). Data that doesn't fit exactly is a failed answer. How to use them: [Extend a product](extend-a-product.html#return-data-the-product-draws)."),
     ]
+    for d in r.get("list", []):
+        blocks.append(P(f"**`{d['name']}`**: {clean(d.get('doc', ''))}"))
+        props = (d.get("schema") or {}).get("properties") or {}
+        req = set((d.get("schema") or {}).get("required") or [])
+        if props:
+            blocks.append(TABLE(["Field", "Required", "Type and limits"],
+                                [[f"`{k}`", "yes" if k in req else "", schema_limits(v)] for k, v in props.items()]))
+    f = r.get("form")
+    if f:
+        labels = {"maxDepth": "levels of nested groups", "maxEnum": "characters in a text option", "maxHelp": "characters of help text",
+                  "maxLabel": "characters of a label", "maxOptions": "options of a choice", "maxProperties": "fields"}
+        rows = [[f"`{k}`", f"at most {v} {labels.get(k, '')}".strip()] for k, v in f.items() if k != "widgets"]
+        if f.get("widgets"):
+            rows.append(["`widgets`", ", ".join(f"`{w}`" for w in f["widgets"])])
+        blocks += [P("**Settings forms**: the limits a form's JSON schema is checked against."), TABLE(["Limit", "Value"], rows)]
+    return blocks
 
 
 # --- host calls ---------------------------------------------------------------------
@@ -197,6 +251,15 @@ OPS = {
     "docs.search": ("docs:search", "Depotex: search documentation inside artifacts (`SearchDocs`)."),
     "docs.get": ("docs:search", "Depotex: read one document (`GetDoc`)."),
     "docs.sources": ("docs:search", "Depotex: which artifacts carry documentation (`DocSources`)."),
+    "files.put": ("files:items", "Products that offer it: store a file on an item (`PutFile`)."),
+    "files.list": ("files:items", "Products that offer it: list the plugin's files on an item (`ListFiles`)."),
+    "files.get": ("files:items", "Products that offer it: one file's details (`GetFile`)."),
+    "files.read": ("files:items", "Products that offer it: read part of a file (`ReadFile`)."),
+    "files.link": ("files:items", "Products that offer it: a five-minute link for the person the call is for (`LinkFile`)."),
+    "files.delete": ("files:items", "Products that offer it: delete a file (`DeleteFile`)."),
+    "files.usage": ("files:items", "Products that offer it: the plugin's files against its quota (`FilesUsage`)."),
+    "inbound.read": ("inbound:receive", "Products that offer it: read part of a delivery's body (`Delivery.Read`)."),
+    "viewer.can": ("rbac.permissions", "Products that keep roles as data: whether the person calling a tool holds one of the plugin's own permissions."),
 }
 
 CODES = {
@@ -272,7 +335,7 @@ REFERENCE = [
     ("reference-slots-services", {
         "label": "Slots and services", "title": "Slots, services and product calls", "icon": "list",
         "desc": "Where plugins add screens, what products ask plugins to answer, and product-specific calls.",
-        "keywords": ["slots", "services", "content.macro", "nav.page", "sbom.scan", "wiki_pages.macro_render"],
+        "keywords": ["slots", "services", "content.macro", "nav.page", "sbom.scan", "wiki_pages.macro_render", "declarative", "badge", "chart", "renderers"],
         "blocks": slots_blocks(),
     }),
     ("reference-host-calls", {

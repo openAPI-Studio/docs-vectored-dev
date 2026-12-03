@@ -55,6 +55,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-03", "Plugins", "A plugin can add permissions of its own that roles carry: its setup guide and **Details** list each one with where it applies, the roles it suggests and whether it allows changes, for you to approve with its other permissions ([Plugins](plugins.html#permissions))."),
     ("2026-12-02", "Plugins", "A plugin manifest can give the plugin a display name per language (`title`), shown where its screens are grouped instead of the package name ([Plugins](plugins.html))."),
     ("2026-12-02", "Plugins", "Depotex now comes with its plugins built in (the API explorer and the MCP server for AI applications), none installed by default: **Settings → Plugins → Install new → Browse built-in plugins** installs one with a click, then it is set up like any other ([Built-in plugins](plugins.html#built-in-plugins))."),
     ("2026-11-29", "Migration", "The nx2dx migration tool now copies read-only and offline Nexus repositories (finished with `apply --finish`), counts versions already in Depotex by checksum, adds credentials and group changes on a re-run, honours rate limits and no longer stops at unusual file names or missing folders ([Move from Nexus](migrate-from-nexus.html))."),

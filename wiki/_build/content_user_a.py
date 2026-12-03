@@ -213,7 +213,8 @@ USER_A = [
                 "A version published as a **Minor change** doesn't alert watchers.",
                 "You aren't alerted about your own publish.",
                 "A new comment on a page you watch alerts you too. See [Comments](comments.html).",
-                "You are only alerted while you can still read the page.",
+                "You are only alerted while you can still read the page and your account is active.",
+                "If a publish also mentions you, you get the mention alert for it, not the watchers' alert as well.",
             ]),
             NOTE("Watching a whole space or a label isn't available yet: watch the pages you care about."),
 
@@ -223,6 +224,7 @@ USER_A = [
                 "The list offers active people of the space's organization, matched on their name (never their email). In a private space, only the space's members and administrators who read every space can be mentioned: add someone to the space to mention them.",
                 "Mentioning needs permission to see people's profiles; editors without it don't get the list.",
                 "Readers who may not see people's profiles, and visitors who aren't signed in, see the name only.",
+                "Someone mentioned on a page locked so they can't read it isn't alerted. Once they can read it again, the next publish that still mentions them alerts them.",
             ]),
 
             H("Choosing which alerts you get"),

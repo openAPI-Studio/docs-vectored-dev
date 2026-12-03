@@ -170,6 +170,7 @@ scrape_configs:
                 ["`depotex_ratelimit_fallback_total{reason}`", "Checks a server made in its own memory although Redis is configured: `redis_error`, `backoff` (Redis skipped for a few seconds after an error) or `canceled`"],
                 ["`depotex_ratelimit_redis_up`", "1 while the server reaches Redis for rate limits, 0 while it counts on its own. Missing on servers without Redis"],
                 ["`depotex_ratelimit_check_duration_seconds{store}`", "How long a rate limit check took, in Redis or in memory"],
+                ["`depotex_events_delivery_lag_seconds{subscriber}`", "Time from an event to its successful delivery (retries included), for each subscriber that runs on its own dispatch lane, on the server that delivered it. Only present on servers whose product gives subscribers their own lane; Depotex and the Wiki don't today, so they show nothing new"],
                 ["`go_*`, `process_*`", "The server process: memory, goroutines, CPU, open files"],
             ]),
             P("Metrics never carry who made a request (no user, token or address labels). To see who was limited, use the **Activity** tab of [Rate limits](rate-limits.html)."),

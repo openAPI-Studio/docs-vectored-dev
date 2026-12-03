@@ -1228,6 +1228,8 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
                 ["`mcp:serve`", "Offer tools to AI applications at its own address, `/mcp/<plugin name>` (see [OAuth applications](oauth-applications.html))"],
             ]),
             P("A plugin can't be activated with only some of the permissions it asks for. Without these permissions a plugin has no database, network or file access; with them it reaches only its own data and the addresses it lists."),
+            P("A plugin can also add permissions of its own that roles carry, such as \"Approve a release\". Its setup guide and its **Details** list each one with where it applies, the roles it suggests and **Allows changes** when it lets people change something; you approve them with the plugin's other permissions. An update that adds one, or changes where one applies, which roles it suggests or whether it allows changes, waits for approval again. They count only while the plugin is active: deactivating it takes them from everyone, and uninstalling it removes them from every role. API tokens never carry them."),
+            SHOT("plugins-activate-role-permissions.png", "Activating a plugin that adds permissions to roles: each with where it applies, the roles it suggests and Allows changes"),
 
             H("Plugin blocks in pages"),
             P("A plugin can add a kind of block to pages, such as a progress bar, a chart or a status badge. It declares a screen for the `content.macro` slot in its package. While the plugin is active, the editor's **/** menu lists one item per such screen, labelled with the screen's name; see [Macros](macros.html) for how writers use them."),
