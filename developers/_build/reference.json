@@ -69,16 +69,16 @@
       "doc": "adds its extends block's declarations to a product's extension points"
     },
     {
+      "name": "inbound:receive",
+      "doc": "Receives deliveries at the endpoints of the manifest's inbound block: outside systems call them with tokens the platform issues, and the plugin gets each delivery once."
+    },
+    {
       "name": "tasks:schedule",
       "doc": ""
     },
     {
       "name": "files:items",
       "doc": ""
-    },
-    {
-      "name": "inbound:receive",
-      "doc": "Receives deliveries at the endpoints of the manifest's inbound block: outside systems call them with tokens the platform issues, and the plugin gets each delivery once."
     }
   ],
   "manifest": [
@@ -146,14 +146,14 @@
           "doc": "Extends are the plugin's declarations for a product's declarative and backend extension points (extends.go), with the extends:points permission. Screens in its frame points go in ui.slots."
         },
         {
-          "key": "tasks",
-          "type": "[]Task",
-          "doc": "Tasks are interval or cron work the platform runs once per cluster (tasks.go), with the tasks:schedule permission."
-        },
-        {
           "key": "inbound",
           "type": "[]Inbound",
           "doc": "Inbound are endpoints outside systems call the plugin at (inbound.go), with the inbound:receive permission, through tokens the platform issues."
+        },
+        {
+          "key": "tasks",
+          "type": "[]Task",
+          "doc": "Tasks are interval or cron work the platform runs once per cluster (tasks.go), with the tasks:schedule permission."
         },
         {
           "key": "resources",
@@ -264,7 +264,7 @@
         {
           "key": "key",
           "type": "string",
-          "doc": "mcp:<plugin-defined>, such as mcp:artifacts:read"
+          "doc": "mcp:\u003cplugin-defined\u003e, such as mcp:artifacts:read"
         },
         {
           "key": "description",
@@ -492,41 +492,6 @@
       ]
     },
     {
-      "name": "Task",
-      "key": "tasks",
-      "doc": "Task is one entry of the manifest's tasks block.",
-      "fields": [
-        {
-          "key": "name",
-          "type": "string",
-          "doc": "Name is unique among the plugin's tasks: 1–63 lowercase letters, digits, _ and -."
-        },
-        {
-          "key": "label",
-          "type": "map[string]string",
-          "doc": "Label and Description by locale (en required for Label), shown to administrators with the task's last run."
-        },
-        {
-          "key": "description",
-          "type": "map[string]string"
-        },
-        {
-          "key": "schedule",
-          "type": "string",
-          "doc": "Schedule is a five-field cron expression in UTC (\"0 3 * * *\"); Every an interval (\"15m\", \"6h\"). Exactly one of them."
-        },
-        {
-          "key": "every",
-          "type": "string"
-        },
-        {
-          "key": "maxDuration",
-          "type": "string",
-          "doc": "MaxDuration is the longest one run may take (\"10m\"; default 5m, at most the installation's maximum). A run still going then is stopped and counts as timed out."
-        }
-      ]
-    },
-    {
       "name": "Inbound",
       "key": "inbound",
       "doc": "Inbound is one endpoint of the manifest's inbound block.",
@@ -569,6 +534,41 @@
           "key": "headers",
           "type": "[]string",
           "doc": "Headers are the request headers the plugin receives with a delivery (lower-case X-… names, at most 20, such as x-build-id). Empty: any X-… header that doesn't look like a credential. Credential-like names are never passed on, listed or not."
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "key": "tasks",
+      "doc": "Task is one entry of the manifest's tasks block.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "doc": "Name is unique among the plugin's tasks: 1–63 lowercase letters, digits, _ and -."
+        },
+        {
+          "key": "label",
+          "type": "map[string]string",
+          "doc": "Label and Description by locale (en required for Label), shown to administrators with the task's last run."
+        },
+        {
+          "key": "description",
+          "type": "map[string]string"
+        },
+        {
+          "key": "schedule",
+          "type": "string",
+          "doc": "Schedule is a five-field cron expression in UTC (\"0 3 * * *\"); Every an interval (\"15m\", \"6h\"). Exactly one of them."
+        },
+        {
+          "key": "every",
+          "type": "string"
+        },
+        {
+          "key": "maxDuration",
+          "type": "string",
+          "doc": "MaxDuration is the longest one run may take (\"10m\"; default 5m, at most the installation's maximum). A run still going then is stopped and counts as timed out."
         }
       ]
     },
@@ -894,7 +894,7 @@
     {
       "name": "RBAC",
       "key": "rbac",
-      "doc": "RBAC is the manifest's rbac section: permissions the plugin adds to the installation's roles. The platform namespaces each key with the plugin's id (<id>:<key>), so a plugin never declares or checks a core permission, nor another plugin's. An administrator approves them with the plugin's other permissions; while the plugin is not active every check of them fails, and uninstalling it removes them from every role.",
+      "doc": "RBAC is the manifest's rbac section: permissions the plugin adds to the installation's roles. The platform namespaces each key with the plugin's id (\u003cid\u003e:\u003ckey\u003e), so a plugin never declares or checks a core permission, nor another plugin's. An administrator approves them with the plugin's other permissions; while the plugin is not active every check of them fails, and uninstalling it removes them from every role.",
       "fields": [
         {
           "key": "permissions",
@@ -1240,7 +1240,7 @@
       {
         "name": "ModuleCall",
         "decl": "func ModuleCall(op string, args any) (json.RawMessage, error)",
-        "doc": "ModuleCall sends one of the product's own host calls, op \"<module>.<name>\" (the product documents its calls and their args), for the person calling the tool: reads need artifacts:read, writes artifacts:write and run only in write tools that are switched on. An op the product doesn't have is invalid.",
+        "doc": "ModuleCall sends one of the product's own host calls, op \"\u003cmodule\u003e.\u003cname\u003e\" (the product documents its calls and their args), for the person calling the tool: reads need artifacts:read, writes artifacts:write and run only in write tools that are switched on. An op the product doesn't have is invalid.",
         "file": "host.go"
       },
       {
@@ -1286,36 +1286,6 @@
         "file": "host.go"
       },
       {
-        "name": "RunTask",
-        "decl": "func RunTask(name string, fn func(TaskCall) TaskResult)",
-        "doc": "RunTask registers the handler of one of the manifest's tasks, by name.",
-        "file": "tasks.go"
-      },
-      {
-        "name": "TaskAgain",
-        "decl": "func TaskAgain(state any) TaskResult",
-        "doc": "TaskAgain ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.",
-        "file": "tasks.go"
-      },
-      {
-        "name": "TaskContinue",
-        "decl": "func TaskContinue(state any) TaskResult",
-        "doc": "TaskContinue ends a run keeping state for the next one (a cursor).",
-        "file": "tasks.go"
-      },
-      {
-        "name": "TaskDone",
-        "decl": "func TaskDone() TaskResult",
-        "doc": "TaskDone ends a run; the next one comes on the schedule.",
-        "file": "tasks.go"
-      },
-      {
-        "name": "TaskError",
-        "decl": "func TaskError(msg string) TaskResult",
-        "doc": "TaskError is a failed run: it is recorded, and the next one comes on the schedule with the previous state.",
-        "file": "tasks.go"
-      },
-      {
         "name": "Continue",
         "decl": "func Continue(state any) DeliveryResult",
         "doc": "Continue: call again with state (at most 64 KiB as JSON) as Delivery.State, to work through a large delivery in steps.",
@@ -1356,6 +1326,36 @@
         "decl": "func RetryDelivery(err error) DeliveryResult",
         "doc": "RetryDelivery: handling failed for now; the host retries with backoff, then keeps the delivery as failed for good.",
         "file": "inbound.go"
+      },
+      {
+        "name": "RunTask",
+        "decl": "func RunTask(name string, fn func(TaskCall) TaskResult)",
+        "doc": "RunTask registers the handler of one of the manifest's tasks, by name.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskAgain",
+        "decl": "func TaskAgain(state any) TaskResult",
+        "doc": "TaskAgain ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskContinue",
+        "decl": "func TaskContinue(state any) TaskResult",
+        "doc": "TaskContinue ends a run keeping state for the next one (a cursor).",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskDone",
+        "decl": "func TaskDone() TaskResult",
+        "doc": "TaskDone ends a run; the next one comes on the schedule.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskError",
+        "decl": "func TaskError(msg string) TaskResult",
+        "doc": "TaskError is a failed run: it is recorded, and the next one comes on the schedule with the previous state.",
+        "file": "tasks.go"
       }
     ],
     "types": [

@@ -178,7 +178,7 @@ OFFERED = [
                 "Every call acts for the person it is made for (a screen's, a tool's or an extension's call) and the product checks that person's access to the item. In a task or an after-event there is no person.",
                 "`PutFile` and `DeleteFile` work from tasks and hooks, but in AI tools only from a write tool (`readOnly: false`) that an administrator has switched on, like artifact writes; from a read tool they fail with `permission_denied`.",
                 "A plugin only ever reaches its own files.",
-                "Files count as the plugin's data: the plugin's page lists them in its data summary, uninstalling asks whether to keep or delete them, **Restart and reset data** deletes them, and kept files are deleted with the other leftover data. The deleted count is in `plugin.data.delete` (`files`).",
+                "Files count as the plugin's data: the plugin's page lists them in its data summary, uninstalling asks whether to keep or delete them, **Restart and reset data** deletes them, and kept files are deleted with the other leftover data.",
             ]),
             H("From the plugin's screens"),
             P("A screen lists, uploads and deletes as the viewer through the product's API, which takes a signed-in session only (API tokens and AI apps' tokens get 403 `plugin_files_session_only`): `GET` and `POST /api/plugin-files/{plugin}/items/{kind}/{id}` (multipart field `file`), `DELETE /api/plugin-files/{plugin}/files/{id}`. Each listed file has a `url` that opens it for that viewer for five minutes. Images (PNG, JPEG, GIF, WebP) open in place; other files download."),
