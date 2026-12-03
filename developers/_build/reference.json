@@ -564,6 +564,11 @@
           "key": "perMinute",
           "type": "int",
           "doc": "PerMinute is how many deliveries one token may send a minute (default 60, at most 600)."
+        },
+        {
+          "key": "headers",
+          "type": "[]string",
+          "doc": "Headers are the request headers the plugin receives with a delivery (lower-case X-… names, at most 20, such as x-build-id). Empty: any X-… header that doesn't look like a credential. Credential-like names are never passed on, listed or not."
         }
       ]
     },
@@ -1281,21 +1286,21 @@
         "file": "host.go"
       },
       {
-        "name": "Again",
-        "decl": "func Again(state any) TaskResult",
-        "doc": "Again ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.",
-        "file": "tasks.go"
-      },
-      {
-        "name": "Continue",
-        "decl": "func Continue(state any) TaskResult",
-        "doc": "Continue ends a run keeping state for the next one (a cursor).",
-        "file": "tasks.go"
-      },
-      {
         "name": "RunTask",
         "decl": "func RunTask(name string, fn func(TaskCall) TaskResult)",
         "doc": "RunTask registers the handler of one of the manifest's tasks, by name.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskAgain",
+        "decl": "func TaskAgain(state any) TaskResult",
+        "doc": "TaskAgain ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskContinue",
+        "decl": "func TaskContinue(state any) TaskResult",
+        "doc": "TaskContinue ends a run keeping state for the next one (a cursor).",
         "file": "tasks.go"
       },
       {
@@ -1309,6 +1314,12 @@
         "decl": "func TaskError(msg string) TaskResult",
         "doc": "TaskError is a failed run: it is recorded, and the next one comes on the schedule with the previous state.",
         "file": "tasks.go"
+      },
+      {
+        "name": "Continue",
+        "decl": "func Continue(state any) DeliveryResult",
+        "doc": "Continue: call again with state (at most 64 KiB as JSON) as Delivery.State, to work through a large delivery in steps.",
+        "file": "inbound.go"
       },
       {
         "name": "Delivery.Body",
@@ -1531,7 +1542,7 @@
       {
         "name": "TaskCall",
         "decl": "type TaskCall struct {\n\tTask        string          `json:\"task\"`\n\tScheduledAt time.Time       `json:\"scheduledAt\"`\n\tLastStatus  string          `json:\"lastStatus,omitempty\"`\n\tState       json.RawMessage `json:\"state,omitempty\"`\n\tManual      bool            `json:\"manual,omitempty\"`\n\tSettings    Settings        `json:\"settings\"`\n}",
-        "doc": "TaskCall is a run of one of the manifest's tasks (permission tasks:schedule). The platform runs each task once per cluster, on its schedule, while the plugin is active, within the task's maxDuration; make a run harmless to repeat (a run cut short by a stopped server runs again). State is what the previous run returned with Continue or Again (nil: none), LastStatus the previous run's outcome (success, failure, timeout, skipped; \"\" for the first run), Manual whether an administrator asked for this run. A task has no person: host calls act as the plugin's own background work.",
+        "doc": "TaskCall is a run of one of the manifest's tasks (permission tasks:schedule). The platform runs each task once per cluster, on its schedule, while the plugin is active, within the task's maxDuration; make a run harmless to repeat (a run cut short by a stopped server runs again). State is what the previous run returned with Continue or TaskAgain (nil: none), LastStatus the previous run's outcome (success, failure, timeout, skipped; \"\" for the first run), Manual whether an administrator asked for this run. A task has no person: host calls act as the plugin's own background work.",
         "file": "tasks.go"
       },
       {

@@ -79,8 +79,8 @@ GROUPS = [
     ("Product calls", ["ModuleCall"]),
     ("Depotex: artifacts and documentation (AI tools only)", ["SearchArtifacts", "ArtifactVersion", "ArtifactAttachments", "ArtifactSBOM", "ArtifactVulnerabilities", "SearchComponents", "Advisory", "ArtifactDownloadLink", "QuarantineVersion", "ReleaseVersion", "PromoteVersion", "SearchDocs", "GetDoc", "DocSources"]),
     ("Extension points (products that offer them)", ["Extend", "Extended", "ExtensionError"]),
-    ("Inbound endpoints (products that offer them)", ["Inbound", "Delivery.Body", "Delivery.Read", "Received", "Reject", "RetryDelivery"]),
-    ("Scheduled tasks (products that offer them)", ["RunTask", "Continue", "Again", "TaskDone", "TaskError"]),
+    ("Inbound endpoints (products that offer them)", ["Inbound", "Delivery.Body", "Delivery.Read", "Received", "Continue", "Reject", "RetryDelivery"]),
+    ("Scheduled tasks (products that offer them)", ["RunTask", "TaskContinue", "TaskAgain", "TaskDone", "TaskError"]),
     ("Files on items (products that offer them)", ["PutFile", "ListFiles", "GetFile", "ReadFile", "LinkFile", "DeleteFile", "FilesUsage"]),
     ("Errors", ["HostError.Error"]),
 ]
