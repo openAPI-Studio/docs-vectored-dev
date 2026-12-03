@@ -350,7 +350,7 @@ USER_B = [
     ("attachments-and-media", dict(
         label="Images &amp; videos", title="Images and Videos", icon="grid",
         desc="Add images with captions and videos (uploaded or from an allowed site) to a page; other files are in Files and attachments",
-        keywords=["image", "images", "picture", "upload", "paste", "drag", "caption", "alt text", "figure", "video", "youtube",
+        keywords=["image", "images", "picture", "frame", "frames", "polaroid", "shadow", "circle", "upload", "paste", "drag", "caption", "alt text", "figure", "video", "youtube",
                   "vimeo", "subtitles", "attachment", "attachments", "file"],
         blocks=[
             H("Images"),
@@ -361,8 +361,11 @@ USER_B = [
                 ["**Caption**", "One line under the image. With **Figure numbers** on in Page details, captioned images are numbered Figure 1, Figure 2, … for readers."],
                 ["**Width**", "Small (a quarter), Medium (half), Large (three quarters) or Full width."],
                 ["**Position**", "Left, Center or Right."],
+                ["**Frame**", "**Plain** (the default), **Polaroid** (a white card with the caption inside), **Shadow** (the picture lifted off the page) or **Circle** (cropped to a round, at most half the column wide, for portraits and logos)."],
             ]),
-            SHOT("attachments-and-media-image.png", "The image settings dialog: alternative text, caption, width and position"),
+            SHOT("page-image-frames.png", "Four images on a page: Polaroid, Shadow, Circle and no frame"),
+            P("Frames are offered once every server of the installation runs the version that brought them (see [Upgrades](upgrades.html#new-blocks-during-an-upgrade)). Framed pictures imported from Confluence keep their frame (see [Plugin macros](confluence-import.html#plugin-macros))."),
+            SHOT("attachments-and-media-image.png", "The image settings dialog: alternative text, caption, width, position and frame"),
             P("**Remove image** takes it out of the draft; readers keep seeing it in the versions that have it. Images pasted from other websites aren't taken: download and add the file."),
 
             H("Videos"),
@@ -499,7 +502,7 @@ USER_B = [
                 ["**N attachments lists have file name filters the wiki can't express**", "The list shows every file of its page. Edit its **File name filter** after the import if needed."],
                 ["**N lists of pages or posts had filters the wiki doesn't have**", "An excluded label, a space that isn't in the Wiki, an author or a date range was dropped from a list of pages, of posts or of tasks: it may list more than in Confluence."],
             ]),
-            P("Which macros become which blocks is listed in [How Confluence macros are imported](confluence-import.html#how-confluence-macros-are-imported)."),
+            P("Which macros become which blocks is listed in [How Confluence macros are imported](confluence-import.html#how-confluence-macros-are-imported). Macros of Confluence Cloud apps are offered to the Wiki's active plugins; the [Macro toolkit](macro-toolkit.html) turns its own app's macros into its blocks (see [Plugin macros](confluence-import.html#plugin-macros))."),
             NOTE("Imports are for the space's admins, and your administrator can turn them off or limit the upload size."),
         ])),
 

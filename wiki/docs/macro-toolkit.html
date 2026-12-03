@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macro toolkit — Wiki Docs</title>
+  <meta name="description" content="Twelve plugin blocks for pages: polls, mood check-ins, stopwatches, charts, Markdown, API references, 3D models, typewriter text, sticky notes, reveals, clocks and countdowns">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Macro toolkit</h1>
+      <p class="vc-lede">Twelve plugin blocks for pages: polls, mood check-ins, stopwatches, charts, Markdown, API references, 3D models, typewriter text, sticky notes, reveals, clocks and countdowns</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Macro toolkit</strong> is a plugin that comes with the Wiki. It adds twelve blocks to pages: three that readers take part in, four that show content, and five small ones.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Block</th><th>What it is for</th></tr></thead><tbody><tr><td><a href="#poll" class="text-cta hover:underline">Poll</a></td><td>Ask a question and let readers vote</td></tr><tr><td><a href="#mood-check-in" class="text-cta hover:underline">Mood check-in</a></td><td>Ask how the team is doing and show the mood at a glance</td></tr><tr><td><a href="#stopwatch" class="text-cta hover:underline">Stopwatch</a></td><td>A stopwatch with laps, shared by everyone on the page or each reader's own</td></tr><tr><td><a href="#chart" class="text-cta hover:underline">Chart</a></td><td>A bar, line, area or pie chart of a small table of numbers</td></tr><tr><td><a href="#markdown" class="text-cta hover:underline">Markdown</a></td><td>Text written in Markdown, shown formatted</td></tr><tr><td><a href="#openapi-reference" class="text-cta hover:underline">OpenAPI reference</a></td><td>An API reference drawn from an OpenAPI or Swagger file</td></tr><tr><td><a href="#3d-model" class="text-cta hover:underline">3D model</a></td><td>A 3D model readers can turn and zoom</td></tr><tr><td><a href="#typewriter" class="text-cta hover:underline">Typewriter</a></td><td>Text that types itself out as readers scroll to it</td></tr><tr><td><a href="#sticky-note" class="text-cta hover:underline">Sticky note</a></td><td>A short note on coloured paper</td></tr><tr><td><a href="#reveal" class="text-cta hover:underline">Reveal</a></td><td>Text hidden under a cover until a reader shows it</td></tr><tr><td><a href="#clock" class="text-cta hover:underline">Clock</a></td><td>The time in up to eight places, analog or digital</td></tr><tr><td><a href="#countdown" class="text-cta hover:underline">Countdown</a></td><td>Days, hours and minutes left until a date</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Needs:</strong> a Pro licence or higher, and the plugin installed and active. An administrator installs it from <strong class="text-text">Settings → Plugins → Install new → Browse built-in plugins</strong> (see <a href="../admin/plugins.html#built-in-plugins" class="text-cta hover:underline">Built-in plugins</a>). Nothing is installed by default.</p>
+      <h2 id="add-a-block-and-change-its-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Add a block and change its settings</h2>
+      <p class="text-muted mb-4">In the editor, the blocks are in the <strong class="text-text">Insert</strong> menu and the <strong class="text-text">/</strong> menu, grouped under the plugin. Pick one and it is added where the cursor is, with sensible settings to start from.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/editor-insert-plugin-group.png" alt="The editor&#x27;s Insert menu with the Macro toolkit&#x27;s twelve blocks grouped under the plugin" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">editor-insert-plugin-group.png</p>
+          <p class="text-xs text-muted max-w-md">The editor's Insert menu with the Macro toolkit's twelve blocks grouped under the plugin</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The editor's Insert menu with the Macro toolkit's twelve blocks grouped under the plugin</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Each block's settings are in the side panel's <strong class="text-text">Block</strong> tab: select <strong class="text-text">Settings</strong> in the block's header. Changes show in the page at once and can be undone like any edit. Chart, Markdown and OpenAPI reference also have an <strong class="text-text">Edit</strong> button (<strong class="text-text">Edit data</strong> or <strong class="text-text">Edit source</strong>) that opens a larger dialog; its changes reach the block when you select <strong class="text-text">Save</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/editor-block-settings.png" alt="A Poll block selected in the editor, with its settings in the side panel&#x27;s Block tab: question, type, answers and results" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">editor-block-settings.png</p>
+          <p class="text-xs text-muted max-w-md">A Poll block selected in the editor, with its settings in the side panel's Block tab: question, type, answers and results</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A Poll block selected in the editor, with its settings in the side panel's Block tab: question, type, answers and results</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the page in the editor</span> &mdash; Select <strong class="text-text">Edit</strong> on the page.</li><li class="pl-2"><span class="text-text font-medium">Select Settings in the block's header</span> &mdash; The side panel opens on the <strong class="text-text">Block</strong> tab with the block's settings.</li><li class="pl-2"><span class="text-text font-medium">Change the settings</span> &mdash; The block shows each change at once. Required fields that are empty are marked.</li><li class="pl-2"><span class="text-text font-medium">Publish the page</span> &mdash; Readers see the new settings once the page is published.</li></ol>
+      <p class="text-muted mb-4">Poll, Mood check-in and a shared Stopwatch keep what readers do (votes, answers, laps) with the block. It belongs to the page's published version: a block you just added says it opens once the page is published. Editing the page keeps a block's votes and laps; a copy of the page, or a block copied and pasted, starts empty.</p>
+      <h2 id="poll" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Poll</h2>
+      <p class="text-muted mb-4">Ask a question and let readers vote. Readers select an answer; with results shown, they see the counts and percentages, the people who voted (as initials) and <strong class="text-text">Change vote</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-poll.png" alt="A poll after voting: four answers with counts and percentages, the voters&#x27; initials and Change vote" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-poll.png</p>
+          <p class="text-xs text-muted max-w-md">A poll after voting: four answers with counts and percentages, the voters' initials and Change vote</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A poll after voting: four answers with counts and percentages, the voters' initials and Change vote</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Question</strong></td><td>Up to 200 characters. Required.</td></tr><tr><td><strong class="text-text">Type</strong></td><td><strong class="text-text">One answer</strong>, <strong class="text-text">Several answers</strong>, <strong class="text-text">Thumbs up or down</strong> or <strong class="text-text">Emoji reactions</strong>.</td></tr><tr><td><strong class="text-text">Answers</strong></td><td>Up to 10, for the first two types. Thumbs and emoji polls don't use them.</td></tr><tr><td><strong class="text-text">Show who voted</strong></td><td>On by default: readers who may see the space's people see who voted for what. Off: counts only.</td></tr><tr><td><strong class="text-text">Results before voting</strong></td><td>Off by default: readers see the results once they have voted, or once the poll is closed.</td></tr><tr><td><strong class="text-text">Close the poll</strong></td><td>Closes it at a date and time, in a time zone (empty: UTC). A closed poll shows its results and takes no votes.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">People who edit the page can <strong class="text-text">Download results</strong> (a CSV file of who voted for what, and when) and <strong class="text-text">Clear all votes</strong> from the block's settings. <strong class="text-text">Stored:</strong> one row per vote: the person, the answer and the time.</p>
+      <h2 id="mood-check-in" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Mood check-in</h2>
+      <p class="text-muted mb-4">Ask how people are doing. Each reader picks one of 2 to 6 choices (an emoji and a label each; Great, Good, Okay, Tired and Rough to start with), and the answers show as counts or as bubbles that grow with their share.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-mood.png" alt="Two mood check-ins: one with named answers shown as counts with initials, and an anonymous one shown as bubbles" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-mood.png</p>
+          <p class="text-xs text-muted max-w-md">Two mood check-ins: one with named answers shown as counts with initials, and an anonymous one shown as bubbles</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Two mood check-ins: one with named answers shown as counts with initials, and an anonymous one shown as bubbles</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Question</strong></td><td>Up to 200 characters; "How are you feeling today?" to start with.</td></tr><tr><td><strong class="text-text">Choices</strong></td><td>2 to 6, each an emoji and a label of up to 30 characters.</td></tr><tr><td><strong class="text-text">Anonymous</strong></td><td>On by default: only counts are kept, and nobody can see who picked what. Turning it off later never names earlier answers.</td></tr><tr><td><strong class="text-text">One answer per person</strong></td><td>On by default. Off: people can answer again, for example at every meeting.</td></tr><tr><td><strong class="text-text">Results before answering</strong></td><td>Off by default: readers see the results after answering.</td></tr><tr><td><strong class="text-text">Show results as</strong></td><td><strong class="text-text">Counts</strong> (bars) or <strong class="text-text">Bubbles</strong>.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">An anonymous answer can't be changed: the Wiki doesn't know which choice was yours. A named answer can. People who edit the page can <strong class="text-text">Clear all answers</strong>. <strong class="text-text">Stored:</strong> for named check-ins, each person's choice; for anonymous ones, a count per choice and a one-way mark that says only that someone answered.</p>
+      <h2 id="stopwatch" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Stopwatch</h2>
+      <p class="text-muted mb-4">A stopwatch with <strong class="text-text">Start</strong>, <strong class="text-text">Pause</strong>, <strong class="text-text">Lap</strong> and <strong class="text-text">Reset</strong>, drawn as a ring or as digits, with its laps newest first and the best lap marked.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-stopwatch.png" alt="A running shared stopwatch as a ring, with three laps, the best one marked, and who started it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-stopwatch.png</p>
+          <p class="text-xs text-muted max-w-md">A running shared stopwatch as a ring, with three laps, the best one marked, and who started it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A running shared stopwatch as a ring, with three laps, the best one marked, and who started it</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Title</strong></td><td>Up to 80 characters.</td></tr><tr><td><strong class="text-text">Time</strong></td><td><strong class="text-text">Shared</strong> (the default): everyone sees the same stopwatch running, on every server. <strong class="text-text">Personal</strong>: each reader has their own, kept only in their browser tab: nothing is stored and reloading the page starts it again.</td></tr><tr><td><strong class="text-text">Who can start it</strong></td><td>For a shared stopwatch: <strong class="text-text">Editors</strong> (people who may edit the page) or <strong class="text-text">All readers</strong>.</td></tr><tr><td><strong class="text-text">Show who started it</strong></td><td>On by default: names the person who started a shared stopwatch.</td></tr><tr><td><strong class="text-text">Style</strong></td><td><strong class="text-text">Ring</strong> or <strong class="text-text">Digits</strong>.</td></tr><tr><td><strong class="text-text">Laps</strong>, <strong class="text-text">Mark the best lap</strong>, <strong class="text-text">Tenths of a second</strong></td><td>On by default.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Stored</strong> for a shared stopwatch: whether it runs, when it started, the time so far, who started it and up to 200 laps.</p>
+      <h2 id="chart" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Chart</h2>
+      <p class="text-muted mb-4">A bar, line, area, pie or doughnut chart of a small table: up to 12 labels and 6 series. Colours follow the theme, and screen readers get the numbers as a table.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-chart.png" alt="A bar chart of tickets closed per quarter by two teams, with values, grid lines and a legend" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-chart.png</p>
+          <p class="text-xs text-muted max-w-md">A bar chart of tickets closed per quarter by two teams, with values, grid lines and a legend</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A bar chart of tickets closed per quarter by two teams, with values, grid lines and a legend</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Edit data</strong> opens a grid of labels and series: type numbers as you would write them (<span class="font-mono text-sm break-words">1 200,5</span>, <span class="font-mono text-sm break-words">1.234,5</span> and <span class="font-mono text-sm break-words">12%</span> are understood), add and remove rows and series, or paste cells copied from a spreadsheet into the grid. The preview shows the chart as you go; cells that aren't numbers are marked.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-chart-edit.png" alt="The Edit data dialog of a chart: the grid of quarters and two series, with the chart&#x27;s preview under it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-chart-edit.png</p>
+          <p class="text-xs text-muted max-w-md">The Edit data dialog of a chart: the grid of quarters and two series, with the chart's preview under it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Edit data dialog of a chart: the grid of quarters and two series, with the chart's preview under it</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Type</strong></td><td><strong class="text-text">Bars</strong>, <strong class="text-text">Lines</strong>, <strong class="text-text">Areas</strong>, <strong class="text-text">Pie</strong> or <strong class="text-text">Doughnut</strong>.</td></tr><tr><td><strong class="text-text">Title</strong></td><td>Up to 120 characters.</td></tr><tr><td><strong class="text-text">Legend</strong>, <strong class="text-text">Grid lines</strong></td><td>On by default.</td></tr><tr><td><strong class="text-text">Values on the chart</strong></td><td>Off by default.</td></tr></tbody></table></div>
+      <h2 id="markdown" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Markdown</h2>
+      <p class="text-muted mb-4">Text written in Markdown, up to 7,000 bytes: headings, bold, italic, strikethrough, code, links, lists, quotes, rules and tables. HTML in the text is shown as text, never run. Links open in a new tab after the Wiki asks; email addresses are copied.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-markdown.png" alt="A Markdown block: a heading, a numbered list with a link, a quote and a table" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-markdown.png</p>
+          <p class="text-xs text-muted max-w-md">A Markdown block: a heading, a numbered list with a link, a quote and a table</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A Markdown block: a heading, a numbered list with a link, a quote and a table</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Edit source</strong> opens the Markdown beside its preview. <strong class="text-text">Convert to page content</strong> turns the block into ordinary headings, lists and tables of the page, which you then edit like any text; you can undo it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/editor-block-edit-dialog.png" alt="The Edit Markdown dialog: the source, its preview and Convert to page content" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">editor-block-edit-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The Edit Markdown dialog: the source, its preview and Convert to page content</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Edit Markdown dialog: the source, its preview and Convert to page content</figcaption>
+      </figure>
+      <h2 id="openapi-reference" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. OpenAPI reference</h2>
+      <p class="text-muted mb-4">An API reference drawn from an OpenAPI 3 or Swagger 2 description, in JSON or YAML: its servers (with a copy button), how it signs in, its endpoints grouped by tag with their parameters, request bodies, responses and examples, and its schemas. There is no <strong class="text-text">Try it</strong>: the block never calls the API.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-openapi.png" alt="An OpenAPI reference: the API&#x27;s title and servers, and an endpoint opened with its parameters and responses" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-openapi.png</p>
+          <p class="text-xs text-muted max-w-md">An OpenAPI reference: the API's title and servers, and an endpoint opened with its parameters and responses</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An OpenAPI reference: the API's title and servers, and an endpoint opened with its parameters and responses</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Specification</strong></td><td><strong class="text-text">A file</strong> of the page (YAML or JSON, up to 5 MB; choose or upload it) or <strong class="text-text">Pasted</strong> (up to 7,000 bytes, in <strong class="text-text">Edit source</strong>).</td></tr><tr><td><strong class="text-text">Show</strong></td><td>Servers, Authentication, Endpoints, Schemas and Examples; all to start with.</td></tr><tr><td><strong class="text-text">Expanded</strong></td><td><strong class="text-text">None</strong>, <strong class="text-text">First</strong> or <strong class="text-text">All</strong>: the endpoints open when the page loads.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Edit source</strong> checks pasted text as you type and points at the line of a YAML mistake. Search finds the API's title and its endpoints: they are taken when the file is picked or the dialog is saved, so after uploading a new version of the file, open the block's settings once to bring search up to date.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-openapi-pasted.png" alt="Edit source with a pasted OpenAPI description, checked as valid" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-openapi-pasted.png</p>
+          <p class="text-xs text-muted max-w-md">Edit source with a pasted OpenAPI description, checked as valid</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Edit source with a pasted OpenAPI description, checked as valid</figcaption>
+      </figure>
+      <h2 id="3d-model" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. 3D model</h2>
+      <p class="text-muted mb-4">A 3D model from a file of the page: GLB, glTF, STL, OBJ or 3MF, up to 50 MB. Readers drag to turn it and scroll to zoom; with the keyboard, the arrow keys turn it, <strong class="text-text">+</strong> and <strong class="text-text">−</strong> zoom and <strong class="text-text">Home</strong> resets the view. It loads when it scrolls into view.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-3d-model.png" alt="A 3D model of a lighthouse with its file name, Reset view, the keyboard hint, Turn slowly and its caption" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-3d-model.png</p>
+          <p class="text-xs text-muted max-w-md">A 3D model of a lighthouse with its file name, Reset view, the keyboard hint, Turn slowly and its caption</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A 3D model of a lighthouse with its file name, Reset view, the keyboard hint, Turn slowly and its caption</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Model</strong></td><td>A model file of the page. Required.</td></tr><tr><td><strong class="text-text">Background</strong></td><td><strong class="text-text">Page</strong>, <strong class="text-text">Light</strong> or <strong class="text-text">Dark</strong>.</td></tr><tr><td><strong class="text-text">Colour</strong></td><td>For models without colours of their own (STL, OBJ).</td></tr><tr><td><strong class="text-text">Turn slowly</strong></td><td>On by default; off for readers who reduce motion.</td></tr><tr><td><strong class="text-text">Caption</strong></td><td>Up to 300 characters.</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A <span class="font-mono text-sm break-words">.gltf</span> file must hold everything inside it: one with separate <span class="font-mono text-sm break-words">.bin</span> or texture files can't be shown, so use GLB. Textures of 3MF files are left out. A model over 50 MB isn't drawn; readers can download it from the page's files.</p></div>
+      <h2 id="typewriter" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Typewriter</h2>
+      <p class="text-muted mb-4">Text of up to 2,000 characters that types itself out when readers scroll to it, plain or on a terminal-style background, letter by letter, word by word, line by line or fading in, at a speed from 1 to 5, once or on a loop, with or without a caret, and with a <strong class="text-text">Replay button</strong> (on by default). Readers who reduce motion see the whole text at once.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-typewriter.png" alt="A typewriter block on a terminal background, with its text typed out and Replay" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-typewriter.png</p>
+          <p class="text-xs text-muted max-w-md">A typewriter block on a terminal background, with its text typed out and Replay</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A typewriter block on a terminal background, with its text typed out and Replay</figcaption>
+      </figure>
+      <h2 id="sticky-note" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Sticky note</h2>
+      <p class="text-muted mb-4">A note of up to 500 characters on coloured paper: small, medium or large, inline or full width, with tape, a pin or nothing on top, in the Wiki's font or a handwritten one. <strong class="text-text">Bold</strong>, *italic*, strikethrough, lists and links work.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-sticky.png" alt="A sticky note with tape: two lines of office reminders" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-sticky.png</p>
+          <p class="text-xs text-muted max-w-md">A sticky note with tape: two lines of office reminders</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A sticky note with tape: two lines of office reminders</figcaption>
+      </figure>
+      <h2 id="reveal" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Reveal</h2>
+      <p class="text-muted mb-4">Text of up to 2,000 characters hidden under a blurred or solid cover until a reader selects the button (<strong class="text-text">Show answer</strong> to start with): quiz answers, spoilers, solutions. <strong class="text-text">Readers can hide it again</strong> is on by default. A <strong class="text-text">Solid</strong> cover also hides how long the text is. <strong class="text-text">Shown in exports</strong> (on by default) shows the text in PDF downloads and when printing.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-reveal.png" alt="A reveal block with its blurred cover and its button, Show the Wi-Fi password" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-reveal.png</p>
+          <p class="text-xs text-muted max-w-md">A reveal block with its blurred cover and its button, Show the Wi-Fi password</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A reveal block with its blurred cover and its button, Show the Wi-Fi password</figcaption>
+      </figure>
+      <h2 id="clock" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Clock</h2>
+      <p class="text-muted mb-4">The time in up to eight places, each with a label and a time zone (an empty zone shows the reader's own time): analog or digital, small, medium or large, in the reader's format or 12-hour or 24-hour, with or without seconds, and with a <strong class="text-text">Day and night hint</strong> (a sun or moon, and "+1 day" beside the label).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-clock.png" alt="Three analog clocks, Berlin, New York and Tokyo, with day and night hints and +1 day" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-clock.png</p>
+          <p class="text-xs text-muted max-w-md">Three analog clocks, Berlin, New York and Tokyo, with day and night hints and +1 day</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Three analog clocks, Berlin, New York and Tokyo, with day and night hints and +1 day</figcaption>
+      </figure>
+      <h2 id="countdown" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Countdown</h2>
+      <p class="text-muted mb-4">The days, hours, minutes and seconds left until a date and time in a time zone, as <strong class="text-text">Cards</strong> or <strong class="text-text">Inline</strong>, in the units you choose and an accent colour. An empty time zone counts to the reader's own time. When it ends it shows its message (up to 120 characters) and, for readers who watched it reach zero, confetti once (<strong class="text-text">Celebration</strong>; skipped for readers who reduce motion).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/toolkit-countdown.png" alt="A countdown to a launch as four cards: days, hours, minutes and seconds" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">toolkit-countdown.png</p>
+          <p class="text-xs text-muted max-w-md">A countdown to a launch as four cards: days, hours, minutes and seconds</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A countdown to a launch as four cards: days, hours, minutes and seconds</figcaption>
+      </figure>
+      <h2 id="who-sees-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Who sees what</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Readers who may see the people of a space see who voted, who answered a named check-in and who started a stopwatch; others see counts only.</li><li>Votes, answers and laps need a signed-in reader. Visitors who aren't signed in, pages that include this page, version previews and exports show each block's text instead (a poll's question and answers, a chart's title).</li><li>Votes and laps are refused while the space is archived or the page is in the trash.</li><li>Kee and outside AI apps read a block as its text; they don't see votes or answers.</li></ul>
+      <h2 id="data-and-removal" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Data and removal</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Everything readers do is kept in the plugin's own database, apart from the Wiki's tables. A page's data is deleted when the page is deleted for good (data of pages under it that were deleted together with it stays in the plugin's database until its data is deleted), and a person's votes and named answers are deleted when their account is <a href="../admin/personal-data.html" class="text-cta hover:underline">anonymized</a>; anonymous marks can't be traced to anyone and stay.</li><li>Uninstalling the plugin asks whether to keep or delete its data. While it is off, its blocks stay in pages and show their text.</li><li>An administrator can switch single blocks off on the plugin's <strong class="text-text">Settings</strong> tab: a switched-off block can't be added any more, and blocks already in pages keep working. See <a href="../admin/plugins.html#switching-single-screens-off" class="text-cta hover:underline">Switching single screens off</a>.</li></ul>
+      <h2 id="from-confluence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. From Confluence</h2>
+      <p class="text-muted mb-4">Pages imported from Confluence Cloud keep the macros of the matching Confluence app as these blocks: see <a href="../admin/confluence-import.html#plugin-macros" class="text-cta hover:underline">Plugin macros</a>. Votes, answers and uploaded 3D files were kept by the app outside the pages and aren't in the export.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
