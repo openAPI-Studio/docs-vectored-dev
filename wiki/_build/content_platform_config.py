@@ -1635,6 +1635,7 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
             P("Erasing raises `imported_person.erase`, which [policies](policies.html) can refuse; neither the event nor the audit log entry contains the name."),
 
             H("Events"),
+            P("Plugins keep their own data and erase it on this event. The [Macro toolkit](macro-toolkit.html) deletes the person's poll votes and named mood answers, and no longer names them as the starter of a shared stopwatch. Anonymous mood answers were never stored with the person: each is a count and a one-way mark that can't be traced back, so they stay."),
             P("Anonymizing raises `user.anonymize`. Plugins and automation can react to it to erase what they hold about the user ID, and [policies](policies.html) can restrict who anonymizes whom. Erasing an imported person raises `imported_person.erase` (without the name). See [Events](events.html)."),
 
             H("Permissions"),
