@@ -98,6 +98,8 @@
       <h2 id="permissions-of-your-own" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Permissions of your own</h2>
       <p class="text-muted mb-4">A plugin can add permissions that administrators give through roles, such as "Approve a release". Declare them in the manifest; the plugin needs an <span class="font-mono text-sm break-words">id</span>, which names them. They apply to the kinds of resource a product keeps roles for (in the Agile Planner, projects) or to the whole installation (<span class="font-mono text-sm break-words">global</span>).</p>
       <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">id: com.example.release-gate
+requires:
+  pluginApi: 2
 rbac:
   permissions:
     - key: approve_release

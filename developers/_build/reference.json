@@ -206,7 +206,7 @@
         {
           "key": "rbac",
           "type": "*RBAC",
-          "doc": "RBAC are the permissions the plugin adds to roles (rbac.go): checked like any permission, held through roles an administrator grants."
+          "doc": "RBAC are the permissions the plugin adds to roles (rbac.go): checked like any permission, held through roles an administrator grants. Needs requires.pluginApi: 2 or later."
         }
       ]
     },

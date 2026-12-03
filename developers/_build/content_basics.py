@@ -235,7 +235,7 @@ BASICS = [
                 ["`automation`", "[Automation steps](automation-steps.html)"],
                 ["`mcp`", "[Tools for AI apps](ai-tools.html)"],
                 ["`resources`", "[Limits and clusters](limits-and-clusters.html)"],
-                ["`rbac.permissions`", "Permissions the plugin adds to roles, each `{key, label, description?, scopes, roles?, write?}`; needs `id`. See [Permissions of your own](screens.html#permissions-of-your-own)."],
+                ["`rbac.permissions`", "Permissions the plugin adds to roles, each `{key, label, description?, scopes, roles?, write?}`; needs `id` and `requires.pluginApi: 2`. See [Permissions of your own](screens.html#permissions-of-your-own)."],
                 ["`extends`", "[Extend a product](extend-a-product.html)"],
                 ["`inbound`", "[Inbound endpoints](inbound-endpoints.html)"],
                 ["`tasks`", "[Scheduled tasks](scheduled-tasks.html)"],
@@ -402,7 +402,7 @@ BASICS = [
             ]),
             H("Permissions of your own"),
             P("A plugin can add permissions that administrators give through roles, such as \"Approve a release\". Declare them in the manifest; the plugin needs an `id`, which names them. They apply to the kinds of resource a product keeps roles for (in the Agile Planner, projects) or to the whole installation (`global`)."),
-            FILE("plugin.yaml", "id: com.example.release-gate\nrbac:\n  permissions:\n    - key: approve_release\n      label: { en: Approve a release, de: Release freigeben }\n      description: { en: Mark a release ready to ship }\n      scopes: [project, global]\n      roles: [admin]      # built-in roles it suggests\n      write: true\n"),
+            FILE("plugin.yaml", "id: com.example.release-gate\nrequires:\n  pluginApi: 2\nrbac:\n  permissions:\n    - key: approve_release\n      label: { en: Approve a release, de: Release freigeben }\n      description: { en: Mark a release ready to ship }\n      scopes: [project, global]\n      roles: [admin]      # built-in roles it suggests\n      write: true\n"),
             UL([
                 "Each becomes the permission `com.example.release-gate:approve_release`. Administrators approve them with your other permissions when they activate the plugin, seeing where each applies, the roles it suggests and whether it allows changes. An update that adds one, or changes the scopes, roles or `write` of one, waits for approval again; a new label doesn't.",
                 "They count only while your plugin is active: deactivate it and nobody holds them, on every server at once. Uninstalling removes them from every role, and so does installing a plugin that reuses your id later: it starts with none.",
