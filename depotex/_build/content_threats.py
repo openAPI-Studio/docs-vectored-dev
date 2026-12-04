@@ -14,7 +14,7 @@ claim what a rule really matches.
 
 import json
 
-from engine import H, P, UL, TABLE, NOTE, WARN, CODE, STEPS
+from engine import H, P, UL, TABLE, NOTE, WARN, CODE, STEPS, SHOT, PICKER
 
 RULES_DIR = "advisories"          # depotex/advisories/, next to advisories.xml
 SITE = "https://docs.vectored.dev/depotex"
@@ -67,11 +67,14 @@ def import_script(file_url):
     return f"""export DEPOTEX=https://depotex.example.com   # your Depotex
 export DEPOTEX_TOKEN=...                         # a super admin's API token
 curl -fsSL {file_url} -o rules.json
-jq -c '.rules[]' rules.json | while read -r rule; do
-  code=$(curl -s -o /dev/null -w '%{{http_code}}' -X POST "$DEPOTEX/api/blocklist/rules" \\
-    -H "Authorization: Bearer $DEPOTEX_TOKEN" -H "Content-Type: application/json" -d "$rule")
-  echo "$code $(echo "$rule" | jq -r .name)"   # 201 added, 409 already there
-done"""
+# Check first: what each rule would become (add, exists, invalid)
+curl -s -X POST "$DEPOTEX/api/blocklist/rules/import?dryRun=true" \\
+  -H "Authorization: Bearer $DEPOTEX_TOKEN" -H "Content-Type: application/json" --data-binary @rules.json \\
+  | jq -r '.data.items[] | "\\(.status) \\(.name) \\(.reason // "")"'
+# Then add them (rules already there are left as they are)
+curl -s -X POST "$DEPOTEX/api/blocklist/rules/import" \\
+  -H "Authorization: Bearer $DEPOTEX_TOKEN" -H "Content-Type: application/json" --data-binary @rules.json \\
+  | jq '.data | {{added, existing, invalid}}'"""
 
 
 GGUF = THREATS[0]
@@ -116,9 +119,14 @@ GGUF_PAGE = (GGUF["slug"], dict(
         ]),
 
         H("Import the rule file"),
-        P(f"The same two rules are published as a file: [{GGUF['id']}.json](../{RULES_DIR}/{GGUF['id']}.json). Every rule in it is in the form the block-list API takes, so a script can add them with a super admin's [API token](api-tokens.html). Running it again is safe: a rule whose name is already there answers **409** and is left as it is."),
+        P(f"The same two rules are published as a file: [{GGUF['id']}.json](../{RULES_DIR}/{GGUF['id']}.json). To take the rules of several advisories at once, tick them on [Security advisories](advisories.html#use-the-rules) and download one file."),
+        STEPS([
+            "Open the block list|Go to **Settings → Repositories → Block list** (or a space's **Settings → Block list**) and choose **Import**.",
+            f"Choose the file|Pick `{GGUF['id']}.json`. Depotex checks every rule first and lists what it will do with each one: **New**, **Already there** (a rule of that name exists and is left as it is) or **Invalid** with the reason.",
+            "Add them|Choose **Add 2 rules**. They are added together, or none of them if any can't be.",
+        ]),
+        P("From a script, post the file to `POST /api/blocklist/rules/import` with a super admin's [API token](api-tokens.html) (`?dryRun=true` only checks it), or to `/api/spaces/<space>/blocklist/rules/import` with a space maintainer's token:"),
         CODE(import_script(f"{SITE}/{RULES_DIR}/{GGUF['id']}.json")),
-        P(f"To add the rules of every advisory in this section at once, use [all.json](../{RULES_DIR}/all.json) instead. For one space's block list, post to `/api/spaces/<space>/blocklist/rules` with a space maintainer's token."),
 
         H("Check whether you were exposed"),
         UL([
@@ -129,10 +137,11 @@ GGUF_PAGE = (GGUF["slug"], dict(
         ]),
 
         H("What the rules don't cover"),
-        WARN("Depotex does not read GGUF chat templates today. The rules block these two accounts by name: a copy re-uploaded under another account or name, or a GGUF model with a harmful template from anyone else, is not caught by them. Rules made by hand can't refuse a file by checksum either (only rules made from [quarantine](quarantine.html) can), and the checksums of the five files were not published."),
+        P("The rules block these two accounts by name: a copy re-uploaded under another account or name is not caught by them. Depotex also reads the chat templates of Hugging Face models it inspects (GGUF headers, `tokenizer_config.json`, `chat_template.json` and `chat_template.jinja`): a template that holds shell, download or code-execution commands, as these five did, puts the version in [quarantine](quarantine.html) with the reason **Unsafe chat template**, whoever published it."),
+        WARN("The template check looks for known signs (PowerShell, `curl … | sh`, Jinja sandbox escapes and the like); a template that hides its command in another way can still get through. Rules made by hand can't refuse a file by checksum either (only rules made from quarantine can), and the checksums of the five files were not published."),
         UL([
             "Copies served outside Depotex (the Ollama library, mirrors, direct downloads from Hugging Face) are not affected by the rules. Point model downloads at a Depotex proxy (`HF_ENDPOINT`) so the block list applies to them.",
-            "Until Depotex checks templates, review the chat template of a GGUF model before you approve it: [promote](huggingface.html#promotion) models from a proxy into a hosted repository only after that review, and let builds and agents use only the hosted repository.",
+            "Review the chat template of a GGUF model before you approve it anyway: [promote](huggingface.html#promotion) models from a proxy into a hosted repository only after that review, and let builds and agents use only the hosted repository.",
             "Never let an AI agent run shell commands that a model's output proposes without a person reading them first.",
         ]),
 
@@ -169,10 +178,13 @@ OVERVIEW_PAGE = ("advisories", dict(
         TABLE(["Advisory", "Published", "Severity", "Ecosystem", "Title", "Rules"], _overview_rows()),
 
         H("Use the rules"),
-        P(f"Each advisory's rules are block-list rules, shown on its page so you can add them by hand, and published as a file to import. [all.json](../{RULES_DIR}/all.json) holds the rules of every advisory above in one file. A rule file looks like this:"),
+        P("Tick the advisories you want and download one rule file with all their rules, then import it in Depotex: **Settings → Repositories → Block list → Import** for the whole installation, or a space's **Settings → Block list → Import**. The file is built in your browser."),
+        PICKER(FILE_KIND, [dict(id=a["id"], title=a["title"], url=f"{SITE}/docs/{a['slug']}.html", rules=a["rules"]) for a in THREATS]),
+        SHOT("blocklist-import-preview.png", "Importing a rule file: the preview lists each rule as New, Already there or Invalid before anything is added"),
+        P(f"Each advisory's file is also published on its own, and [all.json](../{RULES_DIR}/all.json) holds the rules of every advisory above. A rule file looks like this:"),
         CODE(json.dumps(dict(kind=FILE_KIND, advisories=[dict(id=GGUF["id"], title="…", url="…")],
                              rules=[dict(GGUF["rules"][0], reason="…")]), indent=2)),
-        P("Each entry in `rules` is a rule exactly as `POST /api/blocklist/rules` takes it. Rule names start with the advisory ID, so you can find them on the block list later, and names are unique, so importing a file twice adds nothing new. Importing needs an **Enterprise** license; the script is on each advisory's page."),
+        P("Each entry in `rules` is a rule exactly as `POST /api/blocklist/rules` takes it. Rule names start with the advisory ID, so you can find them on the block list later, and names are unique, so importing a file twice adds nothing new. Importing needs an **Enterprise** license. **Export** on the block list writes your own rules in the same format, to move them to another installation or space."),
         NOTE("An advisory's rules block the names it lists. They are not a scanner: check what each advisory says its rules don't cover."),
     ],
 ))
