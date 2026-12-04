@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow schemes — Agile Planner Docs</title>
+  <meta name="description" content="Which workflow each work type uses, and which scheme a space uses">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <h1 class="vc-h1">Workflow schemes</h1>
+      <p class="vc-lede">Which workflow each work type uses, and which scheme a space uses</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A workflow scheme says which workflow each work type uses: a default workflow, and others for the work types that need their own (bugs, for example). Each space uses one scheme. Find them in <strong class="text-text">Settings → Workflow schemes</strong>; you need the global permission <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>). New spaces use the built-in <strong class="text-text">Default</strong> scheme.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-workflow-schemes.png" alt="Settings → Workflow schemes: each scheme&#x27;s default workflow and its work types" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-workflow-schemes.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Workflow schemes: each scheme's default workflow and its work types</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Workflow schemes: each scheme's default workflow and its work types</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add or edit a scheme</span> &mdash; Select <strong class="text-text">Add scheme</strong>, or the pencil next to one.</li><li class="pl-2"><span class="text-text font-medium">Choose the default workflow</span> &mdash; Every work type without its own uses it. Only published workflows can be chosen.</li><li class="pl-2"><span class="text-text font-medium">Give work types their own workflow</span> &mdash; Select <strong class="text-text">Add work type</strong>, then pick its workflow.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Spaces on the scheme use the change at once.</li></ol>
+      <h2 id="change-the-scheme-of-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Change the scheme of a space</h2>
+      <p class="text-muted mb-4">People who hold <strong class="text-text">space:settings</strong> in a space can switch it to another workflow scheme. In this release that is done through the <a href="rest-api.html#workflows" class="text-cta hover:underline">REST API</a> (<span class="font-mono text-sm break-words">PUT /api/planner/spaces/{key}/workflow-scheme</span>); the space's settings page doesn't offer it yet.</p>
+      <p class="text-muted mb-4">If items are in statuses the new workflows don't have, you choose where they go, as when publishing a workflow: the first request answers <span class="font-mono text-sm break-words">409 status_mapping_required</span> with the statuses and item counts, and you send it again with a mapping. The space uses the new scheme at once and the items move in the background.</p>
+      <p class="text-muted mb-4">Changing a space's scheme, or a scheme's work types, waits for transitions already under way. A transition that was checked against the old configuration is refused with "the workflow changed, try again".</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A scheme a space uses can't be deleted, and a workflow a scheme uses can't be deleted. If a scheme is deleted while a space is being switched onto it, one of the two is refused.</p></div>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Events</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">workflow_scheme.create</span>, <span class="font-mono text-sm break-words">workflow_scheme.update</span>, <span class="font-mono text-sm break-words">workflow_scheme.delete</span> and <span class="font-mono text-sm break-words">workflow_scheme.assign</span> (a space moves to another scheme), before and after the change. Policies can restrict who changes schemes. See <a href="events.html#statuses-and-workflows" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

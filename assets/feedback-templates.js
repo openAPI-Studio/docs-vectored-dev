@@ -271,6 +271,26 @@
       nextSteps: [{ label: 'Wiki documentation', href: 'https://docs.vectored.dev/wiki/' }],
     },
 
+    planner: {
+      id: 'planner',
+      name: 'Agile Planner',
+      platform: 'self-hosted',
+      tagline: 'Self-hosted agile planning: spaces, work items, custom fields, workflows and security levels.',
+      badge: 'COMING SOON',
+      docs: 'https://docs.vectored.dev/planner/',
+      marketplace: null,
+      icon: 'planner/assets/icon.svg',
+      accent: '#3B82F6',
+      initial: 'A',
+      ratingLabel: 'How interested are you in Agile Planner?',
+      areas: ['Spaces & permissions', 'Work items', 'Fields & work types', 'Workflows', 'Security levels', 'Boards & sprints', 'Something else'],
+      questions: [
+        { id: 'earlyAccess', label: 'Want early access?', type: 'radio', options: ['Yes, I want early access', 'No, just leaving feedback'] },
+        { id: 'currentTool', label: 'What do you plan work with today?', type: 'text', placeholder: 'e.g. Jira, Linear, Azure Boards, nothing' },
+      ],
+      nextSteps: [{ label: 'Agile Planner documentation', href: 'https://docs.vectored.dev/planner/' }],
+    },
+
     developers: {
       id: 'developers',
       name: 'Plugin developers',
@@ -328,7 +348,7 @@
   };
 
   // Order the dropdown deliberately: live products first, then upcoming, then catch-alls.
-  var ORDER = ['macrotoolkit', 'forms', 'apistudio', 'rewardhub', 'rewardhub-monday', 'timesheets', 'lens', 'depotex', 'wiki', 'frontdoor', 'docs'];
+  var ORDER = ['macrotoolkit', 'forms', 'apistudio', 'rewardhub', 'rewardhub-monday', 'timesheets', 'lens', 'depotex', 'wiki', 'planner', 'frontdoor', 'docs'];
 
   // Aliases so old links, marketplace slugs and in-app links all resolve.
   var ALIASES = {
@@ -356,6 +376,8 @@
     ln: 'lens',
     dx: 'depotex',
     'team-wiki': 'wiki',
+    'agile-planner': 'planner',
+    agileplanner: 'planner',
     'front-door': 'frontdoor',
     portal: 'frontdoor',
     documentation: 'docs',

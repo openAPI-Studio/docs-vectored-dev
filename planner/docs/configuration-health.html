@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration health — Agile Planner Docs</title>
+  <meta name="description" content="The largest layouts, spaces and families against Agile Planner's limits, and integrity checks">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <h1 class="vc-h1">Configuration health</h1>
+      <p class="vc-lede">The largest layouts, spaces and families against Agile Planner's limits, and integrity checks</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Configuration health</strong> shows what to clean up before Agile Planner's limits matter. You need the global permission <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>); AI agent accounts can't open the page, run checks or repairs, whatever their roles.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-configuration-health.png" alt="Integrity checks with recent runs, and the largest spaces and layouts against their limits" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-configuration-health.png</p>
+          <p class="text-xs text-muted max-w-md">Integrity checks with recent runs, and the largest spaces and layouts against their limits</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Integrity checks with recent runs, and the largest spaces and layouts against their limits</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Section</th><th>What it shows</th><th>Limits</th></tr></thead><tbody><tr><td>Largest field layouts</td><td>The work types with the most fields on a space's layout</td><td>Warning from 250 fields, flagged above 300 (a layout holds at most 500)</td></tr><tr><td>Largest spaces</td><td>Spaces by number of items</td><td>Warning from 1 million items; split the space above 2 million</td></tr><tr><td>Largest families</td><td>Items with the most children</td><td>Warning from 40,000 children, limit 50,000</td></tr><tr><td>Link types</td><td>Each link type and how many links use it</td><td>A disabled type still in use is flagged</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The figures are recomputed every hour in the background, and the page says when ("Figures as of …"). A row about an item you can't see shows <strong class="text-text">Restricted item</strong> instead of its key. Later updates add more sections.</p>
+      <h2 id="integrity-checks" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Integrity checks</h2>
+      <p class="text-muted mb-4">Agile Planner keeps some data derived from your items: roll-ups, ranks, item numbers, effective security levels and configuration snapshots. The checks compare them with the items once a week and list what is wrong.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Run check</strong> starts the checks now; <strong class="text-text">Repair</strong> runs them and fixes what they find. Both start within a minute. Repairs are in the audit log and raise <span class="font-mono text-sm break-words">planner.integrity.repair</span>.</li><li>The checks: ranks, item numbers, effective security levels, items under trashed parents, roll-ups and configuration snapshots.</li><li>A run shows <strong class="text-text">Failed</strong> when a check or repair failed, or when it stopped three times before finishing (a server restarting during a long repair doesn't run it twice). Examples of items you can't see show as <strong class="text-text">Restricted item</strong>.</li><li><strong class="text-text">Settings → System check</strong> warns ("Planner data integrity") when the last check found problems.</li></ul>
+      <h2 id="background-jobs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Background jobs</h2>
+      <p class="text-muted mb-4">Agile Planner's jobs are listed in <strong class="text-text">Settings → Advanced → Scheduled jobs</strong>. Each runs once in a cluster.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Job</th><th>Runs</th><th>Does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">planner-trash-purge</span></td><td>Daily at 03:30 (can be changed and run by hand)</td><td>Deletes work items that have been in the trash for more than 30 days</td></tr><tr><td><span class="font-mono text-sm break-words">planner-rollups</span></td><td>Daily at 02:15 (can be changed and run by hand)</td><td>Checks every roll-up and repairs what drifted</td></tr><tr><td><span class="font-mono text-sm break-words">planner-rollup-subtrees</span></td><td>Every 5 seconds</td><td>Recomputes roll-ups below an item whose parent, level or trash state changed</td></tr><tr><td><span class="font-mono text-sm break-words">planner-rank-rebalance</span></td><td>Every minute</td><td>Spreads ranks that grew long out evenly</td></tr><tr><td><span class="font-mono text-sm break-words">planner-integrity</span></td><td>Every 30 seconds</td><td>Runs queued integrity checks and queues the weekly one</td></tr><tr><td><span class="font-mono text-sm break-words">planner-config-health</span></td><td>Hourly (can be run by hand)</td><td>Recomputes the Configuration health page</td></tr><tr><td><span class="font-mono text-sm break-words">planner-level-push</span></td><td>Every 5 seconds</td><td>Finishes a security level change on items with very many children</td></tr><tr><td><span class="font-mono text-sm break-words">planner-security-recent</span></td><td>Every minute</td><td>Tidies up after security level changes</td></tr><tr><td><span class="font-mono text-sm break-words">planner-link-type-deletions</span></td><td>Every 10 seconds</td><td>Moves or deletes the links of a link type being deleted</td></tr><tr><td><span class="font-mono text-sm break-words">planner-status-migration</span></td><td>Every 10 seconds (can be run by hand)</td><td>Moves the items of status migrations in batches of 500; a run stops after 8 minutes and the next carries on</td></tr><tr><td><span class="font-mono text-sm break-words">planner-field-schema</span></td><td>Every 30 seconds (can be run by hand)</td><td>Re-indexes fields whose search option changed</td></tr><tr><td><span class="font-mono text-sm break-words">planner-field-trash-purge</span></td><td>Daily at 03:35 (can be changed)</td><td>Purges custom fields that have been in the trash for 30 days</td></tr><tr><td><span class="font-mono text-sm break-words">planner-field-purge</span></td><td>Every 30 seconds</td><td>Removes the values of purged fields from work items</td></tr><tr><td><span class="font-mono text-sm break-words">planner-space-purge</span></td><td>Every minute</td><td>Removes the contents of deleted spaces</td></tr><tr><td><span class="font-mono text-sm break-words">planner-permission-defaults</span></td><td>Every 5 minutes</td><td>Gives permissions an update added to every permission scheme</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

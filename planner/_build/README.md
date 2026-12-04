@@ -1,0 +1,42 @@
+# Agile Planner docs build
+
+Agile Planner's public docs (`planner/docs/`, with the overview at
+`planner/index.html`). Until Agile Planner launches it is listed as coming
+soon, like Depotex and the Wiki: a switcher entry in `tools/gen_nav.py`, its
+own sidebar in `planner/assets/nav-local.js`, pages in `sitemap.xml`, nothing
+in the `llms` files.
+
+```bash
+python3 planner/_build/build.py
+```
+
+Same engine and block syntax as `wiki/_build` (see `timesheets/_build/README.md`),
+with one guide: every page is in `docs/`.
+
+| File | What is in it |
+|---|---|
+| `engine.py` | Copy of the Wiki engine, with one guide |
+| `build.py` | The sidebar groups; builds the pages and writes `planner/assets/nav-local.js` |
+| `content.py` | The overview intro, Getting started, the changelog, and the list of every page |
+| `content_spaces.py` | Spaces, space roles and permission schemes |
+| `content_config.py` | Fields and field layouts, work types and the hierarchy |
+| `content_workflows.py` | Statuses, workflows, workflow schemes |
+| `content_items.py` | Security levels, work items, link types, Configuration health |
+| `content_reference.py` | Permissions, events, REST API, licence tiers |
+
+## Keeping docs in step with the code
+
+Agile Planner lives in `apps/planner` of the depotex repo. Its `docs-sync.md`
+rule sends every Planner change here:
+
+1. Update or add the feature's page (a new page also goes into `GROUPS` in
+   `build.py` and into `sitemap.xml`).
+2. Add a line at the top of `CHANGELOG` in `content.py`.
+3. Run the build.
+
+Screenshots go in `planner/assets/` under the name their `SHOT` gives;
+`SCREENSHOTS.md` lists every slot.
+
+There is no docs index for Kee yet (`index.py` in `wiki/_build`): when one
+is added here, run `make planner-docs-index` in the depotex repo in the same
+change, or its `check-planner-docs-index` fails.

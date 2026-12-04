@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agile Planner: self-hosted agile planning | Vectored</title>
+  <meta name="description" content="Agile Planner: self-hosted planning for engineering teams, with spaces, work items, custom fields, workflows and security levels, on one server or a cluster. From Vectored">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../assets/nav.js"></script>
+<script src="assets/nav-local.js"></script>
+<script src="../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <h1 class="vc-h1">Agile Planner</h1>
+      <p class="vc-lede">Self-hosted planning for engineering teams: spaces, work items, custom fields, workflows and security levels, on one server or a cluster.</p>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Agile Planner isn't released yet. Early adopters: <a href="../support.html?tool=planner&amp;type=access" class="text-cta hover:underline">contact us for access</a> to get the server and a licence.</p></div>
+      <p class="text-muted mb-4">Agile Planner is self-hosted planning for engineering teams. Teams plan work items in spaces, run them through workflows, and, as it grows, deliver them on Scrum and Kanban boards, up to the Scaled Agile Framework. It runs on a single server or as a cluster, on the same platform as <a href="../depotex/" class="text-cta hover:underline">Depotex</a> and the <a href="../wiki/" class="text-cta hover:underline">Wiki</a>: the same sign-in, users and groups, settings, licences, policies, automation, plugins and audit log.</p>
+      <h2 class="text-2xl font-semibold mt-10 mb-4">1. What it does today</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Capability</th><th>What Agile Planner does</th></tr></thead><tbody><tr><td><strong class="text-text">Spaces</strong></td><td><a href="docs/spaces.html" class="text-cta hover:underline">Spaces</a> with a key, members in space roles, private, internal or public visibility, and <a href="docs/permission-schemes.html" class="text-cta hover:underline">permission schemes</a> you edit as a grid.</td></tr><tr><td><strong class="text-text">Work items</strong></td><td><a href="docs/work-items.html" class="text-cta hover:underline">Work items</a> with keys such as PAY-42: simultaneous edits merged field by field, transitions, links, one rank order, roll-ups on parents, moves between spaces, a 30-day trash and a full history.</td></tr><tr><td><strong class="text-text">Everything is configuration</strong></td><td><a href="docs/fields.html" class="text-cta hover:underline">Custom fields</a> with contexts and layouts, <a href="docs/work-types.html" class="text-cta hover:underline">work types and the hierarchy</a>, <a href="docs/statuses.html" class="text-cta hover:underline">statuses</a>, <a href="docs/workflows.html" class="text-cta hover:underline">workflows</a> with rules and versions, and <a href="docs/workflow-schemes.html" class="text-cta hover:underline">workflow schemes</a>, all with names in several languages.</td></tr><tr><td><strong class="text-text">Sensitive work stays private</strong></td><td><a href="docs/security-levels.html" class="text-cta hover:underline">Security levels</a> hide items from everyone outside the level, in lists, search, reports and links.</td></tr><tr><td><strong class="text-text">Kept healthy</strong></td><td><a href="docs/configuration-health.html" class="text-cta hover:underline">Configuration health</a> against Agile Planner's limits, and weekly integrity checks with a repair button.</td></tr><tr><td><strong class="text-text">Open to your tools</strong></td><td>Every change raises an <a href="docs/events.html" class="text-cta hover:underline">event</a> for policies, automation and plugins, and everything works through the <a href="docs/rest-api.html" class="text-cta hover:underline">REST API</a>.</td></tr></tbody></table></div>
+      <h2 class="text-2xl font-semibold mt-10 mb-4">2. Where to start</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="docs/getting-started.html" class="text-cta hover:underline">Getting started</a>: set up permissions, create your first space and configure it.</li><li><a href="docs/licence-tiers.html" class="text-cta hover:underline">Licence tiers</a>: what needs Pro or Enterprise.</li><li><a href="docs/changelog.html" class="text-cta hover:underline">Changelog</a>: what's new.</li></ul>
+      </article>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../assets/footer.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

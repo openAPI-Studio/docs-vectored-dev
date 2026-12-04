@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spaces — Agile Planner Docs</title>
+  <meta name="description" content="Create spaces, choose who can see them, add members with space roles">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg></div>
+      <h1 class="vc-h1">Spaces</h1>
+      <p class="vc-lede">Create spaces, choose who can see them, add members with space roles</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A space holds work items and, as Agile Planner grows, their boards and sprints. Each space has its own key, members, visibility and permission scheme. Open <strong class="text-text">Spaces</strong> in the left navigation to see every space you can read.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/spaces-list.png" alt="The spaces list with search, the Active / Archived / All filter and the Create space button" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">spaces-list.png</p>
+          <p class="text-xs text-muted max-w-md">The spaces list with search, the Active / Archived / All filter and the Create space button</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The spaces list with search, the Active / Archived / All filter and the Create space button</figcaption>
+      </figure>
+      <h2 id="create-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Create a space</h2>
+      <p class="text-muted mb-4">You need the global permission <strong class="text-text">Create Planner spaces</strong> (<span class="font-mono text-sm break-words">planner_spaces:create</span>). Super admins hold it; give it to others with a role in <strong class="text-text">Settings → Users → Roles</strong>.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Spaces</span> &mdash; Select <strong class="text-text">Create space</strong>.</li><li class="pl-2"><span class="text-text font-medium">Name it and give it a key</span> &mdash; The key has 2 to 10 capital letters and digits and starts with a letter. Item keys start with it: PAY-1, PAY-2 and so on.</li><li class="pl-2"><span class="text-text font-medium">Pick a template</span> &mdash; Scrum, Kanban, Scrumban, Blank, or one of the SAFe templates (Essential, Large Solution, Portfolio, Full SAFe), which need the Enterprise licence.</li><li class="pl-2"><span class="text-text font-medium">Pick who can see it</span> &mdash; Private, Internal or Public (below), then select <strong class="text-text">Create</strong>. You become the space's Admin.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/spaces-create-dialog.png" alt="The Create a space dialog with name, key, template and visibility" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">spaces-create-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The Create a space dialog with name, key, template and visibility</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Create a space dialog with name, key, template and visibility</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A new space uses the default permission scheme and the Default work type, field layout, workflow and security schemes. Through the <a href="rest-api.html#spaces" class="text-cta hover:underline">REST API</a> a new space can instead take every scheme of an existing space (<span class="font-mono text-sm break-words">same_as</span>).</p>
+      <h2 id="who-can-see-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Who can see a space</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Visibility</th><th>Who sees it</th></tr></thead><tbody><tr><td><strong class="text-text">Private</strong></td><td>Only the space's members.</td></tr><tr><td><strong class="text-text">Internal</strong></td><td>Also everyone signed in from your organization, who read it as the Viewer role does.</td></tr><tr><td><strong class="text-text">Public</strong></td><td>Everything Internal gives, plus people who aren't signed in and people of other organizations, while anonymous access is on (<strong class="text-text">Settings → Security</strong>). They get only what the permission scheme's <strong class="text-text">Anyone signed in</strong> and <strong class="text-text">Anonymous</strong> columns allow, and those columns hold read permissions only. Anonymous readers are limited in how many requests they make per hour.</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Making a space public is refused while anonymous access is off. A policy can forbid public spaces: the event <span class="font-mono text-sm break-words">planner.space.visibility</span> runs before every visibility change, and when a space is created internal or public.</p></div>
+      <p class="text-muted mb-4">For a public space, choose how people who aren't signed in see people: first name and initial (the default), full name, or just "Team member". They never see email addresses or account IDs.</p>
+      <h2 id="space-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Space settings</h2>
+      <p class="text-muted mb-4">Open a space's settings from the spaces list. People who hold <strong class="text-text">space:settings</strong> in the space change its name, description, time zone and language, its visibility, and its permission scheme.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A permission scheme that would give your own role more than you can do now is refused, unless you hold <strong class="text-text">Manage Planner roles</strong>. So is a scheme under which nobody could manage the members.</li><li>People who hold <strong class="text-text">space:archive</strong> archive and restore the space; an archived space is listed under <strong class="text-text">Archived</strong>.</li><li>People who hold <strong class="text-text">space:delete</strong> delete it. Deleting asks you to type the space key. The space disappears from every list at once; a space with many items can take some minutes to be removed from the database, in the background.</li><li>The space's workflow scheme can be switched through the <a href="rest-api.html#workflows" class="text-cta hover:underline">REST API</a> (also <strong class="text-text">space:settings</strong>); see <a href="workflow-schemes.html#change-the-scheme-of-a-space" class="text-cta hover:underline">Workflow schemes</a>. Choosing other work type, field layout or security schemes for a space is not offered yet.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/space-settings.png" alt="Space settings: details, visibility and the permission scheme" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings: details, visibility and the permission scheme</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings: details, visibility and the permission scheme</figcaption>
+      </figure>
+      <h2 id="members" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Members</h2>
+      <p class="text-muted mb-4">Members are people, service accounts and groups, each with one space role: <strong class="text-text">Viewer</strong>, <strong class="text-text">Contributor</strong>, <strong class="text-text">Manager</strong>, <strong class="text-text">Admin</strong>, or a role your administrators added. What each role may do is set by the space's <a href="permission-schemes.html" class="text-cta hover:underline">permission scheme</a>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Only people with a role in the space see its member list. Email addresses and usernames are shown to people of the organization who may view profiles.</li><li>People who hold <strong class="text-text">space:members</strong> add, change and remove members. You can't give a role that can do more than you can, or change or remove the role of someone who holds one, unless you hold <strong class="text-text">Manage Planner roles</strong>.</li><li>A space always keeps at least one active member who can manage members. AI agent accounts and deactivated accounts don't count.</li><li>AI agent accounts (Pro) appear with an <strong class="text-text">Agent</strong> badge. Agents never get permissions that administer a space or grant access, whatever their role.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/space-members.png" alt="The members list with role pickers and the find box" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-members.png</p>
+          <p class="text-xs text-muted max-w-md">The members list with role pickers and the find box</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The members list with role pickers and the find box</figcaption>
+      </figure>
+      <h2 id="who-can-do-this" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who can do this?</h2>
+      <p class="text-muted mb-4">In a space's settings, pick a permission to see which roles, members and public groups (everyone in the organization, anyone signed in, anonymous) hold it in that space.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-who-can.png" alt="Who can do this? for space:browse" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-who-can.png</p>
+          <p class="text-xs text-muted max-w-md">Who can do this? for space:browse</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Who can do this? for space:browse</figcaption>
+      </figure>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Events</h2>
+      <p class="text-muted mb-4">Spaces raise <span class="font-mono text-sm break-words">space.create</span>, <span class="font-mono text-sm break-words">space.update</span>, <span class="font-mono text-sm break-words">space.archive</span>, <span class="font-mono text-sm break-words">space.delete</span> and <span class="font-mono text-sm break-words">planner.space.visibility</span>; member changes raise the platform's role events (<span class="font-mono text-sm break-words">access.role.*</span>). Policies can refuse each of them before it happens. See <a href="events.html#spaces-and-permission-schemes" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
