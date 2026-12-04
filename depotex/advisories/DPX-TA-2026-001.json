@@ -1,0 +1,38 @@
+{
+  "kind": "depotex.blocklist.rules/v1",
+  "advisories": [
+    {
+      "id": "DPX-TA-2026-001",
+      "title": "Malicious GGUF models on Hugging Face hide malware in their chat templates",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html"
+    }
+  ],
+  "rules": [
+    {
+      "name": "DPX-TA-2026-001 Mir2k (Hugging Face)",
+      "enabled": true,
+      "formats": [
+        "huggingface"
+      ],
+      "namespacePattern": "",
+      "namePattern": "Mir2k/*",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-001: malicious GGUF models (chat template runs malware). See https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-001 timdedid (Hugging Face)",
+      "enabled": true,
+      "formats": [
+        "huggingface"
+      ],
+      "namespacePattern": "",
+      "namePattern": "timdedid/*",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-001: malicious GGUF models (chat template runs malware). See https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html",
+      "exact": false
+    }
+  ]
+}

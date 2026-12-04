@@ -35,7 +35,7 @@ ADMIN_NEW = [
 
 # In docs/, listed in both sidebars.
 SHARED = [
-    "changelog", "security-advisories", "api-tokens", "oauth-applications", "repositories", "spaces",
+    "changelog", "advisories", "advisory-gguf-chat-template-malware", "security-advisories", "api-tokens", "oauth-applications", "repositories", "spaces",
     "repository-settings", "quarantine", "blocklist", "sbom", "events", "vibe-artifacts",
 ]
 
@@ -46,7 +46,8 @@ USER_GROUPS = [
     ("Spaces & repositories", ["spaces", "repositories", "repository-groups", "repository-settings", "browse"]),
     ("Formats", ["formats", "maven", "npm", "pypi", "go", "helm", "nuget", "cargo", "apt", "yum", "terraform",
                  "huggingface", "git-lfs", "composer", "rubygems", "conda", "conan", "docker", "raw"]),
-    ("Security & supply chain", ["sbom", "quarantine", "blocklist", "vibe-artifacts", "security-advisories"]),
+    ("Security & supply chain", ["sbom", "quarantine", "blocklist", "vibe-artifacts"]),
+    ("Security advisories", ["advisories", "advisory-gguf-chat-template-malware", "security-advisories"]),
     ("Notifications & integrations", ["alerts", "events", "oauth-applications"]),
     ("What's new", ["changelog"]),
 ]
@@ -60,7 +61,8 @@ ADMIN_GROUPS = [
                    "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),
     ("Repositories", ["spaces", "repositories", "upstreams", "repository-settings"]),
     ("Security", ["security-hardening", "quarantine", "blocklist", "integrity", "sbom", "vibe-artifacts",
-                  "policies", "logging-and-audit", "security-advisories"]),
+                  "policies", "logging-and-audit"]),
+    ("Security advisories", ["advisories", "advisory-gguf-chat-template-malware", "security-advisories"]),
     ("Operate", ["system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin", "events",
                  "automation", "plugins"]),
     ("Help", ["known-issues", "faq", "support", "changelog"]),

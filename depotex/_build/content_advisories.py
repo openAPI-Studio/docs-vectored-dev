@@ -59,17 +59,18 @@ _table = _rows()
 
 ADVISORIES_PAGE = [
     ("security-advisories", dict(
-        label="Security advisories", title="Security advisories", icon="alert",
-        desc="Security fixes in Depotex, what they affect and what to do, with an RSS feed to subscribe to",
+        label="Depotex security fixes", title="Depotex security fixes", icon="alert",
+        desc="Security fixes in Depotex itself, what they affect and what to do, with an RSS feed to subscribe to",
         keywords=["security", "advisory", "advisories", "cve", "vulnerability", "rss", "feed", "subscribe", "disclosure", "report", "patch"],
         feed=("../" + FEED, "Depotex security advisories"),
         blocks=[
+            NOTE("This page is about problems in Depotex itself. Threats in the public registries Depotex proxies (malicious packages and models), with rules that block them, are in [Security advisories](advisories.html)."),
             P("When a release of Depotex fixes a security problem, it is announced here, with the versions affected, the version that fixes it and what to do until you can upgrade. Administrators should subscribe to the feed; everyone else can check here when asked to upgrade."),
 
             H("Subscribe"),
             P("Add this address to your feed reader, Slack or Microsoft Teams RSS app, or monitoring tool:"),
             CODE(f"{SITE}/{FEED}"),
-            P("[Open the RSS feed](../advisories.xml). Each item links to its advisory below. Most browsers and feed readers also find the feed on their own from this page."),
+            P("[Open the RSS feed](../advisories.xml). It also announces [threats in public registries](advisories.html). Each item links to its advisory. Most browsers and feed readers also find the feed on their own from this page."),
             P("To get advisories by email as well, write to [support@vectored.dev](mailto:support@vectored.dev) with the address to send them to and your licensee name."),
 
             H("Advisories"),
@@ -121,28 +122,35 @@ def rss():
     """The RSS 2.0 feed, newest first."""
     esc = html.escape
     page = f"{SITE}/docs/security-advisories.html"
+    from content_threats import THREATS
+    entries = [dict(a, kind="Threat") for a in THREATS] + ADVISORIES
+    entries.sort(key=lambda a: a["date"], reverse=True)
     items = []
-    for a in ADVISORIES:
+    for a in entries:
         title = a["title"] if a.get("kind") == "Notice" else f"[{a['severity']}] {a['id']}: {a['title']}"
         desc = a["summary"] + " " + a["action"]
-        if a.get("kind") != "Notice":
+        link = f"{page}#{a['id'].lower()}"
+        if a.get("kind") == "Threat":
+            desc = f"Threat in {a['ecosystem']}. " + desc
+            link = f"{SITE}/docs/{a['slug']}.html"
+        elif a.get("kind") != "Notice":
             desc = f"Affected: {a['affected']}. Fixed in: {a['fixed']}. " + desc
         items.append(f"""    <item>
       <title>{esc(title)}</title>
-      <link>{page}#{a['id'].lower()}</link>
+      <link>{link}</link>
       <guid isPermaLink="false">{esc(a['id'])}</guid>
       <pubDate>{_rfc822(a['date'])}</pubDate>
       <category>{esc(a.get('kind') or 'Advisory')}</category>
       <description>{esc(desc)}</description>
     </item>""")
-    newest = _rfc822(ADVISORIES[0]["date"]) if ADVISORIES else _rfc822("2026-11-02")
+    newest = _rfc822(entries[0]["date"]) if entries else _rfc822("2026-11-02")
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Depotex security advisories</title>
     <link>{page}</link>
     <atom:link href="{SITE}/{FEED}" rel="self" type="application/rss+xml"/>
-    <description>Security fixes in Depotex: what they affect and what to do.</description>
+    <description>Security fixes in Depotex, and threats in public registries with the rules that block them.</description>
     <language>en</language>
     <lastBuildDate>{newest}</lastBuildDate>
 {chr(10).join(items)}
