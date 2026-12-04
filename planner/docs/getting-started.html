@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting started — Agile Planner Docs</title>
+  <meta name="description" content="Give people the Planner permissions, create a space and configure it">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91 0z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/></svg></div>
+      <h1 class="vc-h1">Getting started</h1>
+      <p class="vc-lede">Give people the Planner permissions, create a space and configure it</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Agile Planner is installed and licensed like the other products on the platform, and shares their users, groups, single sign-on and settings. Interface text is in English and German; each person picks a language in their profile.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">This is an early release: the administration screens and spaces are here, and work items are used through the <a href="rest-api.html#work-items" class="text-cta hover:underline">REST API</a> until the item view and boards arrive.</p></div>
+      <h2 id="first-steps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. First steps</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Give people the Planner permissions</span> &mdash; In <strong class="text-text">Settings → Users → Roles</strong>, give the roles that need them <strong class="text-text">Create Planner spaces</strong>, <strong class="text-text">Manage Planner configuration</strong> and <strong class="text-text">Manage Planner roles</strong>. Super admins hold all three. See <a href="permissions.html#global-permissions" class="text-cta hover:underline">Permissions</a>.</li><li class="pl-2"><span class="text-text font-medium">Look at the space roles and the default permission scheme</span> &mdash; <strong class="text-text">Settings → Space roles</strong> and <strong class="text-text">Settings → Permission schemes</strong>. See <a href="permission-schemes.html" class="text-cta hover:underline">Space roles and permission schemes</a>.</li><li class="pl-2"><span class="text-text font-medium">Shape the configuration</span> &mdash; Add the <a href="fields.html" class="text-cta hover:underline">fields</a> your teams need, <a href="work-types.html" class="text-cta hover:underline">work types</a>, <a href="statuses.html" class="text-cta hover:underline">statuses</a> and <a href="workflows.html" class="text-cta hover:underline">workflows</a>. The built-in ones work out of the box.</li><li class="pl-2"><span class="text-text font-medium">Create a space</span> &mdash; <strong class="text-text">Spaces → Create space</strong>. See <a href="spaces.html#create-a-space" class="text-cta hover:underline">Spaces</a>.</li><li class="pl-2"><span class="text-text font-medium">Add members</span> &mdash; In the space's settings, add people, service accounts and groups with a space role.</li><li class="pl-2"><span class="text-text font-medium">Pick its schemes</span> &mdash; In the space's settings, under <strong class="text-text">Schemes</strong>, choose the work type, workflow, field layout, security and permission schemes it uses. See <a href="spaces.html#schemes" class="text-cta hover:underline">Spaces</a>.</li><li class="pl-2"><span class="text-text font-medium">Protect sensitive work</span> &mdash; If some items must stay private, set up <a href="security-levels.html" class="text-cta hover:underline">security levels</a>.</li></ol>
+      <h2 id="where-things-are" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Where things are</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Screen</th><th>What it is for</th></tr></thead><tbody><tr><td><strong class="text-text">Spaces</strong></td><td>Every space you can see; create spaces and open their settings</td></tr><tr><td><strong class="text-text">Settings → Space roles</strong>, <strong class="text-text">Permission schemes</strong></td><td>Who may do what in spaces</td></tr><tr><td><strong class="text-text">Settings → Work types</strong></td><td>Work types, the hierarchy and work type schemes</td></tr><tr><td><strong class="text-text">Settings → Fields</strong></td><td>Fields, contexts, field layouts, layout schemes and the field trash</td></tr><tr><td><strong class="text-text">Settings → Security levels</strong></td><td>Security schemes, levels and their members</td></tr><tr><td><strong class="text-text">Settings → Statuses</strong>, <strong class="text-text">Workflows</strong>, <strong class="text-text">Workflow schemes</strong></td><td>How work items move</td></tr><tr><td><strong class="text-text">Settings → Link types</strong></td><td>Kinds of links between items, and the linked Wiki</td></tr><tr><td><strong class="text-text">Settings → Configuration health</strong></td><td>Limits and integrity checks</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Each Settings entry shows only to people who hold its permission.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

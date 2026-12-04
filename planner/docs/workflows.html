@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflows — Agile Planner Docs</title>
+  <meta name="description" content="Statuses, transitions and their rules: edit a draft, then publish it">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h5a3 3 0 0 1 3 3v6"/><path d="M13 3l3 3-3 3"/></svg></div>
+      <h1 class="vc-h1">Workflows</h1>
+      <p class="vc-lede">Statuses, transitions and their rules: edit a draft, then publish it</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A workflow is the statuses a work item can be in and the transitions between them. Each transition can have <strong class="text-text">conditions</strong> (who may take it and when), <strong class="text-text">validators</strong> (what must be true to take it) and <strong class="text-text">post functions</strong> (what happens after). Find workflows in <strong class="text-text">Settings → Workflows</strong>; you need the global permission <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-workflows.png" alt="Settings → Workflows: the workflows, their published version and drafts, and status migrations" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-workflows.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Workflows: the workflows, their published version and drafts, and status migrations</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Workflows: the workflows, their published version and drafts, and status migrations</figcaption>
+      </figure>
+      <h2 id="drafts-and-versions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Drafts and versions</h2>
+      <p class="text-muted mb-4">Changes go to the workflow's <strong class="text-text">draft</strong>. Nobody's work changes until you <strong class="text-text">Publish</strong>: the draft becomes the next version, and every space whose workflow scheme uses the workflow uses the new version at once. Older versions are listed on the <strong class="text-text">Versions</strong> tab. <strong class="text-text">Discard draft</strong> goes back to the published version.</p>
+      <p class="text-muted mb-4">If someone else saved the draft since you opened it, saving tells you so instead of overwriting their changes; reload the page to see them.</p>
+      <h2 id="edit-a-workflow" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Edit a workflow</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the workflow</span> &mdash; <strong class="text-text">Settings → Workflows</strong>, then its name. To start a new one, select <strong class="text-text">Add workflow</strong>, empty or as a copy of another.</li><li class="pl-2"><span class="text-text font-medium">Statuses</span> &mdash; On the <strong class="text-text">Statuses</strong> tab add or remove statuses, and choose where new items start. Their order matters for field rules that apply "from this status onward".</li><li class="pl-2"><span class="text-text font-medium">Transitions</span> &mdash; On the <strong class="text-text">Transitions</strong> tab select <strong class="text-text">Add transition</strong>: its name, the status it leads to, and the statuses it leaves from (or <strong class="text-text">From any status</strong>). Add conditions, validators and post functions under it.</li><li class="pl-2"><span class="text-text font-medium">Field rules</span> &mdash; On the <strong class="text-text">Field rules</strong> tab make fields required or read-only in some statuses.</li><li class="pl-2"><span class="text-text font-medium">Save and publish</span> &mdash; <strong class="text-text">Save draft</strong> keeps your work; <strong class="text-text">Publish</strong> makes it live.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-workflow-editor.png" alt="The workflow editor: a transition with a condition, a validator and a post function" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-workflow-editor.png</p>
+          <p class="text-xs text-muted max-w-md">The workflow editor: a transition with a condition, a validator and a post function</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The workflow editor: a transition with a condition, a validator and a post function</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Allow all</strong> adds one transition into each status from any status, for teams that don't want a fixed path. You can still add rules to those transitions.</p>
+      <h2 id="conditions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Conditions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Condition</th><th>The transition is offered when</th></tr></thead><tbody><tr><td><strong class="text-text">Caller has a permission</strong></td><td>the person has a permission in the space</td></tr><tr><td><strong class="text-text">Caller has a role</strong></td><td>the person has one of the roles in the space</td></tr><tr><td><strong class="text-text">Caller is in a person field</strong></td><td>the person is the item's assignee, reporter or in a person field</td></tr><tr><td><strong class="text-text">Caller is in a group</strong></td><td>the person is in one of the groups</td></tr><tr><td><strong class="text-text">All children are done</strong></td><td>every child item is in a Done status</td></tr><tr><td><strong class="text-text">Expression</strong></td><td>an expression is true</td></tr><tr><td><strong class="text-text">Plugin rule</strong></td><td>a plugin's condition says yes</td></tr></tbody></table></div>
+      <h2 id="validators" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Validators</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Validator</th><th>The transition is refused unless</th></tr></thead><tbody><tr><td><strong class="text-text">Fields are filled in</strong></td><td>the fields have values (given on the transition's screen or already set)</td></tr><tr><td><strong class="text-text">Expression</strong></td><td>an expression is true</td></tr><tr><td><strong class="text-text">Parent isn't done</strong></td><td>the parent item isn't in a Done status</td></tr><tr><td><strong class="text-text">Blocking items are done</strong></td><td>every item linked as blocking this one is done</td></tr><tr><td><strong class="text-text">A comment is given</strong></td><td>the person writes a comment</td></tr><tr><td><strong class="text-text">Plugin rule</strong></td><td>a plugin's validator agrees</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A validator can have its own message, in each language, shown when it refuses.</p>
+      <h2 id="post-functions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Post functions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Post function</th><th>After the transition</th></tr></thead><tbody><tr><td><strong class="text-text">Set a field</strong>, <strong class="text-text">Copy a field</strong>, <strong class="text-text">Clear a field</strong></td><td>changes a field of the item</td></tr><tr><td><strong class="text-text">Assign</strong></td><td>assigns the item to the person who moved it, the reporter, the space lead, or nobody</td></tr><tr><td><strong class="text-text">Set the resolution</strong></td><td>sets the resolution</td></tr><tr><td><strong class="text-text">Add a comment</strong></td><td>adds a comment</td></tr><tr><td><strong class="text-text">Move the parent on</strong></td><td>takes a transition on the parent once all its children are done</td></tr><tr><td><strong class="text-text">Plugin rule</strong></td><td>runs a plugin's post function</td></tr></tbody></table></div>
+      <h2 id="expressions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Expressions</h2>
+      <p class="text-muted mb-4">Expressions are written in <a href="https://cel.dev" class="text-cta hover:underline">CEL</a>. They read <span class="font-mono text-sm break-words">item</span> (its <span class="font-mono text-sm break-words">status</span>, <span class="font-mono text-sm break-words">type</span>, <span class="font-mono text-sm break-words">priority</span>, <span class="font-mono text-sm break-words">assignee</span>, <span class="font-mono text-sm break-words">summary</span>, dates and <span class="font-mono text-sm break-words">fields.&lt;field ID&gt;</span>), <span class="font-mono text-sm break-words">input</span> (what is entered on the transition's screen), <span class="font-mono text-sm break-words">caller</span> (<span class="font-mono text-sm break-words">id</span>, <span class="font-mono text-sm break-words">roles</span>) and <span class="font-mono text-sm break-words">now</span>, and must give true or false.</p>
+      <p class="text-muted mb-4">Each field has the type of its field type: text, options and dates are text, numbers are whole numbers, decimals and money are decimals (write <span class="font-mono text-sm break-words">2.5</span>, or compare with <span class="font-mono text-sm break-words">&gt;</span> and <span class="font-mono text-sm break-words">&lt;</span>), and an empty field is <span class="font-mono text-sm break-words">null</span>. An expression that mixes types, such as a text field compared with a number, can't be saved. <strong class="text-text">Check</strong> in the editor tells you whether an expression can be used, and why not.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">item.fields.field_10001 &gt;= 3 &amp;&amp; caller.roles.exists(r, r == &quot;admin&quot;)</code></pre>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A condition or validator that can't be worked out (a plugin that is no longer installed, a field of the wrong type) counts as <strong class="text-text">no</strong>: the transition is hidden or refused, never let through.</p></div>
+      <h2 id="field-rules" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Field rules</h2>
+      <p class="text-muted mb-4">A field rule makes a field <strong class="text-text">required</strong> or <strong class="text-text">read-only</strong> while an item is in some statuses: the ones you list, a status and those after it, or a category and those after it (for example, <strong class="text-text">Resolution</strong> required from Done onward). A required field is also asked for by every transition into those statuses.</p>
+      <h2 id="publishing-a-new-version" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Publishing a new version</h2>
+      <p class="text-muted mb-4">Publishing takes effect at once in every space that uses the workflow. A transition that was started while a new version was being published is refused with "The workflow changed while the transition was checked; try again". Open the item again and repeat the transition: it uses the new version.</p>
+      <p class="text-muted mb-4">Policies can restrict who publishes workflows (<span class="font-mono text-sm break-words">workflow.publish</span>); see <a href="events.html#statuses-and-workflows" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="removing-a-status-that-items-are-in" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Removing a status that items are in</h2>
+      <p class="text-muted mb-4">When the new version drops a status some items are in, <strong class="text-text">Publish</strong> asks where those items go: for each status, pick one of the new version's statuses. A dropped status no item is in goes to the new version's first status of the same category.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The version is published at once and the items move in the background. Until an item has moved, it can't be transitioned.</li><li>A migration stays running for about a minute after its items have moved, then checks once more and moves anything that was moved into a dropped status while the change was being published.</li><li>Progress is under <strong class="text-text">Settings → Workflows → Status migrations</strong>. Automation can react when a migration finishes (<span class="font-mono text-sm break-words">workflow.status_migration.finish</span>).</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-workflow-mapping.png" alt="Choosing where items in a removed status go before publishing" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-workflow-mapping.png</p>
+          <p class="text-xs text-muted max-w-md">Choosing where items in a removed status go before publishing</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Choosing where items in a removed status go before publishing</figcaption>
+      </figure>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Events</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">workflow.create</span>, <span class="font-mono text-sm break-words">workflow.update</span> (renamed, draft saved or discarded), <span class="font-mono text-sm break-words">workflow.delete</span> and <span class="font-mono text-sm break-words">workflow.publish</span>, before and after the change, and <span class="font-mono text-sm break-words">workflow.status_migration.finish</span> after a migration has moved all its items. See <a href="events.html#statuses-and-workflows" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
