@@ -807,6 +807,7 @@ FORMATS = [
             H("Versions and policies"),
             UL([
                 "**Each commit is a version**: cleanup policies, quotas, [quarantine](quarantine.html) and the [block list](blocklist.html) act on commits. Downloading at a quarantined or blocked commit is refused.",
+                "To block a model or a whole account, add a block-list rule for Hugging Face with the id as **Name** (`acme/*` for every repository of `acme`). [Security advisories](advisories.html) give such rules for models known to be malicious, such as [the GGUF models of November 2026](advisory-gguf-chat-template-malware.html).",
                 "A file's content is stored once per Hugging Face repository, whatever commits use it. Content no commit uses any more is removed by the nightly `huggingface-gc` job after `HUGGINGFACE_GC_GRACE` (24 hours).",
             ]),
             WARN("Cleanup sees commits, not branches: a rule can remove the commit a branch points to, and the branch then answers 404 until it moves. Keep cleanup rules away from Hugging Face repositories whose branches must stay readable, or keep enough recent versions."),

@@ -47,6 +47,7 @@ from content_helm import HELM
 from content_envvars import ENV_VARS
 from content_help import HELP
 from content_advisories import ADVISORIES_PAGE
+from content_threats import THREAT_PAGES
 from content_migrate import MIGRATE
 
 PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public release.")
@@ -639,4 +640,4 @@ location / {
 
 # The user guide's start page and the admin guide's own pages (guides.py says
 # which guide and folder each page is in).
-PAGES = QUICKSTART + PAGES + ADMIN + ACCESS + SETUP + HELM + ENV_VARS + HELP + ADVISORIES_PAGE
+PAGES = QUICKSTART + PAGES + ADMIN + ACCESS + SETUP + HELM + ENV_VARS + HELP + ADVISORIES_PAGE + THREAT_PAGES

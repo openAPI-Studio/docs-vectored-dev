@@ -4,9 +4,17 @@
     <title>Depotex security advisories</title>
     <link>https://docs.vectored.dev/depotex/docs/security-advisories.html</link>
     <atom:link href="https://docs.vectored.dev/depotex/advisories.xml" rel="self" type="application/rss+xml"/>
-    <description>Security fixes in Depotex: what they affect and what to do.</description>
+    <description>Security fixes in Depotex, and threats in public registries with the rules that block them.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 02 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[Critical] DPX-TA-2026-001: Malicious GGUF models on Hugging Face hide malware in their chat templates</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-001</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in Hugging Face. Five GGUF models from the Hugging Face accounts Mir2k and timdedid carry chat templates that make the model, or an AI agent using it, download and run PowerShell malware on Windows. Hugging Face disabled them by 29 November 2026. Add the two block-list rules of this advisory, and check whether any of the five models was downloaded through Depotex.</description>
+    </item>
     <item>
       <title>Security advisory feed opened</title>
       <link>https://docs.vectored.dev/depotex/docs/security-advisories.html#dpx-notice-2026-001</link>

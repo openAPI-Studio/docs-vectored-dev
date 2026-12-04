@@ -152,7 +152,9 @@ if __name__ == "__main__":
     import content_advisories
     feed = pathlib.Path(__file__).resolve().parent.parent / content_advisories.FEED
     feed.write_text(content_advisories.rss(), encoding="utf-8")
-    print(f"advisories feed: {feed.name} ({len(content_advisories.ADVISORIES)} items)")
+    import content_threats
+    print(f"advisories feed: {feed.name} ({len(content_advisories.ADVISORIES) + len(content_threats.THREATS)} items)")
+    print(f"advisory rule files: {content_threats.write_rule_files(feed.parent)}")
     print(f"pages: {pages}")
     print(f"screenshot slots: {shots}")
     print(f"pages with on-this-page nav: {tocs}")

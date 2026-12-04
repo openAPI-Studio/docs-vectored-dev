@@ -15,6 +15,7 @@ BLOCKLIST = [
                 "**Installation rules** are under **Settings → Repositories → Block list** (super admins), for every repository of every space.",
                 "**From quarantine**: blocking a quarantined version ([Block, or Delete and block](quarantine.html#block-or-delete-and-block)) adds a rule here, marked **From quarantine**, with where the version came from and whether it was deleted. Deleting such a rule unblocks the version: a version that was kept goes back to quarantine.",
             ]),
+            P("[Security advisories](advisories.html) about malicious packages and models in public registries come with ready-made rules for this list, and a file to import them."),
             H("Rules"),
             SHOT("blocklist-rules.png", "Settings → Block list: the installation's rules, each with its switch, what it blocks and its formats"),
             P("Rules are listed with a switch that turns each one on or off (switched off, it blocks nothing until you switch it on again), what it blocks, and its formats. The count at the top says how many are on."),
