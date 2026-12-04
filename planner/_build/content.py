@@ -15,6 +15,8 @@ from content_reference import REFERENCE
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-04", "Spaces", "A **Schemes** section in space settings: each space picks its work type, workflow, field layout, security and permission scheme, with checks that its items still fit. See [Spaces](spaces.html#schemes)."),
+    ("2026-12-04", "Fields", "Field layouts warn from 250 fields, the size Configuration health now uses too. See [Fields](fields.html#field-layouts-and-layout-schemes)."),
     ("2026-12-04", "Administration", "**Settings → Configuration health** shows the largest field layouts, spaces and families against Agile Planner's limits, recomputed hourly, and runs weekly integrity checks with a **Repair** button. See [Configuration health](configuration-health.html)."),
     ("2026-12-04", "Work items", "Links between work items, to Wiki pages and to web addresses, with link types you manage in **Settings → Link types**; deleting a type with links finishes in the background, and Wiki links need a linked Wiki. See [Link types](link-types.html)."),
     ("2026-12-04", "Work items", "One rank order across every space, and roll-ups of children's progress and story points on parent items. See [Work items](work-items.html#ranking)."),
@@ -62,6 +64,7 @@ GETTING_STARTED = [
                 "Shape the configuration|Add the [fields](fields.html) your teams need, [work types](work-types.html), [statuses](statuses.html) and [workflows](workflows.html). The built-in ones work out of the box.",
                 "Create a space|**Spaces → Create space**. See [Spaces](spaces.html#create-a-space).",
                 "Add members|In the space's settings, add people, service accounts and groups with a space role.",
+                "Pick its schemes|In the space's settings, under **Schemes**, choose the work type, workflow, field layout, security and permission schemes it uses. See [Spaces](spaces.html#schemes).",
                 "Protect sensitive work|If some items must stay private, set up [security levels](security-levels.html).",
             ]),
             H("Where things are"),

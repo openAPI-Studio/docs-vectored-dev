@@ -10,7 +10,7 @@ ITEMS = [
         blocks=[
             P("Security levels keep sensitive work items, such as security bugs or HR tasks, away from everyone who isn't meant to see them. An item with a security level is visible only to the people in that level; everyone else, including other members of the space, doesn't see it in lists, boards, search, reports or links. Available on every licence."),
             H("Security schemes"),
-            P("A security scheme is a set of levels. Each space uses one scheme; spaces use the built-in **Default** scheme, which starts with no levels and can't be deleted. Open **Settings → Security levels** (global permission **Manage Planner configuration**, `planner_config:manage`) to create schemes, add levels and choose who is in each."),
+            P("A security scheme is a set of levels. Each space uses one scheme, chosen in the space's settings ([Schemes](spaces.html#schemes)); new spaces use the built-in **Default** scheme, which starts with no levels and can't be deleted. Switching a space to another scheme is refused while its items carry a level the new scheme doesn't have: change those items' levels first. AI agent accounts can't switch it. Open **Settings → Security levels** (global permission **Manage Planner configuration**, `planner_config:manage`) to create schemes, add levels and choose who is in each."),
             SHOT("security-levels-scheme.png", "Settings → Security levels with a scheme, its default level and two levels with their members"),
             H("Who can be in a level"),
             TABLE(["Kind", "Who it lets in"], [
@@ -146,7 +146,7 @@ ITEMS = [
             P("**Settings → Configuration health** shows what to clean up before Agile Planner's limits matter. You need the global permission **Manage Planner configuration** (`planner_config:manage`); AI agent accounts can't open the page, run checks or repairs, whatever their roles."),
             SHOT("settings-configuration-health.png", "Integrity checks with recent runs, and the largest spaces and layouts against their limits"),
             TABLE(["Section", "What it shows", "Limits"], [
-                ["Largest field layouts", "The work types with the most fields on a space's layout", "Warning from 250 fields, flagged above 300 (a layout holds at most 500)"],
+                ["Largest field layouts", "The work types with the most fields on a space's layout", "Warning from 250 fields, flagged above 300; a layout can't hold more than 500"],
                 ["Largest spaces", "Spaces by number of items", "Warning from 1 million items; split the space above 2 million"],
                 ["Largest families", "Items with the most children", "Warning from 40,000 children, limit 50,000"],
                 ["Link types", "Each link type and how many links use it", "A disabled type still in use is flagged"],
