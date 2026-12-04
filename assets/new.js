@@ -110,6 +110,8 @@ window.VC_NEW = {
   "depotex/admin/upgrades.html": "2026-11-02",
   "depotex/admin/upstreams.html": "2026-11-02",
   "depotex/admin/users-and-directories.html": "2026-11-02",
+  "depotex/docs/advisories.html": "2026-12-04",
+  "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
   "depotex/docs/alerts.html": "2026-10-13",
   "depotex/docs/api-tokens.html": "2026-10-13",
   "depotex/docs/apt.html": "2026-10-13",
