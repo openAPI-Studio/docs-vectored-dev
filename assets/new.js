@@ -158,7 +158,10 @@ window.VC_NEW = {
   "developers/docs/depotex-tutorial-scanner.html": "2026-12-03",
   "developers/docs/depotex.html": "2026-12-03",
   "developers/docs/events.html": "2026-12-03",
+  "developers/docs/extend-a-product.html": "2026-12-04",
+  "developers/docs/files-on-items.html": "2026-12-04",
   "developers/docs/how-a-plugin-runs.html": "2026-12-03",
+  "developers/docs/inbound-endpoints.html": "2026-12-04",
   "developers/docs/limits-and-clusters.html": "2026-12-03",
   "developers/docs/manifest.html": "2026-12-03",
   "developers/docs/package-sign-ship.html": "2026-12-03",
@@ -171,6 +174,7 @@ window.VC_NEW = {
   "developers/docs/reference-permissions.html": "2026-12-03",
   "developers/docs/reference-slots-services.html": "2026-12-03",
   "developers/docs/reference-ui-sdk.html": "2026-12-03",
+  "developers/docs/scheduled-tasks.html": "2026-12-04",
   "developers/docs/screens.html": "2026-12-03",
   "developers/docs/services.html": "2026-12-03",
   "developers/docs/set-up.html": "2026-12-03",
@@ -538,6 +542,26 @@ window.VC_NEW = {
   "depotex/docs/yum.html": {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
+  },
+  "developers/docs/reference-go-sdk.html": {
+   "extension-points-products-that-offer-them": "2026-12-04",
+   "files-on-items-products-that-offer-them": "2026-12-04",
+   "inbound-endpoints-products-that-offer-them": "2026-12-04",
+   "scheduled-tasks-products-that-offer-them": "2026-12-04"
+  },
+  "developers/docs/reference-manifest.html": {
+   "extends": "2026-12-04",
+   "inbound": "2026-12-04",
+   "rbac": "2026-12-04",
+   "rbac-permissions": "2026-12-04",
+   "storage-files": "2026-12-04",
+   "tasks": "2026-12-04"
+  },
+  "developers/docs/reference-slots-services.html": {
+   "declarative-data": "2026-12-04"
+  },
+  "developers/docs/screens.html": {
+   "permissions-of-your-own": "2026-12-04"
   },
   "forms/docs/access-control.html": {
    "access-levels": "2026-06-19",
