@@ -6,6 +6,7 @@ from content_reference import PLUGIN_API, SDK_VERSION
 # the plugin contract; raise pkgfile.PluginAPI (depotex repo) when something
 # is added, never for a fix.
 API_CHANGELOG = [
+    ("2026-12-03", 2, "Plugin API 2 (SDK " + SDK_VERSION + "), in products that offer each part (the Agile Planner first; Depotex and the Wiki don't): [extension points](extend-a-product.html) (the `extends` block, permission `extends:points`, `guest.Extend`) and data the product draws for you (badges, values, charts, settings forms); [inbound endpoints](inbound-endpoints.html) for outside systems (`inbound` block with an optional `headers` list, `inbound:receive`, `guest.Inbound`, host call `inbound.read`); [scheduled tasks](scheduled-tasks.html) (`tasks` block, `tasks:schedule`, `guest.RunTask` with `TaskContinue`, `TaskAgain`, `TaskDone` and `TaskError`); [files on items](files-on-items.html) (`files:items`, `storage.files`, `guest.PutFile` and the other file calls); [permissions of your own](screens.html#permissions-of-your-own) (`rbac.permissions`, needs `id`, and `viewer.can` as a host method and host call). The UI kit adds `input`, `select`, `table`, `empty`, `progress` and every badge tone, in every product."),
     ("2026-12-02", 1, "First published plugin API: the manifest (`requires.pluginApi`), events, host calls, services, automation steps, MCP tools and UI slots as described in these docs, including the Wiki's block settings, edit dialogs and blocks with data. Plugin SDK " + SDK_VERSION + " (Go module and UI package) is the first public SDK."),
 ]
 

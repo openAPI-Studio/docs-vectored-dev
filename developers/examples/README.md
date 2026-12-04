@@ -4,7 +4,7 @@ Complete plugins from the guides at https://docs.vectored.dev/developers/.
 Each folder builds against the Go SDK unzipped beside this folder:
 
     work/
-      plugin-sdk-go/        (plugin-sdk-go-1.1.0.zip)
+      plugin-sdk-go/        (plugin-sdk-go-1.2.0.zip)
       plugin-examples/      (this folder)
 
 Build, sign and check one:

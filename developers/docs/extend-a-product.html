@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extend a product: extension points — Plugin Developers</title>
+  <meta name="description" content="Add to the places a product opens to plugins: a field type, a badge on a card, a rule in a workflow, a tab on an item.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Extend a product: extension points</h1>
+      <p class="vc-lede">Add to the places a product opens to plugins: a field type, a badge on a card, a rule in a workflow, a tab on an item.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Extension points exist only in products that offer it. The Agile Planner is the first, and it isn't released yet; Depotex and the Wiki don't offer it, and refuse a package that uses it (<span class="font-mono text-sm break-words">plugin_unknown_extension_point</span> at install). Needs plugin API 2.</p></div>
+      <p class="text-muted mb-4">Some products open places of their own to plugins: a field type, a rule in a workflow, a badge on a card, a tab on an item. Each place is an <strong class="text-text">extension point</strong> with a name such as <span class="font-mono text-sm break-words">planner.card.badge</span>. The product's own plugin documentation lists its points, what each one sends and what it expects back.</p>
+      <h2 id="kinds-of-points" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Kinds of points</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Kind</th><th>What the plugin gives</th><th>Declared in</th></tr></thead><tbody><tr><td>Frame</td><td>A page of the plugin, drawn in the product's place</td><td><span class="font-mono text-sm break-words">ui.slots</span> (the point's name as the slot)</td></tr><tr><td>Declarative</td><td>A declaration with a config; the product draws it</td><td><span class="font-mono text-sm break-words">extends</span></td></tr><tr><td>Backend</td><td>Answers when the product calls; checked against the point's answer schema</td><td><span class="font-mono text-sm break-words">extends</span>, plus a handler (<span class="font-mono text-sm break-words">guest.Extend</span>)</td></tr></tbody></table></div>
+      <h2 id="declare-what-you-add" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Declare what you add</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">id: com.example.risk          # required
+requires: {pluginApi: 2}
+permissions: [extends:points]
+extends:
+  - point: planner.card.badge  # the product&#x27;s point
+    key: risk                  # yours: lower_snake, unique per point
+    label: {en: Risk, de: Risiko}
+    description: {en: Shows the risk of a card}
+    permission: planner:read   # optional: who may see it, narrower than the point
+    editor: ui/risk-editor.html # optional, only where the point allows an editor
+    config: {tone: warning}    # checked against the point&#x27;s declaration schema
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The <span class="font-mono text-sm break-words">extends:points</span> permission and <span class="font-mono text-sm break-words">requires: {pluginApi: 2}</span> are needed, and an administrator approves the permission with the plugin's other permissions. The approval screen lists every point you extend.</li><li>Installing fails when a point doesn't exist in this installation (<span class="font-mono text-sm break-words">plugin_unknown_extension_point</span>); activation also fails when the product refuses your declaration (<span class="font-mono text-sm break-words">plugin_extension_invalid</span>, with the problem). An upgrade that extends a new point, or draws a screen in a new frame point, needs approval again.</li><li>If the product changes a point later so that your declaration no longer fits, the product leaves that declaration out (the plugin's health lists it) until you ship a version that fits.</li><li>At most 100 declarations, 16 KiB of config each; a point may allow fewer per plugin.</li></ul>
+      <h2 id="answer-calls-backend-points" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Answer calls (backend points)</h2>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">func init() {
+	guest.Extend(&quot;planner.card.badge&quot;, &quot;risk&quot;, func(c guest.ExtensionCall) guest.ExtensionResult {
+		// c.Input: what the product sends; c.Config: your declaration&#x27;s config
+		// c.Scope: the space or board; c.Viewer: the person (0: none)
+		// c.AccessGeneration: changes when that person&#x27;s access changes; key any cache by it
+		return guest.Extended(map[string]any{&quot;text&quot;: &quot;High&quot;})
+	})
+}</code></pre>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each call has the point's time budget (2 seconds unless the point says otherwise, 30 at most), or your own <span class="font-mono text-sm break-words">resources.timeoutMs</span> when that is shorter.</li><li>Calls of each point have their own share of your plugin's calls per second, and each person a share of that: a page that asks one point very often doesn't use up your other points, tools or hooks. Over the budget counts as a failure.</li><li>An answer that doesn't fit the point's answer schema counts as a failure. <span class="font-mono text-sm break-words">guest.ExtensionError(msg)</span> reports one yourself.</li><li>On a failure the product follows the point's failure mode: it refuses the step (closed), goes on without your part (open), or leaves your part out (hidden). The same happens while your plugin is inactive, switched off in that place, or the person may not use your declaration.</li><li>Calls are made only for a signed-in person who can see the place; <span class="font-mono text-sm break-words">c.Viewer</span> is always set.</li></ul>
+      <h2 id="return-data-the-product-draws" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Return data the product draws</h2>
+      <p class="text-muted mb-4">Where a point is declarative, or a backend point whose answer is shown (a badge on a card, a value of your field type, a gadget's chart), you return data and the product draws it with its own components, in its own look, in every theme and language. You never send markup, styles or scripts: the product checks your data against the point's answer schema, and the page checks it again and leaves out anything that doesn't fit exactly.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Data</th><th>Shape</th><th>Limits</th></tr></thead><tbody><tr><td>Badge</td><td><span class="font-mono text-sm break-words">{text, tone?, icon?, tooltip?, href?}</span></td><td>text 40 characters, tooltip 200; tones <span class="font-mono text-sm break-words">neutral</span>, <span class="font-mono text-sm break-words">muted</span>, <span class="font-mono text-sm break-words">info</span>, <span class="font-mono text-sm break-words">success</span>, <span class="font-mono text-sm break-words">warning</span>, <span class="font-mono text-sm break-words">danger</span>, <span class="font-mono text-sm break-words">primary</span>; icons <span class="font-mono text-sm break-words">check</span>, <span class="font-mono text-sm break-words">x</span>, <span class="font-mono text-sm break-words">alert</span>, <span class="font-mono text-sm break-words">info</span>, <span class="font-mono text-sm break-words">clock</span>, <span class="font-mono text-sm break-words">flag</span>, <span class="font-mono text-sm break-words">star</span>, <span class="font-mono text-sm break-words">bug</span>, <span class="font-mono text-sm break-words">flask</span>, <span class="font-mono text-sm break-words">link</span>, <span class="font-mono text-sm break-words">lock</span>, <span class="font-mono text-sm break-words">user</span>, <span class="font-mono text-sm break-words">tag</span>, <span class="font-mono text-sm break-words">circle</span></td></tr><tr><td>Value</td><td><span class="font-mono text-sm break-words">{format, …}</span>: <span class="font-mono text-sm break-words">text {text}</span>, <span class="font-mono text-sm break-words">number {number, unit?, compact?}</span>, <span class="font-mono text-sm break-words">chip {text, tone?}</span>, <span class="font-mono text-sm break-words">link {text, href}</span>, <span class="font-mono text-sm break-words">date {date}</span> or <span class="font-mono text-sm break-words">{dateTime}</span>, <span class="font-mono text-sm break-words">progress {value, max}</span>, <span class="font-mono text-sm break-words">person {name}</span></td><td>text 500, name 120; units <span class="font-mono text-sm break-words">none</span>, <span class="font-mono text-sm break-words">percent</span> (a ratio: 0.42 is 42%), <span class="font-mono text-sm break-words">bytes</span>, <span class="font-mono text-sm break-words">duration_ms</span></td></tr><tr><td>Chart</td><td><span class="font-mono text-sm break-words">{kind, labels, labelFormat?, unit?, series: [{name, values, color?}]}</span></td><td>kinds <span class="font-mono text-sm break-words">bar</span>, <span class="font-mono text-sm break-words">stacked</span>, <span class="font-mono text-sm break-words">line</span>; 100 labels of 40 characters; 8 series of 60-character names, one value (or null) per label, each at most 10^15 either way; labels not empty, and days (<span class="font-mono text-sm break-words">YYYY-MM-DD</span>) with <span class="font-mono text-sm break-words">labelFormat: "date"</span>; no negative values in a stacked chart; colours <span class="font-mono text-sm break-words">chart-1</span> to <span class="font-mono text-sm break-words">chart-6</span>, <span class="font-mono text-sm break-words">info</span>, <span class="font-mono text-sm break-words">success</span>, <span class="font-mono text-sm break-words">warning</span>, <span class="font-mono text-sm break-words">danger</span>, <span class="font-mono text-sm break-words">neutral</span></td></tr><tr><td>Settings form</td><td>A JSON schema: an object of text, number, integer, true/false, a choice (<span class="font-mono text-sm break-words">enum</span>), several choices (an array of an <span class="font-mono text-sm break-words">enum</span>) and groups (nested objects, 3 levels)</td><td>field names start with a letter, then letters, digits, <span class="font-mono text-sm break-words">_</span> or <span class="font-mono text-sm break-words">-</span> (64 at most); 50 fields; 1 to 100 distinct options of the field's type (text options 200 characters); labels (<span class="font-mono text-sm break-words">x-label</span> or <span class="font-mono text-sm break-words">title</span>, text or text by language) 80 characters, help (<span class="font-mono text-sm break-words">x-help</span> or <span class="font-mono text-sm break-words">description</span>) 300; <span class="font-mono text-sm break-words">x-widget</span>: <span class="font-mono text-sm break-words">textarea</span> or <span class="font-mono text-sm break-words">radio</span>; <span class="font-mono text-sm break-words">x-enum-labels</span> names the options; <span class="font-mono text-sm break-words">x-order</span> lists fields in order</td></tr></tbody></table></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Links (<span class="font-mono text-sm break-words">href</span>) are <span class="font-mono text-sm break-words">https://</span> or <span class="font-mono text-sm break-words">http://</span> to an ordinary host name or IP address (no user name or password, no punycode <span class="font-mono text-sm break-words">xn--</span> names), or a path on the product's own site (<span class="font-mono text-sm break-words">/…</span>), but never into the product's API (<span class="font-mono text-sm break-words">/api/…</span>). No spaces or control characters, and <span class="font-mono text-sm break-words">%</span> only as <span class="font-mono text-sm break-words">%XX</span>; 2000 characters at most. Other addresses are refused. A link to another site opens in a new tab.</li><li>Colours are names from the list, never colour values: the product maps each to its theme.</li><li>Data that doesn't fit is a failure of your answer: the product leaves your part out (or follows the point's failure mode), as for any other failure.</li><li>A form's <span class="font-mono text-sm break-words">pattern</span> is checked when the person saves, not while they type.</li><li>Dates without a time are <span class="font-mono text-sm break-words">YYYY-MM-DD</span>; dates with a time carry their zone (<span class="font-mono text-sm break-words">2026-12-03T10:00:00Z</span>). Both must be real days and times (no <span class="font-mono text-sm break-words">2026-02-30</span>, no <span class="font-mono text-sm break-words">25:00</span>).</li><li>A value of <span class="font-mono text-sm break-words">progress</span> above its <span class="font-mono text-sm break-words">max</span> is drawn as full. A badge's tooltip shows on hover, keyboard focus and a tap.</li></ul>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">guest.Extend(&quot;planner.board.card_badge&quot;, &quot;tests&quot;, func(c guest.ExtensionCall) guest.ExtensionResult {
+	return guest.Extended(map[string]any{
+		&quot;PRJ-12&quot;: map[string]any{&quot;text&quot;: &quot;3 failing&quot;, &quot;tone&quot;: &quot;danger&quot;, &quot;icon&quot;: &quot;flask&quot;, &quot;href&quot;: &quot;/plugins/tests/runs/41&quot;},
+	})
+})</code></pre>
+      <p class="text-muted mb-4">Every shape with its exact schema: <a href="reference-slots-services.html#declarative-data" class="text-cta hover:underline">Declarative data</a> in the reference.</p>
+      <h2 id="where-it-is-switched-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Where it is switched on</h2>
+      <p class="text-muted mb-4">Points that belong to a place (a space, a board) are off there until someone who manages that place switches your plugin on. You never see calls from places where you are off, and the product only shows your part to people who may see the place. Screens in such a place's frame points aren't in the general list of plugin screens; the product draws them where your plugin is switched on. Uninstalling your plugin switches it off everywhere: a reinstall starts off.</p>
+      <p class="text-muted mb-4">Switching a plugin on or off in a place raises <span class="font-mono text-sm break-words">plugin.extension.switch</span> (before, which a policy or plugin can refuse, and after), in the products that have extension points.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">When a product still uses your extensions (a field of your type on a board), deactivating or uninstalling the plugin asks the administrator first, listing where.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

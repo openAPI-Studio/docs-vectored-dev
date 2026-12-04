@@ -39,7 +39,7 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.1.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
+      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.2.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm .
 # or let pluginpack build, then zip and sign:
 pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
@@ -62,9 +62,17 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
       <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">ModuleCall(op string, args any) (json.RawMessage, error)</span></td><td>Sends one of the product's own host calls, op "&lt;module&gt;.&lt;name&gt;" (the product documents its calls and their args), for the person calling the tool: reads need artifacts:read, writes artifacts:write and run only in write tools that are switched on. An op the product doesn't have is invalid.</td></tr></tbody></table></div>
       <h2 id="depotex-artifacts-and-documentation-ai-tools-only" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Depotex: artifacts and documentation (AI tools only)</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">SearchArtifacts(q ArtifactQuery) (json.RawMessage, error)</span></td><td>Finds versions: {"results": [...], "nextCursor": "..."}.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactVersion(versionID int64) (json.RawMessage, error)</span></td><td>One version: details, files, format metadata and dependencies. A HostError with code not_found when it doesn't exist or the person can't see it.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactAttachments(versionID int64) (json.RawMessage, error)</span></td><td>Lists a version's SBOMs, signatures and attestations.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactSBOM(versionID int64, n int, q SBOMQuery) (json.RawMessage, error)</span></td><td>What SBOM attachment n of a version lists (n from ArtifactAttachments): {"document": {...}, "components": [...], "nextCursor"}.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactVulnerabilities(versionID int64, n int) (json.RawMessage, error)</span></td><td>Reports the known vulnerabilities of SBOM attachment n's components, worst first, with any assessments (VEX): {"summary": {...}, "data": [...], "checked", "pending", "enabled"}.</td></tr><tr><td><span class="font-mono text-sm break-words">SearchComponents(q ComponentQuery) (json.RawMessage, error)</span></td><td>Finds components across every SBOM the person may see, each with the artifact and application versions holding it: {"data": [...], "nextCursor"}.</td></tr><tr><td><span class="font-mono text-sm break-words">Advisory(id, cursor string, limit int) (json.RawMessage, error)</span></td><td>One vulnerability advisory (CVE, GHSA, …) with everything it affects that the person may see: {"advisory": {...}, "data": [...], "nextCursor"}.</td></tr><tr><td><span class="font-mono text-sm break-words">ArtifactDownloadLink(versionID int64, path string) (*DownloadLink, error)</span></td><td>Makes a link to a version's file (path empty: its main file, with the others listed in Files when it has several). The link works for a few minutes, only for that file, and checks the person's access again when used.</td></tr><tr><td><span class="font-mono text-sm break-words">QuarantineVersion(versionID int64, reason string) (json.RawMessage, error)</span></td><td>Quarantines a version for the person calling (permission artifacts:write, in write tools only: readOnly: false, run only while write tools are switched on for the installation, the plugin and the AI application). The person needs the right to quarantine in the version's space. reason is required.</td></tr><tr><td><span class="font-mono text-sm break-words">ReleaseVersion(versionID int64, note string) (json.RawMessage, error)</span></td><td>Releases a quarantined version for the person calling (like QuarantineVersion). note is optional.</td></tr><tr><td><span class="font-mono text-sm break-words">PromoteVersion(versionID int64, targetSpace, targetRepository string, move bool) (json.RawMessage, error)</span></td><td>Copies a version into another repository of its format for the person calling (like QuarantineVersion): targetSpace and targetRepository name it; move also takes the version out of its own repository (to its trash). The person needs to download the version and publish to the target.</td></tr><tr><td><span class="font-mono text-sm break-words">SearchDocs(q DocQuery) (json.RawMessage, error)</span></td><td>Finds passages of documentation the person can read: {"results": [{chunkId, docId, versionId, title, heading, snippet, score, retrieval, …}], "nextCursor": "..."}.</td></tr><tr><td><span class="font-mono text-sm break-words">GetDoc(ref DocRef) (json.RawMessage, error)</span></td><td>Reads a document (or from a passage or section on): {"doc": {…}, "text": "...", "nextChunkId": n, "outline": [...]}.</td></tr><tr><td><span class="font-mono text-sm break-words">DocSources(space string) (json.RawMessage, error)</span></td><td>Says what documentation is indexed where the person can look (space "" for every space).</td></tr></tbody></table></div>
-      <h2 id="errors" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Errors</h2>
+      <h2 id="extension-points-products-that-offer-them" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Extension points (products that offer them)</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Extend(point, key string, fn func(ExtensionCall) ExtensionResult)</span></td><td>Registers the handler of one extends declaration, by its point and key.</td></tr><tr><td><span class="font-mono text-sm break-words">Extended(v any) ExtensionResult</span></td><td>An extension answer carrying v.</td></tr><tr><td><span class="font-mono text-sm break-words">ExtensionError(msg string) ExtensionResult</span></td><td>A failed extension call; the product follows the point's failure mode (refuse, carry on, or leave the plugin's part out).</td></tr></tbody></table></div>
+      <h2 id="inbound-endpoints-products-that-offer-them" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Inbound endpoints (products that offer them)</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Inbound(endpoint string, fn func(*Delivery) DeliveryResult)</span></td><td>Registers the handler of one endpoint of the inbound block.</td></tr><tr><td><span class="font-mono text-sm break-words">(d *Delivery) Body() ([]byte, error)</span></td><td>Reads the whole body. Large deliveries (up to the endpoint's maxBytes) are read in 1 MiB chunks; prefer Read with Continue to work through them in batches within the plugin's time and memory limits.</td></tr><tr><td><span class="font-mono text-sm break-words">(d *Delivery) Read(offset int64, n int) (data []byte, eof bool, err error)</span></td><td>Returns up to n bytes of the body from offset (at most 1 MiB per call); eof is true once the end is reached.</td></tr><tr><td><span class="font-mono text-sm break-words">Received() DeliveryResult</span></td><td>Received: the delivery is handled.</td></tr><tr><td><span class="font-mono text-sm break-words">Continue(state any) DeliveryResult</span></td><td>Continue: call again with state (at most 64 KiB as JSON) as Delivery.State, to work through a large delivery in steps.</td></tr><tr><td><span class="font-mono text-sm break-words">Reject(reason string) DeliveryResult</span></td><td>Reject: the delivery can never be handled (a malformed file); it is kept as failed for good with reason, without retries.</td></tr><tr><td><span class="font-mono text-sm break-words">RetryDelivery(err error) DeliveryResult</span></td><td>RetryDelivery: handling failed for now; the host retries with backoff, then keeps the delivery as failed for good.</td></tr></tbody></table></div>
+      <h2 id="scheduled-tasks-products-that-offer-them" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Scheduled tasks (products that offer them)</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">RunTask(name string, fn func(TaskCall) TaskResult)</span></td><td>Registers the handler of one of the manifest's tasks, by name.</td></tr><tr><td><span class="font-mono text-sm break-words">TaskContinue(state any) TaskResult</span></td><td>Ends a run keeping state for the next one (a cursor).</td></tr><tr><td><span class="font-mono text-sm break-words">TaskAgain(state any) TaskResult</span></td><td>Ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.</td></tr><tr><td><span class="font-mono text-sm break-words">TaskDone() TaskResult</span></td><td>Ends a run; the next one comes on the schedule.</td></tr><tr><td><span class="font-mono text-sm break-words">TaskError(msg string) TaskResult</span></td><td>A failed run: it is recorded, and the next one comes on the schedule with the previous state.</td></tr></tbody></table></div>
+      <h2 id="files-on-items-products-that-offer-them" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Files on items (products that offer them)</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">PutFile(item Item, name string, data []byte) (*File, error)</span></td><td>Stores a file on an item (at most 8 MiB in one call, and the manifest's storage.files.maxFileMiB), counted in the plugin's quota. The call acts for the person it is made for (a screen's or a tool's), who must be able to change the item; in a task or an after-event, as the plugin's background work, which the product may refuse. Errors: not_found (no such item, or not visible), permission_denied, too_large, quota_exceeded, invalid (the product refused the name or type).</td></tr><tr><td><span class="font-mono text-sm break-words">ListFiles(item Item) ([]File, error)</span></td><td>Lists the plugin's files on an item, newest first (at most 200).</td></tr><tr><td><span class="font-mono text-sm break-words">GetFile(id string) (*File, error)</span></td><td>Returns one of the plugin's files.</td></tr><tr><td><span class="font-mono text-sm break-words">ReadFile(id string, offset, length int64) (data []byte, eof bool, err error)</span></td><td>Reads up to length bytes (at most 1 MiB) of a file from offset; eof is true once the end is read.</td></tr><tr><td><span class="font-mono text-sm break-words">LinkFile(id string) (*FileLink, error)</span></td><td>Returns a FileLink to a file for the person the call is for (a screen's, an extension's or a tool's call; refused in tasks).</td></tr><tr><td><span class="font-mono text-sm break-words">DeleteFile(id string) error</span></td><td>Deletes one of the plugin's files.</td></tr><tr><td><span class="font-mono text-sm break-words">FilesUsage() (*FileUsage, error)</span></td><td>Returns the plugin's files in all, against its quota.</td></tr></tbody></table></div>
+      <h2 id="errors" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Errors</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">(e *HostError) Error() string</span></td><td></td></tr></tbody></table></div>
-      <h2 id="types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Types</h2>
+      <h2 id="types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Types</h2>
       <p class="text-muted mb-4">The types handlers receive and return, as declared in the SDK.</p>
       <p class="text-muted mb-4"><strong class="text-text">Alert</strong>: An alert the plugin sends (needs the alerts:create permission).</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Alert struct {
@@ -105,6 +113,34 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Content struct {
 	Type string `json:&quot;type&quot;` // &quot;text&quot;
 	Text string `json:&quot;text,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Delivery</strong>: One call an outside system made to an endpoint of the manifest's inbound block (permission inbound:receive), such as a CI pipeline uploading test results. The host checked its token, stored it and hands it over here once; a delivery that fails is retried with backoff, so make the handler idempotent on ID. The plugin never sees the token: TokenID and TokenName say which one sent it, Scope the place it is bound to, and Account the service account the delivery acts as (host calls to the product are checked like that account's; 0: none).</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Delivery struct {
+	ID             int64             `json:&quot;id&quot;`
+	Endpoint       string            `json:&quot;endpoint&quot;`
+	Attempt        int               `json:&quot;attempt&quot;`
+	Step           int               `json:&quot;step&quot;`
+	Scope          *Scope            `json:&quot;scope,omitempty&quot;`
+	TokenID        int64             `json:&quot;tokenId&quot;`
+	TokenName      string            `json:&quot;tokenName&quot;`
+	Account        int64             `json:&quot;account,omitempty&quot;`
+	ContentType    string            `json:&quot;contentType,omitempty&quot;`
+	Size           int64             `json:&quot;size&quot;`
+	SHA256         string            `json:&quot;sha256&quot;`
+	IdempotencyKey string            `json:&quot;idempotencyKey,omitempty&quot;`
+	Headers        map[string]string `json:&quot;headers,omitempty&quot;`
+	ReceivedAt     time.Time         `json:&quot;receivedAt&quot;`
+	// State is what the previous step returned with Continue (nil on the
+	// first step).
+	State    json.RawMessage `json:&quot;state,omitempty&quot;`
+	Settings Settings        `json:&quot;-&quot;`
+	// contains filtered or unexported fields
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">DeliveryResult</strong>: The handler's answer.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type DeliveryResult struct {
+	Status string `json:&quot;status&quot;`
+	State  any    `json:&quot;state,omitempty&quot;`
+	Error  string `json:&quot;error,omitempty&quot;`
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">DocQuery</strong>: A documentation search (permission docs:search, in MCP tool calls only). Query is required: words, "quoted phrases", OR, -word.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type DocQuery struct {
@@ -149,10 +185,54 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
 	Attempt    int            `json:&quot;attempt,omitempty&quot;`
 	Settings   Settings       `json:&quot;settings&quot;`
 }</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ExtensionCall</strong>: A call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ExtensionCall struct {
+	Point            string          `json:&quot;point&quot;`
+	Key              string          `json:&quot;key&quot;`
+	Scope            *Scope          `json:&quot;scope,omitempty&quot;`
+	Viewer           int64           `json:&quot;viewer,omitempty&quot;`
+	AccessGeneration string          `json:&quot;accessGeneration,omitempty&quot;`
+	Config           json.RawMessage `json:&quot;config,omitempty&quot;`
+	Input            json.RawMessage `json:&quot;input&quot;`
+	Settings         Settings        `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">ExtensionResult</strong>: The answer: Output (it must fit the point's answer schema, else it counts as a failure), or Error.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ExtensionResult struct {
+	Output any    `json:&quot;output,omitempty&quot;`
+	Error  string `json:&quot;error,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">File</strong>: One of the plugin's files on an item.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type File struct {
+	ID          string    `json:&quot;id&quot;`
+	Item        Item      `json:&quot;item&quot;`
+	Name        string    `json:&quot;name&quot;`
+	ContentType string    `json:&quot;contentType&quot;`
+	Size        int64     `json:&quot;size&quot;`
+	SHA256      string    `json:&quot;sha256,omitempty&quot;`
+	CreatedBy   *int64    `json:&quot;createdBy,omitempty&quot;`
+	CreatedAt   time.Time `json:&quot;createdAt&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">FileLink</strong>: A link the person a call is for may open a file with, for a few minutes (put it in a screen or a tool's answer, never store it).</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type FileLink struct {
+	URL       string    `json:&quot;url&quot;`
+	ExpiresAt time.Time `json:&quot;expiresAt&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">FileUsage</strong>: The plugin's files in all and its limits.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type FileUsage struct {
+	Bytes        int64 `json:&quot;bytes&quot;`
+	Count        int64 `json:&quot;count&quot;`
+	QuotaBytes   int64 `json:&quot;quotaBytes&quot;`
+	MaxFileBytes int64 `json:&quot;maxFileBytes&quot;`
+}</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">HostError</strong>: A host call the host refused or that failed. Code is stable: permission_denied (the manifest doesn't ask for it, or it isn't approved), invalid, too_large, unavailable (Redis or the database can't be reached), rate_limited, quota_exceeded, kv_full, not_allowed (a host not on the manifest's outbound list), timeout, sql_error (the statement failed; Message starts with the SQLSTATE), not_found (artifacts and documents: missing or not visible to the person), failed.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type HostError struct {
 	Code    string `json:&quot;code&quot;`
 	Message string `json:&quot;message&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">Item</strong>: An item of the product's a file is bound to: Kind is one of the kinds the product offers (such as planner_item), ID its id or key.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Item struct {
+	Kind string `json:&quot;kind&quot;`
+	ID   string `json:&quot;id&quot;`
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">Request</strong>: An HTTP request to a URL on the manifest's outbound list.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Request struct {
@@ -229,6 +309,21 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
 	Result    *bool          `json:&quot;result,omitempty&quot;`
 	Error     string         `json:&quot;error,omitempty&quot;`
 	Permanent bool           `json:&quot;permanent,omitempty&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">TaskCall</strong>: A run of one of the manifest's tasks (permission tasks:schedule). The platform runs each task once per cluster, on its schedule, while the plugin is active, within the task's maxDuration; make a run harmless to repeat (a run cut short by a stopped server runs again). State is what the previous run returned with Continue or TaskAgain (nil: none), LastStatus the previous run's outcome (success, failure, timeout, skipped; "" for the first run), Manual whether an administrator asked for this run. A task has no person: host calls act as the plugin's own background work.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type TaskCall struct {
+	Task        string          `json:&quot;task&quot;`
+	ScheduledAt time.Time       `json:&quot;scheduledAt&quot;`
+	LastStatus  string          `json:&quot;lastStatus,omitempty&quot;`
+	State       json.RawMessage `json:&quot;state,omitempty&quot;`
+	Manual      bool            `json:&quot;manual,omitempty&quot;`
+	Settings    Settings        `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">TaskResult</strong>: A run's outcome: State carried to the next run (at most 64 KiB), Again to run again soon because there is more to do (at most 20 times in a row, then the schedule applies), or Error.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type TaskResult struct {
+	State any    `json:&quot;state,omitempty&quot;`
+	Again bool   `json:&quot;again,omitempty&quot;`
+	Error string `json:&quot;error,omitempty&quot;`
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">ToolCall</strong>: An MCP tool call: an AI application calls one of the tools the manifest declares, for the person who signed in to it.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ToolCall struct {

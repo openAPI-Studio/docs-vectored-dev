@@ -8,12 +8,13 @@ against the SDK. Build with `python3 developers/_build/build.py`.
 """
 from engine import CARDS, H, NOTE, P, SHOT, UL
 from content_basics import BASICS
+from content_offered import OFFERED
 from content_depotex import DEPOTEX
 from content_wiki import WIKI
 from content_reference import REFERENCE, PLUGIN_API, SDK_VERSION
 from content_versions import VERSIONS
 
-PAGES = BASICS + DEPOTEX + WIKI + REFERENCE + VERSIONS
+PAGES = BASICS + OFFERED + DEPOTEX + WIKI + REFERENCE + VERSIONS
 
 INTRO = [
     P("Plugins add what a team needs to Depotex and the Wiki without changing the products: rules, links to other tools, blocks for pages, steps for automations, tools for AI apps. They are sandboxed WebAssembly, signed, and approved by an administrator, so they are safe to install on a server everyone depends on."),

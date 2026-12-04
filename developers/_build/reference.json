@@ -1,6 +1,6 @@
 {
-  "pluginApi": 1,
-  "sdkVersion": "1.1.0",
+  "pluginApi": 2,
+  "sdkVersion": "1.2.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
@@ -63,6 +63,22 @@
     {
       "name": "automation:actions",
       "doc": "runs its actions"
+    },
+    {
+      "name": "extends:points",
+      "doc": "adds its extends block's declarations to a product's extension points"
+    },
+    {
+      "name": "inbound:receive",
+      "doc": "Receives deliveries at the endpoints of the manifest's inbound block: outside systems call them with tokens the platform issues, and the plugin gets each delivery once."
+    },
+    {
+      "name": "tasks:schedule",
+      "doc": ""
+    },
+    {
+      "name": "files:items",
+      "doc": ""
     }
   ],
   "manifest": [
@@ -125,6 +141,21 @@
           "doc": "Automation are the triggers, conditions and actions the plugin adds to automations (automation.go), with the automation:* permissions."
         },
         {
+          "key": "extends",
+          "type": "[]Extend",
+          "doc": "Extends are the plugin's declarations for a product's declarative and backend extension points (extends.go), with the extends:points permission. Screens in its frame points go in ui.slots."
+        },
+        {
+          "key": "inbound",
+          "type": "[]Inbound",
+          "doc": "Inbound are endpoints outside systems call the plugin at (inbound.go), with the inbound:receive permission, through tokens the platform issues."
+        },
+        {
+          "key": "tasks",
+          "type": "[]Task",
+          "doc": "Tasks are interval or cron work the platform runs once per cluster (tasks.go), with the tasks:schedule permission."
+        },
+        {
           "key": "resources",
           "type": "*Resources",
           "doc": "Resources are the plugin's limits, capped by the installation's."
@@ -171,6 +202,11 @@
           "key": "mobile",
           "type": "*bool",
           "doc": "Mobile false: the plugin's screens don't work on small screens, so below the host's mobile breakpoint only its Settings slots are drawn (MobileSlots). Default true."
+        },
+        {
+          "key": "rbac",
+          "type": "*RBAC",
+          "doc": "RBAC are the permissions the plugin adds to roles (rbac.go): checked like any permission, held through roles an administrator grants. Needs requires.pluginApi: 2 or later."
         }
       ]
     },
@@ -415,6 +451,128 @@
       ]
     },
     {
+      "name": "Extend",
+      "key": "extends",
+      "doc": "Extend is one declaration of the manifest's extends block.",
+      "fields": [
+        {
+          "key": "point",
+          "type": "string",
+          "doc": "Point is a product's extension point, such as planner.field.type."
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "doc": "Key is unique among the plugin's declarations for the point: lowercase letters, digits and _ (at most 63)."
+        },
+        {
+          "key": "label",
+          "type": "map[string]string",
+          "doc": "Label and Description by locale (en required for Label)."
+        },
+        {
+          "key": "description",
+          "type": "map[string]string"
+        },
+        {
+          "key": "permission",
+          "type": "string",
+          "doc": "Permission a person needs to see or use it (a permission key, the plugin's own included); empty: everyone who sees the place."
+        },
+        {
+          "key": "editor",
+          "type": "string",
+          "doc": "Editor is a frame page (.html under ui/) the product opens to edit a complex value, where the point allows one."
+        },
+        {
+          "key": "config",
+          "type": "map[string]any",
+          "doc": "Config is the declaration's data; its point's schema says what fits."
+        }
+      ]
+    },
+    {
+      "name": "Inbound",
+      "key": "inbound",
+      "doc": "Inbound is one endpoint of the manifest's inbound block.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "doc": "Name is the endpoint's part of the address: 1–63 lowercase letters, digits and -."
+        },
+        {
+          "key": "label",
+          "type": "map[string]string",
+          "doc": "Label and Description by locale (en required for Label), shown where administrators create tokens."
+        },
+        {
+          "key": "description",
+          "type": "map[string]string"
+        },
+        {
+          "key": "scope",
+          "type": "string",
+          "doc": "Scope is a kind of place the product offers inbound tokens (module.InboundScope), such as planner_space: every token of the endpoint is then bound to one place of it. Empty: tokens are installation-wide, created by plugin administrators only."
+        },
+        {
+          "key": "maxBytes",
+          "type": "int64",
+          "doc": "MaxBytes caps one delivery's body (default 1 MiB, at most 50 MiB)."
+        },
+        {
+          "key": "contentTypes",
+          "type": "[]string",
+          "doc": "ContentTypes the endpoint accepts (media types without parameters, such as application/xml); empty: any."
+        },
+        {
+          "key": "perMinute",
+          "type": "int",
+          "doc": "PerMinute is how many deliveries one token may send a minute (default 60, at most 600)."
+        },
+        {
+          "key": "headers",
+          "type": "[]string",
+          "doc": "Headers are the request headers the plugin receives with a delivery (lower-case X-… names, at most 20, such as x-build-id). Empty: any X-… header that doesn't look like a credential. Credential-like names are never passed on, listed or not."
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "key": "tasks",
+      "doc": "Task is one entry of the manifest's tasks block.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "doc": "Name is unique among the plugin's tasks: 1–63 lowercase letters, digits, _ and -."
+        },
+        {
+          "key": "label",
+          "type": "map[string]string",
+          "doc": "Label and Description by locale (en required for Label), shown to administrators with the task's last run."
+        },
+        {
+          "key": "description",
+          "type": "map[string]string"
+        },
+        {
+          "key": "schedule",
+          "type": "string",
+          "doc": "Schedule is a five-field cron expression in UTC (\"0 3 * * *\"); Every an interval (\"15m\", \"6h\"). Exactly one of them."
+        },
+        {
+          "key": "every",
+          "type": "string"
+        },
+        {
+          "key": "maxDuration",
+          "type": "string",
+          "doc": "MaxDuration is the longest one run may take (\"10m\"; default 5m, at most the installation's maximum). A run still going then is stopped and counts as timed out."
+        }
+      ]
+    },
+    {
       "name": "Resources",
       "key": "resources",
       "doc": "Resources limit the plugin on each server, Lambda-style. Zero fields take the installation's defaults; larger values are cut to its maximums.",
@@ -455,6 +613,11 @@
           "key": "kv",
           "type": "*KVSpec",
           "doc": "needs kv:own"
+        },
+        {
+          "key": "files",
+          "type": "*FilesSpec",
+          "doc": "Files are the plugin's files on a product's items (itemfiles.go); needs files:items."
         }
       ]
     },
@@ -504,6 +667,23 @@
           "key": "maxTtl",
           "type": "string",
           "doc": "such as 7d, 12h, 30m"
+        }
+      ]
+    },
+    {
+      "name": "FilesSpec",
+      "key": "storage.files",
+      "doc": "FilesSpec is the manifest's storage.files: the plugin's files on items.",
+      "fields": [
+        {
+          "key": "quotaMiB",
+          "type": "int",
+          "doc": "QuotaMiB is all its files together (default 1024, at most 20480)."
+        },
+        {
+          "key": "maxFileMiB",
+          "type": "int",
+          "doc": "MaxFileMiB is one file (default 20, at most 200)."
         }
       ]
     },
@@ -710,11 +890,118 @@
           "doc": "Data are the data actions of a screen in a product's slot: what its frame may ask the plugin's backend to read or change, through the product (module.UISlotData)."
         }
       ]
+    },
+    {
+      "name": "RBAC",
+      "key": "rbac",
+      "doc": "RBAC is the manifest's rbac section: permissions the plugin adds to the installation's roles. The platform namespaces each key with the plugin's id (\u003cid\u003e:\u003ckey\u003e), so a plugin never declares or checks a core permission, nor another plugin's. An administrator approves them with the plugin's other permissions; while the plugin is not active every check of them fails, and uninstalling it removes them from every role.",
+      "fields": [
+        {
+          "key": "permissions",
+          "type": "[]RBACPermission"
+        }
+      ]
+    },
+    {
+      "name": "RBACPermission",
+      "key": "rbac.permissions",
+      "doc": "RBACPermission is one permission the plugin declares.",
+      "fields": [
+        {
+          "key": "key",
+          "type": "string",
+          "doc": "Key is the action, lowercase letters, digits and _ (\"approve_release\"); the full key is the plugin's id, a colon and Key."
+        },
+        {
+          "key": "label",
+          "type": "map[string]string",
+          "doc": "Label and Description by locale (en required for Label)."
+        },
+        {
+          "key": "description",
+          "type": "map[string]string"
+        },
+        {
+          "key": "scopes",
+          "type": "[]string",
+          "doc": "Scopes are the scope types it applies to: types a product opens to plugins (such as a space), or \"global\" for the whole installation. A type this installation doesn't open is ignored."
+        },
+        {
+          "key": "roles",
+          "type": "[]string",
+          "doc": "Roles are the built-in roles it suggests (they get it by default): role keys of its scope types, or org_admin and member for global."
+        },
+        {
+          "key": "write",
+          "type": "bool",
+          "doc": "Write: the permission allows a change, not only a read."
+        }
+      ]
     }
   ],
   "guest": {
     "doc": "Package guest is the Go SDK for embedded Depotex plugins. Build a plugin with:\n\nGOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm .\n\nand register handlers in main's init:\n\nfunc init() { guest.Handle(func(e guest.Event) guest.Result { ... }) // events guest.Tool(\"search\", func(c guest.ToolCall) guest.ToolResult { ... }) // MCP tools } func main() {}\n\nA tool call runs in a fresh instance: package variables start from their initial values on every call, so nothing one caller sees reaches the next. State that must last goes through host calls declared in the manifest: DBQuery, DBExec and DBTx (the plugin's own schema), KVGet, KVSet and the rest (its own keys), and Fetch (hosts on its outbound list). In tool calls, SearchArtifacts and the other artifact calls, and SearchDocs, GetDoc and DocSources, read Depotex for the person calling; write tools change it with QuarantineVersion and ReleaseVersion. Every call gets the plugin's settings (Event.Settings, ToolCall.Settings). A refused or failed call returns a *HostError.",
     "funcs": [
+      {
+        "name": "Extend",
+        "decl": "func Extend(point, key string, fn func(ExtensionCall) ExtensionResult)",
+        "doc": "Extend registers the handler of one extends declaration, by its point and key.",
+        "file": "extend.go"
+      },
+      {
+        "name": "Extended",
+        "decl": "func Extended(v any) ExtensionResult",
+        "doc": "Extended is an extension answer carrying v.",
+        "file": "extend.go"
+      },
+      {
+        "name": "ExtensionError",
+        "decl": "func ExtensionError(msg string) ExtensionResult",
+        "doc": "ExtensionError is a failed extension call; the product follows the point's failure mode (refuse, carry on, or leave the plugin's part out).",
+        "file": "extend.go"
+      },
+      {
+        "name": "DeleteFile",
+        "decl": "func DeleteFile(id string) error",
+        "doc": "DeleteFile deletes one of the plugin's files.",
+        "file": "files.go"
+      },
+      {
+        "name": "FilesUsage",
+        "decl": "func FilesUsage() (*FileUsage, error)",
+        "doc": "FilesUsage returns the plugin's files in all, against its quota.",
+        "file": "files.go"
+      },
+      {
+        "name": "GetFile",
+        "decl": "func GetFile(id string) (*File, error)",
+        "doc": "GetFile returns one of the plugin's files.",
+        "file": "files.go"
+      },
+      {
+        "name": "LinkFile",
+        "decl": "func LinkFile(id string) (*FileLink, error)",
+        "doc": "LinkFile returns a FileLink to a file for the person the call is for (a screen's, an extension's or a tool's call; refused in tasks).",
+        "file": "files.go"
+      },
+      {
+        "name": "ListFiles",
+        "decl": "func ListFiles(item Item) ([]File, error)",
+        "doc": "ListFiles lists the plugin's files on an item, newest first (at most 200).",
+        "file": "files.go"
+      },
+      {
+        "name": "PutFile",
+        "decl": "func PutFile(item Item, name string, data []byte) (*File, error)",
+        "doc": "PutFile stores a file on an item (at most 8 MiB in one call, and the manifest's storage.files.maxFileMiB), counted in the plugin's quota. The call acts for the person it is made for (a screen's or a tool's), who must be able to change the item; in a task or an after-event, as the plugin's background work, which the product may refuse. Errors: not_found (no such item, or not visible), permission_denied, too_large, quota_exceeded, invalid (the product refused the name or type).",
+        "file": "files.go"
+      },
+      {
+        "name": "ReadFile",
+        "decl": "func ReadFile(id string, offset, length int64) (data []byte, eof bool, err error)",
+        "doc": "ReadFile reads up to length bytes (at most 1 MiB) of a file from offset; eof is true once the end is read.",
+        "file": "files.go"
+      },
       {
         "name": "Action",
         "decl": "func Action(key string, fn func(StepCall) StepResult)",
@@ -997,6 +1284,78 @@
         "decl": "func SearchDocs(q DocQuery) (json.RawMessage, error)",
         "doc": "SearchDocs finds passages of documentation the person can read: {\"results\": [{chunkId, docId, versionId, title, heading, snippet, score, retrieval, …}], \"nextCursor\": \"...\"}.",
         "file": "host.go"
+      },
+      {
+        "name": "Continue",
+        "decl": "func Continue(state any) DeliveryResult",
+        "doc": "Continue: call again with state (at most 64 KiB as JSON) as Delivery.State, to work through a large delivery in steps.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "Delivery.Body",
+        "decl": "func (d *Delivery) Body() ([]byte, error)",
+        "doc": "Body reads the whole body. Large deliveries (up to the endpoint's maxBytes) are read in 1 MiB chunks; prefer Read with Continue to work through them in batches within the plugin's time and memory limits.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "Delivery.Read",
+        "decl": "func (d *Delivery) Read(offset int64, n int) (data []byte, eof bool, err error)",
+        "doc": "Read returns up to n bytes of the body from offset (at most 1 MiB per call); eof is true once the end is reached.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "Inbound",
+        "decl": "func Inbound(endpoint string, fn func(*Delivery) DeliveryResult)",
+        "doc": "Inbound registers the handler of one endpoint of the inbound block.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "Received",
+        "decl": "func Received() DeliveryResult",
+        "doc": "Received: the delivery is handled.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "Reject",
+        "decl": "func Reject(reason string) DeliveryResult",
+        "doc": "Reject: the delivery can never be handled (a malformed file); it is kept as failed for good with reason, without retries.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "RetryDelivery",
+        "decl": "func RetryDelivery(err error) DeliveryResult",
+        "doc": "RetryDelivery: handling failed for now; the host retries with backoff, then keeps the delivery as failed for good.",
+        "file": "inbound.go"
+      },
+      {
+        "name": "RunTask",
+        "decl": "func RunTask(name string, fn func(TaskCall) TaskResult)",
+        "doc": "RunTask registers the handler of one of the manifest's tasks, by name.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskAgain",
+        "decl": "func TaskAgain(state any) TaskResult",
+        "doc": "TaskAgain ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskContinue",
+        "decl": "func TaskContinue(state any) TaskResult",
+        "doc": "TaskContinue ends a run keeping state for the next one (a cursor).",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskDone",
+        "decl": "func TaskDone() TaskResult",
+        "doc": "TaskDone ends a run; the next one comes on the schedule.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskError",
+        "decl": "func TaskError(msg string) TaskResult",
+        "doc": "TaskError is a failed run: it is recorded, and the next one comes on the schedule with the previous state.",
+        "file": "tasks.go"
       }
     ],
     "types": [
@@ -1031,6 +1390,18 @@
         "file": "guest.go"
       },
       {
+        "name": "Delivery",
+        "decl": "type Delivery struct {\n\tID             int64             `json:\"id\"`\n\tEndpoint       string            `json:\"endpoint\"`\n\tAttempt        int               `json:\"attempt\"`\n\tStep           int               `json:\"step\"`\n\tScope          *Scope            `json:\"scope,omitempty\"`\n\tTokenID        int64             `json:\"tokenId\"`\n\tTokenName      string            `json:\"tokenName\"`\n\tAccount        int64             `json:\"account,omitempty\"`\n\tContentType    string            `json:\"contentType,omitempty\"`\n\tSize           int64             `json:\"size\"`\n\tSHA256         string            `json:\"sha256\"`\n\tIdempotencyKey string            `json:\"idempotencyKey,omitempty\"`\n\tHeaders        map[string]string `json:\"headers,omitempty\"`\n\tReceivedAt     time.Time         `json:\"receivedAt\"`\n\t// State is what the previous step returned with Continue (nil on the\n\t// first step).\n\tState    json.RawMessage `json:\"state,omitempty\"`\n\tSettings Settings        `json:\"-\"`\n\t// contains filtered or unexported fields\n}",
+        "doc": "Delivery is one call an outside system made to an endpoint of the manifest's inbound block (permission inbound:receive), such as a CI pipeline uploading test results. The host checked its token, stored it and hands it over here once; a delivery that fails is retried with backoff, so make the handler idempotent on ID. The plugin never sees the token: TokenID and TokenName say which one sent it, Scope the place it is bound to, and Account the service account the delivery acts as (host calls to the product are checked like that account's; 0: none).",
+        "file": "inbound.go"
+      },
+      {
+        "name": "DeliveryResult",
+        "decl": "type DeliveryResult struct {\n\tStatus string `json:\"status\"`\n\tState  any    `json:\"state,omitempty\"`\n\tError  string `json:\"error,omitempty\"`\n}",
+        "doc": "DeliveryResult is the handler's answer.",
+        "file": "inbound.go"
+      },
+      {
         "name": "DocQuery",
         "decl": "type DocQuery struct {\n\tQuery      string `json:\"query\"`\n\tSpace      string `json:\"space,omitempty\"`\n\tRepository string `json:\"repository,omitempty\"` // needs Space\n\tPackage    string `json:\"package,omitempty\"`    // a package name\n\tVersion    string `json:\"version,omitempty\"`    // with Package\n\tVersionID  int64  `json:\"versionId,omitempty\"`  // one version's documents\n\tLimit      int    `json:\"limit,omitempty\"`      // at most 20, default 8\n\tCursor     string `json:\"cursor,omitempty\"`     // the previous page's nextCursor\n}",
         "doc": "DocQuery is a documentation search (permission docs:search, in MCP tool calls only). Query is required: words, \"quoted phrases\", OR, -word.",
@@ -1055,10 +1426,46 @@
         "file": "guest.go"
       },
       {
+        "name": "ExtensionCall",
+        "decl": "type ExtensionCall struct {\n\tPoint            string          `json:\"point\"`\n\tKey              string          `json:\"key\"`\n\tScope            *Scope          `json:\"scope,omitempty\"`\n\tViewer           int64           `json:\"viewer,omitempty\"`\n\tAccessGeneration string          `json:\"accessGeneration,omitempty\"`\n\tConfig           json.RawMessage `json:\"config,omitempty\"`\n\tInput            json.RawMessage `json:\"input\"`\n\tSettings         Settings        `json:\"settings\"`\n}",
+        "doc": "ExtensionCall is a call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.",
+        "file": "extend.go"
+      },
+      {
+        "name": "ExtensionResult",
+        "decl": "type ExtensionResult struct {\n\tOutput any    `json:\"output,omitempty\"`\n\tError  string `json:\"error,omitempty\"`\n}",
+        "doc": "ExtensionResult is the answer: Output (it must fit the point's answer schema, else it counts as a failure), or Error.",
+        "file": "extend.go"
+      },
+      {
+        "name": "File",
+        "decl": "type File struct {\n\tID          string    `json:\"id\"`\n\tItem        Item      `json:\"item\"`\n\tName        string    `json:\"name\"`\n\tContentType string    `json:\"contentType\"`\n\tSize        int64     `json:\"size\"`\n\tSHA256      string    `json:\"sha256,omitempty\"`\n\tCreatedBy   *int64    `json:\"createdBy,omitempty\"`\n\tCreatedAt   time.Time `json:\"createdAt\"`\n}",
+        "doc": "File is one of the plugin's files on an item.",
+        "file": "files.go"
+      },
+      {
+        "name": "FileLink",
+        "decl": "type FileLink struct {\n\tURL       string    `json:\"url\"`\n\tExpiresAt time.Time `json:\"expiresAt\"`\n}",
+        "doc": "FileLink is a link the person a call is for may open a file with, for a few minutes (put it in a screen or a tool's answer, never store it).",
+        "file": "files.go"
+      },
+      {
+        "name": "FileUsage",
+        "decl": "type FileUsage struct {\n\tBytes        int64 `json:\"bytes\"`\n\tCount        int64 `json:\"count\"`\n\tQuotaBytes   int64 `json:\"quotaBytes\"`\n\tMaxFileBytes int64 `json:\"maxFileBytes\"`\n}",
+        "doc": "FileUsage is the plugin's files in all and its limits.",
+        "file": "files.go"
+      },
+      {
         "name": "HostError",
         "decl": "type HostError struct {\n\tCode    string `json:\"code\"`\n\tMessage string `json:\"message\"`\n}",
         "doc": "HostError is a host call the host refused or that failed. Code is stable: permission_denied (the manifest doesn't ask for it, or it isn't approved), invalid, too_large, unavailable (Redis or the database can't be reached), rate_limited, quota_exceeded, kv_full, not_allowed (a host not on the manifest's outbound list), timeout, sql_error (the statement failed; Message starts with the SQLSTATE), not_found (artifacts and documents: missing or not visible to the person), failed.",
         "file": "host.go"
+      },
+      {
+        "name": "Item",
+        "decl": "type Item struct {\n\tKind string `json:\"kind\"`\n\tID   string `json:\"id\"`\n}",
+        "doc": "Item is an item of the product's a file is bound to: Kind is one of the kinds the product offers (such as planner_item), ID its id or key.",
+        "file": "files.go"
       },
       {
         "name": "Request",
@@ -1131,6 +1538,18 @@
         "decl": "type StepResult struct {\n\tOutput    map[string]any `json:\"output,omitempty\"`\n\tResult    *bool          `json:\"result,omitempty\"`\n\tError     string         `json:\"error,omitempty\"`\n\tPermanent bool           `json:\"permanent,omitempty\"`\n}",
         "doc": "StepResult is a step's answer: an action's Output (only declared outputs reach later steps), a condition's Result, or Error. Permanent marks an error retrying won't fix; others are retried with the run.",
         "file": "guest.go"
+      },
+      {
+        "name": "TaskCall",
+        "decl": "type TaskCall struct {\n\tTask        string          `json:\"task\"`\n\tScheduledAt time.Time       `json:\"scheduledAt\"`\n\tLastStatus  string          `json:\"lastStatus,omitempty\"`\n\tState       json.RawMessage `json:\"state,omitempty\"`\n\tManual      bool            `json:\"manual,omitempty\"`\n\tSettings    Settings        `json:\"settings\"`\n}",
+        "doc": "TaskCall is a run of one of the manifest's tasks (permission tasks:schedule). The platform runs each task once per cluster, on its schedule, while the plugin is active, within the task's maxDuration; make a run harmless to repeat (a run cut short by a stopped server runs again). State is what the previous run returned with Continue or TaskAgain (nil: none), LastStatus the previous run's outcome (success, failure, timeout, skipped; \"\" for the first run), Manual whether an administrator asked for this run. A task has no person: host calls act as the plugin's own background work.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "TaskResult",
+        "decl": "type TaskResult struct {\n\tState any    `json:\"state,omitempty\"`\n\tAgain bool   `json:\"again,omitempty\"`\n\tError string `json:\"error,omitempty\"`\n}",
+        "doc": "TaskResult is a run's outcome: State carried to the next run (at most 64 KiB), Again to run again soon because there is more to do (at most 20 times in a row, then the schedule applies), or Error.",
+        "file": "tasks.go"
       },
       {
         "name": "ToolCall",
@@ -1257,6 +1676,12 @@
       "params": "",
       "result": "",
       "where": "mcp:serve"
+    },
+    {
+      "name": "viewer.can",
+      "params": "",
+      "result": "",
+      "where": "rbac.permissions"
     },
     {
       "name": "macro.update",
@@ -1447,12 +1872,21 @@
     "docs.get",
     "docs.search",
     "docs.sources",
+    "files.delete",
+    "files.get",
+    "files.link",
+    "files.list",
+    "files.put",
+    "files.read",
+    "files.usage",
     "http.fetch",
+    "inbound.read",
     "kv.delete",
     "kv.get",
     "kv.incr",
     "kv.list",
-    "kv.set"
+    "kv.set",
+    "viewer.can"
   ],
   "hostCallErrorCodes": [
     "failed",
@@ -1593,5 +2027,262 @@
       "env": "PLUGIN_TRUST_STORE_PATH",
       "doc": "PLUGIN_TRUST_STORE_PATH, keys shipped with the product"
     }
-  ]
+  ],
+  "renderers": {
+    "list": [
+      {
+        "name": "badge",
+        "doc": "A short label on a card, a row or a search result: text, a tone from the design tokens, an icon from a fixed set, a tooltip and an optional link (https, http or a path on the same site).",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "href": {
+              "format": "uri",
+              "type": "string"
+            },
+            "icon": {
+              "enum": [
+                "check",
+                "x",
+                "alert",
+                "info",
+                "clock",
+                "flag",
+                "star",
+                "bug",
+                "flask",
+                "link",
+                "lock",
+                "user",
+                "tag",
+                "circle"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            "tone": {
+              "enum": [
+                "neutral",
+                "muted",
+                "info",
+                "success",
+                "warning",
+                "danger",
+                "primary"
+              ],
+              "type": "string"
+            },
+            "tooltip": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "chart",
+        "doc": "Data series drawn as a bar, stacked bar or line chart in the chart colours of the design tokens, with a table of the numbers for screen readers. Every series has one value (or null, at most 10^15 either way) per label; a stacked chart has no negative values; date labels are days (YYYY-MM-DD).",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "bar",
+                "stacked",
+                "line"
+              ],
+              "type": "string"
+            },
+            "labelFormat": {
+              "enum": [
+                "text",
+                "date"
+              ],
+              "type": "string"
+            },
+            "labels": {
+              "items": {
+                "maxLength": 40,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            "series": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "enum": [
+                      "chart-1",
+                      "chart-2",
+                      "chart-3",
+                      "chart-4",
+                      "chart-5",
+                      "chart-6",
+                      "info",
+                      "success",
+                      "warning",
+                      "danger",
+                      "neutral"
+                    ],
+                    "type": "string"
+                  },
+                  "name": {
+                    "maxLength": 60,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "values": {
+                    "items": {
+                      "maximum": 1000000000000000,
+                      "minimum": -1000000000000000,
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "maxItems": 100,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "values"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "unit": {
+              "enum": [
+                "none",
+                "percent",
+                "bytes",
+                "duration_ms"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "labels",
+            "series"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "form",
+        "doc": "A settings form core draws from a JSON-schema of the platform's subset (an object of text, number, integer, true/false, choice, several choices and nested object fields), checked with CheckFormSchema; the value it produces is checked against the same schema.",
+        "schema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "value",
+        "doc": "One value drawn in a display format: text, number (plain, percent of 1, bytes or a duration in milliseconds), chip (text and a tone), link, date or date-time, progress (value of max) or person (a name).",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "compact": {
+              "type": "boolean"
+            },
+            "date": {
+              "format": "date",
+              "type": "string"
+            },
+            "dateTime": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "format": {
+              "enum": [
+                "text",
+                "number",
+                "chip",
+                "link",
+                "date",
+                "progress",
+                "person"
+              ],
+              "type": "string"
+            },
+            "href": {
+              "format": "uri",
+              "type": "string"
+            },
+            "max": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "name": {
+              "maxLength": 120,
+              "type": "string"
+            },
+            "number": {
+              "type": "number"
+            },
+            "text": {
+              "maxLength": 500,
+              "type": "string"
+            },
+            "tone": {
+              "enum": [
+                "neutral",
+                "muted",
+                "info",
+                "success",
+                "warning",
+                "danger",
+                "primary"
+              ],
+              "type": "string"
+            },
+            "unit": {
+              "enum": [
+                "none",
+                "percent",
+                "bytes",
+                "duration_ms"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "format"
+          ],
+          "type": "object"
+        }
+      }
+    ],
+    "form": {
+      "maxDepth": 3,
+      "maxEnum": 200,
+      "maxHelp": 300,
+      "maxLabel": 80,
+      "maxOptions": 100,
+      "maxProperties": 50,
+      "widgets": [
+        "textarea",
+        "radio"
+      ]
+    }
+  }
 }

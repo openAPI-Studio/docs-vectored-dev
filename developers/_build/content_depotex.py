@@ -76,7 +76,7 @@ DEPOTEX = [
         "desc": "Refuse repository names with blocked prefixes, fill in missing descriptions and alert administrators about new proxy repositories.",
         "keywords": ["tutorial", "repository", "naming", "rule", "settings", "alert", "before", "after", "depot.repository.create"],
         "blocks": [
-            P("This grows the [Quickstart](quickstart.html) plugin into one an administrator can configure: the blocked prefixes become a setting, a missing description is filled in, and super admins get an alert when someone adds a proxy repository. The complete plugin is `repo-rules` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            P("This grows the [Quickstart](quickstart.html) plugin into one an administrator can configure: the blocked prefixes become a setting, a missing description is filled in, and super admins get an alert when someone adds a proxy repository. The complete plugin is `repo-rules` in the [examples](../downloads/plugin-examples-1.2.0.zip)."),
             H("The manifest"),
             FILE("plugin.yaml", example("repo-rules/plugin.yaml")),
             P("Three permissions: `events:intercept` for the before-hook, `events:subscribe` for the after-hook, `alerts:create` for the alert. Two settings, each with a default, so the plugin works as soon as it is active."),
@@ -116,7 +116,7 @@ DEPOTEX = [
         "desc": "Give AI apps a tool that finds the newest usable version of a package, reading Depotex as the person who asks.",
         "keywords": ["tutorial", "mcp", "ai", "tool", "artifacts:read", "SearchArtifacts", "claude", "agent"],
         "blocks": [
-            P("People ask their AI assistant \"which version of express can we use?\". This plugin gives the assistant a tool that answers from Depotex: the newest version of a package that the person can see and that isn't quarantined, blocked or broken. The complete plugin is `latest-version` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            P("People ask their AI assistant \"which version of express can we use?\". This plugin gives the assistant a tool that answers from Depotex: the newest version of a package that the person can see and that isn't quarantined, blocked or broken. The complete plugin is `latest-version` in the [examples](../downloads/plugin-examples-1.2.0.zip)."),
             H("The manifest"),
             FILE("plugin.yaml", example("latest-version/plugin.yaml")),
             UL([
@@ -149,7 +149,7 @@ DEPOTEX = [
         "desc": "Answer the sbom.scan service with vulnerabilities from OSV.dev, with a cache and a table of runs.",
         "keywords": ["tutorial", "sbom", "sbom.scan", "scanner", "osv", "vulnerabilities", "services:provide", "fetch", "kv", "db"],
         "blocks": [
-            P("Depotex reads the SBOMs of stored versions and checks their components against known vulnerabilities. Plugins can add sources: Depotex sends each scanner plugin the package URLs its SBOMs list, a few hundred at a time, and merges the findings. This plugin asks OSV.dev. The complete plugin is `osv-lite` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            P("Depotex reads the SBOMs of stored versions and checks their components against known vulnerabilities. Plugins can add sources: Depotex sends each scanner plugin the package URLs its SBOMs list, a few hundred at a time, and merges the findings. This plugin asks OSV.dev. The complete plugin is `osv-lite` in the [examples](../downloads/plugin-examples-1.2.0.zip)."),
             H("What a scan call carries"),
             P("Only package URLs and their parts: nothing about repositories, people or files. Administrators see which scanners receive the list and where they may send it before they approve one."),
             CODE("{\"packages\": [\n  {\"purl\": \"pkg:npm/express@4.17.1\", \"ecosystem\": \"npm\", \"name\": \"express\", \"version\": \"4.17.1\"},\n  {\"purl\": \"pkg:maven/org.slf4j/slf4j-api@1.7.30\", \"ecosystem\": \"Maven\", \"name\": \"org.slf4j:slf4j-api\", \"version\": \"1.7.30\"}\n]}"),

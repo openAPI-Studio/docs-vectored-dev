@@ -97,7 +97,7 @@ USER_B = [
                 "Open the page and find **Reviews**|In Page details, beside the page.",
                 "Select **Ask for review**|Search people who edit this space and pick up to 10. You can't ask yourself.",
                 "Add a note and a date (both optional)|What the reviewer should look at, and **Review by**: a day up to a year ahead.",
-                "Select **Send request**|Each reviewer gets an alert now, and another if the date passes before they answer.",
+                "Select **Send request**|Each reviewer gets an alert now, and another if the date passes before they answer. Reviewers whose account is suspended aren't alerted.",
             ]),
             SHOT("reviews-request.png", "The Ask for a review dialog with a reviewer picked, a note and a date"),
             P("Asking for a review needs permission to see people in the space, because it names them. You can't ask the same person twice while their request is open; "

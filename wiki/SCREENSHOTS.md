@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-339 screenshots. Save each one into `wiki/assets/` using the
+340 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -941,6 +941,8 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Plugins: plugins that need attention, the list by status, the upload area and the side column
 - [ ] `settings-plugins-builtin.png`
       Settings → Plugins → Browse built-in plugins: the Macro toolkit's card with its screens, events and permissions, and Install
+- [ ] `plugins-activate-role-permissions.png`
+      Activating a plugin that adds permissions to roles: each with where it applies, the roles it suggests and Allows changes
 - [ ] `settings-plugin-screens.png`
       The Screens card on a plugin's Settings tab: the Macro toolkit's twelve blocks, each with a switch
 

@@ -8,7 +8,8 @@ no group, or a group naming a missing page, stops the build.
 GROUPS = [
     ("Plugin basics", ["what-is-a-plugin", "quickstart", "set-up", "how-a-plugin-runs", "manifest", "events",
                        "data-and-network", "settings-and-secrets", "screens", "services", "automation-steps",
-                       "ai-tools", "package-sign-ship", "test-and-debug", "limits-and-clusters"]),
+                       "ai-tools", "extend-a-product", "inbound-endpoints", "scheduled-tasks",
+                       "files-on-items", "package-sign-ship", "test-and-debug", "limits-and-clusters"]),
     ("Depotex", ["depotex", "depotex-events", "depotex-tutorial-repo-rules", "depotex-tutorial-ai-tool",
                  "depotex-tutorial-scanner"]),
     ("Wiki", ["wiki", "wiki-first-block", "wiki-blocks", "wiki-block-settings", "wiki-block-data",

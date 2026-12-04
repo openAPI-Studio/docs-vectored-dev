@@ -64,6 +64,8 @@ PLUGINS = [
                 ["`services:provide`", "Answer requests a Depotex feature sends it, for the services listed under `provides` (such as `sbom.scan`: vulnerability scans). The plugin page says, for each service, what the requests carry"],
             ]),
             P("A plugin can't be activated with only some of the permissions it asks for. Without these permissions a plugin has no database, network or file access; with them it reaches only its own data and the addresses it lists."),
+            P("A plugin can also add permissions of its own that roles carry, such as \"Approve a release\". Its setup guide and its **Details** list each one with where it applies, the roles it suggests and **Allows changes** when it lets people change something; you approve them with the plugin's other permissions. An update that adds one, or changes where one applies, which roles it suggests or whether it allows changes, waits for approval again. They count only while the plugin is active: deactivating it takes them from everyone, and uninstalling it removes them from every role. API tokens never carry them."),
+            SHOT("plugins-activate-role-permissions.png", "Activating a plugin that adds permissions to roles: each with where it applies, the roles it suggests and Allows changes"),
             H("Signing and trust"),
             P("Every package is signed. Depotex checks the signature when you upload a plugin and every time a server loads it; removing a key under **Trusted signing keys** stops the plugins it signed on all servers."),
             WARN("With `PLUGIN_SIGNING_REQUIRED=false`, unsigned or untrusted packages can still be installed. They are marked **Untrusted** everywhere they appear. Only turn this off for development."),

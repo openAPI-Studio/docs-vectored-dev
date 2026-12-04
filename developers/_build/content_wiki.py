@@ -39,7 +39,7 @@ WIKI = [
         "desc": "Build a progress bar block people insert from the editor's / menu, that search can find.",
         "keywords": ["tutorial", "block", "macro", "content.macro", "progress bar", "macro.update", "wiki_pages.macro_render", "first"],
         "blocks": [
-            P("This builds a **Progress bar** block: writers insert it from the editor's **/** or **Insert** menu, set a label, a percentage and a colour in the block's settings, and readers see the bar. Search finds it by its label. The complete plugin is `progress-bar` in the [examples](../downloads/plugin-examples-1.1.0.zip); it is the Wiki's own sample plugin, built with the public SDK."),
+            P("This builds a **Progress bar** block: writers insert it from the editor's **/** or **Insert** menu, set a label, a percentage and a colour in the block's settings, and readers see the bar. Search finds it by its label. The complete plugin is `progress-bar` in the [examples](../downloads/plugin-examples-1.2.0.zip); it is the Wiki's own sample plugin, built with the public SDK."),
             SHOT("wiki-block-progress-bar.png", "Progress bar blocks in a wiki page, drawn in the Wiki's own styles"),
             H("The manifest"),
             FILE("plugin.yaml", example("progress-bar/plugin.yaml")),
@@ -225,7 +225,7 @@ WIKI = [
         "desc": "Build a block with data of its own: a kudos button counted once per person, updated live, that editors can clear.",
         "keywords": ["tutorial", "kudos", "block data", "macro_action", "live", "db:own", "settings action"],
         "blocks": [
-            P("This builds **Kudos**: a button readers click to say thanks, counted once per person (a second click takes it back), with the count updated live for everyone on the page. Editors can clear it from the block's settings. The complete plugin is `kudos` in the [examples](../downloads/plugin-examples-1.1.0.zip)."),
+            P("This builds **Kudos**: a button readers click to say thanks, counted once per person (a second click takes it back), with the count updated live for everyone on the page. Editors can clear it from the block's settings. The complete plugin is `kudos` in the [examples](../downloads/plugin-examples-1.2.0.zip)."),
             H("The manifest"),
             FILE("plugin.yaml", example("kudos/plugin.yaml")),
             UL([
@@ -315,7 +315,7 @@ WIKI = [
         "desc": "Add an \"Open a ticket\" action to space automations that files an issue in a tracker, with a secret token and retries done right.",
         "keywords": ["tutorial", "automation", "action", "space automations", "ticket", "tracker", "secret", "callId", "outputs"],
         "blocks": [
-            P("Space admins build automations such as \"when a page gets the label `needs-review`, open a ticket\". This plugin adds the **Open a ticket** action: the admin picks a project and writes a title (with values like `{{page.title}}`), and the plugin files the issue in the team's tracker and hands its link to later steps. The complete plugin is `ticket-step` in the [examples](../downloads/plugin-examples-1.1.0.zip). The tracker at `tracker.example.com` is fictional; swap in your own."),
+            P("Space admins build automations such as \"when a page gets the label `needs-review`, open a ticket\". This plugin adds the **Open a ticket** action: the admin picks a project and writes a title (with values like `{{page.title}}`), and the plugin files the issue in the team's tracker and hands its link to later steps. The complete plugin is `ticket-step` in the [examples](../downloads/plugin-examples-1.2.0.zip). The tracker at `tracker.example.com` is fictional; swap in your own."),
             H("The manifest"),
             FILE("plugin.yaml", example("ticket-step/plugin.yaml")),
             UL([

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run scheduled tasks — Plugin Developers</title>
+  <meta name="description" content="Do work on a schedule, once across all of a product's servers: sync from another system, send a nightly report, clean up.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="developers">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Plugins for Depotex and the Wiki are in active development, so the plugin API and these docs may still change. Early adopters: <a href="/support.html?tool=developers&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <h1 class="vc-h1">Run scheduled tasks</h1>
+      <p class="vc-lede">Do work on a schedule, once across all of a product's servers: sync from another system, send a nightly report, clean up.</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Plugin tasks run only in products that offer it. The Agile Planner is the first, and it isn't released yet; Depotex and the Wiki don't offer it, and refuse a package that uses it (<span class="font-mono text-sm break-words">plugin_tasks_unsupported</span> at install). Needs plugin API 2.</p></div>
+      <p class="text-muted mb-4">A plugin can do work on a schedule: sync results from another system every 15 minutes, send a nightly report, clean up old data. The product runs each task once across all its servers while the plugin is active.</p>
+      <h2 id="declare-the-tasks" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Declare the tasks</h2>
+      <div class="mb-6 rounded-xl border border-border overflow-hidden"><div class="px-4 py-2 border-b border-border bg-surface/80 font-mono text-xs text-muted">plugin.yaml</div><pre class="bg-bg p-4 overflow-x-auto m-0"><code class="font-mono text-xs text-muted">requires: {pluginApi: 2}
+permissions: [tasks:schedule]
+tasks:
+  - name: sync                 # lower case, unique in the plugin
+    label: {en: Sync results}  # shown to administrators with the last run
+    every: 15m                 # an interval from 1m to 7 days...
+    maxDuration: 10m           # optional, 10s to 1h (default 5m)
+  - name: report
+    label: {en: Nightly report}
+    schedule: &quot;0 3 * * *&quot;      # ...or a five-field cron expression, in UTC
+</code></pre></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Exactly one of <span class="font-mono text-sm break-words">every</span> and <span class="font-mono text-sm break-words">schedule</span> per task. A cron that runs more often than every minute is refused.</li><li>The product sets its own limits: how many tasks a plugin may have (10 unless it says otherwise), how often a task may run (at most every 5 minutes unless it says otherwise), how long a run may take (15 minutes) and how many tasks run at once. A plugin asking for more is refused at install (<span class="font-mono text-sm break-words">plugin_task_invalid</span>, naming the task).</li><li>The administrator approves <span class="font-mono text-sm break-words">tasks:schedule</span> with the plugin's other permissions.</li></ul>
+      <h2 id="handle-a-run" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Handle a run</h2>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">func init() {
+	guest.RunTask(&quot;sync&quot;, func(c guest.TaskCall) guest.TaskResult {
+		var cursor struct{ Since string }
+		_ = json.Unmarshal(c.State, &amp;cursor) // what the last run kept (empty the first time)
+		next, more, err := syncBatch(cursor.Since)
+		if err != nil {
+			return guest.TaskError(err.Error()) // recorded; the next run comes on schedule with the old state
+		}
+		if more {
+			return guest.TaskAgain(next) // more to do: run again at once (at most 20 times in a row)
+		}
+		return guest.TaskContinue(next) // keep state; next run on the schedule
+	})
+}</code></pre>
+      <div class="tbl-wrap"><table><thead><tr><th>Field of TaskCall</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">Task</span></td><td>The task's name.</td></tr><tr><td><span class="font-mono text-sm break-words">ScheduledAt</span></td><td>When the run was due.</td></tr><tr><td><span class="font-mono text-sm break-words">LastStatus</span></td><td>The previous run: <span class="font-mono text-sm break-words">success</span>, <span class="font-mono text-sm break-words">failure</span>, <span class="font-mono text-sm break-words">timeout</span>, <span class="font-mono text-sm break-words">skipped</span>, or empty for the first run.</td></tr><tr><td><span class="font-mono text-sm break-words">State</span></td><td>What the previous run kept (JSON, at most 64 KiB).</td></tr><tr><td><span class="font-mono text-sm break-words">Manual</span></td><td>An administrator asked for this run.</td></tr><tr><td><span class="font-mono text-sm break-words">Settings</span></td><td>The plugin's settings.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">guest.TaskDone()</span> ends a run without keeping state.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Make a run harmless to repeat. A run cut short because a server shut down, or because the plugin was deactivated or uninstalled, is recorded as <span class="font-mono text-sm break-words">skipped</span>; after a shutdown the task is due again at once.</li><li>A run still going at its <span class="font-mono text-sm break-words">maxDuration</span> is stopped and counts as <span class="font-mono text-sm break-words">timeout</span>. Keep runs short and carry a cursor in the state with <span class="font-mono text-sm break-words">TaskAgain</span>, which runs the task again right away, without waiting for the minimum interval between runs, at most 20 times in a row.</li><li>A plugin runs one task at a time; its long tasks don't hold up other plugins' tasks.</li><li>A task has no person: host calls act as the plugin's own background work (a product may refuse some item changes without a person, and <span class="font-mono text-sm break-words">LinkFile</span> is refused).</li><li>A task gets 20 times the host calls of an ordinary call and its own share of the plugin's calls per second.</li><li>While the plugin is paused, over its budget or inactive, the run is skipped and tried again later.</li></ul>
+      <h2 id="what-administrators-see" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. What administrators see</h2>
+      <p class="text-muted mb-4">The plugin's page lists each task with its schedule, the next run, the last run's result and how many runs failed in a row, and lets an administrator run a task now (while it is running, the task runs again right after). Every run raises the <span class="font-mono text-sm break-words">plugin.task.run</span> event (after only: <span class="font-mono text-sm break-words">plugin</span>, <span class="font-mono text-sm break-words">plugin_id</span>, <span class="font-mono text-sm break-words">task</span>, <span class="font-mono text-sm break-words">status</span>, <span class="font-mono text-sm break-words">error</span>, <span class="font-mono text-sm break-words">duration_ms</span>, <span class="font-mono text-sm break-words">manual</span>), so automation can alert on failures.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
