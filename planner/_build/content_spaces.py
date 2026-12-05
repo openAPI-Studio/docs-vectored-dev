@@ -42,6 +42,7 @@ SPACES = [
                 ["[Workflow scheme](workflow-schemes.html#change-the-scheme-of-a-space)", "The workflow each work type follows", "Never: when items are in statuses the new workflows lack, a dialog asks where each status's items go, and they move in the background."],
                 ["[Field layout scheme](fields.html#field-layouts-and-layout-schemes)", "The fields each work type shows, and which are required", "-"],
                 ["[Security scheme](security-levels.html#security-schemes)", "The security levels items can have", "While items carry a level the new scheme doesn't have. Change those items' levels first."],
+                ["[Notification scheme](notification-schemes.html)", "Which changes to items tell whom", "-"],
                 ["[Permission scheme](permission-schemes.html)", "What each role may do in the space", "When it would give your own role more than you can do now (unless you hold **Manage Planner roles**), or nobody could manage the members."],
             ]),
             STEPS([

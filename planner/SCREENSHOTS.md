@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-28 screenshots. Save each one into `planner/assets/` using the
+48 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -93,3 +93,67 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-configuration-health.png`
       Integrity checks with recent runs, and the largest spaces and layouts against their limits
+
+## Boards & backlog
+
+- [ ] `boards-list.png`
+      The boards list with a Scrum and a Kanban board
+- [ ] `boards-board.png`
+      A Kanban board with WIP limits, a quick filter and swimlanes
+- [ ] `boards-move-dialog.png`
+      The Move dialog
+- [ ] `boards-backlog.png`
+      A Scrum backlog with a planning poker round
+- [ ] `boards-settings.png`
+      Board settings: columns with WIP limits and statuses
+
+## Comments, files & watching
+
+- [ ] `items-comments.png`
+      An item's comments: a thread with a reply, reactions, an internal note badge and the comment box
+- [ ] `items-attachments.png`
+      An item's attachments with size, who added them, version and actions
+- [ ] `items-watch-vote.png`
+      The Watch and vote buttons in an item's header
+
+## Notifications
+
+- [ ] `notifications-preferences.png`
+      Planner notification preferences: kinds of change by channel, own changes and the daily digest
+
+## Notification schemes
+
+- [ ] `settings-notification-schemes.png`
+      Settings → Planner → Notification schemes with the change-by-recipient grid
+
+## Attachment settings
+
+- [ ] `settings-attachments.png`
+      Settings → Planner → Attachments: largest file and blocked extensions
+
+## Time tracking
+
+- [ ] `time-log-work.png`
+      The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice
+- [ ] `time-tab.png`
+      A story's Time tab: time spent against the estimate, the sums below it and the worklog list
+- [ ] `time-spend-tab.png`
+      An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs
+- [ ] `timesheet.png`
+      The Timesheet page: a week of work items and days with totals
+- [ ] `settings-time-tracking.png`
+      Settings → Planner → Time tracking with the time settings, the token scale and the price table
+
+## Teams
+
+- [ ] `teams-directory.png`
+      Teams → My teams with two teams, their leads, member counts and your role
+- [ ] `teams-create.png`
+      The Create a team dialog
+- [ ] `teams-team-page.png`
+      A team's page: leads, settings, members with roles and an AI agent badge
+
+## Search engine
+
+- [ ] `space-settings-search-index.png`
+      A space's search index status with the Rebuild button
