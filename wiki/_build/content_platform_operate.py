@@ -25,6 +25,7 @@ _WIKI_EVENTS = [
         ['`space.ai_settings.update`', 'before, after', 'yes · policies', "A space's Kee settings change: whether anything of the space may be sent to a model, whether readers are told when a page holds text written with Kee, the space's style guide page (`style_guide_page_id`) and how many Kee requests its automations may make a day (`automation_daily`), with the previous values."],
         ['`space_categories.update`', 'before, after', 'yes', 'The list of space categories (which group the space list) is saved. Removing a category leaves its spaces in none.'],
         ['`space_featured.update`', 'before, after', 'yes · policies', "The pages a space's overview shows as Featured cards are saved, in order."],
+        ['`space_sidebar.update`', 'before, after', 'yes · policies', "A space admin saves or resets the space's sidebar: how many shortcuts and pins it has, or that it went back to the default. People's own pins raise no event."],
         ['`cover_images.change`', 'before, after', 'yes', 'Brand cover images or the cover settings change (an image added, renamed, retired, reordered or deleted, or what people may use for covers).'],
     ]),
     ('Access requests', [
