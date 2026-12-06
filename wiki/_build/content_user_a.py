@@ -445,7 +445,7 @@ USER_A = [
                 ("Select **Save**. **Discard** puts back what is saved. The key is fixed.", "space-settings.save"),
             ], howto="change-space-settings", task="Change a space's name, description, visibility or other settings"),
             H("Look & feel"),
-            P("**Look & feel** shows the overview's cover, with a link to change it on the overview, and **Covers on new pages**: while it is on, new pages and blog posts get a pattern that stands apart from the space icon. It is saved at once. **Customise overview** opens the overview ready to arrange."),
+            P("**Look & feel** shows the overview's cover, with a link to change it on the overview, and **Covers on new pages**: while it is on, new pages and blog posts get a pattern that stands apart from the space icon. It is saved at once. **Customise overview** opens the overview ready to arrange, and **Customise sidebar** opens the space's sidebar ready to arrange (see [Customise a space's sidebar](space-sidebar.html))."),
             SHOT("spaces-settings-appearance.png", "Space settings → Look & feel: the cover, Covers on new pages, and Customise overview"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
@@ -537,6 +537,48 @@ USER_A = [
             NOTE("Without an Enterprise licence, everyone can use the built-in patterns and their own images, and the settings above aren't available. Changes here raise `cover_images.change`."),
         ],
     )),
+    # ------------------------------------------------------------------
+    ("space-sidebar", dict(
+        label="The space sidebar", title="Customise a space's sidebar", icon="list",
+        desc="Choose the shortcuts a space's sidebar shows, pin pages and outside links for everyone, keep your own pins, and turn subpage counts and lock marks on or off",
+        keywords=["sidebar", "left nav", "navigation", "rail", "shortcuts", "pin", "pinned", "my pins", "links", "external link", "subpage count", "lock mark", "customise sidebar"],
+        blocks=[
+            H("What the sidebar shows"),
+            P("Every space has a sidebar beside its pages. From the top: the space's **shortcuts** (Overview first, Space settings last), pages and links **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree."),
+            P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
+            SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
+
+            H("Customise the sidebar"),
+            P("Space admins arrange the sidebar for everyone in the sidebar itself. Nothing changes for others until you choose **Save**; **Cancel** throws your changes away."),
+            STEPS([
+                ("In the space's sidebar, choose **Customise sidebar** below the shortcuts (or **Space settings → Look & feel → Sidebar**).", "space-rail.customise"),
+                ("Under **Shortcuts**, move a shortcut with the arrows, hide it with the eye, or remove it with **✕**. Overview and Space settings always show.", "space-rail.customising"),
+                ("Choose **Add shortcut** for Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash or Import. Each says who can open it.", "space-rail.add-shortcut"),
+                ("Under **Page tree**, turn **Subpage counts** and **Lock marks** on or off. The tree below shows the change at once.", "space-rail.customising"),
+                ("Choose **Save**.", "space-rail.save"),
+            ], howto="customise-the-space-sidebar", task="Choose which shortcuts a space's sidebar shows and turn subpage counts and lock marks on or off"),
+            SHOT("space-sidebar-customise.png", "The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches"),
+            P("**Reset to default** puts back the sidebar every space starts with. Saving or resetting raises `space_sidebar.update`; see [Events](events.html)."),
+
+            H("Pin pages and links for everyone"),
+            P("Space admins can pin up to 12 pages of the space and outside links. Pinned pages show under their title or a shorter name you give them; links show their name and icon, and open in a new tab unless you turn **Open in a new tab** off. A link must be a full web address (`https://…`) or an email link (`mailto:…`)."),
+            STEPS([
+                ("Choose **Customise sidebar**, then **Pin a page or link**.", "space-rail.add-pin"),
+                "Choose **Page** and find the page by its title, or choose **Link** and give it a name, an address and an icon.",
+                "Choose **Add**, move the item with the arrows if you like, then choose **Save**.",
+            ], howto="pin-to-the-space-sidebar", task="Pin a page or an outside link to a space's sidebar for everyone"),
+            P("You can also pin the page you are reading: open the page's **⋯** menu and choose **Pin to space sidebar** (space admins). It is saved at once."),
+            SHOT("space-sidebar-pin.png", "Pin to the sidebar: a page found by its title, or a link with its name, address and icon"),
+
+            H("My pins"),
+            P("Anyone signed in can keep up to 10 pages of a space in **My pins**, which only they see. Open a page's **⋯** menu and choose **Pin to my sidebar**; point at a pin and choose **✕**, or choose **Unpin from my sidebar** in the menu, to take it away."),
+            STEPS([
+                ("Open the page and its **⋯** menu.", "page.more"),
+                "Choose **Pin to my sidebar**. The page shows under **My pins** in the space's sidebar.",
+            ], howto="pin-a-page-for-yourself", task="Pin a page to your own sidebar in a space"),
+            NOTE("Pins are kept by the server, so they follow you to every browser. A page that is deleted or that you can no longer open drops out of your pins."),
+        ])),
+
     # ------------------------------------------------------------------
     ("pages-and-the-page-tree", dict(
         label="Pages and the page tree", title="Pages and the page tree", icon="file",

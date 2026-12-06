@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customise a space's sidebar — Wiki Docs</title>
+  <meta name="description" content="Choose the shortcuts a space's sidebar shows, pin pages and outside links for everyone, keep your own pins, and turn subpage counts and lock marks on or off">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+      <h1 class="vc-h1">Customise a space's sidebar</h1>
+      <p class="vc-lede">Choose the shortcuts a space's sidebar shows, pin pages and outside links for everyone, keep your own pins, and turn subpage counts and lock marks on or off</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="what-the-sidebar-shows" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What the sidebar shows</h2>
+      <p class="text-muted mb-4">Every space has a sidebar beside its pages. From the top: the space's <strong class="text-text">shortcuts</strong> (Overview first, Space settings last), pages and links <strong class="text-text">Pinned</strong> for everyone, <strong class="text-text">My pins</strong> (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree.</p>
+      <p class="text-muted mb-4">Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-sidebar.png" alt="A space&#x27;s sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-sidebar.png</p>
+          <p class="text-xs text-muted max-w-md">A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree</figcaption>
+      </figure>
+      <h2 id="customise-the-sidebar" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Customise the sidebar</h2>
+      <p class="text-muted mb-4">Space admins arrange the sidebar for everyone in the sidebar itself. Nothing changes for others until you choose <strong class="text-text">Save</strong>; <strong class="text-text">Cancel</strong> throws your changes away.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">In the space's sidebar, choose <strong class="text-text">Customise sidebar</strong> below the shortcuts (or <strong class="text-text">Space settings → Look &amp; feel → Sidebar</strong>).</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Shortcuts</strong>, move a shortcut with the arrows, hide it with the eye, or remove it with <strong class="text-text">✕</strong>. Overview and Space settings always show.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Add shortcut</strong> for Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash or Import. Each says who can open it.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Page tree</strong>, turn <strong class="text-text">Subpage counts</strong> and <strong class="text-text">Lock marks</strong> on or off. The tree below shows the change at once.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Save</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/space-sidebar-customise.png" alt="The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-sidebar-customise.png</p>
+          <p class="text-xs text-muted max-w-md">The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Reset to default</strong> puts back the sidebar every space starts with. Saving or resetting raises <span class="font-mono text-sm break-words">space_sidebar.update</span>; see <a href="events.html" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="pin-pages-and-links-for-everyone" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Pin pages and links for everyone</h2>
+      <p class="text-muted mb-4">Space admins can pin up to 12 pages of the space and outside links. Pinned pages show under their title or a shorter name you give them; links show their name and icon, and open in a new tab unless you turn <strong class="text-text">Open in a new tab</strong> off. A link must be a full web address (<span class="font-mono text-sm break-words">https://…</span>) or an email link (<span class="font-mono text-sm break-words">mailto:…</span>).</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Customise sidebar</strong>, then <strong class="text-text">Pin a page or link</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Page</strong> and find the page by its title, or choose <strong class="text-text">Link</strong> and give it a name, an address and an icon.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Add</strong>, move the item with the arrows if you like, then choose <strong class="text-text">Save</strong>.</span></li></ol>
+      <p class="text-muted mb-4">You can also pin the page you are reading: open the page's <strong class="text-text">⋯</strong> menu and choose <strong class="text-text">Pin to space sidebar</strong> (space admins). It is saved at once.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-sidebar-pin.png" alt="Pin to the sidebar: a page found by its title, or a link with its name, address and icon" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-sidebar-pin.png</p>
+          <p class="text-xs text-muted max-w-md">Pin to the sidebar: a page found by its title, or a link with its name, address and icon</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Pin to the sidebar: a page found by its title, or a link with its name, address and icon</figcaption>
+      </figure>
+      <h2 id="my-pins" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. My pins</h2>
+      <p class="text-muted mb-4">Anyone signed in can keep up to 10 pages of a space in <strong class="text-text">My pins</strong>, which only they see. Open a page's <strong class="text-text">⋯</strong> menu and choose <strong class="text-text">Pin to my sidebar</strong>; point at a pin and choose <strong class="text-text">✕</strong>, or choose <strong class="text-text">Unpin from my sidebar</strong> in the menu, to take it away.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the page and its <strong class="text-text">⋯</strong> menu.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Pin to my sidebar</strong>. The page shows under <strong class="text-text">My pins</strong> in the space's sidebar.</span></li></ol>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Pins are kept by the server, so they follow you to every browser. A page that is deleted or that you can no longer open drops out of your pins.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

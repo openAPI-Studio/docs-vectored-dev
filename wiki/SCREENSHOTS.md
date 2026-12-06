@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-340 screenshots. Save each one into `wiki/assets/` using the
+343 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -88,6 +88,15 @@ realistic but fictional names and figures rather than real people's data.
       Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel
 - [ ] `covers-settings.png`
       Settings → Cover images: brand images and what people can use
+
+## The space sidebar
+
+- [ ] `space-sidebar.png`
+      A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree
+- [ ] `space-sidebar-customise.png`
+      The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches
+- [ ] `space-sidebar-pin.png`
+      Pin to the sidebar: a page found by its title, or a link with its name, address and icon
 
 ## Pages and the page tree
 
