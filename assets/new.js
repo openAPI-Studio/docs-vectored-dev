@@ -430,6 +430,7 @@ window.VC_NEW = {
   "wiki/docs/search.html": "2026-11-19",
   "wiki/docs/slides.html": "2026-11-22",
   "wiki/docs/space-calendars.html": "2026-11-30",
+  "wiki/docs/space-sidebar.html": "2026-12-06",
   "wiki/docs/spaces.html": "2026-11-19",
   "wiki/docs/tasks.html": "2026-11-21",
   "wiki/docs/whiteboards.html": "2026-11-19",
