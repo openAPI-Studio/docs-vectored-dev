@@ -8,8 +8,8 @@ TIME = [
         keywords=["time tracking", "worklog", "log work", "remaining estimate", "original estimate", "tokens",
                   "token log", "ai cost", "price table", "budget", "over budget", "timesheet", "csv"],
         blocks=[
-            P("Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro."),
-            NOTE("The item's **Time** and **Spend** tabs come with the item view in a later update. Until then, worklogs, token logs and estimates are used through the [REST API](rest-api.html#time-tracking); the timesheet and the settings page are here now."),
+            P("Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro. Token screens show only while an administrator has turned on [Track AI agent tokens](#track-ai-agent-tokens)."),
+            NOTE("The [item page](work-items.html#the-item-page) shows the time logged (and the AI spend while tokens are tracked); the **Time** and **Spend** tabs with their dialogs come with the full item view in a later update. Until then, worklogs, token logs and estimates are changed through the [REST API](rest-api.html#time-tracking)."),
             H("Logging time"),
             P("Open a work item's **Time** tab and choose **Log work**. Type the time as you would say it (`1h 30m`, `2d`, `45m`, or a bare number in the default unit your administrator set), when you started, and an optional note. A worklog is at least a minute and is rounded to whole minutes."),
             SHOT("time-log-work.png", "The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice"),
@@ -37,6 +37,10 @@ TIME = [
             H("Settings"),
             P("**Settings → Planner → Time tracking** (global permission **Manage Planner configuration**, `planner_config:manage`): hours per working day and working days per week (what `1d` and `1w` mean, also in searches), how durations are shown (weeks, days, hours and minutes; hours; or days), what a number without a unit means, the currency, the token scale and the AI price table (the price of a million input, output and cached input tokens per model). Time already logged keeps its length when the settings change; token logs already written keep the cost they were given. AI agent accounts can't change these settings."),
             SHOT("settings-time-tracking.png", "Settings → Planner → Time tracking with the time settings, the token scale and the price table"),
+            H("Track AI agent tokens"),
+            P("**Settings → Planner → Time tracking** has a **Track AI agent tokens** switch, off by default, for the whole installation. While it is off, Agile Planner's screens show nothing about tokens: no token scale or AI price table, no Tokens field type and no token fields in field layout pickers, no token log permissions in the permission grid, no AI spend on the item page and no token estimation on boards. Turning it off hides those screens only: token logs and estimates already saved are kept, and the REST API still accepts them."),
+            NOTE("A space that estimates in tokens needs the token fields in its field layout: add **Original token estimate** and **Remaining token estimate** (Settings → Fields → Field layouts). The [Default layout](fields.html#the-default-layout) doesn't have them."),
+            SHOT("settings-time-tracking-tokens.png", "Time tracking settings with the Track AI agent tokens switch"),
             H("Permissions"),
             TABLE(["Space permission", "What it allows"], [
                 ["Log work (`worklogs:add`)", "Log time"],

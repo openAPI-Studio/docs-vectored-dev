@@ -18,6 +18,14 @@ from content_time import TIME
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-06", "Fields", "New installations start plain: the Default field layout has no AI token fields, and Security level is not on the create form (nor shown at all while a space's security scheme has no levels). An edited Default layout is kept. See [Fields](fields.html#the-default-layout)."),
+    ("2026-12-06", "Time tracking", "A **Track AI agent tokens** switch in **Settings → Planner → Time tracking**, off by default: the token scale, AI prices, token fields and permissions, AI spend and token estimation on boards show only while it is on. See [Time tracking](time-tracking.html#track-ai-agent-tokens)."),
+    ("2026-12-06", "Work items", "Each work item has its own page at `/items/{KEY}`, which alerts and emails link to. See [Work items](work-items.html#the-item-page)."),
+    ("2026-12-06", "Navigation", "Agile Planner opens on **Spaces**; the server status page moved to **Settings → System status**."),
+    ("2026-12-06", "Notifications", "The Default notification scheme tells only watchers about plain field changes (an edited Default scheme is kept), and the Chat column shows only once a chat app is set up. See [Notification schemes](notification-schemes.html)."),
+    ("2026-12-06", "Configuration", "Create space, Add field and the permission grid leave out templates, field types and permissions your licence or installation doesn't offer, instead of showing them locked."),
+    ("2026-12-06", "Boards", "Flow settings (column policies and checklists, split columns, the limit per person, classes of service) are on Kanban boards only. See [Boards and backlog](boards.html#column-policies-and-checklists)."),
+    ("2026-12-06", "Collaboration", "Internal notes offer the roles and groups you belong to in a **Who can see it** picker, shown only to people who may add internal notes. See [Comments, files and watching](collaboration.html#internal-notes)."),
     ("2026-12-05", "Boards", "Scrum and Kanban boards with WIP limits that warn or stop moves, swimlanes, quick filters, column policies and checklists, classes of service, live updates and a keyboard path for every drag and drop; boards over several spaces need Pro. See [Boards and backlog](boards.html)."),
     ("2026-12-05", "Boards", "Backlogs with ranking, and planning poker in story points or in tokens for AI agents' work. See [Boards and backlog](boards.html#planning-poker)."),
     ("2026-12-05", "Collaboration", "Work items get comments with replies, reactions, mentions and internal notes, attachments with versions (photo location data removed on upload), watchers and votes. See [Comments, files and watching](collaboration.html)."),
@@ -81,7 +89,7 @@ GETTING_STARTED = [
             ]),
             H("Where things are"),
             TABLE(["Screen", "What it is for"], [
-                ["**Spaces**", "Every space you can see; create spaces and open their settings"],
+                ["**Spaces**", "Every space you can see (where Agile Planner opens); create spaces and open their settings"],
                 ["**Settings → Space roles**, **Permission schemes**", "Who may do what in spaces"],
                 ["**Settings → Work types**", "Work types, the hierarchy and work type schemes"],
                 ["**Settings → Fields**", "Fields, contexts, field layouts, layout schemes and the field trash"],
@@ -92,6 +100,7 @@ GETTING_STARTED = [
                 ["**Boards**, **Teams**, **Timesheet**", "Boards and backlogs, your teams, the time you logged this week"],
                 ["**Settings → Planner → Notification schemes**, **Attachments**, **Time tracking**, **Roles**", "Who is told about what, file limits, time and AI cost settings, team roles"],
                 ["**Settings → Search engine**", "The OpenSearch cluster Agile Planner searches with"],
+                ["**Settings → System status**", "The server status page (needs permission to read settings)"],
             ]),
             P("Each Settings entry shows only to people who hold its permission."),
         ])),

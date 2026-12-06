@@ -19,7 +19,8 @@ COLLAB = [
             H("Reactions"),
             P("Choose the smiley under a comment to add a reaction (thumbs up, thumbs down, laugh, hooray, confused, heart, rocket, eyes). Choose a reaction again to take yours back. Hover a reaction to see how many people chose it."),
             H("Internal notes"),
-            P("People with **Add internal notes** can limit a comment to a space role (such as Administrators or Managers) or a group they belong to. Only people in that role or group see the note; it is marked with a badge. Notifications of an internal note go only to its readers."),
+            P("People with **Add internal notes** (`comments:internal`) get a **Who can see it** picker on a new comment: everyone who can see the item, people in one of the roles they hold in the space, or people in one of their groups. Only people in that role or group see the note; it is marked with a badge. Notifications of an internal note go only to its readers. People without the permission don't see the picker."),
+            SHOT("items-comment-audience.png", "The Who can see it picker on a new comment, with a role and a group of the writer"),
             P("Events of an internal note (for policies, automation and plugins) say that it is restricted and to whom, but never carry its text."),
             H("Attachments"),
             P("Choose **Attach files** to add files to an item, or drop a new version of a file onto its **Upload** button; earlier versions are kept. Rename or delete files you added; people with **Delete all attachments** can delete any. Administrators choose the largest file and the extensions Agile Planner refuses ([Attachment settings](attachment-settings.html))."),
@@ -64,9 +65,9 @@ COLLAB = [
         blocks=[
             P("Agile Planner tells you about changes to work items in the app (the bell) and by email. You are told only about items you can see; if an item becomes restricted before an email goes out, it is left out. Who is told about which change is set per space by its [notification scheme](notification-schemes.html)."),
             H("Your preferences"),
-            P("Open your profile settings → **Planner notifications**, or the link at the bottom of any Agile Planner email. For each kind of change (item created, assigned, status changed, new comment, field changed, work logged, you are mentioned, other changes) choose **In the app**, **Email** or both. Chat is kept for when a chat connection is set up."),
+            P("Open your profile settings → **Planner notifications**, or the link at the bottom of any Agile Planner email. For each kind of change (item created, assigned, status changed, new comment, field changed, work logged, you are mentioned, other changes) choose **In the app**, **Email** or both. A **Chat** column appears only once a chat app is set up."),
             P("Choose whether to hear about changes you make yourself (off by default), and whether to get one email a day instead of one shortly after each change. Emails are gathered for a minute, so several changes arrive in one email."),
-            SHOT("notifications-preferences.png", "Planner notification preferences: kinds of change by channel, own changes and the daily digest"),
+            SHOT("notifications-preferences.png", "Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest"),
             H("Notices from time tracking"),
             UL([
                 "**Work logged**: when someone logs time on an item, the people its notification scheme names for that change are told (its watchers by default), but not the person who logged it, unless they chose to hear about their own changes.",
@@ -85,6 +86,7 @@ COLLAB = [
         blocks=[
             P("**Settings → Planner → Notification schemes** (global permission **Manage Planner configuration**, `planner_config:manage`; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under [Schemes](spaces.html#schemes); new spaces use the built-in **Default** scheme."),
             P("For each change (item created, assigned, status changed, new comment, field changed, work logged) tick **Reporter**, **Assignee**, **Creator** or **Watchers**, and add space roles, groups or people fields."),
+            P("The built-in **Default** scheme tells the reporter, the assignee and the watchers about every change except plain field changes, which tell only the watchers. An installation upgraded from an earlier version gets this only if nobody had changed its Default scheme; an edited one is kept as it is."),
             UL([
                 "People are told only about items they can see, and their own [preferences](notifications.html#your-preferences) decide the channel.",
                 "Mentions always tell the person mentioned.",

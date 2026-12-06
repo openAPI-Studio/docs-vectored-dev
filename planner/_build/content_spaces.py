@@ -15,7 +15,7 @@ SPACES = [
             STEPS([
                 "Open Spaces|Select **Create space**.",
                 "Name it and give it a key|The key has 2 to 10 capital letters and digits and starts with a letter. Item keys start with it: PAY-1, PAY-2 and so on.",
-                "Pick a template|Scrum, Kanban, Scrumban, Blank, or one of the SAFe templates (Essential, Large Solution, Portfolio, Full SAFe), which need the Enterprise licence.",
+                "Pick a template|Scrum, Kanban, Scrumban, Blank, or one of the SAFe templates (Essential, Large Solution, Portfolio, Full SAFe), which need the Enterprise licence. Templates your licence doesn't include are left out of the list.",
                 "Pick who can see it|Private, Internal or Public (below), then select **Create**. You become the space's Admin.",
             ]),
             SHOT("spaces-create-dialog.png", "The Create a space dialog with name, key, template and visibility"),
@@ -85,7 +85,7 @@ SPACES = [
             H("Edit the grid"),
             STEPS([
                 "Open a scheme|Select it in the list.",
-                "Tick the permissions for each role|Find a permission with the search box. Plugin permissions are listed under **Plugins**.",
+                "Tick the permissions for each role|Find a permission with the search box. Plugin permissions are listed under **Plugins**. The grid lists only permissions of features that are there: features still to come, features your licence doesn't include (bulk change, Kee, automations, service levels) and, while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is off, the token log permissions are left out. Grants already stored for those rows are kept.",
                 "Copy a role|To start a role from another one, pick **From** and **To**, then select **Copy**.",
                 "Public columns|**Anyone signed in** and **Anonymous** apply to public spaces only, and offer read permissions only (`space:browse`, `search:use`, `reports:view`).",
                 "Save|Select **Save changes**. If someone else saved the scheme meanwhile, reload it and try again. While spaces use the scheme, some role must keep **space:members**.",

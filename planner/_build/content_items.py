@@ -26,7 +26,7 @@ ITEMS = [
             H("Default level"),
             P("A scheme can name a default level that new items in its spaces get, whoever creates them; a creator outside the default level doesn't see the item they created. Leave it at **None** to create items without a level."),
             H("Setting an item's level"),
-            P("You need the space permission **items:set_security**, and you can only pick a level you are in yourself, so you can't hide an item from yourself. The level picker lists the levels you are in; space admins see every level."),
+            P("You need the space permission **items:set_security**, and you can only pick a level you are in yourself, so you can't hide an item from yourself. The level picker lists the levels you are in; space admins see every level. The **Security level** field shows on the item, not on the create form, and only once the space's security scheme has levels."),
             UL([
                 "An item without a level of its own takes its parent's level when the parent is in the same space; sub-tasks always take their parent's. An item whose parent is in another space keeps its own level.",
                 "When the level of an item with many children changes, the children are hidden for a few seconds until all of them carry the new level, in lists and when opened by key. Items that take a new level this way raise `work_item.level_inherit` (not their own update events), and open boards refresh their cards.",
@@ -52,7 +52,10 @@ ITEMS = [
                   "roll-up", "move", "trash", "restore", "key", "conflict"],
         blocks=[
             P("Everything you track in Agile Planner is a work item: an epic, a feature, a story, a task, a bug, an incident or a sub-task. Each item lives in one space and has a key made of the space key and a number, such as PAY-42. Numbers are given in order per space and are never reused."),
-            NOTE("In this early release, work items are created and changed through the [REST API](rest-api.html#work-items) and moved on [boards](boards.html); the item view and the create dialog come in the next updates. The rules on this page are the same for all of them."),
+            NOTE("In this early release, work items are created and changed through the [REST API](rest-api.html#work-items) and moved on [boards](boards.html); each item has a [page](#the-item-page) for its comments, files and time, and the full item view and the create dialog come in the next updates. The rules on this page are the same for all of them."),
+            H("The item page"),
+            P("Each work item has its own page at `/items/{KEY}`, for example `/items/PAY-42`; alerts and emails link to it. It shows the key, summary, type, status and space, the Watch and vote buttons, the [comments and attachments](collaboration.html), the time logged and, while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is on, the AI spend. An item you can't see shows **Page not found**, the same as one that doesn't exist. Fields are changed through the REST API until the full item view arrives."),
+            SHOT("items-page.png", "A work item's page: key, summary, type, status, comments, attachments and time"),
             H("Creating an item"),
             P("Pick the work type and give a summary. The fields offered come from the work type's [field layout](fields.html#field-layouts-and-layout-schemes) in that space; required fields must be filled in. You need **items:create** in the space."),
             UL([

@@ -39,8 +39,8 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro.</p>
-      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The item's <strong class="text-text">Time</strong> and <strong class="text-text">Spend</strong> tabs come with the item view in a later update. Until then, worklogs, token logs and estimates are used through the <a href="rest-api.html#time-tracking" class="text-cta hover:underline">REST API</a>; the timesheet and the settings page are here now.</p></div>
+      <p class="text-muted mb-4">Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro. Token screens show only while an administrator has turned on <a href="#track-ai-agent-tokens" class="text-cta hover:underline">Track AI agent tokens</a>.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The <a href="work-items.html#the-item-page" class="text-cta hover:underline">item page</a> shows the time logged (and the AI spend while tokens are tracked); the <strong class="text-text">Time</strong> and <strong class="text-text">Spend</strong> tabs with their dialogs come with the full item view in a later update. Until then, worklogs, token logs and estimates are changed through the <a href="rest-api.html#time-tracking" class="text-cta hover:underline">REST API</a>.</p></div>
       <h2 id="logging-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Logging time</h2>
       <p class="text-muted mb-4">Open a work item's <strong class="text-text">Time</strong> tab and choose <strong class="text-text">Log work</strong>. Type the time as you would say it (<span class="font-mono text-sm break-words">1h 30m</span>, <span class="font-mono text-sm break-words">2d</span>, <span class="font-mono text-sm break-words">45m</span>, or a bare number in the default unit your administrator set), when you started, and an optional note. A worklog is at least a minute and is rounded to whole minutes.</p>
       <figure class="shot mb-6">
@@ -119,12 +119,27 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Settings → Planner → Time tracking with the time settings, the token scale and the price table</figcaption>
       </figure>
-      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Permissions</h2>
+      <h2 id="track-ai-agent-tokens" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Track AI agent tokens</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Time tracking</strong> has a <strong class="text-text">Track AI agent tokens</strong> switch, off by default, for the whole installation. While it is off, Agile Planner's screens show nothing about tokens: no token scale or AI price table, no Tokens field type and no token fields in field layout pickers, no token log permissions in the permission grid, no AI spend on the item page and no token estimation on boards. Turning it off hides those screens only: token logs and estimates already saved are kept, and the REST API still accepts them.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A space that estimates in tokens needs the token fields in its field layout: add <strong class="text-text">Original token estimate</strong> and <strong class="text-text">Remaining token estimate</strong> (Settings → Fields → Field layouts). The <a href="fields.html#the-default-layout" class="text-cta hover:underline">Default layout</a> doesn't have them.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-time-tracking-tokens.png" alt="Time tracking settings with the Track AI agent tokens switch" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-time-tracking-tokens.png</p>
+          <p class="text-xs text-muted max-w-md">Time tracking settings with the Track AI agent tokens switch</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Time tracking settings with the Track AI agent tokens switch</figcaption>
+      </figure>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Permissions</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Space permission</th><th>What it allows</th></tr></thead><tbody><tr><td>Log work (<span class="font-mono text-sm break-words">worklogs:add</span>)</td><td>Log time</td></tr><tr><td>Edit own worklogs, Delete own worklogs</td><td>Change or delete your own worklogs</td></tr><tr><td>View all worklogs (<span class="font-mono text-sm break-words">worklogs:view_all</span>)</td><td>Read other people's timesheets for the space's items</td></tr><tr><td>Edit all worklogs, Delete all worklogs</td><td>Change or delete anyone's worklogs</td></tr><tr><td>Log tokens (<span class="font-mono text-sm break-words">tokenlogs:add</span>)</td><td>Record tokens</td></tr><tr><td>Edit own token logs, Edit all token logs</td><td>Change or delete your own token logs, or anyone's</td></tr></tbody></table></div>
       <p class="text-muted mb-4">Setting an item's token estimate needs <strong class="text-text">items:edit</strong> (an agent whose estimate is kept beside the team's needs <strong class="text-text">Log tokens</strong>).</p>
-      <h2 id="personal-data" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Personal data</h2>
+      <h2 id="personal-data" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Personal data</h2>
       <p class="text-muted mb-4">A person's data export lists their worklogs and token logs. Erasing a person keeps their logged time and tokens with the items (shown under the anonymized account) and blanks their notes.</p>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Events</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">work_item.worklog.create</span>, <span class="font-mono text-sm break-words">.update</span>, <span class="font-mono text-sm break-words">.delete</span>: before (a policy can refuse, for example to require a note) and after.</li><li><span class="font-mono text-sm break-words">work_item.tokenlog.create</span>, <span class="font-mono text-sm break-words">.update</span>, <span class="font-mono text-sm break-words">.delete</span>: before and after; <span class="font-mono text-sm break-words">create</span> for a new session, <span class="font-mono text-sm break-words">update</span> when the same session sends again.</li><li><span class="font-mono text-sm break-words">work_item.tokens.over_budget</span>: after only, once per crossing.</li><li><span class="font-mono text-sm break-words">planner.time_settings.update</span>, <span class="font-mono text-sm break-words">planner.ai_prices.update</span>: before and after.</li></ul>
       <p class="text-muted mb-4">See <a href="events.html#time-tracking" class="text-cta hover:underline">Events</a>.</p>
       </article>
