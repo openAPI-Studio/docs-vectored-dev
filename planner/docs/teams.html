@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams — Agile Planner Docs</title>
+  <meta name="description" content="Teams of people, groups, service accounts and AI agents that work is planned and shared by">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h1 class="vc-h1">Teams</h1>
+      <p class="vc-lede">Teams of people, groups, service accounts and AI agents that work is planned and shared by</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A team is a named group of people that work is planned, measured and shared by. It is one record for the whole product: the Team field on work items and the teams of boards and plans all point at the same team, so you define a team once. A team can work across several spaces, and a space can hold several teams. Available on every licence; SAFe team attributes need Enterprise.</p>
+      <h2 id="finding-your-teams" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Finding your teams</h2>
+      <p class="text-muted mb-4">Open <strong class="text-text">Teams</strong> in the sidebar. <strong class="text-text">My teams</strong> lists the teams you are in, directly or through a group. <strong class="text-text">All teams</strong> is your organization's directory: every team visible to everyone, and the members-only teams you are in. <strong class="text-text">Archived</strong> lists archived teams.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/teams-directory.png" alt="Teams → My teams with two teams, their leads, member counts and your role" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">teams-directory.png</p>
+          <p class="text-xs text-muted max-w-md">Teams → My teams with two teams, their leads, member counts and your role</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Teams → My teams with two teams, their leads, member counts and your role</figcaption>
+      </figure>
+      <h2 id="creating-a-team" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Creating a team</h2>
+      <p class="text-muted mb-4">Select <strong class="text-text">Create team</strong>, give it a name (unique in your organization, up to 80 characters), an optional description, who sees its members and how people join. You lead the new team. By default everyone signed in can create teams (global permission <strong class="text-text">Create Planner teams</strong>, <span class="font-mono text-sm break-words">planner_teams:create</span>); an administrator can take it from the <strong class="text-text">Member</strong> role in <strong class="text-text">Settings → Users → Roles</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/teams-create.png" alt="The Create a team dialog" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">teams-create.png</p>
+          <p class="text-xs text-muted max-w-md">The Create a team dialog</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Create a team dialog</figcaption>
+      </figure>
+      <h2 id="members-and-leads" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Members and leads</h2>
+      <p class="text-muted mb-4">Members can be people, groups, service accounts and AI agents. A group counts as its members at the moment: someone added to the group in <strong class="text-text">Settings → Groups</strong> is in the team at once, and someone removed is out. A person counts once even when they arrive through two groups.</p>
+      <p class="text-muted mb-4">Leads manage the team: its settings, members, leads and requests to join. Only people lead a team (not groups, service accounts or agents). A team keeps at least one lead: name another lead before the last one leaves. Organization administrators (<strong class="text-text">Manage every Planner team</strong>, <span class="font-mono text-sm break-words">planner_teams:manage</span>) manage every team.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/teams-team-page.png" alt="A team&#x27;s page: leads, settings, members with roles and an AI agent badge" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">teams-team-page.png</p>
+          <p class="text-xs text-muted max-w-md">A team's page: leads, settings, members with roles and an AI agent badge</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A team's page: leads, settings, members with roles and an AI agent badge</figcaption>
+      </figure>
+      <h2 id="joining" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Joining</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What happens</th></tr></thead><tbody><tr><td>Anyone can join</td><td><strong class="text-text">Join</strong> adds you as a member at once</td></tr><tr><td>People ask to join</td><td><strong class="text-text">Ask to join</strong> sends a request, with an optional message, to the leads, who approve or decline it on the team's page</td></tr><tr><td>Leads add people</td><td>Only leads add members</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Members can leave a team from its page. Members-only teams can't be joined from outside: their leads add people.</p>
+      <h2 id="who-sees-a-team" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who sees a team</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Visibility</th><th>Who sees what</th></tr></thead><tbody><tr><td>Everyone signed in (default)</td><td>Everyone in your organization finds the team in the directory and sees who is in it</td></tr><tr><td>Members only</td><td>Only members see who is in it and find it in the directory; others see only its name on work items they can see</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">People who aren't signed in see a team's name on items of a public space, never its members. A Team field takes only teams of your own organization.</p></div>
+      <h2 id="team-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Team settings</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Name, description</li><li>Time zone (empty: each member's own)</li><li>Default capacity per sprint, in points</li><li>Notify members when someone mentions the team</li><li>SAFe team type and method (Enterprise), shown when SAFe is in use</li></ul>
+      <h2 id="archiving" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Archiving</h2>
+      <p class="text-muted mb-4">Leads archive a team when it stops working together. An archived team leaves the directory, pickers and <strong class="text-text">My teams</strong>; work keeps its team value and searches such as <span class="font-mono text-sm break-words">team = "Payments"</span> still find it. Restore it from the <strong class="text-text">Archived</strong> list.</p>
+      <h2 id="teams-in-searches" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Teams in searches</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">team = "Payments"</span> or <span class="font-mono text-sm break-words">team in ("Payments", "Platform")</span>: by name (any case) or the team's ID.</li><li><span class="font-mono text-sm break-words">team in myTeams()</span>: the teams you are in.</li><li><span class="font-mono text-sm break-words">assignee in membersOfTeam("Payments")</span>: the team's members, when you can see them.</li></ul>
+      <p class="text-muted mb-4">Membership is recorded every night (<span class="font-mono text-sm break-words">planner-team-snapshots</span>), so reports over past sprints use each day's membership and later changes don't rewrite history.</p>
+      <h2 id="ai-agents-in-teams" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. AI agents in teams</h2>
+      <p class="text-muted mb-4">Agents can be members, so their work shows in team capacity and reports, and they see who is in their teams. Agents never create, change, archive or manage the members of a team, and never join one themselves; people add them. An agent can leave a team.</p>
+      <h2 id="team-roles" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Team roles</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Roles</strong> lists the team roles (<strong class="text-text">Lead</strong>, <strong class="text-text">Member</strong>, and roles your administrator or SAFe adds) with what each may do on every team (needs <strong class="text-text">Manage Planner roles</strong>). Custom team roles get their permissions there.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Team permission</th><th>Held by default</th><th>What it allows</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">team:browse</span></td><td>Members and leads</td><td>See the members of a members-only team</td></tr><tr><td><span class="font-mono text-sm break-words">team:manage</span></td><td>Leads</td><td>Change a team's settings, archive it</td></tr><tr><td><span class="font-mono text-sm break-words">team:members</span></td><td>Leads</td><td>Add and remove members, name leads, answer requests</td></tr></tbody></table></div>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Events</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">planner.team.created</span>, <span class="font-mono text-sm break-words">planner.team.updated</span>, <span class="font-mono text-sm break-words">planner.team.archived</span>, <span class="font-mono text-sm break-words">planner.team.member.added</span>, <span class="font-mono text-sm break-words">planner.team.member.removed</span> and <span class="font-mono text-sm break-words">planner.team_role.update</span>, before (a policy can refuse, for example to restrict who creates teams or to refuse adding people outside a group) and after. See <a href="events.html#teams" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

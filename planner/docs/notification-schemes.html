@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification schemes — Agile Planner Docs</title>
+  <meta name="description" content="Which change to a work item tells whom, per space">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
+      <h1 class="vc-h1">Notification schemes</h1>
+      <p class="vc-lede">Which change to a work item tells whom, per space</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Notification schemes</strong> (global permission <strong class="text-text">Manage Planner configuration</strong>, <span class="font-mono text-sm break-words">planner_config:manage</span>; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under <a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>; new spaces use the built-in <strong class="text-text">Default</strong> scheme.</p>
+      <p class="text-muted mb-4">For each change (item created, assigned, status changed, new comment, field changed, work logged) tick <strong class="text-text">Reporter</strong>, <strong class="text-text">Assignee</strong>, <strong class="text-text">Creator</strong> or <strong class="text-text">Watchers</strong>, and add space roles, groups or people fields.</p>
+      <p class="text-muted mb-4">The built-in <strong class="text-text">Default</strong> scheme tells the reporter, the assignee and the watchers about every change except plain field changes, which tell only the watchers. An installation upgraded from an earlier version gets this only if nobody had changed its Default scheme; an edited one is kept as it is.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>People are told only about items they can see, and their own <a href="notifications.html#your-preferences" class="text-cta hover:underline">preferences</a> decide the channel.</li><li>Mentions always tell the person mentioned.</li><li>The built-in scheme can't be deleted. A scheme spaces use can't be deleted until they pick another.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-notification-schemes.png" alt="Settings → Planner → Notification schemes with the change-by-recipient grid" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-notification-schemes.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Planner → Notification schemes with the change-by-recipient grid</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Planner → Notification schemes with the change-by-recipient grid</figcaption>
+      </figure>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Events</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">notification_scheme.create</span>, <span class="font-mono text-sm break-words">notification_scheme.update</span> and <span class="font-mono text-sm break-words">notification_scheme.delete</span>, before (a policy can refuse) and after. See <a href="events.html#configuration" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comments, files and watching — Agile Planner Docs</title>
+  <meta name="description" content="Comments with replies, reactions, mentions and internal notes; attachments; watchers and votes">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      <h1 class="vc-h1">Comments, files and watching</h1>
+      <p class="vc-lede">Comments with replies, reactions, mentions and internal notes; attachments; watchers and votes</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Every work item has a conversation, its files, the people watching it and its votes. Everything here follows the item: if you can't see an item (its space or its <a href="security-levels.html" class="text-cta hover:underline">security level</a>), you can't see its comments or files, aren't told about it and can't be mentioned on it.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The comment, attachment and watch panels appear on the item view, which comes in a later update. Until then they are used through the <a href="rest-api.html#collaboration" class="text-cta hover:underline">REST API</a>; the rules on this page are the same for both.</p></div>
+      <h2 id="comments" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Comments</h2>
+      <p class="text-muted mb-4">Write in the comment box under the item and choose <strong class="text-text">Send</strong>. Format text, add links, code and lists, and paste or drop images (up to 20 MB each). Reply under a comment to keep a conversation together, and resolve it when it's done (<strong class="text-text">Reopen</strong> brings it back). Filter the list by <strong class="text-text">All</strong>, <strong class="text-text">Open</strong> or <strong class="text-text">Resolved</strong>.</p>
+      <p class="text-muted mb-4">Type <strong class="text-text">@</strong> to mention someone. They get a notification. You can mention only people who can see the item; Agile Planner refuses a mention of anyone else so the item isn't revealed to them. AI agent accounts can be mentioned too, on items their agent settings let them see.</p>
+      <p class="text-muted mb-4">Edit or delete your own comments. People with <strong class="text-text">Edit all comments</strong> or <strong class="text-text">Delete all comments</strong> can change anyone's; the comment keeps its author. Deleting a thread's first comment deletes its replies.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/items-comments.png" alt="An item&#x27;s comments: a thread with a reply, reactions, an internal note badge and the comment box" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">items-comments.png</p>
+          <p class="text-xs text-muted max-w-md">An item's comments: a thread with a reply, reactions, an internal note badge and the comment box</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An item's comments: a thread with a reply, reactions, an internal note badge and the comment box</figcaption>
+      </figure>
+      <h2 id="reactions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Reactions</h2>
+      <p class="text-muted mb-4">Choose the smiley under a comment to add a reaction (thumbs up, thumbs down, laugh, hooray, confused, heart, rocket, eyes). Choose a reaction again to take yours back. Hover a reaction to see how many people chose it.</p>
+      <h2 id="internal-notes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Internal notes</h2>
+      <p class="text-muted mb-4">People with <strong class="text-text">Add internal notes</strong> (<span class="font-mono text-sm break-words">comments:internal</span>) get a <strong class="text-text">Who can see it</strong> picker on a new comment: everyone who can see the item, people in one of the roles they hold in the space, or people in one of their groups. Only people in that role or group see the note; it is marked with a badge. Notifications of an internal note go only to its readers. People without the permission don't see the picker.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/items-comment-audience.png" alt="The Who can see it picker on a new comment, with a role and a group of the writer" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">items-comment-audience.png</p>
+          <p class="text-xs text-muted max-w-md">The Who can see it picker on a new comment, with a role and a group of the writer</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Who can see it picker on a new comment, with a role and a group of the writer</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Events of an internal note (for policies, automation and plugins) say that it is restricted and to whom, but never carry its text.</p>
+      <h2 id="attachments" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Attachments</h2>
+      <p class="text-muted mb-4">Choose <strong class="text-text">Attach files</strong> to add files to an item, or drop a new version of a file onto its <strong class="text-text">Upload</strong> button; earlier versions are kept. Rename or delete files you added; people with <strong class="text-text">Delete all attachments</strong> can delete any. Administrators choose the largest file and the extensions Agile Planner refuses (<a href="attachment-settings.html" class="text-cta hover:underline">Attachment settings</a>).</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Kind of file</th><th>What happens on upload</th></tr></thead><tbody><tr><td>JPEG, PNG, GIF and WebP images</td><td>Their location and camera data (EXIF with the GPS position, XMP, IPTC, comments and the extra pictures phones append) is removed; the picture itself is kept as it is. An image Agile Planner can't read far enough to clean is refused (<span class="font-mono text-sm break-words">image_unreadable</span>), never kept with its data.</td></tr><tr><td>HEIC, AVIF and TIFF photos</td><td>Kept as they are, with their data, and only ever downloaded, never shown in the page. Remove their location data before attaching them if it matters.</td></tr><tr><td>Every other file</td><td>Downloaded with its own type; it can't run as a web page in Agile Planner.</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/items-attachments.png" alt="An item&#x27;s attachments with size, who added them, version and actions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">items-attachments.png</p>
+          <p class="text-xs text-muted max-w-md">An item's attachments with size, who added them, version and actions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An item's attachments with size, who added them, version and actions</figcaption>
+      </figure>
+      <h2 id="watching-and-votes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Watching and votes</h2>
+      <p class="text-muted mb-4">Choose <strong class="text-text">Watch</strong> to hear about every change to an item; the button shows signed-in members how many people watch it (people reading a public space see the button without the count, and the same for votes). People with <strong class="text-text">Manage watchers</strong> can add or remove other people, only people and agents who can see the item. Being mentioned tells you once but doesn't make you a watcher.</p>
+      <p class="text-muted mb-4">Choose the vote button to vote for an item (<strong class="text-text">Vote for items</strong>). Votes can't change once the item is done.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/items-watch-vote.png" alt="The Watch and vote buttons in an item&#x27;s header" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">items-watch-vote.png</p>
+          <p class="text-xs text-muted max-w-md">The Watch and vote buttons in an item's header</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Watch and vote buttons in an item's header</figcaption>
+      </figure>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Limits</h2>
+      <p class="text-muted mb-4">Each person has a budget per kind of request, shared by every server; over it, Agile Planner answers <span class="font-mono text-sm break-words">429 rate_limited</span> with <span class="font-mono text-sm break-words">Retry-After</span>.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Requests</th><th>Budget per person</th></tr></thead><tbody><tr><td>Uploads (attachments, versions, comment images)</td><td>60 a minute; large files also 30 an hour</td></tr><tr><td>Writing, editing, resolving and deleting comments</td><td>30 a minute</td></tr><tr><td>Reading comment lists</td><td>120 a minute</td></tr><tr><td>Reactions; the mention search; watching and voting</td><td>60 a minute each</td></tr></tbody></table></div>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Permissions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Space permission</th><th>What it allows</th></tr></thead><tbody><tr><td>Add comments (<span class="font-mono text-sm break-words">comments:add</span>)</td><td>Comment, reply, react, mention</td></tr><tr><td>Add internal notes (<span class="font-mono text-sm break-words">comments:internal</span>)</td><td>Limit a comment to a role or group</td></tr><tr><td>Edit own comments / Edit all comments</td><td>Change your comments / anyone's</td></tr><tr><td>Delete own comments / Delete all comments</td><td>Delete your comments / anyone's</td></tr><tr><td>Add attachments (<span class="font-mono text-sm break-words">attachments:add</span>)</td><td>Attach files, upload versions, rename</td></tr><tr><td>Delete own attachments / Delete all attachments</td><td>Delete your files / anyone's</td></tr><tr><td>Manage watchers (<span class="font-mono text-sm break-words">items:watchers</span>)</td><td>Add and remove other watchers</td></tr><tr><td>Vote for items (<span class="font-mono text-sm break-words">items:vote</span>)</td><td>Vote</td></tr></tbody></table></div>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <p class="text-muted mb-4">Comments, reactions, comment images, attachments, watching and votes raise <span class="font-mono text-sm break-words">work_item.comment.*</span>, <span class="font-mono text-sm break-words">work_item.comment.reaction</span>, <span class="font-mono text-sm break-words">work_item.comment_image.upload</span>, <span class="font-mono text-sm break-words">work_item.attachment.*</span>, <span class="font-mono text-sm break-words">work_item.watch</span> and <span class="font-mono text-sm break-words">work_item.vote</span>, before (a policy can refuse) and after. Attachment events carry the type and size Agile Planner found, not what the uploader claimed. See <a href="events.html#comments-files-and-watching" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

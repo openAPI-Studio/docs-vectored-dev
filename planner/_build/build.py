@@ -16,9 +16,11 @@ from content import PAGES, INTRO
 # pages load and which replaces that entry there. Every page must be in one
 # group, and every group entry must be a page.
 GROUPS = [
-    ("Start here", ["getting-started", "spaces", "work-items"]),
+    ("Start here", ["getting-started", "spaces", "work-items", "boards", "collaboration", "time-tracking", "teams",
+                    "notifications"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
-                   "security-levels", "link-types", "configuration-health"]),
+                   "security-levels", "link-types", "notification-schemes", "attachment-settings", "search",
+                   "configuration-health"]),
     ("Reference", ["permissions", "events", "rest-api", "licence-tiers", "changelog"]),
 ]
 

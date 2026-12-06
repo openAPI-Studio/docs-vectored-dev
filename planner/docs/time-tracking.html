@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time tracking and AI tokens — Agile Planner Docs</title>
+  <meta name="description" content="Log time and AI tokens on work items, estimates, budgets, cost and timesheets">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h1 class="vc-h1">Time tracking and AI tokens</h1>
+      <p class="vc-lede">Log time and AI tokens on work items, estimates, budgets, cost and timesheets</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro. Token screens show only while an administrator has turned on <a href="#track-ai-agent-tokens" class="text-cta hover:underline">Track AI agent tokens</a>.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The <a href="work-items.html#the-item-page" class="text-cta hover:underline">item page</a> shows the time logged (and the AI spend while tokens are tracked); the <strong class="text-text">Time</strong> and <strong class="text-text">Spend</strong> tabs with their dialogs come with the full item view in a later update. Until then, worklogs, token logs and estimates are changed through the <a href="rest-api.html#time-tracking" class="text-cta hover:underline">REST API</a>.</p></div>
+      <h2 id="logging-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Logging time</h2>
+      <p class="text-muted mb-4">Open a work item's <strong class="text-text">Time</strong> tab and choose <strong class="text-text">Log work</strong>. Type the time as you would say it (<span class="font-mono text-sm break-words">1h 30m</span>, <span class="font-mono text-sm break-words">2d</span>, <span class="font-mono text-sm break-words">45m</span>, or a bare number in the default unit your administrator set), when you started, and an optional note. A worklog is at least a minute and is rounded to whole minutes.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/time-log-work.png" alt="The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">time-log-work.png</p>
+          <p class="text-xs text-muted max-w-md">The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Logging time changes the item's <strong class="text-text">Remaining estimate</strong>:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>What happens</th></tr></thead><tbody><tr><td>Reduce it by the time logged (default)</td><td>The remaining estimate goes down by what you logged (from the original estimate when there is no remaining one yet). Editing a worklog applies the difference; deleting it gives the time back.</td></tr><tr><td>Leave it as it is</td><td>The remaining estimate doesn't change.</td></tr><tr><td>Set it to</td><td>The remaining estimate becomes the value you type.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The change to the remaining estimate is an edit of the item like any other: it shows in the item's history. The people the space's <a href="notification-schemes.html" class="text-cta hover:underline">notification scheme</a> names for <strong class="text-text">work logged</strong> are told.</p>
+      <h2 id="the-time-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The Time tab</h2>
+      <p class="text-muted mb-4">The Time tab shows the time spent against the original estimate, the remaining estimate, and the sums over the items below (for an epic: its features, stories, tasks and sub-tasks). Items with a security level count in a parent's sums only where the parent has the same level; items in other spaces count as numbers only.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/time-tab.png" alt="A story&#x27;s Time tab: time spent against the estimate, the sums below it and the worklog list" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">time-tab.png</p>
+          <p class="text-xs text-muted max-w-md">A story's Time tab: time spent against the estimate, the sums below it and the worklog list</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A story's Time tab: time spent against the estimate, the sums below it and the worklog list</figcaption>
+      </figure>
+      <h2 id="ai-tokens-and-cost" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. AI tokens and cost</h2>
+      <p class="text-muted mb-4">Agents record the tokens a working session spent on an item: one entry per agent and session, with the model and the input, output and cached tokens. Sending the same session again updates its entry with the new running totals, so a retry never counts twice. The cost comes from the AI price table (below); a model without a price shows <strong class="text-text">No price</strong>.</p>
+      <p class="text-muted mb-4">The item's <strong class="text-text">Spend</strong> tab shows tokens and cost against the token estimate, tokens per model, the sums over the items below, and the token logs.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/time-spend-tab.png" alt="An item&#x27;s Spend tab: tokens against the token estimate, cost, tokens by model and the token logs" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">time-spend-tab.png</p>
+          <p class="text-xs text-muted max-w-md">An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs</figcaption>
+      </figure>
+      <h2 id="token-estimates-and-budgets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Token estimates and budgets</h2>
+      <p class="text-muted mb-4">Estimate an item's tokens with an amount (<span class="font-mono text-sm break-words">250k</span>, <span class="font-mono text-sm break-words">1.2M</span>) or a size of the token scale (<span class="font-mono text-sm break-words">S</span>, <span class="font-mono text-sm break-words">M</span>, <span class="font-mono text-sm break-words">L</span>…). The original token estimate is the item's budget: going past it doesn't stop anyone, but the item is marked <strong class="text-text">Over budget</strong>, the event <span class="font-mono text-sm break-words">work_item.tokens.over_budget</span> is raised once on the way over, and the assignee is told. When the assignee is an AI agent, the agent's owner is told too, also when the agent logged the tokens itself. An agent's own estimate is kept beside the team's when the item already has one, so you can compare them.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">An item stays marked over budget when its budget is raised above the tokens spent, so passing the new budget later raises no second event.</p></div>
+      <h2 id="timesheets-pro" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Timesheets (Pro)</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Timesheet</strong> in the sidebar shows the time you logged this week, per work item and day, across every space, in your browser's time zone. Move between weeks with the arrows and download the week as CSV. Through the <a href="rest-api.html#time-tracking" class="text-cta hover:underline">REST API</a>, people with <strong class="text-text">View all worklogs</strong> (<span class="font-mono text-sm break-words">worklogs:view_all</span>) in a space can read other people's timesheets for that space's items, up to 62 days at a time.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/timesheet.png" alt="The Timesheet page: a week of work items and days with totals" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">timesheet.png</p>
+          <p class="text-xs text-muted max-w-md">The Timesheet page: a week of work items and days with totals</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Timesheet page: a week of work items and days with totals</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Timesheets only show work items you can see. Logs on items with a security level you're not in, or in spaces you only read publicly, are left out.</p></div>
+      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Settings</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Time tracking</strong> (global permission <strong class="text-text">Manage Planner configuration</strong>, <span class="font-mono text-sm break-words">planner_config:manage</span>): hours per working day and working days per week (what <span class="font-mono text-sm break-words">1d</span> and <span class="font-mono text-sm break-words">1w</span> mean, also in searches), how durations are shown (weeks, days, hours and minutes; hours; or days), what a number without a unit means, the currency, the token scale and the AI price table (the price of a million input, output and cached input tokens per model). Time already logged keeps its length when the settings change; token logs already written keep the cost they were given. AI agent accounts can't change these settings.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-time-tracking.png" alt="Settings → Planner → Time tracking with the time settings, the token scale and the price table" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-time-tracking.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Planner → Time tracking with the time settings, the token scale and the price table</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Planner → Time tracking with the time settings, the token scale and the price table</figcaption>
+      </figure>
+      <h2 id="track-ai-agent-tokens" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Track AI agent tokens</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Time tracking</strong> has a <strong class="text-text">Track AI agent tokens</strong> switch, off by default, for the whole installation. While it is off, Agile Planner's screens show nothing about tokens: no token scale or AI price table, no Tokens field type and no token fields in field layout pickers, no token log permissions in the permission grid, no AI spend on the item page and no token estimation on boards. Turning it off hides those screens only: token logs and estimates already saved are kept, and the REST API still accepts them.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A space that estimates in tokens needs the token fields in its field layout: add <strong class="text-text">Original token estimate</strong> and <strong class="text-text">Remaining token estimate</strong> (Settings → Fields → Field layouts). The <a href="fields.html#the-default-layout" class="text-cta hover:underline">Default layout</a> doesn't have them.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-time-tracking-tokens.png" alt="Time tracking settings with the Track AI agent tokens switch" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-time-tracking-tokens.png</p>
+          <p class="text-xs text-muted max-w-md">Time tracking settings with the Track AI agent tokens switch</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Time tracking settings with the Track AI agent tokens switch</figcaption>
+      </figure>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Permissions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Space permission</th><th>What it allows</th></tr></thead><tbody><tr><td>Log work (<span class="font-mono text-sm break-words">worklogs:add</span>)</td><td>Log time</td></tr><tr><td>Edit own worklogs, Delete own worklogs</td><td>Change or delete your own worklogs</td></tr><tr><td>View all worklogs (<span class="font-mono text-sm break-words">worklogs:view_all</span>)</td><td>Read other people's timesheets for the space's items</td></tr><tr><td>Edit all worklogs, Delete all worklogs</td><td>Change or delete anyone's worklogs</td></tr><tr><td>Log tokens (<span class="font-mono text-sm break-words">tokenlogs:add</span>)</td><td>Record tokens</td></tr><tr><td>Edit own token logs, Edit all token logs</td><td>Change or delete your own token logs, or anyone's</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Setting an item's token estimate needs <strong class="text-text">items:edit</strong> (an agent whose estimate is kept beside the team's needs <strong class="text-text">Log tokens</strong>).</p>
+      <h2 id="personal-data" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Personal data</h2>
+      <p class="text-muted mb-4">A person's data export lists their worklogs and token logs. Erasing a person keeps their logged time and tokens with the items (shown under the anonymized account) and blanks their notes.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Events</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">work_item.worklog.create</span>, <span class="font-mono text-sm break-words">.update</span>, <span class="font-mono text-sm break-words">.delete</span>: before (a policy can refuse, for example to require a note) and after.</li><li><span class="font-mono text-sm break-words">work_item.tokenlog.create</span>, <span class="font-mono text-sm break-words">.update</span>, <span class="font-mono text-sm break-words">.delete</span>: before and after; <span class="font-mono text-sm break-words">create</span> for a new session, <span class="font-mono text-sm break-words">update</span> when the same session sends again.</li><li><span class="font-mono text-sm break-words">work_item.tokens.over_budget</span>: after only, once per crossing.</li><li><span class="font-mono text-sm break-words">planner.time_settings.update</span>, <span class="font-mono text-sm break-words">planner.ai_prices.update</span>: before and after.</li></ul>
+      <p class="text-muted mb-4">See <a href="events.html#time-tracking" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

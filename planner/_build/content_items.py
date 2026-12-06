@@ -26,10 +26,10 @@ ITEMS = [
             H("Default level"),
             P("A scheme can name a default level that new items in its spaces get, whoever creates them; a creator outside the default level doesn't see the item they created. Leave it at **None** to create items without a level."),
             H("Setting an item's level"),
-            P("You need the space permission **items:set_security**, and you can only pick a level you are in yourself, so you can't hide an item from yourself. The level picker lists the levels you are in; space admins see every level."),
+            P("You need the space permission **items:set_security**, and you can only pick a level you are in yourself, so you can't hide an item from yourself. The level picker lists the levels you are in; space admins see every level. The **Security level** field shows on the item, not on the create form, and only once the space's security scheme has levels."),
             UL([
                 "An item without a level of its own takes its parent's level when the parent is in the same space; sub-tasks always take their parent's. An item whose parent is in another space keeps its own level.",
-                "When the level of an item with many children changes, the children are hidden for a few seconds until all of them carry the new level, in lists and when opened by key.",
+                "When the level of an item with many children changes, the children are hidden for a few seconds until all of them carry the new level, in lists and when opened by key. Items that take a new level this way raise `work_item.level_inherit` (not their own update events), and open boards refresh their cards.",
                 "Roll-ups on a parent (story points, progress) leave out restricted children unless the parent has the same level and that level lets people in by name, group or role only. A level with the reporter, assignee, creator or a field as members never counts in roll-ups.",
             ]),
             H("Who never sees restricted items"),
@@ -52,7 +52,10 @@ ITEMS = [
                   "roll-up", "move", "trash", "restore", "key", "conflict"],
         blocks=[
             P("Everything you track in Agile Planner is a work item: an epic, a feature, a story, a task, a bug, an incident or a sub-task. Each item lives in one space and has a key made of the space key and a number, such as PAY-42. Numbers are given in order per space and are never reused."),
-            NOTE("In this early release, work items are created and changed through the [REST API](rest-api.html#work-items); the item view, the create dialog and the boards come in the next updates. The rules on this page are the same for both."),
+            NOTE("In this early release, work items are created and changed through the [REST API](rest-api.html#work-items) and moved on [boards](boards.html); each item has a [page](#the-item-page) for its comments, files and time, and the full item view and the create dialog come in the next updates. The rules on this page are the same for all of them."),
+            H("The item page"),
+            P("Each work item has its own page at `/items/{KEY}`, for example `/items/PAY-42`; alerts and emails link to it. It shows the key, summary, type, status and space, the Watch and vote buttons, the [comments and attachments](collaboration.html), the time logged and, while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is on, the AI spend. An item you can't see shows **Page not found**, the same as one that doesn't exist. Fields are changed through the REST API until the full item view arrives."),
+            SHOT("items-page.png", "A work item's page: key, summary, type, status, comments, attachments and time"),
             H("Creating an item"),
             P("Pick the work type and give a summary. The fields offered come from the work type's [field layout](fields.html#field-layouts-and-layout-schemes) in that space; required fields must be filled in. You need **items:create** in the space."),
             UL([
@@ -111,7 +114,7 @@ ITEMS = [
                 "A restored item takes the security level its parent has now, not the one it had when it was deleted.",
             ]),
             H("Events"),
-            P("`work_item.create`, `work_item.update`, `work_item.transition`, `work_item.delete`, `work_item.restore`, `work_item.move`, `work_item.link.create` and `work_item.link.delete` run before (policies can refuse them) and after the change; `work_item.rank` after a rank. See [Events](events.html#work-items)."),
+            P("`work_item.create`, `work_item.update`, `work_item.transition`, `work_item.delete`, `work_item.restore`, `work_item.move`, `work_item.link.create` and `work_item.link.delete` run before (policies can refuse them) and after the change; `work_item.rank` after a rank, and `work_item.level_inherit` when items take a new security level from a parent. See [Events](events.html#work-items)."),
         ])),
 
     ("link-types", dict(
@@ -156,7 +159,7 @@ ITEMS = [
             P("Agile Planner keeps some data derived from your items: roll-ups, ranks, item numbers, effective security levels and configuration snapshots. The checks compare them with the items once a week and list what is wrong."),
             UL([
                 "**Run check** starts the checks now; **Repair** runs them and fixes what they find. Both start within a minute. Repairs are in the audit log and raise `planner.integrity.repair`.",
-                "The checks: ranks, item numbers, effective security levels, items under trashed parents, roll-ups and configuration snapshots.",
+                "The checks: ranks, item numbers, effective security levels, items under trashed parents, roll-ups, configuration snapshots, and attachments whose file is gone from storage (repair removes those attachments, only while the server can verify it reads your installation's storage).",
                 "A run shows **Failed** when a check or repair failed, or when it stopped three times before finishing (a server restarting during a long repair doesn't run it twice). Examples of items you can't see show as **Restricted item**.",
                 "**Settings → System check** warns (\"Planner data integrity\") when the last check found problems.",
             ]),
@@ -178,6 +181,14 @@ ITEMS = [
                 ["`planner-field-purge`", "Every 30 seconds", "Removes the values of purged fields from work items"],
                 ["`planner-space-purge`", "Every minute", "Removes the contents of deleted spaces"],
                 ["`planner-permission-defaults`", "Every 5 minutes", "Gives permissions an update added to every permission scheme"],
+                ["`planner-notify-batch`", "Every minute", "Sends the waiting notification emails (one per person; once a day for digests), checking each item again for its recipient"],
+                ["`planner-attachment-cleanup`", "Hourly (can be run by hand)", "Removes the files of deleted attachments, comment images never posted (after a day), and the records of sent emails"],
+                ["`planner-time-rollup-subtrees`", "Every 5 seconds", "Recomputes time and token sums below an item whose parent, level or trash state changed"],
+                ["`planner-time-rollups`", "Daily at 02:45 (can be changed and run by hand)", "Checks every time and token sum and repairs what drifted"],
+                ["`planner-team-snapshots`", "Daily at 00:20 (can be changed and run by hand)", "Records each team's membership of the day, for reports"],
+                ["`planner-poker-cleanup`", "Hourly", "Removes closed planning poker rounds after a day, open ones after 14 days, and rounds whose item is gone"],
+                ["`planner-search-reindex`", "Every 30 seconds (can be run by hand)", "Rebuilds the search index of spaces queued for it"],
+                ["`planner-search-reconcile`", "Every 10 minutes (can be run by hand)", "Compares the search index with the work items and queues a rebuild of spaces that drifted"],
             ]),
         ])),
 ]
