@@ -239,19 +239,27 @@ window.VC_NEW = {
   "macrotoolkit/docs/stopwatch.html": "2026-06-05",
   "macrotoolkit/docs/swagger.html": "2026-06-05",
   "macrotoolkit/docs/typewriter.html": "2026-06-05",
+  "planner/docs/attachment-settings.html": "2026-12-06",
+  "planner/docs/boards.html": "2026-12-06",
   "planner/docs/changelog.html": "2026-12-04",
+  "planner/docs/collaboration.html": "2026-12-06",
   "planner/docs/configuration-health.html": "2026-12-04",
   "planner/docs/events.html": "2026-12-04",
   "planner/docs/fields.html": "2026-12-04",
   "planner/docs/getting-started.html": "2026-12-04",
   "planner/docs/licence-tiers.html": "2026-12-04",
   "planner/docs/link-types.html": "2026-12-04",
+  "planner/docs/notification-schemes.html": "2026-12-06",
+  "planner/docs/notifications.html": "2026-12-06",
   "planner/docs/permission-schemes.html": "2026-12-04",
   "planner/docs/permissions.html": "2026-12-04",
   "planner/docs/rest-api.html": "2026-12-04",
+  "planner/docs/search.html": "2026-12-06",
   "planner/docs/security-levels.html": "2026-12-04",
   "planner/docs/spaces.html": "2026-12-04",
   "planner/docs/statuses.html": "2026-12-04",
+  "planner/docs/teams.html": "2026-12-06",
+  "planner/docs/time-tracking.html": "2026-12-06",
   "planner/docs/work-items.html": "2026-12-04",
   "planner/docs/work-types.html": "2026-12-04",
   "planner/docs/workflow-schemes.html": "2026-12-04",
@@ -724,6 +732,27 @@ window.VC_NEW = {
   },
   "lens/security.html": {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
+  },
+  "planner/docs/events.html": {
+   "boards": "2026-12-06",
+   "comments-files-and-watching": "2026-12-06",
+   "configuration": "2026-12-06",
+   "search": "2026-12-06",
+   "teams": "2026-12-06",
+   "time-tracking": "2026-12-06"
+  },
+  "planner/docs/fields.html": {
+   "the-default-layout": "2026-12-06"
+  },
+  "planner/docs/rest-api.html": {
+   "boards": "2026-12-06",
+   "collaboration": "2026-12-06",
+   "search": "2026-12-06",
+   "teams": "2026-12-06",
+   "time-tracking": "2026-12-06"
+  },
+  "planner/docs/work-items.html": {
+   "the-item-page": "2026-12-06"
   },
   "rewardhub-monday/docs/ai-assist.html": {
    "which-models-answer": "2026-09-26"
