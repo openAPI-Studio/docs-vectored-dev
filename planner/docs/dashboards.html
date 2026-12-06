@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboards and wallboards — Agile Planner Docs</title>
+  <meta name="description" content="Dashboards of gadgets on a 24-column grid, shared with spaces, groups, people or a public link, and wallboards">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Dashboards and wallboards</h1>
+      <p class="vc-lede">Dashboards of gadgets on a 24-column grid, shared with spaces, groups, people or a public link, and wallboards</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A dashboard puts the numbers, lists and charts your team looks at every day on one page: how many bugs are open, what's assigned to you, how the sprint is going. Open <strong class="text-text">Dashboards</strong> in the left navigation to see the dashboards you can open: your own, the ones shared with you, and the ones everyone sees. A space's dashboards are on the space's <strong class="text-text">Dashboards</strong> tab.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-view.png" alt="A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-view.png</p>
+          <p class="text-xs text-muted max-w-md">A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table</figcaption>
+      </figure>
+      <h2 id="creating-a-dashboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Creating a dashboard</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start it</span> &mdash; Open <strong class="text-text">Dashboards</strong> and choose <strong class="text-text">Create dashboard</strong>, or, for a space's dashboard, choose it on the space's <strong class="text-text">Dashboards</strong> tab.</li><li class="pl-2"><span class="text-text font-medium">Describe it</span> &mdash; Name it, describe it if you like, pick how often it refreshes (<strong class="text-text">Only when opened</strong>, or every few minutes) and who sees it.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Save</strong>. The empty dashboard opens.</li><li class="pl-2"><span class="text-text font-medium">Add gadgets</span> &mdash; Choose <strong class="text-text">Edit</strong>, then <strong class="text-text">Add a gadget</strong>, and pick gadgets from the list.</li><li class="pl-2"><span class="text-text font-medium">Arrange them</span> &mdash; Move and resize them, then choose <strong class="text-text">Save layout</strong>.</li></ol>
+      <p class="text-muted mb-4">A person has at most 100 dashboards, and a space at most 50. A space's dashboards need <strong class="text-text">Share dashboards</strong> in that space. AI agent accounts can read dashboards but can't change them.</p>
+      <h2 id="arranging-gadgets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Arranging gadgets</h2>
+      <p class="text-muted mb-4">While you edit, the dashboard shows its grid. Drag a gadget by the grip in its header to move it, and drag its corner to resize it. Edges snap to a 24-column grid; gadgets you drop onto move down to make room, so gadgets never overlap. Each kind of gadget has a smallest and a largest size.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-edit.png" alt="Editing a dashboard: the grid, a gadget being resized, and the Add a gadget panel" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-edit.png</p>
+          <p class="text-xs text-muted max-w-md">Editing a dashboard: the grid, a gadget being resized, and the Add a gadget panel</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Editing a dashboard: the grid, a gadget being resized, and the Add a gadget panel</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">With the keyboard:</strong> Tab to a gadget while editing. The arrow keys move it one step; Shift with an arrow key makes it wider, narrower, taller or shorter.</li><li><strong class="text-text">On a phone:</strong> the gadgets stack in one column, top to bottom. Arrange them on a larger screen.</li></ul>
+      <h2 id="gadget-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Gadget settings</h2>
+      <p class="text-muted mb-4">Choose the settings button in a gadget's header to give it a title and its settings. Most gadgets read their items from a query in the Planner query language or from a saved filter: pick one of the two. A gadget linked to a <a href="search-and-filters.html#save-a-search" class="text-cta hover:underline">saved filter</a> follows the filter: when the filter's owner changes its query, the gadget shows the new results, and the filter lists the gadget under <strong class="text-text">Used by</strong>. Sprint gadgets read a board's running sprint.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-gadget-settings.png" alt="A gadget&#x27;s settings: title, a saved filter, and the field to group by" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-gadget-settings.png</p>
+          <p class="text-xs text-muted max-w-md">A gadget's settings: title, a saved filter, and the field to group by</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A gadget's settings: title, a saved filter, and the field to group by</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A gadget's query must be limited to some spaces, a team, some keys or a date range: a query that would read every item of the installation is refused when you save.</p></div>
+      <h2 id="gadgets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Gadgets</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Gadget</th><th>What it shows</th><th>Licence</th></tr></thead><tbody><tr><td>Number</td><td>How many items match, and how many are new since a date</td><td>Standard</td></tr><tr><td>Filter results</td><td>The items as a table, with the columns you choose</td><td>Standard</td></tr><tr><td>Two-dimensional table</td><td>Items counted by two fields, such as status by person</td><td>Standard</td></tr><tr><td>Breakdown</td><td>Items counted by one field, as bars or shares</td><td>Standard</td></tr><tr><td>Assigned to me</td><td>Open items assigned to whoever looks at the dashboard</td><td>Standard</td></tr><tr><td>Recently updated</td><td>The latest changed items of some spaces</td><td>Standard</td></tr><tr><td>Due dates</td><td>Items by date in one month</td><td>Standard</td></tr><tr><td>Note</td><td>A few lines of plain text</td><td>Standard</td></tr><tr><td>Sprint days remaining, Sprint health, Burndown, Burnup</td><td>A board's running <a href="sprints.html" class="text-cta hover:underline">sprint</a></td><td>Standard</td></tr><tr><td>Velocity</td><td>Committed and done work of a board's last sprints</td><td>Standard</td></tr><tr><td>Cumulative flow</td><td>Items in each status, day by day</td><td>Standard</td></tr><tr><td>Created vs resolved</td><td>Items created and resolved each day</td><td>Standard</td></tr><tr><td>Release progress</td><td>How much of a <a href="releases.html" class="text-cta hover:underline">release</a> is done</td><td>Standard</td></tr><tr><td>Control chart</td><td>How long finished items took, with the median</td><td>Pro</td></tr><tr><td>Workload</td><td>Open items and estimates per person</td><td>Pro</td></tr><tr><td>Plugin gadgets</td><td>Gadgets from installed plugins (<strong class="text-text">From plugins</strong>)</td><td>Pro</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Add a gadget</strong> lists only the gadgets your licence includes: the others are left out, not shown locked, and <strong class="text-text">From plugins</strong> is left out too while plugin gadgets aren't included. Plugins add their gadgets to the list while they are active. The <a href="insights.html#adding-a-report-to-a-dashboard" class="text-cta hover:underline">Insights</a> tab can also add a report's gadget to a dashboard.</p>
+      <h2 id="what-a-gadget-shows-you" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. What a gadget shows you</h2>
+      <p class="text-muted mb-4">Every gadget shows what you may see: two people looking at the same dashboard can see different numbers when they have different access. <strong class="text-text">Assigned to me</strong> always shows the items of whoever looks. A report gadget set to hours or tokens can't show its report while a space of its board doesn't track them (<span class="font-mono text-sm break-words">report_unit_unavailable</span>): pick another unit in its settings.</p>
+      <p class="text-muted mb-4">Light gadgets (counts and lists) are computed at most once a minute, medium ones (charts) every 5 minutes and heavy ones (charts over more than 90 days) every 15 minutes; in between, everyone with the same access sees the same result. <strong class="text-text">Refresh now</strong> asks again. A gadget that takes longer than 3 seconds says so and tries again at the next refresh; after three times in a row it pauses until its settings change. Narrow its query to bring it back.</p>
+      <h2 id="sharing-a-dashboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Sharing a dashboard</h2>
+      <p class="text-muted mb-4">Choose <strong class="text-text">Details and sharing</strong> to change who sees a dashboard:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Only me</strong></li><li><strong class="text-text">Spaces, groups and people I choose</strong>: each can also be allowed to edit it (<strong class="text-text">Can edit</strong>). Spaces are named by key, groups and people by number for now.</li><li><strong class="text-text">Everyone signed in</strong></li><li><strong class="text-text">Anyone with the link</strong>: the dashboard opens without signing in, read-only. This needs the <strong class="text-text">Share Planner dashboards publicly</strong> permission (organization administrators hold it) and anonymous access turned on in <strong class="text-text">Settings → Security</strong>. People who aren't signed in see what the gadgets show to you; plugin gadgets aren't shown.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-sharing.png" alt="Details and sharing with a space and a group" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-sharing.png</p>
+          <p class="text-xs text-muted max-w-md">Details and sharing with a space and a group</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Details and sharing with a space and a group</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Anyone who can open a dashboard can <strong class="text-text">Copy</strong> it as their own. Administrators with <strong class="text-text">Manage Planner configuration</strong> can make a dashboard everyone's default (<strong class="text-text">Make default</strong>). Deleting a dashboard moves it to the trash; wallboards skip it.</p>
+      <h2 id="wallboards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Wallboards</h2>
+      <p class="text-muted mb-4">A wallboard shows up to 10 dashboards one after another on a screen, such as a TV in the team room. Create one under <strong class="text-text">Wallboards</strong> on the Dashboards page: name it, pick the dashboards and how many seconds each is shown (10 to 3,600), then choose <strong class="text-text">Open</strong>. Rotation stops while the browser tab is hidden and when you choose <strong class="text-text">Pause</strong>. A person has at most 20 wallboards.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-wallboard.png" alt="Wallboard mode showing the second of three dashboards" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-wallboard.png</p>
+          <p class="text-xs text-muted max-w-md">Wallboard mode showing the second of three dashboards</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Wallboard mode showing the second of three dashboards</figcaption>
+      </figure>
+      <h2 id="saved-filters-and-cleanup" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Saved filters and cleanup</h2>
+      <p class="text-muted mb-4">A saved filter a gadget uses can't be deleted until it is replaced in the gadget. Dashboards whose owner left the organization are handled by <a href="orphaned-content.html" class="text-cta hover:underline">orphaned content</a> cleanup like saved filters.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Events</h2>
+      <p class="text-muted mb-4">Dashboard changes raise <span class="font-mono text-sm break-words">dashboard.create</span>, <span class="font-mono text-sm break-words">dashboard.update</span>, <span class="font-mono text-sm break-words">dashboard.delete</span> and <span class="font-mono text-sm break-words">dashboard.share</span>, and wallboards <span class="font-mono text-sm break-words">dashboard.wallboard.create</span>, <span class="font-mono text-sm break-words">.update</span> and <span class="font-mono text-sm break-words">.delete</span>, so policies can restrict them (for example, no public dashboards). <span class="font-mono text-sm break-words">dashboard.gadget.suspend</span> tells automation when a gadget paused. See <a href="events.html#dashboards" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

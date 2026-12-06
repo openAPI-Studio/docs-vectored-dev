@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-53 screenshots. Save each one into `planner/assets/` using the
+92 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -8,14 +8,27 @@ Guidance: capture the app at a comfortable browser width (about 1440px), use
 the light theme unless the shot is specifically about dark mode, and use
 realistic but fictional names and figures rather than real people's data.
 
+## Getting around
+
+- [x] `shell-home.png`
+      Home with two spaces, and the Spaces list in the left navigation
+- [x] `space-shell-kanban.png`
+      A Kanban space: its header with New item, and the Flow and Settings tabs
+
 ## Spaces
 
 - [ ] `spaces-list.png`
       The spaces list with search, the Active / Archived / All filter and the Create space button
 - [ ] `spaces-create-dialog.png`
       The Create a space dialog with name, key, template and visibility
+- [ ] `create-space-templates.png`
+      The Create space dialog with the template picker
+- [ ] `space-setting-up.png`
+      The Sprint tab while the space is set up
 - [ ] `space-settings.png`
       Space settings: details and visibility
+- [ ] `space-settings-features.png`
+      Space settings → Features in a plain space
 - [ ] `space-settings-schemes.png`
       Space settings, Schemes: the work type, workflow, field layout, security and permission scheme of the space
 - [ ] `space-members.png`
@@ -56,7 +69,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `work-types-list.png`
       The Work types tab listing the built-in types with their icons and levels
 - [ ] `work-types-dialog.png`
-      Adding a work type: name, level, icon and colour
+      Adding a work type: name, level and icon
 - [ ] `work-types-schemes.png`
       The Schemes tab with the Default scheme and a copy
 
@@ -86,8 +99,12 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Work items
 
-- [ ] `items-page.png`
-      A work item's page: key, summary, type, status, comments, attachments and time
+- [x] `item-sheet.png`
+      A work item open in a panel over a Kanban board
+- [x] `item-page.png`
+      A work item on its own page
+- [x] `item-create.png`
+      The New work item dialog
 
 ## Link types
 
@@ -105,6 +122,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `boards-list.png`
       The boards list with a Scrum and a Kanban board
+- [ ] `space-default-board.png`
+      A Scrum space's Sprint tab showing its default board
+- [ ] `space-settings-default-board.png`
+      Space settings, Default board
 - [ ] `boards-board.png`
       A Kanban board with WIP limits, a quick filter and swimlanes
 - [ ] `boards-move-dialog.png`
@@ -115,6 +136,86 @@ realistic but fictional names and figures rather than real people's data.
       Board settings: columns with WIP limits and statuses
 - [ ] `boards-settings-scrum.png`
       Board settings of a Scrum board, without the Kanban flow settings
+
+## Sprints
+
+- [ ] `sprints-plan.png`
+      The Plan tab with a running and a future sprint, the load per person and the backlog
+- [ ] `sprints-start.png`
+      The Start sprint dialog
+- [ ] `sprints-strip.png`
+      The sprint strip with its burndown and watch list
+- [ ] `sprints-complete.png`
+      The Complete sprint dialog
+
+## Releases & components
+
+- [ ] `releases-list.png`
+      A space's releases and its components
+- [ ] `releases-release-dialog.png`
+      Releasing a version with open items
+- [ ] `releases-page.png`
+      A release's page with its progress and known issues
+
+## Insights & reports
+
+- [ ] `insights-tab.png`
+      The Insights tab with the burndown of the active sprint
+- [ ] `insights-burnup.png`
+      A sprint's burnup, with its total rising after two items were added
+- [ ] `insights-cumulative-flow.png`
+      Cumulative flow over 90 days
+- [ ] `insights-control-chart.png`
+      The control chart with the median and 85th percentile lines
+- [ ] `sprint-strip-burndown.png`
+      The sprint strip with its small burndown
+
+## Dashboards
+
+- [ ] `dashboards-view.png`
+      A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table
+- [ ] `dashboards-edit.png`
+      Editing a dashboard: the grid, a gadget being resized, and the Add a gadget panel
+- [ ] `dashboards-gadget-settings.png`
+      A gadget's settings: title, a saved filter, and the field to group by
+- [ ] `dashboards-sharing.png`
+      Details and sharing with a space and a group
+- [ ] `dashboards-wallboard.png`
+      Wallboard mode showing the second of three dashboards
+
+## Dashboard limits
+
+- [ ] `settings-planner-dashboards.png`
+      Settings → Planner → Dashboards
+
+## Search & saved filters
+
+- [ ] `search-tab.png`
+      The Search tab in Query mode with results, the column picker and Save search
+- [ ] `search-query-problem.png`
+      A query with an unknown field, the problem shown under the editor
+- [ ] `search-save-dialog.png`
+      The Save search dialog with sharing
+- [ ] `search-filter-details.png`
+      Used by, Filter needs attention and the earlier versions
+- [ ] `search-subscribe.png`
+      The Subscribe dialog
+- [ ] `search-bulk-change.png`
+      A bulk change running, with its progress and failures
+
+## Table view
+
+- [ ] `table-view-board.png`
+      The Sprint tab as a table: columns, a group heading with its count, and the item count
+- [ ] `table-view-edit.png`
+      A cell being edited, and the Undo message after saving
+- [ ] `table-view-save.png`
+      The Save view dialog with the share option
+
+## Item templates & recurring items
+
+- [ ] `item-templates-menu.png`
+      New from template in the table view
 
 ## Comments, files & watching
 
@@ -149,7 +250,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `time-tab.png`
       A story's Time tab: time spent against the estimate, the sums below it and the worklog list
 - [ ] `time-spend-tab.png`
-      An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs
+      The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs
 - [ ] `timesheet.png`
       The Timesheet page: a week of work items and days with totals
 - [ ] `settings-time-tracking.png`
@@ -170,3 +271,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `space-settings-search-index.png`
       A space's search index status with the Rebuild button
+
+## Orphaned content
+
+- [ ] `settings-orphaned-content.png`
+      The rules per kind, the content steward, and the dry run
+- [ ] `settings-orphaned-content-report.png`
+      The orphaned content report
