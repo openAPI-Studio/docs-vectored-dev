@@ -22,6 +22,14 @@ with one guide: every page is in `docs/`.
 | `content_config.py` | Fields and field layouts, work types and the hierarchy |
 | `content_workflows.py` | Statuses, workflows, workflow schemes |
 | `content_items.py` | Security levels, work items, link types, Configuration health |
+| `content_boards.py` | Boards and backlog |
+| `content_collab.py` | Comments, files and watching; notifications, notification schemes, attachment settings |
+| `content_time.py` | Time tracking, teams, the search engine |
+| `content_shell.py` | Getting around: navigation, Home, My work, a space's tabs, the command palette |
+| `content_planning.py` | Sprints, releases and components, Insights and reports |
+| `content_dashboards.py` | Dashboards and wallboards, dashboard limits |
+| `content_search.py` | The Search tab and saved filters, orphaned content |
+| `content_productivity.py` | Table view and saved views, item templates and recurring items |
 | `content_reference.py` | Permissions, events, REST API, licence tiers |
 
 ## Keeping docs in step with the code
@@ -35,7 +43,7 @@ rule sends every Planner change here:
 3. Run the build.
 
 Screenshots go in `planner/assets/` under the name their `SHOT` gives;
-`SCREENSHOTS.md` lists every slot.
+`SCREENSHOTS.md` lists every slot, ticked once its image is in `planner/assets/`.
 
 There is no docs index for Kee yet (`index.py` in `wiki/_build`): when one
 is added here, run `make planner-docs-index` in the depotex repo in the same

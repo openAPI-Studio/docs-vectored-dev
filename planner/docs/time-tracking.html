@@ -40,7 +40,7 @@
 
       <article class="vc-doc">
       <p class="text-muted mb-4">Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro. Token screens show only while an administrator has turned on <a href="#track-ai-agent-tokens" class="text-cta hover:underline">Track AI agent tokens</a>.</p>
-      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The <a href="work-items.html#the-item-page" class="text-cta hover:underline">item page</a> shows the time logged (and the AI spend while tokens are tracked); the <strong class="text-text">Time</strong> and <strong class="text-text">Spend</strong> tabs with their dialogs come with the full item view in a later update. Until then, worklogs, token logs and estimates are changed through the <a href="rest-api.html#time-tracking" class="text-cta hover:underline">REST API</a>.</p></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Both are on a work item's <strong class="text-text">Time</strong> tab: the time logged while the space tracks time, and the AI spend while it tracks AI tokens. Each space turns time tracking (on by default) and AI token tracking (off until a space turns it on) on or off under <a href="spaces.html#features" class="text-cta hover:underline">Features</a>; while one is off, its fields and logs are left out and logging is refused.</p></div>
       <h2 id="logging-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Logging time</h2>
       <p class="text-muted mb-4">Open a work item's <strong class="text-text">Time</strong> tab and choose <strong class="text-text">Log work</strong>. Type the time as you would say it (<span class="font-mono text-sm break-words">1h 30m</span>, <span class="font-mono text-sm break-words">2d</span>, <span class="font-mono text-sm break-words">45m</span>, or a bare number in the default unit your administrator set), when you started, and an optional note. A worklog is at least a minute and is rounded to whole minutes.</p>
       <figure class="shot mb-6">
@@ -74,18 +74,18 @@
       </figure>
       <h2 id="ai-tokens-and-cost" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. AI tokens and cost</h2>
       <p class="text-muted mb-4">Agents record the tokens a working session spent on an item: one entry per agent and session, with the model and the input, output and cached tokens. Sending the same session again updates its entry with the new running totals, so a retry never counts twice. The cost comes from the AI price table (below); a model without a price shows <strong class="text-text">No price</strong>.</p>
-      <p class="text-muted mb-4">The item's <strong class="text-text">Spend</strong> tab shows tokens and cost against the token estimate, tokens per model, the sums over the items below, and the token logs.</p>
+      <p class="text-muted mb-4">The <strong class="text-text">AI spend</strong> part of the item's Time tab shows tokens and cost against the token estimate, tokens per model, the sums over the items below, and the token logs.</p>
       <figure class="shot mb-6">
-        <img src="../assets/time-spend-tab.png" alt="An item&#x27;s Spend tab: tokens against the token estimate, cost, tokens by model and the token logs" loading="lazy"
+        <img src="../assets/time-spend-tab.png" alt="The AI spend part of an item&#x27;s Time tab: tokens against the token estimate, cost, tokens by model and the token logs" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">time-spend-tab.png</p>
-          <p class="text-xs text-muted max-w-md">An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs</p>
+          <p class="text-xs text-muted max-w-md">The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs</figcaption>
       </figure>
       <h2 id="token-estimates-and-budgets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Token estimates and budgets</h2>
       <p class="text-muted mb-4">Estimate an item's tokens with an amount (<span class="font-mono text-sm break-words">250k</span>, <span class="font-mono text-sm break-words">1.2M</span>) or a size of the token scale (<span class="font-mono text-sm break-words">S</span>, <span class="font-mono text-sm break-words">M</span>, <span class="font-mono text-sm break-words">L</span>…). The original token estimate is the item's budget: going past it doesn't stop anyone, but the item is marked <strong class="text-text">Over budget</strong>, the event <span class="font-mono text-sm break-words">work_item.tokens.over_budget</span> is raised once on the way over, and the assignee is told. When the assignee is an AI agent, the agent's owner is told too, also when the agent logged the tokens itself. An agent's own estimate is kept beside the team's when the item already has one, so you can compare them.</p>

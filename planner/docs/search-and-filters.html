@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search and saved filters — Agile Planner Docs</title>
+  <meta name="description" content="The Search tab with pickers and PQL, saved and shared filters, email subscriptions and bulk changes">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <h1 class="vc-h1">Search and saved filters</h1>
+      <p class="vc-lede">The Search tab with pickers and PQL, saved and shared filters, email subscriptions and bulk changes</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The <strong class="text-text">Search</strong> tab finds work items across every space you can see. Open it from <strong class="text-text">My work</strong>, or choose <strong class="text-text">Search all work items</strong> under the search box in the top bar. Results only ever show items you may see, in spaces where you hold <strong class="text-text">Search</strong> (<span class="font-mono text-sm break-words">search:use</span>): a filter someone shares with you shows you your own results, not theirs.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/search-tab.png" alt="The Search tab in Query mode with results, the column picker and Save search" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">search-tab.png</p>
+          <p class="text-xs text-muted max-w-md">The Search tab in Query mode with results, the column picker and Save search</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Search tab in Query mode with results, the column picker and Save search</figcaption>
+      </figure>
+      <h2 id="search-with-pickers-or-a-query" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Search with pickers or a query</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Pickers</strong> builds a query from a space key, a work type, a status, the assignee (anyone, me, unassigned) and words the items contain; the query it builds is shown underneath. <strong class="text-text">Query</strong> takes a query in the Planner query language (PQL). Suggestions appear as you type: fields, operators, values and functions you can use. Use the arrow keys and Tab to take one. Enter runs the query; Shift+Enter adds a line.</p>
+      <p class="text-muted mb-4">A query that can't run is not run: each problem is shown with its column and, where there is one, a suggestion.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/search-query-problem.png" alt="A query with an unknown field, the problem shown under the editor" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">search-query-problem.png</p>
+          <p class="text-xs text-muted max-w-md">A query with an unknown field, the problem shown under the editor</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A query with an unknown field, the problem shown under the editor</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Fields of a feature a space has switched off (time tracking, AI token tracking, security levels) aren't offered while they are off in every space you see, and a query naming one finds nothing in the spaces where it is off. See <a href="spaces.html#features" class="text-cta hover:underline">Features</a>.</p>
+      <h2 id="columns-and-export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Columns and export</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Columns</strong> picks which fields the results show; your choice is kept with a saved filter. <strong class="text-text">Export CSV</strong> downloads up to 10,000 results with the shown columns, from the spaces where you hold <strong class="text-text">Export search results</strong> (<span class="font-mono text-sm break-words">search:export</span>). Cells that would start a spreadsheet formula are quoted.</p>
+      <h2 id="save-a-search" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Save a search</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Save it</span> &mdash; Run a search, then choose <strong class="text-text">Save search</strong>.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Give it a name (up to 120 characters) and, if you like, a description.</li><li class="pl-2"><span class="text-text font-medium">Choose who can open it</span> &mdash; <strong class="text-text">Only me</strong>, or <strong class="text-text">Shared</strong> with the members of the space you picked in the pickers. Sharing with a space needs <strong class="text-text">Share filters</strong> (<span class="font-mono text-sm break-words">filters:share</span>) there.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Save</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/search-save-dialog.png" alt="The Save search dialog with sharing" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">search-save-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The Save search dialog with sharing</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Save search dialog with sharing</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Through the <a href="rest-api.html#search-tab-and-saved-filters" class="text-cta hover:underline">REST API</a> a filter can also be shared with groups and people of your organization, up to 50 shares.</p>
+      <p class="text-muted mb-4">Saving changes to a filter that boards, gadgets or subscriptions use first says how many of each it affects and how many items it matches now and will match; choose <strong class="text-text">Save anyway</strong> to go on. Each save is a version: beside the results, the filter's owner sees <strong class="text-text">Earlier versions</strong> and can restore one. The last 100 versions are kept.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Add to favourites</strong> lists a filter under <strong class="text-text">Saved searches</strong> on <a href="getting-around.html#my-work" class="text-cta hover:underline">My work</a>.</p>
+      <h2 id="where-a-filter-is-used" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Where a filter is used</h2>
+      <p class="text-muted mb-4">Beside a saved filter's results, <strong class="text-text">Used by</strong> lists the boards and dashboard gadgets that use it. Places you can't open are counted, not named. A filter still in use can't be deleted: replace it in those places first.</p>
+      <p class="text-muted mb-4">Once a day Agile Planner checks saved filters. A filter whose query names something that no longer exists (a deleted field, value or function) shows <strong class="text-text">Filter needs attention</strong>, and its owner and the owners of the places that use it get an alert. Boards and gadgets that use it show nothing until it is fixed. It clears once the query works again.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/search-filter-details.png" alt="Used by, Filter needs attention and the earlier versions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">search-filter-details.png</p>
+          <p class="text-xs text-muted max-w-md">Used by, Filter needs attention and the earlier versions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Used by, Filter needs attention and the earlier versions</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A deleted filter stays in the trash for 30 days, and its owner can restore it. Deleting, restoring, replacing a filter everywhere it is used, and giving a filter to another owner (<strong class="text-text">Manage Planner configuration</strong>) are done through the <a href="rest-api.html#search-tab-and-saved-filters" class="text-cta hover:underline">REST API</a> for now.</p>
+      <h2 id="email-subscriptions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Email subscriptions</h2>
+      <p class="text-muted mb-4">Needs a Pro or Enterprise licence; the button is left out otherwise. On a saved filter you can open, choose <strong class="text-text">Subscribe</strong>, then <strong class="text-text">Every day</strong>, <strong class="text-text">Monday to Friday</strong> or <strong class="text-text">Once a week</strong> (with the day), the time, and whether to skip the email when nothing matches. Times are UTC. The email lists the first 50 results as you see them when it is sent, in your language. When you can no longer open the filter, your subscription ends; <strong class="text-text">End subscription</strong> ends it yourself.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/search-subscribe.png" alt="The Subscribe dialog" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">search-subscribe.png</p>
+          <p class="text-xs text-muted max-w-md">The Subscribe dialog</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Subscribe dialog</figcaption>
+      </figure>
+      <h2 id="change-many-items-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Change many items at once</h2>
+      <p class="text-muted mb-4">Needs a Pro or Enterprise licence; row selection is left out otherwise. Select results (up to 1,000), then choose <strong class="text-text">Change fields</strong> (the priority), <strong class="text-text">Transition</strong> (to a status, given by its ID), <strong class="text-text">Move</strong> (to another space, by its key) or <strong class="text-text">Delete</strong> (to the space's trash). You need <strong class="text-text">Change many items at once</strong> (<span class="font-mono text-sm break-words">items:bulk_change</span>) in every space of the selected items.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The change runs in the background as you: each item is changed only if you may change it by hand, and a change started with an API token does only what the token's scopes allow. Items that can't be changed are listed with the reason.</li><li><strong class="text-text">Stop</strong> cancels a running change: what already changed stays, and nothing more changes.</li><li>A change stops by itself when the token that started it is revoked or expires, when your account is deactivated, or when the licence no longer includes bulk changes.</li><li>You can run two bulk changes at a time.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/search-bulk-change.png" alt="A bulk change running, with its progress and failures" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">search-bulk-change.png</p>
+          <p class="text-xs text-muted max-w-md">A bulk change running, with its progress and failures</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A bulk change running, with its progress and failures</figcaption>
+      </figure>
+      <h2 id="undo-a-bulk-change" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Undo a bulk change</h2>
+      <p class="text-muted mb-4">When a field change or a transition has finished, the message that says so offers <strong class="text-text">Undo</strong>. The undo runs in the background and changes each item back as you. Items someone changed since, and changes your permissions no longer allow, are skipped and listed. Moves and deletes are not undone, nor are descriptions, parents, links and resolutions. Undoing needs <strong class="text-text">Change many items at once</strong> in each space the change touched. A bulk change can be undone for 24 hours; after the message is gone, through the <a href="rest-api.html#table-view-templates-recurring-items-and-undo" class="text-cta hover:underline">REST API</a>.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <p class="text-muted mb-4">Saved filters raise <span class="font-mono text-sm break-words">planner.filter.created</span>, <span class="font-mono text-sm break-words">.updated</span>, <span class="font-mono text-sm break-words">.deleted</span>, <span class="font-mono text-sm break-words">.replaced</span> and <span class="font-mono text-sm break-words">.restored</span>; subscriptions raise <span class="font-mono text-sm break-words">planner.filter_subscription.changed</span>, and bulk changes <span class="font-mono text-sm break-words">planner.bulk_change.started</span>. Policies can refuse a filter's create, update, delete and replace, a subscription and a bulk change before they happen. Items a bulk change writes raise their own item events. See <a href="events.html#search-tab-and-saved-filters" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

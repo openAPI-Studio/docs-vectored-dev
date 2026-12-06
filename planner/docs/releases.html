@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Releases and components — Agile Planner Docs</title>
+  <meta name="description" content="Releases with fix and affected versions, the release page with known issues, and components with default assignees">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+      <h1 class="vc-h1">Releases and components</h1>
+      <p class="vc-lede">Releases with fix and affected versions, the release page with known issues, and components with default assignees</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A release (a version) is what a space ships. Items name it in <strong class="text-text">Fix versions</strong> (fixed in it) or <strong class="text-text">Affected versions</strong> (a known problem in it). Open a space's releases with <strong class="text-text">Releases</strong> above the board on its Sprint or Flow tab: they are listed in order, each with its status and release date, and an unreleased version past its date is marked <strong class="text-text">Overdue</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/releases-list.png" alt="A space&#x27;s releases and its components" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">releases-list.png</p>
+          <p class="text-xs text-muted max-w-md">A space's releases and its components</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A space's releases and its components</figcaption>
+      </figure>
+      <h2 id="creating-and-releasing" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Creating and releasing</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space's releases</span> &mdash; Choose <strong class="text-text">Releases</strong> above the board.</li><li class="pl-2"><span class="text-text font-medium">Create one</span> &mdash; Enter a name and, if you like, a release date, and choose <strong class="text-text">Create release</strong>.</li><li class="pl-2"><span class="text-text font-medium">Release it</span> &mdash; When it ships, choose <strong class="text-text">Release</strong>, and pick what happens to its open items: their fix version moves to another unreleased version, is removed, or stays as it is.</li></ol>
+      <p class="text-muted mb-4">You need <strong class="text-text">Create releases</strong> to create one and <strong class="text-text">Manage releases</strong> for everything else. A released version can be unreleased, and any version archived and restored (<strong class="text-text">Show archived</strong> lists archived ones). Items move in the background; the release shows <strong class="text-text">Updating items</strong> meanwhile.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/releases-release-dialog.png" alt="Releasing a version with open items" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">releases-release-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">Releasing a version with open items</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Releasing a version with open items</figcaption>
+      </figure>
+      <h2 id="the-release-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The release page</h2>
+      <p class="text-muted mb-4">Choose a release to open its page. It shows the progress (done, in progress, to do), the items fixed in it and its known issues: open items that list it in Affected versions. Every list shows only items you may see.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The Affected versions field isn't on the default field layout. Add it to a space's <a href="fields.html#field-layouts-and-layout-schemes" class="text-cta hover:underline">field layout</a> before items can carry it; until then a release has no known issues.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/releases-page.png" alt="A release&#x27;s page with its progress and known issues" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">releases-page.png</p>
+          <p class="text-xs text-muted max-w-md">A release's page with its progress and known issues</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A release's page with its progress and known issues</figcaption>
+      </figure>
+      <h2 id="deleting-and-merging" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Deleting and merging</h2>
+      <p class="text-muted mb-4">Deleting a version removes it from items, or replaces it with another version you pick. Merging versions (through the <a href="rest-api.html#sprints-releases-and-components" class="text-cta hover:underline">REST API</a> for now) moves their items to the one you keep and then removes the others. Both happen in the background: the versions disappear from lists at once, and are removed for good once no item holds them. <a href="configuration-health.html#integrity-checks" class="text-cta hover:underline">Configuration health</a> lists any version an item still holds, for example when a rule refused the change, and its repair tries again. An archived version can't be merged: restore it first. While items are still moving to a version, it can't be archived, merged away or deleted.</p>
+      <h2 id="components" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Components</h2>
+      <p class="text-muted mb-4">Components are the parts of a space (a service, an app, a team's area), listed beside its releases. Each has an optional lead and a default assignee: nobody, the component lead, or the space lead. A new item with a component and no assignee gets the default assignee. Managing components needs <strong class="text-text">Manage components</strong>; deleting one removes it from items, or replaces it with another.</p>
+      <h2 id="finding-items-by-version" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Finding items by version</h2>
+      <p class="text-muted mb-4">In the query language, <span class="font-mono text-sm break-words">fix_versions in releasedVersions(ABC)</span>, <span class="font-mono text-sm break-words">unreleasedVersions(ABC)</span>, <span class="font-mono text-sm break-words">earliestUnreleasedVersion(ABC)</span> and <span class="font-mono text-sm break-words">latestReleasedVersion(ABC)</span> find items by their versions.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Events</h2>
+      <p class="text-muted mb-4">Releases raise <span class="font-mono text-sm break-words">release.create</span>, <span class="font-mono text-sm break-words">release.update</span>, <span class="font-mono text-sm break-words">release.delete</span>, <span class="font-mono text-sm break-words">release.status</span> (released, unreleased, archived or restored) and <span class="font-mono text-sm break-words">release.merge</span>; components raise <span class="font-mono text-sm break-words">component.create</span>, <span class="font-mono text-sm break-words">component.update</span> and <span class="font-mono text-sm break-words">component.delete</span>. Policies can refuse each of them before it happens. See <a href="events.html#sprints-releases-and-components" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

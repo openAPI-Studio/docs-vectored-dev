@@ -1,0 +1,82 @@
+"""The Search tab, saved filters, subscriptions and bulk changes; orphaned content cleanup."""
+from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT
+
+SEARCH_TAB = [
+    ("search-and-filters", dict(
+        label="Search & saved filters", title="Search and saved filters", icon="search",
+        desc="The Search tab with pickers and PQL, saved and shared filters, email subscriptions and bulk changes",
+        keywords=["search", "pql", "query", "saved filter", "favourite", "share filter", "export", "csv",
+                  "subscription", "email", "bulk change", "bulk edit", "undo", "used by", "needs attention"],
+        blocks=[
+            P("The **Search** tab finds work items across every space you can see. Open it from **My work**, or choose **Search all work items** under the search box in the top bar. Results only ever show items you may see, in spaces where you hold **Search** (`search:use`): a filter someone shares with you shows you your own results, not theirs."),
+            SHOT("search-tab.png", "The Search tab in Query mode with results, the column picker and Save search"),
+            H("Search with pickers or a query"),
+            P("**Pickers** builds a query from a space key, a work type, a status, the assignee (anyone, me, unassigned) and words the items contain; the query it builds is shown underneath. **Query** takes a query in the Planner query language (PQL). Suggestions appear as you type: fields, operators, values and functions you can use. Use the arrow keys and Tab to take one. Enter runs the query; Shift+Enter adds a line."),
+            P("A query that can't run is not run: each problem is shown with its column and, where there is one, a suggestion."),
+            SHOT("search-query-problem.png", "A query with an unknown field, the problem shown under the editor"),
+            P("Fields of a feature a space has switched off (time tracking, AI token tracking, security levels) aren't offered while they are off in every space you see, and a query naming one finds nothing in the spaces where it is off. See [Features](spaces.html#features)."),
+            H("Columns and export"),
+            P("**Columns** picks which fields the results show; your choice is kept with a saved filter. **Export CSV** downloads up to 10,000 results with the shown columns, from the spaces where you hold **Export search results** (`search:export`). Cells that would start a spreadsheet formula are quoted."),
+            H("Save a search"),
+            STEPS([
+                "Save it|Run a search, then choose **Save search**.",
+                "Name it|Give it a name (up to 120 characters) and, if you like, a description.",
+                "Choose who can open it|**Only me**, or **Shared** with the members of the space you picked in the pickers. Sharing with a space needs **Share filters** (`filters:share`) there.",
+                "Save|Choose **Save**.",
+            ]),
+            SHOT("search-save-dialog.png", "The Save search dialog with sharing"),
+            P("Through the [REST API](rest-api.html#search-tab-and-saved-filters) a filter can also be shared with groups and people of your organization, up to 50 shares."),
+            P("Saving changes to a filter that boards, gadgets or subscriptions use first says how many of each it affects and how many items it matches now and will match; choose **Save anyway** to go on. Each save is a version: beside the results, the filter's owner sees **Earlier versions** and can restore one. The last 100 versions are kept."),
+            P("**Add to favourites** lists a filter under **Saved searches** on [My work](getting-around.html#my-work)."),
+            H("Where a filter is used"),
+            P("Beside a saved filter's results, **Used by** lists the boards and dashboard gadgets that use it. Places you can't open are counted, not named. A filter still in use can't be deleted: replace it in those places first."),
+            P("Once a day Agile Planner checks saved filters. A filter whose query names something that no longer exists (a deleted field, value or function) shows **Filter needs attention**, and its owner and the owners of the places that use it get an alert. Boards and gadgets that use it show nothing until it is fixed. It clears once the query works again."),
+            SHOT("search-filter-details.png", "Used by, Filter needs attention and the earlier versions"),
+            P("A deleted filter stays in the trash for 30 days, and its owner can restore it. Deleting, restoring, replacing a filter everywhere it is used, and giving a filter to another owner (**Manage Planner configuration**) are done through the [REST API](rest-api.html#search-tab-and-saved-filters) for now."),
+            H("Email subscriptions"),
+            P("Needs a Pro or Enterprise licence; the button is left out otherwise. On a saved filter you can open, choose **Subscribe**, then **Every day**, **Monday to Friday** or **Once a week** (with the day), the time, and whether to skip the email when nothing matches. Times are UTC. The email lists the first 50 results as you see them when it is sent, in your language. When you can no longer open the filter, your subscription ends; **End subscription** ends it yourself."),
+            SHOT("search-subscribe.png", "The Subscribe dialog"),
+            H("Change many items at once"),
+            P("Needs a Pro or Enterprise licence; row selection is left out otherwise. Select results (up to 1,000), then choose **Change fields** (the priority), **Transition** (to a status, given by its ID), **Move** (to another space, by its key) or **Delete** (to the space's trash). You need **Change many items at once** (`items:bulk_change`) in every space of the selected items."),
+            UL([
+                "The change runs in the background as you: each item is changed only if you may change it by hand, and a change started with an API token does only what the token's scopes allow. Items that can't be changed are listed with the reason.",
+                "**Stop** cancels a running change: what already changed stays, and nothing more changes.",
+                "A change stops by itself when the token that started it is revoked or expires, when your account is deactivated, or when the licence no longer includes bulk changes.",
+                "You can run two bulk changes at a time.",
+            ]),
+            SHOT("search-bulk-change.png", "A bulk change running, with its progress and failures"),
+            H("Undo a bulk change"),
+            P("When a field change or a transition has finished, the message that says so offers **Undo**. The undo runs in the background and changes each item back as you. Items someone changed since, and changes your permissions no longer allow, are skipped and listed. Moves and deletes are not undone, nor are descriptions, parents, links and resolutions. Undoing needs **Change many items at once** in each space the change touched. A bulk change can be undone for 24 hours; after the message is gone, through the [REST API](rest-api.html#table-view-templates-recurring-items-and-undo)."),
+            H("Events"),
+            P("Saved filters raise `planner.filter.created`, `.updated`, `.deleted`, `.replaced` and `.restored`; subscriptions raise `planner.filter_subscription.changed`, and bulk changes `planner.bulk_change.started`. Policies can refuse a filter's create, update, delete and replace, a subscription and a bulk change before they happen. Items a bulk change writes raise their own item events. See [Events](events.html#search-tab-and-saved-filters)."),
+        ])),
+]
+
+CLEANUP = [
+    ("orphaned-content", dict(
+        label="Orphaned content", title="Orphaned content", icon="life-buoy",
+        desc="What happens to saved filters, dashboards and boards whose owner left, with a dry run first",
+        keywords=["orphaned content", "cleanup", "owner left", "deactivated", "successor", "steward", "dry run",
+                  "trash", "grace period"],
+        blocks=[
+            P("**Settings → Planner → Orphaned content** decides what happens to saved filters, dashboards and boards whose owner was deactivated, or whose AI agent account was deleted. It needs **Manage Planner configuration** (`planner_config:manage`); AI agent accounts never get this page."),
+            SHOT("settings-orphaned-content.png", "The rules per kind, the content steward, and the dry run"),
+            P("Nothing happens until an administrator has looked at the **dry run** (every record cleanup holds, the next step for each and from when) and chosen **Start cleanup**. Saving rules that move or remove more than before (turning a kind on, shorter periods, trash or give away instead of only report) stops cleanup until the dry run has been looked at and started again."),
+            H("Rules"),
+            P("Each kind (saved filters, dashboards, boards) has its own rule:"),
+            TABLE(["Setting", "What it does", "Default"], [
+                ["On", "Clean up this kind at all", "On"],
+                ["Grace period", "Days after the owner left before anything happens (7 to 365). The people shared content is shared with get a notice 7 days before", "30 days"],
+                ["Days in the trash", "How long trashed content can be restored before it is deleted for good (1 to 365)", "30 days"],
+                ["Viewed within", "Content opened within this many days counts as in use (1 to 365)", "90 days"],
+                ["When unused", "**Move to trash**, **Give to a successor**, or **Only report**", "Move to trash"],
+            ]),
+            H("Who receives content"),
+            P("Content in use is never trashed: it goes to a successor. The first active person of the organization found receives it: the person's named successor, then a space lead, a team lead, the **content steward** user, and last a member of the steward group. Service accounts and AI agent accounts never receive content. The steward and the steward group are set by user ID and group ID for now. A space's default board is always in use."),
+            P("If the owner comes back before a step is taken, nothing changes, and trashed content returns to them. Content an administrator gives to someone else or restores from the trash by hand leaves cleanup."),
+            H("Report"),
+            P("The report lists every record with its stage and next step (**Open only** hides the finished ones). **Restore** brings back trashed content; **Leave alone** keeps a record out of cleanup. **Download CSV** exports the report."),
+            SHOT("settings-orphaned-content-report.png", "The orphaned content report"),
+            P("Cleanup runs once a day, at 03:30 by default (`planner-cleanup` in **Settings → Advanced → Scheduled jobs**). Each step raises an event: `planner.cleanup.reassigned`, `.trashed`, `.restored` or `.purged`; saving the rules raises `planner.cleanup.rules_changed`. See [Events](events.html#search-tab-and-saved-filters)."),
+        ])),
+]

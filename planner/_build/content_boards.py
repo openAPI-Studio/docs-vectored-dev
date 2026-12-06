@@ -8,8 +8,13 @@ BOARDS = [
         keywords=["board", "scrum", "kanban", "column", "wip limit", "swimlane", "quick filter", "class of service",
                   "backlog", "planning poker", "estimate", "drag and drop", "keyboard", "live", "wip_busy"],
         blocks=[
-            P("A board shows a space's work as columns: **To Do**, **In Progress** and **Done** to start with, each column showing one or more statuses. Scrum boards plan in sprints and always have a backlog; Kanban boards show a continuous flow, with an optional backlog. Open **Boards** in the sidebar to see the boards you can open: your own, boards shared with you, and boards over spaces you manage."),
+            P("A board shows a space's work as columns: **To Do**, **In Progress** and **Done** to start with, each column showing one or more statuses. Scrum boards plan in sprints and always have a backlog; Kanban boards show a continuous flow, with an optional backlog. A space's Plan, Sprint and Flow tabs show its boards ([Getting around](getting-around.html#inside-a-space)). **Boards**, on **My work**, lists every board you can open: your own, boards shared with you, and boards over spaces you manage."),
             SHOT("boards-list.png", "The boards list with a Scrum and a Kanban board"),
+            H("A space's default board"),
+            P("Each space has a default board: the one its Sprint tab (Scrum and SAFe spaces) or Flow tab (Kanban, Scrumban and Blank spaces) shows. Agile Planner makes it from the space's [template](spaces.html#choosing-a-template), named after the space (\"WEB board\"; \"Board WEB\" in German) and shared with the space, so a team can start at once: create items in the space, then move them across the board."),
+            SHOT("space-default-board.png", "A Scrum space's Sprint tab showing its default board"),
+            P("To show another board, open the space's **Settings** tab, pick a board under **Default board**, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only boards you can open are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
+            SHOT("space-settings-default-board.png", "Space settings, Default board"),
             H("Creating a board"),
             STEPS([
                 "Open Boards|Choose **Create board**.",
@@ -24,7 +29,7 @@ BOARDS = [
             SHOT("boards-board.png", "A Kanban board with WIP limits, a quick filter and swimlanes"),
             P("Drag a card to another column to move it through the workflow: Agile Planner runs the transition into one of the column's statuses, with the workflow's rules. Drop it on another card to place it above that card, or on a column's free space to place it at the end (ranking needs **Rank backlog**). When several transitions lead into the column, Agile Planner asks which one to run. When someone changed the item since your board loaded it, the move is refused and the card is read again."),
             H("Using the keyboard"),
-            P("Every move works without a mouse. Tab to a card and press Enter to open the **Move** dialog: pick the column, the part of a split column and the place. Alt with Left or Right moves the card to the next column; Alt with Up or Down moves it one place in its column."),
+            P("Every move works without a mouse. Tab to a card and press Space to open the **Move** dialog: pick the column, the part of a split column and the place. Enter opens the card's [work item](work-items.html#opening-a-work-item). Alt with Left or Right moves the card to the next column; Alt with Up or Down moves it one place in its column."),
             SHOT("boards-move-dialog.png", "The Move dialog"),
             H("Quick filters and swimlanes"),
             P("Quick filters above the board narrow it with one click, such as **Only my items**. Swimlanes group the cards in rows: by assignee, by parent, by priority, by class of service, or by queries the board's admins write (items matching none go to **Everything else**)."),
@@ -43,7 +48,7 @@ BOARDS = [
             H("Estimation"),
             P("A board estimates in people (story points, original estimate or item count), in tokens (for AI agents' work), or both. Columns and the backlog show the totals. Estimating in tokens is offered only while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is on, and needs the token estimate fields in the spaces' field layouts."),
             H("The backlog"),
-            P("Open **Backlog** from a board. A Scrum board's backlog lists the open items in no sprint, by rank, 200 at a time; sprints arrive in a later update. A Kanban board with a backlog lists its first column's items there instead of on the board, and can remind you to replenish the board every few days. Move items up and down with the arrows (**Rank backlog**), and narrow the list by parent."),
+            P("Open **Backlog** from a board. A Scrum board's backlog lists its running and future sprints, then the open items in no sprint, by rank, 200 at a time; plan the sprints on the space's [Plan tab](sprints.html#planning-a-sprint). A Kanban board with a backlog lists its first column's items there instead of on the board, and can remind you to replenish the board every few days. Move items up and down with the arrows (**Rank backlog**), and narrow the list by parent."),
             SHOT("boards-backlog.png", "A Scrum backlog with a planning poker round"),
             H("Planning poker"),
             STEPS([

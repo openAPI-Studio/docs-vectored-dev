@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights and reports — Agile Planner Docs</title>
+  <meta name="description" content="Burndown, burnup, sprint report, velocity, cumulative flow, control chart, created vs resolved and workload">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></div>
+      <h1 class="vc-h1">Insights and reports</h1>
+      <p class="vc-lede">Burndown, burnup, sprint report, velocity, cumulative flow, control chart, created vs resolved and workload</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The <strong class="text-text">Insights</strong> tab of a space shows reports on one of the space's boards. Each report reads the board's work items and their history, so it is exact after the fact: a sprint closed last month shows what really happened during it. Pick a report in the list. Above the chart, pick the board, the sprint, the unit (<strong class="text-text">Measure in</strong>) and the <strong class="text-text">Period</strong> the report needs, and show it as a <strong class="text-text">Chart</strong> or a <strong class="text-text">Table</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-tab.png" alt="The Insights tab with the burndown of the active sprint" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-tab.png</p>
+          <p class="text-xs text-muted max-w-md">The Insights tab with the burndown of the active sprint</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Insights tab with the burndown of the active sprint</figcaption>
+      </figure>
+      <p class="text-muted mb-4">You need <strong class="text-text">View reports</strong> in the space; the tab is left out for people who don't hold it. Reports count only the work items you can see: items of a security level you're not in, and items in spaces where you can't view reports, are left out. Two people can see different numbers on the same board.</p>
+      <h2 id="which-reports-there-are" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Which reports there are</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Report</th><th>What it shows</th><th>Boards</th><th>Licence</th></tr></thead><tbody><tr><td>Burndown</td><td>What remains in the sprint each day, against an ideal line from the committed total at the start to zero at the planned end</td><td>Scrum</td><td>Standard</td></tr><tr><td>Burnup</td><td>The sprint's total and the part done each day. A rising total means work was added after the start</td><td>Scrum</td><td>Standard</td></tr><tr><td>Sprint report</td><td>What the sprint completed, didn't complete and had removed, with items added after the start marked</td><td>Scrum</td><td>Standard</td></tr><tr><td>Velocity</td><td>Committed at the start and done at the end of each of the last closed sprints, and the average done</td><td>Scrum</td><td>Standard</td></tr><tr><td>Cumulative flow</td><td>Items in each of the board's columns at the end of each day</td><td>Scrum and Kanban</td><td>Standard</td></tr><tr><td>Created vs resolved</td><td>Items created and resolved each day, or running totals</td><td>Scrum and Kanban</td><td>Standard</td></tr><tr><td>Control chart</td><td>How long each finished item took: cycle time (from first in progress) or lead time (from creation), with the median and the 85th percentile</td><td>Scrum and Kanban</td><td>Pro</td></tr><tr><td>Workload</td><td>Open work on the board per assignee, most first</td><td>Scrum and Kanban</td><td>Pro</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Reports your licence doesn't include aren't listed, and Kanban boards don't list the sprint reports.</p>
+      <h2 id="units" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Units</h2>
+      <p class="text-muted mb-4">The sprint reports and workload measure in the board's estimate by default: items, story points or hours (the remaining estimate, else the original estimate). Pick another unit under <strong class="text-text">Measure in</strong>; only the units the board estimates in are offered. <strong class="text-text">Hours</strong> are offered only while every space of the board where you view reports tracks time, and <strong class="text-text">Tokens</strong> only while every such space has <a href="spaces.html#features" class="text-cta hover:underline">AI token tracking</a> on (which needs the installation to <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">track AI agent tokens</a>). Sprint loads and totals leave out the estimates of switched-off features too.</p>
+      <h2 id="burndown-and-burnup" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Burndown and burnup</h2>
+      <p class="text-muted mb-4">Each day is measured at its end (UTC), and today up to now. Days still to come show only the ideal line, which falls evenly over calendar days (weekends included). Under the chart, <strong class="text-text">Changes after the start</strong> lists the items added, removed, re-estimated, done and reopened, with their effect on the total.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-burnup.png" alt="A sprint&#x27;s burnup, with its total rising after two items were added" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-burnup.png</p>
+          <p class="text-xs text-muted max-w-md">A sprint's burnup, with its total rising after two items were added</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A sprint's burnup, with its total rising after two items were added</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">When a sprint is completed, its unfinished items move on a few moments later. Reports read a closed sprint as it was when it was completed, so those items still count as not done in that sprint.</p></div>
+      <h2 id="cumulative-flow" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Cumulative flow</h2>
+      <p class="text-muted mb-4">Each band is one of the board's columns. A widening band means work is piling up there. Under the chart: the average number of items in progress, how many were finished and how many per day. A board with more than five columns shows one band each for To do, In progress and Done.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-cumulative-flow.png" alt="Cumulative flow over 90 days" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-cumulative-flow.png</p>
+          <p class="text-xs text-muted max-w-md">Cumulative flow over 90 days</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Cumulative flow over 90 days</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The first time anyone opens a board's cumulative flow, Agile Planner starts preparing its daily figures in the background. Until they are ready (within half an hour), and always for boards whose query depends on who reads it (such as <span class="font-mono text-sm break-words">assignee = currentUser()</span> or <span class="font-mono text-sm break-words">created &gt; -7d</span>), boards that show a saved filter and boards of more than 20,000 items, the report is computed when you open it, over the board's first 5,000 items, and says so.</p>
+      <h2 id="control-chart" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Control chart</h2>
+      <p class="text-muted mb-4">Pro. Each dot is an item finished in the period, at the day it was done and the days it took. Switch between <strong class="text-text">Cycle time</strong> and <strong class="text-text">Lead time</strong>. The dashed lines are the 85th percentile and the median. Select a dot to open the item. Items that went straight to done without being in progress have no cycle time; the chart says how many.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-control-chart.png" alt="The control chart with the median and 85th percentile lines" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-control-chart.png</p>
+          <p class="text-xs text-muted max-w-md">The control chart with the median and 85th percentile lines</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The control chart with the median and 85th percentile lines</figcaption>
+      </figure>
+      <h2 id="workload" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Workload</h2>
+      <p class="text-muted mb-4">Pro. One row per assignee, with their open items' estimate in the chosen unit, and a row for unassigned work. People are shown as your access to their space allows.</p>
+      <h2 id="periods" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Periods</h2>
+      <p class="text-muted mb-4">Cumulative flow, the control chart and created vs resolved cover the last 14 days, 30 days, 90 days or 6 months, ending today. Days are UTC days.</p>
+      <h2 id="adding-a-report-to-a-dashboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Adding a report to a dashboard</h2>
+      <p class="text-muted mb-4">Burndown, burnup, velocity, cumulative flow and the control chart have <strong class="text-text">Add to dashboard</strong>: pick one of your dashboards or the space's that you may change, and the report's <a href="dashboards.html#gadgets" class="text-cta hover:underline">gadget</a>, set to this board, is placed in its first free spot.</p>
+      <h2 id="reading-a-chart-without-colour" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Reading a chart without colour</h2>
+      <p class="text-muted mb-4">Every chart has a <strong class="text-text">Table</strong> view with the same numbers, and screen readers read the table and a summary of the chart. Lines are told apart by their legend as well as their colour, and the ideal line is dashed. Use the Left and Right arrow keys on a line or flow chart to step through the days.</p>
+      <h2 id="in-the-sprint-strip" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. In the sprint strip</h2>
+      <p class="text-muted mb-4">The <a href="sprints.html#the-sprint-strip" class="text-cta hover:underline">sprint strip</a> above a Scrum board shows a small burndown of the running sprint and says whether the sprint is above or below the ideal line. Open Insights for the full chart.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/sprint-strip-burndown.png" alt="The sprint strip with its small burndown" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">sprint-strip-burndown.png</p>
+          <p class="text-xs text-muted max-w-md">The sprint strip with its small burndown</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The sprint strip with its small burndown</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">People who aren't signed in can't open reports, even in public spaces, because boards need a signed-in reader. Reports raise no events: they only read.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

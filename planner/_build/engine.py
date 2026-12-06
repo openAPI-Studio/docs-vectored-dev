@@ -483,7 +483,8 @@ def write_manifest():
         lines.append(f"## {page}")
         lines.append("")
         for filename, caption in shots:
-            lines.append(f"- [ ] `{filename}`")
+            done = "x" if (ROOT / "assets" / filename).exists() else " "
+            lines.append(f"- [{done}] `{filename}`")
             lines.append(f"      {caption}")
         lines.append("")
     (ROOT / "SCREENSHOTS.md").write_text("\n".join(lines), encoding="utf-8")

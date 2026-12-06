@@ -16,6 +16,7 @@ WORKFLOWS = [
                 ["**In progress**", "Being worked on", "In progress, In review, Blocked"],
                 ["**Done**", "Finished, whatever the outcome", "Done, Won't do, Duplicate"],
             ]),
+            P("Everywhere a work item shows its status (boards, the item, lists, reports), the status is a coloured dot and its name: the status's own colour, else its category's."),
             H("Purposes"),
             P("A purpose tells other features what a status is for. It is optional."),
             TABLE(["Purpose", "Used by"], [
@@ -124,7 +125,7 @@ WORKFLOWS = [
             H("Change the scheme of a space"),
             P("People who hold **space:settings** in a space switch it to another workflow scheme in the space's settings."),
             STEPS([
-                "Open the space's settings|From the spaces list, then the **Schemes** section.",
+                "Open the space's settings|Open the space's **Settings** tab, then the **Schemes** section.",
                 "Pick the workflow scheme|Choose another scheme in **Workflow scheme**, then **Switch scheme**.",
                 "Map removed statuses|If items are in statuses the new workflows don't have, a dialog asks where each status's items go, as when publishing a workflow.",
             ]),

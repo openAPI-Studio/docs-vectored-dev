@@ -9,7 +9,7 @@ TIME = [
                   "token log", "ai cost", "price table", "budget", "over budget", "timesheet", "csv"],
         blocks=[
             P("Agile Planner tracks two kinds of effort on a work item: the time people log, and the AI tokens agents (and people using AI tools) spend. Both add up on the item and on its parents, and both can be compared with an estimate. Time tracking and token logs are available on every licence; timesheets need Pro. Token screens show only while an administrator has turned on [Track AI agent tokens](#track-ai-agent-tokens)."),
-            NOTE("The [item page](work-items.html#the-item-page) shows the time logged (and the AI spend while tokens are tracked); the **Time** and **Spend** tabs with their dialogs come with the full item view in a later update. Until then, worklogs, token logs and estimates are changed through the [REST API](rest-api.html#time-tracking)."),
+            NOTE("Both are on a work item's **Time** tab: the time logged while the space tracks time, and the AI spend while it tracks AI tokens. Each space turns time tracking (on by default) and AI token tracking (off until a space turns it on) on or off under [Features](spaces.html#features); while one is off, its fields and logs are left out and logging is refused."),
             H("Logging time"),
             P("Open a work item's **Time** tab and choose **Log work**. Type the time as you would say it (`1h 30m`, `2d`, `45m`, or a bare number in the default unit your administrator set), when you started, and an optional note. A worklog is at least a minute and is rounded to whole minutes."),
             SHOT("time-log-work.png", "The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice"),
@@ -25,8 +25,8 @@ TIME = [
             SHOT("time-tab.png", "A story's Time tab: time spent against the estimate, the sums below it and the worklog list"),
             H("AI tokens and cost"),
             P("Agents record the tokens a working session spent on an item: one entry per agent and session, with the model and the input, output and cached tokens. Sending the same session again updates its entry with the new running totals, so a retry never counts twice. The cost comes from the AI price table (below); a model without a price shows **No price**."),
-            P("The item's **Spend** tab shows tokens and cost against the token estimate, tokens per model, the sums over the items below, and the token logs."),
-            SHOT("time-spend-tab.png", "An item's Spend tab: tokens against the token estimate, cost, tokens by model and the token logs"),
+            P("The **AI spend** part of the item's Time tab shows tokens and cost against the token estimate, tokens per model, the sums over the items below, and the token logs."),
+            SHOT("time-spend-tab.png", "The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs"),
             H("Token estimates and budgets"),
             P("Estimate an item's tokens with an amount (`250k`, `1.2M`) or a size of the token scale (`S`, `M`, `L`…). The original token estimate is the item's budget: going past it doesn't stop anyone, but the item is marked **Over budget**, the event `work_item.tokens.over_budget` is raised once on the way over, and the assignee is told. When the assignee is an AI agent, the agent's owner is told too, also when the agent logged the tokens itself. An agent's own estimate is kept beside the team's when the item already has one, so you can compare them."),
             NOTE("An item stays marked over budget when its budget is raised above the tokens spent, so passing the new budget later raises no second event."),
@@ -130,6 +130,7 @@ TIME = [
                   "public readers", "system check", "pql"],
         blocks=[
             P("Agile Planner answers every search, board and filter with one of two engines. Without a search engine set up, Postgres answers on its own: fine for one server and up to about a million work items. With an OpenSearch cluster set up in **Settings → Search engine**, OpenSearch answers, and Postgres checks every result before it is shown, so nobody sees a work item they may not see, even for a moment after its security level changed."),
+            P("To find work items, use the [Search tab](search-and-filters.html); this page is about the engine behind it, boards and dashboards."),
             TABLE(["", "Postgres only", "With OpenSearch"], [
                 ["Servers", "One", "One or a cluster (a cluster requires OpenSearch)"],
                 ["Work items", "Up to about a million (the system check recommends a search engine beyond)", "Millions"],
@@ -155,6 +156,8 @@ TIME = [
             P("Who can: people with **space:settings** in the space. AI agent accounts can't. Policies can refuse a rebuild (`search_index.reindex`), for example on large spaces during office hours."),
             H("Not searchable yet"),
             P("Time spent, tokens spent and AI cost can't be searched yet; a query that names them is refused with `field_not_searchable`."),
+            H("Switched-off features"),
+            P("A query that names a field of a feature a space has switched off (time tracking, AI token tracking, security levels; see [Features](spaces.html#features)) finds nothing in the spaces where it is off, and the same goes for saved filters, boards and gadgets that use such a query."),
             H("System check"),
             TABLE(["Check", "Level", "Means"], [
                 ["Planner search: degraded", "Warning", "OpenSearch is set up but unreachable; searches answer from Postgres without counts or charts"],

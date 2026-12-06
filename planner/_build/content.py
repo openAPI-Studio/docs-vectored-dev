@@ -14,14 +14,34 @@ from content_reference import REFERENCE
 from content_boards import BOARDS
 from content_collab import COLLAB
 from content_time import TIME
+from content_shell import SHELL
+from content_planning import PLANNING
+from content_dashboards import DASHBOARDS
+from content_search import SEARCH_TAB, CLEANUP
+from content_productivity import PRODUCTIVITY
 
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-06", "Navigation", "A new navigation: Agile Planner opens on **Home**, with **My work**, **Dashboards** and a **Spaces** list in the left navigation, Agile Planner's administration grouped under **Settings → Planner**, and a command palette (Ctrl K) on every page. See [Getting around](getting-around.html)."),
+    ("2026-12-06", "Spaces", "Spaces open with tabs for the way they work (Plan, Sprint, Flow, Insights, Dashboards, Settings); tabs a space doesn't use are left out. See [Getting around](getting-around.html#inside-a-space)."),
+    ("2026-12-06", "Spaces", "Each space chooses its features under **Settings → Features**: time tracking and security levels are on, AI token tracking, voting and internal notes are off until a space turns them on; a feature that is off is left out of the space's screens, search, export and queries, and its values are kept. See [Spaces](spaces.html#features)."),
+    ("2026-12-06", "Spaces", "New spaces start from their template with a default board and its sprint settings, and the tab that shows it; space admins pick another default board in the space's settings. See [Spaces](spaces.html#choosing-a-template)."),
+    ("2026-12-06", "Work items", "Work items open in a panel over the board or list you are on, at their own address, with fields changed in place, workflow steps, comments, history and time; **New item** creates one from a space, from a template if you like. See [Work items](work-items.html#opening-a-work-item)."),
+    ("2026-12-06", "Sprints", "Plan sprints on the Plan tab with capacity and load per person, move items by drag and drop or keyboard, start and complete sprints, and follow the running one in the sprint strip. See [Sprints](sprints.html)."),
+    ("2026-12-06", "Releases", "Releases with fix and affected versions, a release page with progress and known issues, and components with default assignees. See [Releases and components](releases.html)."),
+    ("2026-12-06", "Insights", "A space's **Insights** tab: burndown, burnup, sprint report, velocity, cumulative flow and created vs resolved; Pro adds the control chart and workload. See [Insights and reports](insights.html)."),
+    ("2026-12-06", "Dashboards", "Dashboards of 19 kinds of gadgets on a grid you arrange by dragging or with the keyboard, shared with spaces, groups, people, everyone or a public link, and wallboards that rotate dashboards on a screen. See [Dashboards and wallboards](dashboards.html)."),
+    ("2026-12-06", "Dashboards", "Administrators set the gadget limits, refresh floors and data requests per person in **Settings → Planner → Dashboards**. See [Dashboard limits](dashboard-limits.html)."),
+    ("2026-12-06", "Search", "A **Search** tab with pickers and PQL, saved filters shared with a space's members, versions, favourites and CSV export; Pro adds email subscriptions and bulk changes with Undo. See [Search and saved filters](search-and-filters.html)."),
+    ("2026-12-06", "Administration", "**Settings → Planner → Orphaned content** decides what happens to saved filters, dashboards and boards whose owner left, after a dry run. See [Orphaned content](orphaned-content.html)."),
+    ("2026-12-06", "Work items", "The Plan, Sprint and Flow tabs show their items as a table too, with editing in place and Undo, grouping, saved views and CSV export. See [Table view](table-view.html)."),
+    ("2026-12-06", "Work items", "Item templates create an item with its children, and recurring series make items on a schedule (set up through the REST API for now). See [Item templates and recurring items](item-templates.html)."),
+    ("2026-12-06", "Workflows", "Statuses show as a coloured dot and their name, and work types as outline icons; a work type's colour is no longer drawn."),
     ("2026-12-06", "Fields", "New installations start plain: the Default field layout has no AI token fields, and Security level is not on the create form (nor shown at all while a space's security scheme has no levels). An edited Default layout is kept. See [Fields](fields.html#the-default-layout)."),
     ("2026-12-06", "Time tracking", "A **Track AI agent tokens** switch in **Settings → Planner → Time tracking**, off by default: the token scale, AI prices, token fields and permissions, AI spend and token estimation on boards show only while it is on. See [Time tracking](time-tracking.html#track-ai-agent-tokens)."),
     ("2026-12-06", "Work items", "Each work item has its own page at `/items/{KEY}`, which alerts and emails link to. See [Work items](work-items.html#the-item-page)."),
-    ("2026-12-06", "Navigation", "Agile Planner opens on **Spaces**; the server status page moved to **Settings → System status**."),
+    ("2026-12-06", "Navigation", "The server status page moved to **Settings → System status**."),
     ("2026-12-06", "Notifications", "The Default notification scheme tells only watchers about plain field changes (an edited Default scheme is kept), and the Chat column shows only once a chat app is set up. See [Notification schemes](notification-schemes.html)."),
     ("2026-12-06", "Configuration", "Create space, Add field and the permission grid leave out templates, field types and permissions your licence or installation doesn't offer, instead of showing them locked."),
     ("2026-12-06", "Boards", "Flow settings (column policies and checklists, split columns, the limit per person, classes of service) are on Kanban boards only. See [Boards and backlog](boards.html#column-policies-and-checklists)."),
@@ -55,7 +75,9 @@ INTRO = [
         ["**Spaces**", "[Spaces](docs/spaces.html) with a key, members in space roles, private, internal or public visibility, and [permission schemes](docs/permission-schemes.html) you edit as a grid."],
         ["**Work items**", "[Work items](docs/work-items.html) with keys such as PAY-42: simultaneous edits merged field by field, transitions, links, one rank order, roll-ups on parents, moves between spaces, a 30-day trash and a full history."],
         ["**Everything is configuration**", "[Custom fields](docs/fields.html) with contexts and layouts, [work types and the hierarchy](docs/work-types.html), [statuses](docs/statuses.html), [workflows](docs/workflows.html) with rules and versions, and [workflow schemes](docs/workflow-schemes.html), all with names in several languages."],
-        ["**Boards**", "[Scrum and Kanban boards](docs/boards.html) with WIP limits, swimlanes, live updates and a keyboard path for every move; backlogs and planning poker."],
+        ["**Boards and sprints**", "[Scrum and Kanban boards](docs/boards.html) with WIP limits, swimlanes, live updates and a keyboard path for every move; backlogs, planning poker, [sprints](docs/sprints.html) with capacity per person, and [releases and components](docs/releases.html)."],
+        ["**Insights and dashboards**", "[Reports](docs/insights.html) from burndown to cumulative flow, exact after the fact, and [dashboards](docs/dashboards.html) of gadgets, shared or on a wallboard."],
+        ["**Find and change work**", "A [Search tab](docs/search-and-filters.html) with saved, shared filters and bulk changes, a [table view](docs/table-view.html) with editing in place and Undo, and [item templates](docs/item-templates.html)."],
         ["**Working together**", "[Comments, files and watching](docs/collaboration.html), [notifications](docs/notifications.html) by scheme, [teams](docs/teams.html), and [time and AI token tracking](docs/time-tracking.html) with timesheets."],
         ["**Sensitive work stays private**", "[Security levels](docs/security-levels.html) hide items from everyone outside the level, in lists, search, reports and links."],
         ["**Kept healthy**", "[Configuration health](docs/configuration-health.html) against Agile Planner's limits, and weekly integrity checks with a repair button."],
@@ -76,20 +98,24 @@ GETTING_STARTED = [
         keywords=["getting started", "first steps", "setup", "permissions", "first space"],
         blocks=[
             P("Agile Planner is installed and licensed like the other products on the platform, and shares their users, groups, single sign-on and settings. Interface text is in English and German; each person picks a language in their profile."),
-            NOTE("This is an early release: the administration screens, spaces, boards, teams and timesheets are here; a work item's own view (its fields, comments, files and time) is used through the [REST API](rest-api.html#work-items) until the item view arrives."),
+            NOTE("This is an early release: spaces, work items, boards, sprints, releases, reports, dashboards, search, teams and timesheets are here. Some settings are made through the [REST API](rest-api.html) until their screens arrive; their pages say which."),
             H("First steps"),
             STEPS([
                 "Give people the Planner permissions|In **Settings → Users → Roles**, give the roles that need them **Create Planner spaces**, **Manage Planner configuration** and **Manage Planner roles**. Super admins hold all three. See [Permissions](permissions.html#global-permissions).",
                 "Look at the space roles and the default permission scheme|**Settings → Space roles** and **Settings → Permission schemes**. See [Space roles and permission schemes](permission-schemes.html).",
                 "Shape the configuration|Add the [fields](fields.html) your teams need, [work types](work-types.html), [statuses](statuses.html) and [workflows](workflows.html). The built-in ones work out of the box.",
-                "Create a space|**Spaces → Create space**. See [Spaces](spaces.html#create-a-space).",
+                "Create a space|On **Home**, choose **Create space** and pick a template. The space opens with its default board. See [Spaces](spaces.html#create-a-space).",
                 "Add members|In the space's settings, add people, service accounts and groups with a space role.",
                 "Pick its schemes|In the space's settings, under **Schemes**, choose the work type, workflow, field layout, security and permission schemes it uses. See [Spaces](spaces.html#schemes).",
+                "Turn on what it needs|Under **Features**, turn on AI token tracking, voting or internal notes if the space uses them; they are off until you do. See [Spaces](spaces.html#features).",
                 "Protect sensitive work|If some items must stay private, set up [security levels](security-levels.html).",
             ]),
             H("Where things are"),
             TABLE(["Screen", "What it is for"], [
-                ["**Spaces**", "Every space you can see (where Agile Planner opens); create spaces and open their settings"],
+                ["**Home**", "Where Agile Planner opens: your spaces, and **Create space**. See [Getting around](getting-around.html)"],
+                ["**My work**", "Your timesheet, the boards, your teams, the Search tab and your favourite saved searches"],
+                ["**Dashboards**", "Your dashboards and wallboards"],
+                ["**Spaces**", "Your spaces in the left navigation; **All spaces** lists every space you can see"],
                 ["**Settings → Space roles**, **Permission schemes**", "Who may do what in spaces"],
                 ["**Settings → Work types**", "Work types, the hierarchy and work type schemes"],
                 ["**Settings → Fields**", "Fields, contexts, field layouts, layout schemes and the field trash"],
@@ -97,12 +123,13 @@ GETTING_STARTED = [
                 ["**Settings → Statuses**, **Workflows**, **Workflow schemes**", "How work items move"],
                 ["**Settings → Link types**", "Kinds of links between items, and the linked Wiki"],
                 ["**Settings → Configuration health**", "Limits and integrity checks"],
-                ["**Boards**, **Teams**, **Timesheet**", "Boards and backlogs, your teams, the time you logged this week"],
+                ["**Boards**, **Teams**, **Timesheet**, **Search** (from My work)", "Boards and backlogs, your teams, the time you logged this week, the Search tab"],
                 ["**Settings → Planner → Notification schemes**, **Attachments**, **Time tracking**, **Roles**", "Who is told about what, file limits, time and AI cost settings, team roles"],
+                ["**Settings → Planner → Dashboards**, **Orphaned content**", "Dashboard limits; what happens to content whose owner left"],
                 ["**Settings → Search engine**", "The OpenSearch cluster Agile Planner searches with"],
                 ["**Settings → System status**", "The server status page (needs permission to read settings)"],
             ]),
-            P("Each Settings entry shows only to people who hold its permission."),
+            P("In **Settings**, Agile Planner's entries (space roles to orphaned content) are grouped under **Planner**; these pages name them by their entry, such as **Settings → Fields**. Each entry shows only to people who hold its permission."),
         ])),
 ]
 
@@ -117,4 +144,5 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = GETTING_STARTED + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + COLLAB + TIME + REFERENCE + CHANGELOG_PAGE
+PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
+         + PRODUCTIVITY + COLLAB + TIME + CLEANUP + REFERENCE + CHANGELOG_PAGE)
