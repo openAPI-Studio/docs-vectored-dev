@@ -119,7 +119,7 @@ PLANNING = [
             H("Periods"),
             P("Cumulative flow, the control chart and created vs resolved cover the last 14 days, 30 days, 90 days or 6 months, ending today. Days are UTC days."),
             H("Adding a report to a dashboard"),
-            P("Burndown, burnup, velocity, cumulative flow and the control chart have **Add to dashboard**: pick one of your dashboards or the space's that you may change, and the report's [gadget](dashboards.html#gadgets), set to this board, is placed in its first free spot."),
+            P("Burndown, burnup, velocity, cumulative flow and the control chart have **Add to dashboard** for people who are signed in: pick one of your own dashboards or the space's that you may edit, and the report's [gadget](dashboards.html#gadgets), set to this board, is placed in its first free spot."),
             H("Reading a chart without colour"),
             P("Every chart has a **Table** view with the same numbers, and screen readers read the table and a summary of the chart. Lines are told apart by their legend as well as their colour, and the ideal line is dashed. Use the Left and Right arrow keys on a line or flow chart to step through the days."),
             H("In the sprint strip"),

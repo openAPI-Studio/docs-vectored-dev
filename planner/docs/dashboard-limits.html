@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard limits — Agile Planner Docs</title>
-  <meta name="description" content="Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person">
+  <meta name="description" content="Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person; the gadget workers per server">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -34,7 +34,7 @@
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg></div>
       <h1 class="vc-h1">Dashboard limits</h1>
-      <p class="vc-lede">Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person</p>
+      <p class="vc-lede">Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person; the gadget workers per server</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
@@ -54,7 +54,10 @@
         <figcaption class="text-xs text-muted mt-2">Settings → Planner → Dashboards</figcaption>
       </figure>
       <p class="text-muted mb-4">Lowering a limit doesn't change existing dashboards: a dashboard over the new limit shows its first gadgets and says so. Changes raise the <span class="font-mono text-sm break-words">dashboard.settings.update</span> event and are in the audit log.</p>
-      <p class="text-muted mb-4">When many gadgets take too long on one server, that server shows cached results only for five minutes, and <strong class="text-text">Settings → System check</strong> warns about it. Each server computes up to 8 light or medium and 2 heavy gadgets at once; operators can change these per server with <span class="font-mono text-sm break-words">PLANNER_GADGET_WORKERS</span> and <span class="font-mono text-sm break-words">PLANNER_GADGET_HEAVY_WORKERS</span>.</p>
+      <p class="text-muted mb-4">When many gadgets take too long on one server, that server shows cached results only for five minutes, and <strong class="text-text">Settings → System check</strong> warns about it.</p>
+      <h2 id="server-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Server settings</h2>
+      <p class="text-muted mb-4">How many gadgets a server computes at once is set per server with environment variables, not in Settings: each server of a cluster can have its own. Whole numbers from 1 to 256; any other value stops the server at startup.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>Default</th><th>What it sets</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">PLANNER_GADGET_WORKERS</span></td><td><span class="font-mono text-sm break-words">8</span></td><td>Light and medium gadgets this server computes at once</td></tr><tr><td><span class="font-mono text-sm break-words">PLANNER_GADGET_HEAVY_WORKERS</span></td><td><span class="font-mono text-sm break-words">2</span></td><td>Heavy gadgets (charts over more than 90 days) this server computes at once</td></tr></tbody></table></div>
       </article>
 
       <div data-vc="pagefoot"></div>

@@ -73,9 +73,9 @@ REFERENCE = [
             ]),
             P("**Search, boards, releases and reports**"),
             perms([
-                ["`search:use`", "Find the space's items in the [Search tab](search-and-filters.html), saved filters and subscription emails", ALL],
+                ["`search:use`", "Find the space's items in the [Search tab](search-and-filters.html), the [table view](table-view.html), saved filters and subscription emails (boards, dashboard gadgets and reports don't ask for it)", ALL],
                 ["`search:export`", "Export search results and [table](table-view.html#export) rows as CSV", CON],
-                ["`filters:share`", "Share saved filters with the space's members", MAN],
+                ["`filters:share`", "Share saved filters with the space's members (sharing with groups and people needs no permission)", MAN],
                 ["`boards:create`", "Create boards; share a [table view](table-view.html#saved-views) with the space", CON],
                 ["`boards:manage`", "Change and delete boards", MAN],
                 ["`backlog:rank`", "Rank items (order them before or after others); move items into and between [sprints](sprints.html)", MAN],
@@ -441,7 +441,7 @@ REFERENCE = [
                 ["`POST /api/planner/spaces/{key}/search-index/reindex`", "`space:settings` (not AI agent accounts)", "Queue a rebuild (or return the one queued): 202; `429 reindex_too_soon` with `retry_after_seconds` within a minute of the last"],
             ]),
             H("Search tab and saved filters"),
-            P("Results answer only items of spaces where the caller holds `search:use` (and `search:export` for the export). Subscriptions and bulk changes need Pro (`402 license_required` below)."),
+            P("Results, and the table view's rows, answer only items of spaces where the caller holds `search:use` (and `search:export` for the export), left out before paging and counting. Subscriptions and bulk changes need Pro (`402 license_required` below)."),
             TABLE(["Method and path", "Permission", "What it does"], [
                 ["`POST /api/planner/search`", "Signed in", "Run a query (cursor paged, at most 100 a page); `422` with every problem and its position for a query that can't run"],
                 ["`GET /api/planner/search/suggest`, `GET …/search/columns`", "Signed in", "Editor suggestions at a position; the columns you may add"],

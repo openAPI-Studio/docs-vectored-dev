@@ -49,9 +49,9 @@ DASHBOARDS = [
                 ["Workload", "Open items and estimates per person", "Pro"],
                 ["Plugin gadgets", "Gadgets from installed plugins (**From plugins**)", "Pro"],
             ]),
-            P("Gadgets your licence doesn't include are listed in **Add a gadget** with the licence they need, and can't be added. Plugins add their gadgets to the list while they are active. The [Insights](insights.html#adding-a-report-to-a-dashboard) tab can also add a report's gadget to a dashboard."),
+            P("**Add a gadget** lists only the gadgets your licence includes: the others are left out, not shown locked, and **From plugins** is left out too while plugin gadgets aren't included. Plugins add their gadgets to the list while they are active. The [Insights](insights.html#adding-a-report-to-a-dashboard) tab can also add a report's gadget to a dashboard."),
             H("What a gadget shows you"),
-            P("Every gadget shows what you may see: two people looking at the same dashboard can see different numbers when they have different access. **Assigned to me** always shows the items of whoever looks."),
+            P("Every gadget shows what you may see: two people looking at the same dashboard can see different numbers when they have different access. **Assigned to me** always shows the items of whoever looks. A report gadget set to hours or tokens can't show its report while a space of its board doesn't track them (`report_unit_unavailable`): pick another unit in its settings."),
             P("Light gadgets (counts and lists) are computed at most once a minute, medium ones (charts) every 5 minutes and heavy ones (charts over more than 90 days) every 15 minutes; in between, everyone with the same access sees the same result. **Refresh now** asks again. A gadget that takes longer than 3 seconds says so and tries again at the next refresh; after three times in a row it pauses until its settings change. Narrow its query to bring it back."),
             H("Sharing a dashboard"),
             P("Choose **Details and sharing** to change who sees a dashboard:"),
@@ -74,8 +74,8 @@ DASHBOARDS = [
 
     ("dashboard-limits", dict(
         label="Dashboard limits", title="Dashboard limits", icon="gear",
-        desc="Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person",
-        keywords=["dashboard limits", "gadget limit", "heavy gadgets", "refresh", "rate limit", "settings"],
+        desc="Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person; the gadget workers per server",
+        keywords=["dashboard limits", "gadget limit", "heavy gadgets", "refresh", "rate limit", "settings", "PLANNER_GADGET_WORKERS", "PLANNER_GADGET_HEAVY_WORKERS", "environment variable"],
         blocks=[
             P("**Settings → Planner → Dashboards** sets limits that keep dashboards from slowing the server down. It needs **Manage Planner configuration** (`planner_config:manage`)."),
             TABLE(["Setting", "Default", "Range"], [
@@ -88,6 +88,12 @@ DASHBOARDS = [
             ]),
             SHOT("settings-planner-dashboards.png", "Settings → Planner → Dashboards"),
             P("Lowering a limit doesn't change existing dashboards: a dashboard over the new limit shows its first gadgets and says so. Changes raise the `dashboard.settings.update` event and are in the audit log."),
-            P("When many gadgets take too long on one server, that server shows cached results only for five minutes, and **Settings → System check** warns about it. Each server computes up to 8 light or medium and 2 heavy gadgets at once; operators can change these per server with `PLANNER_GADGET_WORKERS` and `PLANNER_GADGET_HEAVY_WORKERS`."),
+            P("When many gadgets take too long on one server, that server shows cached results only for five minutes, and **Settings → System check** warns about it."),
+            H("Server settings"),
+            P("How many gadgets a server computes at once is set per server with environment variables, not in Settings: each server of a cluster can have its own. Whole numbers from 1 to 256; any other value stops the server at startup."),
+            TABLE(["Variable", "Default", "What it sets"], [
+                ["`PLANNER_GADGET_WORKERS`", "`8`", "Light and medium gadgets this server computes at once"],
+                ["`PLANNER_GADGET_HEAVY_WORKERS`", "`2`", "Heavy gadgets (charts over more than 90 days) this server computes at once"],
+            ]),
         ])),
 ]

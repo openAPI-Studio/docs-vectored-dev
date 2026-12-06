@@ -8,7 +8,7 @@ SEARCH_TAB = [
         keywords=["search", "pql", "query", "saved filter", "favourite", "share filter", "export", "csv",
                   "subscription", "email", "bulk change", "bulk edit", "undo", "used by", "needs attention"],
         blocks=[
-            P("The **Search** tab finds work items across every space you can see. Open it from **My work**, or choose **Search all work items** under the search box in the top bar. Results only ever show items you may see, in spaces where you hold **Search** (`search:use`): a filter someone shares with you shows you your own results, not theirs."),
+            P("The **Search** tab finds work items across every space you can see. Open it from **My work**, or choose **Search all work items** under the search box in the top bar. Results only ever show items you may see, in spaces where you hold **Search** (`search:use`): a filter someone shares with you shows you your own results, not theirs. **Search** is the permission of the Search tab and the [table view](table-view.html) only; boards, dashboard gadgets and reports have their own access and don't ask for it."),
             SHOT("search-tab.png", "The Search tab in Query mode with results, the column picker and Save search"),
             H("Search with pickers or a query"),
             P("**Pickers** builds a query from a space key, a work type, a status, the assignee (anyone, me, unassigned) and words the items contain; the query it builds is shown underneath. **Query** takes a query in the Planner query language (PQL). Suggestions appear as you type: fields, operators, values and functions you can use. Use the arrow keys and Tab to take one. Enter runs the query; Shift+Enter adds a line."),
@@ -25,7 +25,7 @@ SEARCH_TAB = [
                 "Save|Choose **Save**.",
             ]),
             SHOT("search-save-dialog.png", "The Save search dialog with sharing"),
-            P("Through the [REST API](rest-api.html#search-tab-and-saved-filters) a filter can also be shared with groups and people of your organization, up to 50 shares."),
+            P("Through the [REST API](rest-api.html#search-tab-and-saved-filters) a filter can also be shared with groups and people of your organization, up to 50 shares. Those shares need no permission: they give only the query, and each person sees the results their own access allows. **Share filters** is needed for space shares only."),
             P("Saving changes to a filter that boards, gadgets or subscriptions use first says how many of each it affects and how many items it matches now and will match; choose **Save anyway** to go on. Each save is a version: beside the results, the filter's owner sees **Earlier versions** and can restore one. The last 100 versions are kept."),
             P("**Add to favourites** lists a filter under **Saved searches** on [My work](getting-around.html#my-work)."),
             H("Where a filter is used"),

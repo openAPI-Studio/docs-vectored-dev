@@ -8,7 +8,7 @@ SHELL = [
         keywords=["navigation", "home", "my work", "spaces list", "tabs", "plan", "sprint", "flow", "insights",
                   "dashboards", "command palette", "ctrl k", "shortcuts", "keyboard", "search box"],
         blocks=[
-            P("After you sign in, Agile Planner opens on **Home**. The left navigation has four entries: **Home**, **My work**, **Dashboards** and **Spaces**. Search is in the top bar. Agile Planner's administration (space roles, schemes, work types, fields, workflows, link types, time tracking, notifications, attachments, dashboards and orphaned content) is one **Planner** group in **Settings**, and each entry shows only to people who hold its permission."),
+            P("After you sign in, with a password or single sign-on, and after the setup wizard, Agile Planner opens on **Home**. The left navigation has four entries: **Home**, **My work**, **Dashboards** and **Spaces**. Search is in the top bar. Agile Planner's administration (space roles, schemes, work types, fields, workflows, link types, time tracking, notifications, attachments, dashboards and orphaned content) is one **Planner** group in **Settings**, and each entry shows only to people who hold its permission."),
             SHOT("shell-home.png", "Home with two spaces, and the Spaces list in the left navigation"),
             H("Home"),
             P("Home lists your spaces, each with its key, its template (Scrum, Kanban…) and its name; choose one to open it. **All spaces** opens the full list, with archived spaces and a search box. People with **Create Planner spaces** create a space here with **Create space**; the new space opens as soon as it is created."),
@@ -27,7 +27,7 @@ SHELL = [
                 ["**Sprint**", "The running sprint's strip and the Scrum board", "Scrum and SAFe spaces"],
                 ["**Flow**", "The Kanban board", "Kanban, Scrumban and Blank spaces"],
                 ["**Insights**", "[Reports](insights.html) on the space's boards", "Everyone with **View reports** in the space"],
-                ["**Dashboards**", "The space's [dashboards](dashboards.html)", "Everyone signed in"],
+                ["**Dashboards**", "The space's [dashboards](dashboards.html)", "Signed-in people who browse the space beyond its public part"],
                 ["**Settings**", "The space's [settings](spaces.html#space-settings)", "The space's members and admins"],
             ]),
             P("A Blank space with a Scrum board also gets Plan and Sprint. Plan, Sprint and Flow show the space's [default board](boards.html#a-space-s-default-board). When a space has several boards of the tab's kind, pick one above the board; Agile Planner remembers your choice in this browser. A space without a board of the kind offers **Create a board**. Sprint and Flow link to the space's [releases](releases.html). Each of the three tabs can also show its items as a [table](table-view.html)."),

@@ -12,7 +12,7 @@ PRODUCTIVITY = [
             SHOT("table-view-board.png", "The Sprint tab as a table: columns, a group heading with its count, and the item count"),
             H("Rows and columns"),
             UL([
-                "The table shows the items the board shows, limited to the items you may see. **Load more** brings the next page of rows.",
+                "The table shows the items the board shows, limited to the items you may see, in spaces where you hold **Search** (`search:use`). **Load more** brings the next page of rows.",
                 "**Columns** picks the columns, up to 50. Values are shown the same way as on the item.",
                 "**Group** groups the rows by status, assignee, priority or type; each group shows how many items it holds.",
                 "The count above the table counts every matching item. Sums and averages cover the first 10,000 items, and the table says so when there are more.",
