@@ -1,6 +1,6 @@
 """Block list page. Keep in step with apps/depotex/backend/internal/blocklist
 in the depotex repo."""
-from engine import H, P, UL, TABLE, NOTE, SHOT
+from engine import H, P, UL, TABLE, NOTE, SHOT, CODE
 
 BLOCKLIST = [
     ("blocklist", dict(
@@ -15,7 +15,7 @@ BLOCKLIST = [
                 "**Installation rules** are under **Settings → Repositories → Block list** (super admins), for every repository of every space.",
                 "**From quarantine**: blocking a quarantined version ([Block, or Delete and block](quarantine.html#block-or-delete-and-block)) adds a rule here, marked **From quarantine**, with where the version came from and whether it was deleted. Deleting such a rule unblocks the version: a version that was kept goes back to quarantine.",
             ]),
-            P("[Security advisories](advisories.html) about malicious packages and models in public registries come with ready-made rules for this list, and a file to import them."),
+            P("[Security advisories](advisories.html) about malicious packages and models in public registries come with ready-made rules for this list, in a file you [import](#import-and-export)."),
             H("Rules"),
             SHOT("blocklist-rules.png", "Settings → Block list: the installation's rules, each with its switch, what it blocks and its formats"),
             P("Rules are listed with a switch that turns each one on or off (switched off, it blocks nothing until you switch it on again), what it blocks, and its formats. The count at the top says how many are on."),
@@ -42,10 +42,30 @@ BLOCKLIST = [
                 "Another Depotex linked to the repository ([Depotex link](upstreams.html#depotex-link)) is refused them too, and removes copies it cached.",
             ]),
             NOTE("A change applies at once on the server you made it on, and to downloads on other servers of a cluster within a few seconds (`BLOCKLIST_REFRESH_INTERVAL`, 5s by default). Uploads, proxy caching and the dry run check for changes every time."),
+            H("Import and export"),
+            P("**Export** on a block list downloads its rules as a rule file (`blocklist-<space>-<date>.json`, or `blocklist-installation-<date>.json`), to move them to another installation or space or to keep them with your configuration. Rules made from quarantine are left out: they stand for versions and file checksums of this installation."),
+            P("**Import** adds the rules of such a file, or of a [security advisory](advisories.html)'s rule file. Depotex first checks every rule and lists what it will do with each one:"),
+            SHOT("blocklist-import-preview.png", "Importing a rule file: the preview lists each rule as New, Already there or Invalid before anything is added"),
+            TABLE(["Shown", "Means"], [
+                ["**New**", "Added when you choose **Add**."],
+                ["**Already there**", "A rule of the same name is on this block list (names match without regard to case). It is left as it is, even if the file's rule differs."],
+                ["**Invalid**", "The rule is refused for the reason shown, as it would be when added by hand (a version range its formats can't read, a repository that isn't in the space), or it appears twice in the file. Fix the file and choose it again: nothing is added while any rule can't be."],
+            ]),
+            P("The new rules are added together, in one change, with a rule-created event and an audit entry for each, as if added by hand. A file holds at most 500 rules and 2 MiB. Importing needs an **Enterprise** license and the permission that manages that block list; exporting needs only the permission. A rule file looks like this:"),
+            CODE('''{
+  "kind": "depotex.blocklist.rules/v1",
+  "exportedAt": "2026-12-04T09:30:00Z",
+  "rules": [
+    { "name": "No log4shell", "enabled": true, "formats": ["maven"],
+      "namePattern": "org.apache.logging.log4j:log4j-core", "versionRange": "[2.0,2.15.0)",
+      "reason": "CVE-2021-44228" }
+  ]
+}'''),
+            P("Each entry in `rules` is a rule as `POST /api/blocklist/rules` takes it; a space's file may also name a `repository`. From a script, post the file to `POST /api/blocklist/rules/import` (add `?dryRun=true` to only check it) and read it from `GET /api/blocklist/rules/export` (`?ids=` for some rules), or the same under `/api/spaces/<space>/blocklist/`."),
             H("Without Enterprise"),
-            P("Rules can't be added or changed, but existing rules keep applying, and you can delete them."),
+            P("Rules can't be added, imported or changed, but existing rules keep applying, and you can delete and export them."),
             H("Events"),
-            P("`artifact.blocked` (after) is raised when a request is refused, at most once per version and server every 10 minutes (`BLOCKLIST_EVENT_INTERVAL`), so [automation](automation.html) can tell you a build is still asking for a blocked version. `blocklist.rule.create`, `.update` and `.delete` wrap rule changes (before and after; a failing policy or plugin refuses the change). Rule changes are recorded in the audit log. See [Events](events.html)."),
+            P("`artifact.blocked` (after) is raised when a request is refused, at most once per version and server every 10 minutes (`BLOCKLIST_EVENT_INTERVAL`), so [automation](automation.html) can tell you a build is still asking for a blocked version. `blocklist.rule.create`, `.update` and `.delete` wrap rule changes (before and after; a failing policy or plugin refuses the change). An import raises `blocklist.rule.create` for each rule it adds, and a refusal of any of them adds none. Rule changes are recorded in the audit log. See [Events](events.html)."),
             H("Permissions"),
             TABLE(["Permission", "Who", "Allows"], [
                 ["`spaces:blocklist:manage`", "Space maintainers and owners", "The space's block list and its dry run"],
