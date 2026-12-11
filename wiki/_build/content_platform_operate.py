@@ -26,6 +26,9 @@ _WIKI_EVENTS = [
         ['`space_categories.update`', 'before, after', 'yes', 'The list of space categories (which group the space list) is saved. Removing a category leaves its spaces in none.'],
         ['`space_featured.update`', 'before, after', 'yes · policies', "The pages a space's overview shows as Featured cards are saved, in order."],
         ['`space_sidebar.update`', 'before, after', 'yes · policies', "A space admin saves or resets the space's sidebar: how many shortcuts and pins it has, or that it went back to the default. People's own pins raise no event."],
+        ['`space_look.publish`', 'before, after', 'yes · policies', "A space's look is published or an older version restored: the version, what it uses (ready-made theme, a hash of the CSS, widget ids) and whether it waits for approval. Policies can refuse it, for example a look with widgets."],
+        ['`space_banner.update`', 'before, after', 'yes · policies', "A space admin adds, changes or removes one of the space's banners."],
+        ['`space_look_settings.update`', 'before, after', 'yes', "A super admin changes a setting in **Settings → Space looks**, or what one space may use: its CSS, widgets, code writers, the sites its widgets reach, or turning its look off."],
         ['`cover_images.change`', 'before, after', 'yes', 'Brand cover images or the cover settings change (an image added, renamed, retired, reordered or deleted, or what people may use for covers).'],
     ]),
     ('Access requests', [

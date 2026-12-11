@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-343 screenshots. Save each one into `wiki/assets/` using the
+354 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -500,6 +500,31 @@ realistic but fictional names and figures rather than real people's data.
       A deck on a phone: full width, with dots, the counter and the full-screen button
 - [ ] `slides-settings.png`
       Settings → Security → Slides: page editors add decks, 20 MB, the five default library hosts
+
+## Space looks and themes
+
+- [ ] `space-looks-themed-page.png`
+      A page in a space with the Handbook theme: the tinted side navigation with the space's logo, the paper pattern behind the page and serif headings
+- [ ] `space-looks-editor-theme.png`
+      Space settings → Look & feel, Theme tab: the ready-made themes, then Colour and font
+- [ ] `space-looks-ready-made-themes.png`
+      The five ready-made themes, with Use this theme, In use and Copy code to edit
+- [ ] `space-looks-background.png`
+      Background: Pattern with the tiles and scenes, Colours, Size, Angle and Strength
+- [ ] `space-looks-side-nav.png`
+      Side navigation settings beside the space's navigation in the Dark style with a bar marker
+- [ ] `space-looks-banner.png`
+      A Warning banner above a space's page, with its close button
+- [ ] `space-looks-banner-edit.png`
+      The Banner tab: a banner being added, with Style, Who sees it and its dates
+- [ ] `space-looks-custom-code.png`
+      The Custom code tab: the CSS editor with its size, and the widgets below it
+- [ ] `space-looks-history.png`
+      History: published versions with Compare with current and Restore
+- [ ] `space-looks-marker.png`
+      The Custom look mark with View without custom style
+- [ ] `space-looks-settings.png`
+      Settings → Space looks: the switches, and the Spaces list with CSS, Widgets and Admins may write code
 
 ## Macro toolkit
 

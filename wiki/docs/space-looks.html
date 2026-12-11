@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space looks: themes, banners and custom code — Wiki Docs</title>
+  <meta name="description" content="Give a space its own colours, background, side navigation and banners, start from a ready-made theme, and, where a super admin allows it, add custom CSS and widgets">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Space looks: themes, banners and custom code</h1>
+      <p class="vc-lede">Give a space its own colours, background, side navigation and banners, start from a ready-made theme, and, where a super admin allows it, add custom CSS and widgets</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="what-a-space-look-is" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What a space look is</h2>
+      <p class="text-muted mb-4">A space look changes how a space's pages, overview and side navigation look, for everyone who reads the space. Pages themselves stay on a plain surface, so text always reads well. A look has these parts:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Part</th><th>What it changes</th><th>Who can change it</th></tr></thead><tbody><tr><td><strong class="text-text">Ready-made themes</strong></td><td>Five themes made for the Wiki (Handbook, Runbook, Launch, Team home and Boardroom), each with its colours, background, side navigation and, for most, widgets</td><td>Space admins</td></tr><tr><td><strong class="text-text">Colour and font</strong></td><td>The space's accent colour and the font of its headings</td><td>Space admins</td></tr><tr><td><strong class="text-text">Background</strong></td><td>A tint, a pattern or an image behind the pages</td><td>Space admins</td></tr><tr><td><strong class="text-text">Side navigation</strong></td><td>The style of the space's side navigation, the current page marker, its width, a header with the space's logo</td><td>Space admins</td></tr><tr><td><strong class="text-text">Banners</strong></td><td>Up to five announcements above the space's pages, one shown at a time</td><td>Space admins</td></tr><tr><td><strong class="text-text">Custom CSS</strong></td><td>Your own styles, applied inside the space only</td><td>Super admins, or space admins where a super admin allows it</td></tr><tr><td><strong class="text-text">Widgets</strong></td><td>Small pieces of HTML and JavaScript in a sandbox, in places you choose</td><td>Super admins, or space admins where a super admin allows it</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-themed-page.png" alt="A page in a space with the Handbook theme: the tinted side navigation with the space&#x27;s logo, the paper pattern behind the page and serif headings" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-themed-page.png</p>
+          <p class="text-xs text-muted max-w-md">A page in a space with the Handbook theme: the tinted side navigation with the space's logo, the paper pattern behind the page and serif headings</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A page in a space with the Handbook theme: the tinted side navigation with the space's logo, the paper pattern behind the page and serif headings</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A look is edited as a <strong class="text-text">draft</strong>. Nothing changes for readers until a space admin chooses <strong class="text-text">Publish</strong>, and every publish is kept as a version you can go back to. A space that never published a look uses the Wiki's own look.</p>
+      <h2 id="who-can-change-a-look" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Who can change a look</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What</th><th>Licence</th><th>Who</th></tr></thead><tbody><tr><td>Colour and font, background, side navigation, banners, ready-made themes and their widgets</td><td>Standard</td><td>Space admins of the space</td></tr><tr><td>Custom CSS, and <strong class="text-text">Copy code to edit</strong> on a ready-made theme</td><td>Pro</td><td>Super admins, once a super admin allows CSS for the space. Space admins too, where <strong class="text-text">Admins may write code</strong> is on for the space</td></tr><tr><td>Widgets you write, ready-made widgets that reach an outside site, and approving new widget code</td><td>Enterprise</td><td>As for custom CSS, once a super admin allows widgets for the space</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Custom CSS and widgets are off for every space until a super admin turns them on for that space in <strong class="text-text">Settings → Space looks</strong> (see <a href="#settings-for-super-admins" class="text-cta hover:underline">Settings for super admins</a>). Ready-made themes are on for every space unless a super admin turns them off.</p>
+      <h2 id="change-a-space-s-look" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Change a space's look</h2>
+      <p class="text-muted mb-4">The look is edited in <strong class="text-text">Space settings → Look &amp; feel</strong>, in four tabs: <strong class="text-text">Theme</strong>, <strong class="text-text">Banner</strong>, <strong class="text-text">Custom code</strong> and <strong class="text-text">History</strong>. The space's cover and the way to <strong class="text-text">Customise overview</strong> are at the end of the Theme tab (see <a href="covers.html" class="text-cta hover:underline">Covers and the space overview</a>).</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Space settings</strong> in its sidebar, then <strong class="text-text">Look &amp; feel</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">In the <strong class="text-text">Theme</strong> tab, choose a ready-made theme with <strong class="text-text">Use this theme</strong>, or set <strong class="text-text">Colour and font</strong>, <strong class="text-text">Background</strong> and <strong class="text-text">Side navigation</strong> yourself.</span></li><li class="pl-2"><span class="text-text font-medium">Check <strong class="text-text">Contrast</strong>: every check must pass in light and dark mode before the look can be published.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Save draft</strong>. To see the draft on the space's pages before anyone else does, choose <strong class="text-text">Preview</strong>; only you see it, in this browser, until you choose <strong class="text-text">Stop preview</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Publish</strong>, with a few words under <strong class="text-text">What changed</strong> if you like. The space shows the new look at once.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-editor-theme.png" alt="Space settings → Look &amp; feel, Theme tab: the ready-made themes, then Colour and font" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-editor-theme.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Look &amp; feel, Theme tab: the ready-made themes, then Colour and font</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Look &amp; feel, Theme tab: the ready-made themes, then Colour and font</figcaption>
+      </figure>
+      <p class="text-muted mb-4">If the draft has problems, <strong class="text-text">Publish</strong> says how many errors to fix, and each is shown where it is (a line and column for CSS). <strong class="text-text">Unsaved changes.</strong> means the draft in the editor isn't saved yet.</p>
+      <h2 id="ready-made-themes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Ready-made themes</h2>
+      <p class="text-muted mb-4">Ready-made themes set the colour, font, background and side navigation in one go. Most also bring widgets, which you can switch off one by one and fill in with your own text.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Theme</th><th>Suits</th><th>Look</th><th>Widgets</th></tr></thead><tbody><tr><td><strong class="text-text">Handbook</strong></td><td>HR, policies, onboarding and guides</td><td>Sand colours, serif headings, a paper pattern, a tinted side navigation with the logo</td><td><strong class="text-text">Policy status</strong> (under the banner, on pages with labels you name), <strong class="text-text">Questions about this page</strong> (under each page)</td></tr><tr><td><strong class="text-text">Runbook</strong></td><td>Engineering, operations and on-call</td><td>Slate colours, monospace headings, a blueprint pattern, a dark side navigation</td><td><strong class="text-text">Service status</strong> (under the banner), <strong class="text-text">On call now</strong> (bottom of the navigation), <strong class="text-text">Report a problem</strong> (under each page)</td></tr><tr><td><strong class="text-text">Launch</strong></td><td>Product launches, campaigns and events</td><td>Sunset colours, rounded headings, the Sea scene on the overview, an accent side navigation with the logo</td><td><strong class="text-text">Countdown</strong> (under the banner), <strong class="text-text">Milestones</strong> (on the overview), <strong class="text-text">Share feedback</strong> (under each page)</td></tr><tr><td><strong class="text-text">Team home</strong></td><td>A team's own space and its projects</td><td>Forest colours, a dots pattern, a strongly tinted side navigation</td><td><strong class="text-text">Quick links</strong> (on the overview), <strong class="text-text">Team rhythm</strong> (bottom of the navigation), <strong class="text-text">Was this useful?</strong> (under each page)</td></tr><tr><td><strong class="text-text">Boardroom</strong></td><td>Leadership, board packs and strategy</td><td>Midnight colours, serif headings, a plain background, a narrow side navigation with an accent line</td><td><strong class="text-text">Key figures</strong> and <strong class="text-text">Next meeting</strong> (on the overview)</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-ready-made-themes.png" alt="The five ready-made themes, with Use this theme, In use and Copy code to edit" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-ready-made-themes.png</p>
+          <p class="text-xs text-muted max-w-md">The five ready-made themes, with Use this theme, In use and Copy code to edit</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The five ready-made themes, with Use this theme, In use and Copy code to edit</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Use this theme</strong> links the space to the theme: its colour, background and side navigation replace the draft's, and its widgets are switched on. You can still change the colours and background afterwards. When the Wiki is upgraded with a newer version of the theme, the space gets it.</li><li>Under <strong class="text-text">Widgets of …</strong>, switch each of the theme's widgets on or off and fill in its settings, such as the launch date of <strong class="text-text">Countdown</strong> or the figures of <strong class="text-text">Key figures</strong>. A widget that reads data from an outside site (marked <strong class="text-text">Needs …</strong>) shows only once a super admin lets the space reach that site, and needs an Enterprise licence.</li><li><strong class="text-text">Copy code to edit</strong> (Pro, where custom code is allowed) makes the theme's CSS and widgets the space's own code in the draft, replacing the draft's CSS and widgets. Later versions of the theme no longer reach the space.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A ready-made theme's styles and widgets come with the Wiki and show whether or not the space may use custom code. A super admin can turn ready-made themes, or just their widgets, off for every space.</p></div>
+      <h2 id="colour-and-font" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Colour and font</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Colour</strong>: Default, Ocean, Forest, Sunset, Plum, Slate, Midnight or Sand, or <strong class="text-text">Your own</strong>: a hex colour such as #2563eb. The shade for dark mode is worked out for you.</li><li><strong class="text-text">Heading font</strong>: Sans, Serif, Rounded or Mono. Body text keeps the Wiki's own font.</li></ul>
+      <h2 id="background" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Background</h2>
+      <p class="text-muted mb-4">What shows behind the pages. Choose its <strong class="text-text">Kind</strong>:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Plain</strong> or <strong class="text-text">Tint</strong> (<strong class="text-text">Light</strong> or <strong class="text-text">Strong</strong>, in the accent colour).</li><li><strong class="text-text">Pattern</strong>: one of twelve <strong class="text-text">Patterns</strong> (Dots, Grid, Diagonal lines, Crosshatch, Plus signs, Hexagons, Isometric, Waves, Topography, Blueprint, Terrazzo, Paper), one of four <strong class="text-text">Scenes</strong> (Contours, Haze, Hills, Sea), or <strong class="text-text">Your own tiles</strong> uploaded under <strong class="text-text">Images and files</strong>. Pick the <strong class="text-text">Colours</strong> (from the accent or one of ten palettes), <strong class="text-text">Size</strong>, <strong class="text-text">Angle</strong> and <strong class="text-text">Strength</strong> (Subtle, Medium, Strong); <strong class="text-text">Shuffle</strong> draws a new variation.</li><li><strong class="text-text">Image</strong>: an image uploaded under <strong class="text-text">Images and files</strong>, with where it is focused, how much it is dimmed and blurred. Phones show a tint instead of the image, to save data.</li></ul>
+      <p class="text-muted mb-4"><strong class="text-text">Where</strong> shows the background on the overview only or on every page; <strong class="text-text">Fade</strong> fades it towards the top or around the page; <strong class="text-text">When scrolling</strong> keeps it still or moves it with the page.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-background.png" alt="Background: Pattern with the tiles and scenes, Colours, Size, Angle and Strength" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-background.png</p>
+          <p class="text-xs text-muted max-w-md">Background: Pattern with the tiles and scenes, Colours, Size, Angle and Strength</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Background: Pattern with the tiles and scenes, Colours, Size, Angle and Strength</figcaption>
+      </figure>
+      <h2 id="side-navigation" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Side navigation</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Style</strong>: Plain, Tint, Strong tint, Accent or Dark.</li><li><strong class="text-text">Current page</strong>: marked with a Pill, a Bar or Bold text.</li><li><strong class="text-text">Width</strong>: Narrow, Standard or Wide.</li><li><strong class="text-text">Header with logo</strong>: the space's logo and name above the navigation (pick the <strong class="text-text">Logo</strong> from <strong class="text-text">Images and files</strong>).</li><li><strong class="text-text">Pattern in the navigation</strong>: the background's pattern, subtle, behind the navigation. <strong class="text-text">Accent line</strong>: a thin line in the accent colour beside it.</li></ul>
+      <p class="text-muted mb-4">The navigation's links, its filter and <strong class="text-text">Space settings</strong> always stay, whatever the style or the CSS.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-side-nav.png" alt="Side navigation settings beside the space&#x27;s navigation in the Dark style with a bar marker" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-side-nav.png</p>
+          <p class="text-xs text-muted max-w-md">Side navigation settings beside the space's navigation in the Dark style with a bar marker</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Side navigation settings beside the space's navigation in the Dark style with a bar marker</figcaption>
+      </figure>
+      <h2 id="contrast" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Contrast</h2>
+      <p class="text-muted mb-4">The look is checked as you change it, and again when you publish, in light and dark mode: the accent against the page needs at least 3:1, the navigation's text at least 4.5:1, and a pattern stays at most 1.4:1 against its background so it reads as texture. A look whose accent or navigation text fails a check can't be published.</p>
+      <h2 id="banners" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Banners</h2>
+      <p class="text-muted mb-4">A banner is a one-line announcement above the space's pages, such as a change freeze or an upcoming launch. A space has up to five; one shows at a time, the first in the list that is showing to the reader.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Space settings → Look &amp; feel</strong> and the <strong class="text-text">Banner</strong> tab.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Add a banner</strong> and write its <strong class="text-text">Title</strong> and <strong class="text-text">Message</strong>. The message is one line of plain text with at most one link, written <a href="address" class="text-cta hover:underline">label</a>.</span></li><li class="pl-2"><span class="text-text font-medium">Pick a <strong class="text-text">Style</strong> (Space colours, Information, Warning or Important) and <strong class="text-text">Who sees it</strong>: everyone who can see the space, signed-in people, or members of the space.</span></li><li class="pl-2"><span class="text-text font-medium">Optionally set <strong class="text-text">Shows from</strong> and <strong class="text-text">Shows until</strong>, and whether <strong class="text-text">People can close it</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Save banner</strong>. It shows at once (or from its start time), without publishing the look.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-banner.png" alt="A Warning banner above a space&#x27;s page, with its close button" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-banner.png</p>
+          <p class="text-xs text-muted max-w-md">A Warning banner above a space's page, with its close button</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A Warning banner above a space's page, with its close button</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-banner-edit.png" alt="The Banner tab: a banner being added, with Style, Who sees it and its dates" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-banner-edit.png</p>
+          <p class="text-xs text-muted max-w-md">The Banner tab: a banner being added, with Style, Who sees it and its dates</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Banner tab: a banner being added, with Style, Who sees it and its dates</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Each banner is marked <strong class="text-text">Showing</strong>, <strong class="text-text">Scheduled</strong> or <strong class="text-text">Off</strong>. A closed banner stays closed in that reader's browser until its text changes. A link to a site outside the Wiki asks the reader first (<strong class="text-text">This link leaves the wiki for …</strong>).</p>
+      <h2 id="custom-css" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Custom CSS</h2>
+      <p class="text-muted mb-4">With CSS allowed for the space (Pro), the <strong class="text-text">Custom code</strong> tab has a <strong class="text-text">CSS</strong> editor. Your CSS applies only inside the space, and the Wiki's own marks (page notices, comments, bylines, the Custom look marker) always stay visible, whatever the CSS says.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Write selectors such as <span class="font-mono text-sm break-words">.wiki-nav</span>, <span class="font-mono text-sm break-words">.wiki-tree-item</span> or <span class="font-mono text-sm break-words">.wiki-page-title</span>.</li><li>Refer to an uploaded file as <span class="font-mono text-sm break-words">url("asset:name")</span>. Nothing else is loaded from outside the space: no <span class="font-mono text-sm break-words">@import</span> and no outside addresses.</li><li>Up to 64 KB of CSS. Rules the Wiki can't take (a property it doesn't know, a selector that reaches outside the space) are reported with their line and column; errors stop the publish.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-custom-code.png" alt="The Custom code tab: the CSS editor with its size, and the widgets below it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-custom-code.png</p>
+          <p class="text-xs text-muted max-w-md">The Custom code tab: the CSS editor with its size, and the widgets below it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Custom code tab: the CSS editor with its size, and the widgets below it</figcaption>
+      </figure>
+      <h2 id="widgets" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Widgets</h2>
+      <p class="text-muted mb-4">With widgets allowed for the space (Enterprise), the <strong class="text-text">Custom code</strong> tab also has <strong class="text-text">Widgets</strong>: small pieces of HTML, with scripts, in places you choose. A space has up to 12.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Place</strong>: <strong class="text-text">Under the banner</strong>, on the <strong class="text-text">Overview</strong>, <strong class="text-text">Under each page</strong>, <strong class="text-text">Beside each page (wide screens)</strong> or at the <strong class="text-text">Bottom of the navigation</strong>.</li><li><strong class="text-text">Height in pixels</strong>: from 40 to 800, or empty to fit the content.</li><li><strong class="text-text">What the widget gets to know</strong>: only what you tick, from the space key, the page ID, the page title, its labels and the reader's language. On a page with a page lock it gets nothing about the page.</li><li><strong class="text-text">Try it here</strong> shows the widget in the editor, where it can't reach any site; <strong class="text-text">Preview</strong> shows it on the space's pages with the sites it may reach.</li></ul>
+      <p class="text-muted mb-4">Widgets run in a sandbox: they have no access to the Wiki, its cookies or the reader's account, can't open other pages by themselves, and reach only the outside sites a super admin allowed for the space. Readers see each widget marked <strong class="text-text">From this space</strong>. If a widget fails or tries to reach a site it may not, only the people who manage the space's look see why.</p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Never have a widget ask readers for their Wiki password. Anything typed into a widget goes to the widget, not the Wiki; the editor warns you when a widget asks for a password.</p></div>
+      <h2 id="images-and-files" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Images and files</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Images and files</strong> (in the Custom code tab) holds the space's logo, background images, pattern tiles and fonts: PNG, JPEG, WebP, GIF or SVG images, or WOFF2 fonts, up to 5 MB each and 25 MB for the space. An SVG is cleaned of scripts and outside references when it is uploaded. A file the draft or the published look uses can't be removed.</p>
+      <h2 id="history-and-restoring" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. History and restoring</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">History</strong> tab lists the published versions, newest first; the last 50 are kept. <strong class="text-text">Compare with current</strong> shows what changed, and <strong class="text-text">Restore</strong> publishes an older version again as a new version (your unsaved draft changes are lost).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-history.png" alt="History: published versions with Compare with current and Restore" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-history.png</p>
+          <p class="text-xs text-muted max-w-md">History: published versions with Compare with current and Restore</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">History: published versions with Compare with current and Restore</figcaption>
+      </figure>
+      <h2 id="what-readers-see" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. What readers see</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A space whose look uses CSS or widgets (its own or a ready-made theme's) shows a small <strong class="text-text">Custom look</strong> mark in the bottom corner. <strong class="text-text">View without custom style</strong> opens the space in safe mode: its colours and background stay, its CSS, patterns and widgets are left out, and a strip at the bottom offers <strong class="text-text">Show the space's style</strong>. Adding <span class="font-mono text-sm break-words">?look=safe</span> to a space's address does the same.</li><li>Anyone can turn <strong class="text-text">Show spaces' own looks</strong> off in their profile settings under <strong class="text-text">Space looks</strong>. Every space then uses the Wiki's own look for them; banners and widgets still show. The switch is kept in that browser.</li><li>In the High contrast theme, spaces use the Wiki's own look. <strong class="text-text">Space settings</strong> pages always do.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-marker.png" alt="The Custom look mark with View without custom style" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-marker.png</p>
+          <p class="text-xs text-muted max-w-md">The Custom look mark with View without custom style</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Custom look mark with View without custom style</figcaption>
+      </figure>
+      <h2 id="settings-for-super-admins" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Settings for super admins</h2>
+      <p class="text-muted mb-4">Super admins (the <span class="font-mono text-sm break-words">settings:write</span> permission) decide what spaces may do in <strong class="text-text">Settings → Space looks</strong>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Ready-made themes</strong>: space admins can use the ready-made themes (on by default).</li><li><strong class="text-text">Widgets in ready-made themes</strong>: themes may bring their widgets (on by default).</li><li><strong class="text-text">Public spaces reach no other sites</strong>: widgets in spaces anyone can read can't reach any outside site, whatever is allowed for the space.</li><li><strong class="text-text">Approve code before it shows</strong> (Enterprise): a version that adds or changes widgets, published by someone who isn't a super admin, waits for a super admin's approval; the space keeps its current version until then.</li></ul>
+      <p class="text-muted mb-4">Under <strong class="text-text">Spaces</strong>, each space has its switches: <strong class="text-text">CSS</strong>, <strong class="text-text">Widgets</strong> and <strong class="text-text">Admins may write code</strong> (otherwise only super admins write the space's code). <strong class="text-text">Sites and approvals</strong> opens the sites its widgets may reach and the versions waiting for approval, and <strong class="text-text">Turn look off</strong> switches the space's CSS and widgets off for everyone at once; its admins keep their draft and versions.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Settings → Space looks</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Spaces</strong>, find the space and turn on <strong class="text-text">CSS</strong>, <strong class="text-text">Widgets</strong> or both. Turn on <strong class="text-text">Admins may write code</strong> if the space's admins should write it, not only super admins.</span></li><li class="pl-2"><span class="text-text font-medium">To let its widgets reach an outside site, open <strong class="text-text">Sites and approvals</strong>, enter the site's host name (such as api.example.com), choose <strong class="text-text">Call</strong> (widgets may fetch from it) or <strong class="text-text">Code</strong> (widgets may load scripts from it) and <strong class="text-text">Allow</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/space-looks-settings.png" alt="Settings → Space looks: the switches, and the Spaces list with CSS, Widgets and Admins may write code" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-looks-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Space looks: the switches, and the Spaces list with CSS, Widgets and Admins may write code</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Space looks: the switches, and the Spaces list with CSS, Widgets and Admins may write code</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Name one site: wildcards aren't allowed. A site where anyone can publish (a CDN, GitHub Pages) is marked <strong class="text-text">Anyone can publish</strong> and needs <strong class="text-text">Allow anyway</strong>, since a widget could load anyone's code from it.</li><li>A space can be allowed up to 30 sites.</li><li>The Wiki checks every 15 minutes that the server's public address passes the widgets' sandbox headers intact. If a proxy strips them, widgets are turned off on their own until the headers are back, and the <a href="../admin/system-check.html" class="text-cta hover:underline">system check</a> says so.</li></ul>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Events</h2>
+      <p class="text-muted mb-4">Publishing or restoring a look raises <span class="font-mono text-sm break-words">space_look.publish</span>; adding, changing or removing a banner raises <span class="font-mono text-sm break-words">space_banner.update</span>; a change in <strong class="text-text">Settings → Space looks</strong> or to what one space may use raises <span class="font-mono text-sm break-words">space_look_settings.update</span>. Policies can refuse each of them, for example looks with widgets. See <a href="events.html" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
