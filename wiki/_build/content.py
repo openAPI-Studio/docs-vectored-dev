@@ -10,6 +10,7 @@ from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
 from content_macro_toolkit import MACRO_TOOLKIT
+from content_workbench import WORKBENCH_SHARED, WORKBENCH_ADMIN
 from content_admin_wiki import ADMIN_WIKI
 from content_platform_config import PLATFORM_CONFIG
 from content_platform_operate import PLATFORM_OPERATE
@@ -22,6 +23,9 @@ from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-12", "Plugins", "The Wiki comes with the **Workbench** plugin (Pro): write and run JavaScript against the wiki as yourself, with dry runs that list every change first, saved scripts, a function library, a record of every run and **Put back** for labels, moves and new pages. Scripts are off until an administrator switches them on; super admins get an admin console with background jobs, CSV downloads and calls to outside services they allow. See [Workbench](workbench.html) and [Set up Workbench](workbench-setup.html)."),
+    ("2026-12-12", "Spaces", "With Workbench active, space automations get **Run a script** and **Script check** steps, which run as the automation's owner in its own space, and eight templates in the template gallery, such as **Check required sections**, **Broken links report** and **Archive old meeting notes**. Super admins can hide them under **Templates offered**. See [Script steps in automations](workbench-automations.html)."),
+    ("2026-12-12", "Plugins", "Plugin scripts can run on a dedicated runner, on machines of their own, instead of in the server: set `PLUGIN_RUNNER_URL` and `PLUGIN_RUNNER_TOKEN` and choose it per plugin. There is no fallback when the runner is down. See [Workbench: the dedicated runner](workbench-runner.html)."),
     ("2026-12-06", "Spaces", "A space's sidebar can be customised: space admins choose its shortcuts (now also Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash and Import), pin pages and outside links for everyone, and turn the page tree's subpage counts and lock marks off. Anyone signed in can keep their own **My pins**. See [Customise a space's sidebar](space-sidebar.html)."),
     ("2026-12-06", "Events", "New event `space_sidebar.update` when a space admin saves or resets a space's sidebar. See [Events](events.html)."),
     ("2026-12-03", "Alerts", "Someone mentioned on a page locked to them is now alerted by the next publish that still mentions them once they can read it again (before, they were never told). Suspended people no longer get review requests, approvals, change requests or review reminders, and a mentioned person who watches the page gets only the mention alert, also when the Wiki retries sending it. See [Profile and notifications](profile-and-notifications.html#mentions)."),
@@ -210,4 +214,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + MACRO_TOOLKIT + WORKBENCH_SHARED + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + WORKBENCH_ADMIN + CHANGELOG_PAGE

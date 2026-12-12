@@ -342,6 +342,11 @@
   <url><loc>https://docs.vectored.dev/wiki/docs/spaces.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/covers.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/space-sidebar.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/docs/workbench.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/docs/workbench-api.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/docs/workbench-automations.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/docs/workbench-cookbook.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/docs/workbench-troubleshooting.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/access-overview.html</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/alert-tuning.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/alerts-admin.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
@@ -393,6 +398,9 @@
   <url><loc>https://docs.vectored.dev/wiki/admin/template-library.html</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/upgrades.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/users-and-directories.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/admin/workbench-admin-console.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/admin/workbench-runner.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/admin/workbench-setup.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/changelog.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/configuration-health.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>

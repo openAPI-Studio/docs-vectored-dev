@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workbench: the dedicated runner — Wiki Admin Guide</title>
+  <meta name="description" content="For operators: run Workbench's scripts on a dedicated runner, its image, environment variables, Helm values, sizing, health checks and what happens when it is down">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="admin">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+      <h1 class="vc-h1">Workbench: the dedicated runner</h1>
+      <p class="vc-lede">For operators: run Workbench's scripts on a dedicated runner, its image, environment variables, Helm values, sizing, health checks and what happens when it is down</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Workbench runs scripts either <strong class="text-text">in this server (sandboxed)</strong>, the default, or on a <strong class="text-text">dedicated runner</strong>: a small program on machines of its own. Both use the same sandbox. The runner keeps heavy or untrusted scripts off the servers that answer people, and you can give it its own CPU, memory and network rules.</p>
+      <div class="tbl-wrap"><table><thead><tr><th></th><th>Same runtime, sandboxed (<span class="font-mono text-sm break-words">in_process</span>)</th><th>Dedicated runner (<span class="font-mono text-sm break-words">runner</span>)</th></tr></thead><tbody><tr><td>Where scripts run</td><td>In each wiki server's process, in a fresh WebAssembly sandbox per run</td><td>In the runner's process, on its own hosts or pods</td></tr><tr><td>Set up</td><td>Nothing</td><td>Run the runner, set two variables on the servers</td></tr><tr><td>Effect on the server</td><td>Scripts use the server's CPU and memory, within <span class="font-mono text-sm break-words">PLUGIN_SCRIPT_SLOTS</span></td><td>None beyond answering the scripts' wiki calls</td></tr><tr><td>If it fails</td><td>—</td><td>Runs fail with a clear message. <strong class="text-text">There is no fallback</strong> to the server</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Choose it with <strong class="text-text">Where scripts run</strong> on Workbench's plugin page (<strong class="text-text">Settings → Plugins → Workbench → Settings</strong>). The next run goes to the runner; running ones finish where they started.</p>
+      <h2 id="how-it-works" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. How it works</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The server sends each run to the runner over HTTP with a shared token: the plugin's code, the run's memory and time limits, and its input.</li><li>The runner only computes. Every wiki call the script makes travels back to the server that started the run and is checked and answered there, as the person. The runner holds no database, credential, secret or network access of any plugin.</li><li>It is stateless: any server can send any run to any runner, and more replicas add capacity. Runs, progress and Stop stay with the server.</li><li>Stop, Stop all scripts and time limits end the request; the runner closes the sandbox at once.</li></ul>
+      <h2 id="run-the-runner" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Run the runner</h2>
+      <p class="text-muted mb-4">The runner is published as a container image, <strong class="text-text"><span class="font-mono text-sm break-words">ghcr.io/openapi-studio/depotex-plugin-runner</span></strong>, tagged like the other images (pin a version or <span class="font-mono text-sm break-words">sha-…</span> tag). It is one static program running as a non-root user, listening on port <strong class="text-text">8090</strong>, with no data of its own.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted"># One token, at least 16 characters, shared by the runner and the servers.
+export PLUGIN_RUNNER_TOKEN=$(openssl rand -hex 24)
+
+# The runner
+docker run -d --name plugin-runner -p 8090:8090 \
+  -e PLUGIN_RUNNER_TOKEN \
+  ghcr.io/openapi-studio/depotex-plugin-runner:&lt;version&gt;
+
+# Every wiki server
+PLUGIN_RUNNER_URL=http://plugin-runner:8090
+PLUGIN_RUNNER_TOKEN=&lt;the same token&gt;</code></pre>
+      <p class="text-muted mb-4">Restart the servers, then set <strong class="text-text">Where scripts run</strong> to <span class="font-mono text-sm break-words">runner</span> on Workbench's plugin page and save (Workbench's <strong class="text-text">Settings</strong> tab then shows <strong class="text-text">The dedicated runner</strong>). A run in the console shows it is working; <strong class="text-text">Run history</strong> lists it as usual.</p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Don't expose the runner outside your network. Only the wiki servers should reach it, and it needs no outgoing connections but DNS.</p></div>
+      <h2 id="environment-variables" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Environment variables</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>Where</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">PLUGIN_RUNNER_URL</span></td><td>Servers</td><td>—</td><td>The runner's address, <span class="font-mono text-sm break-words">http://</span> or <span class="font-mono text-sm break-words">https://</span>. Without it, runs set to the runner fail. Needs <span class="font-mono text-sm break-words">PLUGIN_RUNNER_TOKEN</span></td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_RUNNER_TOKEN</span></td><td>Both</td><td>—</td><td>The bearer token the server presents. Required on the runner, at least 16 characters. Rotate it by changing it on both and restarting them</td></tr><tr><td><span class="font-mono text-sm break-words">BIND_ADDR</span>, <span class="font-mono text-sm break-words">PORT</span></td><td>Runner</td><td><span class="font-mono text-sm break-words">127.0.0.1</span>, <span class="font-mono text-sm break-words">8090</span> (the image: <span class="font-mono text-sm break-words">0.0.0.0</span>, <span class="font-mono text-sm break-words">8090</span>)</td><td>Where it listens</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_MAX_MEMORY</span></td><td>Both</td><td><span class="font-mono text-sm break-words">67108864</span> (64 MiB)</td><td>Memory per sandbox for console runs and steps. The lower of the server's and the runner's applies</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_JOB_MAX_MEMORY</span></td><td>Both</td><td><span class="font-mono text-sm break-words">268435456</span> (256 MiB)</td><td>The most a background job's sandbox may have; at least <span class="font-mono text-sm break-words">PLUGIN_MAX_MEMORY</span>. Set the same value on both</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_SCRIPT_SLOTS</span></td><td>Both</td><td>Runner: its CPUs, at least 2. Server: <span class="font-mono text-sm break-words">PLUGIN_MAX_CONCURRENT</span>'s</td><td>Scripts running at once (on a server: in-process scripts)</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_SCRIPT_CONCURRENCY</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">2</span></td><td>Scripts of one plugin running at once per server, unless the plugin asks for fewer or more (Workbench asks for 4)</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_SCRIPT_MAX_HOST_CALLS</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">20000</span></td><td>The most wiki calls one script call may make (script steps' background runs)</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_SCRIPT_MAX_TIMEOUT</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">5m</span></td><td>The longest a script call other than a job may run</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_JOB_MAX_HOST_CALLS</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">60000</span></td><td>The most wiki calls one background job may make</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_JOB_MAX_DURATION</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">1h</span></td><td>The longest a background job may run (Workbench's jobs stop at 30 minutes)</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_SCRIPT_STOP_GRACE</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">3s</span></td><td>How long a stopped script gets to end by itself before it is cut off</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_EGRESS_PROXY</span></td><td>Servers</td><td>—</td><td>Send <span class="font-mono text-sm break-words">http.fetch</span> requests through this HTTP proxy. Hosts are still resolved first and refused if private; the proxy must refuse private addresses too</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_EGRESS</span></td><td>Servers</td><td><span class="font-mono text-sm break-words">true</span></td><td><span class="font-mono text-sm break-words">false</span> blocks every plugin web request, <span class="font-mono text-sm break-words">http.fetch</span> included</td></tr><tr><td><span class="font-mono text-sm break-words">PLUGIN_DATABASE_URL</span></td><td>Servers</td><td>the wiki's database</td><td>Postgres for plugin schemas, Workbench's included. A separate database is recommended</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The other plugin variables are in <a href="plugins.html#settings" class="text-cta hover:underline">Plugins</a>. The runner reads none of the wiki's settings, database or secrets.</p>
+      <h2 id="kubernetes-and-helm" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Kubernetes and Helm</h2>
+      <p class="text-muted mb-4">The Wiki has no Helm chart of its own yet (see <a href="install.html" class="text-cta hover:underline">Install</a>). The runner is the same one the Depotex Helm chart deploys with its <span class="font-mono text-sm break-words">pluginRunner</span> values; on Kubernetes, use them as they are with that chart, or as the template for your own manifests:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">pluginRunner:
+  enabled: true
+  image:
+    repository: ghcr.io/openapi-studio/depotex-plugin-runner
+    tag: &quot;&quot;                 # the chart&#x27;s appVersion
+  replicas: 2
+  tokenSecret:
+    name: plugin-runner     # a Secret you create
+    key: PLUGIN_RUNNER_TOKEN
+  scriptSlots: 8
+  maxMemory: &quot;&quot;             # 64 MiB
+  jobMaxMemory: &quot;268435456&quot; # 256 MiB; the backend gets the same
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 2560Mi }   # 8 slots x 256 MiB + 512 MiB
+
+backend:
+  plugins:
+    databaseSecret: { name: plugin-db, key: PLUGIN_DATABASE_URL }
+
+networkPolicy:
+  enabled: true</code></pre>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A Deployment and a Service on port 8090. The servers get <span class="font-mono text-sm break-words">PLUGIN_RUNNER_URL</span> and the token from the same Secret.</li><li><strong class="text-text">Readiness:</strong> <span class="font-mono text-sm break-words">GET /healthz</span> every 10 s. <strong class="text-text">Liveness:</strong> <span class="font-mono text-sm break-words">GET /healthz</span> after 5 s, every 20 s, restarted after 6 failures.</li><li>With <span class="font-mono text-sm break-words">networkPolicy.enabled</span>, only the backend reaches the runner, and the runner reaches nothing but DNS.</li><li><span class="font-mono text-sm break-words">nodeSelector</span>, <span class="font-mono text-sm break-words">tolerations</span>, <span class="font-mono text-sm break-words">affinity</span> and <span class="font-mono text-sm break-words">podAnnotations</span> put the runner on nodes of its own.</li></ul>
+      <h2 id="health-checks" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Health checks</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">GET /healthz</span> answers <span class="font-mono text-sm break-words">200</span> (<span class="font-mono text-sm break-words">ok</span> and its version) while the runner serves; it needs no token. Runs go to <span class="font-mono text-sm break-words">POST /v1/run</span> with the bearer token; anything else answers <span class="font-mono text-sm break-words">404</span>, and a missing or wrong token <span class="font-mono text-sm break-words">401</span>. Watch the servers' logs and <strong class="text-text">Run history</strong> for failed runs.</p>
+      <h2 id="sizing" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Sizing</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Memory:</strong> slots × <span class="font-mono text-sm break-words">PLUGIN_JOB_MAX_MEMORY</span> plus about 512 MiB for compiled plugins and the process. With 8 slots and 256 MiB jobs: 2.5 GiB. Fewer slots or smaller jobs need less.</li><li><strong class="text-text">CPU:</strong> each running script uses up to one core. Slots default to the runner's CPUs.</li><li><strong class="text-text">Replicas:</strong> add replicas for more scripts at once, and at least two so a restart doesn't fail runs.</li><li><strong class="text-text">On the servers</strong> (in-process): scripts share <span class="font-mono text-sm break-words">PLUGIN_SCRIPT_SLOTS</span> with the server's work. Leave headroom for 64 MiB per console run and 256 MiB per background job.</li><li>When every slot is busy, a run fails with *the server is busy running other scripts; try again*.</li></ul>
+      <h2 id="when-the-runner-is-down" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. When the runner is down</h2>
+      <p class="text-muted mb-4">Runs set to the runner fail; they never run on the server instead, because the runner was chosen on purpose.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>What happens</th><th>What people see</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">PLUGIN_RUNNER_URL</span> isn't set, or the runner can't be reached</td><td>Console runs fail with *the dedicated plugin runner can't be reached; ask an administrator (the plugin's run mode is set to the runner)*; script steps fail in the run log</td></tr><tr><td>A runner pod goes away during runs</td><td>Those runs fail; the next ones go to another replica</td></tr><tr><td>The token is wrong</td><td>As if the runner can't be reached</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">To keep scripts working while you fix it, set <strong class="text-text">Where scripts run</strong> back to <span class="font-mono text-sm break-words">in_process</span>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
