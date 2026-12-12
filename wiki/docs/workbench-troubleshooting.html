@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workbench troubleshooting and FAQ — Wiki Docs</title>
+  <meta name="description" content="What Workbench's messages mean and what to do, and answers to common questions about scripts">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h1 class="vc-h1">Workbench troubleshooting and FAQ</h1>
+      <p class="vc-lede">What Workbench's messages mean and what to do, and answers to common questions about scripts</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="the-console-isn-t-there" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The console isn't there</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">No Workbench under Plugins:</strong> scripts are switched off (<strong class="text-text">Let people run scripts</strong> is off by default), you don't hold <strong class="text-text">Run scripts</strong>, the plugin isn't installed or active, or the licence is below Pro. Ask an administrator; see <a href="../admin/workbench-setup.html" class="text-cta hover:underline">Set up Workbench</a>.</li><li><strong class="text-text">You don't have the Run scripts permission.</strong> Only super admins and organization admins hold it in this release.</li><li><strong class="text-text">The admin console is for super admins.</strong> <strong class="text-text">Settings → Workbench</strong> is the admin console; use <strong class="text-text">Plugins → Workbench</strong> instead.</li><li><strong class="text-text">An admin stopped all scripts. New runs are paused until they switch scripts back on.</strong> A super admin used <strong class="text-text">Stop all scripts</strong>; wait for them to switch scripts back on.</li></ul>
+      <h2 id="messages-when-you-run-a-script" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Messages when you run a script</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>*Write a script first.*</td><td><strong class="text-text">Script</strong> is empty</td></tr><tr><td>*A script is at most 100,000 characters.*</td><td>Move parts into <a href="workbench.html#functions" class="text-cta hover:underline">functions</a></td></tr><tr><td>*You already have a script running; wait for it to end.*</td><td>One run at a time in the console (two in the admin console). Wait, or select <strong class="text-text">Stop</strong></td></tr><tr><td>*Changes from user scripts are switched off; use Dry run.*</td><td>Your administrator allows only dry runs</td></tr><tr><td>*Too many calls right now; try again in a minute.* / *Too many runs started; try again in a minute.*</td><td>You started more than 30 runs in a minute</td></tr><tr><td>*The script ran out of time*</td><td>It took longer than its seconds (30 at most in the console). Do less per run, or use a background job in the admin console</td></tr><tr><td>*The script ran out of memory*</td><td>It kept too much at once (about 40 MiB in the console). Keep only the fields you need (ids, titles, dates), not whole pages, in lists</td></tr><tr><td>*The script was stopped*</td><td>You selected <strong class="text-text">Stop</strong>, or a super admin stopped all scripts</td></tr><tr><td>*The script was stopped: scripts were switched off*</td><td>An administrator switched scripts off while it ran</td></tr><tr><td>*The script waited for something that never happened*</td><td>A promise never settled. Scripts have no timers: don't wait on <span class="font-mono text-sm break-words">setTimeout</span> or a promise nothing resolves</td></tr><tr><td>*Line N: TypeError: not a function*</td><td>A misspelt call, such as <span class="font-mono text-sm break-words">wiki.search</span> for <span class="font-mono text-sm break-words">wiki.pages.search</span>. The <a href="workbench.html#functions" class="text-cta hover:underline">Functions</a> tab lists the built-in calls</td></tr><tr><td>*Line N: Error: this run may make at most N wiki calls* (or *changes*)</td><td>The run reached its limit. What it changed so far stays changed; run it again for the rest, or narrow it</td></tr><tr><td>*query needs at least one word*</td><td><span class="font-mono text-sm break-words">wiki.pages.search</span> needs words. To list pages by label, use <span class="font-mono text-sm break-words">wiki.labels.pages</span>; for a whole space, <span class="font-mono text-sm break-words">wiki.pages.tree</span></td></tr><tr><td>*give label, prefix or space*</td><td><span class="font-mono text-sm break-words">wiki.labels.all</span> needs a <span class="font-mono text-sm break-words">prefix</span> or a <span class="font-mono text-sm break-words">space</span></td></tr><tr><td>*a page is named by its id, such as "OPS/1a2b3c" (got …)*</td><td>Pass a page's <span class="font-mono text-sm break-words">id</span> (space key, slash, id) or the page object, not its title</td></tr><tr><td>*Too many requests This person's budget for this kind of change is used up for the moment. Nothing was changed. Wait N seconds, then try once more; do not loop.*</td><td>The wiki's per-person budget for publishing, comments or labels. Change fewer pages per run, or run it in the background in the admin console, where <span class="font-mono text-sm break-words">admin.batch</span> carries on past single failures</td></tr><tr><td>*wiki_script_calls_paced: Too many wiki calls this minute; slow down*</td><td>More than 1,200 wiki calls a minute across your runs</td></tr><tr><td>*ReferenceError: admin is not defined* / *http is not defined*</td><td><span class="font-mono text-sm break-words">admin</span> and <span class="font-mono text-sm break-words">http</span> exist only in the admin console</td></tr><tr><td>*list_people works only in the admin console* (or another tool)</td><td>An administrator's tool called by <span class="font-mono text-sm break-words">wiki.call</span> in the console</td></tr><tr><td>*the dedicated plugin runner can't be reached; ask an administrator (the plugin's run mode is set to the runner)*</td><td>Scripts are set to run on the dedicated runner and it is down. See <a href="../admin/workbench-runner.html#when-the-runner-is-down" class="text-cta hover:underline">The dedicated runner</a></td></tr><tr><td>*the server is busy running other scripts; try again*</td><td>Every script slot on the server is in use</td></tr><tr><td>*the plugin is paused after repeated failures; try again in a minute*</td><td>The plugin failed several times in a row on this server and is paused for a minute</td></tr><tr><td>*the server running it stopped*</td><td>The server restarted during the run. Run it again</td></tr></tbody></table></div>
+      <h2 id="put-back-didn-t-undo-everything" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Put back didn't undo everything</h2>
+      <p class="text-muted mb-4">Only labels, moves and new pages can be put back. Edits, comments, archived pages and outside requests are marked <strong class="text-text">Can't be put back</strong>: restore an edited page from its <a href="page-history-and-versions.html" class="text-cta hover:underline">versions</a>, and archived pages from the space. A move whose old parent is gone stays where it is, and the run says so.</p>
+      <h2 id="a-page-i-created-isn-t-found" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. A page I created isn't found</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">wiki.pages.create</span> makes a <strong class="text-text">draft</strong>: it has no published version, no text to read, and doesn't show in searches or label lists. Publish it with <span class="font-mono text-sm break-words">wiki.pages.update(id, { content })</span>.</p>
+      <h2 id="faq" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. FAQ</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>Can a script see pages I can't?</td><td>No. It runs as you, with your permissions and space roles. A step runs as its automation's owner, in its own space only.</td></tr><tr><td>Can a script delete pages?</td><td>No. It can archive them; archived pages can be restored from the space.</td></tr><tr><td>Is my output kept?</td><td>No. Run records keep who ran what, when, the script and what it changed, for 30 days by default. The output is held only until you read it, at most 15 minutes, and files for an hour.</td></tr><tr><td>Who can see my scripts and runs?</td><td>Your saved scripts and unpublished functions are yours alone. Super admins see everyone's run records under <strong class="text-text">Run history</strong>.</td></tr><tr><td>Can members run scripts?</td><td>Not in this release: <strong class="text-text">Run scripts</strong> is held by super admins and organization admins.</td></tr><tr><td>Can a script call another website?</td><td>Only in the admin console, and only hosts an administrator listed. See <a href="../admin/workbench-admin-console.html#outside-services" class="text-cta hover:underline">Outside services</a>.</td></tr><tr><td>Can I use npm packages?</td><td>No. Scripts have the <a href="workbench-api.html" class="text-cta hover:underline">API</a>, the JavaScript language and your functions, nothing else.</td></tr><tr><td>Does a dry run touch the wiki?</td><td>It reads; it never changes. Calls that would change something are listed and skipped.</td></tr><tr><td>What happens to my scripts when my account is erased?</td><td>Your scripts, unpublished functions and run records are deleted. Functions a super admin published stay, without your name.</td></tr><tr><td>Which JavaScript is it?</td><td>Modern JavaScript in the QuickJS engine. No browser or Node.js objects such as <span class="font-mono text-sm break-words">window</span>, <span class="font-mono text-sm break-words">fetch</span>, <span class="font-mono text-sm break-words">setTimeout</span> or <span class="font-mono text-sm break-words">require</span>.</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

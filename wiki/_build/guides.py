@@ -29,12 +29,14 @@ ADMIN = [
     "personal-data",
     "system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin",
     "automation", "plugins",
+    "workbench-setup", "workbench-admin-console", "workbench-runner",
     "kee-setup", "kee-providers", "kee-access", "kee-limits", "kee-data", "kee-outside-apps", "kee-search",
     "known-issues", "faq", "support",
 ]
 
 # In docs/, listed in both sidebars.
-SHARED = ["changelog", "api-tokens", "oauth-applications", "spaces", "access-requests", "automate-a-space", "covers", "space-sidebar", "events", "kee-tools", "kee-scheduled-help", "kee-space-digest"]
+SHARED = ["changelog", "api-tokens", "oauth-applications", "spaces", "access-requests", "automate-a-space", "covers", "space-sidebar", "events", "kee-tools", "kee-scheduled-help", "kee-space-digest",
+          "workbench", "workbench-api", "workbench-automations", "workbench-cookbook", "workbench-troubleshooting"]
 
 USER_GROUPS = [
     ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "alerts",
@@ -44,6 +46,7 @@ USER_GROUPS = [
                         "attachments-and-media", "files-and-attachments", "slides", "lists-of-pages", "tasks", "link-cards",
                         "labels-and-feedback", "import-and-export", "mirror-spaces", "blogs", "whiteboards"]),
     ("Kee (AI)", ["kee", "kee-editor", "kee-writing-helpers", "kee-suggestions", "kee-images", "kee-summaries", "ask-kee", "kee-studio", "connect-ai-apps", "kee-scheduled-help", "kee-space-digest", "kee-import-cleanup", "kee-tools"]),
+    ("Workbench (scripts)", ["workbench", "workbench-api", "workbench-automations", "workbench-cookbook", "workbench-troubleshooting"]),
     ("Q&A", ["qna"]),
     ("Calendar & analytics", ["calendar", "space-calendars", "calendar-events", "my-calendar", "calendar-blocks", "analytics"]),
     ("Mobile", ["mobile"]),
@@ -58,6 +61,8 @@ ADMIN_GROUPS = [
                    "oauth-applications", "api-tokens", "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),
     ("Spaces & content", ["spaces", "access-requests", "covers", "space-sidebar", "analytics-settings", "calendar-feeds", "confluence-import", "template-library", "space-automations", "automate-a-space", "qna-moderation"]),
     ("Kee (AI)", ["kee-setup", "kee-providers", "kee-access", "kee-limits", "kee-data", "kee-search", "kee-outside-apps", "kee-scheduled-help", "kee-space-digest", "kee-tools"]),
+    ("Workbench (scripts)", ["workbench-setup", "workbench-admin-console", "workbench-runner", "workbench", "workbench-api",
+                             "workbench-automations", "workbench-cookbook", "workbench-troubleshooting"]),
     ("Security", ["security-hardening", "anonymous-access", "search-engines-and-robots", "policies",
                   "logging-and-audit", "personal-data"]),
     ("Operate", ["system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin",

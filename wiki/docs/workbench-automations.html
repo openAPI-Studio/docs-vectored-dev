@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script steps in automations — Wiki Docs</title>
+  <meta name="description" content="Run a script and Script check in space automations, their settings, input and outputs, background runs, and the eight Workbench templates">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <h1 class="vc-h1">Script steps in automations</h1>
+      <p class="vc-lede">Run a script and Script check in space automations, their settings, input and outputs, background runs, and the eight Workbench templates</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">With Workbench active, <a href="automate-a-space.html" class="text-cta hover:underline">space automations</a> get two steps that run JavaScript, and eight templates built on them. A space admin builds them in <strong class="text-text">Space settings → Automations</strong>; they're listed under <strong class="text-text">From plugins</strong> in the <strong class="text-text">+</strong> menu.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Step</th><th>What it is</th></tr></thead><tbody><tr><td><strong class="text-text">Run a script</strong></td><td>An action: runs a script that can read and change pages of the automation's space. What it returns goes to later steps</td></tr><tr><td><strong class="text-text">Script check</strong></td><td>A condition: runs a read-only script; true or false decides which way the automation goes</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Needs:</strong> Workbench active, with <strong class="text-text">Let people run scripts</strong> and <strong class="text-text">Script steps in automations</strong> both on (see <a href="../admin/workbench-setup.html" class="text-cta hover:underline">Set up Workbench</a>), and an owner who holds <strong class="text-text">Run scripts</strong>.</p>
+      <h2 id="how-a-script-step-runs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. How a script step runs</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">As the automation's owner</strong>, with the owner's access, like the automation's other steps. The owner must still hold <strong class="text-text">Run scripts</strong> when it runs.</li><li><strong class="text-text">In the automation's own space only.</strong> The script can't read or change another space: a call outside it fails with *this script works only in the space ENG*, and tools that reach across spaces aren't offered (*… isn't available to a script tied to one space*).</li><li><strong class="text-text">The script is copied into the step</strong> when the automation is saved. What runs is what the space admin saw and saved; changing a function in the library doesn't change saved steps' scripts (functions are still called by name when they run).</li><li>In a fresh sandbox, like a console run, with the step limits: 100 wiki calls and 25 changes by default (see <a href="../admin/workbench-setup.html#limits" class="text-cta hover:underline">Limits</a>). There is no dry run: a step's changes are made.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/workbench-automation-step.png" alt="A Run a script step in the automation builder: the script, Page, Space, Input, time limit and Run in the background" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">workbench-automation-step.png</p>
+          <p class="text-xs text-muted max-w-md">A Run a script step in the automation builder: the script, Page, Space, Input, time limit and Run in the background</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A Run a script step in the automation builder: the script, Page, Space, Input, time limit and Run in the background</figcaption>
+      </figure>
+      <h2 id="run-a-script" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Run a script</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Script</strong></td><td>—</td><td>The JavaScript. Required</td></tr><tr><td><strong class="text-text">Page</strong></td><td><span class="font-mono text-sm break-words">{{space.key}}/{{page.id}}</span></td><td>A page id, passed as <span class="font-mono text-sm break-words">input.page</span>: the page the automation started for. Empty for schedules and other triggers without a page, or pick one</td></tr><tr><td><strong class="text-text">Space</strong></td><td><span class="font-mono text-sm break-words">{{space.key}}</span></td><td>This automation's space; the script can't reach others. Anything else fails the step: *A script step works only in its automation's own space*</td></tr><tr><td><strong class="text-text">Input</strong></td><td>—</td><td>Text or JSON passed as <span class="font-mono text-sm break-words">input.value</span>, such as <span class="font-mono text-sm break-words">{{payload.user_id}}</span></td></tr><tr><td><strong class="text-text">Time limit (seconds)</strong></td><td>5</td><td>Up to 30</td></tr><tr><td><strong class="text-text">Run in the background</strong></td><td>Off</td><td>For long work, up to 30 minutes. The step ends at once and later steps get only the job's id (<span class="font-mono text-sm break-words">job</span>)</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The script reads:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Value</th><th>What it is</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">input.page</span></td><td>The page id from <strong class="text-text">Page</strong>, or <span class="font-mono text-sm break-words">null</span></td></tr><tr><td><span class="font-mono text-sm break-words">input.space</span></td><td>The space key</td></tr><tr><td><span class="font-mono text-sm break-words">input.value</span></td><td><strong class="text-text">Input</strong>: parsed when it is a JSON object or list, otherwise text</td></tr><tr><td><span class="font-mono text-sm break-words">input.automation</span>, <span class="font-mono text-sm break-words">input.run</span></td><td>The automation's and the run's ids</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">What the script returns is the step's result. Later steps read it as <span class="font-mono text-sm break-words">{{steps.&lt;step&gt;.&lt;output&gt;}}</span>:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Output</th><th>What it holds</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">result</span></td><td>The whole result (the outputs together fit in 16 KiB)</td></tr><tr><td><span class="font-mono text-sm break-words">text</span></td><td>The result as text, up to 2,000 characters</td></tr><tr><td><span class="font-mono text-sm break-words">ok</span></td><td>The result's <span class="font-mono text-sm break-words">ok</span> member if it has one, otherwise whether the result is truthy</td></tr><tr><td><span class="font-mono text-sm break-words">count</span></td><td>The result's <span class="font-mono text-sm break-words">count</span>, the length of a returned list, a returned number, or the number of <span class="font-mono text-sm break-words">items</span></td></tr><tr><td><span class="font-mono text-sm break-words">items</span></td><td>A returned list, or the result's <span class="font-mono text-sm break-words">items</span></td></tr><tr><td><span class="font-mono text-sm break-words">missing</span>, <span class="font-mono text-sm break-words">pages</span>, <span class="font-mono text-sm break-words">message</span></td><td>The result's members of that name</td></tr><tr><td><span class="font-mono text-sm break-words">job</span></td><td>The background job's id, with <strong class="text-text">Run in the background</strong></td></tr></tbody></table></div>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">// A Run a script step: count the page&#x27;s words and report.
+const page = wiki.pages.get(input.page);
+const words = util.text.words(page.text).length;
+({ ok: words &gt;= 50, count: words, message: page.title + &#x27; has &#x27; + words + &#x27; words.&#x27; })</code></pre>
+      <p class="text-muted mb-4">A step can raise the triggers its changes cause (page created, published, moved, labels changed, changed, comment added), like the wiki's own steps; a trigger a step raises never starts the automation that ran it.</p>
+      <h2 id="script-check" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Script check</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Script</strong></td><td>—</td><td>Read-only JavaScript. Its result decides: a truthy result, or an object whose <span class="font-mono text-sm break-words">ok</span> is truthy, takes the <strong class="text-text">then</strong> branch</td></tr><tr><td><strong class="text-text">Page</strong>, <strong class="text-text">Space</strong>, <strong class="text-text">Input</strong></td><td>As for Run a script</td><td>As for Run a script</td></tr><tr><td><strong class="text-text">Time limit (ms)</strong></td><td>500</td><td>Up to 2,000</td></tr></tbody></table></div>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">// A Script check: is this page labelled runbook and older than 180 days?
+const page = wiki.pages.get(input.page);
+(page.labels || []).includes(&#x27;runbook&#x27;) &amp;&amp; util.dates.daysSince(page.updated) &gt; 180</code></pre>
+      <h2 id="background-runs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Background runs</h2>
+      <p class="text-muted mb-4">With <strong class="text-text">Run in the background</strong> the script runs as a job of up to 30 minutes, with up to 20,000 wiki calls and 1,000 changes (or the <strong class="text-text">Background jobs</strong> settings, if lower). The step itself only starts it, and later steps get <span class="font-mono text-sm break-words">job</span>. The job shows in the owner's <strong class="text-text">My runs</strong> as a <strong class="text-text">Background job</strong>, with its changes and <strong class="text-text">Put back</strong>.</p>
+      <h2 id="when-a-step-fails" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. When a step fails</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>The run log says</th><th>Why</th></tr></thead><tbody><tr><td><strong class="text-text">Scripts are switched off</strong></td><td><strong class="text-text">Let people run scripts</strong> or <strong class="text-text">Script steps in automations</strong> is off, or the owner no longer holds <strong class="text-text">Run scripts</strong></td></tr><tr><td><strong class="text-text">Scripts are switched off: an admin stopped all scripts</strong></td><td>A super admin used <strong class="text-text">Stop all scripts</strong></td></tr><tr><td><strong class="text-text">The step has no script</strong></td><td><strong class="text-text">Script</strong> is empty</td></tr><tr><td><strong class="text-text">This step needs its automation's space ({{space.key}})</strong></td><td><strong class="text-text">Space</strong> was emptied</td></tr><tr><td><strong class="text-text">The script failed: Line N: …</strong></td><td>The script threw an error; the line says where</td></tr><tr><td><strong class="text-text">This step already made changes in an earlier try; it won't repeat them</strong></td><td>A step that changed something and then failed isn't retried, so its changes aren't made twice</td></tr><tr><td><strong class="text-text">Workbench couldn't start the background run: …</strong></td><td>The background job couldn't start, for example because the owner already has three jobs running</td></tr><tr><td><strong class="text-text">plugin limit reached</strong></td><td>The plugin's calls a minute or a day ran out (see <a href="../admin/plugins.html#automation-steps" class="text-cta hover:underline">Automation steps</a>)</td></tr></tbody></table></div>
+      <h2 id="templates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Templates</h2>
+      <p class="text-muted mb-4">Workbench adds eight ready-made automations to the template gallery (<strong class="text-text">Browse all templates</strong>), among the others under their kind (<strong class="text-text">Pages</strong>, <strong class="text-text">People</strong>, <strong class="text-text">Schedules</strong>); their cards say <strong class="text-text">workbench</strong> where the others name their trigger. Each copies its script into a <strong class="text-text">Run a script</strong> step, so you see and can change exactly what it runs. Templates that write a report need a page picked first: the builder outlines the step until you do.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/workbench-templates.png" alt="The template gallery with Workbench&#x27;s eight templates, each card marked workbench" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">workbench-templates.png</p>
+          <p class="text-xs text-muted max-w-md">The template gallery with Workbench's eight templates, each card marked workbench</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The template gallery with Workbench's eight templates, each card marked workbench</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Template</th><th>When</th><th>What it does</th><th>Set before saving</th></tr></thead><tbody><tr><td><strong class="text-text">Check required sections</strong></td><td>A page is published</td><td>Looks for the headings *Owner* and *Summary* and, if any is missing, comments *This page needs these sections: …*</td><td>The headings, in the script's <span class="font-mono text-sm break-words">required</span> list</td></tr><tr><td><strong class="text-text">Label by title</strong></td><td>A page is created</td><td>Adds labels from words in its title: *RFC* → <span class="font-mono text-sm break-words">rfc</span>, *Runbook* → <span class="font-mono text-sm break-words">runbook</span>, *Postmortem* or *Post-mortem* → <span class="font-mono text-sm break-words">postmortem</span>, *ADR* → <span class="font-mono text-sm break-words">adr</span></td><td>The words and labels, in the script's <span class="font-mono text-sm break-words">rules</span></td></tr><tr><td><strong class="text-text">Owner left</strong></td><td>Someone leaves the space</td><td>Finds pages they created or changed (searching the words of the space's page titles) and notifies the space admins: *Pages of someone who left {space}*. Runs for up to 30 seconds</td><td>Nothing</td></tr><tr><td><strong class="text-text">Space summary</strong></td><td>Fridays at 16:00</td><td>Counts all pages, new and changed this week, and not changed for a year, and writes the table on a dashboard page. In the background</td><td>The dashboard page (<strong class="text-text">Page</strong>)</td></tr><tr><td><strong class="text-text">Broken links report</strong></td><td>Mondays at 6:00</td><td>Writes a report page listing links to pages that are gone. In the background</td><td>The report page (<strong class="text-text">Page</strong>)</td></tr><tr><td><strong class="text-text">Orphan pages</strong></td><td>The 1st of each month at 6:00</td><td>Lists pages below the top level that no other page links to, on a report page. In the background</td><td>The report page (<strong class="text-text">Page</strong>)</td></tr><tr><td><strong class="text-text">Archive old meeting notes</strong></td><td>The 1st of each month at 5:00</td><td>Moves pages labelled <span class="font-mono text-sm break-words">meeting-notes</span> that haven't changed for 90 days under an Archive page. In the background</td><td>The Archive page (<strong class="text-text">Page</strong>); the label in <strong class="text-text">Input</strong></td></tr><tr><td><strong class="text-text">Bulk relabel</strong></td><td>Run by hand</td><td>Renames a label on every page of the space: <strong class="text-text">Input</strong> is the old and the new label, such as <span class="font-mono text-sm break-words">draft wip</span>. In the background</td><td><strong class="text-text">Input</strong></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Schedules use the space's time zone, as for any scheduled automation. A super admin can hide any of these templates in every space under <strong class="text-text">Settings → Space automations → Templates offered</strong>, where plugin templates are listed under <strong class="text-text">From the plugin workbench</strong> (see <a href="../admin/space-automations.html" class="text-cta hover:underline">Space automations</a>).</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted"><strong class="text-text">Owner left</strong> finds pages by searching the words of page titles in the space, filtered to the person (the search needs words). A page whose title shares no common word with others in the space can be missed.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

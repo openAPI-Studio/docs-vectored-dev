@@ -939,6 +939,7 @@ USER_A = [
                 ["**Kee: suggest labels**", "When someone publishes a page, Kee suggests labels from the space's own in a comment"],
                 ["**Kee: route feedback**", "When a form calls in, Kee sorts the message into bug, idea or question and creates a page under the parent you pick for each"],
             ]),
+            P("Plugins can add templates of their own, shown among the others with the plugin's name on the card: with [Workbench](workbench-automations.html#templates) active there are eight more, from **Check required sections** to **Bulk relabel**."),
             UL([
                 "Templates with Kee steps are offered with an **Enterprise** licence while Kee steps can run; on Pro they aren't listed.",
                 "Super admins can hide templates for every space in **Settings → Space automations** (see [Space automations](space-automations.html#templates)).",

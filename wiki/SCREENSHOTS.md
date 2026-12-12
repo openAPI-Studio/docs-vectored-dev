@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-343 screenshots. Save each one into `wiki/assets/` using the
+352 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -538,6 +538,22 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `toolkit-countdown.png`
       A countdown to a launch as four cards: days, hours, minutes and seconds
 
+## Workbench
+
+- [ ] `workbench-console-dry-run.png`
+      The Workbench console after a dry run: the script, Input, Allow changes off, the result table and the changes the script would make
+- [ ] `workbench-functions.png`
+      The Functions tab: your functions and published ones with their state, and the built-in calls
+- [ ] `workbench-console-changes.png`
+      A run's record in My runs: the script and the changes it made, each marked Can be put back or Can't be put back, and Put back changes
+
+## Script steps
+
+- [ ] `workbench-automation-step.png`
+      A Run a script step in the automation builder: the script, Page, Space, Input, time limit and Run in the background
+- [ ] `workbench-templates.png`
+      The template gallery with Workbench's eight templates, each card marked workbench
+
 ## Kee: AI in the Wiki
 
 - [ ] `kee-my-limits.png`
@@ -961,6 +977,20 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Database: the connection, two stored logins with Rotate now, the rotation schedule and the servers
 - [ ] `database-rotate.png`
       The Rotate now dialog names the login that gets a new password
+
+## Set up Workbench
+
+- [ ] `workbench-plugin-settings.png`
+      Settings → Plugins → Workbench → Settings: Let people run scripts, the other switches, Where scripts run, outside hosts and the limits
+- [ ] `workbench-admin-settings.png`
+      Settings → Workbench → Settings: Stop all scripts, the current settings and the limits per kind of run
+
+## Workbench admin console
+
+- [ ] `workbench-admin-console-job.png`
+      A background job in the admin console that went through every page of every space with admin.batch, with its result and a CSV file to download
+- [ ] `workbench-runs.png`
+      Run history with Everyone's runs ticked: each run with when it started, the script, where it ran, its status and changes
 
 ## Overview
 
