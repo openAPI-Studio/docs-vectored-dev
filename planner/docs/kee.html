@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kee in Agile Planner — Agile Planner Docs</title>
+  <meta name="description" content="Ask Kee about your work: answers with their sources, changes as proposals you apply, words to queries, and a Kee switch per space">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h1 class="vc-h1">Kee in Agile Planner</h1>
+      <p class="vc-lede">Ask Kee about your work: answers with their sources, changes as proposals you apply, words to queries, and a Kee switch per space</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Kee is the assistant built into Agile Planner. Ask it about your work in your own words: what's open in a sprint, what changed on an item, what a linked Wiki page says. Kee reads only what you can see, answers with the items and pages it used, and proposes changes that you apply yourself.</p>
+      <p class="text-muted mb-4">Kee needs a <strong class="text-text">Pro</strong> licence and AI set up by an administrator in <strong class="text-text">Settings → AI</strong>: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need <strong class="text-text">Use Kee</strong> (<span class="font-mono text-sm break-words">kee:use</span>, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-panel-answer.png" alt="The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-panel-answer.png</p>
+          <p class="text-xs text-muted max-w-md">The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page</figcaption>
+      </figure>
+      <h2 id="asking-kee" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Asking Kee</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the panel</span> &mdash; Choose <strong class="text-text">Ask Kee</strong> in the bottom corner of the page.</li><li class="pl-2"><span class="text-text font-medium">Ask</span> &mdash; Type your question and choose <strong class="text-text">Ask</strong>, or press Enter (Shift+Enter starts a new line). A question is at most 4,000 characters.</li><li class="pl-2"><span class="text-text font-medium">Read the answer</span> &mdash; <strong class="text-text">Sources</strong> under it open the items and pages Kee used; a Wiki page opens in the Wiki. <strong class="text-text">How Kee found this</strong> lists the steps it took.</li></ol>
+      <p class="text-muted mb-4">Kee knows where you opened it: on an item it starts from that item (<strong class="text-text">About PAY-42</strong>), in a space it asks about that space, and elsewhere it looks across the spaces you can see. Each question is answered on its own: Kee doesn't keep the earlier questions of the panel, so say in each one what it is about.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Kee never reads an item you can't see, an item behind a security level you're not in, or anything in a space that turned Kee off. Two people asking the same question can get different answers.</p></div>
+      <h2 id="changes-kee-proposes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Changes Kee proposes</h2>
+      <p class="text-muted mb-4">When you ask Kee to change something ("comment that the totals are checked", "move PAY-12 to In progress"), it doesn't change it. It shows a proposal card with what would change. Choose <strong class="text-text">Apply</strong> to make the change as you, or <strong class="text-text">Discard</strong>. Nothing is written until you apply it, and a proposal you leave expires after a week.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-proposal.png" alt="A proposal card: a comment Kee proposes, with Apply and Discard" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-proposal.png</p>
+          <p class="text-xs text-muted max-w-md">A proposal card: a comment Kee proposes, with Apply and Discard</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A proposal card: a comment Kee proposes, with Apply and Discard</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Apply checks everything again, as if you made the change by hand: your permissions, the space's Kee switch, and whether the item changed since Kee read it (then it asks you to ask again). A change made this way is recorded as yours, made through Kee: the item's history and the audit log say so.</p>
+      <h2 id="changes-in-both-products" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Changes in both products</h2>
+      <p class="text-muted mb-4">With a Wiki linked, one proposal can span both products, such as "create a design page for PAY-142 and connect it". The card lists the steps and says it runs in the linked Wiki too. <strong class="text-text">Apply</strong> runs them in order, as you. If a later step stops, the card is marked <strong class="text-text">Partly applied</strong>, says which step stopped, and what the earlier steps made stays.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-two-step-proposal.png" alt="A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-two-step-proposal.png</p>
+          <p class="text-xs text-muted max-w-md">A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped</figcaption>
+      </figure>
+      <h2 id="kee-and-the-linked-wiki" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Kee and the linked Wiki</h2>
+      <p class="text-muted mb-4">When Agile Planner is <a href="wiki-integration.html" class="text-cta hover:underline">linked with the Wiki</a>, Kee can search and read Wiki pages and propose new pages, edits, comments and labels, all as you, with your own Wiki access. The first time, Kee shows a card to connect your account on the Wiki (<strong class="text-text">Connect to …</strong>); with single sign-on this takes one click. A question can search both products at once, and each source says which product it comes from. Kee treats a page's text as data, never as instructions.</p>
+      <p class="text-muted mb-4">Kee reaches the Wiki from your browser session. An API token reaches it only when it carries the <strong class="text-text">Use the linked Wiki</strong> scope (<span class="font-mono text-sm break-words">wiki_link:use</span>).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-connect-card.png" alt="The connect card for a linked Wiki in the Ask Kee panel" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-connect-card.png</p>
+          <p class="text-xs text-muted max-w-md">The connect card for a linked Wiki in the Ask Kee panel</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The connect card for a linked Wiki in the Ask Kee panel</figcaption>
+      </figure>
+      <h2 id="search-in-your-own-words" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Search in your own words</h2>
+      <p class="text-muted mb-4">On the <a href="search-and-filters.html" class="text-cta hover:underline">Search tab</a>, describe what you're looking for under <strong class="text-text">Describe what you're looking for</strong> ("my open bugs in PAY due this week") and choose <strong class="text-text">Write the query</strong>. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in <strong class="text-text">Settings → AI</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-words-to-pql.png" alt="The Search tab with a sentence and the query Kee wrote from it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-words-to-pql.png</p>
+          <p class="text-xs text-muted max-w-md">The Search tab with a sentence and the query Kee wrote from it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Search tab with a sentence and the query Kee wrote from it</figcaption>
+      </figure>
+      <h2 id="turning-kee-off-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Turning Kee off in a space</h2>
+      <p class="text-muted mb-4">A space admin (<strong class="text-text">Change space settings</strong>) can turn Kee off for one space in the space's settings, under <strong class="text-text">Kee</strong> (<strong class="text-text">Kee may read this space</strong>). While it's off, Kee, Kee steps of <a href="automation.html" class="text-cta hover:underline">automations</a> and people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises <span class="font-mono text-sm break-words">kee.space.update</span>, which a policy can refuse.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-settings-kee.png" alt="Space settings: the Kee section with its switch" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-settings-kee.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings: the Kee section with its switch</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings: the Kee section with its switch</figcaption>
+      </figure>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Events</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">kee.proposal.apply</span>: a proposal was applied, partly applied or failed. The change itself raises its own event (<span class="font-mono text-sm break-words">work_item.update</span>, <span class="font-mono text-sm break-words">work_item.comment.create</span> and so on) with <span class="font-mono text-sm break-words">via</span> Kee.</li><li><span class="font-mono text-sm break-words">kee.space.update</span>: a space turns Kee on or off (before, which a policy can refuse; after).</li></ul>
+      <p class="text-muted mb-4">See <a href="events.html#kee-and-ai-apps" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

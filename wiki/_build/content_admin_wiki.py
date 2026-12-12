@@ -618,6 +618,7 @@ admin:
                 ["Q&A, space calendars (several per space, My calendar, the calendar finder) and addresses for calendar apps", "Standard"],
                 ["Imports (Confluence, Markdown) and exports (Word, PDF)", "Standard"],
                 ["Anonymous access to public spaces and questions", "Standard"],
+                ["Links with Agile Planner and other Wiki installations (**Settings → Applications → Link an instance**), for [work items from Agile Planner](agile-planner.html); people connect their own account on the other side. Links with anything else (Depotex included), links made by hand and links that act as a service account need Pro", "Standard"],
                 ["Page [analytics](analytics-settings.html)", "Pro"],
                 ["[Kee](kee-setup.html), the Wiki's AI: writing help, page summaries, Ask Kee with proposed changes, Kee studio, change summaries, scheduled help and the weekly space digest, the writing helpers, title, label and duplicate suggestions, images, and [search by meaning](kee-search.html). A fallback model at another provider and the usage export by person need Enterprise", "Pro"],
                 ["[Outside AI apps](kee-outside-apps.html): people connect their own AI apps to the Wiki's built-in server (works with Kee off)", "Pro"],

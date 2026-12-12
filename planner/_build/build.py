@@ -17,11 +17,12 @@ from content import PAGES, INTRO
 # group, and every group entry must be a page.
 GROUPS = [
     ("Start here", ["getting-started", "getting-around", "spaces", "work-items", "boards", "sprints", "releases",
-                    "insights", "dashboards", "search-and-filters", "table-view", "item-templates", "collaboration",
-                    "time-tracking", "teams", "notifications"]),
+                    "planning-board", "ceremonies", "calendar", "insights", "dashboards", "search-and-filters", "table-view",
+                    "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee",
+                    "wiki-integration", "automation"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
                    "security-levels", "link-types", "notification-schemes", "attachment-settings", "dashboard-limits",
-                   "orphaned-content", "search", "configuration-health"]),
+                   "orphaned-content", "search", "ai-apps", "import", "configuration-health"]),
     ("Reference", ["permissions", "events", "rest-api", "licence-tiers", "changelog"]),
 ]
 

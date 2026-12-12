@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-92 screenshots. Save each one into `planner/assets/` using the
+131 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -216,6 +216,108 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `item-templates-menu.png`
       New from template in the table view
+
+## Planning board
+
+- [ ] `planning-board-overview.png`
+      The Timeline tab: the tree, bars on the weeks axis, a sprint band, an arrow and a red warning
+- [ ] `boards-create-planning.png`
+      The Create board dialog with Planning selected
+- [ ] `planning-board-dates-dialog.png`
+      The dates dialog of a row
+- [ ] `planning-board-dependency.png`
+      Dragging a dependency from one bar to another, and the type picker
+- [ ] `planning-board-settings.png`
+      The planning board settings dialog
+
+## Ceremonies
+
+- [ ] `ceremonies-bar.png`
+      The ceremonies bar on a Scrum board's Sprint tab
+- [ ] `ceremonies-standup.png`
+      Standup mode: one person's items with the goals, idle and flagged badges and the timer
+- [ ] `ceremonies-review.png`
+      The sprint review page with feedback
+- [ ] `ceremonies-refinement.png`
+      Refinement: backlog items with their readiness checks and the Split dialog
+- [ ] `ceremonies-story-map.png`
+      A story map with activities, steps and stories sliced by release
+- [ ] `ceremonies-retro.png`
+      A retrospective with columns, grouped cards, votes and action items
+
+## Calendar
+
+- [ ] `calendar-month.png`
+      The month view of a space calendar with sprints, a release, a standup and due dates
+- [ ] `calendar-event.png`
+      The event dialog
+- [ ] `calendar-feeds.png`
+      Calendar settings → Subscribe: feed addresses with New address and Revoke
+
+## Automation
+
+- [ ] `automation-list.png`
+      A space's Automations tab: automations with what starts them, who they act as and whether they run
+- [ ] `automation-builder.png`
+      The builder: a trigger with its filters and an action step
+- [ ] `automation-run-log.png`
+      The run log with a failed run and its trace
+- [ ] `automation-settings.png`
+      Settings → Planner → Automation
+
+## Kee in Planner
+
+- [ ] `kee-panel-answer.png`
+      The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page
+- [ ] `kee-proposal.png`
+      A proposal card: a comment Kee proposes, with Apply and Discard
+- [ ] `kee-two-step-proposal.png`
+      A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped
+- [ ] `kee-connect-card.png`
+      The connect card for a linked Wiki in the Ask Kee panel
+- [ ] `kee-words-to-pql.png`
+      The Search tab with a sentence and the query Kee wrote from it
+- [ ] `space-settings-kee.png`
+      Space settings: the Kee section with its switch
+
+## AI apps
+
+- [ ] `settings-planner-ai-apps.png`
+      Settings → Planner → AI apps: the switch, the address and what apps may do with each toolset
+
+## Wiki integration
+
+- [ ] `settings-applications-links-standard.png`
+      Settings → Applications on a Standard licence: Linked instances and Link an instance
+- [ ] `settings-applications-links-not-proven.png`
+      A linked instance marked Not proven, with Prove again
+- [ ] `planner-wiki-pages-panel.png`
+      An item's Wiki pages section with a readable page, a restricted page and the address field
+- [ ] `planner-wiki-create-page.png`
+      The Create a Wiki page dialog
+- [ ] `planner-wiki-docs-tab.png`
+      The Docs tab with a page tree and a page open
+- [ ] `planner-wiki-mapping.png`
+      The Wiki spaces mapping
+- [ ] `planner-wiki-items-from-page.png`
+      The Create work items from this page dialog
+- [ ] `planner-wiki-publish.png`
+      The Publish a page dialog
+- [ ] `planner-wiki-card-badge.png`
+      A board card with its Wiki page count
+
+## Import work
+
+- [ ] `import-new.png`
+      The Import page: source, space, the CSV file field and Check import
+- [ ] `import-report.png`
+      The dry run report with mappings, people without an account and items not imported
+- [ ] `import-hosts.png`
+      Jira on your own network: the allowed hosts list
+- [ ] `import-progress.png`
+      An import running, with its progress and Cancel import
+- [ ] `import-create-space.png`
+      The create-space dialog with Import work into it
 
 ## Comments, files & watching
 

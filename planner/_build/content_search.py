@@ -13,6 +13,7 @@ SEARCH_TAB = [
             H("Search with pickers or a query"),
             P("**Pickers** builds a query from a space key, a work type, a status, the assignee (anyone, me, unassigned) and words the items contain; the query it builds is shown underneath. **Query** takes a query in the Planner query language (PQL). Suggestions appear as you type: fields, operators, values and functions you can use. Use the arrow keys and Tab to take one. Enter runs the query; Shift+Enter adds a line."),
             P("A query that can't run is not run: each problem is shown with its column and, where there is one, a suggestion."),
+            P("With [Kee](kee.html#search-in-your-own-words) (Pro), **Describe what you're looking for** above the query turns a sentence into a query you can check and change before it runs."),
             SHOT("search-query-problem.png", "A query with an unknown field, the problem shown under the editor"),
             P("Fields of a feature a space has switched off (time tracking, AI token tracking, security levels) aren't offered while they are off in every space you see, and a query naming one finds nothing in the spaces where it is off. See [Features](spaces.html#features)."),
             H("Columns and export"),

@@ -1378,6 +1378,21 @@ curl -u "$CLIENT_ID:$CLIENT_SECRET" https://wiki.example.com/api/oauth/token \\
 # Use the access token
 curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users"""),
 
+            H("Link another installation"),
+            P("The Wiki can link with an installation of [Agile Planner](agile-planner.html) or another Wiki, so the two trust each other without anyone copying a secret by hand: **Settings → Applications → Link an instance** (`oauth_apps:manage` on both sides; both installations need their address set under **Settings → General**). Look up the other installation's address, choose the direction, and choose **Each person (impersonation)**: people connect their own account on the other side once, under **Profile → Connected apps → Linked installations**, and see there only what they may see. **Linked instances** on the same page lists each link, with **Test** and **Remove link**."),
+            P("On **Standard**, a link works only with an installation of the Wiki or Agile Planner on Standard or higher. A link with anything else (Depotex included), a link made by hand with credentials the other administrator sent (**Another administrator**, **I already have the credentials**), and a link that acts as a **Service account** need **Pro**."),
+            SHOT("settings-applications-links-standard.png", "Settings → Applications on a Standard licence: Linked instances and Link an instance"),
+            P("On Standard, the two installations prove to each other with their licences that they are ours while the link is made: the one that starts the link proves itself first, and the other one checks that licence (valid, and issued for that installation) before it sends its own. A licence that already proves a link with another address is refused. The proof lasts as long as the other side's licence, and every night (`applink-reprove`) each installation that uses the other proves the link again, so a renewed licence keeps the link working and a replaced or expired one stops it."),
+            SHOT("settings-applications-links-not-proven.png", "A linked instance marked Not proven, with Prove again"),
+            UL([
+                "A link marked **Not proven** doesn't work on Standard. Choose **Prove again** on the installation that uses the other one; if this installation is only used by the other one, prove it again there.",
+                "When a link is refused, the page says why: the other installation couldn't prove it is one of our products, or its licence already proves a link with another installation.",
+                "**Test** reports a link that isn't proven.",
+                "Both installations need a version that links with our own products on Standard.",
+                "Routes: `GET /api/app-links/proofs` (which links are proven) and `POST /api/app-links/{id}/reprove` (prove one again now), both `oauth_apps:manage`.",
+                "Events: `applink.create`, `applink.update`, `applink.delete` and `applink.connect`. A link refused on Standard raises none, and proving a link again changes no link.",
+            ]),
+
             H("AI agents"),
             P("An **AI agent** application lets an AI application use the tools that [plugins](plugins.html) serve over MCP, for the person who signs it in. The quickest way is **Connect an AI app** in the plugin's setup guide or in its panel on the plugin's page, which asks only which AI app it is (see [Connect an AI app](plugins.html)); everyone signed in finds the connection details in their [profile settings](profile-and-notifications.html) under **Access → Connect an AI agent**. To set every option yourself, register one under **Settings → Access management → Applications** with the kind **AI agent**:"),
             UL([

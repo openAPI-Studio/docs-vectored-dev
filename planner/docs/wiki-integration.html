@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents in the Wiki — Agile Planner Docs</title>
+  <meta name="description" content="Link Agile Planner with the Wiki: an item's Wiki pages, the space's Docs tab, items from a page's tasks, publishing reports">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h1 class="vc-h1">Documents in the Wiki</h1>
+      <p class="vc-lede">Link Agile Planner with the Wiki: an item's Wiki pages, the space's Docs tab, items from a page's tasks, publishing reports</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">When an administrator links Agile Planner with the <a href="../../wiki/" class="text-cta hover:underline">Wiki</a>, each work item can have Wiki pages, a space can keep its documents in Wiki spaces, and you can make items from the tasks on a page. Everything you see from the Wiki comes from it as you: a page you can't read in the Wiki shows only its address, never its title or text.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Nothing of the Wiki shows until an administrator links the two products and you connect your own account. Without a link, the Docs tab, the Wiki pages section, the card badges, the gadgets and the automation steps below don't appear. The Wiki's side of the link is described in the Wiki's docs: <a href="../../wiki/docs/agile-planner.html" class="text-cta hover:underline">Work items from Agile Planner</a>.</p></div>
+      <h2 id="link-with-the-wiki" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Link with the Wiki</h2>
+      <p class="text-muted mb-4">An administrator links the two installations in <strong class="text-text">Settings → Applications → Link an instance</strong>. It needs <span class="font-mono text-sm break-words">oauth_apps:manage</span> on both sides, and both installations need their address set under <strong class="text-text">Settings → General</strong>. Choose <strong class="text-text">Each person (impersonation)</strong>, so people connect their own account on the other side once and see there only what they may see.</p>
+      <p class="text-muted mb-4">On a <strong class="text-text">Standard</strong> licence, a link works only with an installation of the Wiki or Agile Planner on Standard or higher, so the Wiki integration needs no Pro on either side. A link with anything else (Depotex included), a link made by hand with credentials the other administrator sent (<strong class="text-text">Another administrator</strong>, <strong class="text-text">I already have the credentials</strong>), and a link that acts as a <strong class="text-text">Service account</strong> need <strong class="text-text">Pro</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-applications-links-standard.png" alt="Settings → Applications on a Standard licence: Linked instances and Link an instance" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-applications-links-standard.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Applications on a Standard licence: Linked instances and Link an instance</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Applications on a Standard licence: Linked instances and Link an instance</figcaption>
+      </figure>
+      <p class="text-muted mb-4">On Standard, the two installations prove to each other with their licences that they are ours while the link is made: the one that starts the link proves itself first, and the other one checks that licence (valid, and issued for that installation) before it sends its own. A licence that already proves a link with another address is refused. The proof lasts as long as the other side's licence, and every night each installation that uses the other proves the link again, so a renewed licence keeps the link working and a replaced or expired one stops it.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A link marked <strong class="text-text">Not proven</strong> doesn't work on Standard. Choose <strong class="text-text">Prove again</strong> on the installation that uses the other one; if this installation is only used by the other one, prove it again there.</li><li>When a link is refused, Settings → Applications says why: the other installation couldn't prove it is one of our products, or its licence already proves a link with another installation.</li><li><strong class="text-text">Test</strong> reports a link that isn't proven.</li><li>Both installations need a version that links with our own products on Standard.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-applications-links-not-proven.png" alt="A linked instance marked Not proven, with Prove again" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-applications-links-not-proven.png</p>
+          <p class="text-xs text-muted max-w-md">A linked instance marked Not proven, with Prove again</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A linked instance marked Not proven, with Prove again</figcaption>
+      </figure>
+      <h2 id="connect-your-account" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Connect your account</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open a work item</span> &mdash; Under <strong class="text-text">Wiki pages</strong>, choose <strong class="text-text">Connect account</strong>. You can also connect under <strong class="text-text">Profile → Connected apps → Linked installations</strong>.</li><li class="pl-2"><span class="text-text font-medium">Sign in</span> &mdash; Sign in to the Wiki if it asks (with single sign-on this is one click).</li><li class="pl-2"><span class="text-text font-medium">Come back</span> &mdash; You return to Agile Planner.</li></ol>
+      <p class="text-muted mb-4">Agile Planner never sees your Wiki password. Until you connect, pages show <strong class="text-text">Connect your Wiki account to see this page</strong> instead of their titles.</p>
+      <h2 id="an-item-s-wiki-pages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. An item's Wiki pages</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Wiki pages</strong> section of an item lists the pages connected to it: the title and Wiki space of each page you can read, or only its address and why (<strong class="text-text">You can't read this page</strong>). If the Wiki doesn't answer, you see the last copy you read, marked <strong class="text-text">Saved copy: the Wiki didn't answer</strong>. A page the nightly check couldn't find is marked <strong class="text-text">Page not found in the last check</strong>. Wiki addresses written in the item's text are listed under <strong class="text-text">Mentioned in the text</strong>, with the page's title if you can read it.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Connect a page</span> &mdash; Paste its address into <strong class="text-text">Page address</strong> and choose <strong class="text-text">Connect</strong>.</li><li class="pl-2"><span class="text-text font-medium">Disconnect one</span> &mdash; Choose <strong class="text-text">Disconnect page</strong> next to it.</li></ol>
+      <p class="text-muted mb-4">Connecting and disconnecting pages needs <strong class="text-text">Link items</strong> (<span class="font-mono text-sm break-words">items:link</span>) in the item's space. Board cards show how many Wiki pages an item has.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-pages-panel.png" alt="An item&#x27;s Wiki pages section with a readable page, a restricted page and the address field" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-pages-panel.png</p>
+          <p class="text-xs text-muted max-w-md">An item's Wiki pages section with a readable page, a restricted page and the address field</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An item's Wiki pages section with a readable page, a restricted page and the address field</figcaption>
+      </figure>
+      <h2 id="create-a-page-for-an-item" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Create a page for an item</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; In the item's <strong class="text-text">Wiki pages</strong> section, choose <strong class="text-text">Create page</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose where</span> &mdash; Pick the <strong class="text-text">Wiki space</strong>.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Change the <strong class="text-text">Title</strong> if you like; it starts as the item's key and summary.</li><li class="pl-2"><span class="text-text font-medium">Publish or not</span> &mdash; Tick <strong class="text-text">Publish now</strong> to publish at once; otherwise the page is a draft in the Wiki.</li><li class="pl-2"><span class="text-text font-medium">Children</span> &mdash; Tick <strong class="text-text">Also one page for each child item, under this one</strong> to make a page for each child too (at most 50 pages in all).</li><li class="pl-2"><span class="text-text font-medium">Create</span> &mdash; Choose <strong class="text-text">Create</strong>.</li></ol>
+      <p class="text-muted mb-4">The page starts with the item's key, summary, description and a link back to the item, and is connected to it. When some child pages couldn't be made, the dialog lists which and why; the others are kept.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-create-page.png" alt="The Create a Wiki page dialog" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-create-page.png</p>
+          <p class="text-xs text-muted max-w-md">The Create a Wiki page dialog</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Create a Wiki page dialog</figcaption>
+      </figure>
+      <h2 id="the-docs-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. The Docs tab</h2>
+      <p class="text-muted mb-4">A space admin maps the Wiki spaces the space keeps its documents in, at most 10. The <strong class="text-text">Docs</strong> tab then shows their page trees, a search over their pages, and the page you pick, read in the Wiki as you. Members see the tab once a Wiki space is mapped; space admins also see it before, to map one. Public readers never see it.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the tab</span> &mdash; Open the space and choose the <strong class="text-text">Docs</strong> tab.</li><li class="pl-2"><span class="text-text font-medium">Map a Wiki space</span> &mdash; Choose <strong class="text-text">Wiki spaces</strong>, then <strong class="text-text">Add Wiki space</strong>, and pick one you can read in the Wiki.</li><li class="pl-2"><span class="text-text font-medium">Releases on its calendar</span> &mdash; Tick <strong class="text-text">Show its dates on the calendar</strong> to put the space's releases on that Wiki space's calendar.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Save</strong>.</li></ol>
+      <p class="text-muted mb-4">Mapping needs <strong class="text-text">Change space settings</strong> (<span class="font-mono text-sm break-words">space:settings</span>). Whoever saves the mapping becomes its owner: Agile Planner reads the Wiki's events for it as that person. When the owner can no longer change the space's settings, Wiki updates pause and the space's admins get an alert; saving the mapping again resumes them.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-docs-tab.png" alt="The Docs tab with a page tree and a page open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-docs-tab.png</p>
+          <p class="text-xs text-muted max-w-md">The Docs tab with a page tree and a page open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Docs tab with a page tree and a page open</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-mapping.png" alt="The Wiki spaces mapping" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-mapping.png</p>
+          <p class="text-xs text-muted max-w-md">The Wiki spaces mapping</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Wiki spaces mapping</figcaption>
+      </figure>
+      <h2 id="traceability" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Traceability</h2>
+      <p class="text-muted mb-4">Under a page in the Docs tab, <strong class="text-text">Traceability</strong> lists the items connected to the page and, for each section of the page, how many items it mentions and how many of its tasks are open or done. Open tasks with no work item yet are counted, so you can see what still needs one.</p>
+      <h2 id="make-items-from-a-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Make items from a page</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; Open the page in the Docs tab and choose <strong class="text-text">Create items</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose</span> &mdash; Each open task or requirement without an item is listed. Untick <strong class="text-text">Create this item</strong> for the ones to skip, and edit summaries if needed.</li><li class="pl-2"><span class="text-text font-medium">Pick the type</span> &mdash; Choose the <strong class="text-text">Work type</strong>.</li><li class="pl-2"><span class="text-text font-medium">Create</span> &mdash; Choose <strong class="text-text">Create N items</strong>.</li></ol>
+      <p class="text-muted mb-4">Each item is made in this space as you and connected to the page, up to 50 at a time; you need <strong class="text-text">Create items</strong>. Choosing <strong class="text-text">Create</strong> again after a lost connection doesn't make the items twice.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-items-from-page.png" alt="The Create work items from this page dialog" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-items-from-page.png</p>
+          <p class="text-xs text-muted max-w-md">The Create work items from this page dialog</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Create work items from this page dialog</figcaption>
+      </figure>
+      <h2 id="publish-reports-and-meeting-notes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Publish reports and meeting notes</h2>
+      <p class="text-muted mb-4">From the Docs tab, <strong class="text-text">Publish to the Wiki</strong> writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, PI objectives, inspect and adapt, planning, review, retrospective or PI planning meeting notes, or a status page. Choose a <strong class="text-text">Wiki template</strong> if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs <strong class="text-text">Link items</strong> and raises <span class="font-mono text-sm break-words">planner.wiki.doc.publish</span>, which a policy can refuse.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-publish.png" alt="The Publish a page dialog" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-publish.png</p>
+          <p class="text-xs text-muted max-w-md">The Publish a page dialog</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Publish a page dialog</figcaption>
+      </figure>
+      <h2 id="search-and-queries" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Search and queries</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>PQL: <span class="font-mono text-sm break-words">key in wikiPages()</span> finds items with a connected page; <span class="font-mono text-sm break-words">key in wikiPagesIn("DOC")</span> those with a page in a given Wiki space; <span class="font-mono text-sm break-words">key in wikiPagesUpdated("-7d")</span> those whose pages changed since.</li><li>The global search lists matching Wiki pages next to items, only pages you can read.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-card-badge.png" alt="A board card with its Wiki page count" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-card-badge.png</p>
+          <p class="text-xs text-muted max-w-md">A board card with its Wiki page count</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A board card with its Wiki page count</figcaption>
+      </figure>
+      <h2 id="dashboards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Dashboards</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Gadget</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Wiki pages updated</strong></td><td>The pages of a space's mapped Wiki spaces that changed last</td></tr><tr><td><strong class="text-text">Work items without Wiki pages</strong></td><td>Items a query finds that have no Wiki page yet</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The gadgets show only while a Wiki is linked. See <a href="dashboards.html" class="text-cta hover:underline">Dashboards and wallboards</a>.</p>
+      <h2 id="automation" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Automation</h2>
+      <p class="text-muted mb-4"><a href="automation.html" class="text-cta hover:underline">Automations</a> get a <strong class="text-text">Wiki</strong> group of actions: create a page or a page tree, add to a page or replace a section, change labels, comment, connect a page, ask for a review, publish a report page, check whether an item has Wiki pages, and more. They also start on Wiki events: a page connected to an item or disconnected from it, a connected page updated, commented on, labelled or reviewed, a page created in a mapped Wiki space, or an item made from a page. Wiki steps run as the automation's owner with their Wiki account; an automation whose owner hasn't connected an account pauses and says so (<strong class="text-text">Its owner's Wiki account isn't connected</strong>).</p>
+      <h2 id="kee" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Kee</h2>
+      <p class="text-muted mb-4"><a href="kee.html" class="text-cta hover:underline">Kee</a> reads the Wiki pages connected to an item when you ask about it, as you, and can propose pages, edits, comments and labels in the Wiki.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Events</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">work_item.wiki_page.connected</span> and <span class="font-mono text-sm break-words">.disconnected</span> (and the item's <span class="font-mono text-sm break-words">work_item.link.create</span> and <span class="font-mono text-sm break-words">.delete</span>), <span class="font-mono text-sm break-words">planner.wiki.mapping.update</span>, <span class="font-mono text-sm break-words">planner.wiki.doc.publish</span>, <span class="font-mono text-sm break-words">planner.wiki.item_from_page</span>, and the Wiki events Agile Planner passes on (<span class="font-mono text-sm break-words">planner.wiki.page_created</span>, <span class="font-mono text-sm break-words">.page_updated</span>, <span class="font-mono text-sm break-words">.page_comment</span>, <span class="font-mono text-sm break-words">.page_labels</span>, <span class="font-mono text-sm break-words">.page_review</span>). See <a href="events.html#wiki-integration" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="background-jobs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Background jobs</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Job</th><th>Runs</th><th>Does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">planner-wiki-link-check</span></td><td>Daily at 02:20 (can be changed, switched off and run by hand)</td><td>Checks that connected pages still exist, as the person who connected each</td></tr><tr><td><span class="font-mono text-sm break-words">planner-wiki-events</span></td><td>Every minute</td><td>Reads the Wiki's events for mapped Wiki spaces, as each mapping's owner</td></tr><tr><td><span class="font-mono text-sm break-words">planner-wiki-prune-views</span></td><td>Daily at 03:40 (can be run by hand)</td><td>Removes saved copies of pages nobody has looked at for a week</td></tr><tr><td><span class="font-mono text-sm break-words">applink-reprove</span></td><td>Daily at 03:41 (can be changed and run by hand)</td><td>Proves links with our own products again, so they keep working on Standard</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
