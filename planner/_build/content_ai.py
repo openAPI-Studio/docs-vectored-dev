@@ -28,7 +28,7 @@ AI = [
             SHOT("kee-two-step-proposal.png", "A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped"),
             H("Kee and the linked Wiki"),
             P("When Agile Planner is [linked with the Wiki](wiki-integration.html), Kee can search and read Wiki pages and propose new pages, edits, comments and labels, all as you, with your own Wiki access. The first time, Kee shows a card to connect your account on the Wiki (**Connect to …**); with single sign-on this takes one click. A question can search both products at once, and each source says which product it comes from. Kee treats a page's text as data, never as instructions."),
-            P("Kee reaches the Wiki from your browser session. An API token reaches it only when it carries the **Use the linked Wiki** scope (`wiki_link:use`)."),
+            P("Kee reaches the Wiki from your browser session. An API token reaches it only when it carries the **Use the linked Wiki** scope (`wiki_link:use`); without it the call is refused with `wiki_link_not_allowed`. The same holds for automations saved with a token."),
             SHOT("kee-connect-card.png", "The connect card for a linked Wiki in the Ask Kee panel"),
             H("Search in your own words"),
             P("On the [Search tab](search-and-filters.html), describe what you're looking for under **Describe what you're looking for** (\"my open bugs in PAY due this week\") and choose **Write the query**. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in **Settings → AI**."),
@@ -41,7 +41,7 @@ AI = [
                 "`kee.proposal.apply`: a proposal was applied, partly applied or failed. The change itself raises its own event (`work_item.update`, `work_item.comment.create` and so on) with `via` Kee.",
                 "`kee.space.update`: a space turns Kee on or off (before, which a policy can refuse; after).",
             ]),
-            P("See [Events](events.html#kee-and-ai-apps)."),
+            P("See [Events](events.html#kee-and-ai-apps). Kee steps in [automations](automation.html#kee-and-the-wiki) need Enterprise."),
         ])),
 
     ("ai-apps", dict(
@@ -65,7 +65,7 @@ AI = [
                 ["**Core**", "Search items with PQL, read items, their history and comments; create, change, transition and comment on items", "Read"],
                 ["**Boards and sprints**", "Boards, sprints and releases; move items into a sprint and rank the backlog", "Read"],
                 ["**Work**", "Log work, link items to each other and to Wiki pages", "Read"],
-                ["**planning**", "Read the calendar: sprints, releases, ceremonies, events and due dates", "Read"],
+                ["**Calendars**", "Calendars of people, teams and spaces: sprints, releases, ceremonies, events, due dates and who is away", "Read"],
                 ["**Wiki**", "The linked Wiki, through the same connection and as the same person: search and read pages, a space's page tree and comments; propose pages, edits, comments and labels", "Off"],
             ]),
             P("Every connection also has the two discovery tools, which find and run the tools that aren't loaded; they apply the same checks as a direct call."),

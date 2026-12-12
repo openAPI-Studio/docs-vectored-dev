@@ -79,7 +79,7 @@ CEREMONIES = [
             P("Switch between **Month**, **Week** and **Agenda**; **Today** comes back to today. Turn layers on or off in **Calendar settings → Layers**: **Sprints**, **Releases**, **Program increments**, **Ceremonies**, **Events**, **Due dates**, **Date fields**, **Saved filters** and **Away**. Your choice is kept for every view."),
             P("Date fields and saved filters are added as layers through the [REST API](rest-api.html#ceremonies-and-calendars) for now."),
             H("Time zone"),
-            P("Pick a time zone in **Calendar settings**. Left empty, a space calendar uses the space's time zone. A repeating event keeps its local time when daylight saving time starts or ends."),
+            P("Pick a time zone in **Calendar settings**. Left empty, a space's calendar uses the space's time zone, and the other calendars UTC. Timed entries show in the calendar's zone. A repeating event keeps its local time when daylight saving time starts or ends."),
             H("Add an event"),
             STEPS([
                 "Start|Choose **Add event**.",
@@ -104,7 +104,7 @@ CEREMONIES = [
             ]),
             SHOT("calendar-feeds.png", "Calendar settings → Subscribe: feed addresses with New address and Revoke"),
             WARN("A feed address works like a password for your calendar: anyone who has it sees what you see. Don't share it. If it leaks, choose **New address** to replace it (the old one stops at once), or **Revoke** to stop it. A feed shows only what you can see when the app reads it, from 30 days ago to about two months ahead. It stops working when your account is disabled, and when you change your password or sign out your other sessions (make a new one afterwards)."),
-            NOTE("You make feed addresses only when signed in from a browser, at most 10. An API token reaches your own calendar, time off, calendar settings, reminders and personal and team events only with the `calendar:manage_events` scope."),
+            NOTE("You make feed addresses only when signed in from a browser, at most 10. An API token reaches your time off, calendar settings, reminders and personal and team events only with the `calendar:manage_events` scope; it reads My calendar and team calendars with that scope or `space:browse`."),
             H("Calendar gadget"),
             P("Add the **Calendar** gadget to a [dashboard](dashboards.html) to see the coming days of your calendar or of chosen spaces."),
             H("Events"),

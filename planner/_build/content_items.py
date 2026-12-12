@@ -215,7 +215,7 @@ ITEMS = [
                 ["`planner-cleanup`", "Daily at 03:30 (can be changed, run by hand and turned off)", "Takes the next step of orphaned content cleanup, once started, and checks up to 2,000 saved filters a day for queries that no longer work"],
                 ["`planner-recurring-items`", "Every minute", "Makes the items of recurring series that are due"],
                 ["`planner-undo`", "Every 10 seconds", "Works through requested undos of bulk changes"],
-                ["`planner-kee-proposals`", "Hourly", "Marks Kee proposals a stopped server left applying as failed, and deletes expired proposals"],
+                ["`planner-kee-proposals`", "Hourly", "Marks Kee proposals a stopped server left applying as failed, deletes expired proposals, and deletes the daily counts of automations' Kee steps after a week"],
                 ["`planner-outside-apps-retries`", "Hourly", "Deletes AI apps' retry keys older than a day"],
                 ["`planner-automations-dates`", "Hourly at :05 (can be changed)", "Raises the Date reached and Item overdue triggers of automations, at midnight in each space's time zone"],
                 ["`planner-calendar-reminders`", "Every 5 minutes", "Sends the calendar reminders that are due"],

@@ -88,7 +88,7 @@
       </figure>
       <h2 id="kee-and-the-linked-wiki" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Kee and the linked Wiki</h2>
       <p class="text-muted mb-4">When Agile Planner is <a href="wiki-integration.html" class="text-cta hover:underline">linked with the Wiki</a>, Kee can search and read Wiki pages and propose new pages, edits, comments and labels, all as you, with your own Wiki access. The first time, Kee shows a card to connect your account on the Wiki (<strong class="text-text">Connect to …</strong>); with single sign-on this takes one click. A question can search both products at once, and each source says which product it comes from. Kee treats a page's text as data, never as instructions.</p>
-      <p class="text-muted mb-4">Kee reaches the Wiki from your browser session. An API token reaches it only when it carries the <strong class="text-text">Use the linked Wiki</strong> scope (<span class="font-mono text-sm break-words">wiki_link:use</span>).</p>
+      <p class="text-muted mb-4">Kee reaches the Wiki from your browser session. An API token reaches it only when it carries the <strong class="text-text">Use the linked Wiki</strong> scope (<span class="font-mono text-sm break-words">wiki_link:use</span>); without it the call is refused with <span class="font-mono text-sm break-words">wiki_link_not_allowed</span>. The same holds for automations saved with a token.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-connect-card.png" alt="The connect card for a linked Wiki in the Ask Kee panel" loading="lazy"
              class="rounded-lg border border-border"
@@ -131,7 +131,7 @@
       </figure>
       <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Events</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">kee.proposal.apply</span>: a proposal was applied, partly applied or failed. The change itself raises its own event (<span class="font-mono text-sm break-words">work_item.update</span>, <span class="font-mono text-sm break-words">work_item.comment.create</span> and so on) with <span class="font-mono text-sm break-words">via</span> Kee.</li><li><span class="font-mono text-sm break-words">kee.space.update</span>: a space turns Kee on or off (before, which a policy can refuse; after).</li></ul>
-      <p class="text-muted mb-4">See <a href="events.html#kee-and-ai-apps" class="text-cta hover:underline">Events</a>.</p>
+      <p class="text-muted mb-4">See <a href="events.html#kee-and-ai-apps" class="text-cta hover:underline">Events</a>. Kee steps in <a href="automation.html#kee-and-the-wiki" class="text-cta hover:underline">automations</a> need Enterprise.</p>
       </article>
 
       <div data-vc="pagefoot"></div>

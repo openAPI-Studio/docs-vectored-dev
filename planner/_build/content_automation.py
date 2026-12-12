@@ -61,8 +61,10 @@ AUTOMATION = [
             P("Under **Settings → Planner → Automation**, **Global automations** are automations for every space of your organization, or the spaces you pick, with the same builder and run log. They need **Manage Planner configuration**."),
             H("Kee and the Wiki"),
             UL([
-                "With Enterprise and [Kee](kee.html) on, the **Kee** group of actions lets an automation triage, summarise or break down items. Kee steps are skipped in a space that turned Kee off.",
-                "In a space linked to the [Wiki](wiki-integration.html#automation), the **Wiki** group of actions and triggers works with Wiki pages, as the automation's owner.",
+                "With **Enterprise**, and [Kee](kee.html) on with its **automation** feature switched on in **Settings → AI**, the **Kee** group of actions lets an automation triage, summarise or break down items. Kee steps are skipped in a space that turned Kee off.",
+                "Each space runs at most 50 Kee steps a day (UTC); a step that fails gives its place back. When a run is tried again, a Kee step that already answered reuses its kept answer (kept two days) instead of asking the model again.",
+                "In a Kee step the model reads only the run's space: the item (`get_item`) and its comments (`list_comments`), and for triage and finding duplicates a search of the space's items (`search_items`). It changes nothing itself; the step's own settings say what is written.",
+                "In a space linked to the [Wiki](wiki-integration.html#automation), the **Wiki** group of actions and triggers works with Wiki pages, as the automation's owner. The builder offers only the Wiki steps the link can do. An automation saved with an API token reaches the Wiki only when the token carries `wiki_link:use`.",
             ]),
             H("Events"),
             UL([
