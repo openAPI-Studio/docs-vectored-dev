@@ -27,7 +27,7 @@ SPACE_LOOKS = [
                 ["**Custom CSS**", "Your own styles, applied inside the space only", "Super admins, or space admins where a super admin allows it"],
                 ["**Widgets**", "Small pieces of HTML and JavaScript in a sandbox, in places you choose", "Super admins, or space admins where a super admin allows it"],
             ]),
-            SHOT("space-looks-themed-page.png", "A page in a space with the Handbook theme: the tinted side navigation with the space's logo, the paper pattern behind the page and serif headings"),
+            SHOT("space-looks-themed-page.png", "A page in a space with the Handbook theme: the tinted side navigation with the space's logo, serif headings, a Warning banner and the Questions about this page widget"),
             P("A look is edited as a **draft**. Nothing changes for readers until a space admin chooses **Publish**, and every publish is kept as a version you can go back to. A space that never published a look uses the Wiki's own look."),
 
             H("Who can change a look"),
@@ -47,7 +47,7 @@ SPACE_LOOKS = [
                 ("Choose **Save draft**. To see the draft on the space's pages before anyone else does, choose **Preview**; only you see it, in this browser, until you choose **Stop preview**.", "space-appearance.preview"),
                 ("Choose **Publish**, with a few words under **What changed** if you like. The space shows the new look at once.", "space-appearance.publish"),
             ], howto="change-a-space-look", task="Change how a space looks: its theme, colours, background or side navigation"),
-            SHOT("space-looks-editor-theme.png", "Space settings → Look & feel, Theme tab: the ready-made themes, then Colour and font"),
+            SHOT("space-looks-editor-theme.png", "Space settings → Look & feel, Theme tab, with the ready-made themes first and Save draft, Preview and Publish below"),
             P("If the draft has problems, **Publish** says how many errors to fix, and each is shown where it is (a line and column for CSS). **Unsaved changes.** means the draft in the editor isn't saved yet."),
 
             H("Ready-made themes"),
@@ -59,7 +59,7 @@ SPACE_LOOKS = [
                 ["**Team home**", "A team's own space and its projects", "Forest colours, a dots pattern, a strongly tinted side navigation", "**Quick links** (on the overview), **Team rhythm** (bottom of the navigation), **Was this useful?** (under each page)"],
                 ["**Boardroom**", "Leadership, board packs and strategy", "Midnight colours, serif headings, a plain background, a narrow side navigation with an accent line", "**Key figures** and **Next meeting** (on the overview)"],
             ]),
-            SHOT("space-looks-ready-made-themes.png", "The five ready-made themes, with Use this theme, In use and Copy code to edit"),
+            SHOT("space-looks-ready-made-themes.png", "The five ready-made themes, with Use this theme, In use and Copy code to edit, and the settings of the theme's widgets"),
             UL([
                 "**Use this theme** links the space to the theme: its colour, background and side navigation replace the draft's, and its widgets are switched on. You can still change the colours and background afterwards. When the Wiki is upgraded with a newer version of the theme, the space gets it.",
                 "Under **Widgets of …**, switch each of the theme's widgets on or off and fill in its settings, such as the launch date of **Countdown** or the figures of **Key figures**. A widget that reads data from an outside site (marked **Needs …**) shows only once a super admin lets the space reach that site, and needs an Enterprise licence.",
@@ -77,11 +77,11 @@ SPACE_LOOKS = [
             P("What shows behind the pages. Choose its **Kind**:"),
             UL([
                 "**Plain** or **Tint** (**Light** or **Strong**, in the accent colour).",
-                "**Pattern**: one of twelve **Patterns** (Dots, Grid, Diagonal lines, Crosshatch, Plus signs, Hexagons, Isometric, Waves, Topography, Blueprint, Terrazzo, Paper), one of four **Scenes** (Contours, Haze, Hills, Sea), or **Your own tiles** uploaded under **Images and files**. Pick the **Colours** (from the accent or one of ten palettes), **Size**, **Angle** and **Strength** (Subtle, Medium, Strong); **Shuffle** draws a new variation.",
+                "**Pattern**: one of twelve **Patterns** (Dots, Grid, Diagonal lines, Crosshatch, Plus signs, Hexagons, Isometric, Waves, Topography, Blueprint, Terrazzo, Paper), one of four **Scenes** (Contours, Haze, Hills, Sea), or **Your own tiles** uploaded under **Images and files**. Pick the **Colours** (from the accent or one of ten palettes), **Size** and **Strength** (Subtle, Medium, Strong); **Shuffle** draws a new variation.",
                 "**Image**: an image uploaded under **Images and files**, with where it is focused, how much it is dimmed and blurred. Phones show a tint instead of the image, to save data.",
             ]),
             P("**Where** shows the background on the overview only or on every page; **Fade** fades it towards the top or around the page; **When scrolling** keeps it still or moves it with the page."),
-            SHOT("space-looks-background.png", "Background: Pattern with the tiles and scenes, Colours, Size, Angle and Strength"),
+            SHOT("space-looks-background.png", "Background: the Paper pattern in the accent colour, with Size, Strength, Where, Fade and When scrolling, and a preview in light and dark mode"),
 
             H("Side navigation"),
             UL([
@@ -92,7 +92,7 @@ SPACE_LOOKS = [
                 "**Pattern in the navigation**: the background's pattern, subtle, behind the navigation. **Accent line**: a thin line in the accent colour beside it.",
             ]),
             P("The navigation's links, its filter and **Space settings** always stay, whatever the style or the CSS."),
-            SHOT("space-looks-side-nav.png", "Side navigation settings beside the space's navigation in the Dark style with a bar marker"),
+            SHOT("space-looks-side-nav.png", "Side navigation: Style, Current page, Width, Header with logo and its Logo, Pattern in the navigation and Accent line"),
 
             H("Contrast"),
             P("The look is checked as you change it, and again when you publish, in light and dark mode: the accent against the page needs at least 3:1, the navigation's text at least 4.5:1, and a pattern stays at most 1.4:1 against its background so it reads as texture. A look whose accent or navigation text fails a check can't be published."),
@@ -107,7 +107,7 @@ SPACE_LOOKS = [
                 ("Choose **Save banner**. It shows at once (or from its start time), without publishing the look.", "space-appearance.banners"),
             ], howto="add-a-space-banner", task="Show an announcement banner at the top of a space's pages"),
             SHOT("space-looks-banner.png", "A Warning banner above a space's page, with its close button"),
-            SHOT("space-looks-banner-edit.png", "The Banner tab: a banner being added, with Style, Who sees it and its dates"),
+            SHOT("space-looks-banner-edit.png", "The Banner tab: a banner being added for members of the space, with its preview"),
             P("Each banner is marked **Showing**, **Scheduled** or **Off**. A closed banner stays closed in that reader's browser until its text changes. A link to a site outside the Wiki asks the reader first (**This link leaves the wiki for …**)."),
 
             H("Custom CSS"),
@@ -117,7 +117,7 @@ SPACE_LOOKS = [
                 "Refer to an uploaded file as `url(\"asset:name\")`. Nothing else is loaded from outside the space: no `@import` and no outside addresses.",
                 "Up to 64 KB of CSS. Rules the Wiki can't take (a property it doesn't know, a selector that reaches outside the space) are reported with their line and column; errors stop the publish.",
             ]),
-            SHOT("space-looks-custom-code.png", "The Custom code tab: the CSS editor with its size, and the widgets below it"),
+            SHOT("space-looks-custom-code.png", "The Custom code tab: the CSS editor with its size, Images and files, and a widget being added"),
 
             H("Widgets"),
             P("With widgets allowed for the space (Enterprise), the **Custom code** tab also has **Widgets**: small pieces of HTML, with scripts, in places you choose. A space has up to 12."),
@@ -127,11 +127,11 @@ SPACE_LOOKS = [
                 "**What the widget gets to know**: only what you tick, from the space key, the page ID, the page title, its labels and the reader's language. On a page with a page lock it gets nothing about the page.",
                 "**Try it here** shows the widget in the editor, where it can't reach any site; **Preview** shows it on the space's pages with the sites it may reach.",
             ]),
-            P("Widgets run in a sandbox: they have no access to the Wiki, its cookies or the reader's account, can't open other pages by themselves, and reach only the outside sites a super admin allowed for the space. Readers see each widget marked **From this space**. If a widget fails or tries to reach a site it may not, only the people who manage the space's look see why."),
+            P("Widgets run in a sandbox: they have no access to the Wiki, its cookies or the reader's account, can't open other pages by themselves, and reach only the outside sites a super admin allowed for the space. Readers see each widget marked as coming from the space (**From this space**, or the space's name above the page). If a widget fails or tries to reach a site it may not, only the people who manage the space's look see why."),
             WARN("Never have a widget ask readers for their Wiki password. Anything typed into a widget goes to the widget, not the Wiki; the editor warns you when a widget asks for a password."),
 
             H("Images and files"),
-            P("**Images and files** (in the Custom code tab) holds the space's logo, background images, pattern tiles and fonts: PNG, JPEG, WebP, GIF or SVG images, or WOFF2 fonts, up to 5 MB each and 25 MB for the space. An SVG is cleaned of scripts and outside references when it is uploaded. A file the draft or the published look uses can't be removed."),
+            P("**Images and files** (in the Theme tab and the Custom code tab) holds the space's logo, background images, pattern tiles and fonts: PNG, JPEG, WebP, GIF or SVG images, or WOFF2 fonts, up to 5 MB each and 25 MB for the space. An SVG is cleaned of scripts and outside references when it is uploaded. A file the draft or the published look uses can't be removed."),
 
             H("History and restoring"),
             P("The **History** tab lists the published versions, newest first; the last 50 are kept. **Compare with current** shows what changed, and **Restore** publishes an older version again as a new version (your unsaved draft changes are lost)."),
@@ -159,7 +159,7 @@ SPACE_LOOKS = [
                 ("Under **Spaces**, find the space and turn on **CSS**, **Widgets** or both. Turn on **Admins may write code** if the space's admins should write it, not only super admins.", "space-looks.spaces"),
                 ("To let its widgets reach an outside site, open **Sites and approvals**, enter the site's host name (such as api.example.com), choose **Call** (widgets may fetch from it) or **Code** (widgets may load scripts from it) and **Allow**.", "space-looks.spaces"),
             ], howto="allow-custom-code-in-a-space", task="Let a space use its own CSS and widgets, and choose the outside sites its widgets may reach"),
-            SHOT("space-looks-settings.png", "Settings → Space looks: the switches, and the Spaces list with CSS, Widgets and Admins may write code"),
+            SHOT("space-looks-settings.png", "Settings → Space looks: the switches, and a space with CSS and Widgets allowed"),
             UL([
                 "Name one site: wildcards aren't allowed. A site where anyone can publish (a CDN, GitHub Pages) is marked **Anyone can publish** and needs **Allow anyway**, since a widget could load anyone's code from it.",
                 "A space can be allowed up to 30 sites.",
