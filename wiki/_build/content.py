@@ -19,10 +19,13 @@ from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
 from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 from content_space_looks import SPACE_LOOKS
+from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-13", "Spaces", "Space admins can export a space, or one page and everything under it, as a space archive with its pages, versions, comments, files, whiteboards and blog, and download it; super admins list every export in **Settings → Space exports**, set how long exports are kept and how much room they may take, and restore an archive into a new space, an empty space, or an earlier import of the same archive. See [Export a space](space-export.html) and [Space exports and restore](space-exports.html)."),
+    ("2026-12-13", "Events", "New events `space.export.start`, `space.export.complete`, `space.export.download`, `space.export.keep`, `space.export.delete`, `export_settings.update`, `space.restore.start` and `space.restore.complete`. See [Events](events.html)."),
     ("2026-12-12", "Kee", "Space admins can ask Kee to restyle a space (theme colour, heading font, background, side menu) or to add, change or turn off a banner, and apply the proposal; Kee never writes CSS or widgets. Outside AI apps get **get_space_look**, **set_space_look** and **set_space_banner**. See [Space looks](space-looks.html#ask-kee-to-restyle-a-space-or-add-a-banner)."),
     ("2026-12-12", "Spaces", "**Show spaces' own looks** in your profile is now kept for your account, so turning it off applies on every device you sign in on; a choice made earlier in a browser moves to your account the next time you open the setting. Menus and the calendar's add button in a space with custom CSS now open where they should, and a space's look no longer applies on the page editor, whiteboards or Space settings. See [Space looks](space-looks.html#what-readers-see)."),
     ("2026-12-11", "Spaces", "A space can have its own look: space admins pick one of five ready-made themes (Handbook, Runbook, Launch, Team home, Boardroom) or set its colour, heading font, background (a tint, one of 16 patterns and scenes, or an image) and side navigation themselves, and show up to five announcement banners. Looks are drafted, previewed, published and kept as versions. Where a super admin allows it, a space can also have its own CSS (Pro) and sandboxed widgets (Enterprise), which readers can switch off. See [Space looks](space-looks.html)."),
@@ -215,4 +218,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE

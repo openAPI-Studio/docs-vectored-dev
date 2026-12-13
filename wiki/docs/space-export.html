@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export a space or a page tree — Wiki Docs</title>
+  <meta name="description" content="Download a whole space, or one page and the pages under it, as a space archive that a super admin can import again">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <h1 class="vc-h1">Export a space or a page tree</h1>
+      <p class="vc-lede">Download a whole space, or one page and the pages under it, as a space archive that a super admin can import again</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A space admin can export their space, or one page tree of it (a page and every page under it), as a <strong class="text-text">space archive</strong>: one <span class="font-mono text-sm break-words">.zip</span> file in the Wiki's own format. A super admin can import the archive again later, on this wiki or on another one, as a new space or into an existing space. See <a href="../admin/space-exports.html" class="text-cta hover:underline">Space exports and restore</a>.</p>
+      <p class="text-muted mb-4">Use it to keep a copy of a space before a big change, to move a space to another installation, or to hand a page tree to another team. To download one page as Word or PDF, use <strong class="text-text">Download</strong> above the page instead (<a href="import-and-export.html#download-a-page-as-word-or-pdf" class="text-cta hover:underline">Import &amp; export</a>).</p>
+      <h2 id="who-can-export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Who can export</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Space admins</strong> can export their own space (the space admin role has the export permission).</li><li><strong class="text-text">Super admins</strong> can export any space. Only super admins can include pages that are locked away from them (see <a href="#locked-pages" class="text-cta hover:underline">Locked pages</a>).</li><li>A super admin can turn exports off for everyone else in <strong class="text-text">Settings → Space exports</strong> (see <a href="../admin/space-exports.html#settings" class="text-cta hover:underline">Space exports and restore</a>).</li></ul>
+      <h2 id="export-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Export a space</h2>
+      <p class="text-muted mb-4">Exports are in the space's settings: <strong class="text-text">Space settings → Export &amp; import</strong> (in the <strong class="text-text">Data</strong> group). The tab lists the space's exports, newest first.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/export-import-tab.png" alt="Space settings → Export &amp; import: the space&#x27;s exports with their status, size and expiry, and Export space…" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">export-import-tab.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Export &amp; import: the space's exports with their status, size and expiry, and Export space…</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Export &amp; import: the space's exports with their status, size and expiry, and Export space…</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Space settings</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Export &amp; import</strong> in the settings list.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Export space…</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">What to export</strong>, keep <strong class="text-text">The whole space</strong>, or choose <strong class="text-text">One page tree</strong> and pick its top page with <strong class="text-text">Choose a page</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Include</strong>, untick what the archive should leave out: <strong class="text-text">Page history</strong>, <strong class="text-text">Comments</strong>, <strong class="text-text">Attachments</strong>, <strong class="text-text">Blog posts</strong>, <strong class="text-text">Whiteboards</strong> or <strong class="text-text">Page locks</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Start export</strong>. The archive is built in the background. You can leave the page.</span></li><li class="pl-2"><span class="text-text font-medium">When the export reads <strong class="text-text">Ready</strong> (you also get an alert), select <strong class="text-text">Download</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/export-space-dialog.png" alt="The Export space dialog: the whole space or one page tree, and what to include" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">export-space-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The Export space dialog: the whole space or one page tree, and what to include</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Export space dialog: the whole space or one page tree, and what to include</figcaption>
+      </figure>
+      <p class="text-muted mb-4">To export one page tree straight from a page, open the page's <strong class="text-text">⋯</strong> menu and choose <strong class="text-text">Export this page tree…</strong>. The dialog opens with that page chosen.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/export-page-tree-menu.png" alt="A page&#x27;s ⋯ menu with Export this page tree…" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">export-page-tree-menu.png</p>
+          <p class="text-xs text-muted max-w-md">A page's ⋯ menu with Export this page tree…</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A page's ⋯ menu with Export this page tree…</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>What the archive holds</th></tr></thead><tbody><tr><td><strong class="text-text">Page history</strong></td><td>Every published version of each page. Untick it to keep only each page's current version.</td></tr><tr><td><strong class="text-text">Comments</strong></td><td>Comments and replies, with their formatting, mentions and whether they were resolved.</td></tr><tr><td><strong class="text-text">Attachments</strong></td><td>The files on each page: images, videos, PDFs and other files.</td></tr><tr><td><strong class="text-text">Blog posts</strong></td><td>The space's blog posts, with their dates, co-authors, covers and the blog's settings. Only for a whole space.</td></tr><tr><td><strong class="text-text">Whiteboards</strong></td><td>Each board as it is now, with its images when attachments are included. A wiki needs the Enterprise licence to import boards.</td></tr><tr><td><strong class="text-text">Page locks</strong></td><td>Who may see or edit each locked page. Pages locked away from you are left out either way.</td></tr></tbody></table></div>
+      <h2 id="while-it-is-made" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. While it is made</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The row shows the export's progress: <strong class="text-text">Queued</strong>, then <strong class="text-text">Exporting</strong> (collecting pages, packing the archive, finishing, checking the archive), then <strong class="text-text">Ready</strong>.</li><li>The archive is a snapshot of the pages' published versions when the export started. Changes made after that are not in it.</li><li>The person who started the export can <strong class="text-text">Cancel</strong> it while it runs. Its partial archive is deleted.</li><li>You get an alert when the export is ready, or when it failed and why.</li><li>A ready row says what the archive holds (pages, versions, files and size), when it expires, and how many locked pages were left out.</li></ul>
+      <h2 id="download-the-archive" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Download the archive</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The person who started an export can download it while they may still export the space. Super admins can download every export.</li><li>The file is named after the space and the day, such as <span class="font-mono text-sm break-words">platform-2026-12-13.depotex-space.zip</span>.</li><li>A large archive can be downloaded in pieces: a browser or download manager that is cut off resumes where it stopped instead of starting again.</li><li>Every download is recorded in the audit log. Your administrator's <a href="../admin/policies.html" class="text-cta hover:underline">policies</a> can refuse downloads.</li><li>An API token downloads an archive only when the token itself holds the space's export permission.</li></ul>
+      <h2 id="locked-pages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Locked pages</h2>
+      <p class="text-muted mb-4">An export reads the space as the person who started it. Pages behind a <a href="page-locks.html" class="text-cta hover:underline">page lock</a> you aren't on are left out, with everything under them, and the ready row says how many were left out.</p>
+      <p class="text-muted mb-4">A super admin can tick <strong class="text-text">Include pages locked away from me</strong>. That makes a <strong class="text-text">Full</strong> export: only super admins can download it, and the people on those locks get an alert that their pages were exported.</p>
+      <p class="text-muted mb-4">In the export list, a page tree whose top page is locked away from you reads <strong class="text-text">A page tree</strong>, without its title or a link.</p>
+      <h2 id="how-long-exports-are-kept" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. How long exports are kept</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each export is kept for the days your super admin set (7 unless changed) and then deleted. The row shows <strong class="text-text">Expires on</strong> with the date.</li><li>A super admin can <strong class="text-text">Keep</strong> an export, so it isn't deleted. A kept export shows <strong class="text-text">Kept</strong>, and only a super admin can delete it.</li><li>You can <strong class="text-text">Delete</strong> an export you started that isn't kept.</li><li>A space keeps a limited number of exports that aren't kept (5 unless changed), and each person can start a limited number of exports a day (10 unless changed).</li></ul>
+      <h2 id="what-an-archive-holds" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. What an archive holds</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The pages' tree, titles, published versions (all or the latest), labels, width, heading numbering and covers.</li><li>Comments, attachments, whiteboards and page locks, as chosen. Locks name people by email and groups by name.</li><li>The HTML a page's <a href="macros.html" class="text-cta hover:underline">HTML blocks</a> show, and which files are slide decks.</li><li>For a whole space: the blog with its posts and settings, the space's icon, category, cover, overview layout, featured pages and page templates.</li><li>A seal made with a key only this wiki holds. When the archive is imported here, the import screen says whether this wiki made it and whether it is unchanged since.</li></ul>
+      <p class="text-muted mb-4"><strong class="text-text">Left out:</strong> unpublished pages and drafts, pages locked away from you (unless it is a full export), whiteboard templates, pictures inside comments, and where an inline comment sat in the page (its quoted text becomes the comment's first line on import).</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A wiki imports archives up to 100 GiB. An export that is larger than that says so on its row from the start, because it couldn't be imported back here.</p></div>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">An archive holds the space's content and the names and emails of the people in it. Store and share it as carefully as the space itself.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
