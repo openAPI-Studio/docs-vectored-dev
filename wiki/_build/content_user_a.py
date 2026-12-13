@@ -540,11 +540,11 @@ USER_A = [
     # ------------------------------------------------------------------
     ("space-sidebar", dict(
         label="The space sidebar", title="Customise a space's sidebar", icon="list",
-        desc="Choose the shortcuts a space's sidebar shows, pin pages and outside links for everyone, keep your own pins, and turn subpage counts and lock marks on or off",
-        keywords=["sidebar", "left nav", "navigation", "rail", "shortcuts", "pin", "pinned", "my pins", "links", "external link", "subpage count", "lock mark", "customise sidebar"],
+        desc="Choose the shortcuts a space's sidebar shows, pin pages, outside links and Kee agents for everyone, keep your own pins, and turn subpage counts and lock marks on or off",
+        keywords=["sidebar", "left nav", "navigation", "rail", "shortcuts", "pin", "pinned", "my pins", "links", "external link", "subpage count", "lock mark", "customise sidebar", "kee agent", "agent", "pin agent"],
         blocks=[
             H("What the sidebar shows"),
-            P("Every space has a sidebar beside its pages. From the top: the space's **shortcuts** (Overview first, Space settings last), pages and links **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree."),
+            P("Every space has a sidebar beside its pages. From the top: the space's **shortcuts** (Overview first, Space settings last), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree."),
             P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
             SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
 
@@ -563,12 +563,23 @@ USER_A = [
             H("Pin pages and links for everyone"),
             P("Space admins can pin up to 12 pages of the space and outside links. Pinned pages show under their title or a shorter name you give them; links show their name and icon, and open in a new tab unless you turn **Open in a new tab** off. A link must be a full web address (`https://…`) or an email link (`mailto:…`)."),
             STEPS([
-                ("Choose **Customise sidebar**, then **Pin a page or link**.", "space-rail.add-pin"),
+                ("Choose **Customise sidebar**, then **Pin a page or link** (**Pin a page, link or agent** while Kee is on in the space).", "space-rail.add-pin"),
                 "Choose **Page** and find the page by its title, or choose **Link** and give it a name, an address and an icon.",
                 "Choose **Add**, move the item with the arrows if you like, then choose **Save**.",
             ], howto="pin-to-the-space-sidebar", task="Pin a page or an outside link to a space's sidebar for everyone"),
             P("You can also pin the page you are reading: open the page's **⋯** menu and choose **Pin to space sidebar** (space admins). It is saved at once."),
             SHOT("space-sidebar-pin.png", "Pin to the sidebar: a page found by its title, or a link with its name, address and icon"),
+
+            H("Pin a Kee agent"),
+            P("While [Kee](kee.html) and its studio are on, and Kee is on in the space, space admins can also pin a Kee agent from [Kee studio](kee-studio.html). Choosing it opens **Ask Kee** with that agent picked, ready for a question."),
+            P("A pinned agent shows only to signed-in people the agent is shared with (its owner, the people and groups it is shared with, readers of a space it is shared with, or everyone, if it is shared with everyone). Everyone else doesn't see it at all. It also hides while the agent is paused, and for everyone while Kee is off in the space. The agent runs with each person's own access, as it does from Ask Kee."),
+            STEPS([
+                ("Choose **Customise sidebar**, then **Pin a page, link or agent**.", "space-rail.add-pin"),
+                "Choose **Kee agent** and pick the agent. Only agents you can use yourself are listed. Give it a shorter name if you like.",
+                "Choose **Add**, move it with the arrows if you like, then choose **Save**.",
+            ], howto="pin-a-kee-agent-to-the-space-sidebar", task="Pin a Kee agent to a space's sidebar so the people it is shared with can open it in Ask Kee"),
+            SHOT("space-sidebar-agent.png", "A Kee agent pinned in a space's sidebar, and Ask Kee opened with it picked"),
+            NOTE("A space admin who can't use a pinned agent (it isn't shared with them, or it is paused) sees it in Customise mode as **An agent you can't use here**, so saving keeps it. To change who sees it, change who the agent is shared with in Kee studio."),
 
             H("My pins"),
             P("Anyone signed in can keep up to 10 pages of a space in **My pins**, which only they see. Open a page's **⋯** menu and choose **Pin to my sidebar**; point at a pin and choose **✕**, or choose **Unpin from my sidebar** in the menu, to take it away."),

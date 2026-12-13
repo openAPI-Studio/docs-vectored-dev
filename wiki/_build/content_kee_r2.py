@@ -76,6 +76,7 @@ KEE_R2_USER = [
             ]),
             UL([
                 "Removing someone from the list stops the agent for them at their next request, on every server.",
+                "A space admin can pin a shared agent to a space's sidebar; only the people it is shared with see it there. See [Customise a space's sidebar](space-sidebar.html#pin-a-kee-agent).",
                 "A space you can't see in someone else's agent shows as **A space you can't see** and stays on the list.",
                 "Up to 100 people, groups and spaces per agent.",
             ]),
