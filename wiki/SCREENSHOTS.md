@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-354 screenshots. Save each one into `wiki/assets/` using the
+355 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -525,6 +525,8 @@ realistic but fictional names and figures rather than real people's data.
       The Custom look mark with View without custom style
 - [ ] `space-looks-settings.png`
       Settings → Space looks: the switches, and a space with CSS and Widgets allowed
+- [ ] `space-looks-kee-proposal.png`
+      Ask Kee proposing a new space look: the look now and after, with Apply
 
 ## Macro toolkit
 

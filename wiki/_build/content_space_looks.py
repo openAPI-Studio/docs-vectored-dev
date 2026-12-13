@@ -140,7 +140,7 @@ SPACE_LOOKS = [
             H("What readers see"),
             UL([
                 "A space whose look uses CSS or widgets (its own or a ready-made theme's) shows a small **Custom look** mark in the bottom corner. **View without custom style** opens the space in safe mode: its colours and background stay, its CSS, patterns and widgets are left out, and a strip at the bottom offers **Show the space's style**. Adding `?look=safe` to a space's address does the same.",
-                "Anyone can turn **Show spaces' own looks** off in their profile settings under **Space looks**. Every space then uses the Wiki's own look for them; banners and widgets still show. The switch is kept in that browser.",
+                "Anyone can turn **Show spaces' own looks** off in their profile settings under **Space looks**. Every space then uses the Wiki's own look for them; banners and widgets still show. The switch is kept for their account, so it applies on every computer and phone they sign in on.",
                 "In the High contrast theme, spaces use the Wiki's own look. **Space settings** pages always do.",
             ]),
             SHOT("space-looks-marker.png", "The Custom look mark with View without custom style"),
@@ -166,8 +166,18 @@ SPACE_LOOKS = [
                 "The Wiki checks every 15 minutes that the server's public address passes the widgets' sandbox headers intact. If a proxy strips them, widgets are turned off on their own until the headers are back, and the [system check](system-check.html) says so.",
             ]),
 
+            H("Ask Kee to restyle a space or add a banner"),
+            P("Space admins can ask Kee, in their own words, to change a space's theme colour, heading font, background or side menu style, or to add, change or turn off a banner, for example \"make this space green with a dotted background on every page\" or \"warn everyone in this space about Friday's maintenance from Monday to Friday\". Kee proposes the change; nothing changes until you choose **Apply**."),
+            UL([
+                "A look proposal shows the space's look now and after, with the theme's colour. **Apply** publishes it as a new version for everyone, which you can restore from **History** like any other. The space's custom CSS, widgets, images and ready-made theme stay as they are: Kee never writes code.",
+                "A banner proposal shows the banner as readers will see it, with who sees it and its dates. **Apply** saves it; it shows on the space's pages as scheduled.",
+                "If someone has unpublished changes to the look in **Look & feel**, Kee doesn't propose a look: publish or discard the draft first. If the look or the banner changes after Kee proposed something, **Apply** refuses and you ask again.",
+                "Only space admins can ask for these changes; Kee won't show anyone else a space's look settings or banners. Outside AI apps get the same tools (`get_space_look`, `set_space_look`, `set_space_banner`) when an administrator lets their toolset change things. See [Tools](kee-tools.html).",
+            ]),
+            SHOT("space-looks-kee-proposal.png", "Ask Kee proposing a new space look: the look now and after, with Apply"),
+
             H("Events"),
-            P("Publishing or restoring a look raises `space_look.publish`; adding, changing or removing a banner raises `space_banner.update`; a change in **Settings → Space looks** or to what one space may use raises `space_look_settings.update`. Policies can refuse each of them, for example looks with widgets. See [Events](events.html)."),
+            P("Publishing or restoring a look raises `space_look.publish`; adding, changing or removing a banner raises `space_banner.update`; a change in **Settings → Space looks** or to what one space may use raises `space_look_settings.update`. Policies can refuse each of them, for example looks with widgets. A change made through Kee or an outside AI app says so (`via`). See [Events](events.html)."),
         ],
     )),
 ]
