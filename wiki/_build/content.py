@@ -18,6 +18,7 @@ from content_encryptionkey import ENCRYPTION_KEY
 from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
 from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
+from content_space_looks import SPACE_LOOKS
 
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
@@ -27,6 +28,10 @@ CHANGELOG = [
     ("2026-12-12", "Agile Planner", "Work items in the search, two automation steps (**Create work item**, **Move work item**), and a **Linked planner** group of tools for Kee and outside AI apps (off by default for apps). See [Work items from Agile Planner](agile-planner.html)."),
     ("2026-12-12", "Applications", "Links with Agile Planner and other Wiki installations work on Standard: **Settings → Applications** shows **Linked instances** and **Link an instance**, and the two installations prove to each other with their licences that they are ours, again every night. Links with anything else, Depotex included, still need Pro. See [Link another installation](oauth-applications.html#link-another-installation)."),
     ("2026-12-12", "Events", "New events `page.work_item.connect` and `page.work_item.disconnect` when a work item of a linked Agile Planner is connected to a page or disconnected from it. See [Events](events.html#pages)."),
+    ("2026-12-12", "Kee", "Space admins can ask Kee to restyle a space (theme colour, heading font, background, side menu) or to add, change or turn off a banner, and apply the proposal; Kee never writes CSS or widgets. Outside AI apps get **get_space_look**, **set_space_look** and **set_space_banner**. See [Space looks](space-looks.html#ask-kee-to-restyle-a-space-or-add-a-banner)."),
+    ("2026-12-12", "Spaces", "**Show spaces' own looks** in your profile is now kept for your account, so turning it off applies on every device you sign in on; a choice made earlier in a browser moves to your account the next time you open the setting. Menus and the calendar's add button in a space with custom CSS now open where they should, and a space's look no longer applies on the page editor, whiteboards or Space settings. See [Space looks](space-looks.html#what-readers-see)."),
+    ("2026-12-11", "Spaces", "A space can have its own look: space admins pick one of five ready-made themes (Handbook, Runbook, Launch, Team home, Boardroom) or set its colour, heading font, background (a tint, one of 16 patterns and scenes, or an image) and side navigation themselves, and show up to five announcement banners. Looks are drafted, previewed, published and kept as versions. Where a super admin allows it, a space can also have its own CSS (Pro) and sandboxed widgets (Enterprise), which readers can switch off. See [Space looks](space-looks.html)."),
+    ("2026-12-11", "Events", "New events `space_look.publish` when a space's look is published or restored, `space_banner.update` when a banner is added, changed or removed, and `space_look_settings.update` when a super admin changes what spaces may use. See [Events](events.html)."),
     ("2026-12-06", "Spaces", "A space's sidebar can be customised: space admins choose its shortcuts (now also Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash and Import), pin pages and outside links for everyone, and turn the page tree's subpage counts and lock marks off. Anyone signed in can keep their own **My pins**. See [Customise a space's sidebar](space-sidebar.html)."),
     ("2026-12-06", "Events", "New event `space_sidebar.update` when a space admin saves or resets a space's sidebar. See [Events](events.html)."),
     ("2026-12-03", "Alerts", "Someone mentioned on a page locked to them is now alerted by the next publish that still mentions them once they can read it again (before, they were never told). Suspended people no longer get review requests, approvals, change requests or review reminders, and a mentioned person who watches the page gets only the mention alert, also when the Wiki retries sending it. See [Profile and notifications](profile-and-notifications.html#mentions)."),
@@ -215,4 +220,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
