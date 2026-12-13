@@ -48,7 +48,7 @@ DEVTOOLS = [
             P("Put a work item's key in a branch name, a commit message or a pull request title (`feature/PAY-142-retry`, \"PAY-142 Retry failed payments\") and it shows on the item's **Development** tab: branches, the latest commits and how many there are, pull requests with their reviews and approvals, builds, deployments per environment, and tags, each linked to the provider. The tab shows in spaces with a repository, and on items that already have development."),
             SHOT("item-development.png", "A work item's Development tab with a pull request, a branch and a failed build"),
             P("You need **View development** in the space (`development:view`, Contributors and up by default). Public readers don't see the tab. Entries from private repositories you can't read on the provider are left out and counted."),
-            P("[Kee](kee.html) and people's [AI apps](ai-apps.html) read the same through the `get_development` tool (the **development** toolset), with the same checks."),
+            P("[Kee](kee.html) and people's [AI apps](ai-apps.html) read the same through the `get_development` tool (the **Development** toolset), with the same checks."),
             H("The generic webhook"),
             P("Any CI or deployment tool can post JSON to a generic webhook connection's address (at most 1 MB). Sign each delivery with two headers:"),
             UL([

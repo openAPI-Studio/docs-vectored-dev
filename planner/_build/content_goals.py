@@ -66,7 +66,7 @@ GOALS = [
                 ["`get_status_updates`", "A status: health, latest updates, key results"],
                 ["`post_status_update`", "Post a status update: in Kee a proposal you apply; for [AI apps](ai-apps.html) written at once where their toolset is set to Read and change. Not for a plan over several spaces"],
             ]),
-            P("The tools are in the **goals** toolset. Kee and AI apps never read a goal that draws on a space with Kee turned off (its parent, linked work, child goals or plans); `list_goals` leaves such goals out. Key results measured by a saved filter show no value through the tools."),
+            P("The tools are in the **Goals and status updates** toolset. Kee and AI apps never read a goal that draws on a space with Kee turned off (its parent, linked work, child goals or plans); `list_goals` leaves such goals out. Key results measured by a saved filter show no value through the tools."),
             H("Events"),
             UL([
                 "`goal.create`, `goal.update`, `goal.delete`, `goal.key_result.change` and `goal.link.change`: a policy can refuse each (a refused end date stops the status update that set it too).",

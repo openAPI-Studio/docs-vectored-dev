@@ -19,7 +19,7 @@ INTAKE = [
                 "Agile Planner administrators (**Manage Planner configuration**) set up email intake in **Settings → Planner → Email intake**.",
             ]),
             H("Create the first form"),
-            P("A space shows no Forms tab until it has a form."),
+            P("A space shows no Forms tab, and its items show nothing of forms, until it has a form."),
             STEPS([
                 "Open the settings|Open the space, then its **Settings** tab.",
                 "Start|Under **Forms and requests**, choose **Create the first form** (later forms: **Create form** on the Forms tab).",
@@ -70,6 +70,7 @@ INTAKE = [
                 "Deliver mail|Set up your mail service's inbound webhook to post each raw message to the **Delivery endpoint**, with the secret as a bearer token (`Authorization: Bearer …`) and the recipient as the `recipient` query parameter.",
             ]),
             P("The page counts mail waiting, failed and dropped. **New secret** replaces the secret; the old one stops working at once."),
+            NOTE("Upgrading a cluster: while servers of the previous version and this one run side by side, a reply to a sender queued on a new server and sent by an old one goes out without its Reply-To, so the sender's answer goes to the installation's mail reply address instead of back into the item. Finish the upgrade promptly, or upgrade all servers together."),
             SHOT("settings-email-intake.png", "Settings → Planner → Email intake"),
             H("External reporters"),
             P("Someone who sends a request from a public form or by email without an account is an **external reporter**. Their name and address are kept with the request only: they aren't a user and don't appear among the space's people. The item shows how it came in (**Came in through** the form, or **Came in by email**) and the sender's name; space members also see the address. Erasing a person's data clears the name and address on their requests and deletes their messages still waiting in the email inbox. A public form doesn't accept an address on the intake domain."),

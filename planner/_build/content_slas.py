@@ -9,13 +9,14 @@ SLAS = [
                   "approval", "approvals", "approver", "approve", "decline", "ask for approval", "approval rule",
                   "slas:manage", "move_needs_approval", "approval_open", "time_in_status"],
         blocks=[
-            P("Agile Planner keeps track of how long each work item spends in each status. A space can also set **SLAs**, goals for how long items may take, and **approval rules**, which make a transition wait until the right people agree. A space that sets neither shows only the time in status: nothing else appears until a space admin adds an SLA or a rule."),
+            P("Agile Planner keeps track of how long each work item spends in each status. A space can also set **SLAs**, goals for how long items may take, and **approval rules**, which make a transition wait until the right people agree. A space that sets neither shows only the time in status: its items, Insights and automations show nothing of SLAs or approvals until a space admin adds an SLA or a rule."),
             P("Time in status and approvals come with every licence; SLAs need **Pro**."),
             H("Time in status"),
             P("Open an item. Its **Time in status** part lists every status the item has been in, how long it spent there in all and how many times it entered it. The status it is in now is marked **Now**, and its time keeps counting."),
             SHOT("service-levels-time-in-status.png", "An item's time in status, with the current status marked Now"),
             P("The space's **Insights** tab shows the average time items spent in each status and how many are there now. Narrow it with a query under **Narrow with a query (PQL)**, such as `type = Bug`: a condition only, without ORDER BY, always within the space. The **Time in status** gadget shows the same on a [dashboard](dashboards.html). Both count only the items you can see."),
             SHOT("service-levels-report.png", "The time in status and SLA reports on the Insights tab"),
+            P("In a search, `timeInStatus(\"In Review\") > 3d` finds items that spent more than three days in a status. It works whichever search engine the installation uses: with OpenSearch, a query that uses it is answered from the database. It isn't offered to people who read only public spaces, or who aren't signed in (`pql_function_not_public`); a person who also reads public spaces they aren't a member of gets results from their own spaces only."),
             H("SLAs"),
             P("An SLA is a goal such as \"first response within 4 working hours\" or \"bugs resolved within 2 days\". People with **Manage SLAs** in the space (`slas:manage`, space admins and managers by default) add them in the space's **Settings** tab, under **SLAs**, with **Add SLA**."),
             UL([
@@ -61,7 +62,7 @@ SLAS = [
             H("Kee and AI apps"),
             P("[Kee](kee.html) and people's [AI apps](ai-apps.html) can read an item's time in status, SLAs and approval requests (`get_item_service_levels`, in the **Work** toolset). Approving and declining are left to people."),
             H("Automation"),
-            P("[Automations](automation.html) can start when an SLA is about to breach or breached, and when an approval is requested, approved, declined or withdrawn."),
+            P("[Automations](automation.html) can start when an SLA is about to breach or breached, and when an approval is requested, approved, declined or withdrawn. The builder lists these triggers only in spaces with an SLA or an approval rule."),
             H("Events"),
             UL([
                 "`planner.sla.create`, `.update` and `.delete`, and `planner.approval_rule.create`, `.update` and `.delete`: a policy can refuse each.",

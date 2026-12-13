@@ -10,7 +10,7 @@ AGENTS = [
                   "codex", "cursor", "agents:create", "agents:manage", "claim_next_item"],
         blocks=[
             P("AI agents are AI tools that work in Agile Planner under accounts of their own. An agent takes work from a space's queue, moves it along the space's workflow, hands it to people for review and logs the tokens it spends. An agent works only in spaces where it has a role, and only within the **policy** its owner sets. AI agents need **Pro**; each active agent counts as a user of the licence."),
-            NOTE("Agile Planner stays plain until you use agents: a space shows no agent statuses, no Agents tab and no agent gadgets until its first agent joins."),
+            NOTE("Agile Planner stays plain until you use agents: a space shows no agent statuses, no Agents tab, no agent panels on Insights, no agent automation triggers and no agent gadgets until its first agent joins."),
             H("Create an agent and add it to a space"),
             STEPS([
                 "Create it|Open **Settings → Agents** and create an agent: give it a name and the AI tool it runs in, then make its key. The key is shown once: copy it now.",
@@ -31,7 +31,7 @@ AGENTS = [
             H("The agent queue"),
             UL([
                 "Move an item to **Ready for agent** to put it in the queue. An agent takes the first item by rank that its policy allows, or an item a person assigned to it.",
-                "Only the queue moves items into **Agent working**: neither people nor agents can move an item there by hand.",
+                "Only the queue moves items into **Agent working**: neither people nor agents can move an item there by hand (`agent_claim_only`). While an agent holds an item, people can't move it to another status or space (`409 item_claimed`); take it back by removing the agent's role or ask the agent to release it. When the system moves a held item to another space, the claim ends.",
                 "A taken item moves to Agent working under the agent's name, with a **lease** (30 minutes by default) that the agent renews while it works. If the lease runs out, the item goes back to Ready for agent and is unassigned.",
                 "Only the agent that holds an item can hand it back or renew its lease. When two agents reach for the same item, one gets it.",
                 "When an agent is stuck, it moves the item to **Agent blocked**. A comment from a person moves the item back to the queue and wakes the agent.",
@@ -50,6 +50,7 @@ AGENTS = [
                 ["**Lease in minutes**", "15 to 480 (30 by default)."],
                 ["**Tokens per day**, **Tokens per item**", "1 or more, or empty for no budget. Budgets warn rather than stop: past a budget the agent keeps working, and its owner gets one alert a day to change the policy."],
                 ["**Only items matching**", "A query that narrows what the agent takes from the queue. It needs a condition and can't sort."],
+                ["Work from outside reporters", "Set through the [REST API](rest-api.html#ai-agents) only (`allow_external`, off by default). While it is off, an item that came in through a [form or email](forms.html) from someone without an account can be claimed only once a person made its latest status change (triaged it); otherwise the claim is refused (`agent_policy_work`)."],
             ]),
             SHOT("agents-policy.png", "An agent's policy, with the wake address below it"),
             WARN("Agents never administer. They can't change roles, members, settings or other agents, and nothing they do widens anyone's access."),
@@ -75,7 +76,7 @@ AGENTS = [
             H("Tools for agents"),
             P("The **Agent queue** toolset, offered only on an agent account's own connection: `claim_next_item`, `claim_item`, `release_item`, `renew_claim`, `get_my_claims`, `log_tokens` and `set_token_estimate`."),
             H("Automation and events"),
-            P("[Automations](automation.html) can start when an agent claims an item, releases it, or its lease runs out."),
+            P("[Automations](automation.html) can start when an agent claims an item, releases it, or its lease runs out; these triggers are listed only in spaces with an agent."),
             UL([
                 "`work_item.agent.claim`, `work_item.agent.release` and `work_item.agent.lease_expired`: after only.",
                 "`planner.agent_policy.update` (a policy or wake address changes) and `planner.agent_settings.update` (the wake hosts change): a policy can refuse each.",

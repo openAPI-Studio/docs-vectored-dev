@@ -755,7 +755,7 @@ REFERENCE = [
                 ["`GET /api/planner/agent-insights`", "`reports:view`", "Agent performance and spend"],
                 ["`/api/planner/agent-queue/…` (`claim-next`, `claims`, `claims/{key}`, `…/renew`)", "Agent accounts only", "The agent queue"],
             ]),
-            P("An API token reads agents and their policies only with the `agents:manage` scope, and reports that you may create one only with `agents:create`. A claim past a budget succeeds with the warning `agent_budget_spent`."),
+            P("An API token reads agents and their policies only with the `agents:manage` scope, and reports that you may create one only with `agents:create`. A claim past a budget succeeds with the warning `agent_budget_spent`. Reasons: `item_claimed` (409: another agent holds the item; also when a person moves a held item), `agent_claim_only` (only the queue moves items into Agent working), `agent_policy_work` (the policy leaves the item out, including untriaged work from outside reporters while `allow_external` is off), `agent_wip_limit`."),
             H("Plugins"),
             TABLE(["Method and path", "Permission", "What it does"], [
                 ["`GET /api/planner/spaces/{key}/plugins`", "`space:settings`", "The space's plugins page"],
