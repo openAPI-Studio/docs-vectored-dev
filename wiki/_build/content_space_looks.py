@@ -65,6 +65,7 @@ SPACE_LOOKS = [
                 "Under **Widgets of …**, switch each of the theme's widgets on or off and fill in its settings, such as the launch date of **Countdown** or the figures of **Key figures**. A widget that reads data from an outside site (marked **Needs …**) shows only once a super admin lets the space reach that site, and needs an Enterprise licence.",
                 "**Copy code to edit** (Pro, where custom code is allowed) makes the theme's CSS and widgets the space's own code in the draft, replacing the draft's CSS and widgets. Later versions of the theme no longer reach the space.",
             ]),
+            P("A ready-made widget that needs settings, such as the Launch countdown's date or the milestones list, shows on the space only once they are filled in; until then the Theme tab says what is missing."),
             NOTE("A ready-made theme's styles and widgets come with the Wiki and show whether or not the space may use custom code. A super admin can turn ready-made themes, or just their widgets, off for every space."),
 
             H("Colour and font"),
@@ -91,7 +92,7 @@ SPACE_LOOKS = [
                 "**Header with logo**: the space's logo and name above the navigation (pick the **Logo** from **Images and files**).",
                 "**Pattern in the navigation**: the background's pattern, subtle, behind the navigation. **Accent line**: a thin line in the accent colour beside it.",
             ]),
-            P("The navigation's links, its filter and **Space settings** always stay, whatever the style or the CSS."),
+            P("The navigation's links, its filter and **Space settings** always stay, whatever the style or the CSS. They take the theme's colours, which the CSS can't change."),
             SHOT("space-looks-side-nav.png", "Side navigation: Style, Current page, Width, Header with logo and its Logo, Pattern in the navigation and Accent line"),
 
             H("Contrast"),
@@ -139,9 +140,9 @@ SPACE_LOOKS = [
 
             H("What readers see"),
             UL([
-                "A space whose look uses CSS or widgets (its own or a ready-made theme's) shows a small **Custom look** mark in the bottom corner. **View without custom style** opens the space in safe mode: its colours and background stay, its CSS, patterns and widgets are left out, and a strip at the bottom offers **Show the space's style**. Adding `?look=safe` to a space's address does the same.",
+                "A space whose look uses CSS or widgets (its own or a ready-made theme's) shows a small **Custom look** mark at the bottom of the page, beside the sidebar. **View without custom style** opens the space in safe mode: its colours and background stay, its CSS, patterns and widgets are left out, and a strip at the bottom offers **Show the space's style**. Adding `?look=safe` to a space's address does the same.",
                 "Anyone can turn **Show spaces' own looks** off in their profile settings under **Space looks**. Every space then uses the Wiki's own look for them; banners and widgets still show. The switch is kept for their account, so it applies on every computer and phone they sign in on.",
-                "In the High contrast theme, spaces use the Wiki's own look. **Space settings** pages always do.",
+                "In the High contrast theme, spaces use the Wiki's own look. **Space settings** pages show the space's colours and side navigation, never its background, CSS, widgets or banner.",
             ]),
             SHOT("space-looks-marker.png", "The Custom look mark with View without custom style"),
 
