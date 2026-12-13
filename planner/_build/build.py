@@ -19,10 +19,10 @@ GROUPS = [
     ("Start here", ["getting-started", "getting-around", "spaces", "work-items", "boards", "sprints", "releases",
                     "planning-board", "ceremonies", "calendar", "insights", "dashboards", "search-and-filters", "table-view",
                     "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee",
-                    "wiki-integration", "automation"]),
+                    "wiki-integration", "automation", "service-levels", "forms", "goals", "agents", "plugins"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
                    "security-levels", "link-types", "notification-schemes", "attachment-settings", "dashboard-limits",
-                   "orphaned-content", "search", "ai-apps", "import", "configuration-health"]),
+                   "orphaned-content", "search", "ai-apps", "development", "import", "configuration-health"]),
     ("Reference", ["permissions", "events", "rest-api", "licence-tiers", "changelog"]),
 ]
 

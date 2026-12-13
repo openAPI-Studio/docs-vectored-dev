@@ -1,0 +1,78 @@
+"""Goals, key results and status updates."""
+from engine import H, P, UL, TABLE, NOTE, WARN, STEPS, SHOT
+
+GOALS = [
+    ("goals", dict(
+        label="Goals and status updates", title="Goals and status updates", icon="target",
+        desc="Goals with key results and contributing work, and status updates with health for goals, Epics, plans, releases and teams",
+        keywords=["goals", "goal", "okr", "okrs", "key results", "key result", "progress", "contributing work", "health",
+                  "on track", "at risk", "off track", "status update", "status updates", "stale", "draft with kee",
+                  "ask for updates", "goals:manage", "goal_too_deep"],
+        blocks=[
+            P("Goals say what the work is for. A goal belongs to a space, can sit under a bigger goal, has an owner and a time frame, and is measured by up to 20 key results. Work items and plans that contribute to a goal are linked to it. Anything with a status (a goal, an Epic or Feature, a plan, a release or a team) shows its health, and the people working on it post short status updates."),
+            P("Goals and status updates come with every licence; scheduled requests for updates need **Pro**."),
+            NOTE("The **Goals** entry in the left navigation opens the Goals page, which says when there are no goals yet. An item, plan or release shows a status only when it has one or you can post one."),
+            SHOT("goals-page.png", "The Goals page: goals as a tree, with progress and health"),
+            H("Add a goal"),
+            STEPS([
+                "Open Goals|Open **Goals** in the left navigation.",
+                "Start|Choose **New goal**.",
+                "Fill it in|Choose the **Space**, enter a **Name** and, if you like, a **Description**, the goal it is **Part of**, an **Owner**, and when it **Starts** and **Ends**.",
+                "Save|Choose **New goal** to save it.",
+            ]),
+            P("Adding, changing and deleting goals needs **Manage goals** in the space (`goals:manage`, space admins and managers by default). The space's members can read its goals. Goals and statuses are never shown to people who read a public space without being members of it."),
+            P("Goals nest at most 20 levels deep, and a goal can't sit under itself or one of its own child goals. Deleting a goal deletes its key results, links and status updates; its child goals become top-level goals."),
+            H("Key results"),
+            P("A key result measures a goal from a start value to a target value. Its progress is how far the current value has come, from 0 to 100%, and the goal's progress is the average of its key results."),
+            TABLE(["Measured by", "Current value"], [
+                ["**A value you enter**", "Entered by hand. The goal's owner can update it without Manage goals."],
+                ["**Items of a saved filter**", "How many items the [saved filter](search-and-filters.html) finds, counted for each reader: people who can't see some of the items see a smaller number. Readers who can't open the filter see no value."],
+                ["**Done work linked to the goal**", "How many linked work items are done, or the sum of a number field (such as story points) over them. A field a space turned off isn't summed for that space's items."],
+            ]),
+            SHOT("goals-key-results.png", "A goal with its key results and progress bars"),
+            H("Contributing work"),
+            P("Under **Contributing work**, link work items by key (such as WEB-12) or plans by their ID. People see the links to work they can see, and a count of the rest. An item's panel lists the goals it contributes to."),
+            H("Health and status updates"),
+            P("A status update has a health (**On track**, **At risk**, **Off track** or **Done**) and a few lines of text. The subject's health is the one of its latest update. A goal also shows the health of what sits under it (its child goals and linked work), and a plan the health of its items."),
+            P("Status panels are on goals, on Epics and items above them (in the item's panel), on plans (the space's [planning board](planning-board.html)), on [releases](releases.html) and on [teams](teams.html)."),
+            UL([
+                "An update can announce a **New target date**. For a work item it changes the due date, when you can edit the item. For a goal it changes the end date when you have Manage goals; otherwise the date is shown on the update and the goal's dates stay as they are.",
+                "Authors can edit or delete their own updates while they can still post. Deleting the latest update brings back the health before it; a due date or end date the update changed stays.",
+                "Who can post: people who can edit the item, manage goals (or own the goal), edit the plan, manage releases or lead the team, and the status's owner. An API token posts only with the scope that edits the subject (for example Manage goals for a goal); a token that can only browse never posts.",
+                "With [Kee](kee.html) available to you, **Draft with Kee** writes a first draft from what changed since the last update. You read and change it before you post.",
+            ]),
+            SHOT("goals-status-panel.png", "A status panel: health, the composer and the timeline"),
+            H("Status settings"),
+            P("Whoever manages the subject sets, under **Status settings**:"),
+            UL([
+                "**Owner**: the person told about new updates and asked for them.",
+                "**Stale after (days)**: after this many days without an update the status is marked **Stale** and its owner is told once. 0 turns it off. Statuses that are Done, and archived goals, aren't warned about.",
+                "**Ask for updates** (Pro): every week, every two weeks or every month, on a day and at a time in the space's time zone. The owner gets a reminder in their alerts. If the owner's account is deactivated or they can no longer see the subject, the requests stop until a new owner is set.",
+            ]),
+            NOTE("On a Standard licence the schedule isn't shown. A schedule set while the installation had Pro is kept and runs again when Pro returns; the owner and stale period can still be changed."),
+            SHOT("goals-status-settings.png", "Status settings with the schedule (Pro)"),
+            WARN("AI agent accounts can post updates where their permissions allow, but can't change status settings."),
+            H("Dashboards"),
+            UL([
+                "**Goal progress**: goals of the spaces you choose, with their progress and health.",
+                "**Status updates**: the latest health of items, goals, plans and releases, stale ones first. An item moved to another space is listed under its new space.",
+            ]),
+            P("Each viewer sees only what they can see. On a public dashboard, people who aren't signed in see both gadgets empty. See [Dashboards](dashboards.html#gadgets)."),
+            SHOT("dashboards-goal-gadgets.png", "The Goal progress and Status updates gadgets"),
+            H("Kee and AI apps"),
+            TABLE(["Tool", "What it does"], [
+                ["`list_goals`", "Browse goals of some spaces with their progress and health"],
+                ["`get_goal`", "One goal with its key results and contributing work"],
+                ["`get_status_updates`", "A status: health, latest updates, key results"],
+                ["`post_status_update`", "Post a status update: in Kee a proposal you apply; for [AI apps](ai-apps.html) written at once where their toolset is set to Read and change. Not for a plan over several spaces"],
+            ]),
+            P("The tools are in the **goals** toolset. Kee and AI apps never read a goal that draws on a space with Kee turned off (its parent, linked work, child goals or plans); `list_goals` leaves such goals out. Key results measured by a saved filter show no value through the tools."),
+            H("Events"),
+            UL([
+                "`goal.create`, `goal.update`, `goal.delete`, `goal.key_result.change` and `goal.link.change`: a policy can refuse each (a refused end date stops the status update that set it too).",
+                "`status_update.create`, `.update`, `.delete` and `status_update.settings`: a policy can refuse each.",
+                "`status_update.requested` (Pro) and `status_update.stale`: raised only when the owner can be told.",
+            ]),
+            P("See [Events](events.html#goals-and-status-updates) and the [REST API](rest-api.html#goals-and-status-updates)."),
+        ])),
+]

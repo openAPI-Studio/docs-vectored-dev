@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-131 screenshots. Save each one into `planner/assets/` using the
+159 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -318,6 +318,80 @@ realistic but fictional names and figures rather than real people's data.
       An import running, with its progress and Cancel import
 - [ ] `import-create-space.png`
       The create-space dialog with Import work into it
+
+## SLAs and approvals
+
+- [ ] `service-levels-time-in-status.png`
+      An item's time in status, with the current status marked Now
+- [ ] `service-levels-report.png`
+      The time in status and SLA reports on the Insights tab
+- [ ] `service-levels-sla-dialog.png`
+      Adding an SLA: start, pause, stop, goal, warning and working hours
+- [ ] `service-levels-item-sla.png`
+      An item's SLA: breached, with the time over the goal
+- [ ] `service-levels-rule-dialog.png`
+      Adding an approval rule: transition, approvers, how many and what happens meanwhile
+- [ ] `service-levels-approval.png`
+      An approval request on an item, with the approvers' decisions and Approve and Decline
+
+## Forms and requests
+
+- [ ] `forms-builder.png`
+      The form builder: questions with a condition, who can send it, and the options
+- [ ] `forms-tab.png`
+      A space's Forms tab with a public form and its actions
+- [ ] `forms-fill-public.png`
+      A public form with the CAPTCHA and the email address
+- [ ] `portal.png`
+      A space's request portal
+- [ ] `settings-email-intake.png`
+      Settings → Planner → Email intake
+
+## Goals and status updates
+
+- [ ] `goals-page.png`
+      The Goals page: goals as a tree, with progress and health
+- [ ] `goals-key-results.png`
+      A goal with its key results and progress bars
+- [ ] `goals-status-panel.png`
+      A status panel: health, the composer and the timeline
+- [ ] `goals-status-settings.png`
+      Status settings with the schedule (Pro)
+- [ ] `dashboards-goal-gadgets.png`
+      The Goal progress and Status updates gadgets
+
+## Development tools
+
+- [ ] `development-connections.png`
+      Settings → Planner → Development with two connections and their health
+- [ ] `development-wizard.png`
+      The Connect a provider dialog for GitHub
+- [ ] `development-secret.png`
+      The webhook address and secret, shown once
+- [ ] `development-repositories.png`
+      A connection's repositories, three chosen
+- [ ] `space-settings-repositories.png`
+      Space settings → Repositories with two repositories
+- [ ] `item-development.png`
+      A work item's Development tab with a pull request, a branch and a failed build
+
+## AI agents
+
+- [ ] `agents-settings.png`
+      Settings → Planner → AI agents: the agents, how to connect one, and the wake hosts
+- [ ] `agents-space-tab.png`
+      A space's Agents tab: its agents and the items they hold, with the time left on each lease
+- [ ] `agents-policy.png`
+      An agent's policy, with the wake address below it
+- [ ] `dashboards-agent-gadgets.png`
+      A dashboard with the Agent spend and Review queue gadgets
+
+## Plugins in a space
+
+- [ ] `planner-space-plugins.png`
+      Space settings → Plugins with a plugin's points and their switches, and a configuration pack
+- [ ] `planner-space-plugins-pack.png`
+      The review of a configuration pack before it is applied
 
 ## Comments, files & watching
 

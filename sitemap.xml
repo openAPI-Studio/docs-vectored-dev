@@ -439,9 +439,16 @@
   <url><loc>https://docs.vectored.dev/planner/docs/ai-apps.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/wiki-integration.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/import.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/service-levels.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/forms.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/goals.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/development.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/agents.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/plugins.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/ai-tools.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/extend-a-product.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/developers/docs/planner.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/inbound-endpoints.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/scheduled-tasks.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/files-on-items.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>

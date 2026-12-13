@@ -25,10 +25,23 @@ from content_timeline import TIMELINE
 from content_automation import AUTOMATION
 from content_ceremonies import CEREMONIES
 from content_imports import IMPORTS
+from content_slas import SLAS
+from content_intake import INTAKE
+from content_goals import GOALS
+from content_devtools import DEVTOOLS
+from content_agents import AGENTS
+from content_plugins import PLUGINS
 
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-13", "SLAs and approvals", "Agile Planner tracks how long items spend in each status; SLAs with working hours and breach alerts (Pro); and approval rules that make a transition wait for approvers, with requests listed on My work. See [SLAs and approvals](service-levels.html)."),
+    ("2026-12-13", "Forms", "Spaces take requests through forms, listed on a Forms tab, with **My requests** for senders; with Pro also through public forms with a CAPTCHA, a request portal and email to a space, with replies to the sender by email. See [Forms and requests](forms.html)."),
+    ("2026-12-13", "Goals", "Goals with key results and contributing work, and status updates with health for goals, Epics, plans, releases and teams, with stale warnings, two dashboard gadgets and, on Pro, scheduled requests for updates. See [Goals and status updates](goals.html)."),
+    ("2026-12-13", "Development tools", "Connect GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Forgejo or any CI tool, and work items show their branches, commits, pull requests, builds and deployments on a Development tab. See [Development tools](development.html)."),
+    ("2026-12-13", "AI agents", "AI agents can work in spaces (Pro): an agent queue with leases, policies with budgets that warn, signed wake requests, a space's Agents tab, agent reports on Insights and ten agent gadgets. See [AI agents](agents.html)."),
+    ("2026-12-13", "Plugins", "Plugins can extend Agile Planner (Pro): tabs and settings pages in spaces, panels and tabs on items, board toolbar buttons, card badges, release panels, reports, field types, workflow rules, PQL functions and configuration packs, turned on per space under **Settings → Plugins**. See [Plugins in a space](plugins.html)."),
+    ("2026-12-13", "Work items", "Opening an item in the side panel no longer makes the board ask the server for the card over and over."),
     ("2026-12-12", "Planning board", "A planning and dependency board on the space's **Timeline** tab: the hierarchy as a tree with bars on a time axis, date fallbacks, dependency arrows you draw by dragging, warnings, grouping, and CSV and PNG export. See [Planning board](planning-board.html)."),
     ("2026-12-12", "Ceremonies", "Scrum boards get a ceremonies bar: standup mode, sprint review with feedback, refinement with a Definition of Ready and story splitting, a user story map, and retrospectives with anonymous cards and votes. See [Ceremonies](ceremonies.html)."),
     ("2026-12-12", "Calendar", "Calendars for you (**My work → Calendar**), each space and each team, with layers, events, time off, reminders and feed addresses for other calendar apps, and a Calendar gadget. See [Calendars](calendar.html)."),
@@ -96,7 +109,10 @@ INTRO = [
         ["**Working together**", "[Comments, files and watching](docs/collaboration.html), [notifications](docs/notifications.html) by scheme, [teams](docs/teams.html), and [time and AI token tracking](docs/time-tracking.html) with timesheets."],
         ["**Sensitive work stays private**", "[Security levels](docs/security-levels.html) hide items from everyone outside the level, in lists, search, reports and links."],
         ["**Plans and ceremonies**", "A [planning board](docs/planning-board.html) with dependencies on the Timeline tab, [ceremonies](docs/ceremonies.html) from standup to retrospectives, and [calendars](docs/calendar.html) for people, spaces and teams."],
-        ["**Automation and AI**", "[Automations](docs/automation.html) that act on a space's work, [Kee](docs/kee.html) to ask about it, and people's own [AI apps](docs/ai-apps.html)."],
+        ["**Automation and AI**", "[Automations](docs/automation.html) that act on a space's work, [Kee](docs/kee.html) to ask about it, people's own [AI apps](docs/ai-apps.html), and [AI agents](docs/agents.html) that take work from a queue."],
+        ["**Service and requests**", "[Time in status, SLAs and approvals](docs/service-levels.html), and [forms](docs/forms.html), a request portal and email into a space."],
+        ["**Goals**", "[Goals](docs/goals.html) with key results and contributing work, and status updates with health."],
+        ["**Code and plugins**", "[Development tools](docs/development.html) that show branches, pull requests, builds and deployments on items, and [plugins](docs/plugins.html) a space turns on."],
         ["**With the Wiki**", "[Wiki pages](docs/wiki-integration.html) on work items, a space's documents in its Docs tab, and items made from a page's tasks."],
         ["**Bring your work**", "[Imports](docs/import.html) from CSV, Jira Cloud and Jira Data Center, with a dry run first."],
         ["**Kept healthy**", "[Configuration health](docs/configuration-health.html) against Agile Planner's limits, and weekly integrity checks with a repair button."],
@@ -117,7 +133,7 @@ GETTING_STARTED = [
         keywords=["getting started", "first steps", "setup", "permissions", "first space"],
         blocks=[
             P("Agile Planner is installed and licensed like the other products on the platform, and shares their users, groups, single sign-on and settings. Interface text is in English and German; each person picks a language in their profile."),
-            NOTE("This is an early release: spaces, work items, boards, sprints, releases, reports, dashboards, search, teams, timesheets, planning boards, ceremonies, calendars, automations, Kee and the Wiki integration are here. Some settings are made through the [REST API](rest-api.html) until their screens arrive; their pages say which."),
+            NOTE("This is an early release: spaces, work items, boards, sprints, releases, reports, dashboards, search, teams, timesheets, planning boards, ceremonies, calendars, automations, Kee, the Wiki integration, SLAs and approvals, forms, goals, development tools, AI agents and plugins are here. Some settings are made through the [REST API](rest-api.html) until their screens arrive; their pages say which."),
             H("First steps"),
             STEPS([
                 "Give people the Planner permissions|In **Settings → Users → Roles**, give the roles that need them **Create Planner spaces**, **Manage Planner configuration** and **Manage Planner roles**. Super admins hold all three. See [Permissions](permissions.html#global-permissions).",
@@ -148,6 +164,9 @@ GETTING_STARTED = [
                 ["**My work → Calendar**", "Your calendar. See [Calendars](calendar.html)"],
                 ["**Settings → Planner → Automation**, **AI apps**, **Import**", "Automation settings and global automations; people's AI apps; imports from CSV and Jira"],
                 ["**Settings → Applications**", "Links with the Wiki and other installations. See [Wiki integration](wiki-integration.html#link-with-the-wiki)"],
+                ["**Goals**", "Goals, key results and status updates. See [Goals and status updates](goals.html)"],
+                ["**Settings → Planner → Development**, **Email intake**, **AI agents**", "Git and CI/CD providers; mail into spaces; AI agents, their policies and wake hosts. See [Development tools](development.html), [Forms and requests](forms.html#set-up-email-intake-administrators-pro), [AI agents](agents.html)"],
+                ["A space's **Settings** tab: **SLAs**, **Approvals**, **Forms and requests**, **Repositories**, **Plugins**", "A space's [SLAs and approvals](service-levels.html), [forms](forms.html), [repositories](development.html#a-space-s-repositories) and [plugins](plugins.html)"],
                 ["**Settings → Search engine**", "The OpenSearch cluster Agile Planner searches with"],
                 ["**Settings → System status**", "The server status page (needs permission to read settings)"],
             ]),
@@ -167,5 +186,6 @@ CHANGELOG_PAGE = [
 ]
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
-         + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + WIKI + IMPORTS + COLLAB + TIME + CLEANUP + REFERENCE
+         + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
+         + AGENTS + PLUGINS + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

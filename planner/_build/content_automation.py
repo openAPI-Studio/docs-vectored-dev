@@ -22,7 +22,7 @@ AUTOMATION = [
             STEPS([
                 "Open the tab|Open the space, then the **Automations** tab.",
                 "Start|Choose **Create automation**, or open **Templates** and choose **Use template**.",
-                "When|Name it, and pick what starts it under **When**: an event in the space (item created, status changed, comment added, sprint started, release released, date reached and more), an **Incoming web request**, **On a schedule** (cron, in a time zone), or **Run by hand**.",
+                "When|Name it, and pick what starts it under **When**: an event in the space (item created, status changed, comment added, sprint started, release released, date reached, an SLA about to breach or breached, an approval requested, approved, declined or withdrawn, an agent claiming or releasing an item, and more), an **Incoming web request**, **On a schedule** (cron, in a time zone), or **Run by hand**.",
                 "Only when|Narrow it under **Only when**: work types, statuses, who did it, a PQL query.",
                 "Then|Under **Then**, add actions with **Add action** and fill in their settings. Smart values such as `{{item.key}}` fill in the run's item.",
                 "Check and save|Choose **Check** to run the save checks, then **Save**.",

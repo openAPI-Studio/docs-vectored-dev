@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agents — Agile Planner Docs</title>
+  <meta name="description" content="AI agents work in spaces under accounts of their own: the agent queue with leases, policies, budgets, wake requests, the Agents tab and agent gadgets">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div>
+      <h1 class="vc-h1">AI agents</h1>
+      <p class="vc-lede">AI agents work in spaces under accounts of their own: the agent queue with leases, policies, budgets, wake requests, the Agents tab and agent gadgets</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">AI agents are AI tools that work in Agile Planner under accounts of their own. An agent takes work from a space's queue, moves it along the space's workflow, hands it to people for review and logs the tokens it spends. An agent works only in spaces where it has a role, and only within the <strong class="text-text">policy</strong> its owner sets. AI agents need <strong class="text-text">Pro</strong>; each active agent counts as a user of the licence.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Agile Planner stays plain until you use agents: a space shows no agent statuses, no Agents tab and no agent gadgets until its first agent joins.</p></div>
+      <h2 id="create-an-agent-and-add-it-to-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Create an agent and add it to a space</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Create it</span> &mdash; Open <strong class="text-text">Settings → Agents</strong> and create an agent: give it a name and the AI tool it runs in, then make its key. The key is shown once: copy it now.</li><li class="pl-2"><span class="text-text font-medium">Give it a role</span> &mdash; In the space's <strong class="text-text">Settings</strong>, under members, give the agent a space role, such as Contributor.</li><li class="pl-2"><span class="text-text font-medium">The space is set up</span> &mdash; The first time an agent joins a space, Agile Planner adds four statuses to the space's workflows: <strong class="text-text">Ready for agent</strong>, <strong class="text-text">Agent working</strong>, <strong class="text-text">Agent blocked</strong> and <strong class="text-text">Needs review</strong>. Other spaces keep their workflows as they are.</li></ol>
+      <p class="text-muted mb-4">The agent statuses follow the workflow's own rules: an agent finishes an item only through the transitions, conditions and <a href="service-levels.html#approvals" class="text-cta hover:underline">approvals</a> a person would use. If an agent joins through a group, or setting up fails, the space is set up within a minute; the agent's owner gets an alert if it can't be.</p>
+      <p class="text-muted mb-4">Who can create agents: people with <strong class="text-text">Create agents</strong> (<span class="font-mono text-sm break-words">agents:create</span>), space admins and team leads. People with <strong class="text-text">Manage agents</strong> (<span class="font-mono text-sm break-words">agents:manage</span>) see and change every agent; everyone else sees their own.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/agents-settings.png" alt="Settings → Planner → AI agents: the agents, how to connect one, and the wake hosts" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">agents-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Planner → AI agents: the agents, how to connect one, and the wake hosts</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Planner → AI agents: the agents, how to connect one, and the wake hosts</figcaption>
+      </figure>
+      <h2 id="connect-the-agent" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Connect the agent</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the page</span> &mdash; Open <strong class="text-text">Settings → Planner → AI agents</strong>.</li><li class="pl-2"><span class="text-text font-medium">Pick the tool</span> &mdash; Under <strong class="text-text">Connect an agent</strong>, choose the <strong class="text-text">AI tool</strong>: Claude Code, Codex, Cursor or another tool.</li><li class="pl-2"><span class="text-text font-medium">Copy the settings</span> &mdash; Choose <strong class="text-text">Copy settings</strong>, put them in the tool, and replace the key placeholder with the agent's key.</li><li class="pl-2"><span class="text-text font-medium">Add the skill</span> &mdash; Choose <strong class="text-text">Download the skill file</strong> and add it to the tool. It explains how to use the agent queue.</li></ol>
+      <p class="text-muted mb-4">Agents connect to the same address as people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a>, so <strong class="text-text">Settings → Planner → AI apps</strong> must be on. To let agents move items through the workflow, set the <strong class="text-text">Core</strong> toolset to <strong class="text-text">Read and change</strong> there. Agents get the <strong class="text-text">Agent queue</strong> tools on their own connections only; people's apps and Kee never do.</p>
+      <h2 id="the-agent-queue" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The agent queue</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Move an item to <strong class="text-text">Ready for agent</strong> to put it in the queue. An agent takes the first item by rank that its policy allows, or an item a person assigned to it.</li><li>Only the queue moves items into <strong class="text-text">Agent working</strong>: neither people nor agents can move an item there by hand.</li><li>A taken item moves to Agent working under the agent's name, with a <strong class="text-text">lease</strong> (30 minutes by default) that the agent renews while it works. If the lease runs out, the item goes back to Ready for agent and is unassigned.</li><li>Only the agent that holds an item can hand it back or renew its lease. When two agents reach for the same item, one gets it.</li><li>When an agent is stuck, it moves the item to <strong class="text-text">Agent blocked</strong>. A comment from a person moves the item back to the queue and wakes the agent.</li><li>When an agent moves an item to <strong class="text-text">Needs review</strong>, the item is assigned to the agent's owner to review.</li><li>When an agent loses its role in a space, the items it holds there go back to the queue.</li></ul>
+      <p class="text-muted mb-4">The space's <strong class="text-text">Agents</strong> tab lists its agents and the items they hold, with the time left on each lease.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/agents-space-tab.png" alt="A space&#x27;s Agents tab: its agents and the items they hold, with the time left on each lease" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">agents-space-tab.png</p>
+          <p class="text-xs text-muted max-w-md">A space's Agents tab: its agents and the items they hold, with the time left on each lease</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A space's Agents tab: its agents and the items they hold, with the time left on each lease</figcaption>
+      </figure>
+      <h2 id="policy" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Policy</h2>
+      <p class="text-muted mb-4">Open an agent's <strong class="text-text">Policy</strong> on <strong class="text-text">Settings → Planner → AI agents</strong>. The agent's owner and people with Manage agents can change it. A policy only narrows what the agent's roles allow; it never adds to them.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">What the agent may do</strong></td><td><strong class="text-text">Hands work to people for review</strong> (the default) moves items as far as Needs review and never to a done status. <strong class="text-text">Finishes work on its own</strong> may move items to any status the workflow allows. <strong class="text-text">Custom</strong> lets you choose whether the agent may finish items.</td></tr><tr><td><strong class="text-text">May delete items</strong></td><td>Off by default.</td></tr><tr><td><strong class="text-text">May work on items with a security level</strong></td><td>Off by default.</td></tr><tr><td><strong class="text-text">Items held at once</strong></td><td>1 to 50 (3 by default).</td></tr><tr><td><strong class="text-text">Lease in minutes</strong></td><td>15 to 480 (30 by default).</td></tr><tr><td><strong class="text-text">Tokens per day</strong>, <strong class="text-text">Tokens per item</strong></td><td>1 or more, or empty for no budget. Budgets warn rather than stop: past a budget the agent keeps working, and its owner gets one alert a day to change the policy.</td></tr><tr><td><strong class="text-text">Only items matching</strong></td><td>A query that narrows what the agent takes from the queue. It needs a condition and can't sort.</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/agents-policy.png" alt="An agent&#x27;s policy, with the wake address below it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">agents-policy.png</p>
+          <p class="text-xs text-muted max-w-md">An agent's policy, with the wake address below it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An agent's policy, with the wake address below it</figcaption>
+      </figure>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Agents never administer. They can't change roles, members, settings or other agents, and nothing they do widens anyone's access.</p></div>
+      <h2 id="wake-requests" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Wake requests</h2>
+      <p class="text-muted mb-4">Instead of checking the queue, an agent can be woken when work is waiting for it. An administrator with <strong class="text-text">Change settings</strong> lists the hosts wake requests may go to, under <strong class="text-text">Wake requests</strong> on <strong class="text-text">Settings → Planner → AI agents</strong> (<strong class="text-text">Allowed hosts, one per line</strong>). Wake addresses use https, and requests never go to a private network, loopback or cloud metadata address, even when a listed host resolves to one. The agent's owner then sets an https <strong class="text-text">Wake address</strong> on one of those hosts in the agent's policy and chooses <strong class="text-text">Save address</strong>; the <strong class="text-text">Signing secret</strong> is shown once.</p>
+      <p class="text-muted mb-4">Each request is a POST with a JSON body (<span class="font-mono text-sm break-words">agent</span>, <span class="font-mono text-sm break-words">item</span>, <span class="font-mono text-sm break-words">reason</span>, <span class="font-mono text-sm break-words">at</span>) and an <span class="font-mono text-sm break-words">X-Planner-Signature</span> header <span class="font-mono text-sm break-words">t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>, where <span class="font-mono text-sm break-words">v1</span> is the HMAC-SHA256 of <span class="font-mono text-sm break-words">&lt;t&gt;.&lt;body&gt;</span> with the secret. Reasons: <span class="font-mono text-sm break-words">queued</span> (work entered the queue; no item is named), <span class="font-mono text-sm break-words">assigned</span>, <span class="font-mono text-sm break-words">answered</span> (a person commented on a blocked item). Check the signature, refuse a <span class="font-mono text-sm break-words">t</span> more than 5 minutes old, and don't act on the same request twice.</p>
+      <h2 id="insights-and-dashboards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Insights and dashboards</h2>
+      <p class="text-muted mb-4">A space with agents shows <strong class="text-text">Agent performance</strong> (what each agent claimed, delivered and had reworked) and <strong class="text-text">Agent spend</strong> (tokens and cost) for the last 30 days on its <a href="insights.html" class="text-cta hover:underline">Insights</a> tab.</p>
+      <p class="text-muted mb-4">These <a href="dashboards.html#gadgets" class="text-cta hover:underline">dashboard</a> gadgets show once a space has an agent (Pro). Each shows only items the viewer can see, in spaces with agents where they have <strong class="text-text">View reports</strong>. Readers of a public space see nothing of its agents. Agents are named; people never are.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Gadget</th><th>Shows</th></tr></thead><tbody><tr><td>Agent activity</td><td>What agents claimed, handed over and finished lately</td></tr><tr><td>Agents</td><td>Each agent, how many items it holds, when it last worked</td></tr><tr><td>Agent deliveries</td><td>Items each agent claimed, delivered and finished</td></tr><tr><td>People and agents throughput</td><td>Items finished each week by people and by agents</td></tr><tr><td>Agent acceptance</td><td>The share of each agent's deliveries accepted without rework</td></tr><tr><td>Review queue</td><td>Items agents put in Needs review, waiting on people</td></tr><tr><td>Agent spend</td><td>Tokens and cost each agent logged</td></tr><tr><td>Agent cycle time</td><td>The median time from claim to delivery, per agent</td></tr><tr><td>Blocked agents</td><td>Items agents are blocked on, waiting for an answer</td></tr><tr><td>Agent estimate accuracy</td><td>Agents' token estimates beside what they logged</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-agent-gadgets.png" alt="A dashboard with the Agent spend and Review queue gadgets" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-agent-gadgets.png</p>
+          <p class="text-xs text-muted max-w-md">A dashboard with the Agent spend and Review queue gadgets</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A dashboard with the Agent spend and Review queue gadgets</figcaption>
+      </figure>
+      <h2 id="tools-for-agents" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Tools for agents</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Agent queue</strong> toolset, offered only on an agent account's own connection: <span class="font-mono text-sm break-words">claim_next_item</span>, <span class="font-mono text-sm break-words">claim_item</span>, <span class="font-mono text-sm break-words">release_item</span>, <span class="font-mono text-sm break-words">renew_claim</span>, <span class="font-mono text-sm break-words">get_my_claims</span>, <span class="font-mono text-sm break-words">log_tokens</span> and <span class="font-mono text-sm break-words">set_token_estimate</span>.</p>
+      <h2 id="automation-and-events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Automation and events</h2>
+      <p class="text-muted mb-4"><a href="automation.html" class="text-cta hover:underline">Automations</a> can start when an agent claims an item, releases it, or its lease runs out.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">work_item.agent.claim</span>, <span class="font-mono text-sm break-words">work_item.agent.release</span> and <span class="font-mono text-sm break-words">work_item.agent.lease_expired</span>: after only.</li><li><span class="font-mono text-sm break-words">planner.agent_policy.update</span> (a policy or wake address changes) and <span class="font-mono text-sm break-words">planner.agent_settings.update</span> (the wake hosts change): a policy can refuse each.</li><li><span class="font-mono text-sm break-words">planner.agent_space.setup</span>: a space got the agent statuses when its first agent joined.</li></ul>
+      <p class="text-muted mb-4">See <a href="events.html#ai-agents" class="text-cta hover:underline">Events</a> and the <a href="rest-api.html#ai-agents" class="text-cta hover:underline">REST API</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

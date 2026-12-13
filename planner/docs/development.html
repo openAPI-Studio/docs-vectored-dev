@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Development tools — Agile Planner Docs</title>
+  <meta name="description" content="Connect GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Forgejo or any CI tool, and work items show their branches, commits, pull requests, builds and deployments">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div>
+      <h1 class="vc-h1">Development tools</h1>
+      <p class="vc-lede">Connect GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Forgejo or any CI tool, and work items show their branches, commits, pull requests, builds and deployments</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Connect Agile Planner to where your team writes and ships code, and every work item shows its branches, commits, pull requests, builds and deployments. Agile Planner reads GitHub (GitHub.com and GitHub Enterprise Server), GitLab (GitLab.com and self-managed), Bitbucket (Cloud and Data Center), Azure DevOps (Services and Server), Gitea and Forgejo, and any other tool through a signed webhook. It comes with every licence.</p>
+      <p class="text-muted mb-4">Until a provider is connected and repositories are chosen, Agile Planner shows nothing about development: no Development tab on items, no repository settings in spaces, no development permissions in the grid.</p>
+      <p class="text-muted mb-4">Connections are managed in <strong class="text-text">Settings → Planner → Development</strong> by people with <strong class="text-text">Development tools</strong> (<span class="font-mono text-sm break-words">planner_devtools:manage</span>). No role has it by default: give it in <strong class="text-text">Settings → Users → Roles</strong>. AI agents never get it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/development-connections.png" alt="Settings → Planner → Development with two connections and their health" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">development-connections.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Planner → Development with two connections and their health</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Planner → Development with two connections and their health</figcaption>
+      </figure>
+      <h2 id="connect-a-provider" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Connect a provider</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the settings</span> &mdash; Go to <strong class="text-text">Settings → Planner → Development</strong> and choose <strong class="text-text">Connect a provider</strong>.</li><li class="pl-2"><span class="text-text font-medium">Provider</span> &mdash; Choose the <strong class="text-text">Provider</strong> and give the connection a <strong class="text-text">Name</strong>.</li><li class="pl-2"><span class="text-text font-medium">Server</span> &mdash; For a self-hosted server, enter its <strong class="text-text">Server address</strong>. If it is on your private network, tick <strong class="text-text">The server is on a private network</strong>.</li><li class="pl-2"><span class="text-text font-medium">Credential</span> &mdash; Under <strong class="text-text">Sign in with</strong>, enter an access token (a GitHub fine-grained token; a GitLab project, group or personal token; a Bitbucket app password with your username, or an access token; an Azure DevOps personal access token; a Gitea or Forgejo token), or for GitHub a GitHub App's <strong class="text-text">App ID</strong>, <strong class="text-text">Installation ID</strong> and <strong class="text-text">Private key</strong>. Bitbucket needs the <strong class="text-text">Workspace</strong>, Azure DevOps the <strong class="text-text">Organization or collection</strong>.</li><li class="pl-2"><span class="text-text font-medium">Connect</span> &mdash; Choose <strong class="text-text">Connect</strong>. Agile Planner tests the credential before it saves anything.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/development-wizard.png" alt="The Connect a provider dialog for GitHub" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">development-wizard.png</p>
+          <p class="text-xs text-muted max-w-md">The Connect a provider dialog for GitHub</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Connect a provider dialog for GitHub</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The credential is stored encrypted and never shown again; to change it, replace it on the connection. Each connection lists the permissions its credential needs (read access to repositories, pull requests and webhooks is enough).</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Agile Planner needs the installation's public address (<strong class="text-text">Settings → General</strong>) to give providers a webhook address.</p></div>
+      <h2 id="webhooks" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Webhooks</h2>
+      <p class="text-muted mb-4">For GitHub with a token, GitLab, Bitbucket, Azure DevOps, Gitea and Forgejo, Agile Planner adds a webhook to each repository you choose, with a secret of its own. For a GitHub App and the generic webhook, it shows the <strong class="text-text">Webhook address</strong> and <strong class="text-text">Webhook secret</strong> once: set them in the app or tool. <strong class="text-text">Rotate secret</strong> makes a new one and updates the webhooks Agile Planner added (a repository whose webhook couldn't be updated gets it again within 10 minutes).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/development-secret.png" alt="The webhook address and secret, shown once" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">development-secret.png</p>
+          <p class="text-xs text-muted max-w-md">The webhook address and secret, shown once</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The webhook address and secret, shown once</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Every delivery whose signature or token doesn't match is refused. Each accepted one is answered at once and processed in the background, in order of arrival, by whichever server is free; deliveries are kept until they are processed, so a restart loses nothing. A connection with a token takes deliveries only for the repositories you chose. A GitHub App sends deliveries for every repository it is installed on: new ones are listed for you to choose, or followed straight away if you ticked <strong class="text-text">Follow new repositories</strong>. A paused connection answers deliveries without keeping them, and catches up when you resume it.</p>
+      <h2 id="choose-repositories" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Choose repositories</h2>
+      <p class="text-muted mb-4">Open a connection (<strong class="text-text">Details</strong>) and, under <strong class="text-text">Repositories</strong>, choose <strong class="text-text">Refresh from the provider</strong>, tick the repositories to follow, and choose <strong class="text-text">Save repositories</strong>. Agile Planner reads the last 90 days of each new repository's history in the background, and every 10 minutes checks for anything a webhook missed and adds any webhook that is missing.</p>
+      <p class="text-muted mb-4">A repository Agile Planner can't read (deleted, renamed or out of the credential's reach) is marked <strong class="text-text">Last sync failed</strong> with the provider's answer, and <strong class="text-text">Not read</strong> after five failures in a row; the other repositories carry on. Choose it again to retry. Entries of a repository you stop following leave the work items.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/development-repositories.png" alt="A connection&#x27;s repositories, three chosen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">development-repositories.png</p>
+          <p class="text-xs text-muted max-w-md">A connection's repositories, three chosen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A connection's repositories, three chosen</figcaption>
+      </figure>
+      <h2 id="people" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. People</h2>
+      <p class="text-muted mb-4">On GitHub.com and GitLab.com, accounts are matched to people by an email address the provider verified. A self-hosted server may not confirm addresses, so there Agile Planner only suggests the match: choose <strong class="text-text">Accept suggestion</strong> to use it. Under <strong class="text-text">People</strong>, <strong class="text-text">Choose person</strong> for any account, or <strong class="text-text">Remove match</strong>; a match you remove stays removed. Until an account is matched, its work shows the provider's name. The author written in a commit can be typed by anyone, so it is only shown as a name and never matched to a person.</p>
+      <h2 id="health-and-failed-deliveries" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Health and failed deliveries</h2>
+      <p class="text-muted mb-4">Each connection shows its health (<strong class="text-text">Healthy</strong>, <strong class="text-text">Needs attention</strong>, <strong class="text-text">Failing</strong>), its last delivery, the provider's rate limit and when the credential expires. <strong class="text-text">Test</strong> checks the credential now. <strong class="text-text">Pause</strong> stops reading deliveries and history until <strong class="text-text">Resume</strong>. Deliveries that failed every retry are listed under <strong class="text-text">Failed deliveries</strong>, where <strong class="text-text">Redeliver all</strong> queues them again.</p>
+      <p class="text-muted mb-4">Deliveries refused because their signature or token didn't match are counted apart (anyone who knows the address can send them): a few mark the connection <strong class="text-text">Needs attention</strong>, not Failing. Administrators get an alert when a connection keeps failing, receives a great many refused deliveries in a day, or its credential expires within 14 days.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Delete</strong> removes the webhooks Agile Planner added and everything it read through the connection. Work items stay as they are.</p>
+      <h2 id="private-repositories" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Private repositories</h2>
+      <p class="text-muted mb-4">Entries from a private repository are shown only to people whose matched account can read the repository on the provider: GitHub, Gitea and Forgejo collaborators, and GitLab members with the Reporter role or above. Access is checked again every 10 minutes, and a refusal after a minute. Turn off <strong class="text-text">Check access to private repositories</strong> on a connection only when everyone who can see the spaces may see the code.</p>
+      <p class="text-muted mb-4">Bitbucket, Azure DevOps and the generic webhook can't tell Agile Planner who reads a repository. For those connections the setting is <strong class="text-text">Hide entries of private repositories</strong>: while it is on, nobody sees entries of their private repositories; turn it off to show them to everyone who may see development in the space.</p>
+      <h2 id="a-space-s-repositories" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. A space's repositories</h2>
+      <p class="text-muted mb-4">Once a provider is connected, the space's <strong class="text-text">Settings</strong> tab shows <strong class="text-text">Repositories</strong>: choose which of the installation's repositories belong to the space, and its <strong class="text-text">Default repository</strong>. Space admins (<strong class="text-text">space:settings</strong>) and people with Development tools change it; other members see it. The private repositories a space can add are listed only to people with Development tools; space admins see public repositories and the ones their space already has.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-settings-repositories.png" alt="Space settings → Repositories with two repositories" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-settings-repositories.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Repositories with two repositories</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Repositories with two repositories</figcaption>
+      </figure>
+      <h2 id="an-item-s-development-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. An item's Development tab</h2>
+      <p class="text-muted mb-4">Put a work item's key in a branch name, a commit message or a pull request title (<span class="font-mono text-sm break-words">feature/PAY-142-retry</span>, "PAY-142 Retry failed payments") and it shows on the item's <strong class="text-text">Development</strong> tab: branches, the latest commits and how many there are, pull requests with their reviews and approvals, builds, deployments per environment, and tags, each linked to the provider. The tab shows in spaces with a repository, and on items that already have development.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/item-development.png" alt="A work item&#x27;s Development tab with a pull request, a branch and a failed build" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">item-development.png</p>
+          <p class="text-xs text-muted max-w-md">A work item's Development tab with a pull request, a branch and a failed build</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A work item's Development tab with a pull request, a branch and a failed build</figcaption>
+      </figure>
+      <p class="text-muted mb-4">You need <strong class="text-text">View development</strong> in the space (<span class="font-mono text-sm break-words">development:view</span>, Contributors and up by default). Public readers don't see the tab. Entries from private repositories you can't read on the provider are left out and counted.</p>
+      <p class="text-muted mb-4"><a href="kee.html" class="text-cta hover:underline">Kee</a> and people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> read the same through the <span class="font-mono text-sm break-words">get_development</span> tool (the <strong class="text-text">development</strong> toolset), with the same checks.</p>
+      <h2 id="the-generic-webhook" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. The generic webhook</h2>
+      <p class="text-muted mb-4">Any CI or deployment tool can post JSON to a generic webhook connection's address (at most 1 MB). Sign each delivery with two headers:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">X-Planner-Delivery</span>: a unique ID per delivery; a repeat is ignored.</li><li><span class="font-mono text-sm break-words">X-Planner-Signature</span>: <span class="font-mono text-sm break-words">t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>, where <span class="font-mono text-sm break-words">v1</span> is the HMAC-SHA256 of <span class="font-mono text-sm break-words">&lt;t&gt;.&lt;delivery ID&gt;.&lt;body&gt;</span> with the connection's secret (the delivery ID is the <span class="font-mono text-sm break-words">X-Planner-Delivery</span> value).</li></ul>
+      <p class="text-muted mb-4">Deliveries more than five minutes old are refused, and so are bodies that aren't JSON or contain <span class="font-mono text-sm break-words">\u0000</span> (422). The body names the repository and up to 500 events: <span class="font-mono text-sm break-words">kind</span> (<span class="font-mono text-sm break-words">branch</span>, <span class="font-mono text-sm break-words">commit</span>, <span class="font-mono text-sm break-words">pull_request</span>, <span class="font-mono text-sm break-words">build</span>, <span class="font-mono text-sm break-words">deployment</span> or <span class="font-mono text-sm break-words">tag</span>), <span class="font-mono text-sm break-words">id</span>, and where they apply <span class="font-mono text-sm break-words">title</span>, <span class="font-mono text-sm break-words">url</span>, <span class="font-mono text-sm break-words">state</span>, <span class="font-mono text-sm break-words">branch</span>, <span class="font-mono text-sm break-words">target</span>, <span class="font-mono text-sm break-words">environment</span>, <span class="font-mono text-sm break-words">sha</span>, <span class="font-mono text-sm break-words">at</span>, <span class="font-mono text-sm break-words">text</span>, <span class="font-mono text-sm break-words">keys</span> and <span class="font-mono text-sm break-words">author</span>. Keys found in the texts, or listed in <span class="font-mono text-sm break-words">keys</span>, link the event to work items.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">{&quot;repository&quot;: {&quot;id&quot;: &quot;web&quot;, &quot;name&quot;: &quot;acme/web&quot;},
+ &quot;events&quot;: [{&quot;kind&quot;: &quot;build&quot;, &quot;id&quot;: &quot;run-981&quot;, &quot;title&quot;: &quot;ci&quot;, &quot;state&quot;: &quot;success&quot;,
+             &quot;sha&quot;: &quot;4f2a9c1&quot;, &quot;branch&quot;: &quot;PAY-142-retry&quot;}]}</code></pre>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Events</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">planner.dev.connection.create</span>, <span class="font-mono text-sm break-words">.update</span> and <span class="font-mono text-sm break-words">.delete</span>, <span class="font-mono text-sm break-words">planner.dev.repositories.change</span>, <span class="font-mono text-sm break-words">planner.dev.space_repositories.change</span> and <span class="font-mono text-sm break-words">planner.dev.identity.map</span>: a policy can refuse each.</li><li><span class="font-mono text-sm break-words">planner.dev.activity</span>: development activity on a work item. It names the item, the kind and state, the repository and the provider account that did it (never the author written in a commit), with the title, address and branch; for a private repository whose connection checks access, the title, address and branch are left out and <span class="font-mono text-sm break-words">private</span> is true.</li><li><span class="font-mono text-sm break-words">planner.dev.connection.unhealthy</span>: a connection keeps failing or its credential expires soon.</li></ul>
+      <p class="text-muted mb-4">No event carries a credential or a secret. See <a href="events.html#development-tools" class="text-cta hover:underline">Events</a> and the <a href="rest-api.html#development-tools" class="text-cta hover:underline">REST API</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

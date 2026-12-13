@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goals and status updates — Agile Planner Docs</title>
+  <meta name="description" content="Goals with key results and contributing work, and status updates with health for goals, Epics, plans, releases and teams">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <h1 class="vc-h1">Goals and status updates</h1>
+      <p class="vc-lede">Goals with key results and contributing work, and status updates with health for goals, Epics, plans, releases and teams</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Goals say what the work is for. A goal belongs to a space, can sit under a bigger goal, has an owner and a time frame, and is measured by up to 20 key results. Work items and plans that contribute to a goal are linked to it. Anything with a status (a goal, an Epic or Feature, a plan, a release or a team) shows its health, and the people working on it post short status updates.</p>
+      <p class="text-muted mb-4">Goals and status updates come with every licence; scheduled requests for updates need <strong class="text-text">Pro</strong>.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The <strong class="text-text">Goals</strong> entry in the left navigation opens the Goals page, which says when there are no goals yet. An item, plan or release shows a status only when it has one or you can post one.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/goals-page.png" alt="The Goals page: goals as a tree, with progress and health" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">goals-page.png</p>
+          <p class="text-xs text-muted max-w-md">The Goals page: goals as a tree, with progress and health</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Goals page: goals as a tree, with progress and health</figcaption>
+      </figure>
+      <h2 id="add-a-goal" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Add a goal</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Goals</span> &mdash; Open <strong class="text-text">Goals</strong> in the left navigation.</li><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; Choose <strong class="text-text">New goal</strong>.</li><li class="pl-2"><span class="text-text font-medium">Fill it in</span> &mdash; Choose the <strong class="text-text">Space</strong>, enter a <strong class="text-text">Name</strong> and, if you like, a <strong class="text-text">Description</strong>, the goal it is <strong class="text-text">Part of</strong>, an <strong class="text-text">Owner</strong>, and when it <strong class="text-text">Starts</strong> and <strong class="text-text">Ends</strong>.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">New goal</strong> to save it.</li></ol>
+      <p class="text-muted mb-4">Adding, changing and deleting goals needs <strong class="text-text">Manage goals</strong> in the space (<span class="font-mono text-sm break-words">goals:manage</span>, space admins and managers by default). The space's members can read its goals. Goals and statuses are never shown to people who read a public space without being members of it.</p>
+      <p class="text-muted mb-4">Goals nest at most 20 levels deep, and a goal can't sit under itself or one of its own child goals. Deleting a goal deletes its key results, links and status updates; its child goals become top-level goals.</p>
+      <h2 id="key-results" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Key results</h2>
+      <p class="text-muted mb-4">A key result measures a goal from a start value to a target value. Its progress is how far the current value has come, from 0 to 100%, and the goal's progress is the average of its key results.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Measured by</th><th>Current value</th></tr></thead><tbody><tr><td><strong class="text-text">A value you enter</strong></td><td>Entered by hand. The goal's owner can update it without Manage goals.</td></tr><tr><td><strong class="text-text">Items of a saved filter</strong></td><td>How many items the <a href="search-and-filters.html" class="text-cta hover:underline">saved filter</a> finds, counted for each reader: people who can't see some of the items see a smaller number. Readers who can't open the filter see no value.</td></tr><tr><td><strong class="text-text">Done work linked to the goal</strong></td><td>How many linked work items are done, or the sum of a number field (such as story points) over them. A field a space turned off isn't summed for that space's items.</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/goals-key-results.png" alt="A goal with its key results and progress bars" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">goals-key-results.png</p>
+          <p class="text-xs text-muted max-w-md">A goal with its key results and progress bars</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A goal with its key results and progress bars</figcaption>
+      </figure>
+      <h2 id="contributing-work" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Contributing work</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">Contributing work</strong>, link work items by key (such as WEB-12) or plans by their ID. People see the links to work they can see, and a count of the rest. An item's panel lists the goals it contributes to.</p>
+      <h2 id="health-and-status-updates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Health and status updates</h2>
+      <p class="text-muted mb-4">A status update has a health (<strong class="text-text">On track</strong>, <strong class="text-text">At risk</strong>, <strong class="text-text">Off track</strong> or <strong class="text-text">Done</strong>) and a few lines of text. The subject's health is the one of its latest update. A goal also shows the health of what sits under it (its child goals and linked work), and a plan the health of its items.</p>
+      <p class="text-muted mb-4">Status panels are on goals, on Epics and items above them (in the item's panel), on plans (the space's <a href="planning-board.html" class="text-cta hover:underline">planning board</a>), on <a href="releases.html" class="text-cta hover:underline">releases</a> and on <a href="teams.html" class="text-cta hover:underline">teams</a>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>An update can announce a <strong class="text-text">New target date</strong>. For a work item it changes the due date, when you can edit the item. For a goal it changes the end date when you have Manage goals; otherwise the date is shown on the update and the goal's dates stay as they are.</li><li>Authors can edit or delete their own updates while they can still post. Deleting the latest update brings back the health before it; a due date or end date the update changed stays.</li><li>Who can post: people who can edit the item, manage goals (or own the goal), edit the plan, manage releases or lead the team, and the status's owner. An API token posts only with the scope that edits the subject (for example Manage goals for a goal); a token that can only browse never posts.</li><li>With <a href="kee.html" class="text-cta hover:underline">Kee</a> available to you, <strong class="text-text">Draft with Kee</strong> writes a first draft from what changed since the last update. You read and change it before you post.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/goals-status-panel.png" alt="A status panel: health, the composer and the timeline" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">goals-status-panel.png</p>
+          <p class="text-xs text-muted max-w-md">A status panel: health, the composer and the timeline</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A status panel: health, the composer and the timeline</figcaption>
+      </figure>
+      <h2 id="status-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Status settings</h2>
+      <p class="text-muted mb-4">Whoever manages the subject sets, under <strong class="text-text">Status settings</strong>:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Owner</strong>: the person told about new updates and asked for them.</li><li><strong class="text-text">Stale after (days)</strong>: after this many days without an update the status is marked <strong class="text-text">Stale</strong> and its owner is told once. 0 turns it off. Statuses that are Done, and archived goals, aren't warned about.</li><li><strong class="text-text">Ask for updates</strong> (Pro): every week, every two weeks or every month, on a day and at a time in the space's time zone. The owner gets a reminder in their alerts. If the owner's account is deactivated or they can no longer see the subject, the requests stop until a new owner is set.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">On a Standard licence the schedule isn't shown. A schedule set while the installation had Pro is kept and runs again when Pro returns; the owner and stale period can still be changed.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/goals-status-settings.png" alt="Status settings with the schedule (Pro)" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">goals-status-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Status settings with the schedule (Pro)</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Status settings with the schedule (Pro)</figcaption>
+      </figure>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">AI agent accounts can post updates where their permissions allow, but can't change status settings.</p></div>
+      <h2 id="dashboards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Dashboards</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Goal progress</strong>: goals of the spaces you choose, with their progress and health.</li><li><strong class="text-text">Status updates</strong>: the latest health of items, goals, plans and releases, stale ones first. An item moved to another space is listed under its new space.</li></ul>
+      <p class="text-muted mb-4">Each viewer sees only what they can see. On a public dashboard, people who aren't signed in see both gadgets empty. See <a href="dashboards.html#gadgets" class="text-cta hover:underline">Dashboards</a>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-goal-gadgets.png" alt="The Goal progress and Status updates gadgets" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-goal-gadgets.png</p>
+          <p class="text-xs text-muted max-w-md">The Goal progress and Status updates gadgets</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Goal progress and Status updates gadgets</figcaption>
+      </figure>
+      <h2 id="kee-and-ai-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Kee and AI apps</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">list_goals</span></td><td>Browse goals of some spaces with their progress and health</td></tr><tr><td><span class="font-mono text-sm break-words">get_goal</span></td><td>One goal with its key results and contributing work</td></tr><tr><td><span class="font-mono text-sm break-words">get_status_updates</span></td><td>A status: health, latest updates, key results</td></tr><tr><td><span class="font-mono text-sm break-words">post_status_update</span></td><td>Post a status update: in Kee a proposal you apply; for <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> written at once where their toolset is set to Read and change. Not for a plan over several spaces</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The tools are in the <strong class="text-text">goals</strong> toolset. Kee and AI apps never read a goal that draws on a space with Kee turned off (its parent, linked work, child goals or plans); <span class="font-mono text-sm break-words">list_goals</span> leaves such goals out. Key results measured by a saved filter show no value through the tools.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">goal.create</span>, <span class="font-mono text-sm break-words">goal.update</span>, <span class="font-mono text-sm break-words">goal.delete</span>, <span class="font-mono text-sm break-words">goal.key_result.change</span> and <span class="font-mono text-sm break-words">goal.link.change</span>: a policy can refuse each (a refused end date stops the status update that set it too).</li><li><span class="font-mono text-sm break-words">status_update.create</span>, <span class="font-mono text-sm break-words">.update</span>, <span class="font-mono text-sm break-words">.delete</span> and <span class="font-mono text-sm break-words">status_update.settings</span>: a policy can refuse each.</li><li><span class="font-mono text-sm break-words">status_update.requested</span> (Pro) and <span class="font-mono text-sm break-words">status_update.stale</span>: raised only when the owner can be told.</li></ul>
+      <p class="text-muted mb-4">See <a href="events.html#goals-and-status-updates" class="text-cta hover:underline">Events</a> and the <a href="rest-api.html#goals-and-status-updates" class="text-cta hover:underline">REST API</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

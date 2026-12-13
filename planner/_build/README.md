@@ -36,6 +36,12 @@ with one guide: every page is in `docs/`.
 | `content_ai.py` | Kee in Planner; AI apps (`/mcp/planner`) |
 | `content_wiki.py` | The Wiki integration, Planner's side, and links with the Wiki on Standard |
 | `content_imports.py` | Imports from CSV, Jira Cloud and Jira Data Center |
+| `content_slas.py` | Time in status, SLAs and approvals |
+| `content_intake.py` | Forms, public forms, the request portal and email intake |
+| `content_goals.py` | Goals, key results and status updates |
+| `content_devtools.py` | Development tools: Git and CI/CD providers, repositories, an item's Development tab |
+| `content_agents.py` | AI agents: the agent queue, policies, wake requests, agent gadgets |
+| `content_plugins.py` | Plugins in a space: what plugins add, configuration packs |
 | `content_reference.py` | Permissions, events, REST API, licence tiers |
 
 ## Keeping docs in step with the code

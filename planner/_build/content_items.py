@@ -122,6 +122,7 @@ ITEMS = [
                 "Fields the new space doesn't use are dropped, and the drop is recorded in the history.",
                 "The status stays when both spaces use the same workflow; otherwise the item starts in the new workflow's first status. A status you name must belong to the workflow the item's type uses in the target space, or the move is refused.",
                 "Children that stay behind keep the moved parent only where parents in other spaces are allowed; otherwise the link is removed and recorded in their history.",
+                "Where [approval rules](service-levels.html#moving-items-and-approvals) apply, the move is refused when the item would land on a status that waits for approval in the target space, and while an approval request that holds other transitions back is open on it.",
             ]),
             H("Trash and restore"),
             P("Deleting an item moves it and everything below it to the space's trash, where people who may delete items restore it for 30 days. After 30 days it is deleted for good, by a nightly job. Restoring brings back the children deleted with it."),
