@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-343 screenshots. Save each one into `wiki/assets/` using the
+354 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -500,6 +500,31 @@ realistic but fictional names and figures rather than real people's data.
       A deck on a phone: full width, with dots, the counter and the full-screen button
 - [ ] `slides-settings.png`
       Settings → Security → Slides: page editors add decks, 20 MB, the five default library hosts
+
+## Space looks and themes
+
+- [ ] `space-looks-themed-page.png`
+      A page in a space with the Handbook theme: the tinted side navigation with the space's logo, serif headings, a Warning banner and the Questions about this page widget
+- [ ] `space-looks-editor-theme.png`
+      Space settings → Look & feel, Theme tab, with the ready-made themes first and Save draft, Preview and Publish below
+- [ ] `space-looks-ready-made-themes.png`
+      The five ready-made themes, with Use this theme, In use and Copy code to edit, and the settings of the theme's widgets
+- [ ] `space-looks-background.png`
+      Background: the Paper pattern in the accent colour, with Size, Strength, Where, Fade and When scrolling, and a preview in light and dark mode
+- [ ] `space-looks-side-nav.png`
+      Side navigation: Style, Current page, Width, Header with logo and its Logo, Pattern in the navigation and Accent line
+- [ ] `space-looks-banner.png`
+      A Warning banner above a space's page, with its close button
+- [ ] `space-looks-banner-edit.png`
+      The Banner tab: a banner being added for members of the space, with its preview
+- [ ] `space-looks-custom-code.png`
+      The Custom code tab: the CSS editor with its size, Images and files, and a widget being added
+- [ ] `space-looks-history.png`
+      History: published versions with Compare with current and Restore
+- [ ] `space-looks-marker.png`
+      The Custom look mark with View without custom style
+- [ ] `space-looks-settings.png`
+      Settings → Space looks: the switches, and a space with CSS and Widgets allowed
 
 ## Macro toolkit
 

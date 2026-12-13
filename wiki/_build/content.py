@@ -18,10 +18,13 @@ from content_encryptionkey import ENCRYPTION_KEY
 from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
 from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
+from content_space_looks import SPACE_LOOKS
 
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-11", "Spaces", "A space can have its own look: space admins pick one of five ready-made themes (Handbook, Runbook, Launch, Team home, Boardroom) or set its colour, heading font, background (a tint, one of 16 patterns and scenes, or an image) and side navigation themselves, and show up to five announcement banners. Looks are drafted, previewed, published and kept as versions. Where a super admin allows it, a space can also have its own CSS (Pro) and sandboxed widgets (Enterprise), which readers can switch off. See [Space looks](space-looks.html)."),
+    ("2026-12-11", "Events", "New events `space_look.publish` when a space's look is published or restored, `space_banner.update` when a banner is added, changed or removed, and `space_look_settings.update` when a super admin changes what spaces may use. See [Events](events.html)."),
     ("2026-12-06", "Spaces", "A space's sidebar can be customised: space admins choose its shortcuts (now also Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash and Import), pin pages and outside links for everyone, and turn the page tree's subpage counts and lock marks off. Anyone signed in can keep their own **My pins**. See [Customise a space's sidebar](space-sidebar.html)."),
     ("2026-12-06", "Events", "New event `space_sidebar.update` when a space admin saves or resets a space's sidebar. See [Events](events.html)."),
     ("2026-12-03", "Alerts", "Someone mentioned on a page locked to them is now alerted by the next publish that still mentions them once they can read it again (before, they were never told). Suspended people no longer get review requests, approvals, change requests or review reminders, and a mentioned person who watches the page gets only the mention alert, also when the Wiki retries sending it. See [Profile and notifications](profile-and-notifications.html#mentions)."),
@@ -210,4 +213,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
