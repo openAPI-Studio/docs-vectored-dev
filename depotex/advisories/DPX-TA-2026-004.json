@@ -1,0 +1,25 @@
+{
+  "kind": "depotex.blocklist.rules/v1",
+  "advisories": [
+    {
+      "id": "DPX-TA-2026-004",
+      "title": "Hijacked zotero-mcp-server release on PyPI runs malware when the server starts",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html"
+    }
+  ],
+  "rules": [
+    {
+      "name": "DPX-TA-2026-004 zotero-mcp-server (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "zotero-mcp-server",
+      "versionPattern": "",
+      "versionRange": "[0.18.1,0.18.2]",
+      "reason": "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html",
+      "exact": false
+    }
+  ]
+}
