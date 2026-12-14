@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-198 screenshots. Save each one into `planner/assets/` using the
+201 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -380,6 +380,8 @@ realistic but fictional names and figures rather than real people's data.
       The Open a pull request dialog with the branch, title and description
 - [ ] `space-settings-development-workflow.png`
       Space settings → Development workflow with three rules on, smart commits, the branch template and status checks
+- [ ] `space-settings-development-base-branches.png`
+      Space settings → Development workflow with the Other base branches field
 - [ ] `item-development-rules-log.png`
       An item's Development tab with the Workflow rules log: a rule done and one skipped with its reason
 - [ ] `automation-development-group.png`
@@ -405,6 +407,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Flow metrics & forecasts
 
+- [ ] `space-settings-features-flow-metrics.png`
+      Space settings → Features with the Flow metrics switch on
 - [ ] `flow-throughput.png`
       The Insights tab with the Flow group open on Throughput, per week
 - [ ] `flow-cycle-time.png`
@@ -413,6 +417,8 @@ realistic but fictional names and figures rather than real people's data.
       Aging work in progress: the oldest items first, one past its SLE
 - [ ] `flow-forecast.png`
       A forecast of when the board's open items will be done, with 50%, 85% and 95% dates
+- [ ] `portfolio-epic-forecast-off.png`
+      An epic's panel whose forecast needs flow metrics turned on
 - [ ] `flow-strip-kanban.png`
       A Kanban board with the flow strip above its columns
 - [ ] `flow-gadgets.png`
@@ -482,7 +488,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `chat-install.png`
       The Install a chat app dialog for Slack
 - [ ] `chat-link.png`
-      The Link your chat account page naming the Slack account and workspace before Link account
+      The Link your chat account page naming the Slack account, its member ID and the workspace with its ID before Link account
 - [ ] `notifications-prefs-chat.png`
       Notification preferences with the Chat column and the Chat accounts list
 

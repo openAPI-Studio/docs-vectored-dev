@@ -47,7 +47,7 @@ SAFE = [
             SHOT("safe-train-kanban.png", "The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit"),
             H("Program increments"),
             P("In **Settings → Program increments**, people who run the train create a PI with a **Name** and a **Start**. A PI has the train's number of iterations of the train's length, and, when the cadence says so, an innovation and planning (IP) iteration last. PIs of a train never overlap."),
-            P("**Align sprints** creates a sprint for each iteration on the board of every Scrum team on the train, and skips sprints that are already there, so aligning again only adds what is missing. The answer says how many sprints were created and how many boards were skipped. **Close** ends a PI at Inspect and Adapt: its objectives and predictability are kept as they were."),
+            P("**Align sprints** creates a sprint for each iteration on the board of every Scrum team on the train, and skips sprints that are already there, so aligning again only adds what is missing. It is safe to repeat: if a server stopped while it was making the sprints, aligning again picks up the sprint already made and never creates a second one with the same name and dates. The answer says how many sprints were created and how many boards were skipped. **Close** ends a PI at Inspect and Adapt: its objectives and predictability are kept as they were."),
             SHOT("safe-settings.png", "The train's settings: program increments, cadence, teams and roles"),
             P("PIs show as bands on the [planning board](planning-board.html) and on the [calendars](calendar.html) of the train's teams."),
             NOTE("Teams without a Scrum board have no iterations, so their work doesn't show on the program board."),
@@ -168,7 +168,7 @@ SAFE = [
             H("The portfolio Kanban"),
             P("Epics move through **Funnel**, **Reviewing**, **Analyzing**, **Ready**, **Implementing** and **Done**. Above the columns, each value stream shows its budget for today and whether it is **Within guardrails**, **Over budget**, or above or below a category's guardrail. **Add to the portfolio** takes the key of an epic of the space (above Feature level)."),
             SHOT("portfolio-kanban.png", "The portfolio Kanban with value stream budgets above six columns, and an epic's panel open"),
-            P("Select an epic to open its panel: its hypothesis, leading indicators, MVP and its state (building, persevere or pivot), estimated cost, WSJF with its parts, themes, the go / no-go decision, the cost approval, the lean business case, and a forecast of when its open items will be done. The panel's arrows move the epic to the previous or next stage."),
+            P("Select an epic to open its panel: its hypothesis, leading indicators, MVP and its state (building, persevere or pivot), estimated cost, WSJF with its parts, themes, the go / no-go decision, the cost approval, the lean business case, and a forecast of when its open items will be done (only when its spaces have [flow metrics](flow-metrics.html#turn-flow-metrics-on) turned on; otherwise the panel says forecasts need them). The panel's arrows move the epic to the previous or next stage."),
             SHOT("portfolio-epic-panel.png", "An epic's panel with its hypothesis, WSJF, decision, cost approval and forecast"),
             P("Moves are checked:"),
             UL([

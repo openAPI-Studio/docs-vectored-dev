@@ -55,7 +55,7 @@ DASHBOARDS = [
                 ["Status updates", "The latest health of items, goals, plans and releases, stale ones first", "Standard"],
                 ["SLAs", "How many items met their [SLAs](service-levels.html#slas), and which breached", "Pro"],
                 ["Agent activity, Agents, Agent deliveries, People and agents throughput, Agent acceptance, Review queue, Agent spend, Agent cycle time, Blocked agents, Agent estimate accuracy", "What [AI agents](agents.html#insights-and-dashboards) do; listed once a space has an agent", "Pro"],
-                ["Throughput, Cycle time scatter, Aging work in progress", "A board's [flow metrics](flow-metrics.html#flow-gadgets)", "Standard"],
+                ["Throughput, Cycle time scatter, Aging work in progress", "A board's [flow metrics](flow-metrics.html#flow-gadgets), offered while a space has flow metrics turned on", "Standard"],
                 ["Flow efficiency, Forecast, DORA metrics", "A board's flow efficiency and forecast; a space's DORA metrics", "Pro"],
                 ["SAFe flow metrics", "Flow velocity, time, load, distribution, efficiency and predictability of some spaces", "Enterprise"],
                 ["Plugin gadgets", "Gadgets from installed plugins (**From plugins**)", "Pro"],

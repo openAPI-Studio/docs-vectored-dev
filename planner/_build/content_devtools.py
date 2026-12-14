@@ -1,5 +1,5 @@
 """Development tools: Git and CI/CD providers, a space's repositories, an item's Development tab."""
-from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT, CODE
+from engine import H, P, UL, TABLE, NOTE, WARN, STEPS, SHOT, CODE
 
 DEVTOOLS = [
     ("development", dict(
@@ -50,14 +50,23 @@ DEVTOOLS = [
             P("You need **View development** in the space (`development:view`, Contributors and up by default). Public readers don't see the tab. Entries from private repositories you can't read on the provider are left out and counted."),
             P("[Kee](kee.html) and people's [AI apps](ai-apps.html) read the same through the `get_development` tool (the **Development** toolset), with the same checks."),
             H("Create a branch or a pull request"),
-            P("The Development tab has **Create branch** and **Create pull request** for people who hold **Create branches** (`development:create_branch`) or **Create pull requests** (`development:create_pr`) in the item's space, Contributors and up by default. AI agents never get them."),
+            P("The Development tab has **Create branch** and **Create pull request** for people who hold **Create branches** (`development:create_branch`) or **Create pull requests** (`development:create_pr`) in the item's space: Managers and Admins by default. AI agents never get them."),
+            NOTE("Contributors don't hold these two permissions by default. A space that wants contributors to create branches and pull requests from Agile Planner can tick them for the Contributor role in its [permission scheme](permission-schemes.html)."),
+            P("Agile Planner creates the branch or the pull request for you only when you can push to the repository yourself: one of your own provider accounts, [matched to you](#people) on the connection, must have push access. It asks the provider at the moment you create it, and doesn't remember the answer, so access taken away on the provider counts at once."),
+            UL([
+                "GitHub: write, maintain or admin on the repository.",
+                "GitLab: Developer or higher.",
+                "Gitea and Forgejo: write, admin or owner.",
+            ]),
+            P("Without a matched account that can push, the dialog shows only the git command to copy and run yourself; ask an administrator to match your provider account if it isn't. The branch is linked to the item as soon as you push it."),
             STEPS([
                 "Create branch|Choose **Create branch**. The dialog proposes a **Branch name** from the space's template, and shows the `git checkout -b` command if you'd rather create it on your machine. Pick the **Repository** (the space's default one first) and choose **Create branch**. The name must hold the item's key.",
                 "Create pull request|Choose **Create pull request**, pick one of the item's own branches, and check the **Title** (the item's key is added if it lacks it) and the **Description** (a link to the item is added). Tick **Open as a draft** if you like, and choose **Open pull request**.",
             ]),
             SHOT("item-development-create-branch.png", "The Create a branch dialog with the proposed name, the repository and the git command"),
             SHOT("item-development-create-pr.png", "The Open a pull request dialog with the branch, title and description"),
-            P("Agile Planner makes the branch or pull request with the connection's credential, and records in the audit log that you did. It works only in repositories of the item's space, on GitHub, GitLab and Gitea; a private repository also needs your provider account to read it. A pull request opens only from one of the item's own branches (linked to it, or named with its key), never from the default branch or another item's branch. If no repository can take a branch from Agile Planner, the dialog says so and shows the command."),
+            P("Agile Planner makes the branch or pull request with the connection's credential, and records in the audit log that you did. It works only in repositories of the item's space, on GitHub, GitLab and Gitea. A branch starts from, and a pull request targets, the repository's default branch or one of the space's [other base branches](#base-branches); any other base is refused. A pull request opens only from one of the item's own branches (linked to it, or named with its key), never from the default branch or another item's branch. If no repository can take a branch from Agile Planner for you, the dialog says so and shows the command."),
+            P("The same push check applies to automation's Development actions and to branches and pull requests created through [Kee](kee.html) or [AI apps](ai-apps.html)."),
             H("Development workflow"),
             P("Once a space has a repository, its **Settings** tab shows **Development workflow** under **Repositories**, to people who may change the space's repositories. Every rule, smart commits and the status checks are **off** until someone turns them on here."),
             SHOT("space-settings-development-workflow.png", "Space settings → Development workflow with three rules on, smart commits, the branch template and status checks"),
@@ -78,13 +87,18 @@ DEVTOOLS = [
             ]),
             H("Smart commits"),
             P("With **Smart commits** on, a commit message can act on the item it names: `#comment` adds a comment, `#time 1h 30m` logs time, and a workflow step's name (such as `#done`) moves the item. Smart commits run only on the **Branches** listed (names, or prefixes ending in `*`), only for a push by a provider account matched to a person, and as that person; never as the development account, and never from the author name written in a commit. At most 10 commands of a commit run."),
+            P("A smart commit runs only for commits the pusher wrote. When someone merges, squashes, rebases or pushes commits another person wrote, their `#comment`, `#time` and workflow commands don't run, and the item's [workflow rules log](#the-workflow-rules-log) shows them as skipped. A commit that reaches a listed branch later (a feature branch merged into `main`) runs its commands there, once: a commit seen on a second branch never runs them again."),
+            NOTE("GitLab names a commit's author only by email address. There, a commit counts as the pusher's own when its email is the pusher's GitLab email or a verified email of their matched account."),
             CODE("PAY-142 Retry failed payments #comment Retries now back off #time 45m #done"),
             H("Branch names"),
-            P("The **Branch name template** sets the names **Create branch** proposes. It must hold `{{key}}`, and may use `{{summary-slug}}` and `{{type}}`. Left empty, branches are named `feature/{{key}}-{{summary-slug}}`, and `bugfix/…` for bugs."),
+            P("The **Branch name template** sets the names **Create branch** proposes. It must hold `{{key}}`, and may use `{{summary-slug}}` and `{{type}}`. Left empty, branches are named `feature/{{key}}-{{summary-slug}}`, and `bugfix/…` for bugs. A template can't contain shell characters such as `;`, `$`, `|`, `&` or a backtick, and the git command the dialog shows quotes the branch name."),
+            H("Base branches"),
+            P("New branches start from the repository's default branch, and pull requests target it. To allow other bases, such as release branches, list them under **Other base branches**: names, or prefixes ending in `*` (such as `release/*`), separated by commas, at most 20; `*` alone isn't allowed. Any other base or target is refused."),
+            SHOT("space-settings-development-base-branches.png", "Space settings → Development workflow with the Other base branches field"),
             H("Status checks"),
             P("On GitHub, GitLab and Gitea, Agile Planner can post checks on pull requests:"),
             UL([
-                "**Post the linked items' status on pull requests**: an \"Agile Planner\" check with each linked item's key and status (and, for a single item, its summary). Items with a security level show only their key.",
+                "**Post the linked items' status on pull requests**: an \"Agile Planner\" check with each linked item's key and, on a private repository, its status (and, for a single item, its summary). Items with a security level show only their key. On a public repository, where anyone can open a pull request naming any key, the check shows only the linked keys (\"Linked to PAY-142\"), never a status or summary.",
                 "**Post a \"Linked work item\" check that fails without a key**: make it required in the repository's branch protection to block merging work that names no item.",
             ]),
             P("Checks update when a linked item changes status or summary. Everyone who reads the repository reads its checks, so a check speaks only of items in spaces that turned it on."),
@@ -103,6 +117,7 @@ DEVTOOLS = [
             P("[Kee](kee.html) can summarise an item's pull request, and propose a branch or a pull request that you then create."),
             H("The generic webhook"),
             P("Any CI or deployment tool can post JSON to a generic webhook connection's address (at most 1 MB). Sign each delivery with two headers:"),
+            WARN("A generic webhook's body says itself who did the work, so Agile Planner never matches its actor or authors to a person: they show as names only. Its workflow rules always run as the space's development account, and its smart commits never run."),
             UL([
                 "`X-Planner-Delivery`: a unique ID per delivery; a repeat is ignored.",
                 "`X-Planner-Signature`: `t=<unix seconds>,v1=<hex>`, where `v1` is the HMAC-SHA256 of `<t>.<delivery ID>.<body>` with the connection's secret (the delivery ID is the `X-Planner-Delivery` value).",

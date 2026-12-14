@@ -27,7 +27,7 @@ SHELL = [
             TABLE(["Tab", "Shows", "Which spaces have it"], [
                 ["**Plan**", "Sprints with each person's load, then the backlog ([Sprints](sprints.html)); on a Kanban board, its backlog", "Scrum, Scrumban and SAFe spaces"],
                 ["**Sprint**", "The running sprint's strip and the Scrum board", "Scrum and SAFe spaces"],
-                ["**Flow**", "The Kanban board, with its [flow strip](flow-metrics.html#the-flow-strip-on-kanban-boards)", "Kanban, Scrumban and Blank spaces"],
+                ["**Flow**", "The Kanban board, with its [flow strip](flow-metrics.html#the-flow-strip-on-kanban-boards) once the space turns flow metrics on", "Kanban, Scrumban and Blank spaces"],
                 ["**Program**", "The space's Agile Release Train and its program increments ([SAFe and the Program tab](safe.html))", "Spaces with SAFe on (Enterprise), for signed-in members"],
                 ["**Portfolio**", "The space's [portfolio](portfolios.html)", "Spaces set to SAFe Portfolio or Full SAFe (Enterprise), for signed-in members"],
                 ["**Insights**", "[Reports](insights.html) and [flow metrics](flow-metrics.html) on the space's boards", "Everyone with **View reports** in the space"],
