@@ -24,6 +24,7 @@ from content_space_looks import SPACE_LOOKS
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
     ("2026-12-14", "Space looks", "**Reset to the wiki's look** in Space settings → Look & feel → Theme sets a space back to the Wiki's colours, background and side navigation and stops using a ready-made theme, as a draft to publish. See [Space looks](space-looks.html#reset-to-the-wiki-s-look)."),
+    ("2026-12-13", "Spaces", "Space admins can pin a Kee agent to a space's sidebar while Kee is on in the space. It shows only to the people the agent is shared with and opens Ask Kee with the agent picked. See [Customise a space's sidebar](space-sidebar.html#pin-a-kee-agent)."),
     ("2026-12-13", "Space looks", "Space settings now show the space's colours and side navigation; the pages filter and Space settings link follow the theme; the Custom look mark no longer sits under the sidebar; a ready-made widget shows only once its settings are filled in."),
     ("2026-12-12", "Agile Planner", "Show work items of a linked Agile Planner on pages: a chip in the text, work item lists, roadmaps and progress reports, each read as the reader. See [Work items from Agile Planner](agile-planner.html)."),
     ("2026-12-12", "Agile Planner", "Make an Agile Planner item from selected text, connect items to a page, and move an item to done by ticking its task. See [Work items from Agile Planner](agile-planner.html#tasks-that-are-work-items)."),
