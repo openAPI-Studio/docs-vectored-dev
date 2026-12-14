@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planning and dependency board — Agile Planner Docs</title>
+  <meta name="description" content="The Timeline tab: the hierarchy as a tree with bars on a time axis, dependency arrows, warnings, grouping and export">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h5a3 3 0 0 1 3 3v6"/><path d="M13 3l3 3-3 3"/></svg></div>
+      <h1 class="vc-h1">Planning and dependency board</h1>
+      <p class="vc-lede">The Timeline tab: the hierarchy as a tree with bars on a time axis, dependency arrows, warnings, grouping and export</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A planning board shows a space's work as a plan: the hierarchy as a tree on one side, each item's planned dates as a bar on a time axis beside it, and dependencies as arrows between the bars. It is the space's <strong class="text-text">Timeline</strong> tab, which shows in spaces that have a planning board you can open.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planning-board-overview.png" alt="The Timeline tab: the tree, bars on the weeks axis, a sprint band, an arrow and a red warning" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planning-board-overview.png</p>
+          <p class="text-xs text-muted max-w-md">The Timeline tab: the tree, bars on the weeks axis, a sprint band, an arrow and a red warning</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Timeline tab: the tree, bars on the weeks axis, a sprint band, an arrow and a red warning</figcaption>
+      </figure>
+      <h2 id="create-a-planning-board" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Create a planning board</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; Open <strong class="text-text">Boards</strong> under <strong class="text-text">My work</strong> and choose <strong class="text-text">Create board</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose the kind</span> &mdash; Pick <strong class="text-text">Planning</strong>, give it a name, and choose its space. A planning board over several spaces needs Pro.</li><li class="pl-2"><span class="text-text font-medium">Narrow it</span> &mdash; Optionally narrow it with a query, for example <span class="font-mono text-sm break-words">type in (epic, feature)</span>.</li><li class="pl-2"><span class="text-text font-medium">Create</span> &mdash; The board opens on the space's <strong class="text-text">Timeline</strong> tab.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/boards-create-planning.png" alt="The Create board dialog with Planning selected" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">boards-create-planning.png</p>
+          <p class="text-xs text-muted max-w-md">The Create board dialog with Planning selected</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Create board dialog with Planning selected</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Opening a planning board from <strong class="text-text">Boards</strong> takes you to its space's Timeline tab. When a space has several planning boards, the tab lets you switch between them.</p>
+      <h2 id="the-tree" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The tree</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The tree starts at the top level the board's query finds. Open a row to load its children, down to subtasks; rows load 200 at a time (<strong class="text-text">Load more</strong>).</li><li>Items whose parent you can't see on the board are listed under <strong class="text-text">Under other parents</strong>.</li><li>A planning board draws at most 5,000 items. With more, it asks you to narrow its query or use a quick filter.</li><li>You see only items you may see. Dependencies on items you can't see are not drawn and don't count towards warnings.</li></ul>
+      <h2 id="bars-and-dates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Bars and dates</h2>
+      <p class="text-muted mb-4">A bar runs from an item's start date to its end date, or between the date fields the board's admins chose. When a date is missing, the bar falls back, in order, to:</p>
+      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>the dates of the item's sprint,</li><li>the earliest start and latest end of its children on the board,</li><li>its due date alone, shown as a diamond (a milestone).</li></ol>
+      <p class="text-muted mb-4">Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning its children. The due date is marked on every row.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Drag</span> &mdash; Drag a bar to move it; drag its start or end edge to change one date.</li><li class="pl-2"><span class="text-text font-medium">Or type the dates</span> &mdash; Choose the calendar button on a row (<strong class="text-text">Change the dates of …</strong>) and enter <strong class="text-text">Start</strong> and <strong class="text-text">End</strong>; leave one empty to clear it.</li></ol>
+      <p class="text-muted mb-4">Every change goes through the item: its workflow rules, required fields, history and notifications. If someone changed the same date meanwhile, the board shows the latest and asks you to try again. Changing dates needs <strong class="text-text">Edit items</strong>, and <strong class="text-text">Schedule items</strong> (<span class="font-mono text-sm break-words">items:schedule</span>) for the built-in dates.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planning-board-dates-dialog.png" alt="The dates dialog of a row" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planning-board-dates-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The dates dialog of a row</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dates dialog of a row</figcaption>
+      </figure>
+      <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Dependencies</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Drag</span> &mdash; Drag from the dot at the end of a bar to another bar.</li><li class="pl-2"><span class="text-text font-medium">Choose</span> &mdash; Pick the link <strong class="text-text">Type</strong> (for example <strong class="text-text">blocks</strong>) and which item waits (<strong class="text-text">Swap which item waits</strong>), then choose <strong class="text-text">Add</strong>.</li></ol>
+      <p class="text-muted mb-4">An arrow points from the item others wait for to the item that waits. Select an arrow to remove the dependency, after you confirm. The row's link button (<strong class="text-text">Dependencies of …</strong>) lists its dependencies and adds or removes them without dragging. Adding and removing needs <strong class="text-text">Link items</strong> (<span class="font-mono text-sm break-words">items:link</span>); the link shows on both items and in their history.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planning-board-dependency.png" alt="Dragging a dependency from one bar to another, and the type picker" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planning-board-dependency.png</p>
+          <p class="text-xs text-muted max-w-md">Dragging a dependency from one bar to another, and the type picker</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Dragging a dependency from one bar to another, and the type picker</figcaption>
+      </figure>
+      <h2 id="warnings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Warnings</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Colour</th><th>Means</th></tr></thead><tbody><tr><td>Red</td><td>The item starts before something it waits for ends</td></tr><tr><td>Amber</td><td>The item ends after its due date, or falls outside its parent's dates</td></tr></tbody></table></div>
+      <h2 id="group-filter-and-zoom" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Group, filter and zoom</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Zoom in <strong class="text-text">Days</strong>, <strong class="text-text">Weeks</strong>, <strong class="text-text">Months</strong> or <strong class="text-text">Quarters</strong>; <strong class="text-text">Today</strong> scrolls to today. Sprints and releases show as bands on the axis.</li><li>Quick filters work as on other boards.</li><li>Board admins can group the top rows by space, team, assignee or release. Rows past the board's groups are listed under <strong class="text-text">Other groups</strong>. People who read the spaces only as public readers see the board ungrouped when the grouping field isn't shown to them.</li></ul>
+      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Settings</h2>
+      <p class="text-muted mb-4">Board admins (<strong class="text-text">Change and delete boards</strong>) open <strong class="text-text">Planning board settings</strong> to choose the date fields bars run between (<strong class="text-text">Bars start at</strong>, <strong class="text-text">Bars end at</strong>: Start date and End date, or custom date fields), the grouping and the default zoom. The board's name, query, sharing and quick filters are in the board's settings, as for other boards. Saving raises <span class="font-mono text-sm break-words">board.planning.update</span>, which a policy can refuse.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planning-board-settings.png" alt="The planning board settings dialog" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planning-board-settings.png</p>
+          <p class="text-xs text-muted max-w-md">The planning board settings dialog</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The planning board settings dialog</figcaption>
+      </figure>
+      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Export</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Export CSV</strong> saves every row you can see, in tree order, with its dates, the bar drawn, where its dates come from and its warnings. It needs <strong class="text-text">Export search results</strong> (<span class="font-mono text-sm break-words">search:export</span>) in each of the board's spaces.</li><li><strong class="text-text">Export PNG</strong> saves a picture of the rows open now, under the same permission. A very large board is cut to the image's largest size, and the board tells you so.</li></ul>
+      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Keyboard and screen readers</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Bars and arrows are buttons a screen reader names with the item, its dates and its warnings.</li><li>On a focused bar: Left and Right move it, Shift with them changes the end, Alt the start, <strong class="text-text">D</strong> adds a dependency, Enter opens the item.</li><li>On a focused arrow, Enter removes it after you confirm.</li></ul>
+      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Calendar layout</h2>
+      <p class="text-muted mb-4">Switch <strong class="text-text">Layout</strong> to <strong class="text-text">Calendar</strong> to see the space's <a href="calendar.html" class="text-cta hover:underline">calendar</a> in the same tab.</p>
+      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Licence</h2>
+      <p class="text-muted mb-4">Planning boards are in Standard. A planning board over several spaces needs Pro.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Program increments are not drawn on the axis yet, and a parent's summary bar spans its direct children on the board.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -118,6 +118,8 @@ PLANNING = [
             P("Pro. One row per assignee, with their open items' estimate in the chosen unit, and a row for unassigned work. People are shown as your access to their space allows."),
             H("Periods"),
             P("Cumulative flow, the control chart and created vs resolved cover the last 14 days, 30 days, 90 days or 6 months, ending today. Days are UTC days."),
+            H("Below the board's reports"),
+            P("Under the reports of the board, the Insights tab also shows, where they apply: **Time in status** and the **SLA report** ([SLAs and approvals](service-levels.html)), **Agent performance** and **Agent spend** in spaces with [AI agents](agents.html#insights-and-dashboards), and **Plugin reports** of [plugins](plugins.html) the space turned on."),
             H("Adding a report to a dashboard"),
             P("Burndown, burnup, velocity, cumulative flow and the control chart have **Add to dashboard** for people who are signed in: pick one of your own dashboards or the space's that you may edit, and the report's [gadget](dashboards.html#gadgets), set to this board, is placed in its first free spot."),
             H("Reading a chart without colour"),

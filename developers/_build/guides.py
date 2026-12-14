@@ -15,6 +15,7 @@ GROUPS = [
     ("Wiki", ["wiki", "wiki-first-block", "wiki-blocks", "wiki-block-settings", "wiki-block-data",
               "wiki-tutorial-kudos", "wiki-imports", "wiki-other-places",
               "wiki-tutorial-automation-action", "wiki-events"]),
+    ("Agile Planner", ["planner"]),
     ("Reference", ["reference-manifest", "reference-permissions", "reference-go-sdk", "reference-ui-sdk",
                    "reference-slots-services", "reference-host-calls", "reference-limits",
                    "plugin-api-changelog", "compatibility"]),
