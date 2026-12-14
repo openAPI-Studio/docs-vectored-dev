@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hijacked pyxcp release on PyPI — Depotex Docs</title>
+  <meta name="description" content="pyxcp 0.31.1 ran a credential stealer on import; block the bad versions, stay on 0.31.0 and check your Linux machines">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Depotex is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=depotex&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h1 class="vc-h1">Hijacked pyxcp release on PyPI</h1>
+      <p class="vc-lede">pyxcp 0.31.1 ran a credential stealer on import; block the bad versions, stay on 0.31.0 and check your Linux machines</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="tbl-wrap"><table><thead><tr><th>Advisory</th><th>Severity</th><th>Ecosystem</th><th>Reported</th><th>Published here</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">DPX-TA-2026-003</span></td><td>Critical</td><td>PyPI</td><td>2026-12-09</td><td>2026-12-14</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">This is a threat in a public registry, not a flaw in Depotex. Depotex can proxy and cache PyPI, so a release fetched through a proxy repository stays in your installation after PyPI removes it. The rules below stop that copy from being served again and keep proxies from fetching it.</p>
+      <h2 id="what-happened" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What happened</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">pyxcp</span>, an automotive XCP library with about 85,000 downloads a month, got a malicious release, <strong class="text-text">0.31.1</strong>, on 9 December 2026 at 00:39 UTC. Someone with access to the maintainer's GitHub account first dumped the repository's CI secrets, then pushed unreviewed commits straight to <span class="font-mono text-sm break-words">master</span>.</p>
+      <p class="text-muted mb-4">The release was built and uploaded by the project's own release workflow through PyPI trusted publishing, so it carries a <strong class="text-text">valid</strong> PyPI provenance record. A signature or attestation check alone would not have stopped it; a version that is days old and pushed without review is exactly what <a href="quarantine.html" class="text-cta hover:underline">quarantine</a> and inspection are for.</p>
+      <p class="text-muted mb-4">Importing pyxcp 0.31.1 on Linux x86-64 starts a hidden native module (<span class="font-mono text-sm break-words">_xcp_daq_stub.<wbr>so</span>) that waits up to two minutes, then downloads and runs a second stage from <span class="font-mono text-sm break-words">deployreport.<wbr>io</span>. That stage collects cloud, CI, package-registry, SSH, Kubernetes and wallet credentials, sends them out, and installs a systemd user timer so it runs again every six hours. Installing the package runs nothing; importing it does.</p>
+      <p class="text-muted mb-4">PyPI removed the release the same day. One report says a 0.31.2 uploaded later that day was malicious too and was removed with it. The last clean version is <strong class="text-text">0.31.0</strong>; no fixed release had been published by 12 December.</p>
+      <h2 id="block-it-in-depotex" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Block it in Depotex</h2>
+      <p class="text-muted mb-4">One <a href="blocklist.html" class="text-cta hover:underline">block-list</a> rule blocks pyxcp 0.31.1 and 0.31.2 only, in every PyPI repository of the installation: hosted, proxy and group. Once a rule is on, downloads answer <strong class="text-text">403</strong> <span class="font-mono text-sm break-words">blocked</span> with the rule's reason, proxy repositories don't fetch the release from PyPI, copies already cached are refused, and the blocked versions are left out of the index pip resolves from, so pip picks another version.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Rule name</th><th>Formats</th><th>Namespace</th><th>Name</th><th>Version range</th><th>Reason</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">DPX-TA-2026-003 pyxcp (PyPI)</span></td><td>PyPI</td><td>(empty)</td><td><span class="font-mono text-sm break-words">pyxcp</span></td><td><span class="font-mono text-sm break-words">[0.<wbr>31.<wbr>1,0.<wbr>31.<wbr>2]</span></td><td>DPX-TA-2026-003: see this page</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">PyPI names match normalized, and versions compare as PyPI does. The rule needs an <strong class="text-text">Enterprise</strong> license and a super admin (<span class="font-mono text-sm break-words">artifacts:blocklist:manage</span>). To limit it to one space instead, add it in the space's <strong class="text-text">Settings → Block list</strong> (space maintainers and owners).</p>
+      <h2 id="add-the-rules-by-hand" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Add the rules by hand</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the block list</span> &mdash; Go to <strong class="text-text">Settings → Repositories → Block list</strong> and choose <strong class="text-text">Add rule</strong>.</li><li class="pl-2"><span class="text-text font-medium">Fill in the rule</span> &mdash; Name <span class="font-mono text-sm break-words">DPX-TA-2026-003 pyxcp (PyPI)</span>, tick only <strong class="text-text">PyPI</strong> under <strong class="text-text">Formats</strong>, leave <strong class="text-text">Namespace</strong> empty, set <strong class="text-text">Name</strong> to <span class="font-mono text-sm break-words">pyxcp</span>, set <strong class="text-text">Version range</strong> to <span class="font-mono text-sm break-words">[0.<wbr>31.<wbr>1,0.<wbr>31.<wbr>2]</span>, and paste the reason from the <a href="../advisories/DPX-TA-2026-003.json" class="text-cta hover:underline">rule file</a>.</li><li class="pl-2"><span class="text-text font-medium">Check it</span> &mdash; In a space with a PyPI repository, open <strong class="text-text">Settings → Block list → Try a version</strong>, pick the repository and enter <span class="font-mono text-sm break-words">pyxcp</span> with version <span class="font-mono text-sm break-words">0.<wbr>31.<wbr>1</span>: it names the rule that blocks it.</li></ol>
+      <h2 id="import-the-rule-file" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Import the rule file</h2>
+      <p class="text-muted mb-4">The same rule is published as a file: <a href="../advisories/DPX-TA-2026-003.json" class="text-cta hover:underline">DPX-TA-2026-003.json</a>. Every rule in it is in the form the block-list API takes, so a script can add it with a super admin's <a href="api-tokens.html" class="text-cta hover:underline">API token</a>. Running it again is safe: a rule whose name is already there answers <strong class="text-text">409</strong> and is left as it is.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">export DEPOTEX=https://depotex.example.com   # your Depotex
+export DEPOTEX_TOKEN=...                         # a super admin&#x27;s API token
+curl -fsSL https://docs.vectored.dev/depotex/advisories/DPX-TA-2026-003.json -o rules.json
+jq -c &#x27;.rules[]&#x27; rules.json | while read -r rule; do
+  code=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; -X POST &quot;$DEPOTEX/api/blocklist/rules&quot; \
+    -H &quot;Authorization: Bearer $DEPOTEX_TOKEN&quot; -H &quot;Content-Type: application/json&quot; -d &quot;$rule&quot;)
+  echo &quot;$code $(echo &quot;$rule&quot; | jq -r .name)&quot;   # 201 added, 409 already there
+done</code></pre>
+      <p class="text-muted mb-4">To add the rules of every advisory in this section at once, use <a href="../advisories/all.json" class="text-cta hover:underline">all.json</a> instead. For one space's block list, post to <span class="font-mono text-sm break-words">/<wbr>api/<wbr>spaces/<wbr>&lt;space&gt;/<wbr>blocklist/<wbr>rules</span> with a space maintainer's token.</p>
+      <p class="text-muted mb-4">The range leaves 0.31.0 and earlier, and any later clean release, usable.</p>
+      <h2 id="check-whether-you-were-exposed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Check whether you were exposed</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Open pyxcp in your PyPI proxy repositories and check its <strong class="text-text">Versions</strong> tab: a proxy holds 0.31.1 only if someone installed it through Depotex while it was on PyPI (9 December, about 00:39 to 17:00 UTC).</li><li>On Linux machines and CI runners that imported it, look for <span class="font-mono text-sm break-words">~/<wbr>.<wbr>config/<wbr>systemd/<wbr>user/<wbr>pip-cache-upd.<wbr>timer</span>, <span class="font-mono text-sm break-words">~/<wbr>.<wbr>local/<wbr>bin/<wbr>pip-http-cache</span>, <span class="font-mono text-sm break-words">/<wbr>tmp/<wbr>pyxcp-tcg.<wbr>bin</span> and processes named <span class="font-mono text-sm break-words">python3-config -s</span> or <span class="font-mono text-sm break-words">pip-http-cache -b</span>. Remove them.</li><li>Rotate every credential such a machine could read: cloud keys, CI tokens, PyPI and npm tokens, SSH keys, kubeconfig.</li><li>In DNS, proxy or firewall logs, look for <span class="font-mono text-sm break-words">deployreport.<wbr>io</span> and its subdomains (<span class="font-mono text-sm break-words">dl.<wbr></span>, <span class="font-mono text-sm break-words">ex.<wbr></span>, <span class="font-mono text-sm break-words">beacon.<wbr></span>) and for <span class="font-mono text-sm break-words">65.<wbr>108.<wbr>137.<wbr>221</span> on ports 8897 and 8898.</li></ul>
+      <h2 id="what-the-rules-don-t-cover" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. What the rules don't cover</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Installs that don't go through Depotex are not affected by the rules.</li><li>A future malicious release under a new version number isn't blocked by this range. Depotex's <a href="quarantine.html" class="text-cta hover:underline">quarantine</a> and inspection, and a minimum release age before builds use new versions, are the defence against the next one.</li></ul>
+      <h2 id="sources" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Sources</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="https://www.endorlabs.com/learn/pyxcp-0-31-1-a-hijacked-maintainer-account-turned-a-signed-pypi-release-into-an-import-time-dropper" class="text-cta hover:underline">pyxcp 0.31.1: a hijacked maintainer account turned a signed PyPI release into an import-time dropper</a> (Endor Labs)</li><li><a href="https://github.com/christoph2/pyxcp/issues/351" class="text-cta hover:underline">pyxcp issue #351</a> (the project's report, with file hashes)</li><li><a href="https://blog.ostorlab.co/pyxcp-malicious-pypi-release.html" class="text-cta hover:underline">pyxcp malicious PyPI release steals CI and cloud credentials</a> (Ostorlab)</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Something wrong or missing here? Write to <a href="mailto:security@vectored.dev" class="text-cta hover:underline">security@vectored.dev</a>.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
