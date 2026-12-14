@@ -70,6 +70,7 @@ BROWSE = [
                 ["Expands far beyond its size", "A compression bomb"],
                 ["Took too long to read", "Over the time limit"],
                 ["Doesn't match the checksums its manifest lists", "A file inside a [Conan](conan.html#archive-checks) archive differs from, is missing from, or isn't in the manifest its revision ID is the hash of"],
+                ["Unsafe chat template", "A [Hugging Face](huggingface.html#chat-templates) model's chat template holds shell, download or code-execution commands no chat template needs"],
                 ["Malformed", "Not what it claims to be (invalid JSON or XML, a broken archive). Fields of an unexpected type, common in older packages, are not a reason. A malformed SBOM is the exception: it is harmless, so it is listed as **Unreadable** and its version stays available"],
             ]),
             P("Content is checked within seconds of being published or fetched. The version's **Security** tab lists what was refused, and the quarantine shows the reason (source **Refused content (automatic)** in the quarantine list). After checking, release the version as usual: the same content isn't refused again. The quarantine raises `artifact.quarantine` (after, with source `guard`) and is recorded in the audit log."),

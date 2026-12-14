@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-239 screenshots. Save each one into `depotex/assets/` using the
+241 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -342,6 +342,8 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Block list: the installation's rules, each with its switch, what it blocks and its formats
 - [ ] `blocklist-rule-range.png`
       Adding a block-list rule for RubyGems with a RubyGems requirement as its version range
+- [ ] `blocklist-import-preview.png`
+      Importing a rule file: the preview lists each rule as New, Already there or Invalid before anything is added
 
 ## Vibe artifacts
 
@@ -644,3 +646,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `support-about-dialog.png`
       ? → About: the version, build and server, with Copy details for a support request
+
+## All advisories
+
+- [ ] `blocklist-import-preview.png`
+      Importing a rule file: the preview lists each rule as New, Already there or Invalid before anything is added
