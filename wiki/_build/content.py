@@ -23,6 +23,7 @@ from content_space_looks import SPACE_LOOKS
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-14", "Reliability", "When the server is stopped or not answering, the wiki now shows **Cannot reach the server** and keeps trying, instead of the setup wizard; this happened behind Caddy or a Kubernetes ingress, which answer for a stopped server themselves. A server whose database is briefly unavailable as it starts no longer starts in setup mode either."),
     ("2026-12-14", "Space looks", "**Reset to the wiki's look** in Space settings → Look & feel → Theme sets a space back to the Wiki's colours, background and side navigation and stops using a ready-made theme, as a draft to publish. See [Space looks](space-looks.html#reset-to-the-wiki-s-look)."),
     ("2026-12-13", "Space looks", "Space settings now show the space's colours and side navigation; the pages filter and Space settings link follow the theme; the Custom look mark no longer sits under the sidebar; a ready-made widget shows only once its settings are filled in."),
     ("2026-12-12", "Agile Planner", "Show work items of a linked Agile Planner on pages: a chip in the text, work item lists, roadmaps and progress reports, each read as the reader. See [Work items from Agile Planner](agile-planner.html)."),
