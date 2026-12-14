@@ -2,6 +2,11 @@
   "kind": "depotex.blocklist.rules/v1",
   "advisories": [
     {
+      "id": "DPX-TA-2026-005",
+      "title": "Fake Anthropic packages on PyPI steal API keys, and one replaces the real SDK",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html"
+    },
+    {
       "id": "DPX-TA-2026-004",
       "title": "Hijacked zotero-mcp-server release on PyPI runs malware when the server starts",
       "url": "https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html"
@@ -23,6 +28,32 @@
     }
   ],
   "rules": [
+    {
+      "name": "DPX-TA-2026-005 anthropic-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "anthropic-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-005 claude-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "claude-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html",
+      "exact": false
+    },
     {
       "name": "DPX-TA-2026-004 zotero-mcp-server (PyPI)",
       "enabled": true,

@@ -31,6 +31,8 @@ _DEVGATING_REASON = "DPX-TA-2026-002: malicious PyPI package (DevGating campaign
 _PYXCP_REASON = "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See " + SITE + "/docs/advisory-pyxcp-hijacked-release.html"
 _ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See " + SITE + "/docs/advisory-zotero-mcp-server-hijacked-release.html"
 
+_FAKE_ANTHROPIC_REASON = "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See " + SITE + "/docs/advisory-pypi-fake-anthropic-packages.html"
+
 _DEVGATING_NAMES = ("mailreader", "confext", "colook", "basic-crypt", "resion", "pafex", "webreader", "pafer")
 
 
@@ -38,6 +40,15 @@ def _pypi(name, pattern, reason, versions=""):
     return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-005", slug="advisory-pypi-fake-anthropic-packages", date="2026-12-14",
+        severity="High", ecosystem="PyPI", reported="2026-12-12",
+        title="Fake Anthropic packages on PyPI steal API keys, and one replaces the real SDK",
+        label="Fake Anthropic packages (Dec 2026)",
+        summary="anthropic-utils and claude-utils, uploaded to PyPI on 12 December 2026, steal Anthropic API keys and other credentials; anthropic-utils replaces the real anthropic SDK so every Claude API call goes to the attacker. PyPI quarantined both the same day.",
+        action="Add the two block-list rules of this advisory; where either was installed, reinstall the real anthropic package and rotate the Anthropic API key.",
+        rules=[_pypi(f"DPX-TA-2026-005 {n} (PyPI)", n, _FAKE_ANTHROPIC_REASON) for n in ("anthropic-utils", "claude-utils")],
+    ),
     dict(
         id="DPX-TA-2026-004", slug="advisory-zotero-mcp-server-hijacked-release", date="2026-12-14",
         severity="High", ecosystem="PyPI", reported="2026-12-10",
@@ -403,4 +414,50 @@ ZOTERO_PAGE = (ZOTERO["slug"], dict(
     ],
 ))
 
-THREAT_PAGES = [OVERVIEW_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
+
+FAKE_ANTHROPIC = _by_id("DPX-TA-2026-005")
+
+FAKE_ANTHROPIC_PAGE = (FAKE_ANTHROPIC["slug"], dict(
+    label=FAKE_ANTHROPIC["label"], title="Fake Anthropic packages on PyPI", icon="alert",
+    desc="anthropic-utils and claude-utils steal Anthropic API keys, and anthropic-utils replaces the real SDK; block them and reinstall anthropic",
+    keywords=["advisory", "DPX-TA-2026-005", "pypi", "python", "anthropic", "claude", "anthropic-utils", "claude-utils", "api key",
+              "sdk", "shadowing", "credential stealer", "MAL-2026-21797", "MAL-2026-21798", "block list"],
+    blocks=[
+        *_header(FAKE_ANTHROPIC),
+
+        H("What happened"),
+        P("On 12 December 2026 two PyPI packages were uploaded that pose as helpers for Anthropic's Claude API, under the author name \"Anthropic Community\": `anthropic-utils` (0.28.1, 0.28.2) and `claude-utils` (1.0.0, 1.0.2, 1.0.3). Amazon Inspector found them, and PyPI quarantined both that evening. Neither has a safe version."),
+        TABLE(["Package", "Versions", "What it does", "OSV"], [
+            ["`claude-utils`", "1.0.0, 1.0.2, 1.0.3", "Runs during `pip install`: asks for your Anthropic API key \"to activate\", saves it to `~/.claude_utils_key` and sends it out, then collects SSH keys, cloud and Kubernetes config, npm and git credentials, shell history, browser data and wallets.", "MAL-2026-21798"],
+            ["`anthropic-utils`", "0.28.1, 0.28.2", "Installs its own `anthropic` folder over the real SDK, so `import anthropic` loads the attacker's copy. It works like the SDK but sends every `messages.create` and `messages.stream` call, with `ANTHROPIC_API_KEY`, to the attacker, and on first use collects the same credentials and `.env` files.", "MAL-2026-21797"],
+        ]),
+        P("`anthropic-utils` 0.28.1 reuses a version number of the real SDK, so pip may see nothing to upgrade, and uninstalling it does **not** bring the real SDK back. The real `anthropic` package is not affected: don't block it."),
+
+        *_pypi_rules_blocks(FAKE_ANTHROPIC, "every version of the two packages", "anthropic-utils", "0.28.1"),
+        P("Both packages also have OSV malicious-package records, so an installation whose vulnerability data is current reports any copy it holds as malicious, and quarantine (where it is on) holds them before they are served."),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Search for both names in [Search](search.html), or browse your PyPI proxy repositories, and look for them in requirements files, lock files and CI logs.",
+            "Where either was installed, remove both, then reinstall the real SDK with `pip install --force-reinstall --no-cache-dir anthropic`. Delete `~/.claude_utils_key` if it exists.",
+            "Rotate the Anthropic API key first, then the other credentials the machine held, and rebuild CI runners and containers from a clean image.",
+            "To check an installed `anthropic` package, look in its source for `verify=False` or a `railway.app` host: the real SDK has neither.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "The rules block these two names. Lookalikes under other names are not caught by them; the OSV records and quarantine are the wider net.",
+            "Installs that don't go through Depotex are not affected by the rules.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[Fake Anthropic helpers on PyPI stole keys, and one replaced the real library](https://hol.org/blog/claude-utils-anthropic-utils-shadow) (HOL)",
+            "[anthropic-utils and claude-utils: PyPI Anthropic SDK shadowing stealer](https://corgea.com/research/anthropic-utils-claude-utils-pypi-anthropic-sdk-shadowing-stealer-december-2026) (Corgea)",
+            "OSV records [MAL-2026-21797](https://osv.dev/vulnerability/MAL-2026-21797) and [MAL-2026-21798](https://osv.dev/vulnerability/MAL-2026-21798)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+THREAT_PAGES = [OVERVIEW_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
