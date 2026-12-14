@@ -113,6 +113,7 @@ window.VC_NEW = {
   "depotex/docs/advisories.html": "2026-12-04",
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
+  "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
   "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
   "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
   "depotex/docs/alerts.html": "2026-10-13",
