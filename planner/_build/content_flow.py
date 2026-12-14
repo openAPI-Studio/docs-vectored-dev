@@ -28,7 +28,7 @@ FLOW = [
             SHOT("flow-throughput.png", "The Insights tab with the Flow group open on Throughput, per week"),
             SHOT("flow-cycle-time.png", "The cycle time scatter with the 85th and 95th percentile lines and the SLEs per class of service"),
             SHOT("flow-aging.png", "Aging work in progress: the oldest items first, one past its SLE"),
-            P("Reports your licence doesn't include aren't listed. DORA metrics are listed only in spaces with a repository of [development tools](development.html) and for people who hold **View development**; SAFe flow metrics only in spaces made from a SAFe template. Each report has a **Table** view with the same numbers."),
+            P("Reports your licence doesn't include aren't listed. DORA metrics are listed only in spaces with a repository of [development tools](development.html) and for people who hold **View development**; SAFe flow metrics only in spaces with SAFe turned on. Each report has a **Table** view with the same numbers."),
             H("How the figures are counted"),
             UL([
                 "An item starts when it first enters an in-progress status, and is done when it reaches a done status. An item done without ever being in progress has no cycle time.",
