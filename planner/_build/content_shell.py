@@ -27,8 +27,10 @@ SHELL = [
             TABLE(["Tab", "Shows", "Which spaces have it"], [
                 ["**Plan**", "Sprints with each person's load, then the backlog ([Sprints](sprints.html)); on a Kanban board, its backlog", "Scrum, Scrumban and SAFe spaces"],
                 ["**Sprint**", "The running sprint's strip and the Scrum board", "Scrum and SAFe spaces"],
-                ["**Flow**", "The Kanban board", "Kanban, Scrumban and Blank spaces"],
-                ["**Insights**", "[Reports](insights.html) on the space's boards", "Everyone with **View reports** in the space"],
+                ["**Flow**", "The Kanban board, with its [flow strip](flow-metrics.html#the-flow-strip-on-kanban-boards) once the space turns flow metrics on", "Kanban, Scrumban and Blank spaces"],
+                ["**Program**", "The space's Agile Release Train and its program increments ([SAFe and the Program tab](safe.html))", "Spaces with SAFe on (Enterprise), for signed-in members"],
+                ["**Portfolio**", "The space's [portfolio](portfolios.html)", "Spaces set to SAFe Portfolio or Full SAFe (Enterprise), for signed-in members"],
+                ["**Insights**", "[Reports](insights.html) and [flow metrics](flow-metrics.html) on the space's boards", "Everyone with **View reports** in the space"],
                 ["**Dashboards**", "The space's [dashboards](dashboards.html)", "Signed-in people who browse the space beyond its public part"],
                 ["**Forms**", "The space's [forms](forms.html#the-forms-tab)", "Spaces with a form"],
                 ["**Agents**", "The [AI agents](agents.html#the-agent-queue) in the space and the items they hold", "Spaces an agent joined (Pro)"],
