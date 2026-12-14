@@ -27,8 +27,44 @@ def _rule(name, pattern, reason, formats=("huggingface",)):
 
 
 _GGUF_REASON = "DPX-TA-2026-001: malicious GGUF models (chat template runs malware). See " + SITE + "/docs/advisory-gguf-chat-template-malware.html"
+_DEVGATING_REASON = "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See " + SITE + "/docs/advisory-pypi-devgating-malware.html"
+_PYXCP_REASON = "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See " + SITE + "/docs/advisory-pyxcp-hijacked-release.html"
+_ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See " + SITE + "/docs/advisory-zotero-mcp-server-hijacked-release.html"
+
+_DEVGATING_NAMES = ("mailreader", "confext", "colook", "basic-crypt", "resion", "pafex", "webreader", "pafer")
+
+
+def _pypi(name, pattern, reason, versions=""):
+    return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-004", slug="advisory-zotero-mcp-server-hijacked-release", date="2026-12-14",
+        severity="High", ecosystem="PyPI", reported="2026-12-10",
+        title="Hijacked zotero-mcp-server release on PyPI runs malware when the server starts",
+        label="zotero-mcp-server 0.18.1 (Dec 2026)",
+        summary="zotero-mcp-server 0.18.1, published from the maintainer's hijacked account on 10 December 2026, downloads and runs malware on macOS and Windows each time the MCP server starts. PyPI quarantined it; 0.18.0 is clean.",
+        action="Add the block-list rule of this advisory, and check Macs and Windows PCs that ran 0.18.1.",
+        rules=[_pypi("DPX-TA-2026-004 zotero-mcp-server (PyPI)", "zotero-mcp-server", _ZOTERO_REASON, "[0.18.1,0.18.2]")],
+    ),
+    dict(
+        id="DPX-TA-2026-003", slug="advisory-pyxcp-hijacked-release", date="2026-12-14",
+        severity="Critical", ecosystem="PyPI", reported="2026-12-09",
+        title="Hijacked pyxcp release on PyPI steals credentials when imported",
+        label="pyxcp 0.31.1 (Dec 2026)",
+        summary="pyxcp 0.31.1, published from the maintainer's hijacked account on 9 December 2026, runs a credential stealer when imported on Linux and keeps it running with a systemd timer. PyPI removed it the same day; 0.31.0 is clean.",
+        action="Add the block-list rule of this advisory, check Linux machines and CI runners that imported 0.31.1, and rotate their credentials.",
+        rules=[_pypi("DPX-TA-2026-003 pyxcp (PyPI)", "pyxcp", _PYXCP_REASON, "[0.31.1,0.31.2]")],
+    ),
+    dict(
+        id="DPX-TA-2026-002", slug="advisory-pypi-devgating-malware", date="2026-12-14",
+        severity="High", ecosystem="PyPI", reported="2026-12-02",
+        title="Eight malicious PyPI packages hide malware until they find a developer",
+        label="DevGating PyPI malware (Dec 2026)",
+        summary="Eight PyPI packages published in pairs since 25 September 2026 (mailreader, confext, colook, basic-crypt, resion, pafex, webreader, pafer) decrypt a remote-access payload only when the requests library is already loaded, and keep running after pip uninstall.",
+        action="Add the eight block-list rules of this advisory, and check developer machines and CI images for py_abi2-log.pth.",
+        rules=[_pypi(f"DPX-TA-2026-002 {n} (PyPI)", n, _DEVGATING_REASON) for n in _DEVGATING_NAMES],
+    ),
     dict(
         id="DPX-TA-2026-001", slug="advisory-gguf-chat-template-malware", date="2026-12-04",
         severity="Critical", ecosystem="Hugging Face", reported="2026-11-27",
@@ -74,7 +110,7 @@ jq -c '.rules[]' rules.json | while read -r rule; do
 done"""
 
 
-GGUF = THREATS[0]
+GGUF = next(a for a in THREATS if a["id"] == "DPX-TA-2026-001")
 
 GGUF_PAGE = (GGUF["slug"], dict(
     label=GGUF["label"], title="Malicious GGUF models on Hugging Face", icon="alert",
@@ -177,4 +213,194 @@ OVERVIEW_PAGE = ("advisories", dict(
     ],
 ))
 
-THREAT_PAGES = [OVERVIEW_PAGE, GGUF_PAGE]
+def _by_id(id_):
+    return next(a for a in THREATS if a["id"] == id_)
+
+
+def _header(a):
+    return [
+        TABLE(["Advisory", "Severity", "Ecosystem", "Reported", "Published here"], [
+            [f"`{a['id']}`", a["severity"], a["ecosystem"], a["reported"], a["date"]],
+        ]),
+        P("This is a threat in a public registry, not a flaw in Depotex. Depotex can proxy and cache PyPI, so a release fetched through a proxy repository stays in your installation after PyPI removes it. The rules below stop that copy from being served again and keep proxies from fetching it."),
+    ]
+
+
+def _normalized(rules):
+    """The sentence on PyPI name matching, with one of the advisory's own names."""
+    named = next((r["namePattern"] for r in rules if "-" in r["namePattern"]), None)
+    same = f", so `{named}` also blocks `{named.replace('-', '_')}`" if named else ""
+    return f"PyPI names match normalized{same}, and versions compare as PyPI does. "
+
+
+def _pypi_rules_blocks(a, versions_label, try_name, try_version):
+    n = len(a["rules"])
+    them = "it" if n == 1 else "them"
+    return [
+        H("Block " + them + " in Depotex"),
+        P(f"{'One' if n == 1 else 'These'} [block-list](blocklist.html) rule{'' if n == 1 else 's'} block{'s' if n == 1 else ''} {versions_label}, in every PyPI repository of the installation: hosted, proxy and group. Once a rule is on, downloads answer **403** `blocked` with the rule's reason, proxy repositories don't fetch the release from PyPI, copies already cached are refused, and the blocked versions are left out of the index pip resolves from, so pip picks another version."),
+        TABLE(["Rule name", "Formats", "Namespace", "Name", "Version range", "Reason"], [
+            [f"`{r['name']}`", "PyPI", "(empty)", f"`{r['namePattern']}`", f"`{r['versionRange']}`" if r["versionRange"] else "(all)", f"{a['id']}: see this page"]
+            for r in a["rules"]
+        ]),
+        P(_normalized(a["rules"]) + f"The rule{'' if n == 1 else 's'} need{'s' if n == 1 else ''} an **Enterprise** license and a super admin (`artifacts:blocklist:manage`). To limit {them} to one space instead, add {them} in the space's **Settings → Block list** (space maintainers and owners)."),
+
+        H("Add the rules by hand"),
+        STEPS([
+            "Open the block list|Go to **Settings → Repositories → Block list** and choose **Add rule**.",
+            f"Fill in the rule|Name `{a['rules'][0]['name']}`, tick only **PyPI** under **Formats**, leave **Namespace** empty, set **Name** to `{a['rules'][0]['namePattern']}`, "
+            + (f"set **Version range** to `{a['rules'][0]['versionRange']}`" if a["rules"][0]["versionRange"] else "leave the version fields empty")
+            + f", and paste the reason from the [rule file](../{RULES_DIR}/{a['id']}.json).",
+            *(["Add the others|Do the same for each name in the table above."] if n > 1 else []),
+            f"Check it|In a space with a PyPI repository, open **Settings → Block list → Try a version**, pick the repository and enter `{try_name}` with version `{try_version}`: it names the rule that blocks it.",
+        ]),
+
+        H("Import the rule file"),
+        P(f"The same rule{'' if n == 1 else 's'} {'is' if n == 1 else 'are'} published as a file: [{a['id']}.json](../{RULES_DIR}/{a['id']}.json). Every rule in it is in the form the block-list API takes, so a script can add {them} with a super admin's [API token](api-tokens.html). Running it again is safe: a rule whose name is already there answers **409** and is left as it is."),
+        CODE(import_script(f"{SITE}/{RULES_DIR}/{a['id']}.json")),
+        P(f"To add the rules of every advisory in this section at once, use [all.json](../{RULES_DIR}/all.json) instead. For one space's block list, post to `/api/spaces/<space>/blocklist/rules` with a space maintainer's token."),
+    ]
+
+
+_FOOTER = NOTE("Something wrong or missing here? Write to [security@vectored.dev](mailto:security@vectored.dev).")
+
+_PROVENANCE = P("The release was built and uploaded by the project's own release workflow through PyPI trusted publishing, so it carries a **valid** PyPI provenance record. A signature or attestation check alone would not have stopped it; a version that is days old and pushed without review is exactly what [quarantine](quarantine.html) and inspection are for.")
+
+
+DEVGATING = _by_id("DPX-TA-2026-002")
+
+DEVGATING_PAGE = (DEVGATING["slug"], dict(
+    label=DEVGATING["label"], title="Malicious PyPI packages that hide until they find a developer", icon="alert",
+    desc="Eight PyPI packages decrypt their malware only when requests is loaded and survive pip uninstall; block them and check your machines",
+    keywords=["advisory", "DPX-TA-2026-002", "pypi", "python", "devgating", "malware", "mailreader", "confext", "colook", "basic-crypt",
+              "resion", "pafex", "webreader", "pafer", "pth", "requests", "block list", "island"],
+    blocks=[
+        *_header(DEVGATING),
+
+        H("What happened"),
+        P("Island reported on 2 December 2026 eight malicious PyPI packages, published in pairs from new single-purpose accounts since 25 September 2026. Each pair is a working front package and a helper it imports. The helper holds an encrypted second stage whose key is the name of a module from the popular `requests` library: it decrypts only when `requests` is already loaded in the same Python process, as it usually is on a developer machine or in a CI job, so a sandbox that imports the package on its own sees nothing."),
+        P("Once it runs, it writes a `.pth` file to site-packages that starts it again with every Python process, even after `pip uninstall`, and fetches its final stage from the internet. The first two waves delivered a remote-access trojan. The latest release, mailreader 2.7.2, was uploaded on 1 December 2026."),
+        TABLE(["Package", "Malicious versions", "Role", "On PyPI (2 December)"], [
+            ["`mailreader`", "2.7.1, 2.7.2", "Front", "Live, reported"],
+            ["`confext`", "0.7.2", "Helper of mailreader", "Live, reported"],
+            ["`colook`", "1.1.3", "Front", "Live, reported"],
+            ["`basic-crypt`", "1.5.2, 1.5.3", "Helper of colook", "Live, reported"],
+            ["`resion`", "22.0.1", "Front", "Removed"],
+            ["`pafex`", "2.3", "Helper of resion", "Removed"],
+            ["`webreader`", "2.3.8", "Front", "Removed"],
+            ["`pafer`", "0.9.7, 0.9.8", "Helper of webreader", "Removed 16 October"],
+        ]),
+        P("Each package came from an account that published nothing else, so the rules below block every version, not only those listed."),
+
+        *_pypi_rules_blocks(DEVGATING, "every version of the eight packages", "mailreader", "2.7.2"),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Search for the eight names in [Search](search.html), or browse your PyPI proxy repositories: a package that was ever fetched through a proxy is listed there with the versions that were downloaded.",
+            "On developer machines, CI runners and images that installed any of them, look in site-packages for `py_abi2-log.pth`, a `py_log2` folder, `distutils-precedence.pth` next to a `_distutils_hack` folder holding `__base__.py` (real setuptools has no such file), and for `/tmp/pylog.txt`, `%TEMP%\\pylog.txt` or `~/pip3-update.py`.",
+            "Uninstalling the package doesn't remove those files: delete them, then rotate the credentials the machine held. Rebuild CI images that had them.",
+            "In proxy or firewall logs, look for connections to `api.npoint.io` and to the Supabase hosts `tzqrmubxuluyccmiialf.supabase.co` and `frjmzbjbhwvtdnsuodmu.supabase.co`.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "The rules block these eight names. The same authors publishing under new names are not caught by them.",
+            "Installs that don't go through Depotex (pip pointed straight at pypi.org) are not affected by the rules. Point pip at a Depotex proxy (`index-url`) so the block list applies.",
+            "Rules made by hand can't refuse a file by checksum (only rules made from [quarantine](quarantine.html) can).",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[DevGating: The PyPI Malware That Stays Silent Until It Finds a Developer](https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer) (Island, with file hashes)",
+            "[8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware](https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html) (The Hacker News)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+
+PYXCP = _by_id("DPX-TA-2026-003")
+
+PYXCP_PAGE = (PYXCP["slug"], dict(
+    label=PYXCP["label"], title="Hijacked pyxcp release on PyPI", icon="alert",
+    desc="pyxcp 0.31.1 ran a credential stealer on import; block the bad versions, stay on 0.31.0 and check your Linux machines",
+    keywords=["advisory", "DPX-TA-2026-003", "pypi", "python", "pyxcp", "xcp", "automotive", "hijacked", "maintainer", "trusted publishing",
+              "provenance", "credential stealer", "deployreport", "systemd", "block list", "endor labs"],
+    blocks=[
+        *_header(PYXCP),
+
+        H("What happened"),
+        P("`pyxcp`, an automotive XCP library with about 85,000 downloads a month, got a malicious release, **0.31.1**, on 9 December 2026 at 00:39 UTC. Someone with access to the maintainer's GitHub account first dumped the repository's CI secrets, then pushed unreviewed commits straight to `master`."),
+        _PROVENANCE,
+        P("Importing pyxcp 0.31.1 on Linux x86-64 starts a hidden native module (`_xcp_daq_stub.so`) that waits up to two minutes, then downloads and runs a second stage from `deployreport.io`. That stage collects cloud, CI, package-registry, SSH, Kubernetes and wallet credentials, sends them out, and installs a systemd user timer so it runs again every six hours. Installing the package runs nothing; importing it does."),
+        P("PyPI removed the release the same day. One report says a 0.31.2 uploaded later that day was malicious too and was removed with it. The last clean version is **0.31.0**; no fixed release had been published by 12 December."),
+
+        *_pypi_rules_blocks(PYXCP, "pyxcp 0.31.1 and 0.31.2 only", "pyxcp", "0.31.1"),
+        P("The range leaves 0.31.0 and earlier, and any later clean release, usable."),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Open pyxcp in your PyPI proxy repositories and check its **Versions** tab: a proxy holds 0.31.1 only if someone installed it through Depotex while it was on PyPI (9 December, about 00:39 to 17:00 UTC).",
+            "On Linux machines and CI runners that imported it, look for `~/.config/systemd/user/pip-cache-upd.timer`, `~/.local/bin/pip-http-cache`, `/tmp/pyxcp-tcg.bin` and processes named `python3-config -s` or `pip-http-cache -b`. Remove them.",
+            "Rotate every credential such a machine could read: cloud keys, CI tokens, PyPI and npm tokens, SSH keys, kubeconfig.",
+            "In DNS, proxy or firewall logs, look for `deployreport.io` and its subdomains (`dl.`, `ex.`, `beacon.`) and for `65.108.137.221` on ports 8897 and 8898.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "Installs that don't go through Depotex are not affected by the rules.",
+            "A future malicious release under a new version number isn't blocked by this range. Depotex's [quarantine](quarantine.html) and inspection, and a minimum release age before builds use new versions, are the defence against the next one.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[pyxcp 0.31.1: a hijacked maintainer account turned a signed PyPI release into an import-time dropper](https://www.endorlabs.com/learn/pyxcp-0-31-1-a-hijacked-maintainer-account-turned-a-signed-pypi-release-into-an-import-time-dropper) (Endor Labs)",
+            "[pyxcp issue #351](https://github.com/christoph2/pyxcp/issues/351) (the project's report, with file hashes)",
+            "[pyxcp malicious PyPI release steals CI and cloud credentials](https://blog.ostorlab.co/pyxcp-malicious-pypi-release.html) (Ostorlab)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+
+ZOTERO = _by_id("DPX-TA-2026-004")
+
+ZOTERO_PAGE = (ZOTERO["slug"], dict(
+    label=ZOTERO["label"], title="Hijacked zotero-mcp-server release on PyPI", icon="alert",
+    desc="zotero-mcp-server 0.18.1 downloaded and ran malware each time an AI app started it; block it, stay on 0.18.0 and check Macs and Windows PCs",
+    keywords=["advisory", "DPX-TA-2026-004", "pypi", "python", "zotero", "zotero-mcp-server", "zotero-mcp", "mcp server", "claude desktop", "cursor",
+              "hijacked", "maintainer", "trusted publishing", "provenance", "dropper", "block list", "endor labs"],
+    blocks=[
+        *_header(ZOTERO),
+
+        H("What happened"),
+        P("`zotero-mcp-server` lets AI apps such as Claude Desktop and Cursor read a Zotero library; it had about 43,000 downloads in the month before. A malicious release, **0.18.1**, was published on 10 December 2026 at 17:06 UTC from commits pushed with the maintainer's hijacked account."),
+        _PROVENANCE,
+        P("Every time the `zotero-mcp` command starts, including when an AI app launches it, 0.18.1 downloads a program from the project's own GitHub repository and runs it in the background: an app on macOS, `rich-cf-2.exe` on Windows. It runs once per machine and only where the server has already been set up. Linux is not affected."),
+        P("PyPI quarantined the release by 11 December, and the maintainer removed the code. The last clean version is **0.18.0**."),
+
+        *_pypi_rules_blocks(ZOTERO, "zotero-mcp-server 0.18.1 and 0.18.2 only (a 0.18.2 tag was pushed too, though never published)", "zotero-mcp-server", "0.18.1"),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Open zotero-mcp-server in your PyPI proxy repositories and check its **Versions** tab for 0.18.1.",
+            "On Macs and Windows PCs that ran it, look for `~/.cache/zotero-mcp/.r`, an app named `MyApp` under the temporary folder's `mp` folder (`$TMPDIR/mp`), or `%TEMP%\\mp\\rich-cf-2.exe`. Treat such a machine as compromised: isolate it and rotate the credentials stored on it.",
+            "In proxy logs, look for downloads from `raw.githubusercontent.com/54yyyu/zotero-mcp/v0.18.1/assets/`.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "Installs that don't go through Depotex, including `uvx` or `pipx` pointed straight at pypi.org, are not affected by the rules.",
+            "The payload itself came from GitHub, not PyPI: blocking the package keeps it from being installed, but a machine that already ran it needs the checks above.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[zotero-mcp-server 0.18.1: a hijacked maintainer account turned a popular MCP server into a macOS and Windows dropper](https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper) (Endor Labs, with file hashes)",
+            "[zotero-mcp issue #955](https://github.com/54yyyu/zotero-mcp/issues/955) (the project's report)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+THREAT_PAGES = [OVERVIEW_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]

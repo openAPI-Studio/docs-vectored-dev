@@ -51,6 +51,7 @@ SPACES = [
                 "People who hold **space:delete** delete it. Deleting asks you to type the space key. The space disappears from every list at once; a space with many items can take some minutes to be removed from the database, in the background.",
             ]),
             SHOT("space-settings.png", "Space settings: details and visibility"),
+            P("Further sections appear as a space uses them: **SLAs** and **Approvals** ([SLAs and approvals](service-levels.html)), **Forms and requests** ([Forms](forms.html)), **Repositories** once a Git provider is connected ([Development tools](development.html#a-space-s-repositories)), and **Plugins** ([Plugins in a space](plugins.html))."),
             H("Features"),
             P("Each space chooses what it uses under **Settings → Features** (needs **space:settings**). A new space is plain: **Time tracking** and **Security levels** are on; **AI token tracking**, **Voting** and **Internal notes** are off until the space turns them on. A feature that is off is left out of the space, for everyone: its fields, tabs and buttons aren't shown, not even locked. Values entered while it was on are kept, and show again when it is switched back on."),
             TABLE(["Feature", "When on", "New spaces"], [

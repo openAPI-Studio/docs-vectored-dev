@@ -50,7 +50,7 @@ USER_GROUPS = [
     ("Q&A", ["qna"]),
     ("Calendar & analytics", ["calendar", "space-calendars", "calendar-events", "my-calendar", "calendar-blocks", "analytics"]),
     ("Mobile", ["mobile"]),
-    ("Integrations & what's new", ["events", "oauth-applications", "changelog"]),
+    ("Integrations & what's new", ["agile-planner", "events", "oauth-applications", "changelog"]),
 ]
 
 ADMIN_GROUPS = [

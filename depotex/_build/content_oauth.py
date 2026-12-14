@@ -197,6 +197,7 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://depotex.example.com/api/us
 
             H("Link another Depotex installation"),
             P("Two Depotex installations, such as a central one and a regional one, can trust each other's applications without anyone copying a client secret by hand. A link is what a [Depotex link upstream](upstreams.html#depotex-link) uses to proxy the other installation's repositories. Needs a Pro license and `oauth_apps:manage` on both sides (proxying through it needs Enterprise on the side that proxies); both installations need their address set under **Settings → General**."),
+            NOTE("Installations of the Wiki and Agile Planner, which run on the same platform, can link with each other on a Standard licence: each proves with its licence that the other side is one of our products, and again every night. Depotex doesn't take part: its links need Pro, including a link with the Wiki or Agile Planner. On any product, a link that acts as a service account, or one made by hand with pasted credentials, needs Pro."),
             SHOT("settings-applications-add.png", "Settings → Applications → Add application: a custom application or another Depotex instance"),
             STEPS([
                 "Start|**Settings → Applications → Add application → Depotex instance**.",

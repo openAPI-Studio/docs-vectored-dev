@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plugins in a space — Agile Planner Docs</title>
+  <meta name="description" content="What plugins add to Agile Planner, turning a plugin on in a space, configuration packs, and what happens when a plugin can't answer">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg></div>
+      <h1 class="vc-h1">Plugins in a space</h1>
+      <p class="vc-lede">What plugins add to Agile Planner, turning a plugin on in a space, configuration packs, and what happens when a plugin can't answer</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Plugins can add to Agile Planner: tabs in a space, panels and tabs on work items, buttons on a board's toolbar, panels on releases, report pages, badges on board cards, reports on the Insights tab, field types, workflow rules, PQL functions and configuration packs. A plugin works in a space only when that space's admins turn it on. Field types, workflow rules and PQL functions are installation-wide, set up by Agile Planner administrators.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Plugins in Agile Planner need <strong class="text-text">Pro</strong>. An administrator first installs the plugin and approves its permissions under <strong class="text-text">Settings → Plugins</strong>.</p></div>
+      <h2 id="turn-a-plugin-on-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Turn a plugin on in a space</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the page</span> &mdash; Open the space's <strong class="text-text">Settings</strong> tab and choose <strong class="text-text">Plugins</strong>.</li><li class="pl-2"><span class="text-text font-medium">Turn on what it offers</span> &mdash; Under <strong class="text-text">Plugins</strong>, find the plugin and turn on what it offers in this space: a space tab, panels on work items, card badges, reports and the rest.</li><li class="pl-2"><span class="text-text font-medium">See it</span> &mdash; People in the space see the plugin's additions the next time they open the page.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-space-plugins.png" alt="Space settings → Plugins with a plugin&#x27;s points and their switches, and a configuration pack" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-space-plugins.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Plugins with a plugin's points and their switches, and a configuration pack</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Plugins with a plugin's points and their switches, and a configuration pack</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A space that turns on no plugin shows nothing of plugins: no plugin tabs, panels, badges or reports. Turning a plugin off hides what it adds in this space. What it already added stays: files on work items, fields made by a configuration pack, and their values.</p>
+      <h2 id="where-plugins-show" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Where plugins show</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Where</th><th>What a plugin adds</th></tr></thead><tbody><tr><td>A space's tabs</td><td>A tab of its own, after the space's tabs</td></tr><tr><td>Space settings</td><td>A settings page of its own</td></tr><tr><td>Work items</td><td>A panel or a tab in the item's panel</td></tr><tr><td>Boards</td><td>Buttons on the board's toolbar; badges on cards and backlog rows (boards over one space)</td></tr><tr><td>Releases</td><td>A panel on the release page</td></tr><tr><td>Insights</td><td>Report pages, and <strong class="text-text">Plugin reports</strong> you run with <strong class="text-text">Run report</strong></td></tr><tr><td>Fields</td><td>Field types: under <strong class="text-text">Add field</strong>, pick a type such as *Text (from a plugin)*, then the plugin's type under <strong class="text-text">Field type from</strong></td></tr><tr><td>Workflows</td><td>Conditions, validators and post functions on transitions</td></tr><tr><td>Search</td><td>PQL functions</td></tr></tbody></table></div>
+      <h2 id="plugin-field-types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Plugin field types</h2>
+      <p class="text-muted mb-4">A plugin field type stores its values like one of the built-in kinds (text, keyword, number, date, people or option), so they are searched, sorted and shown the same way. To add one, choose <strong class="text-text">Add field</strong> in <strong class="text-text">Settings → Fields</strong>, pick a type marked *(from a plugin)*, then under <strong class="text-text">Field type from</strong> choose the plugin's type. A field whose plugin is no longer active says <strong class="text-text">A field type no active plugin offers now</strong>. Values are edited with the built-in editor of their kind; a plugin's own editor isn't drawn yet.</p>
+      <p class="text-muted mb-4">Plugins may also declare calendar layers, dashboard gadgets, link previews, Git or CI providers, importers, space templates, Kee tools, item actions, bulk actions and Planner settings pages; Agile Planner doesn't draw or call these yet.</p>
+      <h2 id="apply-a-configuration-pack" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Apply a configuration pack</h2>
+      <p class="text-muted mb-4">A configuration pack adds work types, fields and link types a plugin offers, such as a Test case type with Steps and Outcome fields. Applying a pack needs both <strong class="text-text">space:settings</strong> in the space and <strong class="text-text">Manage Planner configuration</strong>.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Review</span> &mdash; In the space's <strong class="text-text">Settings → Plugins</strong>, under <strong class="text-text">Configuration packs</strong>, choose <strong class="text-text">Review</strong> next to the pack.</li><li class="pl-2"><span class="text-text font-medium">Check</span> &mdash; Check what the pack would do: each entry is <strong class="text-text">New</strong>, <strong class="text-text">Existing, added to this space</strong>, or <strong class="text-text">Already here</strong>.</li><li class="pl-2"><span class="text-text font-medium">Apply</span> &mdash; Choose <strong class="text-text">Apply</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-space-plugins-pack.png" alt="The review of a configuration pack before it is applied" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-space-plugins-pack.png</p>
+          <p class="text-xs text-muted max-w-md">The review of a configuration pack before it is applied</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The review of a configuration pack before it is applied</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Applying a pack again adds only what is missing.</li><li>If the pack or the space changed after you reviewed it (the plugin was upgraded, or another admin applied the pack), nothing is applied: review the pack again.</li><li>A pack is refused when it has a field named like a built-in field, or like an existing field of another type. The message names the field.</li><li>If applying stops part way, the pack isn't shown as applied. What it already made stays, and applying again adds the rest.</li><li>A pack that would add work types is refused while the space shares its work type scheme with other spaces, because it would change those spaces too. Give the space its own scheme first.</li><li>A pack's fields are added to the space with a context of their own; placing them on the space's field layout is up to you.</li><li>What a pack adds stays when its plugin is removed.</li></ul>
+      <h2 id="when-a-plugin-can-t-answer" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. When a plugin can't answer</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Where</th><th>What people see</th></tr></thead><tbody><tr><td>Badges, panels, tabs</td><td>Nothing from that plugin; the rest of the page works as usual</td></tr><tr><td>Reports</td><td>The report says it is unavailable</td></tr><tr><td>A field of a plugin's type</td><td>The plugin checks each new value, also values set by post functions: while it can't answer, the value is refused. While the plugin is inactive the values stay and show as before, but can't be changed (<span class="font-mono text-sm break-words">field_read_only</span>)</td></tr><tr><td>Workflow conditions and validators</td><td>The transition is held back (<strong class="text-text">Rule unavailable</strong>), unless an administrator chose to let it through for that rule</td></tr><tr><td>Post functions</td><td>The transition happens; the step is skipped and logged</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A post function runs as the person who made the transition, in the space the work item is in now. It never runs with super admin rights, and a change an AI agent made stays an agent's change.</p>
+      <h2 id="plugins-and-work-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Plugins and work items</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Plugins run as the person using them. They see only what that person can see, and a change made through a plugin is checked like the person's own.</li><li>A plugin may store files on work items, as the person using it. A plugin's scheduled tasks may store files only on items without a security level, and only in spaces where the plugin is on.</li><li>Pages a plugin adds to space settings are shown only to the space's admins.</li><li>In public spaces, people who aren't signed in see nothing from plugins, and plugin PQL functions don't run there.</li></ul>
+      <h2 id="calls-from-other-systems" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Calls from other systems</h2>
+      <p class="text-muted mb-4">A plugin can receive calls from another system, such as test results, for a space. A space admin manages the tokens for those calls and can bind a token to a service account; only a service account whose only role is in that space can be chosen, so calls through it can't reach other spaces. While it handles such a call, the plugin reaches work items of that space only.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">planner.plugin_pack.apply</span>: before and after a configuration pack is applied to a space; a policy can refuse it.</li><li><span class="font-mono text-sm break-words">planner.plugin_file.put</span> and <span class="font-mono text-sm break-words">planner.plugin_file.delete</span>: after a plugin stores or deletes a file on a work item.</li></ul>
+      <p class="text-muted mb-4">See <a href="events.html#plugins" class="text-cta hover:underline">Events</a> and the <a href="rest-api.html#plugins" class="text-cta hover:underline">REST API</a>. Plugin authors: see <a href="../../developers/docs/planner.html" class="text-cta hover:underline">Extending Agile Planner</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

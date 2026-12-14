@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time in status, SLAs and approvals — Agile Planner Docs</title>
+  <meta name="description" content="How long items spend in each status, SLAs with working hours and breach alerts, and approval rules that make a transition wait for approvers">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h1 class="vc-h1">Time in status, SLAs and approvals</h1>
+      <p class="vc-lede">How long items spend in each status, SLAs with working hours and breach alerts, and approval rules that make a transition wait for approvers</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Agile Planner keeps track of how long each work item spends in each status. A space can also set <strong class="text-text">SLAs</strong>, goals for how long items may take, and <strong class="text-text">approval rules</strong>, which make a transition wait until the right people agree. A space that sets neither shows only the time in status: its items, Insights and automations show nothing of SLAs or approvals until a space admin adds an SLA or a rule.</p>
+      <p class="text-muted mb-4">Time in status and approvals come with every licence; SLAs need <strong class="text-text">Pro</strong>.</p>
+      <h2 id="time-in-status" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Time in status</h2>
+      <p class="text-muted mb-4">Open an item. Its <strong class="text-text">Time in status</strong> part lists every status the item has been in, how long it spent there in all and how many times it entered it. The status it is in now is marked <strong class="text-text">Now</strong>, and its time keeps counting.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/service-levels-time-in-status.png" alt="An item&#x27;s time in status, with the current status marked Now" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">service-levels-time-in-status.png</p>
+          <p class="text-xs text-muted max-w-md">An item's time in status, with the current status marked Now</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An item's time in status, with the current status marked Now</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The space's <strong class="text-text">Insights</strong> tab shows the average time items spent in each status and how many are there now. Narrow it with a query under <strong class="text-text">Narrow with a query (PQL)</strong>, such as <span class="font-mono text-sm break-words">type = Bug</span>: a condition only, without ORDER BY, always within the space. The <strong class="text-text">Time in status</strong> gadget shows the same on a <a href="dashboards.html" class="text-cta hover:underline">dashboard</a>. Both count only the items you can see.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/service-levels-report.png" alt="The time in status and SLA reports on the Insights tab" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">service-levels-report.png</p>
+          <p class="text-xs text-muted max-w-md">The time in status and SLA reports on the Insights tab</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The time in status and SLA reports on the Insights tab</figcaption>
+      </figure>
+      <p class="text-muted mb-4">In a search, <span class="font-mono text-sm break-words">timeInStatus("In Review") &gt; 3d</span> finds items that spent more than three days in a status. It works whichever search engine the installation uses: with OpenSearch, a query that uses it is answered from the database. It isn't offered to people who read only public spaces, or who aren't signed in (<span class="font-mono text-sm break-words">pql_function_not_public</span>); a person who also reads public spaces they aren't a member of gets results from their own spaces only.</p>
+      <h2 id="slas" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. SLAs</h2>
+      <p class="text-muted mb-4">An SLA is a goal such as "first response within 4 working hours" or "bugs resolved within 2 days". People with <strong class="text-text">Manage SLAs</strong> in the space (<span class="font-mono text-sm break-words">slas:manage</span>, space admins and managers by default) add them in the space's <strong class="text-text">Settings</strong> tab, under <strong class="text-text">SLAs</strong>, with <strong class="text-text">Add SLA</strong>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Starts</strong>: when the item is created, or when it enters one of the statuses you pick.</li><li><strong class="text-text">Paused while in</strong>: statuses where the clock stops, such as Waiting for customer.</li><li><strong class="text-text">Stops when the item is done</strong>, and <strong class="text-text">Also stops in</strong> the statuses you pick.</li><li><strong class="text-text">Goal (minutes)</strong>: the time allowed. Through the <a href="rest-api.html#slas-and-approvals" class="text-cta hover:underline">REST API</a> you can set other goals by priority and work type; the first that matches an item applies.</li><li><strong class="text-text">Warn before breach (minutes, 0 for none)</strong>: how long before the goal the assignee is told the SLA is about to breach.</li><li><strong class="text-text">Count working hours only</strong>: counts only the hours you set (<strong class="text-text">From</strong>, <strong class="text-text">To</strong>, in the space's time zone) on the installation's working days from the <a href="calendar.html" class="text-cta hover:underline">calendar</a>, so weekends and non-working days don't count.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/service-levels-sla-dialog.png" alt="Adding an SLA: start, pause, stop, goal, warning and working hours" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">service-levels-sla-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">Adding an SLA: start, pause, stop, goal, warning and working hours</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Adding an SLA: start, pause, stop, goal, warning and working hours</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Each item the SLA applies to shows it under <strong class="text-text">SLAs</strong>, with the time left (or how far over the goal it is) and when it is due. Its state reads <strong class="text-text">On track</strong>, <strong class="text-text">Paused</strong>, <strong class="text-text">Met</strong> or <strong class="text-text">Breached</strong>. When an SLA is about to breach, and again when it breaches, the item's assignee gets an alert.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/service-levels-item-sla.png" alt="An item&#x27;s SLA: breached, with the time over the goal" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">service-levels-item-sla.png</p>
+          <p class="text-xs text-muted max-w-md">An item's SLA: breached, with the time over the goal</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An item's SLA: breached, with the time over the goal</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">An SLA applies to items that start after it was added. Items brought in by an <a href="import.html" class="text-cta hover:underline">import</a> never start an SLA, but their time in status is kept, and an import that moves an item to Done stops its SLA.</p></div>
+      <p class="text-muted mb-4">Switching an SLA off keeps its timers as they are and sends no alerts; switching it on again doesn't repeat alerts for breaches already reported. When a changed SLA (a lower goal, for example) shows that a closed item breached in the past, the item is counted as breached in the report, without an alert. Below a Pro licence no SLA alerts are sent.</p>
+      <p class="text-muted mb-4">The <strong class="text-text">SLA report</strong> on the Insights tab, and the <strong class="text-text">SLAs</strong> gadget, show for each SLA how many items met it, how many breached it, and how many open items are on track or already over, for the dates you choose (up to a year).</p>
+      <h2 id="approvals" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Approvals</h2>
+      <p class="text-muted mb-4">Space admins add approval rules in the space's <strong class="text-text">Settings</strong> tab, under <strong class="text-text">Approvals</strong>, with <strong class="text-text">Add approval rule</strong>. A rule names one transition of a workflow the space uses (for example <strong class="text-text">Done</strong> in the default workflow) and who approves:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">People</strong> you pick.</li><li><strong class="text-text">Roles in the space</strong>: everyone with that role (space admins, managers, contributors).</li><li>Through the <a href="rest-api.html#slas-and-approvals" class="text-cta hover:underline">REST API</a>, also the members of a group or a <a href="teams.html" class="text-cta hover:underline">team</a>, or the people in one of the item's people fields.</li></ul>
+      <p class="text-muted mb-4">Then choose what it <strong class="text-text">Needs</strong>: <strong class="text-text">One approval</strong>, <strong class="text-text">Every approver</strong>, or <strong class="text-text">A number of approvals</strong>. By default the person who asks can't approve their own request. <strong class="text-text">While a request is open</strong>, either <strong class="text-text">Other transitions wait</strong>, or <strong class="text-text">Another transition withdraws the request</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/service-levels-rule-dialog.png" alt="Adding an approval rule: transition, approvers, how many and what happens meanwhile" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">service-levels-rule-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">Adding an approval rule: transition, approvers, how many and what happens meanwhile</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Adding an approval rule: transition, approvers, how many and what happens meanwhile</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Ask</span> &mdash; Open the item and, under <strong class="text-text">Approvals</strong>, pick the transition and choose <strong class="text-text">Ask for approval</strong>. Add a comment if the approvers should know something.</li><li class="pl-2"><span class="text-text font-medium">Approvers are told</span> &mdash; Each approver gets an alert and an email with a link to the item. Requests waiting for you are also listed on <strong class="text-text">My work</strong> (<strong class="text-text">Waiting for your approval</strong>).</li><li class="pl-2"><span class="text-text font-medium">Decide</span> &mdash; An approver opens the item and chooses <strong class="text-text">Approve</strong> or <strong class="text-text">Decline</strong>, with an optional comment.</li><li class="pl-2"><span class="text-text font-medium">Make the transition</span> &mdash; Once enough people approve, anyone who may move the item makes the transition. If too many decline, ask again after making changes; the requester can <strong class="text-text">Withdraw request</strong> at any time.</li></ol>
+      <p class="text-muted mb-4">An approver who leaves the organization, is deactivated or is no longer named by the rule (removed from its group or role) can no longer decide; when the rule needs every approver, the request then needs only the approvers who remain.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/service-levels-approval.png" alt="An approval request on an item, with the approvers&#x27; decisions and Approve and Decline" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">service-levels-approval.png</p>
+          <p class="text-xs text-muted max-w-md">An approval request on an item, with the approvers' decisions and Approve and Decline</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An approval request on an item, with the approvers' decisions and Approve and Decline</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Only people approve. AI agents, service accounts, automations, plugins, Kee and outside AI apps can't approve or decline, and an approver must be able to see the item and to transition items in the space. Every request, decision and comment is in the audit log.</p></div>
+      <h2 id="moving-items-and-approvals" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Moving items and approvals</h2>
+      <p class="text-muted mb-4">A <a href="work-items.html#moving-an-item-to-another-space" class="text-cta hover:underline">move to another space</a> never skips an approval:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A move is refused (<span class="font-mono text-sm break-words">move_needs_approval</span>) when the item would land, in the target space, on a status that a transition with an approval rule leads to. Pick another status for it.</li><li>A move is refused (<span class="font-mono text-sm break-words">approval_open</span>) while a request whose rule makes other transitions wait is open on the item. Withdraw the request first.</li></ul>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">A move into a space with approval rules that lands on any other status goes ahead: the item then goes through the target workflow's approvals like any other item there.</p></div>
+      <p class="text-muted mb-4">People who read a public space without being members don't see its items' time in status, SLAs or approval requests, nor its SLA settings.</p>
+      <h2 id="kee-and-ai-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Kee and AI apps</h2>
+      <p class="text-muted mb-4"><a href="kee.html" class="text-cta hover:underline">Kee</a> and people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> can read an item's time in status, SLAs and approval requests (<span class="font-mono text-sm break-words">get_item_service_levels</span>, in the <strong class="text-text">Work</strong> toolset). Approving and declining are left to people.</p>
+      <h2 id="automation" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Automation</h2>
+      <p class="text-muted mb-4"><a href="automation.html" class="text-cta hover:underline">Automations</a> can start when an SLA is about to breach or breached, and when an approval is requested, approved, declined or withdrawn. The builder lists these triggers only in spaces with an SLA or an approval rule.</p>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Events</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">planner.sla.create</span>, <span class="font-mono text-sm break-words">.update</span> and <span class="font-mono text-sm break-words">.delete</span>, and <span class="font-mono text-sm break-words">planner.approval_rule.create</span>, <span class="font-mono text-sm break-words">.update</span> and <span class="font-mono text-sm break-words">.delete</span>: a policy can refuse each.</li><li><span class="font-mono text-sm break-words">work_item.approval.request</span>, <span class="font-mono text-sm break-words">work_item.approval.decide</span> and <span class="font-mono text-sm break-words">work_item.approval.cancel</span>: before (a policy can refuse) and after.</li><li><span class="font-mono text-sm break-words">work_item.sla.warning</span> and <span class="font-mono text-sm break-words">work_item.sla.breached</span>: after only, once per item and SLA.</li></ul>
+      <p class="text-muted mb-4">See <a href="events.html#slas-and-approvals" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
