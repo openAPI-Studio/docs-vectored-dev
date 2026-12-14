@@ -1031,6 +1031,9 @@ window.VC_NEW = {
    "change-a-deck-with-kee": "2026-11-26",
    "make-slides-with-kee": "2026-11-26"
   },
+  "wiki/docs/space-looks.html": {
+   "reset-to-the-wiki-s-look": "2026-12-14"
+  },
   "wiki/docs/spaces.html": {
    "archive-or-delete": "2026-12-02",
    "check-why-someone-can-see-a-page": "2026-12-03",
