@@ -6,7 +6,31 @@
     <atom:link href="https://docs.vectored.dev/depotex/advisories.xml" rel="self" type="application/rss+xml"/>
     <description>Security fixes in Depotex, and threats in public registries with the rules that block them.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[High] DPX-TA-2026-004: Hijacked zotero-mcp-server release on PyPI runs malware when the server starts</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-004</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. zotero-mcp-server 0.18.1, published from the maintainer&#x27;s hijacked account on 10 December 2026, downloads and runs malware on macOS and Windows each time the MCP server starts. PyPI quarantined it; 0.18.0 is clean. Add the block-list rule of this advisory, and check Macs and Windows PCs that ran 0.18.1.</description>
+    </item>
+    <item>
+      <title>[Critical] DPX-TA-2026-003: Hijacked pyxcp release on PyPI steals credentials when imported</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pyxcp-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-003</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. pyxcp 0.31.1, published from the maintainer&#x27;s hijacked account on 9 December 2026, runs a credential stealer when imported on Linux and keeps it running with a systemd timer. PyPI removed it the same day; 0.31.0 is clean. Add the block-list rule of this advisory, check Linux machines and CI runners that imported 0.31.1, and rotate their credentials.</description>
+    </item>
+    <item>
+      <title>[High] DPX-TA-2026-002: Eight malicious PyPI packages hide malware until they find a developer</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-002</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. Eight PyPI packages published in pairs since 25 September 2026 (mailreader, confext, colook, basic-crypt, resion, pafex, webreader, pafer) decrypt a remote-access payload only when the requests library is already loaded, and keep running after pip uninstall. Add the eight block-list rules of this advisory, and check developer machines and CI images for py_abi2-log.pth.</description>
+    </item>
     <item>
       <title>[Critical] DPX-TA-2026-001: Malicious GGUF models on Hugging Face hide malware in their chat templates</title>
       <link>https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html</link>

@@ -2,12 +2,157 @@
   "kind": "depotex.blocklist.rules/v1",
   "advisories": [
     {
+      "id": "DPX-TA-2026-004",
+      "title": "Hijacked zotero-mcp-server release on PyPI runs malware when the server starts",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html"
+    },
+    {
+      "id": "DPX-TA-2026-003",
+      "title": "Hijacked pyxcp release on PyPI steals credentials when imported",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pyxcp-hijacked-release.html"
+    },
+    {
+      "id": "DPX-TA-2026-002",
+      "title": "Eight malicious PyPI packages hide malware until they find a developer",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html"
+    },
+    {
       "id": "DPX-TA-2026-001",
       "title": "Malicious GGUF models on Hugging Face hide malware in their chat templates",
       "url": "https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html"
     }
   ],
   "rules": [
+    {
+      "name": "DPX-TA-2026-004 zotero-mcp-server (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "zotero-mcp-server",
+      "versionPattern": "",
+      "versionRange": "[0.18.1,0.18.2]",
+      "reason": "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-003 pyxcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "pyxcp",
+      "versionPattern": "",
+      "versionRange": "[0.31.1,0.31.2]",
+      "reason": "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See https://docs.vectored.dev/depotex/docs/advisory-pyxcp-hijacked-release.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 mailreader (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mailreader",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 confext (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "confext",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 colook (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "colook",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 basic-crypt (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "basic-crypt",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 resion (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "resion",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 pafex (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "pafex",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 webreader (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "webreader",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-002 pafer (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "pafer",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-002: malicious PyPI package (DevGating campaign). See https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html",
+      "exact": false
+    },
     {
       "name": "DPX-TA-2026-001 Mir2k (Hugging Face)",
       "enabled": true,

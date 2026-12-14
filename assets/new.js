@@ -112,6 +112,9 @@ window.VC_NEW = {
   "depotex/admin/users-and-directories.html": "2026-11-02",
   "depotex/docs/advisories.html": "2026-12-04",
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
+  "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
+  "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
+  "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
   "depotex/docs/alerts.html": "2026-10-13",
   "depotex/docs/api-tokens.html": "2026-10-13",
   "depotex/docs/apt.html": "2026-10-13",
@@ -1027,6 +1030,9 @@ window.VC_NEW = {
   "wiki/docs/slides.html": {
    "change-a-deck-with-kee": "2026-11-26",
    "make-slides-with-kee": "2026-11-26"
+  },
+  "wiki/docs/space-looks.html": {
+   "reset-to-the-wiki-s-look": "2026-12-14"
   },
   "wiki/docs/spaces.html": {
    "archive-or-delete": "2026-12-02",
