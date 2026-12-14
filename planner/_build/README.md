@@ -39,9 +39,12 @@ with one guide: every page is in `docs/`.
 | `content_slas.py` | Time in status, SLAs and approvals |
 | `content_intake.py` | Forms, public forms, the request portal and email intake |
 | `content_goals.py` | Goals, key results and status updates |
-| `content_devtools.py` | Development tools: Git and CI/CD providers, repositories, an item's Development tab |
+| `content_devtools.py` | Development tools: Git and CI/CD providers, repositories, an item's Development tab, the development workflow |
 | `content_agents.py` | AI agents: the agent queue, policies, wake requests, agent gadgets |
 | `content_plugins.py` | Plugins in a space: what plugins add, configuration packs |
+| `content_flow.py` | Flow metrics and forecasts: the Insights flow reports, the Kanban flow strip, flow gadgets |
+| `content_safe.py` | SAFe: the Program tab, solution trains, portfolios |
+| `content_chat.py` | The Slack and Microsoft Teams apps |
 | `content_reference.py` | Permissions, events, REST API, licence tiers |
 
 ## Keeping docs in step with the code

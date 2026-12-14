@@ -66,6 +66,8 @@ AUTOMATION = [
                 "In a Kee step the model reads only the run's space: the item (`get_item`) and its comments (`list_comments`), and for triage and finding duplicates a search of the space's items (`search_items`). It changes nothing itself; the step's own settings say what is written.",
                 "In a space linked to the [Wiki](wiki-integration.html#automation), the **Wiki** group of actions and triggers works with Wiki pages, as the automation's owner. The builder offers only the Wiki steps the link can do. An automation saved with an API token reaches the Wiki only when the token carries `wiki_link:use`.",
             ]),
+            H("Development"),
+            P("In a space with a repository of [development tools](development.html), the **Development** group adds triggers for branches, commits, pull requests, builds, deployments and tags, and actions that create branches and pull requests, comment, request reviewers, add labels and run pipelines. See [Automation's Development group](development.html#automation-s-development-group)."),
             H("Events"),
             UL([
                 "`planner.automation.create`, `.update` and `.delete`: an automation is created, changed (paused, resumed, given a new owner) or deleted. A policy can refuse each, for example to forbid web requests to some sites or Kee steps.",

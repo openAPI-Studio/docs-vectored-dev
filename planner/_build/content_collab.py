@@ -65,7 +65,7 @@ COLLAB = [
         blocks=[
             P("Agile Planner tells you about changes to work items in the app (the bell) and by email. You are told only about items you can see; if an item becomes restricted before an email goes out, it is left out. Who is told about which change is set per space by its [notification scheme](notification-schemes.html)."),
             H("Your preferences"),
-            P("Open your profile settings → **Planner notifications**, or the link at the bottom of any Agile Planner email. For each kind of change (item created, assigned, status changed, new comment, field changed, work logged, you are mentioned, other changes) choose **In the app**, **Email** or both. A **Chat** column appears only once a chat app is set up."),
+            P("Open your profile settings → **Planner notifications**, or the link at the bottom of any Agile Planner email. For each kind of change (item created, assigned, status changed, new comment, field changed, work logged, you are mentioned, other changes) choose **In the app**, **Email** or both. A **Chat** column appears only once a [chat app](chat-apps.html) is set up, with your linked **Chat accounts** below."),
             P("Choose whether to hear about changes you make yourself (off by default), and whether to get one email a day instead of one shortly after each change. Emails are gathered for a minute, so several changes arrive in one email."),
             SHOT("notifications-preferences.png", "Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest"),
             H("Notices from time tracking"),

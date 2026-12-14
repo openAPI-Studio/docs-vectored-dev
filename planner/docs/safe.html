@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFe and the Program tab — Agile Planner Docs</title>
+  <meta name="description" content="Agile Release Trains, program increments, PI objectives, the confidence vote, the program board, risks and Inspect and Adapt (Enterprise)">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <h1 class="vc-h1">SAFe and the Program tab</h1>
+      <p class="vc-lede">Agile Release Trains, program increments, PI objectives, the confidence vote, the program board, risks and Inspect and Adapt (Enterprise)</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Agile Planner supports the Scaled Agile Framework (SAFe) in four configurations: <strong class="text-text">SAFe Essential</strong>, <strong class="text-text">SAFe Large Solution</strong>, <strong class="text-text">SAFe Portfolio</strong> and <strong class="text-text">Full SAFe</strong>. This page covers what every SAFe space has: an Agile Release Train (ART) that plans the space's Features and Enablers in program increments (PIs), on the space's <strong class="text-text">Program</strong> tab. <a href="solution-trains.html" class="text-cta hover:underline">Solution trains</a> add the Large Solution layer, and <a href="portfolios.html" class="text-cta hover:underline">portfolios</a> the Portfolio layer.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">SAFe needs the <strong class="text-text">Enterprise</strong> licence. It is off in every space until the space turns it on: a space made from a SAFe template starts with that template's configuration, every other space starts with SAFe off. A space with SAFe off shows none of it: no Program or Portfolio tab, no SAFe work types or fields, and no SAFe roles in its menus.</p></div>
+      <h2 id="turn-safe-on-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Turn SAFe on in a space</h2>
+      <p class="text-muted mb-4">Open the space's <strong class="text-text">Settings</strong> tab and, under <strong class="text-text">Features</strong>, pick a configuration in <strong class="text-text">SAFe</strong>: <strong class="text-text">Off</strong>, <strong class="text-text">SAFe Essential</strong>, <strong class="text-text">SAFe Large Solution</strong>, <strong class="text-text">SAFe Portfolio</strong> or <strong class="text-text">Full SAFe</strong>. You need <strong class="text-text">space:settings</strong>. The list shows only with an Enterprise licence (or in a space that already runs SAFe, so it can be turned off).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-settings-safe.png" alt="Space settings → Features with the SAFe list set to SAFe Essential" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-settings-safe.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Features with the SAFe list set to SAFe Essential</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Features with the SAFe list set to SAFe Essential</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Once SAFe is on, the space gets the <strong class="text-text">Program</strong> tab, the Enabler work types and the SAFe fields (the WSJF parts, the ART stage and business value). Turning SAFe off hides all of it again; nothing is deleted, and switching back shows it as it was. Turning it down from Large Solution, Portfolio or Full hides the <a href="solution-trains.html" class="text-cta hover:underline">solution train</a> or the <a href="portfolios.html" class="text-cta hover:underline">portfolio</a> the same way.</p>
+      <h2 id="set-up-the-train" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Set up the train</h2>
+      <p class="text-muted mb-4">A space runs at most one train. Until it has one, the Program tab says so; an organization administrator (who holds <strong class="text-text">Manage SAFe</strong>, <span class="font-mono text-sm break-words">planner_safe:manage</span>) sets it up there.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the Program tab</span> &mdash; In the SAFe space, open <strong class="text-text">Program</strong>. You see <strong class="text-text">Set up the train</strong>.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Give the <strong class="text-text">Train name</strong> (the space's name and "train" to start with).</li><li class="pl-2"><span class="text-text font-medium">Pick the cadence</span> &mdash; Choose the <strong class="text-text">Days per iteration</strong> (7 to 28) and the <strong class="text-text">Iterations per PI</strong> (2 to 8).</li><li class="pl-2"><span class="text-text font-medium">Create</span> &mdash; Choose <strong class="text-text">Set up the train</strong>. You become its Release Train Engineer.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-train-setup.png" alt="The Program tab&#x27;s Set up the train form" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-train-setup.png</p>
+          <p class="text-xs text-muted max-w-md">The Program tab's Set up the train form</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Program tab's Set up the train form</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The first train of the installation also adds the SAFe team roles (Scrum Master and Product Owner) to <a href="teams.html#team-roles" class="text-cta hover:underline">Teams</a>; an administrator's later changes to them are kept.</p>
+      <h2 id="the-program-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The Program tab</h2>
+      <p class="text-muted mb-4">The tab shows the train's name, how many teams it has and the space's SAFe configuration, a <strong class="text-text">Program increment</strong> list to pick a PI (the current one first), the PI's banner, and the train's views. In a Large Solution or Full space, a <strong class="text-text">Solution train</strong> link opens the <a href="solution-trains.html" class="text-cta hover:underline">solution train</a>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-program-tab.png" alt="The Program tab: the train, the PI picker, the PI banner and the views, on the Program board" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-program-tab.png</p>
+          <p class="text-xs text-muted max-w-md">The Program tab: the train, the PI picker, the PI banner and the views, on the Program board</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Program tab: the train, the PI picker, the PI banner and the views, on the Program board</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>View</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Train backlog</strong></td><td>The program space's Features and Enablers, highest WSJF first, with business value, time criticality, risk reduction and job size (the first 500)</td></tr><tr><td><strong class="text-text">Team breakouts</strong></td><td>Each team's load per iteration on the board and its draft PI objectives</td></tr><tr><td><strong class="text-text">Program board</strong></td><td>A row per team and a column per iteration, the milestones, and the dependencies between Features</td></tr><tr><td><strong class="text-text">Train Kanban</strong></td><td>Features and Enablers by ART stage, from Funnel to Done, with each stage's WIP limit</td></tr><tr><td><strong class="text-text">Objectives</strong></td><td>The ART's and each team's PI objectives with business value and predictability</td></tr><tr><td><strong class="text-text">Risks</strong></td><td>The PI's risks by ROAM, and its impediments</td></tr><tr><td><strong class="text-text">Insights</strong></td><td>Inspect and Adapt: predictability, its history by PI, and the problem-solving workshop</td></tr><tr><td><strong class="text-text">ART sync</strong></td><td>The coach sync and PO sync notes, by day</td></tr><tr><td><strong class="text-text">System demo</strong></td><td>The Features done in an iteration, and the demo feedback</td></tr><tr><td><strong class="text-text">Settings</strong></td><td>The train's PIs, cadence, teams and roles</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Only what you can see is shown: Features, stories and risks in spaces or security levels you can't read are left out of every view.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-train-kanban.png" alt="The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-train-kanban.png</p>
+          <p class="text-xs text-muted max-w-md">The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit</figcaption>
+      </figure>
+      <h2 id="program-increments" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Program increments</h2>
+      <p class="text-muted mb-4">In <strong class="text-text">Settings → Program increments</strong>, people who run the train create a PI with a <strong class="text-text">Name</strong> and a <strong class="text-text">Start</strong>. A PI has the train's number of iterations of the train's length, and, when the cadence says so, an innovation and planning (IP) iteration last. PIs of a train never overlap.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Align sprints</strong> creates a sprint for each iteration on the board of every Scrum team on the train, and skips sprints that are already there, so aligning again only adds what is missing. It is safe to repeat: if a server stopped while it was making the sprints, aligning again picks up the sprint already made and never creates a second one with the same name and dates. The answer says how many sprints were created and how many boards were skipped. <strong class="text-text">Close</strong> ends a PI at Inspect and Adapt: its objectives and predictability are kept as they were.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-settings.png" alt="The train&#x27;s settings: program increments, cadence, teams and roles" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-settings.png</p>
+          <p class="text-xs text-muted max-w-md">The train's settings: program increments, cadence, teams and roles</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The train's settings: program increments, cadence, teams and roles</figcaption>
+      </figure>
+      <p class="text-muted mb-4">PIs show as bands on the <a href="planning-board.html" class="text-cta hover:underline">planning board</a> and on the <a href="calendar.html" class="text-cta hover:underline">calendars</a> of the train's teams.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Teams without a Scrum board have no iterations, so their work doesn't show on the program board.</p></div>
+      <h2 id="the-pi-banner-and-the-confidence-vote" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. The PI banner and the confidence vote</h2>
+      <p class="text-muted mb-4">The banner above the views shows the PI's name, its state (planned, executing or closed), its dates and how many iterations it has. Beside it is the confidence vote, a fist of five.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the vote</span> &mdash; Whoever runs the PI chooses <strong class="text-text">Open the vote</strong>.</li><li class="pl-2"><span class="text-text font-medium">Vote</span> &mdash; Everyone on the train who may vote picks 1 to 5. A vote of 1 or 2 asks <strong class="text-text">Why is your confidence low?</strong>: the reason is required, and it opens a risk on the PI. The risk doesn't name who voted.</li><li class="pl-2"><span class="text-text font-medium">Reveal</span> &mdash; <strong class="text-text">Reveal the votes</strong> shows the average and how many voted. Until then, votes stay hidden, and you see only your own.</li><li class="pl-2"><span class="text-text font-medium">Close</span> &mdash; <strong class="text-text">Close the vote</strong> ends it.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-pi-banner.png" alt="The PI banner with the confidence vote open and a vote of 2 asking for a reason" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-pi-banner.png</p>
+          <p class="text-xs text-muted max-w-md">The PI banner with the confidence vote open and a vote of 2 asking for a reason</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The PI banner with the confidence vote open and a vote of 2 asking for a reason</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The tally never names anyone, and AI agents never vote.</p>
+      <h2 id="the-program-board" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. The program board</h2>
+      <p class="text-muted mb-4">Each Feature or Enabler sits in its team's row, at the iteration of its last story in the PI's sprints. Milestones run along the top. A dependency is marked <strong class="text-text">Late</strong> when the work it waits on lands in a later iteration. Under the board are the PI objectives and the risks by ROAM.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-program-board.png" alt="The program board with two teams, a milestone and a late dependency" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-program-board.png</p>
+          <p class="text-xs text-muted max-w-md">The program board with two teams, a milestone and a late dependency</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The program board with two teams, a milestone and a late dependency</figcaption>
+      </figure>
+      <h2 id="pi-objectives-and-business-value" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. PI objectives and business value</h2>
+      <p class="text-muted mb-4">Each team and the ART have objectives, <strong class="text-text">Committed</strong> or <strong class="text-text">Uncommitted</strong>. <strong class="text-text">Planned business value</strong> and <strong class="text-text">Actual business value</strong> (1 to 10) are set by Business Owners only, never by the Release Train Engineer. Predictability is the actual over the planned business value of committed objectives, per team and for the train.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-objectives.png" alt="PI objectives with planned and actual business value and the train&#x27;s predictability" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-objectives.png</p>
+          <p class="text-xs text-muted max-w-md">PI objectives with planned and actual business value and the train's predictability</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">PI objectives with planned and actual business value and the train's predictability</figcaption>
+      </figure>
+      <h2 id="risks-art-sync-and-the-system-demo" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Risks, ART sync and the system demo</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Risks</strong> lists the PI's risks with their ROAM state (Resolved, Owned, Accepted, Mitigated, or Not ROAMed) and its impediments. Add one by its summary, or by an item's key.</li><li><strong class="text-text">ART sync</strong> keeps the coach sync and PO sync notes for each day.</li><li><strong class="text-text">System demo</strong> lists the Features finished in an iteration with their stories, and the demo feedback.</li></ul>
+      <h2 id="inspect-and-adapt" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Inspect and Adapt</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Insights</strong> shows the PI's predictability and its history by PI, and the problem-solving workshop: name the problem, list its causes (people, process, tools, program, environment or other), and vote for the three that matter most (three votes each). <strong class="text-text">Add to the next PI</strong> turns an improvement into an item on the next PI's backlog.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/safe-insights.png" alt="Inspect and Adapt with the predictability history and a problem-solving workshop" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">safe-insights.png</p>
+          <p class="text-xs text-muted max-w-md">Inspect and Adapt with the predictability history and a problem-solving workshop</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Inspect and Adapt with the predictability history and a problem-solving workshop</figcaption>
+      </figure>
+      <h2 id="roles" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Roles</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>What it may do</th></tr></thead><tbody><tr><td>Release Train Engineer</td><td>Runs the train: its settings, teams, roles, PIs, objectives, vote and sync notes; everything except setting business value</td></tr><tr><td>Product Management</td><td>Keeps the ART objectives and the sync notes, and votes</td></tr><tr><td>System Architect</td><td>Keeps the sync notes, and votes</td></tr><tr><td>Business Owner</td><td>Sets the planned and actual business value of PI objectives</td></tr><tr><td>Train member</td><td>Sees the train and votes in the confidence vote</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The train's roles are given in <strong class="text-text">Settings → Roles</strong>. Signed-in members of the train's organization can read it. Public readers and people of other organizations see nothing. An API token reads trains only when it carries a train permission. Teams join the train in <strong class="text-text">Settings → Teams</strong>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
