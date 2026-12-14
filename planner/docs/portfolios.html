@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolios (SAFe Portfolio and Full SAFe) — Agile Planner Docs</title>
+  <meta name="description" content="Value streams with lean budgets and guardrails, the portfolio Kanban of epics, strategic themes and OKRs, participatory budgeting, self-assessments and the enterprise view (Enterprise)">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <h1 class="vc-h1">Portfolios (SAFe Portfolio and Full SAFe)</h1>
+      <p class="vc-lede">Value streams with lean budgets and guardrails, the portfolio Kanban of epics, strategic themes and OKRs, participatory budgeting, self-assessments and the enterprise view (Enterprise)</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A portfolio manages the epics, value streams and budgets of a space that runs <strong class="text-text">SAFe Portfolio</strong> or <strong class="text-text">Full SAFe</strong>. It is on the space's <strong class="text-text">Portfolio</strong> tab. Each such space has one portfolio.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Portfolios need the <strong class="text-text">Enterprise</strong> licence and a space whose SAFe setting is Portfolio or Full. Any other space shows no Portfolio tab and no portfolio data; set a space below Portfolio and its portfolio is hidden until you set it back.</p></div>
+      <h2 id="set-up-a-portfolio" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Set up a portfolio</h2>
+      <p class="text-muted mb-4">A space made from the SAFe Portfolio or Full SAFe template gets its portfolio when it is created. Any other Portfolio or Full space shows <strong class="text-text">This space has no portfolio yet.</strong>, with <strong class="text-text">Set up the portfolio</strong> for people who hold <strong class="text-text">space:settings</strong> (or <strong class="text-text">Manage portfolios</strong>, <span class="font-mono text-sm break-words">planner_portfolios:manage</span>).</p>
+      <h2 id="the-portfolio-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The Portfolio tab</h2>
+      <p class="text-muted mb-4">The header shows the portfolio, its configuration and how many value streams and trains it has, with a link to the <a href="#the-enterprise-view" class="text-cta hover:underline">enterprise view</a>.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>View</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Portfolio Kanban</strong></td><td>The value streams' budgets against their guardrails, and the epics in six stages with WIP limits</td></tr><tr><td><strong class="text-text">Budgets and guardrails</strong></td><td>Each value stream's budget, spend, hours, AI cost and investment mix</td></tr><tr><td><strong class="text-text">Roadmap</strong></td><td>The PIs of the portfolio's trains, and its epics in Ready, Implementing and Done with their dates</td></tr><tr><td><strong class="text-text">Themes and OKRs</strong></td><td>The enterprise's and the portfolio's strategic themes, the goals they name, and the epics aligned to each</td></tr><tr><td><strong class="text-text">Canvas</strong></td><td>The portfolio's vision and its Portfolio Canvas</td></tr><tr><td><strong class="text-text">Portfolio sync</strong></td><td>Decisions and approvals waiting, epics moved in the last two weeks, value streams outside their guardrails</td></tr><tr><td><strong class="text-text">Participatory budgeting</strong></td><td>Budgeting sessions and their allocations</td></tr><tr><td><strong class="text-text">Self-assessments</strong></td><td>SAFe self-assessments with their radar and trend (Full SAFe only)</td></tr></tbody></table></div>
+      <h2 id="the-portfolio-kanban" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The portfolio Kanban</h2>
+      <p class="text-muted mb-4">Epics move through <strong class="text-text">Funnel</strong>, <strong class="text-text">Reviewing</strong>, <strong class="text-text">Analyzing</strong>, <strong class="text-text">Ready</strong>, <strong class="text-text">Implementing</strong> and <strong class="text-text">Done</strong>. Above the columns, each value stream shows its budget for today and whether it is <strong class="text-text">Within guardrails</strong>, <strong class="text-text">Over budget</strong>, or above or below a category's guardrail. <strong class="text-text">Add to the portfolio</strong> takes the key of an epic of the space (above Feature level).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolio-kanban.png" alt="The portfolio Kanban with value stream budgets above six columns, and an epic&#x27;s panel open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolio-kanban.png</p>
+          <p class="text-xs text-muted max-w-md">The portfolio Kanban with value stream budgets above six columns, and an epic's panel open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The portfolio Kanban with value stream budgets above six columns, and an epic's panel open</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Select an epic to open its panel: its hypothesis, leading indicators, MVP and its state (building, persevere or pivot), estimated cost, WSJF with its parts, themes, the go / no-go decision, the cost approval, the lean business case, and a forecast of when its open items will be done. The panel's arrows move the epic to the previous or next stage.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolio-epic-panel.png" alt="An epic&#x27;s panel with its hypothesis, WSJF, decision, cost approval and forecast" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolio-epic-panel.png</p>
+          <p class="text-xs text-muted max-w-md">An epic's panel with its hypothesis, WSJF, decision, cost approval and forecast</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An epic's panel with its hypothesis, WSJF, decision, cost approval and forecast</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Moves are checked:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>An epic leaves <strong class="text-text">Analyzing</strong> only with a <strong class="text-text">Go</strong> decision.</li><li>An epic whose estimated cost is over the portfolio's threshold goes into <strong class="text-text">Implementing</strong> only with an approved cost of at least that amount.</li><li>A column's WIP limit counts every epic in it, including ones you can't see; the refusal names none of them.</li></ul>
+      <p class="text-muted mb-4">People who may approve see <strong class="text-text">Go</strong> and <strong class="text-text">No-go</strong> on epics in Reviewing, Analyzing and Ready, and <strong class="text-text">Approve cost</strong> on an epic over the threshold.</p>
+      <h2 id="budgets-and-guardrails" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Budgets and guardrails</h2>
+      <p class="text-muted mb-4">People who manage the portfolio add value streams; people who manage its budgets add dated budgets to a value stream (budgets of one stream can't overlap). Spend counts the work you can see: hours logged on the stream's epics and everything under them, at each team's hourly rate (or the portfolio's default), or the trains' capacity. AI cost from token logs is shown apart and never added to spend. The investment mix splits spend into <strong class="text-text">Business</strong>, <strong class="text-text">Enablers</strong> and <strong class="text-text">Maintenance</strong> against the guardrails.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolio-budgets.png" alt="Budgets and guardrails: two value streams with spend, hours, AI cost and investment mix" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolio-budgets.png</p>
+          <p class="text-xs text-muted max-w-md">Budgets and guardrails: two value streams with spend, hours, AI cost and investment mix</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Budgets and guardrails: two value streams with spend, hours, AI cost and investment mix</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Money amounts (budgets, spend, AI cost and rates) show only to people with a portfolio role, <strong class="text-text">space:settings</strong> or <strong class="text-text">Manage portfolios</strong>. Other readers see the rest without the amounts. AI agents never see amounts.</p></div>
+      <h2 id="themes-and-okrs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Themes and OKRs</h2>
+      <p class="text-muted mb-4">Strategic themes are the enterprise's (shared by every portfolio) or the portfolio's own, and can sit under one another. A theme names a <a href="goals.html" class="text-cta hover:underline">goal</a>, whose key results show as its OKRs. Each theme lists its aligned epics with how much of their work is done at each level of the hierarchy; <strong class="text-text">Epics with no theme</strong> are listed apart.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolio-themes.png" alt="Themes and OKRs: a strategic theme with its goal&#x27;s key results and aligned epics" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolio-themes.png</p>
+          <p class="text-xs text-muted max-w-md">Themes and OKRs: a strategic theme with its goal's key results and aligned epics</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Themes and OKRs: a strategic theme with its goal's key results and aligned epics</figcaption>
+      </figure>
+      <h2 id="participatory-budgeting" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Participatory budgeting</h2>
+      <p class="text-muted mb-4">A session has a budget, participants and a ballot of epics. Taking part needs the global permission <span class="font-mono text-sm break-words">planner_portfolios:participate</span>, which members hold by default. Each participant splits the budget over the epics (<strong class="text-text">Save allocation</strong>), never more than the session's budget. The totals show once the session is closed, or to people who manage budgets, who close it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolio-participatory-budgeting.png" alt="A participatory budgeting session with a participant&#x27;s allocation and what is left" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolio-participatory-budgeting.png</p>
+          <p class="text-xs text-muted max-w-md">A participatory budgeting session with a participant's allocation and what is left</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A participatory budgeting session with a participant's allocation and what is left</figcaption>
+      </figure>
+      <h2 id="self-assessments" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Self-assessments</h2>
+      <p class="text-muted mb-4">With Full SAFe, open a self-assessment of a team, train or the portfolio for one of the seven core competencies and a period. Each person scores the competency's dimensions (<strong class="text-text">Save my scores</strong>); the assessment shows a radar of the answers and the trend over periods.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolio-self-assessment.png" alt="A self-assessment with its radar of dimensions and the trend" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolio-self-assessment.png</p>
+          <p class="text-xs text-muted max-w-md">A self-assessment with its radar of dimensions and the trend</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A self-assessment with its radar of dimensions and the trend</figcaption>
+      </figure>
+      <h2 id="the-enterprise-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. The enterprise view</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Enterprise view</strong> (at <span class="font-mono text-sm break-words">/portfolios</span>) lists every portfolio you can read, with its value streams, today's budgets and epics by stage, and the enterprise's strategic themes. It counts the first 5,000 epics over every portfolio.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/portfolios-enterprise.png" alt="The enterprise view with two portfolios and the enterprise strategic themes" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">portfolios-enterprise.png</p>
+          <p class="text-xs text-muted max-w-md">The enterprise view with two portfolios and the enterprise strategic themes</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The enterprise view with two portfolios and the enterprise strategic themes</figcaption>
+      </figure>
+      <h2 id="roles" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Roles</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>What it may do</th></tr></thead><tbody><tr><td>Lean Portfolio Management</td><td>Everything: settings, value streams, budgets, approvals and epics</td></tr><tr><td>Epic owner</td><td>Add, move and edit epics</td></tr><tr><td>Enterprise architect</td><td>Manage the portfolio and its epics</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">People who hold <strong class="text-text">space:settings</strong> in the space, and <strong class="text-text">Manage portfolios</strong>, can do everything too. Readers are signed-in members of the space; public and anonymous readers see nothing, and epics are counted only from spaces you are a member of. AI agents may at most add and move epics.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

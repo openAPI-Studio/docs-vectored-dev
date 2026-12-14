@@ -31,10 +31,19 @@ from content_goals import GOALS
 from content_devtools import DEVTOOLS
 from content_agents import AGENTS
 from content_plugins import PLUGINS
+from content_safe import SAFE
+from content_flow import FLOW
+from content_chat import CHAT
 
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-14", "SAFe", "SAFe Essential (Enterprise): a SAFe setting per space, off unless the space was made from a SAFe template, and a **Program** tab with the Agile Release Train, program increments with aligned sprints, PI objectives with business value and predictability, a confidence vote, the program board, ROAM risks, ART sync, the system demo and Inspect and Adapt. See [SAFe and the Program tab](safe.html)."),
+    ("2026-12-14", "SAFe", "Solution trains for SAFe Large Solution (Enterprise): capabilities, the solution board, solution intent with compliance evidence that an item needs before it can be done, traceability, and pre- and post-PI planning with the solution demo. See [Solution trains](solution-trains.html)."),
+    ("2026-12-14", "SAFe", "Portfolios for SAFe Portfolio and Full SAFe (Enterprise): a **Portfolio** tab with the portfolio Kanban of epics (go / no-go and cost approval), value stream budgets and guardrails, themes and OKRs, the roadmap, portfolio sync, participatory budgeting, self-assessments (Full SAFe) and the enterprise view. See [Portfolios](portfolios.html)."),
+    ("2026-12-14", "Flow metrics", "Throughput, cycle time scatter, aging work in progress and sprint health on the Insights tab, a flow strip on Kanban boards and flow gadgets; with Pro, Monte Carlo forecasts, flow efficiency and DORA metrics; with Enterprise, SAFe flow metrics. See [Flow metrics and forecasts](flow-metrics.html)."),
+    ("2026-12-14", "Development tools", "Workflow rules that move items when branches, pull requests, builds and deployments happen, smart commits, status checks on pull requests and a development account, all off until a space turns them on; **Create branch** and **Create pull request** on an item's Development tab; and a Development group in automation (Pro). See [Development tools](development.html#development-workflow)."),
+    ("2026-12-14", "Chat apps", "Slack and Microsoft Teams apps (Pro): people link their chat account, get notifications with actions, use `/planner` commands, preview item links, create items from messages and subscribe channels to changes. The link page names the chat account before you confirm. See [Chat apps](chat-apps.html)."),
     ("2026-12-13", "SLAs and approvals", "Agile Planner tracks how long items spend in each status; SLAs with working hours and breach alerts (Pro); and approval rules that make a transition wait for approvers, with requests listed on My work. See [SLAs and approvals](service-levels.html)."),
     ("2026-12-13", "Forms", "Spaces take requests through forms, listed on a Forms tab, with **My requests** for senders; with Pro also through public forms with a CAPTCHA, a request portal and email to a space, with replies to the sender by email. See [Forms and requests](forms.html)."),
     ("2026-12-13", "Goals", "Goals with key results and contributing work, and status updates with health for goals, Epics, plans, releases and teams, with stale warnings, two dashboard gadgets and, on Pro, scheduled requests for updates. See [Goals and status updates](goals.html)."),
@@ -112,7 +121,9 @@ INTRO = [
         ["**Automation and AI**", "[Automations](docs/automation.html) that act on a space's work, [Kee](docs/kee.html) to ask about it, people's own [AI apps](docs/ai-apps.html), and [AI agents](docs/agents.html) that take work from a queue."],
         ["**Service and requests**", "[Time in status, SLAs and approvals](docs/service-levels.html), and [forms](docs/forms.html), a request portal and email into a space."],
         ["**Goals**", "[Goals](docs/goals.html) with key results and contributing work, and status updates with health."],
-        ["**Code and plugins**", "[Development tools](docs/development.html) that show branches, pull requests, builds and deployments on items, and [plugins](docs/plugins.html) a space turns on."],
+        ["**Flow and forecasts**", "[Flow metrics](docs/flow-metrics.html) from throughput to aging work, a flow strip on Kanban boards, and forecasts of when work will be done."],
+        ["**Scaled Agile**", "[SAFe](docs/safe.html) with Agile Release Trains and program increments, [solution trains](docs/solution-trains.html) and [portfolios](docs/portfolios.html), each turned on per space."],
+        ["**Code, chat and plugins**", "[Development tools](docs/development.html) that show branches, pull requests, builds and deployments on items and can move them, [Slack and Teams apps](docs/chat-apps.html), and [plugins](docs/plugins.html) a space turns on."],
         ["**With the Wiki**", "[Wiki pages](docs/wiki-integration.html) on work items, a space's documents in its Docs tab, and items made from a page's tasks."],
         ["**Bring your work**", "[Imports](docs/import.html) from CSV, Jira Cloud and Jira Data Center, with a dry run first."],
         ["**Kept healthy**", "[Configuration health](docs/configuration-health.html) against Agile Planner's limits, and weekly integrity checks with a repair button."],
@@ -133,7 +144,7 @@ GETTING_STARTED = [
         keywords=["getting started", "first steps", "setup", "permissions", "first space"],
         blocks=[
             P("Agile Planner is installed and licensed like the other products on the platform, and shares their users, groups, single sign-on and settings. Interface text is in English and German; each person picks a language in their profile."),
-            NOTE("This is an early release: spaces, work items, boards, sprints, releases, reports, dashboards, search, teams, timesheets, planning boards, ceremonies, calendars, automations, Kee, the Wiki integration, SLAs and approvals, forms, goals, development tools, AI agents and plugins are here. Some settings are made through the [REST API](rest-api.html) until their screens arrive; their pages say which."),
+            NOTE("This is an early release: spaces, work items, boards, sprints, releases, reports, dashboards, search, teams, timesheets, planning boards, ceremonies, calendars, automations, Kee, the Wiki integration, SLAs and approvals, forms, goals, development tools, AI agents, plugins, flow metrics and forecasts, SAFe (Essential, Large Solution, Portfolio and Full), and the Slack and Teams apps are here. Some settings are made through the [REST API](rest-api.html) until their screens arrive; their pages say which."),
             H("First steps"),
             STEPS([
                 "Give people the Planner permissions|In **Settings → Users → Roles**, give the roles that need them **Create Planner spaces**, **Manage Planner configuration** and **Manage Planner roles**. Super admins hold all three. See [Permissions](permissions.html#global-permissions).",
@@ -167,6 +178,8 @@ GETTING_STARTED = [
                 ["**Goals**", "Goals, key results and status updates. See [Goals and status updates](goals.html)"],
                 ["**Settings → Planner → Development**, **Email intake**, **AI agents**", "Git and CI/CD providers; mail into spaces; AI agents, their policies and wake hosts. See [Development tools](development.html), [Forms and requests](forms.html#set-up-email-intake-administrators-pro), [AI agents](agents.html)"],
                 ["A space's **Settings** tab: **SLAs**, **Approvals**, **Forms and requests**, **Repositories**, **Plugins**", "A space's [SLAs and approvals](service-levels.html), [forms](forms.html), [repositories](development.html#a-space-s-repositories) and [plugins](plugins.html)"],
+                ["A space's **Program** and **Portfolio** tabs; **Portfolios** (`/portfolios`)", "[SAFe](safe.html), [solution trains](solution-trains.html), [portfolios](portfolios.html) and the enterprise view"],
+                ["**Settings → Planner → Chat apps**", "The [Slack and Teams apps](chat-apps.html) and channel subscriptions"],
                 ["**Settings → Search engine**", "The OpenSearch cluster Agile Planner searches with"],
                 ["**Settings → System status**", "The server status page (needs permission to read settings)"],
             ]),
@@ -187,5 +200,5 @@ CHANGELOG_PAGE = [
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
-         + AGENTS + PLUGINS + COLLAB + TIME + CLEANUP + REFERENCE
+         + AGENTS + PLUGINS + FLOW + SAFE + CHAT + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

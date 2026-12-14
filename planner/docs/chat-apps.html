@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat apps: Slack and Microsoft Teams — Agile Planner Docs</title>
+  <meta name="description" content="Install the Slack and Teams apps; link your chat account; notifications with actions, slash commands, link previews, items from messages and channel subscriptions (Pro)">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      <h1 class="vc-h1">Chat apps: Slack and Microsoft Teams</h1>
+      <p class="vc-lede">Install the Slack and Teams apps; link your chat account; notifications with actions, slash commands, link previews, items from messages and channel subscriptions (Pro)</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Agile Planner has an app for Slack and one for Microsoft Teams. Once an administrator installs one, people link their chat account and then get their notifications in chat with buttons to act on them, look items up, create items from messages, preview item links and post a space's changes to a channel.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Chat apps need a <strong class="text-text">Pro</strong> licence. Until an app is installed, nothing about chat shows to anyone: no Chat column in notification preferences, no Chat accounts.</p></div>
+      <p class="text-muted mb-4">Every action in chat is made as the person whose chat account is linked, with their access at that moment. If they lose access to an item, chat shows them nothing more of it.</p>
+      <h2 id="install-an-app-administrators" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Install an app (administrators)</h2>
+      <p class="text-muted mb-4">Apps are managed in <strong class="text-text">Settings → Planner → Chat apps</strong> by people who hold <strong class="text-text">Manage chat apps</strong> (<span class="font-mono text-sm break-words">planner_chat:manage</span>). Super admins hold it; no other role has it until you give it in <strong class="text-text">Settings → Users → Roles</strong>.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Set the public address</span> &mdash; Slack and Teams need to reach Agile Planner, so the installation needs its public address in <strong class="text-text">Settings → General</strong> first.</li><li class="pl-2"><span class="text-text font-medium">Prepare the app</span> &mdash; For Slack, create a Slack app with a bot token (scopes <span class="font-mono text-sm break-words">chat:write</span>, <span class="font-mono text-sm break-words">commands</span>, <span class="font-mono text-sm break-words">links:read</span>, <span class="font-mono text-sm break-words">links:write</span>, <span class="font-mono text-sm break-words">users:read</span>) and note its signing secret. For Teams, register an Azure Bot and note its app ID and password.</li><li class="pl-2"><span class="text-text font-medium">Install it</span> &mdash; Choose <strong class="text-text">Install an app</strong>, pick the <strong class="text-text">Provider</strong>, give it a <strong class="text-text">Name</strong>, and enter the <strong class="text-text">Bot token</strong> and <strong class="text-text">Signing secret</strong> (Slack) or the <strong class="text-text">App ID</strong>, <strong class="text-text">App password</strong> and, for a single-tenant bot, the <strong class="text-text">Tenant ID</strong> (Teams). Choose <strong class="text-text">Install</strong>: the credential is checked with the provider first.</li><li class="pl-2"><span class="text-text font-medium">Copy the address</span> &mdash; Copy the app's <strong class="text-text">Request URL</strong> into your Slack app's slash commands, interactivity and event subscriptions, or the <strong class="text-text">Messaging endpoint</strong> into the Azure Bot's settings.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/chat-settings.png" alt="Settings → Planner → Chat apps with a Slack app, its request URL and health, and the channel subscriptions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">chat-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Planner → Chat apps with a Slack app, its request URL and health, and the channel subscriptions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Planner → Chat apps with a Slack app, its request URL and health, and the channel subscriptions</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/chat-install.png" alt="The Install a chat app dialog for Slack" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">chat-install.png</p>
+          <p class="text-xs text-muted max-w-md">The Install a chat app dialog for Slack</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Install a chat app dialog for Slack</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The credential is stored encrypted and never shown again; <strong class="text-text">Replace credential</strong> changes it (it must belong to the same workspace or bot). Each app shows its refused requests, messages that failed and the provider's last error. <strong class="text-text">Pause</strong> stops it until <strong class="text-text">Resume</strong>. <strong class="text-text">Remove</strong> removes the app with its linked chat accounts and channel subscriptions, and drops the messages waiting to be sent.</p>
+      <p class="text-muted mb-4">A Slack workspace or a Teams bot can be installed once per installation. Requests that don't carry the provider's valid signature are refused.</p>
+      <h2 id="link-your-chat-account" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Link your chat account</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Ask for a link</span> &mdash; In Slack or Teams, type <span class="font-mono text-sm break-words">link</span> to the Agile Planner app (any command from an account that isn't linked does the same). The app answers you privately with a link.</li><li class="pl-2"><span class="text-text font-medium">Open it</span> &mdash; Open the link in a browser where you are signed in to Agile Planner. It works once, for 10 minutes.</li><li class="pl-2"><span class="text-text font-medium">Check whose account it is</span> &mdash; The page names the chat account it links: the provider, the account's name and its Slack workspace or Teams app. Only link an account that is yours: whoever uses it in chat will act as you.</li><li class="pl-2"><span class="text-text font-medium">Confirm</span> &mdash; Choose <strong class="text-text">Link account</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/chat-link.png" alt="The Link your chat account page naming the Slack account and workspace before Link account" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">chat-link.png</p>
+          <p class="text-xs text-muted max-w-md">The Link your chat account page naming the Slack account and workspace before Link account</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Link your chat account page naming the Slack account and workspace before Link account</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Your linked accounts are listed under <strong class="text-text">Chat accounts</strong> on your notification preferences, where <strong class="text-text">Unlink</strong> removes one (or type <span class="font-mono text-sm break-words">unlink</span> in chat). API tokens, AI agents and plugins can't link chat accounts.</p>
+      <h2 id="notifications-in-chat" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Notifications in chat</h2>
+      <p class="text-muted mb-4">Once an app is installed, your notification preferences get a <strong class="text-text">Chat</strong> column: tick it for the kinds of change you want in chat. Approval requests go to chat when <strong class="text-text">Other changes</strong> is ticked there. A notice about an item comes as a card with buttons: <strong class="text-text">Assign to me</strong>, its workflow steps and <strong class="text-text">Comment</strong>; an approval request has <strong class="text-text">Approve</strong> and <strong class="text-text">Decline</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/notifications-prefs-chat.png" alt="Notification preferences with the Chat column and the Chat accounts list" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">notifications-prefs-chat.png</p>
+          <p class="text-xs text-muted max-w-md">Notification preferences with the Chat column and the Chat accounts list</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Notification preferences with the Chat column and the Chat accounts list</figcaption>
+      </figure>
+      <h2 id="commands" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Commands</h2>
+      <p class="text-muted mb-4">In Slack, use the <span class="font-mono text-sm break-words">/planner</span> command; in Teams, write to <span class="font-mono text-sm break-words">@Agile Planner</span>. Answers come only to you.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">/planner PAY-12</span></td><td>Shows the item with its actions</td></tr><tr><td><span class="font-mono text-sm break-words">/planner search &lt;words&gt;</span></td><td>Finds items, as you can read them</td></tr><tr><td><span class="font-mono text-sm break-words">/planner create &lt;SPACE&gt; &lt;summary&gt;</span></td><td>Creates an item in the space</td></tr><tr><td><span class="font-mono text-sm break-words">/planner subscribe space &lt;KEY&gt;</span> (or <span class="font-mono text-sm break-words">filter</span>, <span class="font-mono text-sm break-words">board</span>, <span class="font-mono text-sm break-words">release</span> with its ID), optionally followed by <span class="font-mono text-sm break-words">created,transitioned,assigned,commented</span></td><td>Posts those changes to this channel</td></tr><tr><td><span class="font-mono text-sm break-words">/planner subscriptions</span>; <span class="font-mono text-sm break-words">/planner unsubscribe &lt;id&gt;</span></td><td>Lists this channel's subscriptions; stops one</td></tr><tr><td><span class="font-mono text-sm break-words">/planner link</span>, <span class="font-mono text-sm break-words">/planner unlink</span></td><td>Links or unlinks your chat account</td></tr><tr><td><span class="font-mono text-sm break-words">/planner help</span></td><td>Lists the commands</td></tr></tbody></table></div>
+      <h2 id="create-an-item-from-a-message" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Create an item from a message</h2>
+      <p class="text-muted mb-4">In Slack, use the message's Agile Planner shortcut; in Teams, the app's message action. A form opens with the space key (the last one you used), a summary from the message's first line and the message as the description. The new item links back to the message.</p>
+      <h2 id="link-previews" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Link previews</h2>
+      <p class="text-muted mb-4">When a linked person shares an item's address (<span class="font-mono text-sm break-words">/items/PAY-12</span>) in a channel, the channel sees a summary card only if the item has no security level and the space is public, or the channel is subscribed to the space, or (in Teams) it is the person's own chat. Otherwise the channel sees the key and a <strong class="text-text">Preview privately</strong> button, which shows the card only to whoever presses it and can read the item. A person who isn't linked, or can't read the item, gets no preview.</p>
+      <h2 id="channel-subscriptions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Channel subscriptions</h2>
+      <p class="text-muted mb-4">A subscription posts changes to items of a space, a saved filter, a board or a release to a channel, as the person who subscribed can read them, and never items with a security level. It stops on its own when that person can no longer read what it follows or can no longer act; the reason shows in <strong class="text-text">Settings → Planner → Chat apps → Channel subscriptions</strong>, where administrators can also remove any subscription.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A super admin acts from chat with their ordinary role and space roles, not as a super admin.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

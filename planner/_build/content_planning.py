@@ -100,7 +100,7 @@ PLANNING = [
                 ["Control chart", "How long each finished item took: cycle time (from first in progress) or lead time (from creation), with the median and the 85th percentile", "Scrum and Kanban", "Pro"],
                 ["Workload", "Open work on the board per assignee, most first", "Scrum and Kanban", "Pro"],
             ]),
-            P("Reports your licence doesn't include aren't listed, and Kanban boards don't list the sprint reports."),
+            P("Reports your licence doesn't include aren't listed, and Kanban boards don't list the sprint reports. The **Flow** group also lists throughput, the cycle time scatter, aging work in progress, forecasts and flow efficiency, **Sprints** lists sprint health, and **Delivery** lists DORA and SAFe flow metrics: see [Flow metrics and forecasts](flow-metrics.html)."),
             H("Units"),
             P("The sprint reports and workload measure in the board's estimate by default: items, story points or hours (the remaining estimate, else the original estimate). Pick another unit under **Measure in**; only the units the board estimates in are offered. **Hours** are offered only while every space of the board where you view reports tracks time, and **Tokens** only while every such space has [AI token tracking](spaces.html#features) on (which needs the installation to [track AI agent tokens](time-tracking.html#track-ai-agent-tokens)). Sprint loads and totals leave out the estimates of switched-off features too."),
             H("Burndown and burnup"),

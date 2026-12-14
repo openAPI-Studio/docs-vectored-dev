@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-159 screenshots. Save each one into `planner/assets/` using the
+198 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -374,6 +374,16 @@ realistic but fictional names and figures rather than real people's data.
       Space settings → Repositories with two repositories
 - [ ] `item-development.png`
       A work item's Development tab with a pull request, a branch and a failed build
+- [ ] `item-development-create-branch.png`
+      The Create a branch dialog with the proposed name, the repository and the git command
+- [ ] `item-development-create-pr.png`
+      The Open a pull request dialog with the branch, title and description
+- [ ] `space-settings-development-workflow.png`
+      Space settings → Development workflow with three rules on, smart commits, the branch template and status checks
+- [ ] `item-development-rules-log.png`
+      An item's Development tab with the Workflow rules log: a rule done and one skipped with its reason
+- [ ] `automation-development-group.png`
+      The automation builder with the Development group's triggers open
 
 ## AI agents
 
@@ -392,6 +402,89 @@ realistic but fictional names and figures rather than real people's data.
       Space settings → Plugins with a plugin's points and their switches, and a configuration pack
 - [ ] `planner-space-plugins-pack.png`
       The review of a configuration pack before it is applied
+
+## Flow metrics & forecasts
+
+- [ ] `flow-throughput.png`
+      The Insights tab with the Flow group open on Throughput, per week
+- [ ] `flow-cycle-time.png`
+      The cycle time scatter with the 85th and 95th percentile lines and the SLEs per class of service
+- [ ] `flow-aging.png`
+      Aging work in progress: the oldest items first, one past its SLE
+- [ ] `flow-forecast.png`
+      A forecast of when the board's open items will be done, with 50%, 85% and 95% dates
+- [ ] `flow-strip-kanban.png`
+      A Kanban board with the flow strip above its columns
+- [ ] `flow-gadgets.png`
+      A dashboard with the Throughput, Forecast and DORA metrics gadgets
+
+## SAFe & the Program tab
+
+- [ ] `space-settings-safe.png`
+      Space settings → Features with the SAFe list set to SAFe Essential
+- [ ] `safe-train-setup.png`
+      The Program tab's Set up the train form
+- [ ] `safe-program-tab.png`
+      The Program tab: the train, the PI picker, the PI banner and the views, on the Program board
+- [ ] `safe-train-kanban.png`
+      The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit
+- [ ] `safe-settings.png`
+      The train's settings: program increments, cadence, teams and roles
+- [ ] `safe-pi-banner.png`
+      The PI banner with the confidence vote open and a vote of 2 asking for a reason
+- [ ] `safe-program-board.png`
+      The program board with two teams, a milestone and a late dependency
+- [ ] `safe-objectives.png`
+      PI objectives with planned and actual business value and the train's predictability
+- [ ] `safe-insights.png`
+      Inspect and Adapt with the predictability history and a problem-solving workshop
+
+## Solution trains
+
+- [ ] `solution-setup.png`
+      The solution train set-up form
+- [ ] `solution-backlog.png`
+      The solution backlog: capabilities with how many of their features are done
+- [ ] `solution-board.png`
+      The solution board with two trains, a supplier and a dependency planned too late
+- [ ] `solution-intent.png`
+      Solution intent: a fixed compliance requirement with two linked items and its evidence count
+- [ ] `item-compliance-evidence.png`
+      An item's Solution requirements block: one requirement with evidence given, one needing evidence
+- [ ] `solution-traceability.png`
+      Traceability from a requirement to features and stories, with stories passed
+- [ ] `solution-planning.png`
+      PI planning with the solution objectives, the trains' plans and the pre-PI planning agenda
+- [ ] `solution-settings.png`
+      Solution train settings: people and roles, trains and suppliers
+
+## Portfolios
+
+- [ ] `portfolio-kanban.png`
+      The portfolio Kanban with value stream budgets above six columns, and an epic's panel open
+- [ ] `portfolio-epic-panel.png`
+      An epic's panel with its hypothesis, WSJF, decision, cost approval and forecast
+- [ ] `portfolio-budgets.png`
+      Budgets and guardrails: two value streams with spend, hours, AI cost and investment mix
+- [ ] `portfolio-themes.png`
+      Themes and OKRs: a strategic theme with its goal's key results and aligned epics
+- [ ] `portfolio-participatory-budgeting.png`
+      A participatory budgeting session with a participant's allocation and what is left
+- [ ] `portfolio-self-assessment.png`
+      A self-assessment with its radar of dimensions and the trend
+- [ ] `portfolios-enterprise.png`
+      The enterprise view with two portfolios and the enterprise strategic themes
+
+## Chat apps
+
+- [ ] `chat-settings.png`
+      Settings → Planner → Chat apps with a Slack app, its request URL and health, and the channel subscriptions
+- [ ] `chat-install.png`
+      The Install a chat app dialog for Slack
+- [ ] `chat-link.png`
+      The Link your chat account page naming the Slack account and workspace before Link account
+- [ ] `notifications-prefs-chat.png`
+      Notification preferences with the Chat column and the Chat accounts list
 
 ## Comments, files & watching
 
