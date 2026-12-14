@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-365 screenshots. Save each one into `wiki/assets/` using the
+372 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -501,6 +501,19 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `slides-settings.png`
       Settings → Security → Slides: page editors add decks, 20 MB, the five default library hosts
 
+## Work items from Agile Planner
+
+- [ ] `planner-work-item-chip.png`
+      A work item chip in a paragraph, with its status
+- [ ] `planner-create-item.png`
+      The Add a work item dialog with A new item selected
+- [ ] `planner-list-block.png`
+      A work item list as a table on a page
+- [ ] `planner-status-block.png`
+      A progress report for a sprint
+- [ ] `planner-connected-items.png`
+      The Work items section of a page's details panel
+
 ## Space looks and themes
 
 - [ ] `space-looks-themed-page.png`
@@ -937,6 +950,10 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Service accounts
 - [ ] `oauth-workload-identity-exchange.png`
       The Workload identity dialog's pipeline examples: with the client ID, and the token exchange without it
+- [ ] `settings-applications-links-standard.png`
+      Settings → Applications on a Standard licence: Linked instances and Link an instance
+- [ ] `settings-applications-links-not-proven.png`
+      A linked instance marked Not proven, with Prove again
 
 ## API tokens
 
