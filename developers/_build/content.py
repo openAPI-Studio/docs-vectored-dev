@@ -11,10 +11,11 @@ from content_basics import BASICS
 from content_offered import OFFERED
 from content_depotex import DEPOTEX
 from content_wiki import WIKI
+from content_planner import PLANNER
 from content_reference import REFERENCE, PLUGIN_API, SDK_VERSION
 from content_versions import VERSIONS
 
-PAGES = BASICS + OFFERED + DEPOTEX + WIKI + REFERENCE + VERSIONS
+PAGES = BASICS + OFFERED + DEPOTEX + WIKI + PLANNER + REFERENCE + VERSIONS
 
 INTRO = [
     P("Plugins add what a team needs to Depotex and the Wiki without changing the products: rules, links to other tools, blocks for pages, steps for automations, tools for AI apps. They are sandboxed WebAssembly, signed, and approved by an administrator, so they are safe to install on a server everyone depends on."),
@@ -23,6 +24,7 @@ INTRO = [
         ("Quickstart", "Build, sign and install your first plugin in about fifteen minutes.", "quickstart.html"),
         ("Depotex", "Repository and upload rules, vulnerability scanners, AI tools over artifacts.", "depotex.html"),
         ("Wiki", "Blocks for pages, search text, import conversion, automation actions.", "wiki.html"),
+        ("Agile Planner", "Screens in spaces and on items, card badges, reports, field types, workflow rules and configuration packs (not released yet).", "planner.html"),
     ]),
     H("Get the SDK"),
     UL([

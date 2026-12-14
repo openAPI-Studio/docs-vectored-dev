@@ -618,6 +618,7 @@ admin:
                 ["Q&A, space calendars (several per space, My calendar, the calendar finder) and addresses for calendar apps", "Standard"],
                 ["Imports (Confluence, Markdown) and exports (Word, PDF)", "Standard"],
                 ["Anonymous access to public spaces and questions", "Standard"],
+                ["Links with Agile Planner and other Wiki installations (**Settings → Applications → Link an instance**), for [work items from Agile Planner](agile-planner.html); people connect their own account on the other side. Links with anything else (Depotex included), links made by hand and links that act as a service account need Pro", "Standard"],
                 ["[Space looks](space-looks.html): ready-made themes, colours, backgrounds, side navigation styles and banners", "Standard"],
                 ["Page [analytics](analytics-settings.html)", "Pro"],
                 ["Custom CSS in a [space's look](space-looks.html#custom-css)", "Pro"],
