@@ -1035,6 +1035,9 @@ window.VC_NEW = {
   "wiki/docs/space-looks.html": {
    "reset-to-the-wiki-s-look": "2026-12-14"
   },
+  "wiki/docs/space-sidebar.html": {
+   "pin-a-kee-agent": "2026-12-14"
+  },
   "wiki/docs/spaces.html": {
    "archive-or-delete": "2026-12-02",
    "check-why-someone-can-see-a-page": "2026-12-03",

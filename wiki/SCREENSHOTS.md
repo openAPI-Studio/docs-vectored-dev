@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-362 screenshots. Save each one into `wiki/assets/` using the
+363 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -97,6 +97,8 @@ realistic but fictional names and figures rather than real people's data.
       The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches
 - [ ] `space-sidebar-pin.png`
       Pin to the sidebar: a page found by its title, or a link with its name, address and icon
+- [ ] `space-sidebar-agent.png`
+      A Kee agent pinned in a space's sidebar, and Ask Kee opened with it picked
 
 ## Pages and the page tree
 
