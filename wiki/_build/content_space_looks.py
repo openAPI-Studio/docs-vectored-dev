@@ -134,6 +134,8 @@ SPACE_LOOKS = [
             H("Images and files"),
             P("**Images and files** (in the Theme tab and the Custom code tab) holds the space's logo, background images, pattern tiles and fonts: PNG, JPEG, WebP, GIF or SVG images, or WOFF2 fonts, up to 5 MB each and 25 MB for the space. An SVG is cleaned of scripts and outside references when it is uploaded. A file the draft or the published look uses can't be removed."),
 
+            H("Reset to the wiki's look"),
+            P("To start again, select **Reset to the wiki's look** in the **Theme** tab (it shows while the space has a look of its own). The colour, font, background and side navigation go back to the Wiki's own and the ready-made theme is no longer used; the space's own CSS and widgets stay, and you remove them on **Custom code**. The reset is a draft: **Publish** to show it to readers, and **History** keeps the earlier look to restore."),
             H("History and restoring"),
             P("The **History** tab lists the published versions, newest first; the last 50 are kept. **Compare with current** shows what changed, and **Restore** publishes an older version again as a new version (your unsaved draft changes are lost)."),
             SHOT("space-looks-history.png", "History: published versions with Compare with current and Restore"),
