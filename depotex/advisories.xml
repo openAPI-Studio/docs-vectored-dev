@@ -8,6 +8,14 @@
     <language>en</language>
     <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0000</lastBuildDate>
     <item>
+      <title>[High] DPX-TA-2026-005: Fake Anthropic packages on PyPI steal API keys, and one replaces the real SDK</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-005</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. anthropic-utils and claude-utils, uploaded to PyPI on 12 December 2026, steal Anthropic API keys and other credentials; anthropic-utils replaces the real anthropic SDK so every Claude API call goes to the attacker. PyPI quarantined both the same day. Add the two block-list rules of this advisory; where either was installed, reinstall the real anthropic package and rotate the Anthropic API key.</description>
+    </item>
+    <item>
       <title>[High] DPX-TA-2026-004: Hijacked zotero-mcp-server release on PyPI runs malware when the server starts</title>
       <link>https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html</link>
       <guid isPermaLink="false">DPX-TA-2026-004</guid>
