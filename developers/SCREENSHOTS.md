@@ -1,6 +1,6 @@
 # Plugin developer docs — screenshots needed
 
-19 screenshots. Save each one into `developers/assets/` using the
+20 screenshots. Save each one into `developers/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -91,6 +91,11 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `automation-add-step.png`
       The + menu of the automation builder, where plugin actions are listed under From plugins
+
+## Extending Agile Planner
+
+- [ ] `developers-planner-sample.png`
+      A sample plugin's tab in a space and its badges on a board
 
 ## Overview
 
