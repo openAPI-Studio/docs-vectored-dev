@@ -13,7 +13,7 @@ BOARDS = [
             H("A space's default board"),
             P("Each space has a default board: the one its Sprint tab (Scrum and SAFe spaces) or Flow tab (Kanban, Scrumban and Blank spaces) shows. Agile Planner makes it from the space's [template](spaces.html#choosing-a-template), named after the space (\"WEB board\"; \"Board WEB\" in German) and shared with the space, so a team can start at once: create items in the space, then move them across the board."),
             SHOT("space-default-board.png", "A Scrum space's Sprint tab showing its default board"),
-            P("To show another board, open the space's **Settings** tab, pick a board under **Default board**, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only boards you can open are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
+            P("To show another board, open the space's **Settings** tab, choose **Work setup → Default board**, pick a board, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only boards you can open are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
             SHOT("space-settings-default-board.png", "Space settings, Default board"),
             H("Creating a board"),
             STEPS([

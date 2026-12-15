@@ -13,7 +13,7 @@ PLUGINS = [
             NOTE("Plugins in Agile Planner need **Pro**. An administrator first installs the plugin and approves its permissions under **Settings → Plugins**."),
             H("Turn a plugin on in a space"),
             STEPS([
-                "Open the page|Open the space's **Settings** tab and choose **Plugins**.",
+                "Open the page|Open the space's **Settings** tab and choose **Connections → Plugins**.",
                 "Turn on what it offers|Under **Plugins**, find the plugin and turn on what it offers in this space: a space tab, panels on work items, card badges, reports and the rest.",
                 "See it|People in the space see the plugin's additions the next time they open the page.",
             ]),
@@ -37,7 +37,7 @@ PLUGINS = [
             H("Apply a configuration pack"),
             P("A configuration pack adds work types, fields and link types a plugin offers, such as a Test case type with Steps and Outcome fields. Applying a pack needs both **space:settings** in the space and **Manage Planner configuration**."),
             STEPS([
-                "Review|In the space's **Settings → Plugins**, under **Configuration packs**, choose **Review** next to the pack.",
+                "Review|In the space's **Settings → Connections → Plugins**, under **Configuration packs**, choose **Review** next to the pack.",
                 "Check|Check what the pack would do: each entry is **New**, **Existing, added to this space**, or **Already here**.",
                 "Apply|Choose **Apply**.",
             ]),
