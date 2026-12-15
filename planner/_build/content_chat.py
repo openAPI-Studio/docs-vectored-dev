@@ -1,0 +1,58 @@
+"""Chat apps: Agile Planner's Slack and Microsoft Teams apps."""
+from engine import H, P, TABLE, NOTE, STEPS, SHOT
+
+CHAT = [
+    ("chat-apps", dict(
+        label="Chat apps", title="Chat apps: Slack and Microsoft Teams", icon="send",
+        desc="Install the Slack and Teams apps; link your chat account; notifications with actions, slash commands, link previews, items from messages and channel subscriptions (Pro)",
+        keywords=["chat", "chat apps", "slack", "microsoft teams", "teams", "bot", "link account", "chat accounts",
+                  "notifications", "slash command", "/planner", "subscribe", "channel subscription", "link preview",
+                  "unfurl", "create from message", "approve", "planner_chat:manage", "pro"],
+        blocks=[
+            P("Agile Planner has an app for Slack and one for Microsoft Teams. Once an administrator installs one, people link their chat account and then get their notifications in chat with buttons to act on them, look items up, create items from messages, preview item links and post a space's changes to a channel."),
+            NOTE("Chat apps need a **Pro** licence. Until an app is installed, nothing about chat shows to anyone: no Chat column in notification preferences, no Chat accounts."),
+            P("Every action in chat is made as the person whose chat account is linked, with their access at that moment. If they lose access to an item, chat shows them nothing more of it."),
+            H("Install an app (administrators)"),
+            P("Apps are managed in **Settings → Planner → Chat apps** by people who hold **Manage chat apps** (`planner_chat:manage`). Super admins hold it; no other role has it until you give it in **Settings → Users → Roles**."),
+            STEPS([
+                "Set the public address|Slack and Teams need to reach Agile Planner, so the installation needs its public address in **Settings → General** first.",
+                "Prepare the app|For Slack, create a Slack app with a bot token (scopes `chat:write`, `commands`, `links:read`, `links:write`, `users:read`) and note its signing secret. For Teams, register an Azure Bot and note its app ID and password.",
+                "Install it|Choose **Install an app**, pick the **Provider**, give it a **Name**, and enter the **Bot token** and **Signing secret** (Slack) or the **App ID**, **App password** and, for a single-tenant bot, the **Tenant ID** (Teams). Choose **Install**: the credential is checked with the provider first.",
+                "Copy the address|Copy the app's **Request URL** into your Slack app's slash commands, interactivity and event subscriptions, or the **Messaging endpoint** into the Azure Bot's settings.",
+            ]),
+            SHOT("chat-settings.png", "Settings → Planner → Chat apps with a Slack app, its request URL and health, and the channel subscriptions"),
+            SHOT("chat-install.png", "The Install a chat app dialog for Slack"),
+            P("The credential is stored encrypted and never shown again; **Replace credential** changes it (it must belong to the same workspace or bot). Each app shows its refused requests, messages that failed and the provider's last error. **Pause** stops it until **Resume**. **Remove** removes the app with its linked chat accounts and channel subscriptions, and drops the messages waiting to be sent."),
+            P("A Slack workspace or a Teams bot can be installed once per installation. Requests that don't carry the provider's valid signature are refused. The Teams app accepts messages only from Microsoft Teams itself: messages from the same bot's other channels, such as Direct Line or Web Chat, are refused, because there the client names the sender itself."),
+            H("Link your chat account"),
+            STEPS([
+                "Ask for a link|In Slack or Teams, type `link` to the Agile Planner app (any command from an account that isn't linked does the same). The app answers you privately with a link.",
+                "Open it|Open the link in a browser where you are signed in to Agile Planner. It works once, for 10 minutes.",
+                "Check whose account it is|The page names the chat account it links: the provider and the account's display name, its **Member ID** (a Slack member ID starts with `U`, a Teams one with `29:`) and its workspace (the Slack workspace's name and ID, or the Teams **Tenant ID**). Anyone can set their display name to yours, but nobody can choose the member ID or the workspace: check that they are yours. Whoever uses the account in chat will act as you.",
+                "Confirm|Choose **Link account**.",
+            ]),
+            SHOT("chat-link.png", "The Link your chat account page naming the Slack account, its member ID and the workspace with its ID before Link account"),
+            P("Your linked accounts are listed under **Chat accounts** on your notification preferences, where **Unlink** removes one (or type `unlink` in chat). API tokens, AI agents and plugins can't link chat accounts. A person's data export lists each linked chat account with its member ID."),
+            H("Notifications in chat"),
+            P("Once an app is installed, your notification preferences get a **Chat** column: tick it for the kinds of change you want in chat. Approval requests go to chat when **Other changes** is ticked there. A notice about an item comes as a card with buttons: **Assign to me**, its workflow steps and **Comment**; an approval request has **Approve** and **Decline**."),
+            SHOT("notifications-prefs-chat.png", "Notification preferences with the Chat column and the Chat accounts list"),
+            H("Commands"),
+            P("In Slack, use the `/planner` command; in Teams, write to `@Agile Planner`. Answers come only to you."),
+            TABLE(["Command", "What it does"], [
+                ["`/planner PAY-12`", "Shows the item with its actions"],
+                ["`/planner search <words>`", "Finds items, as you can read them"],
+                ["`/planner create <SPACE> <summary>`", "Creates an item in the space"],
+                ["`/planner subscribe space <KEY>` (or `filter`, `board`, `release` with its ID), optionally followed by `created,transitioned,assigned,commented`", "Posts those changes to this channel"],
+                ["`/planner subscriptions`; `/planner unsubscribe <id>`", "Lists this channel's subscriptions; stops one"],
+                ["`/planner link`, `/planner unlink`", "Links or unlinks your chat account"],
+                ["`/planner help`", "Lists the commands"],
+            ]),
+            H("Create an item from a message"),
+            P("In Slack, use the message's Agile Planner shortcut; in Teams, the app's message action. A form opens with the space key (the last one you used), a summary from the message's first line and the message as the description. The new item links back to the message."),
+            H("Link previews"),
+            P("When a linked person shares an item's address (`/items/PAY-12`) in a channel, the channel sees a summary card only if the item has no security level and the space is public, or the channel is subscribed to the space, or (in Teams) it is the person's own chat. Otherwise the channel sees the key and a **Preview privately** button, which shows the card only to whoever presses it and can read the item. A person who isn't linked, or can't read the item, gets no preview."),
+            H("Channel subscriptions"),
+            P("A subscription posts changes to items of a space, a saved filter, a board or a release to a channel, as the person who subscribed can read them, and never items with a security level. It stops on its own when that person can no longer read what it follows or can no longer act; the reason shows in **Settings → Planner → Chat apps → Channel subscriptions**, where administrators can also remove any subscription."),
+            NOTE("A super admin acts from chat with their ordinary role and space roles, not as a super admin."),
+        ])),
+]
