@@ -34,7 +34,7 @@ AI = [
             P("On the [Search tab](search-and-filters.html), describe what you're looking for under **Describe what you're looking for** (\"my open bugs in PAY due this week\") and choose **Write the query**. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in **Settings → AI**."),
             SHOT("kee-words-to-pql.png", "The Search tab with a sentence and the query Kee wrote from it"),
             H("Turning Kee off in a space"),
-            P("A space admin (**Change space settings**) can turn Kee off for one space in the space's settings, under **Kee** (**Kee may read this space**). While it's off, Kee, Kee steps of [automations](automation.html) and people's [AI apps](ai-apps.html) read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises `kee.space.update`, which a policy can refuse."),
+            P("A space admin (**Change space settings**) can turn Kee off for one space in the space's settings, under **Kee → Assistant** (**Kee may read this space**). While it's off, Kee, Kee steps of [automations](automation.html) and people's [AI apps](ai-apps.html) read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises `kee.space.update`, which a policy can refuse."),
             SHOT("space-settings-kee.png", "Space settings: the Kee section with its switch"),
             H("Events"),
             UL([

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-201 screenshots. Save each one into `planner/assets/` using the
+204 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -12,21 +12,27 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `shell-home.png`
       Home with two spaces, and the Spaces list in the left navigation
+- [ ] `shell-spaces-panel.png`
+      The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space settings
 - [x] `space-shell-kanban.png`
       A Kanban space: its header with New item, and the Flow and Settings tabs
 
 ## Spaces
 
 - [ ] `spaces-list.png`
-      The spaces list with search, the Active / Archived / All filter and the Create space button
+      All spaces with images, the Category column, the Category and Starred filters, a star per row and the Create space button
 - [ ] `spaces-create-dialog.png`
-      The Create a space dialog with name, key, template and visibility
+      The Create a space dialog with the image and Change, name, key, description, category, template and visibility
 - [ ] `create-space-templates.png`
       The Create space dialog with the template picker
 - [ ] `space-setting-up.png`
       The Sprint tab while the space is set up
-- [ ] `space-settings.png`
-      Space settings: details and visibility
+- [ ] `space-settings-details.png`
+      Space settings: the grouped list (General, People, Work setup, Intake, Connections, Kee, Danger zone) beside the Details page
+- [ ] `space-image-picker.png`
+      The Space icon dialog: Gallery, Initials and Upload, with the preview
+- [ ] `settings-space-categories.png`
+      Settings → Planner → Space categories with a count of spaces per category
 - [ ] `space-settings-features.png`
       Space settings → Features in a plain space
 - [ ] `space-settings-schemes.png`
