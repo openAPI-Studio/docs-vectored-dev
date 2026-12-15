@@ -22,7 +22,7 @@ INTAKE = [
             P("A space shows no Forms tab, and its items show nothing of forms, until it has a form."),
             STEPS([
                 "Open the settings|Open the space, then its **Settings** tab.",
-                "Start|Under **Forms and requests**, choose **Create the first form** (later forms: **Create form** on the Forms tab).",
+                "Start|Under **Intake → Forms and portal**, choose **Create the first form** (later forms: **Create form** on the Forms tab).",
                 "Name it|Enter a **Name** and choose the **Work type it creates**.",
                 "Add questions|Under **Questions**, choose **Add a question**, pick a field of that work type, and give it the question's wording, help text, a section and whether it is required. To ask a question only after a certain answer, pick an earlier question under **Show only when** and the answers that show it.",
                 "Who can send it|Under **Who can send it**, choose **Space members**, **Anyone signed in** or **Anyone with the link**.",
@@ -49,7 +49,7 @@ INTAKE = [
             P("**My requests** (on **My work** once you have sent one, or after sending) lists what you sent with a form or by email: the reference, the space and where each request is now. Nothing else of the item is shown unless you may open it."),
             H("Public forms and the request portal (Pro)"),
             P("A public form works for anyone with its link, while anonymous access is on for the installation (**Settings → Security**). Each sending is checked with a CAPTCHA and limited per address and per form, on every server of a cluster. Senders see only their reference and the form's message, never the item."),
-            P("The **request portal** is one page that lists a space's public forms. Turn it on in the space's **Settings → Forms and requests → Request portal**, and share its link."),
+            P("The **request portal** is one page that lists a space's public forms. Turn it on in the space's **Settings → Intake → Forms and portal**, under **Request portal**, and share its link."),
             SHOT("portal.png", "A space's request portal"),
             H("Email to a space (Pro)"),
             P("A space can have its own address on the installation's intake domain, such as `support@requests.example.com`. Each message to it becomes a work item of the type you choose, as the person who saved the address. Replies work both ways: a public comment on the item is emailed to the person who wrote in, and their reply by email is added to the item as a comment."),

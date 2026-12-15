@@ -125,7 +125,7 @@ WORKFLOWS = [
             H("Change the scheme of a space"),
             P("People who hold **space:settings** in a space switch it to another workflow scheme in the space's settings."),
             STEPS([
-                "Open the space's settings|Open the space's **Settings** tab, then the **Schemes** section.",
+                "Open the space's settings|Open the space's **Settings** tab, then **Work setup → Schemes**.",
                 "Pick the workflow scheme|Choose another scheme in **Workflow scheme**, then **Switch scheme**.",
                 "Map removed statuses|If items are in statuses the new workflows don't have, a dialog asks where each status's items go, as when publishing a workflow.",
             ]),

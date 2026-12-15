@@ -24,6 +24,7 @@ from content_space_looks import SPACE_LOOKS
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
     ("2026-12-15", "Space looks", "The space icon on a space overview again sits over the bottom edge of the cover under every look; a theme with a larger title, such as Launch, had pushed it down below the cover."),
+    ("2026-12-15", "Spaces", "An image uploaded as a space's icon is now cut to the square in its middle, as the upload dialog says, instead of the square at its top-left corner. Icons uploaded before keep how they look until they are uploaded again."),
     ("2026-12-14", "Reliability", "When the server is stopped or not answering, the wiki now shows **Cannot reach the server** and keeps trying, instead of the setup wizard; this happened behind Caddy or a Kubernetes ingress, which answer for a stopped server themselves. A server whose database is briefly unavailable as it starts no longer starts in setup mode either."),
     ("2026-12-14", "Space looks", "**Reset to the wiki's look** in Space settings → Look & feel → Theme sets a space back to the Wiki's colours, background and side navigation and stops using a ready-made theme, as a draft to publish. See [Space looks](space-looks.html#reset-to-the-wiki-s-look)."),
     ("2026-12-13", "Spaces", "Space admins can pin a Kee agent to a space's sidebar while Kee is on in the space. It shows only to the people the agent is shared with and opens Ask Kee with the agent picked. See [Customise a space's sidebar](space-sidebar.html#pin-a-kee-agent)."),
