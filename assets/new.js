@@ -836,9 +836,14 @@ window.VC_NEW = {
    "wiki-integration": "2026-12-14"
   },
   "planner/docs/spaces.html": {
+   "all-spaces": "2026-12-15",
+   "archive-and-delete": "2026-12-15",
    "choosing-a-template": "2026-12-06",
+   "details": "2026-12-15",
    "features": "2026-12-06",
-   "setting-up-your-space": "2026-12-06"
+   "setting-up-your-space": "2026-12-06",
+   "space-categories": "2026-12-15",
+   "space-image": "2026-12-15"
   },
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
