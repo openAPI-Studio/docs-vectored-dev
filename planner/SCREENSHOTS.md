@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-204 screenshots. Save each one into `planner/assets/` using the
+205 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -256,7 +256,9 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `calendar-month.png`
       The month view of a space calendar with sprints, a release, a standup and due dates
 - [ ] `calendar-event.png`
-      The event dialog
+      The event dialog with the kind picker open
+- [ ] `calendar-wiki-events.png`
+      My calendar with Wiki events under From the Wiki, each with the Wiki mark
 - [ ] `calendar-feeds.png`
       Calendar settings → Subscribe: feed addresses with New address and Revoke
 
