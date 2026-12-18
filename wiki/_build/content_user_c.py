@@ -402,7 +402,7 @@ USER_C = [
                   "work item list", "connected items", "linked planner", "create work item", "move work item", "pql"],
         blocks=[
             P("When an administrator links the Wiki with [Agile Planner](../../planner/), you can show work items on pages, make items from a page, move an item to done by ticking its task, and find items in the search. Everything you see comes from Agile Planner as you: you only ever see the items you could open there."),
-            NOTE("Nothing of Agile Planner shows until an administrator links the two (**Settings → Applications → Link an instance**, see [Link another installation](oauth-applications.html#link-another-installation)) and you connect your own account. Without a link, none of the blocks, menu items or steps below appear."),
+            NOTE("Nothing of Agile Planner shows until an administrator links the two (**Settings → Applications → Add application → Agile Planner**, see [Link another installation](oauth-applications.html#link-another-installation)) and you connect your own account. Without a link, none of the blocks, menu items or steps below appear."),
             H("Connect your account"),
             STEPS([
                 "Start|Open a page that shows work items and choose **Connect your account**, or go to **Profile → Connected apps → Linked installations**.",
