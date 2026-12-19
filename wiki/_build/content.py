@@ -10,6 +10,7 @@ from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
 from content_macro_toolkit import MACRO_TOOLKIT
+from content_workbench import WORKBENCH_SHARED, WORKBENCH_ADMIN
 from content_admin_wiki import ADMIN_WIKI
 from content_platform_config import PLATFORM_CONFIG
 from content_platform_operate import PLATFORM_OPERATE
@@ -32,6 +33,9 @@ CHANGELOG = [
     ("2026-12-14", "Space looks", "**Reset to the wiki's look** in Space settings → Look & feel → Theme sets a space back to the Wiki's colours, background and side navigation and stops using a ready-made theme, as a draft to publish. See [Space looks](space-looks.html#reset-to-the-wiki-s-look)."),
     ("2026-12-13", "Spaces", "Space admins can pin a Kee agent to a space's sidebar while Kee is on in the space. It shows only to the people the agent is shared with and opens Ask Kee with the agent picked. See [Customise a space's sidebar](space-sidebar.html#pin-a-kee-agent)."),
     ("2026-12-13", "Space looks", "Space settings now show the space's colours and side navigation; the pages filter and Space settings link follow the theme; the Custom look mark no longer sits under the sidebar; a ready-made widget shows only once its settings are filled in."),
+    ("2026-12-12", "Plugins", "The Wiki comes with the **Workbench** plugin (Pro): write and run JavaScript against the wiki as yourself, with dry runs that list every change first, saved scripts, a function library, a record of every run and **Put back** for labels, moves and new pages. Scripts are off until an administrator switches them on; super admins get an admin console with background jobs, CSV downloads and calls to outside services they allow. See [Workbench](workbench.html) and [Set up Workbench](workbench-setup.html)."),
+    ("2026-12-12", "Spaces", "With Workbench active, space automations get **Run a script** and **Script check** steps, which run as the automation's owner in its own space, and eight templates in the template gallery, such as **Check required sections**, **Broken links report** and **Archive old meeting notes**. Super admins can hide them under **Templates offered**. See [Script steps in automations](workbench-automations.html)."),
+    ("2026-12-12", "Plugins", "Plugin scripts can run on a dedicated runner, on machines of their own, instead of in the server: set `PLUGIN_RUNNER_URL` and `PLUGIN_RUNNER_TOKEN` and choose it per plugin. There is no fallback when the runner is down. See [Workbench: the dedicated runner](workbench-runner.html)."),
     ("2026-12-12", "Agile Planner", "Show work items of a linked Agile Planner on pages: a chip in the text, work item lists, roadmaps and progress reports, each read as the reader. See [Work items from Agile Planner](agile-planner.html)."),
     ("2026-12-12", "Agile Planner", "Make an Agile Planner item from selected text, connect items to a page, and move an item to done by ticking its task. See [Work items from Agile Planner](agile-planner.html#tasks-that-are-work-items)."),
     ("2026-12-12", "Agile Planner", "Work items in the search, two automation steps (**Create work item**, **Move work item**), and a **Linked planner** group of tools for Kee and outside AI apps (off by default for apps). See [Work items from Agile Planner](agile-planner.html)."),
@@ -229,4 +233,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + WORKBENCH_SHARED + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + WORKBENCH_ADMIN + CHANGELOG_PAGE
