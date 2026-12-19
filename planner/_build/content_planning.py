@@ -10,11 +10,20 @@ PLANNING = [
         blocks=[
             P("A sprint is a time-boxed iteration of a Scrum board: you plan it from the backlog, start it, work it on the board and complete it. Each sprint has a name, an optional goal, a start and an end date, and the teams it is for. Every sprint keeps its own address, which stays the same when it is renamed. SAFe spaces call their sprints iterations."),
             SHOT("sprints-plan.png", "The Plan tab with a running and a future sprint, the load per person and the backlog"),
+            H("The Plan tab"),
+            P("The Plan tab stacks the board's open sprints above the backlog. Each sprint is a card with its state, item count, dates and goal, its buttons (**Capacity**, **Start sprint**, **Complete sprint**, **Edit**), and a bar per person showing their load against their capacity. The running sprint also shows how much is done, the days left and its burndown. Each row shows the item's key, summary, parent, assignee and estimate; choose the key or the parent to open it in a panel."),
+            UL([
+                "**Quick filters** of the board narrow the sprints and the backlog; **Clear** removes them.",
+                "Choose a person's initials in the space's header to show only their items, with a card of their items, load and items in the sprint. Choose **Clear filter** (or the initials again) to show everyone. In a space with more than five members, **+N** lists the rest.",
+                "**View options** changes how the tab looks for you, on this board, in this browser: **Swimlanes** (none, by assignee or by parent) with their own load, collapse or expand all lanes, **Show parent** beside each summary, and **Only children of** a parent item. **Reset to default** puts it back.",
+                "Planning poker (the gauge on a row, and the open rounds above the sprints) is shown only to people who hold **Run estimation** in the board's spaces. Boards that estimate in tokens also offer the deck choice in View options.",
+            ]),
+            SHOT("sprints-plan-view-options.png", "The Plan tab's View options with swimlanes by assignee"),
             H("Planning a sprint"),
             STEPS([
                 "Open the Plan tab|In a Scrum or SAFe space, open **Plan**. It shows the board's open sprints, then the backlog.",
                 "Create a sprint|Choose **Create sprint**. Leave the name empty for the next number (\"Sprint 4\"), or name it; add a goal and the dates if you know them.",
-                "Move items into it|Drag items from the backlog onto the sprint. From the keyboard, focus an item and press Alt with Up or Down to move it to the previous or next section (a sprint or the backlog), or pick the target in its **Move to** list.",
+                "Move items into it|Drag items from the backlog onto the sprint. From the keyboard, focus an item and press Alt with Up or Down to move it to the previous or next section (a sprint or the backlog), or choose **Move to** (the arrows on the row) and pick the sprint or the backlog.",
                 "Set capacity|Choose **Capacity** and enter each person's capacity in the board's estimate: story points, hours or items.",
             ]),
             P("Each sprint shows its items, its load against the capacity, and the load per person (**Load per person**). A person over their capacity is marked; load with nobody assigned is shown on its own. Capacity can be set for people who already have items in the sprint."),
