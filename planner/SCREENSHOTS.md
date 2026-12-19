@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-210 screenshots. Save each one into `planner/assets/` using the
+212 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -12,6 +12,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `shell-home.png`
       Home with two spaces, and the Spaces list in the left navigation
+- [ ] `my-work-overview.png`
+      My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
 - [ ] `shell-spaces-panel.png`
       The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space settings
 - [x] `space-shell-kanban.png`
@@ -110,7 +112,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page.png`
       A work item on its own page
 - [x] `item-create.png`
-      The New work item dialog
+      The New work item dialog with its Fields menu
 
 ## Link types
 
@@ -147,6 +149,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `sprints-plan.png`
       The Plan tab with a running and a future sprint, the load per person and the backlog
+- [ ] `sprints-plan-view-options.png`
+      The Plan tab's View options with swimlanes by assignee
 - [ ] `sprints-start.png`
       The Start sprint dialog
 - [ ] `sprints-strip.png`
