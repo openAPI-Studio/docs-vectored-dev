@@ -207,8 +207,8 @@ USER_A = [
             SHOT("profile-and-notifications-theme.png", "Profile settings → Preferences: the three themes and the language"),
 
             H("Watching a page"),
-            P("**Watch** on a page sends you an alert each time a new version of it is published. **Stop watching** ends that. You watch a page automatically when you create it or publish a version of it; once you stop watching, the Wiki doesn't sign you up again."),
-            SHOT("profile-and-notifications-watch.png", "The Stop watching button on a page you watch"),
+            P("**Watch** (the eye in the bar above a page) sends you an alert each time a new version of it is published. The eye stays shaded while you watch the page; choose it again to stop watching. You watch a page automatically when you create it or publish a version of it; once you stop watching, the Wiki doesn't sign you up again."),
+            SHOT("profile-and-notifications-watch.png", "The eye in the bar above a page, shaded because you watch it"),
             UL([
                 "A version published as a **Minor change** doesn't alert watchers.",
                 "You aren't alerted about your own publish.",
@@ -235,7 +235,7 @@ USER_A = [
                 "A summary below says what you'll receive. Changes wait in a bar at the bottom until you **Save preferences** or **Discard** them.",
             ]),
             SHOT("profile-and-notifications-preferences.png", "Profile settings → Notifications: opt-out, muted and forced categories"),
-            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Email and digest delivery of page alerts isn't available yet. To stop alerts about one page, use **Stop watching** on it."),
+            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Email and digest delivery of page alerts isn't available yet. To stop alerts about one page, choose the eye above it (**Stop watching**)."),
         ])),
 
     # ------------------------------------------------------------------
@@ -281,7 +281,7 @@ USER_A = [
                 "Clearing only hides the alert for you. A cleared alert shows **Undo** for a moment.",
                 "**Preferences** opens your notification preferences; **Load more** shows older alerts.",
             ]),
-            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, use **Stop watching** on the page."),
+            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, choose the eye above the page (**Stop watching**)."),
         ])),
 
     # ------------------------------------------------------------------
@@ -544,9 +544,14 @@ USER_A = [
         keywords=["sidebar", "left nav", "navigation", "rail", "shortcuts", "pin", "pinned", "my pins", "links", "external link", "subpage count", "lock mark", "customise sidebar", "kee agent", "agent", "pin agent"],
         blocks=[
             H("What the sidebar shows"),
-            P("Every space has a sidebar beside its pages. From the top: the space's **shortcuts** (Overview first, Space settings last), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree."),
+            P("Every space has a sidebar beside its pages. From the top: the space's name and icon, the space's **shortcuts** (Overview first, Space settings last), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree."),
             P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
             SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
+
+            H("Hide and show the sidebar"),
+            P("Point at the sidebar and choose **«** next to the space's name to hide it, so the page takes the whole width. While it is hidden, **» Pages** at the start of the bar above the page brings it back. **[** hides and shows it from the keyboard, and **F** opens it with the cursor in **Filter pages**. On a phone the sidebar isn't beside the page: **»** opens it over the page, and the button in its corner closes it. The Wiki remembers in this browser whether you hid it."),
+            SHOT("space-sidebar-hide.png", "The « button next to the space's name, shown while pointing at the sidebar"),
+            SHOT("space-sidebar-hidden.png", "A page with the sidebar hidden, and » Pages at the start of the bar to bring it back"),
 
             H("Customise the sidebar"),
             P("Space admins arrange the sidebar for everyone in the sidebar itself. Nothing changes for others until you choose **Save**; **Cancel** throws your changes away."),
@@ -597,9 +602,11 @@ USER_A = [
         keywords=["page", "pages", "tree", "new page", "child page", "move", "reorder", "delete", "trash", "restore", "status", "draft", "published", "archived", "breadcrumbs"],
         blocks=[
             H("Reading a page"),
-            P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, when it last changed, the content, and at the bottom the pages under it, \"Was this page helpful?\", [labels](labels-and-feedback.html) and [comments](comments.html)."),
-            SHOT("pages-reading-view.png", "A published page as a reader sees it"),
-            P("At the top of the page, **Download** saves it as a Word document or PDF ([Import and export](import-and-export.html)), **Copy** makes a copy ([Copies and templates](copies-and-templates.html)) and **Watch** sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **Page history** shows its published versions ([Page history and versions](page-history-and-versions.html))."),
+            P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, the byline under it, the content, and at the bottom the pages under it, \"Was this page helpful?\" and [comments](comments.html)."),
+            P("The byline shows the picture and name of the person who changed the page last, and under them when it last changed, how long it takes to read and its version (a link to [Page history](page-history-and-versions.html) once it has more than one). Its [labels](labels-and-feedback.html) follow as chips; choose one to see every page with it. **Summarise with Kee** sits at the right of the byline while [Kee](kee.html) is on for you, and on its own row on a phone. On a phone, editors also see the page's status (Published, Draft…) next to the name."),
+            SHOT("pages-reading-view.png", "A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels"),
+            P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it stays shaded while you watch the page and sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **Download** saves the page as a Word document or PDF ([Import and export](import-and-export.html)), **⋯** holds the rest (**Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
+            SHOT("pages-reading-bar.png", "The bar above a page: the path, Published, the lock, the eye shaded while watching, Download, ⋯ and Edit"),
 
             H("The page tree"),
             P("The left side of a space lists its pages as a tree. The arrow next to a page shows or hides the pages under it. Readers see published pages only; editors see every page, with a badge for drafts and pages in review."),
