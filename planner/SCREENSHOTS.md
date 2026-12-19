@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-205 screenshots. Save each one into `planner/assets/` using the
+210 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -28,7 +28,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-setting-up.png`
       The Sprint tab while the space is set up
 - [ ] `space-settings-details.png`
-      Space settings: the grouped list (General, People, Work setup, Intake, Connections, Kee, Danger zone) beside the Details page
+      Space settings: the grouped list (General, People, Work setup, Intake, Automation, Connections, Kee, Danger zone) beside the Details page
 - [ ] `space-image-picker.png`
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
@@ -264,14 +264,24 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Automation
 
+- [ ] `automation-space-settings.png`
+      Space settings with the Automation group open: Automations and Automation runs, and the list of automations
 - [ ] `automation-list.png`
-      A space's Automations tab: automations with what starts them, who they act as and whether they run
+      The Automations list: the On switch, name, last run and who each automation acts as, with New automation, Import and Export all
 - [ ] `automation-builder.png`
-      The builder: a trigger with its filters and an action step
+      The builder canvas: the trigger card, steps, a condition with two branches and a loop, with the side panel open on a step
+- [ ] `automation-history.png`
+      The builder's History tab: saved versions with who saved them, and Restore
+- [ ] `automation-templates.png`
+      The template gallery, grouped, with a description of each template
 - [ ] `automation-run-log.png`
-      The run log with a failed run and its trace
+      Automation runs with the Automation, Result, Dates and Item filters and Download CSV
+- [ ] `automation-run.png`
+      One run on the canvas: steps marked done, failed and didn't run, with a failed step's details and Retry from the failed step
 - [ ] `automation-settings.png`
       Settings → Planner → Automation
+- [ ] `automation-global-list.png`
+      Settings → Planner → Automation: the settings, then the Global automations list
 
 ## Kee in Planner
 
