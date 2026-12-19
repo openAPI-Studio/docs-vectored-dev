@@ -257,8 +257,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Calendar
 
-- [ ] `calendar-month.png`
-      The month view of a space calendar with sprints, a release, a standup and due dates
+- [x] `calendar-month.png`
+      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a program increment, a release, a standup and a due date on the grid
 - [ ] `calendar-event.png`
       The event dialog with the kind picker open
 - [ ] `calendar-wiki-events.png`
