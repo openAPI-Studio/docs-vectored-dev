@@ -855,6 +855,9 @@ window.VC_NEW = {
    "space-categories": "2026-12-15",
    "space-image": "2026-12-15"
   },
+  "planner/docs/sprints.html": {
+   "the-plan-tab": "2026-12-19"
+  },
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
    "opening-a-work-item": "2026-12-06",
