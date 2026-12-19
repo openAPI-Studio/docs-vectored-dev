@@ -57,8 +57,8 @@ ITEMS = [
             SHOT("item-sheet.png", "A work item open in a panel over a Kanban board"),
             P("The panel shows the item's type, key, parent and space; the summary (choose the pencil to change it); the status, with a button for each step the workflow offers from it (a step that needs more information asks for it); **Watch**, and **Vote** in spaces that vote. Its tabs:"),
             UL([
-                "**Overview**: the description, the item's fields, each changed in place with its pencil, and its [attachments](collaboration.html#attachments).",
-                "**Activity**: [comments](collaboration.html#comments) and the item's history (who changed what, from which value to which).",
+                "**Overview**: the description, the item's fields, each changed in place with its pencil, and its [attachments](collaboration.html#attachments). Empty optional fields wait behind **Show N empty fields**; a field you change stays in view. An empty required field shows marked **Required**. With 12 fields or more, **Find a field** (or the / key) narrows them by name. Date fields offer **Today**, **Tomorrow** and **Next Monday**.",
+                "**Activity**: [comments](collaboration.html#comments) and the item's history (who changed what, from which value to which). Show **All**, only **Comments** or only **History**. A comment visible only to a role or group says so (\"Visible to Developers\").",
                 "**Time**: [time logged](time-tracking.html#logging-time) and estimates, and the AI spend while the space tracks AI tokens. Shown only in spaces that track time or tokens.",
             ]),
             P("A change you make in the panel (a field, a workflow step) shows on the board or backlog behind it at once. Labels are typed separated by spaces or commas; dates with a time are entered in your local time. Fields of [features](spaces.html#features) a space has switched off are left out. The parent, sprint, versions, components and team aren't changed in the panel yet: move an item into a sprint on the [Plan tab](sprints.html#planning-a-sprint), and set the others through the [REST API](rest-api.html#work-items)."),
@@ -69,11 +69,12 @@ ITEMS = [
             H("Creating a work item"),
             STEPS([
                 "Start|In a space, choose **New item** in its header.",
-                "Pick the type and write the summary|If the space has [item templates](item-templates.html), **From a template** fills them in.",
-                "Fill in the fields|The fields are those the work type's [field layout](fields.html#field-layouts-and-layout-schemes) in that space puts on the create screen, required fields first.",
-                "Create|Choose **Create**. The new item opens, and appears on the board or backlog behind it.",
+                "Pick the type and write the summary|The space, type and template sit in the top row. If the space has [item templates](item-templates.html), **From a template** fills them in.",
+                "Fill in the fields|The fields are those the work type's [field layout](fields.html#field-layouts-and-layout-schemes) in that space puts on the create screen, required fields first. The info button beside a field shows its description.",
+                "Create|Choose **Create**, or press Ctrl+Enter (⌘+Enter on a Mac). The new item opens, and appears on the board or backlog behind it.",
             ]),
-            SHOT("item-create.png", "The New work item dialog"),
+            SHOT("item-create.png", "The New work item dialog with its Fields menu"),
+            P("**Fields** in the top row chooses which optional fields you see, for that work type in that space; Agile Planner remembers it for you in this browser. **Required only** hides every optional field. Required fields are always shown. A hidden field keeps its default and is not sent; the dialog says how many are hidden, with **Change** to show them again. Esc closes an open menu first, then the dialog."),
             P("You need **items:create** in the space. Retrying a create that seemed to fail makes one item, not two. A required field the dialog can't fill in (such as a sprint or a team) is named in a note; ask an administrator to make it optional on the create screen or to give it a default."),
             UL([
                 "A sub-task always has a parent (a task, bug or incident) and stays in its parent's space.",

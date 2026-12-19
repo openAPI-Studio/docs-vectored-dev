@@ -16,6 +16,8 @@ PRODUCTIVITY = [
                 "**Columns** picks the columns, up to 50. Values are shown the same way as on the item.",
                 "**Group** groups the rows by status, assignee, priority or type; each group shows how many items it holds.",
                 "The count above the table counts every matching item. Sums and averages cover the first 10,000 items, and the table says so when there are more.",
+                "The **Total** row at the bottom counts the items and, for each number, decimal, duration or token column, offers **Sum**, **Average** or **Count**. Groups show their totals in their headings.",
+                "The Plan tab's table opens grouped by assignee with **Story points** and its sum, until you save a view of your own.",
             ]),
             H("Edit in place"),
             STEPS([
