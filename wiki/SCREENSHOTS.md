@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-373 screenshots. Save each one into `wiki/assets/` using the
+374 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -515,6 +515,8 @@ realistic but fictional names and figures rather than real people's data.
       A progress report for a sprint
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
+- [ ] `calendar-planner-dates.png`
+      My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark
 
 ## Space looks and themes
 

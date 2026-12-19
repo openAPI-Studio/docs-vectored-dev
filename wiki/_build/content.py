@@ -24,6 +24,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-18", "Agile Planner", "With Agile Planner linked and your account connected, My calendar and space calendars show Agile Planner's dates (sprints, releases, ceremonies, events), read only and marked as Agile Planner's; release copies carry the same mark and link back. See [Agile Planner dates on your calendars](agile-planner.html#agile-planner-dates-on-your-calendars)."),
     ("2026-12-18", "Agile Planner", "**Settings → Applications → Add application** offers **Agile Planner** (on Standard, **Link an instance** opens it directly), starting the link both ways and as each person; it no longer offers another Wiki. See [Link another installation](oauth-applications.html#link-another-installation)."),
     ("2026-12-15", "Space looks", "The space icon on a space overview again sits over the bottom edge of the cover under every look; a theme with a larger title, such as Launch, had pushed it down below the cover."),
     ("2026-12-15", "Spaces", "An image uploaded as a space's icon is now cut to the square in its middle, as the upload dialog says, instead of the square at its top-left corner. Icons uploaded before keep how they look until they are uploaded again."),
