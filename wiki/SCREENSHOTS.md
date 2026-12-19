@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-374 screenshots. Save each one into `wiki/assets/` using the
+377 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -40,7 +40,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `profile-and-notifications-theme.png`
       Profile settings → Preferences: the three themes and the language
 - [ ] `profile-and-notifications-watch.png`
-      The Stop watching button on a page you watch
+      The eye in the bar above a page, shaded because you watch it
 - [ ] `profile-and-notifications-preferences.png`
       Profile settings → Notifications: opt-out, muted and forced categories
 
@@ -93,6 +93,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `space-sidebar.png`
       A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree
+- [ ] `space-sidebar-hide.png`
+      The « button next to the space's name, shown while pointing at the sidebar
+- [ ] `space-sidebar-hidden.png`
+      A page with the sidebar hidden, and » Pages at the start of the bar to bring it back
 - [ ] `space-sidebar-customise.png`
       The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches
 - [ ] `space-sidebar-pin.png`
@@ -103,7 +107,9 @@ realistic but fictional names and figures rather than real people's data.
 ## Pages and the page tree
 
 - [ ] `pages-reading-view.png`
-      A published page as a reader sees it
+      A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels
+- [ ] `pages-reading-bar.png`
+      The bar above a page: the path, Published, the lock, the eye shaded while watching, Download, ⋯ and Edit
 - [ ] `pages-move.png`
       Move: choose the page to put it under and where among its neighbours
 - [ ] `pages-trash.png`
