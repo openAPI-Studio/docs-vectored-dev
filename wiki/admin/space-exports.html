@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space exports and restore — Wiki Admin Guide</title>
+  <meta name="description" content="Settings → Space exports: export settings, every space's exports, and importing a space archive as a new space or into an existing one">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="admin">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <h1 class="vc-h1">Space exports and restore</h1>
+      <p class="vc-lede">Settings → Space exports: export settings, every space's exports, and importing a space archive as a new space or into an existing one</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Space admins export their spaces as <strong class="text-text">space archives</strong> (see <a href="../docs/space-export.html" class="text-cta hover:underline">Export a space or a page tree</a>). Super admins look after every export and import archives in <strong class="text-text">Settings → Space exports</strong>. Only super admins open this page, and only super admins import archives.</p>
+      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Settings</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/space-exports-settings.png" alt="Settings → Space exports: storage used and the export settings" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-exports-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Space exports: storage used and the export settings</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Space exports: storage used and the export settings</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>Effect</th></tr></thead><tbody><tr><td><strong class="text-text">Allow space exports</strong></td><td>On</td><td>Space admins may export their spaces. When it is off, only super admins can export spaces</td></tr><tr><td><strong class="text-text">Keep each export for (days)</strong></td><td>7</td><td>From 1 to 90. An export expires this many days after it is made. A change applies to exports made after it</td></tr><tr><td><strong class="text-text">Storage for exports (GB)</strong></td><td>50</td><td>From 1 to 100,000. A new export is refused when it wouldn't fit. <strong class="text-text">Storage used</strong> shows what archives take now</td></tr><tr><td><strong class="text-text">Exports per space</strong></td><td>5</td><td>From 1 to 100. A space with this many exports that aren't kept refuses a new one. Kept exports don't count</td></tr><tr><td><strong class="text-text">Exports a person may start a day</strong></td><td>10</td><td>From 1 to 1,000, counted over the last 24 hours</td></tr><tr><td><strong class="text-text">Delete expired exports</strong></td><td>On</td><td>Each day, archives older than the days above are deleted, unless they are kept</td></tr><tr><td><strong class="text-text">Keep every new export</strong></td><td>Off</td><td>New exports are kept until a super admin deletes them</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Archives are stored in the wiki's file storage, in a place of their own. Changing the settings raises the <span class="font-mono text-sm break-words">export_settings.update</span> event and is audited.</p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Space archives and uploaded archives are not part of the platform's <a href="backups.html" class="text-cta hover:underline">backups</a>. After the platform is restored from a backup, a daily check marks exports and imports whose files are gone as failed (<strong class="text-text">files lost</strong>), and deletes stored archive files that nothing refers to.</p></div>
+      <h2 id="every-space-s-exports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Every space's exports</h2>
+      <p class="text-muted mb-4"><strong class="text-text">All exports</strong> lists every export of every space, newest first. Filter it by <strong class="text-text">Space key</strong> and <strong class="text-text">Status</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-exports-list.png" alt="All exports: Download, Keep or Stop keeping, and Delete, with the Kept and Full badges" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-exports-list.png</p>
+          <p class="text-xs text-muted max-w-md">All exports: Download, Keep or Stop keeping, and Delete, with the Kept and Full badges</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">All exports: Download, Keep or Stop keeping, and Delete, with the Kept and Full badges</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Download</strong>: super admins can download every export, full exports included.</li><li><strong class="text-text">Keep</strong> keeps an export past its expiry, until a super admin deletes it or selects <strong class="text-text">Stop keeping</strong>. Kept exports outlive their space, so a deleted space can be brought back from one.</li><li><strong class="text-text">Delete</strong> deletes the archive. A deleted export stays in the list with the status <strong class="text-text">Deleted</strong>.</li><li><strong class="text-text">Full</strong> marks an export with pages locked away from the person who started it. Only super admins download those.</li></ul>
+      <h2 id="import-a-space-archive" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Import a space archive</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Import a space archive</strong> takes a <span class="font-mono text-sm break-words">.zip</span> that this wiki or another one exported. The archive is checked first. Nothing is written until you choose where it goes and start the import.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Settings → Space exports</strong> and select <strong class="text-text">Choose archive</strong> under <strong class="text-text">Import a space archive</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Pick the <span class="font-mono text-sm break-words">.zip</span>. Wait while it uploads and is checked. Nothing is written yet.</span></li><li class="pl-2"><span class="text-text font-medium">Read what the archive holds: the space, the counts, how many people were found here, and whether this wiki made it.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Where to import it</strong>, choose <strong class="text-text">As a new space</strong> and type its <strong class="text-text">Key</strong>, or choose <strong class="text-text">Into an existing space</strong> and type that space's key and where the pages go.</span></li><li class="pl-2"><span class="text-text font-medium">If the key is taken, pick one of the free keys suggested, or type another.</span></li><li class="pl-2"><span class="text-text font-medium">Check the <strong class="text-text">Name</strong> and <strong class="text-text">Visibility</strong> of a new space (private unless you change it).</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Start import</strong>, and read the report when it is done.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/import-space-upload.png" alt="A checked archive: the space, what it holds, the people found here, and &quot;Made by this wiki and unchanged since&quot;" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">import-space-upload.png</p>
+          <p class="text-xs text-muted max-w-md">A checked archive: the space, what it holds, the people found here, and "Made by this wiki and unchanged since"</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A checked archive: the space, what it holds, the people found here, and "Made by this wiki and unchanged since"</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Cancel import</strong> stops an upload, a check or an import. A running import stops after the item it is writing, and what it already imported stays. <strong class="text-text">Discard this archive</strong> drops a checked archive. <strong class="text-text">Recent imports</strong> lists earlier imports with their reports.</p>
+      <h2 id="a-taken-key" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. A taken key</h2>
+      <p class="text-muted mb-4">An import never merges into a space because of its key. When the archive's key is taken, the key field says <strong class="text-text">A space already has this key.</strong> and suggests free keys. A restore as a new space is always a copy next to the old one.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/import-space-key-taken.png" alt="The archive&#x27;s key is taken: free keys suggested, the new space&#x27;s name and visibility" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">import-space-key-taken.png</p>
+          <p class="text-xs text-muted max-w-md">The archive's key is taken: free keys suggested, the new space's name and visibility</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The archive's key is taken: free keys suggested, the new space's name and visibility</figcaption>
+      </figure>
+      <h2 id="into-an-existing-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Into an existing space</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The pages go at the top level of the space, or under a published page you choose with <strong class="text-text">Change</strong>.</li><li>A page whose title is already taken in the space gets a number after its title, and the report lists it.</li><li>The space itself doesn't change: its icon, cover, category, overview, settings, blog settings, templates and featured pages stay as they are. The report lists what the archive had and was not brought over.</li></ul>
+      <h2 id="update-the-pages-an-earlier-import-made" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Update the pages an earlier import made</h2>
+      <p class="text-muted mb-4">When an archive this wiki made is imported into a space that an earlier import of the same space went into, the form offers <strong class="text-text">Update the N pages an earlier import of this archive made here</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/import-space-update.png" alt="Into an existing space with Update the pages an earlier import made ticked" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">import-space-update.png</p>
+          <p class="text-xs text-muted max-w-md">Into an existing space with Update the pages an earlier import made ticked</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Into an existing space with Update the pages an earlier import made ticked</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each of those pages gets the archive's page as a new version, but only where the content changed. Pages that already have it are counted as <strong class="text-text">Pages unchanged</strong>.</li><li>New comments and files are added, and changed files are replaced in place. Comments that came with the earlier import aren't added twice.</li><li>A page edited here since the earlier import is left as it is, and the report says so.</li><li>Each page's history, lock, settings and existing comments stay. Whiteboards from the earlier import are kept as they are.</li><li>Pages new in the archive are added.</li><li>Left unticked, the archive comes in as copies next to those pages.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/import-space-update-report.png" alt="The report of an update: pages unchanged, nothing written twice, the whiteboard kept" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">import-space-update-report.png</p>
+          <p class="text-xs text-muted max-w-md">The report of an update: pages unchanged, nothing written twice, the whiteboard kept</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The report of an update: pages unchanged, nothing written twice, the whiteboard kept</figcaption>
+      </figure>
+      <h2 id="people-locks-and-html-blocks" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. People, locks and HTML blocks</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">People</strong> are matched to accounts here by email. An account id in the archive counts only when that account's email matches too. The check says how many were found and names the ones not found. Their content comes in with their name as text.</li><li>People erased from this wiki since the archive was made are never matched. They come back as "Deleted user" and are counted apart from people not found.</li><li><strong class="text-text">Page locks</strong> come back with the people and groups found here (groups by name), and you are always added, so the copy stays reachable. A view lock with nobody found here is locked to you only. An edit lock with nobody found is left unlocked. The report counts both.</li><li>A locked page is never imported open. If this wiki refuses a page's lock (a <a href="policies.html" class="text-cta hover:underline">policy</a>, for example), the page is locked to you alone. If that is refused too, the page and everything under it are left out.</li><li><strong class="text-text">HTML blocks</strong>: in an archive this wiki made, the blocks come back while HTML blocks are on here. For an archive from elsewhere, the check counts its HTML blocks, and they are brought in only when you tick <strong class="text-text">Bring in the N HTML blocks this archive carries</strong>. Tick it only if you trust where the archive came from: the blocks run in the browser of everyone who opens those pages. Left unticked, or with HTML blocks off, the blocks stay empty and the report says so.</li><li><strong class="text-text">Whiteboards</strong> need the Enterprise licence. Without it, boards are left out with a note. A restored board's preview and search text fill in the first time someone opens it.</li><li><strong class="text-text">Slide decks</strong>: the wiki reads each deck file again before it plays it. A deck larger than this wiki takes stays on its page as a download.</li></ul>
+      <h2 id="while-it-runs-and-after" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. While it runs and after</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Progress shows the steps: creating the space, creating pages, restoring page locks, writing content, and finishing the space. Imports run in the background on any server, and you get an alert when one is done or failed.</li><li>A new space gets the archive's icon, category (by name, where this wiki has one), cover, automatic covers, overview layout, access request setting, blog settings and featured post, featured pages and page templates. A part that can't be set is listed under <strong class="text-text">Worth a look</strong>.</li><li>Blog posts keep their date, excerpt and address where it is free.</li><li>The report counts pages created, updated and unchanged, and the versions, comments and attachments the import wrote. It also counts locks restored, pages left unlocked, pages locked to you only and locked pages left out. <strong class="text-text">Left out</strong> gives the reasons and <strong class="text-text">Worth a look</strong> links the pages to check.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/import-space-report.png" alt="The report of an import as a new space" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">import-space-report.png</p>
+          <p class="text-xs text-muted max-w-md">The report of an import as a new space</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The report of an import as a new space</figcaption>
+      </figure>
+      <h2 id="failed-and-cancelled-imports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Failed and cancelled imports</h2>
+      <p class="text-muted mb-4">For 7 days after an import fails or is cancelled while running, its archive is kept and the import can carry on:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Resume</strong> carries on from where it stopped. Nothing it already made is made twice.</li><li>A new space the import made shows <strong class="text-text">Import incomplete</strong> until the import is resumed to the end, or until you select <strong class="text-text">Delete this space</strong>, which deletes the space and everything in it.</li><li>After 7 days the archive is gone and the import can't carry on. Delete the space and import again, or keep it as it is.</li></ul>
+      <h2 id="large-archives" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Large archives</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Uploads go in parts of 16 MiB. When an upload is cut off, choose the same file again and it carries on from where it stopped.</li><li>Downloads of exports can be resumed by any browser or download manager that resumes downloads.</li><li>Checking and importing run in slices in the background. They carry on after a server restart, and one large import doesn't hold up the others.</li></ul>
+      <h2 id="events-and-audit" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Events and audit</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">space.export.start</span></td><td>An export starts. Policies can refuse it</td></tr><tr><td><span class="font-mono text-sm break-words">space.export.complete</span></td><td>An export is ready, failed or was cancelled</td></tr><tr><td><span class="font-mono text-sm break-words">space.export.download</span></td><td>An archive is downloaded. Policies are asked before every download and can refuse it</td></tr><tr><td><span class="font-mono text-sm break-words">space.export.keep</span>, <span class="font-mono text-sm break-words">space.export.delete</span></td><td>A super admin keeps or stops keeping an export, or an export is deleted</td></tr><tr><td><span class="font-mono text-sm break-words">export_settings.update</span></td><td>The settings above change. Policies can refuse it</td></tr><tr><td><span class="font-mono text-sm break-words">space.restore.start</span></td><td>An import of an archive starts. Policies can refuse it</td></tr><tr><td><span class="font-mono text-sm break-words">space.restore.complete</span></td><td>An import of an archive is done, failed or was cancelled</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Every export, download, keep, delete and import is in the <a href="logging-and-audit.html" class="text-cta hover:underline">audit log</a>. Pages, comments, files and locks that an import writes raise their usual events. See <a href="../docs/events.html" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Limits</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td>Archive size to import</td><td>100 GiB</td></tr><tr><td>Entries in an archive</td><td>2,000,000</td></tr><tr><td>One page's data in an archive</td><td>64 MiB</td></tr><tr><td>People in an archive</td><td>500,000</td></tr><tr><td>One HTML block</td><td>64 KiB</td></tr><tr><td>Upload part</td><td>16 MiB</td></tr><tr><td>A failed or cancelled import can resume for</td><td>7 days</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Not in this release: unpublished pages, whiteboard templates and pictures inside comments. Matching people by hand on import is planned. Today the check names the people not found.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
