@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share and manage Kee agents — Agile Planner Docs</title>
+  <meta name="description" content="Share a published Kee agent with people, groups, teams, a space or everyone; pause, duplicate, export, import, take over and delete it">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h1 class="vc-h1">Share and manage Kee agents</h1>
+      <p class="vc-lede">Share a published Kee agent with people, groups, teams, a space or everyone; pause, duplicate, export, import, take over and delete it</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A published <a href="kee-studio.html" class="text-cta hover:underline">Kee agent</a> is yours alone until you share it. Sharing gives the Kee agent, not your access: whoever uses it reads only what they can read themselves.</p>
+      <h2 id="share-a-kee-agent" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Share a Kee agent</h2>
+      <p class="text-muted mb-4">Share from <strong class="text-text">Share</strong> in the Kee agent's builder. Its owner can, and so can someone who may manage everyone's Kee agents. A draft can't be shared: publish it first.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the dialog</span> &mdash; Open the Kee agent in Kee studio and choose <strong class="text-text">Share</strong>.</li><li class="pl-2"><span class="text-text font-medium">Find who should have it</span> &mdash; Under <strong class="text-text">Add people, groups or a space</strong>, type a name. The search finds people, groups, teams and spaces.</li><li class="pl-2"><span class="text-text font-medium">Choose a level</span> &mdash; For a person, a group or a team, choose <strong class="text-text">Can use</strong> or <strong class="text-text">Can edit</strong>. A space is always <strong class="text-text">Can use</strong>.</li><li class="pl-2"><span class="text-text font-medium">Or offer it to everyone</span> &mdash; Tick <strong class="text-text">Everyone in Agile Planner</strong> to offer it to anyone who may use Kee. This needs the <strong class="text-text">Share Kee agents with everyone</strong> permission.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Done</strong>. The list is saved as a whole; <strong class="text-text">Cancel</strong> leaves it as it was.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-studio-share.png" alt="Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-studio-share.png</p>
+          <p class="text-xs text-muted max-w-md">Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Shared with</th><th>Who gets it</th></tr></thead><tbody><tr><td>A <strong class="text-text">person</strong></td><td>That person</td></tr><tr><td>A <strong class="text-text">group</strong></td><td>The group's members, as they are at each question</td></tr><tr><td>A <strong class="text-text">team</strong></td><td>The <a href="teams.html" class="text-cta hover:underline">team</a>'s members now. An archived team reaches nobody</td></tr><tr><td>A <strong class="text-text">space</strong></td><td>Everyone who can browse the space. They lose the Kee agent when they lose the space</td></tr><tr><td><strong class="text-text">Everyone in Agile Planner</strong></td><td>Anyone who may use Kee</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Only people can be shared with: service accounts and AI agent accounts aren't offered.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Level</th><th>May</th></tr></thead><tbody><tr><td><strong class="text-text">Can use</strong></td><td>Pick the Kee agent in Ask Kee, and see its name, description and starters. Not how it is built: the builder says <strong class="text-text">This agent was shared with you for use</strong></td></tr><tr><td><strong class="text-text">Can edit</strong></td><td>Also change and publish it, restore versions, pause and resume it, duplicate it, export it, and see its usage and who has it</td></tr><tr><td><strong class="text-text">Owner</strong></td><td>Also share it and delete it. People with <strong class="text-text">Manage everyone's Kee agents</strong> may do the same, see every Kee agent on the <strong class="text-text">Everyone's</strong> tab, and take one over</td></tr></tbody></table></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Removing someone from the list stops the Kee agent for them at their next question, on every server.</li><li>A space you can't see in someone else's Kee agent shows as <strong class="text-text">A space you can't see</strong> and stays on the list.</li><li>Up to 100 people, groups, teams and spaces per Kee agent.</li><li>A card in the studio counts teams together with groups.</li></ul>
+      <h2 id="kee-agents-over-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Kee agents over time</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>What happens</th></tr></thead><tbody><tr><td><strong class="text-text">Pause</strong></td><td>Nobody can use the Kee agent until it is resumed. It is hidden from the picker; the studio still lists it, marked <strong class="text-text">Paused</strong>. A question to a paused Kee agent says <strong class="text-text">This Kee agent is paused</strong></td></tr><tr><td><strong class="text-text">Resume</strong></td><td>The Kee agent can be used again, by the same people</td></tr><tr><td><strong class="text-text">Its model is switched off or removed</strong></td><td>The Kee agent runs on the default model until someone picks another. The builder says so</td></tr><tr><td><strong class="text-text">The owner leaves</strong></td><td>When the owner's personal data is erased, their Kee agents nobody else uses are deleted. A shared Kee agent keeps working for the people it is shared with and is marked <strong class="text-text">No owner</strong></td></tr><tr><td><strong class="text-text">Take over</strong></td><td>Someone with <strong class="text-text">Manage everyone's Kee agents</strong> makes a Kee agent with no owner theirs. A new owner must be allowed to make Kee agents</td></tr><tr><td><strong class="text-text">Duplicate</strong></td><td>Makes a private draft of your own, shared with nobody. Needs edit. Knowledge you can't read, actions that can't run here and a model that isn't available are left out, with a notice that counts them</td></tr><tr><td><strong class="text-text">Export as a file</strong></td><td>Downloads the Kee agent's settings: name, description, icon, instructions, the model's name, actions, knowledge by name (space and item keys, filter and board ids, never an item's text) and starters. No people, shares or usage</td></tr><tr><td><strong class="text-text">Import</strong></td><td>Makes a private draft from such a file (at most 256 KB). Actions, knowledge or a model this installation doesn't have are left out, with a notice each. A Wiki agent's file isn't read here</td></tr><tr><td><strong class="text-text">Delete</strong></td><td>The Kee agent and its version history are deleted for good. Work items it helped change stay as they are; usage numbers stay in the reports</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The file holds the instructions as written. Read them before you send a Kee agent's file to someone outside your organization.</p></div>
+      <h2 id="usage" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Usage</h2>
+      <p class="text-muted mb-4">People who may edit a Kee agent see on its card and in its builder how often it was used in the last 30 days, and by how many people. The numbers never say who asked what. The installation's AI usage report in <strong class="text-text">Settings → AI</strong> counts a Kee agent's questions too.</p>
+      <h2 id="events-and-the-audit-log" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Events and the audit log</h2>
+      <p class="text-muted mb-4">Creating, changing, publishing, pausing, sharing, taking over and deleting a Kee agent are recorded in the audit log and raise events a policy can refuse. The instructions are never in an event or an audit entry, only their length. See <a href="events.html#kee-studio" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
