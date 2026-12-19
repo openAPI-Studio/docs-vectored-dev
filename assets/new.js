@@ -1064,6 +1064,7 @@ window.VC_NEW = {
    "reset-to-the-wiki-s-look": "2026-12-14"
   },
   "wiki/docs/space-sidebar.html": {
+   "hide-and-show-the-sidebar": "2026-12-19",
    "pin-a-kee-agent": "2026-12-14"
   },
   "wiki/docs/spaces.html": {
