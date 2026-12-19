@@ -770,6 +770,16 @@ window.VC_NEW = {
   "lens/security.html": {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
+  "planner/docs/automation.html": {
+   "export-and-import": "2026-12-19",
+   "history": "2026-12-19",
+   "the-builder": "2026-12-19",
+   "the-list": "2026-12-19",
+   "where-automations-are": "2026-12-19"
+  },
+  "planner/docs/calendar.html": {
+   "wiki-events-on-your-calendar": "2026-12-19"
+  },
   "planner/docs/events.html": {
    "ai-agents": "2026-12-14",
    "automation": "2026-12-14",
@@ -953,6 +963,9 @@ window.VC_NEW = {
   },
   "wiki/admin/upgrades.html": {
    "new-blocks-during-an-upgrade": "2026-11-21"
+  },
+  "wiki/docs/agile-planner.html": {
+   "agile-planner-dates-on-your-calendars": "2026-12-19"
   },
   "wiki/docs/analytics.html": {
    "tidy-a-space": "2026-12-03"
