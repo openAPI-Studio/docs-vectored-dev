@@ -54,7 +54,7 @@ WIKI = [
             STEPS([
                 "Open the tab|Open the space and choose the **Docs** tab.",
                 "Map a Wiki space|Choose **Wiki spaces**, then **Add Wiki space**, and pick one you can read in the Wiki.",
-                "Releases on its calendar|Tick **Show its dates on the calendar** to put the space's releases on that Wiki space's calendar.",
+                "Releases on its calendar|Tick **Show its dates on the calendar** to put the space's releases on that Wiki space's calendar. Its other dates show there too, read live for each person (see [Wiki events on your calendar](calendar.html#wiki-events-on-your-calendar)).",
                 "Save|Choose **Save**.",
             ]),
             P("Mapping needs **Change space settings** (`space:settings`). Whoever saves the mapping becomes its owner: Agile Planner reads the Wiki's events for it as that person. When the owner can no longer change the space's settings, Wiki updates pause and the space's admins get an alert; saving the mapping again resumes them."),
