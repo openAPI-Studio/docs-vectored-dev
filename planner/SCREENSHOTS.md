@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-212 screenshots. Save each one into `planner/assets/` using the
+224 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -306,6 +306,42 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-planner-ai-apps.png`
       Settings → Planner → AI apps: the switch, the address and what apps may do with each toolset
+
+## Kee studio
+
+- [ ] `kee-studio-nav.png`
+      The left navigation with Kee studio under Spaces, marked New
+- [ ] `kee-studio-list.png`
+      Kee studio: Kee agents as cards, a draft and a published one shared with a team, with New Kee agent, Import and the search box
+- [ ] `kee-studio-empty.png`
+      Kee studio with no Kee agents yet: the short explanation and New Kee agent
+- [ ] `settings-ai-kee-studio.png`
+      Settings → AI → Features and access: the Kee studio feature switched on, and the three Kee agent permissions in the grid
+
+## Build a Kee agent
+
+- [ ] `kee-studio-builder.png`
+      The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right
+- [ ] `kee-studio-knowledge.png`
+      The knowledge search with one result of each kind: a space, a work item, a saved filter and a board
+- [ ] `kee-studio-tools.png`
+      What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first
+- [ ] `kee-studio-try.png`
+      The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit
+- [ ] `kee-studio-versions.png`
+      Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore
+
+## Share and manage Kee agents
+
+- [ ] `kee-studio-share.png`
+      Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access
+
+## Use a Kee agent
+
+- [ ] `kee-agent-picker.png`
+      The Ask Kee panel with the picker open: Kee with no Kee agent, a recently used Kee agent, and the Kee agents you can use
+- [ ] `kee-agent-answer.png`
+      An answer in Ask Kee marked Answered by Sprint helper, with two work items as its sources
 
 ## Wiki integration
 

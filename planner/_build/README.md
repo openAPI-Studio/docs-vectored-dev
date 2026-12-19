@@ -34,6 +34,7 @@ with one guide: every page is in `docs/`.
 | `content_ceremonies.py` | Ceremonies; calendars |
 | `content_automation.py` | Automation |
 | `content_ai.py` | Kee in Planner; AI apps (`/mcp/planner`) |
+| `content_studio.py` | Kee studio: Kee agents, building, sharing and using them in Ask Kee |
 | `content_wiki.py` | The Wiki integration, Planner's side, and links with the Wiki on Standard |
 | `content_imports.py` | Imports from CSV, Jira Cloud and Jira Data Center |
 | `content_slas.py` | Time in status, SLAs and approvals |
