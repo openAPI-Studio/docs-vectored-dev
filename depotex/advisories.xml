@@ -6,7 +6,15 @@
     <atom:link href="https://docs.vectored.dev/depotex/advisories.xml" rel="self" type="application/rss+xml"/>
     <description>Security fixes in Depotex, and threats in public registries with the rules that block them.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[High] DPX-TA-2026-006: 14 fake crypto wallet packages on PyPI steal credentials when Python starts</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-006</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. 14 PyPI packages named like Ethereum, Solana, Tron and WalletConnect helpers, uploaded from four accounts on 18 December 2026, steal tokens, keys and wallet files on import or, from 1.0.1, every time Python starts. PyPI removed all of them the same day. Add the 14 block-list rules of this advisory; where any was installed, delete its .pth file and rotate the machine&#x27;s credentials and wallet keys.</description>
+    </item>
     <item>
       <title>[High] DPX-TA-2026-005: Fake Anthropic packages on PyPI steal API keys, and one replaces the real SDK</title>
       <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html</link>

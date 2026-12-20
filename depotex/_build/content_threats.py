@@ -33,6 +33,11 @@ _ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware d
 
 _FAKE_ANTHROPIC_REASON = "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See " + SITE + "/docs/advisory-pypi-fake-anthropic-packages.html"
 
+_WALLET_STEALER_REASON = "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See " + SITE + "/docs/advisory-pypi-wallet-stealer-packages.html"
+
+_WALLET_STEALER_NAMES = ("bip39-utils", "defi-signer-utils", "eth-account-utils", "eth-keychain-utils", "eth-keystore-utils", "eth-seed-utils", "eth-signer-utils",
+                         "eth-wallet-utils", "py-eth-keystore", "py-eth-wallet", "py-solana-wallet", "tron-wallet-utils", "walletconnect-utils", "web3-wallet-utils")
+
 _DEVGATING_NAMES = ("mailreader", "confext", "colook", "basic-crypt", "resion", "pafex", "webreader", "pafer")
 
 
@@ -40,6 +45,15 @@ def _pypi(name, pattern, reason, versions=""):
     return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-006", slug="advisory-pypi-wallet-stealer-packages", date="2026-12-20",
+        severity="High", ecosystem="PyPI", reported="2026-12-18",
+        title="14 fake crypto wallet packages on PyPI steal credentials when Python starts",
+        label="Fake crypto wallet packages (Dec 2026)",
+        summary="14 PyPI packages named like Ethereum, Solana, Tron and WalletConnect helpers, uploaded from four accounts on 18 December 2026, steal tokens, keys and wallet files on import or, from 1.0.1, every time Python starts. PyPI removed all of them the same day.",
+        action="Add the 14 block-list rules of this advisory; where any was installed, delete its .pth file and rotate the machine's credentials and wallet keys.",
+        rules=[_pypi(f"DPX-TA-2026-006 {n} (PyPI)", n, _WALLET_STEALER_REASON) for n in _WALLET_STEALER_NAMES],
+    ),
     dict(
         id="DPX-TA-2026-005", slug="advisory-pypi-fake-anthropic-packages", date="2026-12-14",
         severity="High", ecosystem="PyPI", reported="2026-12-12",
@@ -460,4 +474,59 @@ FAKE_ANTHROPIC_PAGE = (FAKE_ANTHROPIC["slug"], dict(
     ],
 ))
 
-THREAT_PAGES = [OVERVIEW_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
+
+WALLET_STEALER = _by_id("DPX-TA-2026-006")
+
+WALLET_STEALER_PAGE = (WALLET_STEALER["slug"], dict(
+    label=WALLET_STEALER["label"], title="Fake crypto wallet packages on PyPI", icon="alert",
+    desc="14 wallet-themed PyPI packages steal tokens, keys and wallet files on import or every time Python starts; block them and rotate credentials",
+    keywords=["advisory", "DPX-TA-2026-006", "pypi", "python", "crypto", "wallet", "ethereum", "solana", "tron", "walletconnect",
+              "pth", "credential stealer", "eth-wallet-utils", "py-solana-wallet", "web3-wallet-utils", "block list"],
+    blocks=[
+        *_header(WALLET_STEALER),
+
+        H("What happened"),
+        P("On 18 December 2026 one attacker used four new PyPI accounts (`garudadev`, `tnguyen92`, `lantran03` and `huyledev`) to upload 14 packages named like helpers for Ethereum, Solana, Tron and WalletConnect wallets, under the author name \"Garuda Labs\". OX Security reported them, and PyPI removed all 14 the same afternoon. None has a safe version."),
+        P("Nothing runs during `pip install`. Version **1.0.0** steals as soon as the package is imported. Version **1.0.1** adds a `.pth` file to site-packages, so the stealer runs every time Python starts on that machine, even when nothing imports the package. It collects environment variables whose names contain KEY, TOKEN, SECRET, PASS, API, WALLET, SEED, MNEMONIC, PRIVATE or CREDENTIAL; the files `~/.npmrc`, `~/.pypirc`, `~/.git-credentials`, `~/.netrc`, `~/.env` and `~/.config/solana/id.json`; part of `~/.ssh/id_rsa`; wallet, seed and mnemonic files from the home folder; and the clipboard. It sends them in one web request to `b1twallet[.]org`."),
+        TABLE(["Package", "Malicious versions"], [
+            ["`bip39-utils`", "1.0.0, 1.0.1"],
+            ["`defi-signer-utils`", "1.0.0, 1.0.1"],
+            ["`eth-account-utils`", "1.0.0, 1.0.1"],
+            ["`eth-keychain-utils`", "1.0.0, 1.0.1"],
+            ["`eth-keystore-utils`", "1.0.0, 1.0.1"],
+            ["`eth-seed-utils`", "1.0.0, 1.0.1"],
+            ["`eth-signer-utils`", "1.0.0, 1.0.1"],
+            ["`eth-wallet-utils`", "1.0.0, 1.0.1"],
+            ["`py-eth-keystore`", "1.0.0, 1.0.1"],
+            ["`py-eth-wallet`", "1.0.0, 1.0.1"],
+            ["`py-solana-wallet`", "1.0.0, 1.0.1"],
+            ["`tron-wallet-utils`", "1.0.0, 1.0.1"],
+            ["`walletconnect-utils`", "1.0.0, 1.0.1"],
+            ["`web3-wallet-utils`", "1.0.0, 1.0.1"]
+        ]),
+
+        *_pypi_rules_blocks(WALLET_STEALER, "every version of the 14 packages", "eth-wallet-utils", "1.0.1"),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Search for the 14 names in [Search](search.html), or browse your PyPI proxy repositories: a copy cached before PyPI removed it is still there. Look for them in requirements files, lock files and CI logs too.",
+            "Where any was installed, uninstall it and delete its `.pth` file from site-packages: uninstalling alone may leave the file behind.",
+            "Rotate SSH keys, npm and PyPI tokens, git credentials, every secret in that machine's environment variables, and any wallet seed or key it held. Rebuild CI runners and containers from a clean image.",
+            "Signs of it: requests to `b1twallet[.]org`, `b1tcore[.]org` or `blockbook.b1tcore[.]org`, and Python taking about five seconds longer to start where outbound traffic is blocked.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "The rules block these 14 names. The same actor can upload more under other names; [quarantine](quarantine.html) and malicious-package findings are the wider net.",
+            "Installs that don't go through Depotex are not affected by the rules.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[One actor, four PyPI accounts, fourteen wallet-themed packages steal credentials on import](https://www.ox.security/blog/one-actor-four-pypi-accounts-fourteen-wallet-themed-packages-steal-credentials-on-import/) (OX Security, with the SHA-256 of every wheel)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+THREAT_PAGES = [OVERVIEW_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
