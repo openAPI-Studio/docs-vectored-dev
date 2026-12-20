@@ -18,7 +18,8 @@ from content import PAGES, INTRO
 GROUPS = [
     ("Start here", ["getting-started", "getting-around", "spaces", "work-items", "boards", "sprints", "releases",
                     "planning-board", "ceremonies", "calendar", "insights", "dashboards", "search-and-filters", "table-view",
-                    "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee",
+                    "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee", "kee-studio",
+                    "kee-agents-build", "kee-agents-share", "kee-agents-use",
                     "wiki-integration", "automation", "service-levels", "forms", "goals", "flow-metrics", "safe",
                     "solution-trains", "portfolios", "agents", "plugins"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build a Kee agent — Agile Planner Docs</title>
+  <meta name="description" content="Make a Kee agent in Kee studio: instructions, model, knowledge, what it may do and starters; try it, publish it, and restore an earlier version">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
+      <h1 class="vc-h1">Build a Kee agent</h1>
+      <p class="vc-lede">Make a Kee agent in Kee studio: instructions, model, knowledge, what it may do and starters; try it, publish it, and restore an earlier version</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">You build a Kee agent in <a href="kee-studio.html" class="text-cta hover:underline">Kee studio</a>: settings on the left, a test conversation on the right. Nobody else sees it until you publish and share it.</p>
+      <h2 id="make-a-kee-agent" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Make a Kee agent</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the studio</span> &mdash; Choose <strong class="text-text">Kee studio</strong> in the left navigation.</li><li class="pl-2"><span class="text-text font-medium">Start one</span> &mdash; Choose <strong class="text-text">New Kee agent</strong>.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Give it a <strong class="text-text">Name</strong>, say <strong class="text-text">What it is for</strong>, and pick an icon.</li><li class="pl-2"><span class="text-text font-medium">Write its instructions</span> &mdash; Under <strong class="text-text">Instructions</strong>, say what this Kee agent should always do, such as "Every answer starts with what is blocked".</li><li class="pl-2"><span class="text-text font-medium">Choose what it starts from</span> &mdash; Under <strong class="text-text">Knowledge</strong>, find the spaces, work items, saved filters and boards it reads first.</li><li class="pl-2"><span class="text-text font-medium">Choose what it may do</span> &mdash; Under <strong class="text-text">What it may do</strong>, tick its actions. Add <strong class="text-text">Starters</strong> if you like.</li><li class="pl-2"><span class="text-text font-medium">Try it</span> &mdash; Ask it something under <strong class="text-text">Try it</strong> on the right, and change the settings until the answers are right.</li><li class="pl-2"><span class="text-text font-medium">Save or publish</span> &mdash; Choose <strong class="text-text">Save draft</strong> to keep it to yourself, or <strong class="text-text">Publish</strong> to make version 1 that you can share.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-studio-builder.png" alt="The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-studio-builder.png</p>
+          <p class="text-xs text-muted max-w-md">The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right</figcaption>
+      </figure>
+      <h2 id="the-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The settings</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Field</th><th>What it does</th><th>Limit</th></tr></thead><tbody><tr><td><strong class="text-text">Icon</strong>, <strong class="text-text">Name</strong>, <strong class="text-text">What it is for</strong></td><td>How people find the Kee agent in the picker and the studio</td><td>Name 80 characters, description 300; 12 icons</td></tr><tr><td><strong class="text-text">Instructions</strong></td><td>What the Kee agent should always do: tone, structure, what to answer from. They guide the Kee agent; they can't give it access to anything the person using it can't read</td><td>8,000 characters</td></tr><tr><td><strong class="text-text">Model</strong></td><td><strong class="text-text">Default model</strong> or one of the models your administrator offers. <strong class="text-text">People may switch model when using it</strong> lets a person's own choice of model win where they are offered one; Ask Kee in Agile Planner has no model picker today, so a Kee agent runs on its own model</td><td></td></tr><tr><td><strong class="text-text">Knowledge</strong></td><td>What the Kee agent reads first: see below</td><td>20 in all</td></tr><tr><td><strong class="text-text">What it may do</strong></td><td>The actions it may take: see below</td><td>25 actions</td></tr><tr><td><strong class="text-text">Starters</strong></td><td>Buttons people see when they pick the Kee agent, such as "What is blocked in this sprint?"</td><td>6, of 120 characters each</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Each person may have up to 200 Kee agents.</p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Instructions reach the model on every run. Don't put anything secret in them.</p></div>
+      <h2 id="knowledge" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Knowledge</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">Knowledge</strong>, type in <strong class="text-text">Find a space, work item, saved filter or board</strong>. The search finds only what you can read yourself, and each result says which of the four kinds it is.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-studio-knowledge.png" alt="The knowledge search with one result of each kind: a space, a work item, a saved filter and a board" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-studio-knowledge.png</p>
+          <p class="text-xs text-muted max-w-md">The knowledge search with one result of each kind: a space, a work item, a saved filter and a board</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The knowledge search with one result of each kind: a space, a work item, a saved filter and a board</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Kind</th><th>What the Kee agent starts from</th></tr></thead><tbody><tr><td><strong class="text-text">Space</strong></td><td>The space, by its key: its work items are where the Kee agent looks first</td></tr><tr><td><strong class="text-text">Work item</strong></td><td>One item, such as an epic or a runbook item, by its key</td></tr><tr><td><strong class="text-text">Saved filter</strong></td><td>The <a href="search-and-filters.html" class="text-cta hover:underline">saved filter</a>'s query, which the Kee agent runs to find its items</td></tr><tr><td><strong class="text-text">Board</strong></td><td>The <a href="boards.html" class="text-cta hover:underline">board</a>: its columns, lanes and sprints</td></tr></tbody></table></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A Kee agent with knowledge can always search and read work items, and read a board it names, even with no action ticked under <strong class="text-text">What it may do</strong>.</li><li>Knowledge is always limited to what the person using the Kee agent can read. A space they can't browse or that turned Kee off, an item behind a security level they're not in, a filter they can't open, or a board with such a space, is skipped for them without its name.</li><li>Something that was deleted, or that you can no longer read, shows as <strong class="text-text">No longer available</strong> in the builder until you remove it.</li><li>The search offers boards from the first 20 you can see; open a board's space first if yours isn't listed.</li></ul>
+      <h2 id="what-it-may-do" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. What it may do</h2>
+      <p class="text-muted mb-4">Every action runs as the person using the Kee agent, with their access. Actions are in two groups.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-studio-tools.png" alt="What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-studio-tools.png</p>
+          <p class="text-xs text-muted max-w-md">What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Group</th><th>Actions</th></tr></thead><tbody><tr><td><strong class="text-text">Find and read</strong></td><td>Search work items, Read a work item, Read an item's history, Read comments, Check a query, Read a board, List sprints, Read a sprint, Read a release, Search Planner and the linked Wiki</td></tr><tr><td><strong class="text-text">Propose changes</strong></td><td>Create work items, Change work items, Move items between statuses, Comment on items, Log work, Link items, Plan sprints, Order the backlog, Connect Wiki pages, Create Wiki pages for items</td></tr></tbody></table></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Changes are never written at once. An action under <strong class="text-text">Propose changes</strong> is marked <strong class="text-text">Asks first</strong>: the Kee agent proposes the change and the person applies it, as with <a href="kee.html#changes-kee-proposes" class="text-cta hover:underline">Kee itself</a>.</li><li>The actions that reach the linked Wiki run only while Agile Planner is <a href="wiki-integration.html" class="text-cta hover:underline">linked with a Wiki</a>.</li><li>An action that can't run right now is skipped, and the builder counts the skipped ones. Plugins can add actions of their own to the list.</li><li>A Kee agent never gets the agent queue's tools or anything that administers.</li></ul>
+      <h2 id="try-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Try it</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-studio-try.png" alt="The Try it panel: a question, the Kee agent&#x27;s answer with its sources and the steps it took, and the note Not saved, counts towards your limit" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-studio-try.png</p>
+          <p class="text-xs text-muted max-w-md">The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Try it</strong> runs the Kee agent with the settings in the form, saved or not, as you. Give it a name first.</li><li>The test conversation is <strong class="text-text">not saved</strong>, and each question counts towards your day's limit of Kee.</li><li>Nothing is changed in <strong class="text-text">Try it</strong>, and Kee never proposes changes there, even when the Kee agent has change actions.</li><li>An answer shows its <strong class="text-text">Sources</strong> and how it was found. <strong class="text-text">Stop</strong> ends an answer you don't want to wait for; <strong class="text-text">Start over</strong> clears the conversation.</li><li>The answer arrives in one piece, so a long one takes a moment.</li><li>On a phone or a narrow window, <strong class="text-text">Show</strong> switches between the settings and the test conversation.</li></ul>
+      <h2 id="draft-published-and-versions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Draft, published and versions</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A new Kee agent is a <strong class="text-text">Draft</strong>: only you see it and it can't be shared. <strong class="text-text">Publish</strong> makes version 1.</li><li>On a published Kee agent, <strong class="text-text">Publish changes</strong> makes a new version. The header says <strong class="text-text">Published · version N</strong>, or <strong class="text-text">Unsaved changes</strong>.</li><li><strong class="text-text">Version history</strong> lists every version with what changed and who changed it. <strong class="text-text">Restore</strong> publishes an old version's settings again as a new version; nothing is rewritten, and changes you haven't published are replaced. The last 100 versions are kept.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-studio-versions.png" alt="Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-studio-versions.png</p>
+          <p class="text-xs text-muted max-w-md">Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Next: <a href="kee-agents-share.html" class="text-cta hover:underline">share it</a>, then <a href="kee-agents-use.html" class="text-cta hover:underline">use it in Ask Kee</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

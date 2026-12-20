@@ -114,6 +114,7 @@ window.VC_NEW = {
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
+  "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
   "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
   "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
   "depotex/docs/alerts.html": "2026-10-13",
@@ -268,6 +269,10 @@ window.VC_NEW = {
   "planner/docs/import.html": "2026-12-14",
   "planner/docs/insights.html": "2026-12-06",
   "planner/docs/item-templates.html": "2026-12-06",
+  "planner/docs/kee-agents-build.html": "2026-12-20",
+  "planner/docs/kee-agents-share.html": "2026-12-20",
+  "planner/docs/kee-agents-use.html": "2026-12-20",
+  "planner/docs/kee-studio.html": "2026-12-20",
   "planner/docs/kee.html": "2026-12-14",
   "planner/docs/licence-tiers.html": "2026-12-04",
   "planner/docs/link-types.html": "2026-12-04",
@@ -794,6 +799,7 @@ window.VC_NEW = {
    "goals-and-status-updates": "2026-12-14",
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
+   "kee-studio": "2026-12-20",
    "plugins": "2026-12-14",
    "safe": "2026-12-14",
    "search": "2026-12-06",
@@ -814,8 +820,12 @@ window.VC_NEW = {
   "planner/docs/insights.html": {
    "below-the-board-s-reports": "2026-12-14"
   },
+  "planner/docs/kee.html": {
+   "ask-with-a-kee-agent": "2026-12-20"
+  },
   "planner/docs/permissions.html": {
-   "api-token-scopes": "2026-12-14"
+   "api-token-scopes": "2026-12-14",
+   "kee-studio": "2026-12-20"
   },
   "planner/docs/rest-api.html": {
    "ai-agents": "2026-12-14",
@@ -831,6 +841,7 @@ window.VC_NEW = {
    "goals-and-status-updates": "2026-12-14",
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
+   "kee-studio": "2026-12-20",
    "links-with-other-installations": "2026-12-14",
    "planning-board": "2026-12-14",
    "plugins": "2026-12-14",
