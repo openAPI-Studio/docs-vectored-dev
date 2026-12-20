@@ -820,6 +820,8 @@ window.VC_NEW = {
    "wiki-integration": "2026-12-14"
   },
   "planner/docs/fields.html": {
+   "formulas-and-roll-ups": "2026-12-20",
+   "rules-that-show-hide-or-require-a-field": "2026-12-20",
    "the-default-layout": "2026-12-06"
   },
   "planner/docs/getting-around.html": {
@@ -864,6 +866,9 @@ window.VC_NEW = {
    "teams": "2026-12-06",
    "time-tracking": "2026-12-06",
    "wiki-integration": "2026-12-14"
+  },
+  "planner/docs/search-and-filters.html": {
+   "more-you-can-ask-in-a-query": "2026-12-20"
   },
   "planner/docs/spaces.html": {
    "all-spaces": "2026-12-15",
