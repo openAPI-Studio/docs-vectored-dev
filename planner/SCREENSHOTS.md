@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-254 screenshots. Save each one into `planner/assets/` using the
+256 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -61,6 +61,10 @@ realistic but fictional names and figures rather than real people's data.
       The Add a field dialog for a dropdown field
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
+- [ ] `fields-layout-rules.png`
+      A field's rules in the layout editor: require Root cause when Resolution is Fixed
+- [ ] `fields-rollup-settings.png`
+      The settings of a roll-up field: sum of Story points over everything below
 - [ ] `fields-layout-default.png`
       The Default field layout: everyday fields, no token fields, Security level not on Create
 - [ ] `fields-layout.png`
