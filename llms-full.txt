@@ -13051,7 +13051,7 @@ The App does **not** collect, process, store, or transmit any of the following:
 
 - Content of diagrams, markdown, polls, or any user-created macro content
 
-**One thing to be clear about: this documentation website is not the App.** The site you are reading right now (docs.vectored.dev) uses cookieless analytics to count page views, described in the [main privacy policy](https://docs.vectored.dev/privacy.html#website). That measures *documentation pages* only. It collects nothing from Macro Toolkit inside Confluence, sees none of your macro content, and does not change anything above — installing and using the App still sends us nothing.
+**One thing to be clear about: this documentation website is not the App.** The site you are reading right now (docs.vectored.dev) uses analytics to count page views (Google Analytics only if you accept cookies), described in the [main privacy policy](https://docs.vectored.dev/privacy.html#website). That measures *documentation pages* only. It collects nothing from Macro Toolkit inside Confluence, sees none of your macro content, and does not change anything above — installing and using the App still sends us nothing.
 
 ### 3. Data Storage & Processing
 
@@ -17128,7 +17128,7 @@ The extension contains no analytics SDK, no remote configuration and no update-c
 
 This list is about Vectored, and it holds unconditionally. If you connect an AI provider, Framelog talks to *that provider* using *your* key — not to us, and we learn nothing about it. See [section 7](#ai) and the [AI features documentation](https://docs.vectored.dev/lens/docs/../docs/ai.html).
 
-**One thing to be clear about: this documentation website is not Framelog.** The site you are reading right now (docs.vectored.dev) uses cookieless analytics to count page views, described in the [main privacy policy](https://docs.vectored.dev/lens/docs/privacy.html#website). That measures *documentation pages* only. It collects nothing from the Framelog extension, sees none of your captures, projects or settings, and does not change anything above — installing and using Framelog still sends us nothing.
+**One thing to be clear about: this documentation website is not Framelog.** The site you are reading right now (docs.vectored.dev) uses analytics to count page views (Google Analytics only if you accept cookies), described in the [main privacy policy](https://docs.vectored.dev/lens/docs/privacy.html#website). That measures *documentation pages* only. It collects nothing from the Framelog extension, sees none of your captures, projects or settings, and does not change anything above — installing and using Framelog still sends us nothing.
 
 ### 3. What is stored, and where
 
@@ -17425,7 +17425,7 @@ The extension contains no analytics SDK, no remote configuration and no update-c
 
 This list is about Vectored, and it holds unconditionally. If you connect an AI provider, Framelog talks to *that provider* using *your* key — not to us, and we learn nothing about it. See [section 7](#ai) and the [AI features documentation](https://docs.vectored.dev/lens/docs/ai.html).
 
-**One thing to be clear about: this documentation website is not Framelog.** The site you are reading right now (docs.vectored.dev) uses cookieless analytics to count page views, described in the [main privacy policy](https://docs.vectored.dev/privacy.html#website). That measures *documentation pages* only. It collects nothing from the Framelog extension, sees none of your captures, projects or settings, and does not change anything above — installing and using Framelog still sends us nothing.
+**One thing to be clear about: this documentation website is not Framelog.** The site you are reading right now (docs.vectored.dev) uses analytics to count page views (Google Analytics only if you accept cookies), described in the [main privacy policy](https://docs.vectored.dev/privacy.html#website). That measures *documentation pages* only. It collects nothing from the Framelog extension, sees none of your captures, projects or settings, and does not change anything above — installing and using Framelog still sends us nothing.
 
 ### 3. What is stored, and where
 
@@ -18295,13 +18295,13 @@ Source: https://docs.vectored.dev/privacy.html
 
 ## Privacy Policy
 
-Last updated: November 2026 · Effective: June 1, 2026
+Last updated: December 2026 · Effective: June 1, 2026
 
 ### 1. Introduction
 
 This Privacy Policy describes how Vectored ("we", "us", "our") handles information in connection with our applications distributed through the Atlassian Marketplace. We are committed to protecting the privacy and security of our users.
 
-Sections 2 through 4 describe our apps, which collect nothing on their own. The one exception is feedback you choose to send from API Studio for VS Code and desktop, covered in section 6. This documentation website is separate and is covered in section 5. This policy applies to all Vectored apps, including:
+Sections 2 through 4 describe our apps, which collect nothing on their own. The one exception is feedback you choose to send from API Studio for VS Code and desktop, covered in section 6. Our websites are separate and are covered in section 5. This policy applies to all Vectored apps, including:
 
 - **Macro Toolkit** — Confluence macros for diagrams, polls, charts, and more
 
@@ -18354,27 +18354,32 @@ Most functionality operates entirely client-side with no external calls. The fol
 
 - FormForge and API Studio for Confluence make no external network calls whatsoever
 
-- Our apps use no third-party analytics, advertising, or data-processing services (see section 5 for this documentation website)
+- Our apps use no third-party analytics, advertising, or data-processing services (see section 5 for our websites)
 
-### 5. This Documentation Website
+### 5. Our Websites
 
-Everything above describes the apps themselves. This website (docs.vectored.dev) is a separate, static documentation site, and it does use privacy-preserving analytics so we can see which pages are actually useful.
+Everything above describes the apps themselves. Our websites, vectored.dev and this documentation site docs.vectored.dev, are separate. They use analytics so we can see which pages are actually useful: a cookieless counter for every visit, and Google Analytics only if you agree to it.
 
 | Service | Data Collected | Purpose |
 | --- | --- | --- |
-| Cloudflare Web Analytics | Page URL, referrer, country, browser and device type, page load timings | Aggregate page view counts |
+| Cloudflare Web Analytics | Page URL, referrer, country, browser and device type, page load timings. No cookies | Aggregate page view counts |
+| Google Analytics (via Google Tag Manager) | Only if you press Accept: pages viewed, referrer, approximate location, browser and device type, and a random visitor ID kept in _ga cookies for up to 2 years | Understanding how visitors find and use our pages |
 
-- **No cookies.** Nothing is written to cookies or to browser storage, so no consent banner is needed
+- **Google Analytics is off until you say yes.** Nothing from Google loads until you press Accept on the cookie banner. If you decline, or never answer, Google receives nothing from these sites
 
-- **No cross-site tracking.** You are not given an identifier, and nothing follows you to other sites
+- **One choice, both sites.** We remember your answer in a first-party cookie, vc_consent, set for vectored.dev and its subdomains for 180 days. It holds only your choice
 
-- **No personal data.** Measurements are aggregated; your IP address is used only in transit to derive an approximate country and is never stored by us
+- **Change your mind any time.** Use [Cookie settings](#) here or in the footer of either site. Withdrawing consent stops Google Analytics and deletes its cookies
 
-- The beacon is skipped entirely if your browser sends Do Not Track or Global Privacy Control
+- **No advertising.** Ad storage, ad personalisation and sharing data for ads stay switched off. We do not sell your data or use it to build ad profiles
 
-- This applies to the website only. Installing or using our apps sends us nothing, except feedback you choose to submit — see sections 2 through 4 and section 6
+- **Do Not Track is respected.** If your browser sends Do Not Track or Global Privacy Control, we treat it as a no: the Cloudflare beacon is skipped and the banner is not shown
 
-This site is hosted on GitHub Pages and served over Cloudflare. Like any web host, they process standard request logs to deliver the page. Web fonts are loaded from Google Fonts.
+- **Google as processor.** Google processes Google Analytics data on our behalf under its [data processing terms](https://business.safety.google/adsprocessorterms/) and may process it outside the EU under the EU Standard Contractual Clauses. See [how Google uses data from sites that use its services](https://policies.google.com/technologies/partner-sites)
+
+- This applies to the websites only. Installing or using our apps sends us nothing, except feedback you choose to submit — see sections 2 through 4 and section 6
+
+This documentation site is hosted on GitHub Pages and served over Cloudflare; vectored.dev is hosted on AWS Amplify. Like any web host, they process standard request logs to deliver the page. Web fonts are loaded from Google Fonts.
 
 ### 6. API Studio In-App Feedback
 
