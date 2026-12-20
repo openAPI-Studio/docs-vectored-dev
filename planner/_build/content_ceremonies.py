@@ -29,6 +29,7 @@ CEREMONIES = [
                 "Keep time|With a timer set, choose **Start timer** to count down for the current person. Moving to the next person resets it.",
             ]),
             SHOT("ceremonies-standup.png", "Standup mode: one person's items with the goals, idle and flagged badges and the timer"),
+            P("The standup shows each person's work as the board's cards, problems first, and ends on the sprint goal. See [Standup](standup.html)."),
             H("Sprint review"),
             P("**Review** shows the sprint's done and not done work (the items you can see), the committed scope, the release notes of the releases its done items are in, and feedback. Members can add feedback; **Make a backlog item** turns feedback into a work item in the space (with **Run ceremonies**)."),
             SHOT("ceremonies-review.png", "The sprint review page with feedback"),

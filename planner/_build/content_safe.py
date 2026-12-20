@@ -64,6 +64,7 @@ SAFE = [
             H("The program board"),
             P("Each Feature or Enabler sits in its team's row, at the iteration of its last story in the PI's sprints. Milestones run along the top. A dependency is marked **Late** when the work it waits on lands in a later iteration. Under the board are the PI objectives and the risks by ROAM."),
             SHOT("safe-program-board.png", "The program board with two teams, a milestone and a late dependency"),
+            NOTE("The program board has a new screen, switched on per train: dependencies in words on both cards with **Confirm**, capacity per cell, rows by team or objective, and a baseline. See [Program board](program-board.html)."),
             H("PI objectives and business value"),
             P("Each team and the ART have objectives, **Committed** or **Uncommitted**. **Planned business value** and **Actual business value** (1 to 10) are set by Business Owners only, never by the Release Train Engineer. Predictability is the actual over the planned business value of committed objectives, per team and for the train."),
             SHOT("safe-objectives.png", "PI objectives with planned and actual business value and the train's predictability"),

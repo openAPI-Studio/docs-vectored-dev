@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint board — Agile Planner Docs</title>
+  <meta name="description" content="A Scrum board's new screen: one sprint at a time, a summary line, lanes by feature or person, quick filters, moves with Undo">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg></div>
+      <h1 class="vc-h1">Sprint board</h1>
+      <p class="vc-lede">A Scrum board's new screen: one sprint at a time, a summary line, lanes by feature or person, quick filters, moves with Undo</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">This page describes the <strong class="text-text">new board</strong>. A board opens on the classic board until one of its admins switches it; see <a href="boards-whats-new.html#try-the-new-board-and-go-back" class="text-cta hover:underline">What changed on boards</a>. The classic board is described in <a href="boards.html" class="text-cta hover:underline">Boards and backlog</a>.</p></div>
+      <p class="text-muted mb-4">The Sprint board is a Scrum board's new screen, in a space's <strong class="text-text">Sprint</strong> tab and on the board's own page. It shows one sprint at a time: the columns of the board, the sprint's cards in lanes, a summary line that says how the sprint is doing, and a <strong class="text-text">Details</strong> panel behind it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/sprint-board.png" alt="The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">sprint-board.png</p>
+          <p class="text-xs text-muted max-w-md">The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature</figcaption>
+      </figure>
+      <h2 id="the-header" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The header</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Sprint</strong>: the sprint the board shows. It opens on the running sprint. The list holds the board's open sprints (a future one reads "(not started)") and <strong class="text-text">All work on this board</strong>.</li><li>Tags for the program increment and iteration ("PI 3 · iteration 2 of 5") on a board of a SAFe train, and the sprint's dates.</li><li><strong class="text-text">Standup view</strong> opens the <a href="standup.html" class="text-cta hover:underline">standup</a> for the sprint.</li><li><strong class="text-text">Ceremonies</strong>: the review, refinement, story map, retrospectives and calendar, as on the <a href="ceremonies.html" class="text-cta hover:underline">ceremonies bar</a>.</li><li><strong class="text-text">Board settings</strong> opens the <a href="board-settings.html" class="text-cta hover:underline">board's settings</a>.</li><li><strong class="text-text">More board actions</strong>: <strong class="text-text">Releases</strong>, <strong class="text-text">Backlog</strong>, <strong class="text-text">Back to the classic board</strong> and, for the board's admins, <strong class="text-text">Use the classic board for everyone</strong>.</li><li><strong class="text-text">Add item</strong> opens New work item with the board's space; the new item goes into the sprint shown.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A board over several spaces, opened on its own page, has no single space: <strong class="text-text">Add item</strong>, <strong class="text-text">Standup view</strong>, <strong class="text-text">Ceremonies</strong> and <strong class="text-text">Releases</strong> are left out there.</p></div>
+      <h2 id="which-sprint-the-board-shows" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Which sprint the board shows</h2>
+      <p class="text-muted mb-4">The board shows the running sprint. With parallel sprints it shows the first one running, and the picker lists the others. Pick <strong class="text-text">All work on this board</strong> to see every card the board's query matches, in every sprint and outside them; the summary line then says "All the work on this board, in every sprint and outside them."</p>
+      <p class="text-muted mb-4">When no sprint is running, the board shows all its work and says "No sprint is running. This is all the work on the board." Column counts, lanes, the open-card limit and WIP warnings count the sprint shown. A WIP limit that blocks moves still counts the whole board.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/sprint-board-picker.png" alt="The Sprint picker open, with the running sprint, a sprint not started and All work on this board" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">sprint-board-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Sprint picker open, with the running sprint, a sprint not started and All work on this board</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Sprint picker open, with the running sprint, a sprint not started and All work on this board</figcaption>
+      </figure>
+      <h2 id="the-summary-line" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The summary line</h2>
+      <p class="text-muted mb-4">One line above the board, updated as cards move:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Goal</strong>: the sprint goal, or "No sprint goal yet".</li><li>Progress and pace: "13 of 20 pts, day 6 of 10, on pace", "ahead of pace" or how much the sprint is behind. Pace compares what is done with the committed scope over the sprint's working days.</li><li>Scope: "5 pts added after start" (or the number of items on a board that counts items).</li><li>Capacity: "Asha over capacity", or "Asha and 2 more over capacity".</li><li>A chip with the number of <a href="planner-suggestions.html" class="text-cta hover:underline">planner suggestions</a>, when the board makes them and there are some.</li></ul>
+      <p class="text-muted mb-4"><strong class="text-text">Details</strong> opens the board details: <strong class="text-text">Load per person</strong> (each person's load of their capacity), <strong class="text-text">Scope changes since the start</strong> (what was added and removed, and when), and <strong class="text-text">Limits, idle work and burndown</strong> (columns and people over their limits, items idle for the number of days the <a href="ceremonies.html#ceremony-settings" class="text-cta hover:underline">ceremony settings</a> name, the token budget when the sprint has one, and "Burndown: 12 remaining of 34 committed"). The burndown is a report and needs <span class="font-mono text-sm break-words">reports:view</span> in the board's spaces. Everything counts only the items you can see.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/sprint-board-details.png" alt="Board details: load per person, scope changes since the start, and limits, idle work and burndown" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">sprint-board-details.png</p>
+          <p class="text-xs text-muted max-w-md">Board details: load per person, scope changes since the start, and limits, idle work and burndown</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board details: load per person, scope changes since the start, and limits, idle work and burndown</figcaption>
+      </figure>
+      <h2 id="lanes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Lanes</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Lanes</strong> in the filter bar groups the rows: <strong class="text-text">Feature</strong>, <strong class="text-text">Objective</strong>, <strong class="text-text">Person</strong> or <strong class="text-text">None</strong>, plus the board's own grouping when it is another one (<strong class="text-text">Priority</strong>, <strong class="text-text">Queries</strong>, <strong class="text-text">Parent</strong>) and <strong class="text-text">Class of service</strong> when the board has a class with a lane of its own. The board's admins choose the lanes the board opens with; your own choice applies to you only.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Lanes by <strong class="text-text">Feature</strong> put a card under its nearest parent on the Feature level, or under its direct parent when it has none. Each lane shows its progress, such as "8 of 13 points done".</li><li>The bottom lane holds the rest: <strong class="text-text">No feature</strong>, <strong class="text-text">Unassigned</strong>, <strong class="text-text">No objective</strong> or <strong class="text-text">Everything else</strong>. While a sprint is shown, <strong class="text-text">No feature</strong> says "Anything added after the iteration started lands here until someone links it to a feature."</li><li>Lanes by <strong class="text-text">Objective</strong> hold every card under <strong class="text-text">No objective</strong> until features are linked to PI objectives.</li><li>The board's settings can put lanes with blocked or late work first, shrink lanes that are fully done to one line, and hide empty lanes (<a href="board-settings.html#swimlanes" class="text-cta hover:underline">Swimlanes</a>).</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/sprint-board-lanes.png" alt="The Lanes switch open, and lanes by feature with the No feature lane at the bottom" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">sprint-board-lanes.png</p>
+          <p class="text-xs text-muted max-w-md">The Lanes switch open, and lanes by feature with the No feature lane at the bottom</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Lanes switch open, and lanes by feature with the No feature lane at the bottom</figcaption>
+      </figure>
+      <h2 id="filters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Filters</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Filter cards</strong> narrows the cards by text, and the <strong class="text-text">Type</strong>, <strong class="text-text">Person</strong>, <strong class="text-text">Priority</strong> and <strong class="text-text">Label</strong> dropdowns by one value each. They narrow the cards the board has loaded (the first 200 of a column, and more after <strong class="text-text">Load more cards</strong>).</p>
+      <p class="text-muted mb-4">Quick filters are one click each: the board's own, in its order, then <strong class="text-text">Blocked</strong>, <strong class="text-text">Added after start</strong> and <strong class="text-text">Moved since yesterday</strong>. "Yesterday" is the working day before today in your time zone, so on Monday it looks back to Friday. The board's admins can add <strong class="text-text">Mine</strong>, <strong class="text-text">Past target</strong>, <strong class="text-text">Unassigned</strong> and <strong class="text-text">Bugs only</strong>, and filters of their own (<a href="board-settings.html#filters" class="text-cta hover:underline">Filters</a>).</p>
+      <p class="text-muted mb-4">The lanes and quick filters you pick stay in your browser. On a board with <strong class="text-text">Remember each person's filters</strong> switched on they are kept with your account instead, so they follow you to another browser. The text filter and the dropdowns are not remembered.</p>
+      <h2 id="cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Cards</h2>
+      <p class="text-muted mb-4">A card always shows its work type, key, title and owner ("No owner yet" without one), why it is <a href="blocking-work.html" class="text-cta hover:underline">blocked</a> and the dependency it waits for or gives to ("Needs PAY-12 from Payments"). The board's admins choose the optional fields and their order (<a href="board-settings.html#cards" class="text-cta hover:underline">Cards</a>): the estimate, the days in the column ("3 days here"; "9 days here, usually 2" when the card is slow), checklist progress ("2 of 5 checks"), the priority when High or Highest, the due date when within 5 days or past, the parent feature, labels and more.</p>
+      <p class="text-muted mb-4">Some tags appear only when they apply: "Added day 4" for work added after the sprint started, "Carried over from Sprint 11", and "Past its target". Done work is shown as one-line rows unless the board's settings say <strong class="text-text">Full cards</strong>.</p>
+      <h2 id="moving-cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Moving cards</h2>
+      <p class="text-muted mb-4">Drag a card by its handle to another column, another place or another lane. A drop in another feature's lane makes that feature the card's parent; a drop in a person's lane assigns it; a drop in the bottom lane clears the feature or the assignee. Lanes by priority, by query and by objective can't be dropped into: change that on the card instead.</p>
+      <p class="text-muted mb-4">Without a mouse: focus the card's handle and press the arrow keys to move the card between columns and lanes; Escape cancels a drag. Alt with Left or Right moves a focused card to the next column, Alt with Up or Down one place. Space opens the <strong class="text-text">Move</strong> dialog; Enter opens the item. On a phone the board shows one column at a time and cards move with the <strong class="text-text">Move</strong> dialog.</p>
+      <p class="text-muted mb-4">When several transitions lead into a column, or the column has a checklist to confirm, the <strong class="text-text">Move</strong> dialog asks before the card moves. Every move ends in a message that says where the card went ("PAY-42 moved to In Review, now under Checkout. Everyone on the board sees it.") with <strong class="text-text">Undo</strong> for five seconds. When the workflow has no transition back, the message says "This move can't be undone from here: the workflow has no way back."</p>
+      <figure class="shot mb-6">
+        <img src="../assets/sprint-board-move-undo.png" alt="A card just moved, with the message that says where it went and Undo" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">sprint-board-move-undo.png</p>
+          <p class="text-xs text-muted max-w-md">A card just moved, with the message that says where it went and Undo</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A card just moved, with the message that says where it went and Undo</figcaption>
+      </figure>
+      <h2 id="blocking-a-card" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Blocking a card</h2>
+      <p class="text-muted mb-4">Choose the card's block button, or press B on a focused card, to block it with a reason. See <a href="blocking-work.html" class="text-cta hover:underline">Blocking work</a>.</p>
+      <h2 id="what-stays-the-same" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. What stays the same</h2>
+      <p class="text-muted mb-4">WIP limits, column policies, live updates, very large boards, planning poker, the backlog and the permissions work as described in <a href="boards.html" class="text-cta hover:underline">Boards and backlog</a>. The backlog and the Plan tab show the same facts on each row as the card on the board: owner, priority, estimate, and blocked, dependency, added after the start and carried over when they apply.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

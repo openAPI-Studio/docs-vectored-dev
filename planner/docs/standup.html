@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standup — Agile Planner Docs</title>
+  <meta name="description" content="Standup view: go through the sprint one person or one status lane at a time, problems first, and end on the sprint goal">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h1 class="vc-h1">Standup</h1>
+      <p class="vc-lede">Standup view: go through the sprint one person or one status lane at a time, problems first, and end on the sprint goal</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The standup goes through the running sprint one turn at a time: a person, or a status lane. Each turn shows that person's work as the cards of the board, problems first, and the standup ends on the sprint goal.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/standup-turn.png" alt="A standup turn: one person&#x27;s cards under Problems first and Other work, with the counts and the timer" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">standup-turn.png</p>
+          <p class="text-xs text-muted max-w-md">A standup turn: one person's cards under Problems first and Other work, with the counts and the timer</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A standup turn: one person's cards under Problems first and Other work, with the counts and the timer</figcaption>
+      </figure>
+      <h2 id="open-the-standup" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Open the standup</h2>
+      <p class="text-muted mb-4">On the new <a href="sprint-board.html" class="text-cta hover:underline">Sprint board</a>, choose <strong class="text-text">Standup view</strong>. On the classic board, choose <strong class="text-text">Standup</strong> on the <a href="ceremonies.html" class="text-cta hover:underline">ceremonies bar</a>. The page is titled "Standup:" with the sprint's name. When no sprint is running it says "No sprint is running on this board."</p>
+      <h2 id="what-a-turn-shows" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What a turn shows</h2>
+      <p class="text-muted mb-4">The top of the page has the product goal and the sprint goal, and counts for the sprint: "12 of 30 items left", "4 moved since yesterday", "2 idle" and "1 flagged". Below, the cards of the person whose turn it is, in the board's own card layout:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Problems first</strong>: blocked cards with their reason and days, a card waiting for a dependency past the day it was promised ("PAY-12 was promised for 14 Jan"), cards past their target, cards that are <strong class="text-text">Slower than usual</strong>, and idle cards.</li><li><strong class="text-text">Other work</strong>: the rest of the person's open cards. A card that changed status since the last working day carries <strong class="text-text">Moved since yesterday</strong>.</li><li><strong class="text-text">Done</strong>: what the person finished, as one-line rows.</li></ul>
+      <p class="text-muted mb-4">"Yesterday" is the working day before today in your time zone, on the team's working days: on Monday it looks back to Friday, and after a holiday to the day before it. The <strong class="text-text">Moved since yesterday</strong> quick filter on the board uses the same day.</p>
+      <h2 id="going-through-the-turns" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Going through the turns</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Next person</strong> and <strong class="text-text">Previous person</strong> (or <strong class="text-text">Next lane</strong> and <strong class="text-text">Previous lane</strong>), or the Left and Right arrow keys. The page says where you are: "3 of 7".</li><li><strong class="text-text">Start timer</strong> counts down the seconds per person; <strong class="text-text">Pause timer</strong> stops it. The timer starts full on every turn.</li><li><strong class="text-text">End on the goal</strong> goes to the last step.</li><li><strong class="text-text">Standup settings</strong> opens the <a href="ceremonies.html#ceremony-settings" class="text-cta hover:underline">ceremony settings</a>: whether the standup goes through people or status lanes, the order of people, the seconds per person and the days before an item is idle.</li></ul>
+      <h2 id="the-wrap-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. The wrap-up</h2>
+      <p class="text-muted mb-4">After the last turn comes <strong class="text-text">Wrap-up</strong>: the <strong class="text-text">Sprint goal</strong> (or "This sprint has no goal yet."), the product goal, how much is done ("13 of 20 points done"), "Day 6 of 10", and the pace: <strong class="text-text">On pace</strong>, <strong class="text-text">Ahead of pace</strong> or how far behind.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/standup-wrap-up.png" alt="The standup&#x27;s wrap-up step with the sprint goal, what is done and the pace" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">standup-wrap-up.png</p>
+          <p class="text-xs text-muted max-w-md">The standup's wrap-up step with the sprint goal, what is done and the pace</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The standup's wrap-up step with the sprint goal, what is done and the pace</figcaption>
+      </figure>
+      <h2 id="who-sees-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who sees what</h2>
+      <p class="text-muted mb-4">The standup is for the members of the board's spaces and shows only items in spaces where you are a member, and only the items you can see.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

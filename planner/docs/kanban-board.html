@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban board — Agile Planner Docs</title>
+  <meta name="description" content="A Kanban board's new screen: flow on the summary line, age against the service target on every card, classes of service as lanes">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg></div>
+      <h1 class="vc-h1">Kanban board</h1>
+      <p class="vc-lede">A Kanban board's new screen: flow on the summary line, age against the service target on every card, classes of service as lanes</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">This page describes the <strong class="text-text">new board</strong>. A board opens on the classic board until one of its admins switches it; see <a href="boards-whats-new.html#try-the-new-board-and-go-back" class="text-cta hover:underline">What changed on boards</a>. The classic board is described in <a href="boards.html" class="text-cta hover:underline">Boards and backlog</a>.</p></div>
+      <p class="text-muted mb-4">The Kanban board is a Kanban board's new screen, in a space's <strong class="text-text">Flow</strong> tab and on the board's own page. A Scrumban space's board and a solution train's Kanban open on it too. It shows the flow of work: how long work takes, how old each card is against its target, and what is ready to pull.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kanban-board.png" alt="The Kanban board: the summary line with cycle time and throughput, an Expedite lane, a split column and cards with their age" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kanban-board.png</p>
+          <p class="text-xs text-muted max-w-md">The Kanban board: the summary line with cycle time and throughput, an Expedite lane, a split column and cards with their age</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Kanban board: the summary line with cycle time and throughput, an Expedite lane, a split column and cards with their age</figcaption>
+      </figure>
+      <h2 id="the-header" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The header</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A tag with the train on a board of a SAFe train, and "Service target 6 days" when the board has a <a href="board-settings.html#ageing-scope-and-suggestions" class="text-cta hover:underline">service target</a>.</li><li><strong class="text-text">Backlog</strong>, as a button while the board keeps its first column in a backlog, otherwise under <strong class="text-text">More board actions</strong>. It opens the space's Plan tab where the space has one, else the board's backlog.</li><li><strong class="text-text">Board settings</strong> opens the <a href="board-settings.html" class="text-cta hover:underline">board's settings</a>.</li><li><strong class="text-text">More board actions</strong>: <strong class="text-text">Releases</strong>, <strong class="text-text">Back to the classic board</strong> and, for the board's admins, <strong class="text-text">Use the classic board for everyone</strong>.</li><li><strong class="text-text">Add item</strong> opens New work item with the board's space.</li></ul>
+      <h2 id="the-summary-line" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The summary line</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Cycle time</strong>: "85% finish within 6 days", in amber when that is over the service target.</li><li><strong class="text-text">Throughput</strong>: "7 items a week".</li><li>"Oldest in flight: PAY-31, day 11", in red when the item is past its target.</li><li>A chip with the forecast, "Forecast: work in progress 85% likely done in 9 days" (Pro), and one with the number of <a href="planner-suggestions.html" class="text-cta hover:underline">planner suggestions</a>.</li><li>People over the limit per person: "Asha over limit".</li></ul>
+      <p class="text-muted mb-4">The flow figures need <a href="flow-metrics.html" class="text-cta hover:underline">flow metrics</a> switched on in the board's space and <span class="font-mono text-sm break-words">reports:view</span>. Without them the line says how many open items the board has.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Details</strong> opens the board details: <strong class="text-text">Cycle time by class of service</strong> (finished items, half within, 85% within, and the share within the class's target, over the last 90 days), <strong class="text-text">Oldest work in progress</strong> (the 20 oldest items with their column) and <strong class="text-text">Limits and flow</strong> (work in progress against the sum of the in-progress columns' limits, people over the limit per person and, on Pro, flow efficiency).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kanban-board-details.png" alt="Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kanban-board-details.png</p>
+          <p class="text-xs text-muted max-w-md">Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow</figcaption>
+      </figure>
+      <h2 id="age-on-cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Age on cards</h2>
+      <p class="text-muted mb-4">A card in progress shows a bar with its age: "Day 2 of 6". The age counts from the day the card was committed, which is the day it first entered an in-progress status, not from the day the item was created. The target is the service target of the card's class of service, else the board's.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Amber from four fifths of the target on.</li><li>Red past the target: "Day 11, 5 over". The same cards match the <strong class="text-text">Past target</strong> quick filter.</li><li>"Day 3" alone when the card has no target.</li><li>Done work shows how long each item took ("4d").</li></ul>
+      <p class="text-muted mb-4">Ages need flow metrics switched on in the space and <span class="font-mono text-sm break-words">reports:view</span>. Without them a card shows its days in the column instead.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kanban-board-card-age.png" alt="Three cards: one within its target, one near it in amber and one past it in red" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kanban-board-card-age.png</p>
+          <p class="text-xs text-muted max-w-md">Three cards: one within its target, one near it in amber and one past it in red</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Three cards: one within its target, one near it in amber and one past it in red</figcaption>
+      </figure>
+      <h2 id="other-notes-on-a-card" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Other notes on a card</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Next to pull</strong>: the top card of each lane in the first column.</li><li>"Due 15 Jan" on open cards with a due date, and "Start by 6 Jan" on work not started: the due date less the card's target days.</li><li>"Waiting 2 days for Review" on a card in the finished half of a split column.</li><li>"9 days here, usually 2" when a card stays in a column longer than usual.</li></ul>
+      <p class="text-muted mb-4">New Kanban boards show no priority on cards: the class of service says what goes first. Switch <strong class="text-text">Priority</strong> on under <a href="board-settings.html#cards" class="text-cta hover:underline">Cards</a> to show it.</p>
+      <h2 id="columns" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Columns</h2>
+      <p class="text-muted mb-4">A column's header counts its cards against its limit: "3 of 4", "4 of 4, full", "5 of 4, over limit", and "2, under the minimum of 3". A column's entry and exit policies show under its name.</p>
+      <p class="text-muted mb-4">A column split into Doing and Done shows two halves, <strong class="text-text">Doing</strong> and <strong class="text-text">Finished, ready to pull</strong>; a card can be dropped on either. The limit counts both.</p>
+      <p class="text-muted mb-4">The Done column says what it holds and when it clears: "9 in 14 days" and "Clears after 14 days.", or "9 this week" and "Clears every week." on a board whose Done column clears every Monday.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/kanban-board-split-column.png" alt="A split column with its Doing and Finished, ready to pull halves, its limit and its policies" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kanban-board-split-column.png</p>
+          <p class="text-xs text-muted max-w-md">A split column with its Doing and Finished, ready to pull halves, its limit and its policies</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A split column with its Doing and Finished, ready to pull halves, its limit and its policies</figcaption>
+      </figure>
+      <h2 id="classes-of-service" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Classes of service</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Lanes</strong> offers <strong class="text-text">Class of service</strong> when the board has a class with a lane of its own, besides <strong class="text-text">Feature</strong>, <strong class="text-text">Person</strong> and <strong class="text-text">None</strong>. A board with class lanes opens by class of service unless its settings name other lanes. A class lane shows its policy and its limit ("1 of 1"; "2 of 1, over limit"). Classes without a lane of their own are in <strong class="text-text">Everything else</strong>.</p>
+      <p class="text-muted mb-4">A class can be allowed to pass column limits (<strong class="text-text">May break column limits</strong>). Its cards are counted in the column like every other card, and the column is over its limit only when the other cards alone are: "5 of 4, 1 may pass the limit". When the board blocks moves over the limit, a card of that class still moves in.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The board of a new Kanban or Scrumban space starts with four classes read from the built-in <strong class="text-text">Class of service</strong> field: <strong class="text-text">Expedite</strong> (a lane of its own, one at a time, done within 2 days, may break column limits), <strong class="text-text">Fixed date</strong>, <strong class="text-text">Standard</strong> (done within 6 days) and <strong class="text-text">Intangible</strong>. Boards that existed before, and boards you create yourself, keep the classes they name.</p></div>
+      <h2 id="quick-filters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Quick filters</h2>
+      <p class="text-muted mb-4">After the board's own quick filters come <strong class="text-text">Blocked</strong>, <strong class="text-text">Past target</strong> and <strong class="text-text">Ready to pull</strong> (cards in the finished half of a split column). The text filter, the <strong class="text-text">Type</strong>, <strong class="text-text">Person</strong> and <strong class="text-text">Label</strong> dropdowns, moving cards, Undo and <a href="blocking-work.html" class="text-cta hover:underline">blocking</a> work as on the <a href="sprint-board.html#moving-cards" class="text-cta hover:underline">Sprint board</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
