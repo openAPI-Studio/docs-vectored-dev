@@ -78,7 +78,7 @@ AI = [
             P("Who may connect is the **Connect AI apps** permission (`planner_outside_apps:connect`) in **Settings → AI**, which organization administrators hold by default. Taking it away stops that person's connections; turning the switch off stops everyone's at once, on every server. Each person grants an app read, or read and write, when they connect it; an app writes only with write granted and its toolset at **Read and change**."),
             H("Toolsets"),
             TABLE(["Toolset", "What it covers", "Until you change it"], [
-                ["**Core**", "Search items with PQL, read items, their history and comments; create, change, transition and comment on items", "Read"],
+                ["**Core**", "Search items with PQL, read items, their history and comments, and a work type's fields with their options; create, change, transition and comment on items", "Read"],
                 ["**Boards and sprints**", "Boards, sprints and releases; move items into a sprint and rank the backlog", "Read"],
                 ["**Work**", "Log work, link items to each other and to Wiki pages; read an item's time in status, SLAs and approval requests", "Read"],
                 ["**Calendars**", "Calendars of people, teams and spaces: sprints, releases, ceremonies, events, due dates and who is away", "Read"],

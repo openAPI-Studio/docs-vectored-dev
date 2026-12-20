@@ -126,7 +126,7 @@ STUDIO = [
             P("Every action runs as the person using the Kee agent, with their access. Actions are in two groups."),
             SHOT("kee-studio-tools.png", "What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first"),
             TABLE(["Group", "Actions"], [
-                ["**Find and read**", "Search work items, Read a work item, Read an item's history, Read comments, Check a query, Read a board, List sprints, Read a sprint, Read a release, Search Planner and the linked Wiki"],
+                ["**Find and read**", "Search work items, Read a work item, Read an item's history, Read comments, Check a query, Read field settings, Read a board, List sprints, Read a sprint, Read a release, Search Planner and the linked Wiki"],
                 ["**Propose changes**", "Create work items, Change work items, Move items between statuses, Comment on items, Log work, Link items, Plan sprints, Order the backlog, Connect Wiki pages, Create Wiki pages for items"],
             ]),
             UL([

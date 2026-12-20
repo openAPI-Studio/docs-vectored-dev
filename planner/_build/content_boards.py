@@ -21,7 +21,7 @@ BOARDS = [
                 "Open Boards|Choose **Create board**.",
                 "Name it|Name the board and pick **Scrum** or **Kanban**.",
                 "Pick the spaces|Pick the space, or several spaces. A board over more than one space needs a Pro licence.",
-                "Narrow it (optional)|Add a query in the Planner query language, such as `type = story`. The board adds its spaces itself.",
+                "Narrow it (optional)|Add a query in the Planner query language, such as `work_type = story`. The board adds its spaces itself.",
                 "Create|Choose **Create**. The board opens with To Do, In Progress and Done.",
             ]),
             P("You need **Create boards** in every space of the board. AI agent accounts can't create or change boards."),
