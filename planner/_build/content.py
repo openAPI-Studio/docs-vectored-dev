@@ -20,6 +20,7 @@ from content_dashboards import DASHBOARDS
 from content_search import SEARCH_TAB, CLEANUP
 from content_productivity import PRODUCTIVITY
 from content_ai import AI
+from content_studio import STUDIO
 from content_wiki import WIKI
 from content_timeline import TIMELINE
 from content_automation import AUTOMATION
@@ -39,6 +40,12 @@ from content_chat import CHAT
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
     ("2026-12-20", "Planning boards", "A parent's summary bar and date fallback on a planning board now cover every item below it (grandchildren and deeper), not only its children, on the screen and in the CSV export. See [Planning and dependency board](planning-board.html#bars-and-dates)."),
+    ("2026-12-19", "Kee studio", "**Kee studio** (Pro): build Kee agents (Kee with instructions, the spaces, work items, saved filters and boards it starts from, and the actions it may take), try them, publish them with a version history, share them with people, groups, teams, a space or everyone, and pick one in Ask Kee. See [Kee studio](kee-studio.html)."),
+    ("2026-12-19", "Calendar", "The calendar page is laid out like the Wiki's: the layer list on the left with **Find a layer or calendar**, layers grouped under Plan, Team and Dates, Wiki calendars by Wiki space, **Use in another calendar app**, and the grid in a framed panel with space around it. See [Calendars](calendar.html#views-and-layers)."),
+    ("2026-12-19", "Planning", "The Plan tab, the work item panel, New work item and My work were redesigned: sprint cards with a load bar per person, View options with swimlanes, a person filter from the space header, folded empty fields and Find a field in the panel, a Fields menu and Ctrl+Enter in New work item, an overview with Needs you and your assigned items on My work, and a Total row in tables. See [The Plan tab](sprints.html#the-plan-tab) and [My work](getting-around.html#my-work)."),
+    ("2026-12-18", "Automation", "Space automations moved into the space's settings (**Automation → Automations** and **Automation runs**) and got a canvas builder with conditions, branches and loops, a template gallery that outlines what to fill in, a run log with filters and CSV download, history with restore, and import and export; global automations use the same screens. See [Automation](automation.html)."),
+    ("2026-12-18", "Calendar", "Calendars look and work like the Wiki's: a list of layers beside the grid, a glyph for each layer and event kind, a kind picker, and Month, Week with hours and Agenda. With the Wiki linked, My calendar and space calendars also show Wiki events, read only and marked as the Wiki's. See [Wiki events on your calendar](calendar.html#wiki-events-on-your-calendar)."),
+    ("2026-12-18", "Wiki", "**Settings → Applications → Add application** offers **Wiki** (on Standard, **Link an instance** opens it directly), starting the link both ways and as each person; it no longer offers another Agile Planner. See [Link with the Wiki](wiki-integration.html#link-with-the-wiki)."),
     ("2026-12-15", "Spaces", "Each space has an image (one of 24 gallery images, initials in a colour, or an uploaded PNG, JPEG or WebP up to 2 MB), shown in the spaces list, the left navigation, the space's header and the browser tab; new spaces get a random gallery image. See [Space image](spaces.html#space-image)."),
     ("2026-12-15", "Spaces", "Space settings are grouped pages (General, People, Work setup, Intake, Connections, Kee, Danger zone), and **Details** holds the image, name, key, description, category, lead, visibility, time zone and language, with an **Unsaved changes** bar. On a phone, settings open on the list of pages. See [Space settings](spaces.html#space-settings)."),
     ("2026-12-15", "Spaces", "Space categories: one list for the installation in **Settings → Planner → Space categories**; each space is in one or none, and **All spaces** filters by category. See [Space categories](spaces.html#space-categories)."),
@@ -137,7 +144,7 @@ INTRO = [
         ["**Working together**", "[Comments, files and watching](docs/collaboration.html), [notifications](docs/notifications.html) by scheme, [teams](docs/teams.html), and [time and AI token tracking](docs/time-tracking.html) with timesheets."],
         ["**Sensitive work stays private**", "[Security levels](docs/security-levels.html) hide items from everyone outside the level, in lists, search, reports and links."],
         ["**Plans and ceremonies**", "A [planning board](docs/planning-board.html) with dependencies on the Timeline tab, [ceremonies](docs/ceremonies.html) from standup to retrospectives, and [calendars](docs/calendar.html) for people, spaces and teams."],
-        ["**Automation and AI**", "[Automations](docs/automation.html) that act on a space's work, [Kee](docs/kee.html) to ask about it, people's own [AI apps](docs/ai-apps.html), and [AI agents](docs/agents.html) that take work from a queue."],
+        ["**Automation and AI**", "[Automations](docs/automation.html) that act on a space's work, [Kee](docs/kee.html) to ask about it, [Kee studio](docs/kee-studio.html) to give Kee a job, people's own [AI apps](docs/ai-apps.html), and [AI agents](docs/agents.html) that take work from a queue."],
         ["**Service and requests**", "[Time in status, SLAs and approvals](docs/service-levels.html), and [forms](docs/forms.html), a request portal and email into a space."],
         ["**Goals**", "[Goals](docs/goals.html) with key results and contributing work, and status updates with health."],
         ["**Flow and forecasts**", "[Flow metrics](docs/flow-metrics.html) from throughput to aging work, a flow strip on Kanban boards, and forecasts of when work will be done, for the spaces that turn them on."],
@@ -219,6 +226,6 @@ CHANGELOG_PAGE = [
 ]
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
-         + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
+         + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
          + AGENTS + PLUGINS + FLOW + SAFE + CHAT + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

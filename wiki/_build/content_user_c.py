@@ -402,7 +402,7 @@ USER_C = [
                   "work item list", "connected items", "linked planner", "create work item", "move work item", "pql"],
         blocks=[
             P("When an administrator links the Wiki with [Agile Planner](../../planner/), you can show work items on pages, make items from a page, move an item to done by ticking its task, and find items in the search. Everything you see comes from Agile Planner as you: you only ever see the items you could open there."),
-            NOTE("Nothing of Agile Planner shows until an administrator links the two (**Settings → Applications → Link an instance**, see [Link another installation](oauth-applications.html#link-another-installation)) and you connect your own account. Without a link, none of the blocks, menu items or steps below appear."),
+            NOTE("Nothing of Agile Planner shows until an administrator links the two (**Settings → Applications → Add application → Agile Planner**, see [Link another installation](oauth-applications.html#link-another-installation)) and you connect your own account. Without a link, none of the blocks, menu items or steps below appear."),
             H("Connect your account"),
             STEPS([
                 "Start|Open a page that shows work items and choose **Connect your account**, or go to **Profile → Connected apps → Linked installations**.",
@@ -443,6 +443,15 @@ USER_C = [
             SHOT("planner-connected-items.png", "The Work items section of a page's details panel"),
             H("Templates for items"),
             P("In a template, add a work item chip and choose **The item a page is created from**. When Agile Planner creates a page from that template for an item (for example a release's notes), the chip shows that item."),
+            H("Agile Planner dates on your calendars"),
+            P("Once you have connected your account, your [calendars](calendar.html) also show Agile Planner's dates, read live from Agile Planner as you: sprints, releases, ceremonies and events."),
+            UL([
+                "**My calendar** shows your Agile Planner **My calendar**.",
+                "A space's calendars show the dates of the Agile Planner spaces that keep their documents in this space (mapped on their **Docs** tab).",
+            ]),
+            P("They are listed under **From the planner** as chips you can hide, and each carries a small Agile Planner mark. They stay in Agile Planner: you can't change or delete them here, and **Open in the planner** opens them there. Nothing is copied into the Wiki, so they show only what you may read in Agile Planner. In the other direction, Agile Planner shows your Wiki events the same way."),
+            P("Releases are the exception: when an Agile Planner space ticks **Show its dates on the calendar**, its releases are copied into this space's calendar as real events, which everyone who reads the calendar sees. A copy carries the Agile Planner mark and, in its details, **The planner's copy** with a link to the release; the live date of the same release isn't shown twice."),
+            SHOT("calendar-planner-dates.png", "My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark"),
             H("Search"),
             P("The [search](search.html) lists **Work items** from Agile Planner next to pages, for people who connected their account. Selecting one opens it in Agile Planner."),
             H("Automations"),

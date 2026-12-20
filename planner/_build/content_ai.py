@@ -1,4 +1,4 @@
-"""Kee in Agile Planner, and people's own AI apps (/mcp/planner)."""
+"""Kee in Agile Planner, and people's own AI apps (/mcp/planner). Kee studio is content_studio.py."""
 from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT
 
 AI = [
@@ -19,6 +19,8 @@ AI = [
             ]),
             P("Kee knows where you opened it: on an item it starts from that item (**About PAY-42**), in a space it asks about that space, and elsewhere it looks across the spaces you can see. Each question is answered on its own: Kee doesn't keep the earlier questions of the panel, so say in each one what it is about."),
             NOTE("Kee never reads an item you can't see, an item behind a security level you're not in, or anything in a space that turned Kee off. Two people asking the same question can get different answers."),
+            H("Ask with a Kee agent"),
+            P("A Kee agent is Kee with a job, built in [Kee studio](kee-studio.html): instructions, what it starts from and what it may do. When Kee agents are shared with you, the picker by the question box chooses one; **Kee** means no Kee agent. A picked Kee agent shows its starters under **Ways to start**, its name is on each of its answers, and it reads only what you can read. See [Use a Kee agent in Ask Kee](kee-agents-use.html)."),
             H("Changes Kee proposes"),
             P("When you ask Kee to change something (\"comment that the totals are checked\", \"move PAY-12 to In progress\"), it doesn't change it. It shows a proposal card with what would change. Choose **Apply** to make the change as you, or **Discard**. Nothing is written until you apply it, and a proposal you leave expires after a week."),
             SHOT("kee-proposal.png", "A proposal card: a comment Kee proposes, with Apply and Discard"),

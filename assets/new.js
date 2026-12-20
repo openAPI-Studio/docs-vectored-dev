@@ -114,6 +114,7 @@ window.VC_NEW = {
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
+  "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
   "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
   "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
   "depotex/docs/alerts.html": "2026-10-13",
@@ -268,6 +269,10 @@ window.VC_NEW = {
   "planner/docs/import.html": "2026-12-14",
   "planner/docs/insights.html": "2026-12-06",
   "planner/docs/item-templates.html": "2026-12-06",
+  "planner/docs/kee-agents-build.html": "2026-12-20",
+  "planner/docs/kee-agents-share.html": "2026-12-20",
+  "planner/docs/kee-agents-use.html": "2026-12-20",
+  "planner/docs/kee-studio.html": "2026-12-20",
   "planner/docs/kee.html": "2026-12-14",
   "planner/docs/licence-tiers.html": "2026-12-04",
   "planner/docs/link-types.html": "2026-12-04",
@@ -770,6 +775,16 @@ window.VC_NEW = {
   "lens/security.html": {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
+  "planner/docs/automation.html": {
+   "export-and-import": "2026-12-19",
+   "history": "2026-12-19",
+   "the-builder": "2026-12-19",
+   "the-list": "2026-12-19",
+   "where-automations-are": "2026-12-19"
+  },
+  "planner/docs/calendar.html": {
+   "wiki-events-on-your-calendar": "2026-12-19"
+  },
   "planner/docs/events.html": {
    "ai-agents": "2026-12-14",
    "automation": "2026-12-14",
@@ -784,6 +799,7 @@ window.VC_NEW = {
    "goals-and-status-updates": "2026-12-14",
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
+   "kee-studio": "2026-12-20",
    "plugins": "2026-12-14",
    "safe": "2026-12-14",
    "search": "2026-12-06",
@@ -804,8 +820,12 @@ window.VC_NEW = {
   "planner/docs/insights.html": {
    "below-the-board-s-reports": "2026-12-14"
   },
+  "planner/docs/kee.html": {
+   "ask-with-a-kee-agent": "2026-12-20"
+  },
   "planner/docs/permissions.html": {
-   "api-token-scopes": "2026-12-14"
+   "api-token-scopes": "2026-12-14",
+   "kee-studio": "2026-12-20"
   },
   "planner/docs/rest-api.html": {
    "ai-agents": "2026-12-14",
@@ -821,6 +841,7 @@ window.VC_NEW = {
    "goals-and-status-updates": "2026-12-14",
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
+   "kee-studio": "2026-12-20",
    "links-with-other-installations": "2026-12-14",
    "planning-board": "2026-12-14",
    "plugins": "2026-12-14",
@@ -844,6 +865,9 @@ window.VC_NEW = {
    "setting-up-your-space": "2026-12-06",
    "space-categories": "2026-12-15",
    "space-image": "2026-12-15"
+  },
+  "planner/docs/sprints.html": {
+   "the-plan-tab": "2026-12-19"
   },
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
@@ -954,6 +978,9 @@ window.VC_NEW = {
   "wiki/admin/upgrades.html": {
    "new-blocks-during-an-upgrade": "2026-11-21"
   },
+  "wiki/docs/agile-planner.html": {
+   "agile-planner-dates-on-your-calendars": "2026-12-19"
+  },
   "wiki/docs/analytics.html": {
    "tidy-a-space": "2026-12-03"
   },
@@ -1051,6 +1078,7 @@ window.VC_NEW = {
    "reset-to-the-wiki-s-look": "2026-12-14"
   },
   "wiki/docs/space-sidebar.html": {
+   "hide-and-show-the-sidebar": "2026-12-19",
    "pin-a-kee-agent": "2026-12-14"
   },
   "wiki/docs/spaces.html": {

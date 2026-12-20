@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-204 screenshots. Save each one into `planner/assets/` using the
+224 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -12,6 +12,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `shell-home.png`
       Home with two spaces, and the Spaces list in the left navigation
+- [ ] `my-work-overview.png`
+      My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
 - [ ] `shell-spaces-panel.png`
       The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space settings
 - [x] `space-shell-kanban.png`
@@ -28,7 +30,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-setting-up.png`
       The Sprint tab while the space is set up
 - [ ] `space-settings-details.png`
-      Space settings: the grouped list (General, People, Work setup, Intake, Connections, Kee, Danger zone) beside the Details page
+      Space settings: the grouped list (General, People, Work setup, Intake, Automation, Connections, Kee, Danger zone) beside the Details page
 - [ ] `space-image-picker.png`
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
@@ -110,7 +112,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page.png`
       A work item on its own page
 - [x] `item-create.png`
-      The New work item dialog
+      The New work item dialog with its Fields menu
 
 ## Link types
 
@@ -147,6 +149,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `sprints-plan.png`
       The Plan tab with a running and a future sprint, the load per person and the backlog
+- [ ] `sprints-plan-view-options.png`
+      The Plan tab's View options with swimlanes by assignee
 - [ ] `sprints-start.png`
       The Start sprint dialog
 - [ ] `sprints-strip.png`
@@ -253,23 +257,35 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Calendar
 
-- [ ] `calendar-month.png`
-      The month view of a space calendar with sprints, a release, a standup and due dates
+- [x] `calendar-month.png`
+      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a program increment, a release, a standup and a due date on the grid
 - [ ] `calendar-event.png`
-      The event dialog
+      The event dialog with the kind picker open
+- [ ] `calendar-wiki-events.png`
+      My calendar with Wiki events under From the Wiki, each with the Wiki mark
 - [ ] `calendar-feeds.png`
       Calendar settings → Subscribe: feed addresses with New address and Revoke
 
 ## Automation
 
+- [ ] `automation-space-settings.png`
+      Space settings with the Automation group open: Automations and Automation runs, and the list of automations
 - [ ] `automation-list.png`
-      A space's Automations tab: automations with what starts them, who they act as and whether they run
+      The Automations list: the On switch, name, last run and who each automation acts as, with New automation, Import and Export all
 - [ ] `automation-builder.png`
-      The builder: a trigger with its filters and an action step
+      The builder canvas: the trigger card, steps, a condition with two branches and a loop, with the side panel open on a step
+- [ ] `automation-history.png`
+      The builder's History tab: saved versions with who saved them, and Restore
+- [ ] `automation-templates.png`
+      The template gallery, grouped, with a description of each template
 - [ ] `automation-run-log.png`
-      The run log with a failed run and its trace
+      Automation runs with the Automation, Result, Dates and Item filters and Download CSV
+- [ ] `automation-run.png`
+      One run on the canvas: steps marked done, failed and didn't run, with a failed step's details and Retry from the failed step
 - [ ] `automation-settings.png`
       Settings → Planner → Automation
+- [ ] `automation-global-list.png`
+      Settings → Planner → Automation: the settings, then the Global automations list
 
 ## Kee in Planner
 
@@ -290,6 +306,42 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-planner-ai-apps.png`
       Settings → Planner → AI apps: the switch, the address and what apps may do with each toolset
+
+## Kee studio
+
+- [ ] `kee-studio-nav.png`
+      The left navigation with Kee studio under Spaces, marked New
+- [ ] `kee-studio-list.png`
+      Kee studio: Kee agents as cards, a draft and a published one shared with a team, with New Kee agent, Import and the search box
+- [ ] `kee-studio-empty.png`
+      Kee studio with no Kee agents yet: the short explanation and New Kee agent
+- [ ] `settings-ai-kee-studio.png`
+      Settings → AI → Features and access: the Kee studio feature switched on, and the three Kee agent permissions in the grid
+
+## Build a Kee agent
+
+- [ ] `kee-studio-builder.png`
+      The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right
+- [ ] `kee-studio-knowledge.png`
+      The knowledge search with one result of each kind: a space, a work item, a saved filter and a board
+- [ ] `kee-studio-tools.png`
+      What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first
+- [ ] `kee-studio-try.png`
+      The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit
+- [ ] `kee-studio-versions.png`
+      Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore
+
+## Share and manage Kee agents
+
+- [ ] `kee-studio-share.png`
+      Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access
+
+## Use a Kee agent
+
+- [ ] `kee-agent-picker.png`
+      The Ask Kee panel with the picker open: Kee with no Kee agent, a recently used Kee agent, and the Kee agents you can use
+- [ ] `kee-agent-answer.png`
+      An answer in Ask Kee marked Answered by Sprint helper, with two work items as its sources
 
 ## Wiki integration
 

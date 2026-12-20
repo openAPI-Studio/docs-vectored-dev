@@ -395,17 +395,17 @@
   <url><loc>https://docs.vectored.dev/wiki/admin/template-library.html</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/upgrades.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/users-and-directories.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/changelog.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/changelog.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/configuration-health.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/events.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/events.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/fields.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/getting-started.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/licence-tiers.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/licence-tiers.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/link-types.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/permission-schemes.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/permissions.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/rest-api.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/permissions.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/rest-api.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/security-levels.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/spaces.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/statuses.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -421,7 +421,7 @@
   <url><loc>https://docs.vectored.dev/planner/docs/search.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/teams.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/time-tracking.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/getting-around.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/getting-around.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/sprints.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/releases.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/insights.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -435,7 +435,11 @@
   <url><loc>https://docs.vectored.dev/planner/docs/ceremonies.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/calendar.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/automation.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/kee.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/kee.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/kee-studio.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/kee-agents-build.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/kee-agents-share.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/kee-agents-use.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/ai-apps.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/wiki-integration.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/import.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
@@ -443,7 +447,7 @@
   <url><loc>https://docs.vectored.dev/planner/docs/forms.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/goals.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/development.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.vectored.dev/planner/docs/agents.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/agents.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/plugins.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/flow-metrics.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/safe.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
