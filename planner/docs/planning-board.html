@@ -71,8 +71,8 @@
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The tree starts at the top level the board's query finds. Open a row to load its children, down to subtasks; rows load 200 at a time (<strong class="text-text">Load more</strong>).</li><li>Items whose parent you can't see on the board are listed under <strong class="text-text">Under other parents</strong>.</li><li>A planning board draws at most 5,000 items. With more, it asks you to narrow its query or use a quick filter.</li><li>You see only items you may see. Dependencies on items you can't see are not drawn and don't count towards warnings.</li></ul>
       <h2 id="bars-and-dates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Bars and dates</h2>
       <p class="text-muted mb-4">A bar runs from an item's start date to its end date, or between the date fields the board's admins chose. When a date is missing, the bar falls back, in order, to:</p>
-      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>the dates of the item's sprint,</li><li>the earliest start and latest end of its children on the board,</li><li>its due date alone, shown as a diamond (a milestone).</li></ol>
-      <p class="text-muted mb-4">Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning its children. The due date is marked on every row.</p>
+      <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>the dates of the item's sprint,</li><li>the earliest start and latest end of the items below it on the board (its children, their children and so on),</li><li>its due date alone, shown as a diamond (a milestone).</li></ol>
+      <p class="text-muted mb-4">Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning everything below it, so an Epic's bar covers its stories' sub-tasks too. Only items you can see count. The due date is marked on every row.</p>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Drag</span> &mdash; Drag a bar to move it; drag its start or end edge to change one date.</li><li class="pl-2"><span class="text-text font-medium">Or type the dates</span> &mdash; Choose the calendar button on a row (<strong class="text-text">Change the dates of …</strong>) and enter <strong class="text-text">Start</strong> and <strong class="text-text">End</strong>; leave one empty to clear it.</li></ol>
       <p class="text-muted mb-4">Every change goes through the item: its workflow rules, required fields, history and notifications. If someone changed the same date meanwhile, the board shows the latest and asks you to try again. Changing dates needs <strong class="text-text">Edit items</strong>, and <strong class="text-text">Schedule items</strong> (<span class="font-mono text-sm break-words">items:schedule</span>) for the built-in dates.</p>
       <figure class="shot mb-6">
@@ -128,7 +128,7 @@
       <p class="text-muted mb-4">Switch <strong class="text-text">Layout</strong> to <strong class="text-text">Calendar</strong> to see the space's <a href="calendar.html" class="text-cta hover:underline">calendar</a> in the same tab.</p>
       <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Licence</h2>
       <p class="text-muted mb-4">Planning boards are in Standard. A planning board over several spaces needs Pro.</p>
-      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Program increments are not drawn on the axis yet, and a parent's summary bar spans its direct children on the board.</p></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Program increments are not drawn on the axis yet.</p></div>
       </article>
 
       <div data-vc="pagefoot"></div>

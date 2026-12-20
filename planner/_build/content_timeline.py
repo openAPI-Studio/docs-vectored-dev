@@ -30,10 +30,10 @@ TIMELINE = [
             P("A bar runs from an item's start date to its end date, or between the date fields the board's admins chose. When a date is missing, the bar falls back, in order, to:"),
             OL([
                 "the dates of the item's sprint,",
-                "the earliest start and latest end of its children on the board,",
+                "the earliest start and latest end of the items below it on the board (its children, their children and so on),",
                 "its due date alone, shown as a diamond (a milestone).",
             ]),
-            P("Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning its children. The due date is marked on every row."),
+            P("Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning everything below it, so an Epic's bar covers its stories' sub-tasks too. Only items you can see count. The due date is marked on every row."),
             STEPS([
                 "Drag|Drag a bar to move it; drag its start or end edge to change one date.",
                 "Or type the dates|Choose the calendar button on a row (**Change the dates of …**) and enter **Start** and **End**; leave one empty to clear it.",
@@ -76,6 +76,6 @@ TIMELINE = [
             P("Switch **Layout** to **Calendar** to see the space's [calendar](calendar.html) in the same tab."),
             H("Licence"),
             P("Planning boards are in Standard. A planning board over several spaces needs Pro."),
-            NOTE("Program increments are not drawn on the axis yet, and a parent's summary bar spans its direct children on the board."),
+            NOTE("Program increments are not drawn on the axis yet."),
         ])),
 ]

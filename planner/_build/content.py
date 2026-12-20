@@ -12,6 +12,7 @@ from content_workflows import WORKFLOWS
 from content_items import ITEMS
 from content_reference import REFERENCE
 from content_boards import BOARDS
+from content_newboards import NEW_BOARDS
 from content_collab import COLLAB
 from content_time import TIME
 from content_shell import SHELL
@@ -39,6 +40,15 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-20", "Boards", "New screens for boards, switched on per board with **Try the new board**; every board stays on the classic board until then, and each person can go back: the [Sprint board](sprint-board.html) shows one sprint at a time with a summary line, lanes by feature or person and Undo on moves; the [Kanban board](kanban-board.html) shows each card's age against its service target and classes of service as lanes; the [Program board](program-board.html) writes dependencies in words with **Confirm** and has a baseline. See [What changed on boards](boards-whats-new.html)."),
+    ("2026-12-20", "Boards", "Behaviour on the new boards: a Scrum board shows the running sprint (**All work on this board** shows everything); a Kanban card's age counts from when it was committed, not created; a program board dependency reads **Not confirmed.** until the giving team confirms it; on the board of a new Kanban space, Expedite may break column limits. See [What behaves differently](boards-whats-new.html#what-behaves-differently)."),
+    ("2026-12-20", "Boards", "A new [board settings](board-settings.html) page in eight sections with a count of unsaved changes: card fields in your order, ready-made quick filters and a filter builder, the lanes and filters a board opens with, **Remember each person's filters**, a service target, and clearing Done every Monday."),
+    ("2026-12-20", "Boards", "Block a card from a board with a reason, who it waits on and a promised date, kept in four new fields beside Flagged; a board can ask for a reason. See [Blocking work](blocking-work.html)."),
+    ("2026-12-20", "Boards", "[Planner suggestions](planner-suggestions.html): a board can suggest one move when a column is over its limit, a person is over capacity or a dependency lands too late; nothing changes until someone accepts. Off until a board admin switches them on."),
+    ("2026-12-20", "Ceremonies", "The [standup](standup.html) shows each person's work as the board's cards, problems first, marks what moved since the last working day, and ends on the sprint goal and the pace."),
+    ("2026-12-20", "Boards", "Backlog and Plan tab rows show the same facts as the card on the board: owner, blocked with its reason, the dependency, added after the start and carried over."),
+    ("2026-12-20", "Kee", "Ask Kee keeps your chats: **Earlier chats** in the panel lists them to continue or delete (kept 30 days after you last use one, visible only to you), and **New chat** starts over. See [Earlier chats and new chats](kee.html#earlier-chats-and-new-chats)."),
+    ("2026-12-20", "Planning boards", "A parent's summary bar and date fallback on a planning board now cover every item below it (grandchildren and deeper), not only its children, on the screen and in the CSV export. See [Planning and dependency board](planning-board.html#bars-and-dates)."),
     ("2026-12-19", "Kee studio", "**Kee studio** (Pro): build Kee agents (Kee with instructions, the spaces, work items, saved filters and boards it starts from, and the actions it may take), try them, publish them with a version history, share them with people, groups, teams, a space or everyone, and pick one in Ask Kee. See [Kee studio](kee-studio.html)."),
     ("2026-12-19", "Calendar", "The calendar page is laid out like the Wiki's: the layer list on the left with **Find a layer or calendar**, layers grouped under Plan, Team and Dates, Wiki calendars by Wiki space, **Use in another calendar app**, and the grid in a framed panel with space around it. See [Calendars](calendar.html#views-and-layers)."),
     ("2026-12-19", "Planning", "The Plan tab, the work item panel, New work item and My work were redesigned: sprint cards with a load bar per person, View options with swimlanes, a person filter from the space header, folded empty fields and Find a field in the panel, a Fields menu and Ctrl+Enter in New work item, an overview with Needs you and your assigned items on My work, and a Total row in tables. See [The Plan tab](sprints.html#the-plan-tab) and [My work](getting-around.html#my-work)."),
@@ -137,7 +147,7 @@ INTRO = [
         ["**Spaces**", "[Spaces](docs/spaces.html) with a key, members in space roles, private, internal or public visibility, and [permission schemes](docs/permission-schemes.html) you edit as a grid."],
         ["**Work items**", "[Work items](docs/work-items.html) with keys such as PAY-42: simultaneous edits merged field by field, transitions, links, one rank order, roll-ups on parents, moves between spaces, a 30-day trash and a full history."],
         ["**Everything is configuration**", "[Custom fields](docs/fields.html) with contexts and layouts, [work types and the hierarchy](docs/work-types.html), [statuses](docs/statuses.html), [workflows](docs/workflows.html) with rules and versions, and [workflow schemes](docs/workflow-schemes.html), all with names in several languages."],
-        ["**Boards and sprints**", "[Scrum and Kanban boards](docs/boards.html) with WIP limits, swimlanes, live updates and a keyboard path for every move; backlogs, planning poker, [sprints](docs/sprints.html) with capacity per person, and [releases and components](docs/releases.html)."],
+        ["**Boards and sprints**", "[Scrum and Kanban boards](docs/boards.html) with WIP limits, swimlanes, live updates and a keyboard path for every move, and new [Sprint](docs/sprint-board.html), [Kanban](docs/kanban-board.html) and [Program](docs/program-board.html) board screens to switch on per board ([what changed](docs/boards-whats-new.html)); backlogs, planning poker, [sprints](docs/sprints.html) with capacity per person, and [releases and components](docs/releases.html)."],
         ["**Insights and dashboards**", "[Reports](docs/insights.html) from burndown to cumulative flow, exact after the fact, and [dashboards](docs/dashboards.html) of gadgets, shared or on a wallboard."],
         ["**Find and change work**", "A [Search tab](docs/search-and-filters.html) with saved, shared filters and bulk changes, a [table view](docs/table-view.html) with editing in place and Undo, and [item templates](docs/item-templates.html)."],
         ["**Working together**", "[Comments, files and watching](docs/collaboration.html), [notifications](docs/notifications.html) by scheme, [teams](docs/teams.html), and [time and AI token tracking](docs/time-tracking.html) with timesheets."],
@@ -224,7 +234,7 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
+PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
          + AGENTS + PLUGINS + FLOW + SAFE + CHAT + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

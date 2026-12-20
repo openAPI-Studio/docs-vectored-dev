@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board settings — Agile Planner Docs</title>
+  <meta name="description" content="The new board settings page: General, Columns and limits, Swimlanes, Cards, Filters, Ageing, scope and suggestions, Estimation, Permissions">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <h1 class="vc-h1">Board settings</h1>
+      <p class="vc-lede">The new board settings page: General, Columns and limits, Swimlanes, Cards, Filters, Ageing, scope and suggestions, Estimation, Permissions</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">This page describes the <strong class="text-text">new settings page</strong>, which a board on the new board opens. A board on the classic board opens the classic settings (<a href="boards.html#board-settings" class="text-cta hover:underline">Boards and backlog</a>). A board's admins can switch between the two for a visit with <strong class="text-text">Open the new settings</strong> and <strong class="text-text">Open the classic settings</strong>; both are safe on any board.</p></div>
+      <p class="text-muted mb-4">Open <strong class="text-text">Board settings</strong> from the board's header. The page says which board it is and its spaces, and "Changes apply to everyone who uses this board." The sections are listed on the left, each with its own address.</p>
+      <p class="text-muted mb-4">The board's admins change the settings: its owner, people it is shared with for editing, and people with <strong class="text-text">Manage boards</strong> in every space of the board. Everyone else who can open the board reads the same page with "Only the board's admins can change its settings. You can read them here." AI agent accounts can't change boards.</p>
+      <h2 id="saving" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Saving</h2>
+      <p class="text-muted mb-4">Nothing is saved until you choose <strong class="text-text">Save</strong>. The bar at the bottom counts what you changed ("3 unsaved changes"): each setting once, however often you edited it. Saving sends everything at once, and open boards reload.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Back to board</strong> with unsaved changes asks <strong class="text-text">Leave without saving?</strong> with <strong class="text-text">Leave without saving</strong> and <strong class="text-text">Keep editing</strong>. Closing the tab or reloading asks through the browser.</li><li>When someone else saved the board while you were editing, the page says so and offers <strong class="text-text">Load the latest settings</strong>. The changes you have not saved are lost.</li><li><strong class="text-text">Show advanced settings</strong> in a section shows its less used settings.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Some settings are for one kind of board. Kanban boards only: splitting a column, the leave-column checklist, the limit per person, classes of service, the Kanban backlog, replenishment, and clearing Done every Monday. Scrum boards only: parallel sprints and <strong class="text-text">Mark work added after the start</strong>. A setting a board already uses always shows.</p></div>
+      <h2 id="general" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. General</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-general.png" alt="Board settings, General" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-general.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, General</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, General</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Name</strong></td><td>Shown in the board list and at the top of the board</td></tr><tr><td><strong class="text-text">Board screen</strong></td><td><strong class="text-text">Classic board</strong> or <strong class="text-text">New board</strong>. Everyone opens the board on this screen; on the new board each person can still go back to the classic board for themselves</td></tr><tr><td><strong class="text-text">Work on this board</strong></td><td><strong class="text-text">Its own query</strong> or <strong class="text-text">A saved filter</strong>. Leave the spaces out of the query: the board adds them. An empty query shows all work of its spaces. A board that follows a saved filter says which one; change the filter itself on the <a href="search-and-filters.html" class="text-cta hover:underline">Search tab</a>, or switch to its own query to stop following it</td></tr><tr><td><strong class="text-text">Spaces</strong></td><td>The spaces the board is over. <strong class="text-text">Add space</strong> needs <strong class="text-text">Create boards</strong> in that space. A board over several spaces needs a Pro licence</td></tr><tr><td><strong class="text-text">Done column shows</strong> / <strong class="text-text">Done clears</strong></td><td><strong class="text-text">After a number of days</strong> (1 to 365; 14 to start with): work resolved longer ago leaves the Done column. <strong class="text-text">Every Monday</strong> (Kanban): the Done column starts empty each Monday</td></tr><tr><td><strong class="text-text">Most open cards drawn</strong></td><td>A board that matches more open work asks for a narrower filter. 5,000 to start with, up to 20,000</td></tr><tr><td><strong class="text-text">Kanban backlog</strong></td><td>The first column lives in the backlog instead of on the board</td></tr><tr><td><strong class="text-text">Replenishment cadence</strong></td><td><strong class="text-text">Replenish every (days)</strong>: reminds the team in the backlog to pull new work in. Empty: no reminder</td></tr><tr><td><strong class="text-text">Delete board</strong></td><td>The board is deleted for everyone. Its work stays; its planning poker rounds go</td></tr></tbody></table></div>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A saved filter can't be picked on this page yet: the page shows the filter a board follows and lets it go back to its own query. Spaces are named by their key.</p></div>
+      <h2 id="columns-and-limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Columns and limits</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-columns.png" alt="Board settings, Columns and limits: a row per column with its statuses and limit, and one column&#x27;s More settings open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-columns.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Columns and limits: a row per column with its statuses and limit, and one column's More settings open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Columns and limits: a row per column with its statuses and limit, and one column's More settings open</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A row per column: its name, the statuses mapped to it (<strong class="text-text">Add status</strong>; a column with none says "No status mapped yet") and its limit. Drag a row to reorder it, or use <strong class="text-text">Move up</strong> and <strong class="text-text">Move down</strong>. <strong class="text-text">Add column</strong> adds one; a board has at most 30.</p>
+      <p class="text-muted mb-4"><strong class="text-text">More settings</strong> of a column:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Minimum</strong>: the column says so when it holds fewer cards.</li><li><strong class="text-text">Entry policy</strong> and <strong class="text-text">Exit policy (definition of done)</strong>.</li><li><strong class="text-text">Split into Doing and Done</strong> (Kanban): finished work waits in the Done half until the next column pulls it. <strong class="text-text">Statuses of the Done half</strong> says which of the column's statuses are in it.</li><li><strong class="text-text">Leave-column checklist</strong> (Kanban): one entry per line, at most 10. People confirm it before a card leaves the column.</li></ul>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">When a column is over its limit</strong></td><td><strong class="text-text">Warn</strong> shows the count in amber and lets the move happen (the default). <strong class="text-text">Block the move</strong> refuses it</td></tr><tr><td><strong class="text-text">Show column policies</strong></td><td>Shows each column's entry or exit rule under its name. A Kanban board always shows them</td></tr><tr><td><strong class="text-text">Limit per person</strong></td><td>The most cards one person works on at a time in the in-progress columns (Kanban)</td></tr></tbody></table></div>
+      <h2 id="swimlanes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Swimlanes</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-swimlanes.png" alt="Board settings, Swimlanes: Group rows by, query lanes and classes of service" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-swimlanes.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Swimlanes: Group rows by, query lanes and classes of service</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Swimlanes: Group rows by, query lanes and classes of service</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Group rows by</strong></td><td>The lanes the board opens with: <strong class="text-text">No lanes</strong>, <strong class="text-text">Feature</strong>, <strong class="text-text">PI objective</strong>, <strong class="text-text">Parent</strong>, <strong class="text-text">Person</strong>, <strong class="text-text">Priority</strong>, <strong class="text-text">Queries</strong> or <strong class="text-text">Class of service</strong>. People can still switch lanes for themselves on the board</td></tr><tr><td><strong class="text-text">Query lanes</strong></td><td>With <strong class="text-text">Queries</strong>: each lane has a name, a query and an optional limit, and holds the work its query matches; the rest goes to the bottom lane</td></tr><tr><td><strong class="text-text">Lane for work with no feature</strong></td><td>Unplanned work gets its own lane at the bottom, so it never hides inside a feature</td></tr><tr><td><strong class="text-text">Lane order</strong></td><td><strong class="text-text">Rank</strong>, or <strong class="text-text">At risk first</strong>, which moves lanes with blocked or late work to the top</td></tr><tr><td><strong class="text-text">Collapse lanes that are fully done</strong></td><td>A finished feature shrinks to one line</td></tr><tr><td><strong class="text-text">Hide empty lanes</strong></td><td>Lanes with no cards are hidden</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Classes of service</strong> (Kanban). Each class is an option of one field of the work. <strong class="text-text">Use the built-in field</strong> reads the built-in <strong class="text-text">Class of service</strong> field; name another field's ID only when your work keeps its class elsewhere. Per class: the option, a name, a colour, <strong class="text-text">Lane of its own</strong>, a limit, <strong class="text-text">Target days</strong> and <strong class="text-text">Target percent</strong> (such as 85% within 6 days), <strong class="text-text">May break column limits</strong>, and one line of policy shown on the lane. <strong class="text-text">Add class</strong> adds one.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The class field and its options are entered as IDs for now. A space on a field layout of its own needs the Class of service field on that layout before a card's class can be set.</p></div>
+      <h2 id="cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Cards</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-cards.png" alt="Board settings, Cards: always on cards, the optional fields with Show and Label, shown only when true, density and done work" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-cards.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Cards: always on cards, the optional fields with Show and Label, shown only when true, density and done work</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Cards: always on cards, the optional fields with Show and Label, shown only when true, density and done work</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Always on cards</strong>: issue type, key, title, owner, the blocked reason and the dependency.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Optional fields</strong>: drag to reorder; the order here is the order on the card. Each has a <strong class="text-text">Show</strong> switch and an optional <strong class="text-text">Label</strong>, which keeps two dates or two numbers from being confused.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Field</th><th>What the card shows</th></tr></thead><tbody><tr><td><strong class="text-text">Points</strong></td><td>The estimate, with the unit. Tokens show beside it while the board estimates in tokens</td></tr><tr><td><strong class="text-text">Days in column</strong></td><td>Turns amber past the usual stay</td></tr><tr><td><strong class="text-text">Checklist progress</strong></td><td>Done and total checks</td></tr><tr><td><strong class="text-text">Priority</strong></td><td>Only High and Highest appear</td></tr><tr><td><strong class="text-text">Due date</strong></td><td>Only when within 5 days or past</td></tr><tr><td><strong class="text-text">Parent feature</strong></td><td>Hidden when lanes are features</td></tr><tr><td><strong class="text-text">Team</strong></td><td>For boards shared by several teams</td></tr><tr><td><strong class="text-text">Labels</strong></td><td>Up to 3, then a count</td></tr><tr><td><strong class="text-text">PI objective</strong></td><td>Hidden when lanes are objectives</td></tr><tr><td><strong class="text-text">Fix version</strong></td><td>The release the work ships in</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Add custom field</strong> adds one of your own fields by its field ID, up to 20.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Shown only when true</strong>: <strong class="text-text">Added after start</strong>, <strong class="text-text">Carried over</strong>, <strong class="text-text">Past service target</strong>, tokens while the board estimates in tokens, and Wiki pages in a space with a linked Wiki. These appear on a card only when they apply, so ordinary cards stay quiet.</li><li><strong class="text-text">Density</strong>: <strong class="text-text">Comfortable</strong> or <strong class="text-text">Compact</strong>, which puts all optional fields on one line.</li><li><strong class="text-text">Done work</strong>: <strong class="text-text">One-line rows</strong>, which keep the Done column from pushing the board down, or <strong class="text-text">Full cards</strong>.</li><li><strong class="text-text">Colour rules</strong> (under <strong class="text-text">Advanced</strong>): the first rule a card matches colours its edge. The new boards keep colour for status, so these rules stay for boards that already use them.</li></ul>
+      <h2 id="filters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Filters</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-filters.png" alt="Board settings, Filters: the preset quick filters as switches, your own filters and Build a filter" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-filters.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Filters: the preset quick filters as switches, your own filters and Build a filter</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Filters: the preset quick filters as switches, your own filters and Build a filter</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Quick filters on the board</strong>: each one is a single click on the board. Switch the ready-made ones on: <strong class="text-text">Blocked</strong>, <strong class="text-text">Added after start</strong>, <strong class="text-text">Moved since yesterday</strong>, <strong class="text-text">Mine</strong>, <strong class="text-text">Past target</strong>, <strong class="text-text">Unassigned</strong> and <strong class="text-text">Bugs only</strong>. Under <strong class="text-text">Your own filters</strong>, each filter has a name and a query. A board has at most 20 quick filters.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Build a filter</strong> makes one without writing a query. Pick <strong class="text-text">Build from</strong>: <strong class="text-text">Type</strong>, <strong class="text-text">Person</strong> (leave the user name empty for the person looking), <strong class="text-text">Label</strong>, <strong class="text-text">Age</strong> (older than a number of days), <strong class="text-text">Dependency</strong> (the key of the item the work is linked to) or <strong class="text-text">A query of my own</strong>; then <strong class="text-text">Add to the board</strong>.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Filter when the board opens</strong></td><td>The quick filters switched on when the board opens. Applies to everyone until they change it. Save the board before using a new filter here</td></tr><tr><td><strong class="text-text">Lanes when the board opens</strong></td><td>The lanes the board opens with, or <strong class="text-text">The board's own lanes</strong></td></tr><tr><td><strong class="text-text">Remember each person's filters</strong></td><td>People return to the lanes and filters they last used, in any browser. Off to start with</td></tr></tbody></table></div>
+      <h2 id="ageing-scope-and-suggestions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Ageing, scope and suggestions</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-ageing.png" alt="Board settings, Ageing, scope and suggestions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-ageing.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Ageing, scope and suggestions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Ageing, scope and suggestions</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Flag a card as slow after</strong></td><td>A number of times its usual stay. The usual stay is this board's own median for the column. Default 2. Empty: never</td></tr><tr><td><strong class="text-text">Service target</strong></td><td>The days a card should take from start to done, for cards with no class of service. Empty: none</td></tr><tr><td><strong class="text-text">Mark work added after the start</strong></td><td>Scrum: late additions get an "Added day N" tag and count toward scope since start. On for new Scrum boards</td></tr><tr><td><strong class="text-text">Ask for a reason when blocking</strong></td><td>The reason, the team waited on and the promised date show on the card. See <a href="blocking-work.html" class="text-cta hover:underline">Blocking work</a></td></tr><tr><td><strong class="text-text">Planner suggestions</strong></td><td>Suggests a move when the goal, a limit or a dependency is at risk. Nothing changes until someone accepts. Off to start with. See <a href="planner-suggestions.html" class="text-cta hover:underline">Planner suggestions</a></td></tr></tbody></table></div>
+      <h2 id="estimation" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Estimation</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-estimation.png" alt="Board settings, Estimation" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-estimation.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Estimation</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Estimation</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Estimate in</strong></td><td><strong class="text-text">People (story points or time)</strong>, <strong class="text-text">Tokens (AI agents)</strong> or <strong class="text-text">People and tokens</strong>. Token estimates are for work AI agents do; they are offered while the installation <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">tracks tokens</a></td></tr><tr><td><strong class="text-text">A people estimate counts</strong></td><td>What the board adds up for people: <strong class="text-text">Story points</strong>, <strong class="text-text">Original estimate</strong> or <strong class="text-text">Item count</strong></td></tr><tr><td><strong class="text-text">Parallel sprints</strong></td><td>Scrum: more than one sprint of this board can run at the same time</td></tr><tr><td><strong class="text-text">Planning poker</strong></td><td>Rounds run in the backlog, on the item being estimated. <strong class="text-text">Start planning poker</strong> opens the backlog; it needs <strong class="text-text">Run estimation</strong> in one of the board's spaces</td></tr></tbody></table></div>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Permissions</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/board-settings-permissions.png" alt="Board settings, Permissions: the owner, Private or Shared, the share list and what each permission allows" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-settings-permissions.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings, Permissions: the owner, Private or Shared, the share list and what each permission allows</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings, Permissions: the owner, Private or Shared, the share list and what each permission allows</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Owner</strong>: who owns the board. A board with no owner is looked after by its admins and the spaces' board admins.</li><li><strong class="text-text">Who can open the board</strong>: <strong class="text-text">Private</strong> (its owner and its admins) or <strong class="text-text">Shared</strong> (also the spaces, groups and people listed).</li><li><strong class="text-text">Shared with</strong>: the members of a <strong class="text-text">Space</strong>, a <strong class="text-text">Group</strong> or one <strong class="text-text">Person</strong>. <strong class="text-text">Edit</strong> makes them admins of the board. A shared board names at least one. Spaces are named by key, groups and people by number. Shares with spaces you can't see stay when you save.</li><li><strong class="text-text">What each permission allows</strong>, with <strong class="text-text">You can</strong> or <strong class="text-text">You cannot</strong> for you: <strong class="text-text">Manage boards</strong> in every space of the board (change these settings and delete the board), <strong class="text-text">Rank backlog</strong> in every space (reorder cards and the backlog), and <strong class="text-text">Run estimation</strong> in a space of the board (run planning poker there). They are set in each space's <a href="permission-schemes.html" class="text-cta hover:underline">permission scheme</a>, not here.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

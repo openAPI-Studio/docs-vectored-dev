@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-224 screenshots. Save each one into `planner/assets/` using the
+254 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -144,6 +144,88 @@ realistic but fictional names and figures rather than real people's data.
       Board settings: columns with WIP limits and statuses
 - [ ] `boards-settings-scrum.png`
       Board settings of a Scrum board, without the Kanban flow settings
+
+## Sprint board
+
+- [ ] `sprint-board.png`
+      The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature
+- [ ] `sprint-board-picker.png`
+      The Sprint picker open, with the running sprint, a sprint not started and All work on this board
+- [ ] `sprint-board-details.png`
+      Board details: load per person, scope changes since the start, and limits, idle work and burndown
+- [ ] `sprint-board-lanes.png`
+      The Lanes switch open, and lanes by feature with the No feature lane at the bottom
+- [ ] `sprint-board-move-undo.png`
+      A card just moved, with the message that says where it went and Undo
+
+## Kanban board
+
+- [ ] `kanban-board.png`
+      The Kanban board: the summary line with cycle time and throughput, an Expedite lane, a split column and cards with their age
+- [ ] `kanban-board-details.png`
+      Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow
+- [ ] `kanban-board-card-age.png`
+      Three cards: one within its target, one near it in amber and one past it in red
+- [ ] `kanban-board-split-column.png`
+      A split column with its Doing and Finished, ready to pull halves, its limit and its policies
+
+## Program board
+
+- [ ] `program-board.png`
+      The new program board: iterations as columns, a row per team with planned points, milestones and cards with their dependencies
+- [ ] `program-board-objectives.png`
+      The program board with rows by objective
+- [ ] `program-board-confirm-dependency.png`
+      The Confirm the dependency dialog, with Promised for (optional)
+- [ ] `program-board-plan-dialog.png`
+      The Plan dialog with the iteration picker and Where its stories put it
+- [ ] `program-board-settings.png`
+      Board settings of a program board: Rows and iterations, Dependencies, Cards, Suggestions and Screen
+
+## Board settings
+
+- [ ] `board-settings-general.png`
+      Board settings, General
+- [ ] `board-settings-columns.png`
+      Board settings, Columns and limits: a row per column with its statuses and limit, and one column's More settings open
+- [ ] `board-settings-swimlanes.png`
+      Board settings, Swimlanes: Group rows by, query lanes and classes of service
+- [ ] `board-settings-cards.png`
+      Board settings, Cards: always on cards, the optional fields with Show and Label, shown only when true, density and done work
+- [ ] `board-settings-filters.png`
+      Board settings, Filters: the preset quick filters as switches, your own filters and Build a filter
+- [ ] `board-settings-ageing.png`
+      Board settings, Ageing, scope and suggestions
+- [ ] `board-settings-estimation.png`
+      Board settings, Estimation
+- [ ] `board-settings-permissions.png`
+      Board settings, Permissions: the owner, Private or Shared, the share list and what each permission allows
+
+## Blocking work
+
+- [ ] `board-card-blocked.png`
+      A blocked card on a board with its reason, who it waits on, the promised date and the days it has been blocked
+- [ ] `board-block-dialog.png`
+      The Block dialog with Reason, Waiting on and Promised by
+
+## Planner suggestions
+
+- [ ] `board-suggestions.png`
+      Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss
+
+## Standup
+
+- [ ] `standup-turn.png`
+      A standup turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-wrap-up.png`
+      The standup's wrap-up step with the sprint goal, what is done and the pace
+
+## What changed on boards
+
+- [ ] `boards-try-new.png`
+      A classic board with the offer A new look for this board is ready. and Try the new board
+- [ ] `boards-back-to-classic.png`
+      More board actions on the new board with Back to the classic board and Use the classic board for everyone
 
 ## Sprints
 
@@ -291,6 +373,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `kee-panel-answer.png`
       The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page
+- [ ] `kee-earlier-chats.png`
+      The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
 - [ ] `kee-two-step-proposal.png`
