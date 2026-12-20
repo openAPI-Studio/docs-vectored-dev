@@ -2,6 +2,11 @@
   "kind": "depotex.blocklist.rules/v1",
   "advisories": [
     {
+      "id": "DPX-TA-2026-006",
+      "title": "14 fake crypto wallet packages on PyPI steal credentials when Python starts",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html"
+    },
+    {
       "id": "DPX-TA-2026-005",
       "title": "Fake Anthropic packages on PyPI steal API keys, and one replaces the real SDK",
       "url": "https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html"
@@ -28,6 +33,188 @@
     }
   ],
   "rules": [
+    {
+      "name": "DPX-TA-2026-006 bip39-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "bip39-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 defi-signer-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "defi-signer-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 eth-account-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "eth-account-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 eth-keychain-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "eth-keychain-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 eth-keystore-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "eth-keystore-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 eth-seed-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "eth-seed-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 eth-signer-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "eth-signer-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 eth-wallet-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "eth-wallet-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 py-eth-keystore (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "py-eth-keystore",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 py-eth-wallet (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "py-eth-wallet",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 py-solana-wallet (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "py-solana-wallet",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 tron-wallet-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "tron-wallet-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 walletconnect-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "walletconnect-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-006 web3-wallet-utils (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "web3-wallet-utils",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html",
+      "exact": false
+    },
     {
       "name": "DPX-TA-2026-005 anthropic-utils (PyPI)",
       "enabled": true,
