@@ -38,6 +38,7 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-20", "Planning boards", "A parent's summary bar and date fallback on a planning board now cover every item below it (grandchildren and deeper), not only its children, on the screen and in the CSV export. See [Planning and dependency board](planning-board.html#bars-and-dates)."),
     ("2026-12-15", "Spaces", "Each space has an image (one of 24 gallery images, initials in a colour, or an uploaded PNG, JPEG or WebP up to 2 MB), shown in the spaces list, the left navigation, the space's header and the browser tab; new spaces get a random gallery image. See [Space image](spaces.html#space-image)."),
     ("2026-12-15", "Spaces", "Space settings are grouped pages (General, People, Work setup, Intake, Connections, Kee, Danger zone), and **Details** holds the image, name, key, description, category, lead, visibility, time zone and language, with an **Unsaved changes** bar. On a phone, settings open on the list of pages. See [Space settings](spaces.html#space-settings)."),
     ("2026-12-15", "Spaces", "Space categories: one list for the installation in **Settings → Planner → Space categories**; each space is in one or none, and **All spaces** filters by category. See [Space categories](spaces.html#space-categories)."),

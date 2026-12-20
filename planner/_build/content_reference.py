@@ -667,7 +667,7 @@ REFERENCE = [
             TABLE(["Method and path", "Permission", "What it does"], [
                 ["`GET …/planning/{uid}`", "Board viewers", "The board with its settings and quick filters"],
                 ["`PUT …/{uid}/settings`", "`boards:manage`", "Date fields, grouping and default zoom (`board.planning.update`)"],
-                ["`GET …/{uid}/rows`; `POST …/rows/lookup`, `…/spans`, `…/links`", "Board viewers", "A page of the tree (200 rows, at most 5,000 items: `planning_too_large`); rows by key; parents' spans; dependency arrows of rows in view"],
+                ["`GET …/{uid}/rows`; `POST …/rows/lookup`, `…/spans`, `…/links`", "Board viewers", "A page of the tree (200 rows, at most 5,000 items: `planning_too_large`); rows by key; parents' spans over their descendants; dependency arrows of rows in view"],
                 ["`POST …/{uid}/dependencies`; `DELETE …/dependencies/{id}?item=KEY`", "`items:link`", "Create or remove a dependency between two rows, through the item API"],
                 ["`PUT …/{uid}/items/{key}/dates`", "`items:edit`, and `items:schedule` for the built-in dates", "Move a bar or change its start or end (`version`; `409 item_changed`)"],
                 ["`GET …/{uid}/bands?from=&to=`", "Board viewers", "Sprints and releases for the time axis"],
