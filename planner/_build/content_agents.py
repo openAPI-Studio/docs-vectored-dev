@@ -10,6 +10,7 @@ AGENTS = [
                   "codex", "cursor", "agents:create", "agents:manage", "claim_next_item"],
         blocks=[
             P("AI agents are AI tools that work in Agile Planner under accounts of their own. An agent takes work from a space's queue, moves it along the space's workflow, hands it to people for review and logs the tokens it spends. An agent works only in spaces where it has a role, and only within the **policy** its owner sets. AI agents need **Pro**; each active agent counts as a user of the licence."),
+            P("Looking for Kee with instructions of your own? Those are **Kee agents**, a different feature: they live in [Kee studio](kee-studio.html), have no account, and run with the access of the person using them."),
             NOTE("Agile Planner stays plain until you use agents: a space shows no agent statuses, no Agents tab, no agent panels on Insights, no agent automation triggers and no agent gadgets until its first agent joins."),
             H("Create an agent and add it to a space"),
             STEPS([
