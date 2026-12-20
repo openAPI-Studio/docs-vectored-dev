@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-253 screenshots. Save each one into `planner/assets/` using the
+254 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -373,6 +373,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `kee-panel-answer.png`
       The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page
+- [ ] `kee-earlier-chats.png`
+      The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
 - [ ] `kee-two-step-proposal.png`
