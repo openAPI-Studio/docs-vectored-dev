@@ -821,7 +821,8 @@ window.VC_NEW = {
    "below-the-board-s-reports": "2026-12-14"
   },
   "planner/docs/kee.html": {
-   "ask-with-a-kee-agent": "2026-12-20"
+   "ask-with-a-kee-agent": "2026-12-20",
+   "earlier-chats-and-new-chats": "2026-12-20"
   },
   "planner/docs/permissions.html": {
    "api-token-scopes": "2026-12-14",
