@@ -40,6 +40,8 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-20", "Kee", "Ask Kee writes its answers as it goes and shows each step, your question moves into the chat at once, answers are formatted with links to the items they name, and a stop button ends an answer. Kee also knows today's date in your time zone. See [Kee in Agile Planner](kee.html)."),
+    ("2026-12-20", "Kee", "Fixed: a new item Kee proposed could fail on **Apply** when it named a work type the space doesn't have; an applied proposal could show **Apply** again after the panel was reopened on a phone; and the card to connect the linked Wiki could come back by itself."),
     ("2026-12-20", "Search", "**My work** lists your open items again: its search no longer fails with \"The query is not valid\". Work-type filters made with a board's filter builder or the search pickers now write `work_type = …`, which the query language accepts."),
     ("2026-12-20", "Kee", "Kee and connected AI apps can read a work type's fields with their options, cascading levels and table columns, so they can name and set the new field types, and Kee writes queries with the new search functions (children of, linked to, counts, who commented, sprint scope, saved filters)."),
     ("2026-12-20", "Fields", "More field types under **More types**: Yes / no, Rating, Progress, Email address, Phone number, Links, Work items, and Cascading select (several). Cascading selects go up to 5 levels deep, and tables gain money, link, work item, multi-select and formula columns, required columns and a totals row. See [Fields](fields.html#built-in-and-custom-fields)."),
