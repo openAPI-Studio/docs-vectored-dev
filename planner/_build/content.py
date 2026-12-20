@@ -39,6 +39,7 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-20", "Kee", "Ask Kee keeps your chats: **Earlier chats** in the panel lists them to continue or delete (kept 30 days after you last use one, visible only to you), and **New chat** starts over. See [Earlier chats and new chats](kee.html#earlier-chats-and-new-chats)."),
     ("2026-12-20", "Planning boards", "A parent's summary bar and date fallback on a planning board now cover every item below it (grandchildren and deeper), not only its children, on the screen and in the CSV export. See [Planning and dependency board](planning-board.html#bars-and-dates)."),
     ("2026-12-19", "Kee studio", "**Kee studio** (Pro): build Kee agents (Kee with instructions, the spaces, work items, saved filters and boards it starts from, and the actions it may take), try them, publish them with a version history, share them with people, groups, teams, a space or everyone, and pick one in Ask Kee. See [Kee studio](kee-studio.html)."),
     ("2026-12-19", "Calendar", "The calendar page is laid out like the Wiki's: the layer list on the left with **Find a layer or calendar**, layers grouped under Plan, Team and Dates, Wiki calendars by Wiki space, **Use in another calendar app**, and the grid in a framed panel with space around it. See [Calendars](calendar.html#views-and-layers)."),
