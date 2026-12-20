@@ -40,6 +40,7 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-20", "Search", "**My work** lists your open items again: its search no longer fails with \"The query is not valid\". Work-type filters made with a board's filter builder or the search pickers now write `work_type = …`, which the query language accepts."),
     ("2026-12-20", "Kee", "Kee and connected AI apps can read a work type's fields with their options, cascading levels and table columns, so they can name and set the new field types, and Kee writes queries with the new search functions (children of, linked to, counts, who commented, sprint scope, saved filters)."),
     ("2026-12-20", "Fields", "More field types under **More types**: Yes / no, Rating, Progress, Email address, Phone number, Links, Work items, and Cascading select (several). Cascading selects go up to 5 levels deep, and tables gain money, link, work item, multi-select and formula columns, required columns and a totals row. See [Fields](fields.html#built-in-and-custom-fields)."),
     ("2026-12-20", "Fields", "Field layouts have **Rules** that show, hide or require a field depending on other fields of the work item; the server checks them too. See [Rules that show, hide or require a field](fields.html#rules-that-show-hide-or-require-a-field)."),
