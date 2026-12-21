@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dependencies on outside parties — Agile Planner Docs</title>
+  <meta name="description" content="Record what a work item waits for from a vendor, another company or a team outside the planner, with the day needed, the promise and its state">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <h1 class="vc-h1">Dependencies on outside parties</h1>
+      <p class="vc-lede">Record what a work item waits for from a vendor, another company or a team outside the planner, with the day needed, the promise and its state</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Not everything an item waits for is in Agile Planner. A record of an outside party says what an item waits for from a vendor, another company, or a team that keeps its work elsewhere, by when, and what was promised.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/deps-outside-section.png" alt="Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">deps-outside-section.png</p>
+          <p class="text-xs text-muted max-w-md">Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered</figcaption>
+      </figure>
+      <h2 id="add-a-record" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Add a record</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the dialog</span> &mdash; On an item's <a href="item-links.html" class="text-cta hover:underline">Links tab</a>, under <strong class="text-text">Outside the planner</strong>, choose <strong class="text-text">Add a dependency on an outside party</strong>.</li><li class="pl-2"><span class="text-text font-medium">Who and what</span> &mdash; <strong class="text-text">Who is waited on</strong> ("A vendor, another company, or a team that keeps its work elsewhere.") and <strong class="text-text">What for</strong> are needed.</li><li class="pl-2"><span class="text-text font-medium">The days</span> &mdash; <strong class="text-text">Needed by</strong> and, once there is a promise, <strong class="text-text">Promised for</strong>.</li><li class="pl-2"><span class="text-text font-medium">The rest</span> &mdash; <strong class="text-text">State</strong>, <strong class="text-text">Contact there</strong>, <strong class="text-text">Where it is tracked</strong> (an address starting with http or https), a <strong class="text-text">Note</strong>, and <strong class="text-text">I follow this up</strong>.</li><li class="pl-2"><span class="text-text font-medium">Add</span> &mdash; Choose <strong class="text-text">Add</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/deps-outside-dialog.png" alt="The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">deps-outside-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked</figcaption>
+      </figure>
+      <h2 id="states-and-health" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. States and health</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>State</th><th>Health</th></tr></thead><tbody><tr><td><strong class="text-text">Open</strong>, <strong class="text-text">Promised</strong></td><td><strong class="text-text">External</strong>, until one of these makes it a conflict: "Promised for later than it is needed", or "The day has passed"</td></tr><tr><td><strong class="text-text">Delivered</strong>, <strong class="text-text">Dropped</strong></td><td><strong class="text-text">Done</strong></td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Mark delivered</strong> on a record closes it. <strong class="text-text">Edit</strong> changes only what you change; <strong class="text-text">Remove</strong> asks first.</p>
+      <h2 id="where-records-show" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Where records show</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>the item's Links tab, under <strong class="text-text">Outside the planner</strong>;</li><li>the dependency board's List, under the table, and its summary line ("2 outside the planner, 1 late");</li><li>the timeline, as a dotted stub with a building on the bar that waits;</li><li><a href="dependency-sync.html" class="text-cta hover:underline">Sync mode and impediments</a>, when one is in conflict;</li><li>search, with <span class="font-mono text-sm break-words">externalDependency()</span>.</li></ul>
+      <h2 id="reminders" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Reminders</h2>
+      <p class="text-muted mb-4">Once a day, the assignee and watchers of the waiting item hear about an open record needed within three days.</p>
+      <h2 id="who-can-see-and-change-them" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who can see and change them</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Members who can see the item see its records. People reading a public space without a role there don't.</li><li>Adding, changing and removing needs <strong class="text-text">Link items</strong> (<span class="font-mono text-sm break-words">items:link</span>) in the item's space. An item holds at most 50.</li><li>An AI agent account may record one, but can't record what the party promised or delivered.</li></ul>
+      <p class="text-muted mb-4">Changes raise <span class="font-mono text-sm break-words">dependency.external.create</span>, <span class="font-mono text-sm break-words">.update</span> and <span class="font-mono text-sm break-words">.delete</span>, which a policy can refuse. See <a href="events.html#dependencies" class="text-cta hover:underline">Events</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -37,6 +37,7 @@ PLANNING = [
                 "Start|Choose **Start**.",
             ]),
             P("Starting records the sprint's committed scope: its items and their estimates at that moment, which the [sprint reports](insights.html#burndown-and-burnup) compare against. A board runs one sprint at a time unless its settings allow parallel sprints."),
+            P("When items of the sprint wait on work outside it that nobody has agreed to, the dialog warns \"3 items wait on work nobody has agreed to.\" with **Go through them**, which opens [Sync mode](dependency-sync.html) on the sprint."),
             SHOT("sprints-start.png", "The Start sprint dialog"),
             H("The sprint strip"),
             P("While a sprint runs, a strip above the board on the **Sprint** tab shows its goal, the days left, how much is done against the total, a small [burndown](insights.html#in-the-sprint-strip), and a watch list: flagged items, items added after the start, and items that haven't changed for 3 days."),

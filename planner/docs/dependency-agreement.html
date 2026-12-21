@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agreement between teams — Agile Planner Docs</title>
+  <meta name="description" content="Ask the giving team to confirm a dependency, confirm or decline it with a promised day, the admin setting, and who is told">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h1 class="vc-h1">Agreement between teams</h1>
+      <p class="vc-lede">Ask the giving team to confirm a dependency, confirm or decline it with a promised day, the admin setting, and who is told</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A dependency between two teams or two spaces is a promise between people. Agile Planner lets the team that waits ask, and the team that gives confirm, with the day it is promised for, or decline. Until a dependency is confirmed, an asked dependency reads <strong class="text-text">at risk</strong> ("Not confirmed"); a declined one reads as a <strong class="text-text">conflict</strong>.</p>
+      <h2 id="ask" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Ask</h2>
+      <p class="text-muted mb-4">The side that waits asks:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>when adding it, by ticking <strong class="text-text">Ask the other side to confirm</strong> in the <a href="item-links.html#add-a-dependency" class="text-cta hover:underline">dependency dialog</a>;</li><li>later, with <strong class="text-text">Ask to confirm</strong> on the dependency's row in the Links tab, the List, the timeline's line popover or Sync mode.</li></ul>
+      <p class="text-muted mb-4">Asking is offered for a dependency that crosses a team (two different first values of the Team field) or a space, while asking isn't switched off.</p>
+      <h2 id="confirm-or-decline" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Confirm or decline</h2>
+      <p class="text-muted mb-4">The giving side answers. <strong class="text-text">Confirm</strong> says the team commits to it, optionally with <strong class="text-text">Promised for</strong> a day. <strong class="text-text">Take back</strong> withdraws a confirmation. <strong class="text-text">Decline</strong> takes an optional reason ("The side that waits is told, with your reason if you give one."). Confirming clears a decline, and declining clears a confirmation.</p>
+      <p class="text-muted mb-4">On the <a href="program-board.html" class="text-cta hover:underline">program board</a>, <strong class="text-text">Confirm</strong> on the giving card opens <strong class="text-text">Confirm the dependency</strong>, which can also decline.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/deps-needs-answer.png" alt="The List filtered on Needs your answer, with Confirm and Decline in What you can do" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">deps-needs-answer.png</p>
+          <p class="text-xs text-muted max-w-md">The List filtered on Needs your answer, with Confirm and Decline in What you can do</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The List filtered on Needs your answer, with Confirm and Decline in What you can do</figcaption>
+      </figure>
+      <h2 id="needs-your-answer" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Needs your answer</h2>
+      <p class="text-muted mb-4">The dependency board's summary line says "2 need your answer": dependencies asked for and not answered, not done, where you may link items in the space of the item waited on. Choose it to open the List with the <strong class="text-text">Needs your answer</strong> filter.</p>
+      <h2 id="the-setting" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. The setting</h2>
+      <p class="text-muted mb-4">Administrators with <strong class="text-text">Manage Planner configuration</strong> choose, in <strong class="text-text">Settings → Link types</strong> under <strong class="text-text">Agreement between teams</strong>, <strong class="text-text">Asking to confirm</strong>:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>What it means</th></tr></thead><tbody><tr><td><strong class="text-text">When the person adding it chooses to</strong></td><td>The default. People tick "Ask to confirm" when they add such a dependency, or ask later from its row</td></tr><tr><td><strong class="text-text">Always, for every dependency between teams or spaces</strong></td><td>Every dependency between two teams or two spaces is asked for when it is added. The dialog says so instead of showing the tick. Dependencies added before stay as they are</td></tr><tr><td><strong class="text-text">Never</strong></td><td>Nobody can ask. Dependencies already asked for can still be confirmed or declined</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/deps-agreement-setting.png" alt="Settings → Link types: Agreement between teams" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">deps-agreement-setting.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Link types: Agreement between teams</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Link types: Agreement between teams</figcaption>
+      </figure>
+      <h2 id="who-is-told" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who is told</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Who</th><th>Hears when</th></tr></thead><tbody><tr><td>The giving side</td><td>It was asked to confirm</td></tr><tr><td>The side that waits</td><td>It was confirmed or declined, its promised day moved, or it went into conflict</td></tr><tr><td>The item that waits</td><td>Something it waits for from outside the planner is needed within three days</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A side is the assignee and the watchers of that item, each only while they can read it, on the channels they chose for notifications. A notice names only the affected item: never the other item's key, space or dates.</p>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Permissions</h2>
+      <p class="text-muted mb-4">Asking, confirming and declining need <strong class="text-text">Link items</strong> (<span class="font-mono text-sm break-words">items:link</span>) in the space of the item on your side. AI agent accounts can't confirm, promise or decline a dependency. Kee only proposes; a person applies.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

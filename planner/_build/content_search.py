@@ -24,6 +24,7 @@ SEARCH_TAB = [
                 ["Parents and ancestors", "`key in parentsOf(labels = urgent)`, `key in ancestorsOf(\"ABC-12\")`"],
                 ["Items linked to others, by link type, or through a chain of links", "`key in linkedTo(\"ABC-1\", \"blocks\")`, `key in linkedToRecursive(\"ABC-1\", 3)` (up to 3 links away)"],
                 ["Items with or without children or links", "`hasChildren()`, `NOT hasLinks()`, `linkCount(\"blocks\") = 0`"],
+                ["Items by their dependencies: what waits on an item, what it waits on, and how they stand", "`key in blockedBy(\"PAY-12\", \"all\")`, `key in hasConflict()`, `dependencyHealth in (conflict, at_risk)`. See [Find dependencies in search](dependency-search.html)"],
                 ["By counts", "`commentCount() > 5`, `attachmentCount() = 0`, `childCount() > 10`, `openChildCount() = 0`, `watcherCount() >= 3`, `labelCount() = 0`"],
                 ["By who did something", "`commentedBy(currentUser())`, `lastCommentBy(\"ana\")`, `updatedBy(…)`, `transitionedBy(…)`, `workLoggedBy(…)`, `changedBy(priority, \"ana\")`, `watchedBy(…)`"],
                 ["By when the last comment was made, or an attachment's name", "`lastCommented() < -14d`, `attachmentName(\"*.pdf\")`"],
