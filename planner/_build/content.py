@@ -41,6 +41,7 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-21", "Spaces", "The 24 gallery images for spaces are redrawn as simple flat shapes in one colour each, so they stay sharp at small sizes such as the left nav. Spaces keep the image they had; only its drawing changed. See [Space image](spaces.html#space-image)."),
     ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
     ("2026-12-21", "Kee", "On a phone, **Ask Kee** is a round button floating over the page instead of a button in the crowded top bar; press and hold it, then drag, to move it, and it stays where you leave it. See [Kee in Agile Planner](kee.html)."),
     ("2026-12-21", "Phones", "Fixed on phones: **Create** and the help menu no longer run off the left of the screen, and **API tokens** in the menu opens your tokens instead of showing as coming soon."),
