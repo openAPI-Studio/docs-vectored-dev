@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program board — Agile Planner Docs</title>
+  <meta name="description" content="The new program board of a SAFe train: features by team and iteration, capacity per cell, dependencies in words with Confirm, a baseline (Enterprise)">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg></div>
+      <h1 class="vc-h1">Program board</h1>
+      <p class="vc-lede">The new program board of a SAFe train: features by team and iteration, capacity per cell, dependencies in words with Confirm, a baseline (Enterprise)</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">This page describes the <strong class="text-text">new program board</strong>. A train's Program tab opens on the classic board until someone who manages SAFe switches it; see <a href="#try-the-new-program-board" class="text-cta hover:underline">Try the new program board</a>. The classic board is described in <a href="safe.html#the-program-board" class="text-cta hover:underline">SAFe and the Program tab</a>.</p></div>
+      <p class="text-muted mb-4">The program board shows a program increment's Features: a column per iteration, a row per team or per PI objective, milestones along the top, and every dependency written on the cards it joins. It is the <strong class="text-text">Program board</strong> view of a train's <a href="safe.html" class="text-cta hover:underline">Program tab</a> and needs an Enterprise licence.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/program-board.png" alt="The new program board: iterations as columns, a row per team with planned points, milestones and cards with their dependencies" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">program-board.png</p>
+          <p class="text-xs text-muted max-w-md">The new program board: iterations as columns, a row per team with planned points, milestones and cards with their dependencies</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The new program board: iterations as columns, a row per team with planned points, milestones and cards with their dependencies</figcaption>
+      </figure>
+      <h2 id="try-the-new-program-board" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Try the new program board</h2>
+      <p class="text-muted mb-4">On the classic program board, people who may change the board's settings see "A new program board is ready to try." with <strong class="text-text">Try the new board</strong>. In <strong class="text-text">Board settings</strong>, <strong class="text-text">Screen → The board everyone opens</strong> switches the train between <strong class="text-text">Classic</strong> and <strong class="text-text">New</strong> for everyone. On a train switched to the new board, <strong class="text-text">Classic board</strong> in the header goes back for one visit.</p>
+      <h2 id="the-header-and-the-summary-line" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The header and the summary line</h2>
+      <p class="text-muted mb-4">The header names the PI, the train, the number of teams and the PI's dates. Its buttons: <strong class="text-text">Search this train</strong> (the Search tab over the train's spaces), <strong class="text-text">Objectives</strong>, <strong class="text-text">Board settings</strong>, <strong class="text-text">Set baseline</strong>, <strong class="text-text">Classic board</strong> and <strong class="text-text">Add feature</strong>, which opens New work item in the program space on the Feature type.</p>
+      <p class="text-muted mb-4">The summary line says what needs attention, or "Nothing needs attention":</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">PI objectives</strong>: "6 of 8 on track".</li><li>"2 dependencies arrive too late" and "3 not confirmed".</li><li>"Payments over capacity in iteration 3".</li><li>"1 committed feature in the innovation and planning iteration".</li></ul>
+      <p class="text-muted mb-4"><strong class="text-text">Details</strong> holds the objectives table and the risks by ROAM.</p>
+      <h2 id="rows-columns-and-cells" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Rows, columns and cells</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Lanes</strong> switches the rows between <strong class="text-text">Team</strong> and <strong class="text-text">Objective</strong>. A team's row says "2 objectives, 1 at risk."; an objective's row names its team, whether it is committed, and "On track." or why it is at risk ("At risk: a dependency arrives too late.").</p>
+      <p class="text-muted mb-4">Each column is an iteration with its dates; the current one says "Now, day 4 of 10". The innovation and planning iteration says "Innovation and planning: keep clear of committed features." and counts the committed features planned there. The <strong class="text-text">Milestones</strong> row holds the fixed dates for the whole train.</p>
+      <p class="text-muted mb-4">In rows by team, each cell says how full the iteration is: "35 of 36 pts planned", "41 of 36 pts planned, over" in red, and for past iterations "Delivered 31 of 34 pts".</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A cell's capacity is the team's sprint capacity, read as story points.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/program-board-objectives.png" alt="The program board with rows by objective" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">program-board-objectives.png</p>
+          <p class="text-xs text-muted max-w-md">The program board with rows by objective</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The program board with rows by objective</figcaption>
+      </figure>
+      <h2 id="cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Cards</h2>
+      <p class="text-muted mb-4">A card always shows the type, key, title and state (<strong class="text-text">Not started</strong>, <strong class="text-text">In progress</strong> or <strong class="text-text">Done</strong>), <strong class="text-text">Uncommitted</strong> for a Feature of an uncommitted objective, the warning "Committed, in the innovation and planning iteration", and every dependency. The board's settings choose the optional fields: points, priority (High and above), the days in its status, the PI objective and "Moved from iteration N".</p>
+      <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Dependencies</h2>
+      <p class="text-muted mb-4">A dependency is written on both cards it joins, in words: "Needs PAY-12 from Payments by iteration 3." on the card that waits, and "Gives to Checkout WEB-7, iteration 3." on the card that gives. A dependency on an item outside the train names the item's space: "Needs OPS-4 from Operations, outside this train."</p>
+      <div class="tbl-wrap"><table><thead><tr><th>The card says</th><th>What it means</th></tr></thead><tbody><tr><td><strong class="text-text">Not confirmed.</strong></td><td>The giving team hasn't confirmed the dependency yet. It is shown in amber and counted on the summary line ("3 not confirmed")</td></tr><tr><td><strong class="text-text">Promised day 4 of iteration 2</strong>, with the days of slack</td><td>Confirmed, with the day it was promised for. Amber when the slack is at most the number of days the board's settings name</td></tr><tr><td><strong class="text-text">On time.</strong></td><td>Confirmed, and it arrives before it is needed</td></tr><tr><td><strong class="text-text">Arrives too late.</strong></td><td>The giving card is planned in a later iteration than the one that needs it, or the promised day is after it. Shown in red</td></tr><tr><td><strong class="text-text">Declined.</strong></td><td>The giving team declined the dependency. Shown in red on both cards; the giving card's button reads <strong class="text-text">Answer again</strong></td></tr><tr><td><strong class="text-text">Done.</strong></td><td>The giving work is done</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">To confirm a dependency, choose <strong class="text-text">Confirm</strong> on the card that gives. The <strong class="text-text">Confirm the dependency</strong> dialog says "Confirming says the team commits to it; everyone on the board sees it." and takes an optional day under <strong class="text-text">Promised for (optional)</strong>. <strong class="text-text">Confirm</strong> is offered to people who may plan the giving team's features. <strong class="text-text">Decline</strong> in the same dialog turns it into a reason field; the team that waits is told, with the reason. See <a href="dependency-agreement.html" class="text-cta hover:underline">Agreement between teams</a>.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Strings</strong> in the header draws lines between the cards a dependency joins. They are off unless you or the train's setting switch them on. See <a href="program-board-strings.html" class="text-cta hover:underline">Strings on the program board</a>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/program-board-confirm-dependency.png" alt="The Confirm the dependency dialog, with Promised for (optional)" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">program-board-confirm-dependency.png</p>
+          <p class="text-xs text-muted max-w-md">The Confirm the dependency dialog, with Promised for (optional)</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Confirm the dependency dialog, with Promised for (optional)</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A dependency reads <strong class="text-text">Not confirmed.</strong> until the giving team confirms it, also when the two cards are planned in the right order. Dependencies that existed before the new board start as not confirmed.</p></div>
+      <h2 id="planning-a-feature" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Planning a Feature</h2>
+      <p class="text-muted mb-4">Drag a card by its handle to another iteration of its own row. The cell totals, the dependency states and the summary line are read again, and <strong class="text-text">Undo</strong> is offered for five seconds. "Features move between iterations, inside their own row.": a drop on another team's or objective's row isn't taken.</p>
+      <p class="text-muted mb-4">From the keyboard or on a phone, the <strong class="text-text">Plan</strong> dialog picks the iteration: "Pick the iteration the team plans this feature for. Its stories stay in their sprints." <strong class="text-text">Where its stories put it</strong> clears a plan set by hand. Only people who may plan a team's features can move its cards; a closed PI can't be planned.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/program-board-plan-dialog.png" alt="The Plan dialog with the iteration picker and Where its stories put it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">program-board-plan-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The Plan dialog with the iteration picker and Where its stories put it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Plan dialog with the iteration picker and Where its stories put it</figcaption>
+      </figure>
+      <h2 id="the-baseline" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. The baseline</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Set baseline</strong> keeps where every Feature of the train sits now: "A feature moved later shows “Moved from iteration N”." Setting it again replaces the baseline before it. The <strong class="text-text">Moved since planning</strong> filter shows the Features that moved.</p>
+      <h2 id="filters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Filters</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Team</strong>, <strong class="text-text">Objective</strong>, <strong class="text-text">Type</strong> and <strong class="text-text">Priority</strong> dropdowns, and four quick filters: <strong class="text-text">Has a dependency</strong>, <strong class="text-text">Arrives too late</strong>, <strong class="text-text">Over capacity</strong> and <strong class="text-text">Moved since planning</strong>. When nothing matches, the board says "No feature matches these filters." with <strong class="text-text">Clear filters</strong>. The rows and filters you pick are not remembered between visits.</p>
+      <h2 id="board-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Board settings</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Board settings</strong> opens the settings of the train's program board. Changing them needs <strong class="text-text">Manage SAFe</strong> (<span class="font-mono text-sm break-words">planner_safe:manage</span>); everyone else reads them.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Section</th><th>Settings</th></tr></thead><tbody><tr><td><strong class="text-text">Rows and iterations</strong></td><td><strong class="text-text">Rows when the board opens</strong>; <strong class="text-text">Show delivered points</strong> (past iterations read "Delivered 31 of 34 pts" instead of what was planned); <strong class="text-text">Warn about committed work in the innovation and planning iteration</strong></td></tr><tr><td><strong class="text-text">Dependencies</strong></td><td><strong class="text-text">Tight when the slack is at most</strong> a number of days, 0 to 30 working days: a dependency promised this close to when it is needed is amber. <strong class="text-text">Dependency strings the board opens with</strong>: <a href="program-board-strings.html" class="text-cta hover:underline">strings</a> Off, Off-track, Selected or All</td></tr><tr><td><strong class="text-text">Cards</strong></td><td><strong class="text-text">Always on a card</strong> (type, key, title, state, Uncommitted, the IP warning and every dependency) and the <strong class="text-text">Optional fields</strong> in the order they show: <strong class="text-text">Points</strong>, <strong class="text-text">Priority (High and above)</strong>, <strong class="text-text">Days in its status</strong>, <strong class="text-text">PI objective</strong>, <strong class="text-text">Moved from iteration N</strong></td></tr><tr><td><strong class="text-text">Suggestions</strong></td><td><strong class="text-text">Planner suggestions</strong>. The program board makes no suggestions yet</td></tr><tr><td><strong class="text-text">Screen</strong></td><td><strong class="text-text">The board everyone opens</strong>: <strong class="text-text">Classic</strong> or <strong class="text-text">New</strong></td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/program-board-settings.png" alt="Board settings of a program board: Rows and iterations, Dependencies, Cards, Suggestions and Screen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">program-board-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Board settings of a program board: Rows and iterations, Dependencies, Cards, Suggestions and Screen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Board settings of a program board: Rows and iterations, Dependencies, Cards, Suggestions and Screen</figcaption>
+      </figure>
+      <h2 id="keeping-up-to-date" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Keeping up to date</h2>
+      <p class="text-muted mb-4">The program board reads itself again every 60 seconds while its browser tab is in view, and after each change you make. Other people's changes appear with the next read.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

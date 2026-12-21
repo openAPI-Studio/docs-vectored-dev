@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blocking work — Agile Planner Docs</title>
+  <meta name="description" content="Block a card from a board with a reason, who it waits on and a promised date; unblock it; ask for a reason on a board">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h1 class="vc-h1">Blocking work</h1>
+      <p class="vc-lede">Block a card from a board with a reason, who it waits on and a promised date; unblock it; ask for a reason on a board</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A blocked card says why it is stuck, on the card, for everyone on the board. Blocking sets the item's <strong class="text-text">Flagged</strong> field, so a card flagged on its own screen is blocked on the board too, and the sprint strip, standup, flow reports and the <strong class="text-text">Blocked</strong> quick filter all agree.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/board-card-blocked.png" alt="A blocked card on a board with its reason, who it waits on, the promised date and the days it has been blocked" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-card-blocked.png</p>
+          <p class="text-xs text-muted max-w-md">A blocked card on a board with its reason, who it waits on, the promised date and the days it has been blocked</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A blocked card on a board with its reason, who it waits on, the promised date and the days it has been blocked</figcaption>
+      </figure>
+      <h2 id="block-a-card" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Block a card</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the dialog</span> &mdash; On the new <a href="sprint-board.html" class="text-cta hover:underline">Sprint board</a> or <a href="kanban-board.html" class="text-cta hover:underline">Kanban board</a>, choose the card's block button, or focus the card and press B.</li><li class="pl-2"><span class="text-text font-medium">Say why</span> &mdash; Fill in <strong class="text-text">Reason</strong> ("What is it waiting for?"), up to 500 characters. It is optional unless the board asks for one.</li><li class="pl-2"><span class="text-text font-medium">Say who and until when (optional)</span> &mdash; <strong class="text-text">Waiting on</strong>: a team or a person. <strong class="text-text">Promised by</strong>: the date the block should end.</li><li class="pl-2"><span class="text-text font-medium">Block</span> &mdash; Choose <strong class="text-text">Block</strong>. "Everyone on the board sees the reason on the card."</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/board-block-dialog.png" alt="The Block dialog with Reason, Waiting on and Promised by" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-block-dialog.png</p>
+          <p class="text-xs text-muted max-w-md">The Block dialog with Reason, Waiting on and Promised by</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Block dialog with Reason, Waiting on and Promised by</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Tick <strong class="text-text">Also add a dependency: pick the item this one waits for next</strong> to open the <a href="item-links.html#add-a-dependency" class="text-cta hover:underline">dependency dialog</a> on the card once it is blocked.</p>
+      <p class="text-muted mb-4">The card then reads "Blocked 3 days." with the reason. A card flagged on the item's own screen has no start time and reads "Blocked."</p>
+      <h2 id="change-or-lift-a-block" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Change or lift a block</h2>
+      <p class="text-muted mb-4">Choose the block button on a blocked card (or press B) to open <strong class="text-text">Why the card is blocked</strong>. Change the details and choose <strong class="text-text">Save</strong>, or choose <strong class="text-text">Unblock</strong>. Saving a block again keeps the day it started and replaces the reason; a detail you leave empty is cleared.</p>
+      <h2 id="ask-for-a-reason" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Ask for a reason</h2>
+      <p class="text-muted mb-4">With <strong class="text-text">Ask for a reason when blocking</strong> switched on in the board's settings (<a href="board-settings.html#ageing-scope-and-suggestions" class="text-cta hover:underline">Ageing, scope and suggestions</a>), <strong class="text-text">Block</strong> waits until a reason is typed: "This board asks for a reason when a card is blocked."</p>
+      <h2 id="where-the-details-are-kept" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Where the details are kept</h2>
+      <p class="text-muted mb-4">The details are fields of the work item, beside <strong class="text-text">Flagged</strong>: <strong class="text-text">Blocked reason</strong>, <strong class="text-text">Blocked on</strong>, <strong class="text-text">Blocked until</strong> and <strong class="text-text">Blocked since</strong>. They are on every field layout that has Flagged, so they also show on the item and in its history, and a block made on a board is the same edit as one made on the item.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Blocking needs <span class="font-mono text-sm break-words">items:edit</span> for the item; its security level and the workflow's field rules apply.</li><li>AI agent accounts can't block cards from a board.</li><li>A work type whose field layout has no Flagged field can't be blocked from a board.</li><li>When the layout has Flagged but not the detail fields, the card is blocked and the board says the reason wasn't kept.</li><li>In a public space, people without a role there see that a card is blocked, not why.</li></ul>
+      <p class="text-muted mb-4">Blocking and unblocking from a board are written to the audit log (never the reason's text) and raise the item's own <span class="font-mono text-sm break-words">work_item.update</span> event. <a href="kee.html" class="text-cta hover:underline">Kee</a> and <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> can block and unblock items too.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

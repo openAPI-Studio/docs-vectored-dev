@@ -14,7 +14,7 @@ SLAS = [
             H("Time in status"),
             P("Open an item. Its **Time in status** part lists every status the item has been in, how long it spent there in all and how many times it entered it. The status it is in now is marked **Now**, and its time keeps counting."),
             SHOT("service-levels-time-in-status.png", "An item's time in status, with the current status marked Now"),
-            P("The space's **Insights** tab shows the average time items spent in each status and how many are there now. Narrow it with a query under **Narrow with a query (PQL)**, such as `type = Bug`: a condition only, without ORDER BY, always within the space. The **Time in status** gadget shows the same on a [dashboard](dashboards.html). Both count only the items you can see."),
+            P("The space's **Insights** tab shows the average time items spent in each status and how many are there now. Narrow it with a query under **Narrow with a query (PQL)**, such as `work_type = Bug`: a condition only, without ORDER BY, always within the space. The **Time in status** gadget shows the same on a [dashboard](dashboards.html). Both count only the items you can see."),
             SHOT("service-levels-report.png", "The time in status and SLA reports on the Insights tab"),
             P("In a search, `timeInStatus(\"In Review\") > 3d` finds items that spent more than three days in a status. It works whichever search engine the installation uses: with OpenSearch, a query that uses it is answered from the database. It isn't offered to people who read only public spaces, or who aren't signed in (`pql_function_not_public`); a person who also reads public spaces they aren't a member of gets results from their own spaces only."),
             H("SLAs"),

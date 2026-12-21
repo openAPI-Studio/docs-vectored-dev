@@ -16,9 +16,13 @@ from content import PAGES, INTRO
 # pages load and which replaces that entry there. Every page must be in one
 # group, and every group entry must be a page.
 GROUPS = [
-    ("Start here", ["getting-started", "getting-around", "spaces", "work-items", "boards", "sprints", "releases",
-                    "planning-board", "ceremonies", "calendar", "insights", "dashboards", "search-and-filters", "table-view",
-                    "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee",
+    ("Start here", ["getting-started", "getting-around", "spaces", "work-items", "boards", "boards-whats-new", "sprint-board", "kanban-board",
+                    "program-board", "board-settings", "blocking-work", "planner-suggestions", "standup", "sprints", "releases",
+                    "planning-board", "dependencies", "item-links", "timeline-lines", "dependency-board",
+                    "program-board-strings", "dependency-agreement", "outside-dependencies", "dependency-sync",
+                    "dependency-search", "dependency-automation", "dependency-kee", "ceremonies", "calendar", "insights", "dashboards", "search-and-filters", "table-view",
+                    "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee", "kee-studio",
+                    "kee-agents-build", "kee-agents-share", "kee-agents-use",
                     "wiki-integration", "automation", "service-levels", "forms", "goals", "flow-metrics", "safe",
                     "solution-trains", "portfolios", "agents", "plugins"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",

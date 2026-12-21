@@ -53,9 +53,25 @@
         <figcaption class="text-xs text-muted mt-2">The link types list with a built-in dependency type and the edit dialog</figcaption>
       </figure>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Built in: depends on, blocks, relates to, duplicates, clones, causes. You can rename and disable them.</li><li>A type has a name, an outward label ("blocks") and an inward label ("is blocked by").</li><li>Mark a type as a dependency and choose which item waits: the one that makes the link, or the one linked to.</li><li>A disabled type keeps its links but can't be used for new ones.</li></ul>
-      <h2 id="deleting-a-link-type" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Deleting a link type</h2>
+      <h2 id="default-timing" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Default timing</h2>
+      <p class="text-muted mb-4">A dependency type has a <strong class="text-text">Default timing</strong>: "What a new link of this type means when nobody picks a timing. Links that exist keep theirs." Pick one of the four <a href="dependencies.html#kinds-of-dependency" class="text-cta hover:underline">kinds</a>: start after finish (the default), start after start, finish after finish or finish after start. Links imported from Jira take their type's default timing too.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/deps-link-type-default-timing.png" alt="The edit dialog of a dependency link type with Default timing" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">deps-link-type-default-timing.png</p>
+          <p class="text-xs text-muted max-w-md">The edit dialog of a dependency link type with Default timing</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The edit dialog of a dependency link type with Default timing</figcaption>
+      </figure>
+      <h2 id="agreement-between-teams" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Agreement between teams</h2>
+      <p class="text-muted mb-4">This section chooses whether a dependency between two teams or two spaces can be, or must be, asked for: <strong class="text-text">When the person adding it chooses to</strong>, <strong class="text-text">Always, for every dependency between teams or spaces</strong>, or <strong class="text-text">Never</strong>. See <a href="dependency-agreement.html#the-setting" class="text-cta hover:underline">Agreement between teams</a>.</p>
+      <h2 id="deleting-a-link-type" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Deleting a link type</h2>
       <p class="text-muted mb-4">Deleting a type that has links asks where they go: to another type, or deleted with it. The deletion runs in the background: the type shows <strong class="text-text">Being deleted</strong>, takes no new links, and its links move to the type you chose (or are deleted). Each item's history records the change. Deleting a type that another deletion is moving links to waits until that one finishes.</p>
-      <h2 id="wiki-links" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Wiki links</h2>
+      <h2 id="wiki-links" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Wiki links</h2>
       <p class="text-muted mb-4">The <strong class="text-text">Wiki links</strong> section holds the address of the linked Wiki. Until it is set, people can add web links only; once it is set, Wiki page links must point into that Wiki. Changing it needs <strong class="text-text">Manage Planner configuration</strong>; AI agent accounts can't change it, and a policy can refuse a change (<span class="font-mono text-sm break-words">planner.item_settings.update</span>).</p>
       <figure class="shot mb-6">
         <img src="../assets/link-types-wiki.png" alt="The Wiki address on the Link types page" loading="lazy"
@@ -69,7 +85,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Wiki address on the Link types page</figcaption>
       </figure>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Events</h2>
       <p class="text-muted mb-4"><span class="font-mono text-sm break-words">link_type.create</span>, <span class="font-mono text-sm break-words">link_type.update</span> and <span class="font-mono text-sm break-words">link_type.delete</span>, before and after; <span class="font-mono text-sm break-words">link_type.delete</span> finishes when the background deletion is done. See <a href="events.html#work-items" class="text-cta hover:underline">Events</a>.</p>
       </article>
 

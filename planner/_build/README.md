@@ -22,7 +22,8 @@ with one guide: every page is in `docs/`.
 | `content_config.py` | Fields and field layouts, work types and the hierarchy |
 | `content_workflows.py` | Statuses, workflows, workflow schemes |
 | `content_items.py` | Security levels, work items, link types, Configuration health |
-| `content_boards.py` | Boards and backlog |
+| `content_boards.py` | Boards and backlog (the classic board) |
+| `content_newboards.py` | The new boards: Sprint board, Kanban board, Program board, Board settings, Blocking work, Planner suggestions, Standup, What changed on boards |
 | `content_collab.py` | Comments, files and watching; notifications, notification schemes, attachment settings |
 | `content_time.py` | Time tracking, teams, the search engine |
 | `content_shell.py` | Getting around: navigation, Home, My work, a space's tabs, the command palette |
@@ -34,6 +35,7 @@ with one guide: every page is in `docs/`.
 | `content_ceremonies.py` | Ceremonies; calendars |
 | `content_automation.py` | Automation |
 | `content_ai.py` | Kee in Planner; AI apps (`/mcp/planner`) |
+| `content_studio.py` | Kee studio: Kee agents, building, sharing and using them in Ask Kee |
 | `content_wiki.py` | The Wiki integration, Planner's side, and links with the Wiki on Standard |
 | `content_imports.py` | Imports from CSV, Jira Cloud and Jira Data Center |
 | `content_slas.py` | Time in status, SLAs and approvals |

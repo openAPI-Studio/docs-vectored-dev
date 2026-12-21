@@ -193,9 +193,10 @@ KEE_USER = [
             SHOT("kee-ask-answer.png", "The Ask Kee panel pinned beside a page: a question, the steps Kee took opened under one line, an answer with numbered sources, and the question box with the agent, where to look, the model and requests left today"),
             P("A new conversation suggests a few questions to start with, such as **Summarise this page** on a page or **What changed in this space this week?** in a space. Select one to ask it. With an agent picked, its own starters show instead."),
             SHOT("kee-ask-empty.png", "A new conversation in Ask Kee: three suggested questions above the question box"),
+            P("On a phone, Ask Kee is a round button floating over the page instead of a button in the top bar. It starts at the bottom right. To move it out of the way, press and hold it until it grows a little, then drag it: when you let go it settles on the nearer side, and stays there the next time you use the Wiki in that browser."),
             H("Ask a question"),
             STEPS([
-                ("Open Ask Kee|From the top bar. On a phone it fills the screen.", "header.ask"),
+                ("Open Ask Kee|From the top bar. On a phone it is the round Kee button floating over the page, and the panel fills the screen.", "header.ask"),
                 ("Choose where to look|**This page only** or **This space** when you opened it on a page or in a space, or **All my spaces**. When you are on a page, **On this page** shows that Kee knows which page you are reading; remove it to ask without it.", "ask.scope"),
                 ("Type your question and send it|While Kee works, **Kee is looking…** shows each step: what it searched for, how many pages it found, and which pages it read. When the answer is ready the steps fold into one line, such as \"6 steps · 4s · Searched for \u201cdeploy\u201d and read 2 pages\"; select it to see them again, with the model that answered.", "ask.input"),
                 "Read the answer|Each small number in the answer links to a source, listed under **Sources** with its space. Open them to check what the page says.",

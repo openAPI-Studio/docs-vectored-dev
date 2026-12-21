@@ -114,6 +114,7 @@ window.VC_NEW = {
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
+  "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
   "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
   "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
   "depotex/docs/alerts.html": "2026-10-13",
@@ -248,6 +249,9 @@ window.VC_NEW = {
   "planner/docs/ai-apps.html": "2026-12-14",
   "planner/docs/attachment-settings.html": "2026-12-06",
   "planner/docs/automation.html": "2026-12-14",
+  "planner/docs/blocking-work.html": "2026-12-20",
+  "planner/docs/board-settings.html": "2026-12-20",
+  "planner/docs/boards-whats-new.html": "2026-12-20",
   "planner/docs/boards.html": "2026-12-06",
   "planner/docs/calendar.html": "2026-12-14",
   "planner/docs/ceremonies.html": "2026-12-14",
@@ -257,6 +261,13 @@ window.VC_NEW = {
   "planner/docs/configuration-health.html": "2026-12-04",
   "planner/docs/dashboard-limits.html": "2026-12-06",
   "planner/docs/dashboards.html": "2026-12-06",
+  "planner/docs/dependencies.html": "2026-12-21",
+  "planner/docs/dependency-agreement.html": "2026-12-21",
+  "planner/docs/dependency-automation.html": "2026-12-21",
+  "planner/docs/dependency-board.html": "2026-12-21",
+  "planner/docs/dependency-kee.html": "2026-12-21",
+  "planner/docs/dependency-search.html": "2026-12-21",
+  "planner/docs/dependency-sync.html": "2026-12-21",
   "planner/docs/development.html": "2026-12-14",
   "planner/docs/events.html": "2026-12-04",
   "planner/docs/fields.html": "2026-12-04",
@@ -267,18 +278,28 @@ window.VC_NEW = {
   "planner/docs/goals.html": "2026-12-14",
   "planner/docs/import.html": "2026-12-14",
   "planner/docs/insights.html": "2026-12-06",
+  "planner/docs/item-links.html": "2026-12-21",
   "planner/docs/item-templates.html": "2026-12-06",
+  "planner/docs/kanban-board.html": "2026-12-20",
+  "planner/docs/kee-agents-build.html": "2026-12-20",
+  "planner/docs/kee-agents-share.html": "2026-12-20",
+  "planner/docs/kee-agents-use.html": "2026-12-20",
+  "planner/docs/kee-studio.html": "2026-12-20",
   "planner/docs/kee.html": "2026-12-14",
   "planner/docs/licence-tiers.html": "2026-12-04",
   "planner/docs/link-types.html": "2026-12-04",
   "planner/docs/notification-schemes.html": "2026-12-06",
   "planner/docs/notifications.html": "2026-12-06",
   "planner/docs/orphaned-content.html": "2026-12-06",
+  "planner/docs/outside-dependencies.html": "2026-12-21",
   "planner/docs/permission-schemes.html": "2026-12-04",
   "planner/docs/permissions.html": "2026-12-04",
+  "planner/docs/planner-suggestions.html": "2026-12-20",
   "planner/docs/planning-board.html": "2026-12-14",
   "planner/docs/plugins.html": "2026-12-14",
   "planner/docs/portfolios.html": "2026-12-14",
+  "planner/docs/program-board-strings.html": "2026-12-21",
+  "planner/docs/program-board.html": "2026-12-20",
   "planner/docs/releases.html": "2026-12-06",
   "planner/docs/rest-api.html": "2026-12-04",
   "planner/docs/safe.html": "2026-12-14",
@@ -288,11 +309,14 @@ window.VC_NEW = {
   "planner/docs/service-levels.html": "2026-12-14",
   "planner/docs/solution-trains.html": "2026-12-14",
   "planner/docs/spaces.html": "2026-12-04",
+  "planner/docs/sprint-board.html": "2026-12-20",
   "planner/docs/sprints.html": "2026-12-06",
+  "planner/docs/standup.html": "2026-12-20",
   "planner/docs/statuses.html": "2026-12-04",
   "planner/docs/table-view.html": "2026-12-06",
   "planner/docs/teams.html": "2026-12-06",
   "planner/docs/time-tracking.html": "2026-12-06",
+  "planner/docs/timeline-lines.html": "2026-12-21",
   "planner/docs/wiki-integration.html": "2026-12-14",
   "planner/docs/work-items.html": "2026-12-04",
   "planner/docs/work-types.html": "2026-12-04",
@@ -771,6 +795,7 @@ window.VC_NEW = {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
   "planner/docs/automation.html": {
+   "dependencies": "2026-12-21",
    "export-and-import": "2026-12-19",
    "history": "2026-12-19",
    "the-builder": "2026-12-19",
@@ -789,11 +814,13 @@ window.VC_NEW = {
    "comments-files-and-watching": "2026-12-06",
    "configuration": "2026-12-06",
    "dashboards": "2026-12-06",
+   "dependencies": "2026-12-21",
    "development-tools": "2026-12-14",
    "forms-and-requests": "2026-12-14",
    "goals-and-status-updates": "2026-12-14",
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
+   "kee-studio": "2026-12-20",
    "plugins": "2026-12-14",
    "safe": "2026-12-14",
    "search": "2026-12-06",
@@ -806,6 +833,8 @@ window.VC_NEW = {
    "wiki-integration": "2026-12-14"
   },
   "planner/docs/fields.html": {
+   "formulas-and-roll-ups": "2026-12-20",
+   "rules-that-show-hide-or-require-a-field": "2026-12-20",
    "the-default-layout": "2026-12-06"
   },
   "planner/docs/getting-around.html": {
@@ -814,8 +843,18 @@ window.VC_NEW = {
   "planner/docs/insights.html": {
    "below-the-board-s-reports": "2026-12-14"
   },
+  "planner/docs/kee.html": {
+   "ask-with-a-kee-agent": "2026-12-20",
+   "dependencies": "2026-12-21",
+   "earlier-chats-and-new-chats": "2026-12-20"
+  },
+  "planner/docs/link-types.html": {
+   "agreement-between-teams": "2026-12-21",
+   "default-timing": "2026-12-21"
+  },
   "planner/docs/permissions.html": {
-   "api-token-scopes": "2026-12-14"
+   "api-token-scopes": "2026-12-14",
+   "kee-studio": "2026-12-20"
   },
   "planner/docs/rest-api.html": {
    "ai-agents": "2026-12-14",
@@ -825,12 +864,14 @@ window.VC_NEW = {
    "chat-apps": "2026-12-14",
    "collaboration": "2026-12-06",
    "dashboards": "2026-12-06",
+   "dependencies": "2026-12-21",
    "development-tools": "2026-12-14",
    "flow-metrics": "2026-12-14",
    "forms-and-requests": "2026-12-14",
    "goals-and-status-updates": "2026-12-14",
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
+   "kee-studio": "2026-12-20",
    "links-with-other-installations": "2026-12-14",
    "planning-board": "2026-12-14",
    "plugins": "2026-12-14",
@@ -845,6 +886,9 @@ window.VC_NEW = {
    "time-tracking": "2026-12-06",
    "wiki-integration": "2026-12-14"
   },
+  "planner/docs/search-and-filters.html": {
+   "more-you-can-ask-in-a-query": "2026-12-20"
+  },
   "planner/docs/spaces.html": {
    "all-spaces": "2026-12-15",
    "archive-and-delete": "2026-12-15",
@@ -854,6 +898,9 @@ window.VC_NEW = {
    "setting-up-your-space": "2026-12-06",
    "space-categories": "2026-12-15",
    "space-image": "2026-12-15"
+  },
+  "planner/docs/sprints.html": {
+   "the-plan-tab": "2026-12-19"
   },
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",

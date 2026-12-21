@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-210 screenshots. Save each one into `planner/assets/` using the
+283 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -12,6 +12,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `shell-home.png`
       Home with two spaces, and the Spaces list in the left navigation
+- [ ] `my-work-overview.png`
+      My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
 - [ ] `shell-spaces-panel.png`
       The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space settings
 - [x] `space-shell-kanban.png`
@@ -59,6 +61,10 @@ realistic but fictional names and figures rather than real people's data.
       The Add a field dialog for a dropdown field
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
+- [ ] `fields-layout-rules.png`
+      A field's rules in the layout editor: require Root cause when Resolution is Fixed
+- [ ] `fields-rollup-settings.png`
+      The settings of a roll-up field: sum of Story points over everything below
 - [ ] `fields-layout-default.png`
       The Default field layout: everyday fields, no token fields, Security level not on Create
 - [ ] `fields-layout.png`
@@ -110,12 +116,14 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page.png`
       A work item on its own page
 - [x] `item-create.png`
-      The New work item dialog
+      The New work item dialog with its Fields menu
 
 ## Link types
 
 - [ ] `settings-link-types.png`
       The link types list with a built-in dependency type and the edit dialog
+- [ ] `deps-link-type-default-timing.png`
+      The edit dialog of a dependency link type with Default timing
 - [ ] `link-types-wiki.png`
       The Wiki address on the Link types page
 
@@ -143,10 +151,94 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `boards-settings-scrum.png`
       Board settings of a Scrum board, without the Kanban flow settings
 
+## Sprint board
+
+- [ ] `sprint-board.png`
+      The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature
+- [ ] `sprint-board-picker.png`
+      The Sprint picker open, with the running sprint, a sprint not started and All work on this board
+- [ ] `sprint-board-details.png`
+      Board details: load per person, scope changes since the start, and limits, idle work and burndown
+- [ ] `sprint-board-lanes.png`
+      The Lanes switch open, and lanes by feature with the No feature lane at the bottom
+- [ ] `sprint-board-move-undo.png`
+      A card just moved, with the message that says where it went and Undo
+
+## Kanban board
+
+- [ ] `kanban-board.png`
+      The Kanban board: the summary line with cycle time and throughput, an Expedite lane, a split column and cards with their age
+- [ ] `kanban-board-details.png`
+      Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow
+- [ ] `kanban-board-card-age.png`
+      Three cards: one within its target, one near it in amber and one past it in red
+- [ ] `kanban-board-split-column.png`
+      A split column with its Doing and Finished, ready to pull halves, its limit and its policies
+
+## Program board
+
+- [ ] `program-board.png`
+      The new program board: iterations as columns, a row per team with planned points, milestones and cards with their dependencies
+- [ ] `program-board-objectives.png`
+      The program board with rows by objective
+- [ ] `program-board-confirm-dependency.png`
+      The Confirm the dependency dialog, with Promised for (optional)
+- [ ] `program-board-plan-dialog.png`
+      The Plan dialog with the iteration picker and Where its stories put it
+- [ ] `program-board-settings.png`
+      Board settings of a program board: Rows and iterations, Dependencies, Cards, Suggestions and Screen
+
+## Board settings
+
+- [ ] `board-settings-general.png`
+      Board settings, General
+- [ ] `board-settings-columns.png`
+      Board settings, Columns and limits: a row per column with its statuses and limit, and one column's More settings open
+- [ ] `board-settings-swimlanes.png`
+      Board settings, Swimlanes: Group rows by, query lanes and classes of service
+- [ ] `board-settings-cards.png`
+      Board settings, Cards: always on cards, the optional fields with Show and Label, shown only when true, density and done work
+- [ ] `board-settings-filters.png`
+      Board settings, Filters: the preset quick filters as switches, your own filters and Build a filter
+- [ ] `board-settings-ageing.png`
+      Board settings, Ageing, scope and suggestions
+- [ ] `board-settings-estimation.png`
+      Board settings, Estimation
+- [ ] `board-settings-permissions.png`
+      Board settings, Permissions: the owner, Private or Shared, the share list and what each permission allows
+
+## Blocking work
+
+- [ ] `board-card-blocked.png`
+      A blocked card on a board with its reason, who it waits on, the promised date and the days it has been blocked
+- [ ] `board-block-dialog.png`
+      The Block dialog with Reason, Waiting on and Promised by
+
+## Planner suggestions
+
+- [ ] `board-suggestions.png`
+      Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss
+
+## Standup
+
+- [ ] `standup-turn.png`
+      A standup turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-wrap-up.png`
+      The standup's wrap-up step with the sprint goal, what is done and the pace
+
+## What changed on boards
+
+- [ ] `boards-try-new.png`
+      A classic board with the offer A new look for this board is ready. and Try the new board
+- [ ] `boards-back-to-classic.png`
+      More board actions on the new board with Back to the classic board and Use the classic board for everyone
+
 ## Sprints
 
 - [ ] `sprints-plan.png`
       The Plan tab with a running and a future sprint, the load per person and the backlog
+- [ ] `sprints-plan-view-options.png`
+      The Plan tab's View options with swimlanes by assignee
 - [ ] `sprints-start.png`
       The Start sprint dialog
 - [ ] `sprints-strip.png`
@@ -226,7 +318,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Planning board
 
 - [ ] `planning-board-overview.png`
-      The Timeline tab: the tree, bars on the weeks axis, a sprint band, an arrow and a red warning
+      The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
 - [ ] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
@@ -235,6 +327,88 @@ realistic but fictional names and figures rather than real people's data.
       Dragging a dependency from one bar to another, and the type picker
 - [ ] `planning-board-settings.png`
       The planning board settings dialog
+
+## Dependencies
+
+- [ ] `deps-line-legend.png`
+      The legend of dependency lines: each state with its colour, dash and mark
+
+## Links tab
+
+- [ ] `deps-links-tab.png`
+      The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links
+- [ ] `deps-dependency-dialog.png`
+      The dependency dialog: the relation, the item picker, the four timing sentences, lead or lag, Warn only or Push dates, and the note
+- [ ] `deps-create-waits-for.png`
+      New work item with the Waits for row
+
+## Timeline lines
+
+- [ ] `deps-timeline-lines.png`
+      A planning board with dependency lines: a red line in conflict, an amber dashed one at risk, faint healthy lines and a stub to another space
+- [ ] `deps-timeline-popover.png`
+      The line popover: the dependency in words, its health and reasons, Go to, Edit, Confirm and Remove
+- [ ] `deps-timeline-drag-link.png`
+      Dragging from a bar's end dot onto the first half of another bar, with Drop here: … under the board
+- [ ] `deps-timeline-push.png`
+      Move what waits for PAY-12 too?, with the items that would move and one that stays
+- [ ] `deps-timeline-focus.png`
+      Focus mode: only the rows of one chain, with the strip and Show all rows
+- [ ] `deps-timeline-line-settings.png`
+      Planning board settings: the Dependency lines section
+
+## Dependency board
+
+- [ ] `deps-board-list.png`
+      A space's Dependencies tab: the summary line, the views and the List
+- [ ] `deps-board-matrix.png`
+      The Matrix by team, with a cell off track
+- [ ] `deps-board-grid.png`
+      The Grid: teams by sprint with strings between the cards and one chain lit
+- [ ] `deps-board-graph.png`
+      The Graph with the longest chain marked and a loop warning
+- [ ] `deps-board-analytics.png`
+      Analytics: open dependencies by health, the four figures and the team heatmap
+
+## Program board strings
+
+- [ ] `deps-program-strings.png`
+      The new program board with strings between cards, one chain lit and the legend
+- [ ] `deps-program-strings-setting.png`
+      Board settings of a program board: Dependency strings the board opens with
+
+## Agreement between teams
+
+- [ ] `deps-needs-answer.png`
+      The List filtered on Needs your answer, with Confirm and Decline in What you can do
+- [ ] `deps-agreement-setting.png`
+      Settings → Link types: Agreement between teams
+
+## Outside parties
+
+- [ ] `deps-outside-section.png`
+      Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered
+- [ ] `deps-outside-dialog.png`
+      The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked
+
+## Sync mode and impediments
+
+- [ ] `deps-sync-mode.png`
+      Sync mode: the preset, the timer, Since, the agenda with counts and the Broken now group
+- [ ] `deps-impediments.png`
+      The Impediments view with the escalation filter and an escalation select on a row
+- [ ] `deps-raise-risk.png`
+      Raise a risk: What could go wrong, tied to the dependency
+
+## Dependencies in automation
+
+- [ ] `deps-automation-trigger.png`
+      The automation builder with Dependency health changed and its filters
+
+## Kee and dependencies
+
+- [ ] `deps-kee-explain.png`
+      Ask Kee explaining why a dependency is in conflict, with the smallest move that clears it
 
 ## Ceremonies
 
@@ -253,8 +427,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Calendar
 
-- [ ] `calendar-month.png`
-      The month view of a space calendar with sprints, a release, a standup and due dates
+- [x] `calendar-month.png`
+      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a program increment, a release, a standup and a due date on the grid
 - [ ] `calendar-event.png`
       The event dialog with the kind picker open
 - [ ] `calendar-wiki-events.png`
@@ -287,6 +461,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `kee-panel-answer.png`
       The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page
+- [ ] `kee-earlier-chats.png`
+      The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
 - [ ] `kee-two-step-proposal.png`
@@ -302,6 +478,42 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-planner-ai-apps.png`
       Settings → Planner → AI apps: the switch, the address and what apps may do with each toolset
+
+## Kee studio
+
+- [ ] `kee-studio-nav.png`
+      The left navigation with Kee studio under Spaces, marked New
+- [ ] `kee-studio-list.png`
+      Kee studio: Kee agents as cards, a draft and a published one shared with a team, with New Kee agent, Import and the search box
+- [ ] `kee-studio-empty.png`
+      Kee studio with no Kee agents yet: the short explanation and New Kee agent
+- [ ] `settings-ai-kee-studio.png`
+      Settings → AI → Features and access: the Kee studio feature switched on, and the three Kee agent permissions in the grid
+
+## Build a Kee agent
+
+- [ ] `kee-studio-builder.png`
+      The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right
+- [ ] `kee-studio-knowledge.png`
+      The knowledge search with one result of each kind: a space, a work item, a saved filter and a board
+- [ ] `kee-studio-tools.png`
+      What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first
+- [ ] `kee-studio-try.png`
+      The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit
+- [ ] `kee-studio-versions.png`
+      Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore
+
+## Share and manage Kee agents
+
+- [ ] `kee-studio-share.png`
+      Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access
+
+## Use a Kee agent
+
+- [ ] `kee-agent-picker.png`
+      The Ask Kee panel with the picker open: Kee with no Kee agent, a recently used Kee agent, and the Kee agents you can use
+- [ ] `kee-agent-answer.png`
+      An answer in Ask Kee marked Answered by Sprint helper, with two work items as its sources
 
 ## Wiki integration
 

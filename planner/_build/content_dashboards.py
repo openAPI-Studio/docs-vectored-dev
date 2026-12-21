@@ -54,6 +54,7 @@ DASHBOARDS = [
                 ["Goal progress", "Goals of the spaces you choose, with their progress and health ([Goals](goals.html#dashboards))", "Standard"],
                 ["Status updates", "The latest health of items, goals, plans and releases, stale ones first", "Standard"],
                 ["SLAs", "How many items met their [SLAs](service-levels.html#slas), and which breached", "Pro"],
+                ["Dependency trend, Dependency heatmap", "Open [dependencies](dependency-board.html#analytics) by health over time, and which teams or spaces depend on each other most, for the spaces you choose", "Standard (more than one space: Pro)"],
                 ["Agent activity, Agents, Agent deliveries, People and agents throughput, Agent acceptance, Review queue, Agent spend, Agent cycle time, Blocked agents, Agent estimate accuracy", "What [AI agents](agents.html#insights-and-dashboards) do; listed once a space has an agent", "Pro"],
                 ["Throughput, Cycle time scatter, Aging work in progress", "A board's [flow metrics](flow-metrics.html#flow-gadgets), offered while a space has flow metrics turned on", "Standard"],
                 ["Flow efficiency, Forecast, DORA metrics", "A board's flow efficiency and forecast; a space's DORA metrics", "Pro"],
