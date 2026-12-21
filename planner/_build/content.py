@@ -24,6 +24,7 @@ from content_ai import AI
 from content_studio import STUDIO
 from content_wiki import WIKI
 from content_timeline import TIMELINE
+from content_dependencies import DEPENDENCIES
 from content_automation import AUTOMATION
 from content_ceremonies import CEREMONIES
 from content_imports import IMPORTS
@@ -40,6 +41,20 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-21", "Dependencies", "Dependencies have a timing (start after finish, start after start, finish after finish, finish after start), a lead or lag in working or calendar days, a note, and soft or hard; each link type has a **Default timing**. Every screen reads how a dependency stands by one rule: healthy, at risk, in conflict, not scheduled or done, never by colour alone. See [Dependencies](dependencies.html)."),
+    ("2026-12-21", "Work items", "A **Links** tab on each work item lists what it waits for and what waits for it, with how each stands, and adds, edits, asks for, confirms and declines dependencies; New work item has a **Waits for** row. See [The Links tab](item-links.html)."),
+    ("2026-12-21", "Planning boards", "Dependency lines on the timeline: a **Lines** control, chains that light up on hover, stubs for ends off screen, drag from either end of a bar to link with the timing chosen by where you drop, hard dependencies that offer to push dates with Undo, focus mode, a minimap, line settings per board and dependency columns in the CSV export. See [Dependency lines on the timeline](timeline-lines.html)."),
+    ("2026-12-21", "Planning boards", "Changed: a row's dependency warning on the timeline now clears once the item it waits on is done, and two bars that take their days only from the same sprint are shown at risk instead of with a warning. The CSV export's `warnings` column keeps the earlier rule; three new columns give the dependencies, their worst health and the room left. See [Row warnings](timeline-lines.html#row-warnings)."),
+    ("2026-12-21", "Planning boards", "Changed: a dependency line on the timeline opens a small panel on click, Enter or Space: the dependency in words, go to either item, the waiting item's other dependencies, Edit, and Remove (still behind its confirmation). Delete still goes straight to the confirmation. See [The line popover](timeline-lines.html#the-line-popover)."),
+    ("2026-12-21", "Planning boards", "Changed: a dependency on an item you can't see is no longer left out silently: the timeline shows a lock with a count on the bar, and nothing else about the hidden item. See [Stubs](timeline-lines.html#stubs)."),
+    ("2026-12-21", "Dependencies", "A **Dependencies** tab in each space, and a **Dependencies** page across spaces (Pro): a summary line, the **List** with filters and CSV export, the **Matrix** of teams or spaces, the **Grid** of teams by sprint or week with strings, the **Graph** with the longest chain and loops, and **Analytics** with a trend, a heatmap and two dashboard gadgets; Grid and Graph save as SVG. See [Dependency board](dependency-board.html)."),
+    ("2026-12-21", "Program board", "Strings between dependent cards on the new program board, with a train setting for the strings the board opens with, and **Decline** beside **Confirm**. See [Strings on the program board](program-board-strings.html)."),
+    ("2026-12-21", "Dependencies", "Agreement between teams: the side that waits asks, the side that gives confirms with a promised day or declines with a reason, **Needs your answer** on the dependency board, notifications to both sides, and a setting in **Settings → Link types**. See [Agreement between teams](dependency-agreement.html)."),
+    ("2026-12-21", "Dependencies", "Record what an item waits for from a vendor or another company, with the day needed, the promise and its state, and a reminder three days before. See [Outside parties](outside-dependencies.html)."),
+    ("2026-12-21", "Dependencies", "**Sync mode** for Coach Syncs, PO Syncs and dailies (what broke, slipped, is new or not agreed since a point, with snapshots, notes, Present and a shareable link), **Impediments** with escalation and a CSV for the management review, risks tied to dependencies with ROAM, and a warning in Start sprint. See [Sync mode and impediments](dependency-sync.html)."),
+    ("2026-12-21", "Search", "Query functions for dependencies: `blockedBy`, `blocking`, `hasDependency`, `hasConflict`, `hasAtRisk`, `crossSpaceDependency`, `crossTeamDependency`, `externalDependency`, `unconfirmedDependency` and `dependencyHealth`; `linkedTo` and `childrenOf` answer in every search. See [Find dependencies in search](dependency-search.html)."),
+    ("2026-12-21", "Automation", "Dependency triggers (health changed, asked for, confirmed, declined, promised date changed), steps that tell a dependency's owners or raise a risk, a condition, and two workflow rules: **Dependencies are confirmed** and **No dependency in conflict**. See [Dependencies in automation and workflows](dependency-automation.html)."),
+    ("2026-12-21", "Kee", "Kee reads dependencies, explains why one is in conflict with the smallest fix, finds risky chains, proposes date moves that clear conflicts, turns meeting notes into dependencies and raises risks; boards can suggest moving a card whose dependency arrives too late. See [Kee and dependencies](dependency-kee.html)."),
     ("2026-12-20", "Kee", "Ask Kee writes its answers as it goes and shows each step, your question moves into the chat at once, answers are formatted with links to the items they name, and a stop button ends an answer. Kee also knows today's date in your time zone. See [Kee in Agile Planner](kee.html)."),
     ("2026-12-20", "Kee", "Fixed: a new item Kee proposed could fail on **Apply** when it named a work type the space doesn't have; an applied proposal could show **Apply** again after the panel was reopened on a phone; and the card to connect the linked Wiki could come back by itself."),
     ("2026-12-20", "Search", "**My work** lists your open items again: its search no longer fails with \"The query is not valid\". Work-type filters made with a board's filter builder or the search pickers now write `work_type = …`, which the query language accepts."),
@@ -160,6 +175,7 @@ INTRO = [
         ["**Find and change work**", "A [Search tab](docs/search-and-filters.html) with saved, shared filters and bulk changes, a [table view](docs/table-view.html) with editing in place and Undo, and [item templates](docs/item-templates.html)."],
         ["**Working together**", "[Comments, files and watching](docs/collaboration.html), [notifications](docs/notifications.html) by scheme, [teams](docs/teams.html), and [time and AI token tracking](docs/time-tracking.html) with timesheets."],
         ["**Sensitive work stays private**", "[Security levels](docs/security-levels.html) hide items from everyone outside the level, in lists, search, reports and links."],
+        ["**Dependencies**", "[Dependencies](docs/dependencies.html) with a timing, lag and agreement between teams, read the same way everywhere: lines on the [timeline](docs/timeline-lines.html), a [dependency board](docs/dependency-board.html) with a list, matrix, grid, graph and analytics, and [Sync mode](docs/dependency-sync.html) for sync meetings."],
         ["**Plans and ceremonies**", "A [planning board](docs/planning-board.html) with dependencies on the Timeline tab, [ceremonies](docs/ceremonies.html) from standup to retrospectives, and [calendars](docs/calendar.html) for people, spaces and teams."],
         ["**Automation and AI**", "[Automations](docs/automation.html) that act on a space's work, [Kee](docs/kee.html) to ask about it, [Kee studio](docs/kee-studio.html) to give Kee a job, people's own [AI apps](docs/ai-apps.html), and [AI agents](docs/agents.html) that take work from a queue."],
         ["**Service and requests**", "[Time in status, SLAs and approvals](docs/service-levels.html), and [forms](docs/forms.html), a request portal and email into a space."],
@@ -221,6 +237,7 @@ GETTING_STARTED = [
                 ["**Goals**", "Goals, key results and status updates. See [Goals and status updates](goals.html)"],
                 ["**Settings → Planner → Development**, **Email intake**, **AI agents**", "Git and CI/CD providers; mail into spaces; AI agents, their policies and wake hosts. See [Development tools](development.html), [Forms and requests](forms.html#set-up-email-intake-administrators-pro), [AI agents](agents.html)"],
                 ["A space's **Settings** tab", "The space's [details, image and category](spaces.html#details), features, members, schemes, default board, [SLAs and approvals](service-levels.html) (**Service levels**), [forms](forms.html) (**Forms and portal**), [repositories](development.html#a-space-s-repositories) (**Development**), [plugins](plugins.html), Kee, and archiving and deleting. See [Space settings](spaces.html#space-settings)"],
+                ["A space's **Dependencies** tab; **Dependencies** in the navigation", "The [dependency board](dependency-board.html) of a space, and across spaces"],
                 ["**Settings → Planner → Space categories**", "The categories that group the spaces list. See [Space categories](spaces.html#space-categories)"],
                 ["A space's **Program** and **Portfolio** tabs; **Portfolios** (`/portfolios`)", "[SAFe](safe.html), [solution trains](solution-trains.html), [portfolios](portfolios.html) and the enterprise view"],
                 ["**Settings → Planner → Chat apps**", "The [Slack and Teams apps](chat-apps.html) and channel subscriptions"],
@@ -243,6 +260,6 @@ CHANGELOG_PAGE = [
 ]
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
-         + PRODUCTIVITY + TIMELINE + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
+         + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
          + AGENTS + PLUGINS + FLOW + SAFE + CHAT + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)
