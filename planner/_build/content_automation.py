@@ -97,6 +97,8 @@ AUTOMATION = [
             ]),
             H("Development"),
             P("In a space with a repository of [development tools](development.html), the **Development** group adds triggers for branches, commits, pull requests, builds, deployments and tags, and actions that create branches and pull requests, comment, request reviewers, add labels and run pipelines. See [Automation's Development group](development.html#automation-s-development-group)."),
+            H("Dependencies"),
+            P("The **Dependencies** group adds triggers for a dependency's health and its agreement (asked for, confirmed, declined, promised date changed), steps that tell a dependency's owners or raise a risk, the condition **Has a dependency in state**, and timing settings on **Add a link**. See [Dependencies in automation and workflows](dependency-automation.html)."),
             H("Events"),
             UL([
                 "`planner.automation.create`, `.update` and `.delete`: an automation is created, changed (paused, resumed, given a new owner) or deleted. A policy can refuse each, for example to forbid web requests to some sites or Kee steps.",

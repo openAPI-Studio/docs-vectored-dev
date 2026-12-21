@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-254 screenshots. Save each one into `planner/assets/` using the
+283 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -61,6 +61,10 @@ realistic but fictional names and figures rather than real people's data.
       The Add a field dialog for a dropdown field
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
+- [ ] `fields-layout-rules.png`
+      A field's rules in the layout editor: require Root cause when Resolution is Fixed
+- [ ] `fields-rollup-settings.png`
+      The settings of a roll-up field: sum of Story points over everything below
 - [ ] `fields-layout-default.png`
       The Default field layout: everyday fields, no token fields, Security level not on Create
 - [ ] `fields-layout.png`
@@ -118,6 +122,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-link-types.png`
       The link types list with a built-in dependency type and the edit dialog
+- [ ] `deps-link-type-default-timing.png`
+      The edit dialog of a dependency link type with Default timing
 - [ ] `link-types-wiki.png`
       The Wiki address on the Link types page
 
@@ -312,7 +318,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Planning board
 
 - [ ] `planning-board-overview.png`
-      The Timeline tab: the tree, bars on the weeks axis, a sprint band, an arrow and a red warning
+      The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
 - [ ] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
@@ -321,6 +327,88 @@ realistic but fictional names and figures rather than real people's data.
       Dragging a dependency from one bar to another, and the type picker
 - [ ] `planning-board-settings.png`
       The planning board settings dialog
+
+## Dependencies
+
+- [ ] `deps-line-legend.png`
+      The legend of dependency lines: each state with its colour, dash and mark
+
+## Links tab
+
+- [ ] `deps-links-tab.png`
+      The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links
+- [ ] `deps-dependency-dialog.png`
+      The dependency dialog: the relation, the item picker, the four timing sentences, lead or lag, Warn only or Push dates, and the note
+- [ ] `deps-create-waits-for.png`
+      New work item with the Waits for row
+
+## Timeline lines
+
+- [ ] `deps-timeline-lines.png`
+      A planning board with dependency lines: a red line in conflict, an amber dashed one at risk, faint healthy lines and a stub to another space
+- [ ] `deps-timeline-popover.png`
+      The line popover: the dependency in words, its health and reasons, Go to, Edit, Confirm and Remove
+- [ ] `deps-timeline-drag-link.png`
+      Dragging from a bar's end dot onto the first half of another bar, with Drop here: … under the board
+- [ ] `deps-timeline-push.png`
+      Move what waits for PAY-12 too?, with the items that would move and one that stays
+- [ ] `deps-timeline-focus.png`
+      Focus mode: only the rows of one chain, with the strip and Show all rows
+- [ ] `deps-timeline-line-settings.png`
+      Planning board settings: the Dependency lines section
+
+## Dependency board
+
+- [ ] `deps-board-list.png`
+      A space's Dependencies tab: the summary line, the views and the List
+- [ ] `deps-board-matrix.png`
+      The Matrix by team, with a cell off track
+- [ ] `deps-board-grid.png`
+      The Grid: teams by sprint with strings between the cards and one chain lit
+- [ ] `deps-board-graph.png`
+      The Graph with the longest chain marked and a loop warning
+- [ ] `deps-board-analytics.png`
+      Analytics: open dependencies by health, the four figures and the team heatmap
+
+## Program board strings
+
+- [ ] `deps-program-strings.png`
+      The new program board with strings between cards, one chain lit and the legend
+- [ ] `deps-program-strings-setting.png`
+      Board settings of a program board: Dependency strings the board opens with
+
+## Agreement between teams
+
+- [ ] `deps-needs-answer.png`
+      The List filtered on Needs your answer, with Confirm and Decline in What you can do
+- [ ] `deps-agreement-setting.png`
+      Settings → Link types: Agreement between teams
+
+## Outside parties
+
+- [ ] `deps-outside-section.png`
+      Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered
+- [ ] `deps-outside-dialog.png`
+      The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked
+
+## Sync mode and impediments
+
+- [ ] `deps-sync-mode.png`
+      Sync mode: the preset, the timer, Since, the agenda with counts and the Broken now group
+- [ ] `deps-impediments.png`
+      The Impediments view with the escalation filter and an escalation select on a row
+- [ ] `deps-raise-risk.png`
+      Raise a risk: What could go wrong, tied to the dependency
+
+## Dependencies in automation
+
+- [ ] `deps-automation-trigger.png`
+      The automation builder with Dependency health changed and its filters
+
+## Kee and dependencies
+
+- [ ] `deps-kee-explain.png`
+      Ask Kee explaining why a dependency is in conflict, with the smallest move that clears it
 
 ## Ceremonies
 
