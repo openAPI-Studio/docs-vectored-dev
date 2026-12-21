@@ -41,6 +41,9 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
+    ("2026-12-21", "Kee", "On a phone, **Ask Kee** is a round button floating over the page instead of a button in the crowded top bar; press and hold it, then drag, to move it, and it stays where you leave it. See [Kee in Agile Planner](kee.html)."),
+    ("2026-12-21", "Phones", "Fixed on phones: **Create** and the help menu no longer run off the left of the screen, and **API tokens** in the menu opens your tokens instead of showing as coming soon."),
     ("2026-12-21", "Dependencies", "Dependencies have a timing (start after finish, start after start, finish after finish, finish after start), a lead or lag in working or calendar days, a note, and soft or hard; each link type has a **Default timing**. Every screen reads how a dependency stands by one rule: healthy, at risk, in conflict, not scheduled or done, never by colour alone. See [Dependencies](dependencies.html)."),
     ("2026-12-21", "Work items", "A **Links** tab on each work item lists what it waits for and what waits for it, with how each stands, and adds, edits, asks for, confirms and declines dependencies; New work item has a **Waits for** row. See [The Links tab](item-links.html)."),
     ("2026-12-21", "Planning boards", "Dependency lines on the timeline: a **Lines** control, chains that light up on hover, stubs for ends off screen, drag from either end of a bar to link with the timing chosen by where you drop, hard dependencies that offer to push dates with Undo, focus mode, a minimap, line settings per board and dependency columns in the CSV export. See [Dependency lines on the timeline](timeline-lines.html)."),
