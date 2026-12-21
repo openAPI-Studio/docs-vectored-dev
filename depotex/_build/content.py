@@ -56,6 +56,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-21", "Phones", "Fixed on phones: **Create** and the help menu no longer run off the left of the screen, and **API tokens** in the menu opens your tokens instead of showing as coming soon."),
     ("2026-12-14", "Reliability", "When the server is stopped or not answering, Depotex now shows **Cannot reach the server** and keeps trying, instead of the setup wizard; this happened behind Caddy or a Kubernetes ingress, which answer for a stopped server themselves. A server whose database is briefly unavailable as it starts no longer starts in setup mode either."),
     ("2026-12-03", "Plugins", "A plugin can add permissions of its own that roles carry: its setup guide and **Details** list each one with where it applies, the roles it suggests and whether it allows changes, for you to approve with its other permissions ([Plugins](plugins.html#permissions))."),
     ("2026-12-02", "Plugins", "A plugin manifest can give the plugin a display name per language (`title`), shown where its screens are grouped instead of the package name ([Plugins](plugins.html))."),

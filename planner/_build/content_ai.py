@@ -13,7 +13,7 @@ AI = [
             SHOT("kee-panel-answer.png", "The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page"),
             H("Asking Kee"),
             STEPS([
-                "Open the panel|Choose **Ask Kee** in the top bar.",
+                "Open the panel|Choose **Ask Kee** in the top bar. On a phone it is the round Kee button floating over the page: press and hold it, then drag, to move it to the other side or higher up, where it stays next time in that browser.",
                 "Ask|Type your question and choose the send arrow, or press Enter (Shift+Enter starts a new line). A question is at most 4,000 characters. Your question moves into the chat straight away.",
                 "Watch it work|While Kee works, it shows each step it takes (**Searching work items**, **Reading the item**…) and writes the answer as it goes. Choose the stop button, or press Esc, to stop it: your question goes back into the box.",
                 "Read the answer|Item keys in the answer open the item. **Sources** under it open the items and pages Kee used; a Wiki page opens in the Wiki. **How Kee found this** lists the steps it took.",
