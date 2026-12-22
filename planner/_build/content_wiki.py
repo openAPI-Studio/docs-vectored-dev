@@ -72,7 +72,7 @@ WIKI = [
             P("Each item is made in this space as you and connected to the page, up to 50 at a time; you need **Create items**. Choosing **Create** again after a lost connection doesn't make the items twice."),
             SHOT("planner-wiki-items-from-page.png", "The Create work items from this page dialog"),
             H("Publish reports and meeting notes"),
-            P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, PI objectives, inspect and adapt, planning, review, retrospective or PI planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
+            P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),
             H("Search and queries"),
             UL([
