@@ -782,7 +782,7 @@ USER_B = [
         label="Q&amp;A", title="Q&amp;A", icon="help",
         desc="Ask your organization a question, answer, vote, accept the answer that worked, and follow topics",
         keywords=["q&a", "qna", "questions", "answers", "ask", "vote", "upvote", "accept", "accepted answer", "tags", "follow",
-                  "reputation", "duplicate", "public question", "stack overflow"],
+                  "reputation", "duplicate", "public question", "stack overflow", "answer my own question", "self-answer", "kee", "ai apps", "mcp", "added with"],
         blocks=[
             H("Overview"),
             P("**Q&A** in the left menu is a place for questions and answers across your organization, separate from spaces. "
@@ -793,7 +793,9 @@ USER_B = [
             UL([
                 "The tabs show **All**, **Unanswered**, **Mine** and **Following**; **Order** sorts by **Active**, **Newest** or **Most votes**.",
                 "Select a tag to see its questions. Questions also come up in the Wiki's [search](search.html).",
+                "Search looks at a question's title, its details and its **answers**. A question found by an answer shows the passage that matched, marked **From the accepted answer** or **From an answer**, and opens at that answer.",
             ]),
+            SHOT("search-answer-match.png", "Search results for a word that is only in an answer: the question, marked From the accepted answer, with the passage"),
 
             H("Ask a question"),
             STEPS([
@@ -803,6 +805,18 @@ USER_B = [
                 "Add up to 5 tags|Lower-case words such as `backups`; suggestions show as you type.",
                 "Select **Post question**|You follow it from now on.",
             ], howto="ask-a-question-in-qna", task="Ask your organization a question in Q&A"),
+            H("Answer your own question"),
+            P("When you solved something other people will run into, post the question and its answer together, so nobody has to ask it again."),
+            STEPS([
+                "Select **Ask a question** in Q&A and write the title and the details, as someone with the problem would ask it.",
+                "Tick **Answer my own question** and write in **Your answer**.",
+                "Leave **Mark it as the accepted answer** ticked when the answer is known to work. You can accept another one later.",
+                "Select **Post question and answer**. Both are posted at the same time.",
+            ], howto="answer-your-own-question", task="Post a question in Q&A together with its answer"),
+            SHOT("qna-answer-own-question.png", "The ask form with Answer my own question ticked: the details, your answer and Mark it as the accepted answer"),
+            P("Others can still answer, vote and comment. Accepting your own answer gives no reputation points; votes on it do."),
+
+            H("Questions about a page"),
             P("Under a published page, **Questions about this page** lists questions that link to it, and **Ask about this page** starts a question with a link to it. "
               "A question lists the **Wiki pages** it links to that you can read."),
 
@@ -814,6 +828,31 @@ USER_B = [
                 "Pages come only from spaces whose admins allowed it, never from pages under a page lock.",
                 "Kee matches words in titles, so the suggestions are a hint, not an answer. Kee can be wrong.",
                 "**Hide these suggestions** (the cross) removes them for good.",
+            ]),
+
+            H("Kee and AI apps in Q&A"),
+            P("[Ask Kee](ask-kee.html) reads the questions and answers you can read. When an answer comes from Q&A, the question is listed under **Sources**, marked **Accepted answer** when the fact came from the accepted one, and opens at that answer."),
+            SHOT("ask-kee-qna-answer.png", "Ask Kee answering from Q&A, with the question under Sources marked Accepted answer"),
+            P("Ask Kee can also write for you: ask a question (with its answer too), answer one, comment, edit your own posts, or accept an answer to your own question. It shows a card with the full text first. **Apply** posts it as you; until then nothing is posted."),
+            SHOT("ask-kee-qna-proposal.png", "A proposed question with its answer in the Ask Kee panel, with Apply, Ask for changes and Discard"),
+            P("An AI app you [connected](connect-ai-apps.html), such as Claude, Cursor or VS Code, does the same through these tools. Reading works in every connection; posting needs a connection that may change things and an administrator who set **Questions and answers** to **Read and change**."),
+            TABLE(["Tool", "What it does"], [
+                ["`search_questions`", "Finds questions by words (in answers too), tag or the page they link to, or lists the unanswered ones"],
+                ["`get_question`", "Reads one question with its answers, the accepted one first, and their comments"],
+                ["`list_question_tags`", "Lists the tags in use, or the ones you follow"],
+                ["`ask_question`", "Asks a question, with its answer in the same step when there is one"],
+                ["`answer_question`", "Answers a question"],
+                ["`comment_on_question`", "Comments on a question or an answer"],
+                ["`update_question`", "Edits your own question: title, details or tags"],
+                ["`update_answer`", "Edits your own answer, or accepts an answer to your own question"],
+            ]),
+            P("What an AI app posts is posted as you and shows **Added with** and the app's name (**Added with an AI app** when it connects with a key), to everyone signed in. What you applied in Ask Kee has no label: you read it first."),
+            SHOT("qna-added-with-app.png", "A question and its accepted answer, each with the label Added with Claude Desktop"),
+            UL([
+                "Kee and AI apps never vote, delete, close a question, mark duplicates or make a question public.",
+                "AI apps can't post to a public question.",
+                "Links to pages you can't read are left out of what they are given.",
+                "Your moderators can keep Kee and AI apps out of Q&A altogether. See [Q&A settings](qna-moderation.html#q-a-settings).",
             ]),
 
             H("Answer, vote and accept"),

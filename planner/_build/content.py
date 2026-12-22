@@ -41,6 +41,8 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Dates", "Every date opens the same calendar: type a date (`22 Dec`, `+3d`, `fri`), use Today, Tomorrow, End of sprint or Next Monday, or pick a day, with the sprint shaded. In the item panel, choose the date itself to change it; the day you pick is saved at once. See [Picking a date](work-items.html#picking-a-date)."),
+    ("2026-12-22", "Work items", "The item panel and **New work item** arrange fields by the layout: up to 8 **key fields** first, then the layout's sections with counts (open or closed as you left them), long text, tables and checklists at full width and folded, a **With values / All / Empty** switch, and **Find a field** past 12 fields. Field layouts gain a **Key field** tick. See [Work items](work-items.html#opening-a-work-item)."),
     ("2026-12-21", "Spaces", "The 24 gallery images for spaces are redrawn as simple flat shapes in one colour each, so they stay sharp at small sizes such as the left nav. Spaces keep the image they had; only its drawing changed. See [Space image](spaces.html#space-image)."),
     ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
     ("2026-12-21", "Kee", "On a phone, **Ask Kee** is a round button floating over the page instead of a button in the crowded top bar; press and hold it, then drag, to move it, and it stays where you leave it. See [Kee in Agile Planner](kee.html)."),

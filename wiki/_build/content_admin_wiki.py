@@ -754,7 +754,7 @@ admin:
                 ["**Settings → Space categories**", "The categories that group the space list; each space is in one or none", "`settings:write`: super admins", "[Spaces](spaces.html#space-categories)"],
                 ["**Settings → Space automations**", "Whether space automations run, their hourly limits and whether moving pages to the trash is offered (Pro)", "`settings:write`: super admins", "[Space automations](space-automations.html)"],
                 ["**Settings → Labels**", "Rename, merge or remove a label on every page and space of the installation", "`wiki_labels:manage`: super admins", "[Labels & feedback](labels-and-feedback.html)"],
-                ["**Q&A → Settings**", "Allow public questions in the organization", "Q&A moderators: organization admins", "[Q&A moderation](qna-moderation.html)"],
+                ["**Q&A → Settings**", "Allow public questions in the organization; let Kee and AI apps use Q&A", "Q&A moderators: organization admins", "[Q&A moderation](qna-moderation.html)"],
                 ["A space's **Settings**, **Members** and **Import** tabs", "Name, description, visibility, icon, labels, category and archiving; who has which role; imports", "The space's admins", "[Spaces](spaces.html)"],
                 ["A space's **Space settings → Kee** (**Assistant** and **Scheduled help**)", "Whether Kee works in the space, the notice for readers, the style guide, scheduled help for the space and its findings", "The space's admins", "[Kee in a space](kee-data.html#kee-in-a-space), [Scheduled help](kee-scheduled-help.html)"],
                 ["**Analytics** (left navigation)", "Nothing to set: views, readers and content health", "Pro licence", "[Analytics](analytics-settings.html)"],
@@ -1009,7 +1009,7 @@ admin:
     ("qna-moderation", dict(
         label="Q&amp;A moderation", title="Q&amp;A moderation", icon="help",
         desc="Who moderates Q&A, what moderators can do, public questions and the Q&A settings",
-        keywords=["q&a", "qna", "questions", "answers", "moderation", "moderator", "duplicate", "lock comments", "merge tags", "public questions", "close", "reopen"],
+        keywords=["q&a", "qna", "questions", "answers", "moderation", "moderator", "duplicate", "lock comments", "merge tags", "public questions", "close", "reopen", "kee", "ai apps", "mcp", "added with"],
         blocks=[
             P("Q&A belongs to the organization: questions and answers are shared by everyone in it, outside any space. Organization admins are its **moderators** (super admins too). How people ask and answer is in the user guide's [Q&A](qna.html)."),
             H("Who can do what"),
@@ -1033,12 +1033,14 @@ admin:
                 "**Close** or **Reopen** a question.",
             ]),
             H("Q&A settings"),
-            SHOT("qna-moderation-settings.png", "Q&A → Settings: Allow public questions"),
-            P("**Q&A → Settings** (moderators) has one setting for the organization:"),
+            SHOT("qna-moderation-settings.png", "Q&A → Settings: Allow public questions, and Let Kee and AI apps use Q&A"),
+            P("**Q&A → Settings** (moderators) has two settings for the organization:"),
             UL([
                 "**Allow public questions**: askers can make a question public before anyone answers or comments, and moderators at any time. Anyone can then read it, its answers and comments, with the writers' names, without signing in, under **Public questions**. Turning it off hides public questions again.",
                 "Public questions also need [anonymous access](anonymous-access.html) for the installation; while it's off, they show only to signed-in people.",
+                "**Let Kee and AI apps use Q&A**, on until you turn it off: [Ask Kee](ask-kee.html) and [outside AI apps](kee-outside-apps.html) find and read questions for a person who can read them, and post when that person asks. Turning it off stops both at once, on every server, and stops **Kee suggests** under new questions. Posts already made stay.",
             ]),
+            P("Posting by an outside AI app also needs the **Questions and answers** group set to **Read and change** under **Settings → Kee → Outside AI apps**. What an app posts shows **Added with** and its name, and is in the audit log with the person and the app. Apps can't post to public questions, vote, delete, close or mark duplicates; merging tags and locking comments are [administration tools](kee-outside-apps.html#administration-tools)."),
             STEPS([
                 "Choose **Q&A** in the left menu, then **Settings**. Only Q&A moderators see it.",
                 "Turn on **Allow public questions**.",
@@ -1367,7 +1369,7 @@ admin:
             ]),
             H("Kee"),
             TABLE(["Issue", "Workaround"], [
-                ["Ask Kee doesn't read blog posts or Q&A yet. Of attached files it reads PDF text, Word (`.docx`), Excel (`.xlsx`) and plain text only: not presentations, scans, archives, old `.doc` or `.xls`, or password-protected files. Images are read only when you add them to a question", "Open them yourself"],
+                ["Ask Kee doesn't read blog posts yet. Of attached files it reads PDF text, Word (`.docx`), Excel (`.xlsx`) and plain text only: not presentations, scans, archives, old `.doc` or `.xls`, or password-protected files. Images are read only when you add them to a question", "Open them yourself"],
                 ["Excel values are read as stored: dates show as numbers, and a formula shows its last saved result, or nothing when the file holds none", "Ask about the columns, or save the workbook again in Excel"],
                 ["Search by meaning compares every passage a person may read, with no vector index, so it slows down on very large Wikis. It needs the `vector` extension in Postgres, and a server notices it only after a restart", "Use the budget on **Settings → Kee → Search**, or leave it off"],
                 ["The switch on the **Search** tab is the same as **Search by meaning** on the Features tab; the other tab shows the old state until the page is reloaded", "Reload the page"],
