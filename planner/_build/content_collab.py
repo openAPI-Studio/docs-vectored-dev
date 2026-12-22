@@ -84,7 +84,7 @@ COLLAB = [
         keywords=["notification scheme", "recipients", "reporter", "assignee", "creator", "watchers", "role",
                   "group", "default scheme"],
         blocks=[
-            P("**Settings → Planner → Notification schemes** (global permission **Manage Planner configuration**, `planner_config:manage`; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under [Schemes](spaces.html#schemes); new spaces use the built-in **Default** scheme."),
+            P("**Planner configuration → Notification schemes** (global permission **Manage Planner configuration**, `planner_config:manage`; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under [Schemes](spaces.html#schemes); new spaces use the built-in **Default** scheme."),
             P("For each change (item created, assigned, status changed, new comment, field changed, work logged) tick **Reporter**, **Assignee**, **Creator** or **Watchers**, and add space roles, groups or people fields."),
             P("The built-in **Default** scheme tells the reporter, the assignee and the watchers about every change except plain field changes, which tell only the watchers. An installation upgraded from an earlier version gets this only if nobody had changed its Default scheme; an edited one is kept as it is."),
             UL([
@@ -92,7 +92,7 @@ COLLAB = [
                 "Mentions always tell the person mentioned.",
                 "The built-in scheme can't be deleted. A scheme spaces use can't be deleted until they pick another.",
             ]),
-            SHOT("settings-notification-schemes.png", "Settings → Planner → Notification schemes with the change-by-recipient grid"),
+            SHOT("settings-notification-schemes.png", "Planner configuration → Notification schemes with the change-by-recipient grid"),
             H("Events"),
             P("`notification_scheme.create`, `notification_scheme.update` and `notification_scheme.delete`, before (a policy can refuse) and after. See [Events](events.html#configuration)."),
         ])),
@@ -102,8 +102,8 @@ COLLAB = [
         desc="The largest file people may attach and the file extensions Agile Planner refuses",
         keywords=["attachment settings", "file size", "blocked extensions", "upload limit"],
         blocks=[
-            P("**Settings → Planner → Attachments** (global permission **Manage Planner configuration**, `planner_config:manage`; AI agent accounts can't change it). Set the largest file people may attach (1 to 200 MB) and the file extensions Agile Planner refuses (such as `exe`, `bat`), for every space. Images always lose their location and camera data ([Attachments](collaboration.html#attachments))."),
-            SHOT("settings-attachments.png", "Settings → Planner → Attachments: largest file and blocked extensions"),
+            P("**Planner configuration → Attachments** (global permission **Manage Planner configuration**, `planner_config:manage`; AI agent accounts can't change it). Set the largest file people may attach (1 to 200 MB) and the file extensions Agile Planner refuses (such as `exe`, `bat`), for every space. Images always lose their location and camera data ([Attachments](collaboration.html#attachments))."),
+            SHOT("settings-attachments.png", "Planner configuration → Attachments: largest file and blocked extensions"),
             P("A change raises `planner.attachment_settings.update`, before (a policy can refuse) and after."),
             H("Missing files"),
             P("[Configuration health](configuration-health.html#integrity-checks) checks for attachments whose file is gone from storage. **Repair** removes those attachments, and only while the server can verify it is reading your installation's storage."),

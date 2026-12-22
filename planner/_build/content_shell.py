@@ -1,15 +1,16 @@
-"""Getting around: the navigation, Home, My work, a space's tabs, the command palette."""
+"""Getting around: the navigation, Home, My work, a space's menu, Administration, the command palette."""
 from engine import H, P, UL, TABLE, NOTE, SHOT
 
 SHELL = [
     ("getting-around", dict(
         label="Getting around", title="Getting around Agile Planner", icon="book",
-        desc="The navigation, Home, My work, a space's tabs, and the command palette with its shortcuts",
+        desc="The navigation, Home, My work, a space's menu, Administration, and the command palette with its shortcuts",
         keywords=["navigation", "home", "my work", "spaces list", "tabs", "plan", "sprint", "flow", "insights",
                   "dashboards", "command palette", "ctrl k", "shortcuts", "keyboard", "search box", "starred", "recent",
-                  "star a space", "spaces panel", "space image"],
+                  "star a space", "spaces panel", "space image", "menu", "administration", "settings", "planner configuration", "system and access",
+                  "space setup", "minimize menu", "find a page"],
         blocks=[
-            P("After you sign in, with a password or single sign-on, and after the setup wizard, Agile Planner opens on **Home**. The left navigation has five entries: **Home**, **My work**, **Dashboards**, **Goals** and **Spaces**. People who may make Kee agents also see [Kee studio](kee-studio.html), marked **New**. Search is in the top bar. Agile Planner's administration (space roles, schemes, work types, fields, workflows, link types, time tracking, notifications, attachments, dashboards and orphaned content) is one **Planner** group in **Settings**, and each entry shows only to people who hold its permission."),
+            P("After you sign in, with a password or single sign-on, and after the setup wizard, Agile Planner opens on **Home**. The left navigation has **Home**, **My work**, **All dashboards**, **Goals** and **Spaces**, and **All dependencies** with a licence that includes planning across spaces; **Administration** is at the bottom, for people who may change something there. People who may make Kee agents also see [Kee studio](kee-studio.html), marked **New**. Search is in the top bar."),
             SHOT("shell-home.png", "Home with two spaces, and the Spaces list in the left navigation"),
             H("Home"),
             P("Home lists your spaces, each with its key, its template (Scrum, Kanban…) and its name; choose one to open it. **All spaces** opens the full list, with archived spaces and a search box. People with **Create Planner spaces** create a space here with **Create space**; the new space opens as soon as it is created."),
@@ -32,15 +33,15 @@ SHELL = [
                 "**View all spaces** opens the full list.",
             ]),
             P("Each row shows the space's [image](spaces.html#space-image) and name; point at it to see the key. The space you are in is in bold. Archived spaces never show under Starred or Recent. Until you star or open a space, the panel says **Star a space or open one and it shows here**."),
-            P("A row's **⋯** menu (shown when you point at the row, and always on touch screens) offers **Create item** (opens **New item** in that space; for people who may create items there, not in archived spaces), **Star space** or **Unstar space** (signed in), and **Space settings** (for people with **space:settings**). On a phone it opens as a sheet from the bottom."),
-            SHOT("shell-spaces-panel.png", "The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space settings"),
+            P("A row's **⋯** menu (shown when you point at the row, and always on touch screens) offers **Create item** (opens **New item** in that space; for people who may create items there, not in archived spaces), **Star space** or **Unstar space** (signed in), and **Space setup** (for people with **space:settings**). On a phone it opens as a sheet from the bottom."),
+            SHOT("shell-spaces-panel.png", "The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space setup"),
             H("Searching from the top bar"),
             P("The search box in the top bar finds work items, spaces and saved filters as you type. **Search all work items** opens the [Search tab](search-and-filters.html) with your words."),
             H("Inside a space"),
-            P("A space opens on its first tab. Its header shows the space's [image](spaces.html#space-image), which is also the browser tab's icon while the space is open, the key, the template, the lead and the members, and **New item** for people who may create work items (see [Creating a work item](work-items.html#creating-a-work-item)). An archived space says so: it can be read, not changed."),
-            SHOT("space-shell-kanban.png", "A Kanban space: its header with New item, and the Flow and Settings tabs"),
-            P("The tabs follow how the space works. Tabs of features a space doesn't use, or that you may not open, are left out, not shown locked."),
-            TABLE(["Tab", "Shows", "Which spaces have it"], [
+            P("A space opens on its first page, with the space's own menu at the side; the main navigation folds to its icons. At the top of the menu are the space's [image](spaces.html#space-image), which is also the browser tab's icon while the space is open, its name, key and template: choose them to switch to another space. The page's header shows its name, the lead, the members, and **New item** for people who may create work items (see [Creating a work item](work-items.html#creating-a-work-item)). An archived space says so: it can be read, not changed."),
+            SHOT("space-shell-kanban.png", "A space's menu beside the main navigation, with Space setup at the bottom, and the board"),
+            P("The menu follows how the space works. Pages of features a space doesn't use, or that you may not open, are left out, not shown locked. A longer menu is in groups: **Work**, **Look ahead**, **Measure** and **Connected**. These docs also call these pages the space's tabs."),
+            TABLE(["Page", "Shows", "Which spaces have it"], [
                 ["**Plan**", "Sprints with each person's load, then the backlog ([Sprints](sprints.html)); on a Kanban board, its backlog", "Scrum, Scrumban and multi-team spaces"],
                 ["**Sprint**", "The running sprint's strip and the Scrum board", "Scrum and multi-team spaces"],
                 ["**Flow**", "The Kanban board, with its [flow strip](flow-metrics.html#the-flow-strip-on-kanban-boards) once the space turns flow metrics on", "Kanban, Scrumban and Blank spaces"],
@@ -50,10 +51,29 @@ SHELL = [
                 ["**Dashboards**", "The space's [dashboards](dashboards.html)", "Signed-in people who browse the space beyond its public part"],
                 ["**Forms**", "The space's [forms](forms.html#the-forms-tab)", "Spaces with a form"],
                 ["**Agents**", "The [AI agents](agents.html#the-agent-queue) in the space and the items they hold", "Spaces an agent joined (Pro)"],
-                ["A plugin's tab", "What the [plugin](plugins.html) shows", "Spaces that turned the plugin on (Pro)"],
-                ["**Settings**", "The space's [settings](spaces.html#space-settings)", "The space's members and admins"],
+                ["**Automations**", "The space's [automations](automation.html) and their run log", "People who manage automations (Pro)"],
+                ["A plugin's page", "What the [plugin](plugins.html) shows", "Spaces that turned the plugin on (Pro)"],
+                ["**Space setup**, at the bottom", "A second menu over the first, with everything about [how the space is set up](spaces.html#space-setup)", "The space's members and admins"],
             ]),
             P("A Blank space with a Scrum board also gets Plan and Sprint. Plan, Sprint and Flow show the space's [default board](boards.html#a-space-s-default-board). When a space has several boards of the tab's kind, pick one above the board; Agile Planner remembers your choice in this browser. A space without a board of the kind offers **Create a board**. Sprint and Flow link to the space's [releases](releases.html). Each of the three tabs can also show its items as a [table](table-view.html)."),
+            H("Working with the menus"),
+            P("Menus stack from the main navigation outwards, and one is open at a time; the ones before it are strips of icons. Point at an icon to see its name."),
+            UL([
+                "**Minimize this menu** (at the top of the menu) turns the open menu into icons too, for a wider page. Agile Planner remembers this in your browser; choose the first icon to open the menu again.",
+                "In **Space setup** and **Administration**, choose a group's name to fold it, and type in **Find a page** to go to a page by its name.",
+                "Opening the main navigation (the button at the top left) minimizes the open menu while you use it.",
+                "The importer's review table uses the whole width: the menus are icons there.",
+                "On a phone, a bar under the header names the space and the page. Choose it to open the menu; **Space setup** at the bottom goes one menu further, and the row at the top goes back.",
+            ]),
+            H("Administration"),
+            P("**Administration**, at the bottom of the left navigation, opens in two menus. Each entry shows only to people who hold its permission."),
+            TABLE(["Menu", "What is in it"], [
+                ["**Planner configuration**", "What every space shares: work types, fields, statuses, workflows, link types, space roles and schemes, time tracking, dashboard limits, attachments, global automations, AI apps, agent policies, email intake, chat apps, Git providers, the CSV and Jira import, configuration health and orphaned content"],
+                ["**System and access**", "The installation itself: general settings, appearance, users, groups, directories, single sign-on, agent accounts, security, policies, plugins, Kee, storage, the database, backups, licensing, email, logging and the system check"],
+            ]),
+            P("Administration opens on Planner configuration. **System and access**, at the bottom of that menu, opens the second menu; the icon at the top of the strip beside it leads back. **Find a page** searches both menus."),
+            SHOT("administration-planner-configuration.png", "Administration: the Planner configuration menu with its groups, Find a page, and System and access at the bottom"),
+            SHOT("administration-system-access.png", "System and access open beside Planner configuration, which is a strip of icons"),
             H("Command palette and shortcuts"),
             P("Press **Ctrl K** (**⌘ K** on a Mac) on any page to open the command palette. Type to find a command, or type an item key such as `PAY-42` and press Enter to open the item. The palette is there for people who are signed in."),
             TABLE(["Keys", "What they do"], [

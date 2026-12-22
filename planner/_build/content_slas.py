@@ -18,7 +18,7 @@ SLAS = [
             SHOT("service-levels-report.png", "The time in status and SLA reports on the Insights tab"),
             P("In a search, `timeInStatus(\"In Review\") > 3d` finds items that spent more than three days in a status. It works whichever search engine the installation uses: with OpenSearch, a query that uses it is answered from the database. It isn't offered to people who read only public spaces, or who aren't signed in (`pql_function_not_public`); a person who also reads public spaces they aren't a member of gets results from their own spaces only."),
             H("SLAs"),
-            P("An SLA is a goal such as \"first response within 4 working hours\" or \"bugs resolved within 2 days\". People with **Manage SLAs** in the space (`slas:manage`, space admins and managers by default) add them in the space's **Settings** tab, on **Work setup → Service levels**, under **SLAs**, with **Add SLA**."),
+            P("An SLA is a goal such as \"first response within 4 working hours\" or \"bugs resolved within 2 days\". People with **Manage SLAs** in the space (`slas:manage`, space admins and managers by default) add them in **Space setup**, on **How work runs → Service levels**, under **SLAs**, with **Add SLA**."),
             UL([
                 "**Starts**: when the item is created, or when it enters one of the statuses you pick.",
                 "**Paused while in**: statuses where the clock stops, such as Waiting for customer.",
@@ -34,7 +34,7 @@ SLAS = [
             P("Switching an SLA off keeps its timers as they are and sends no alerts; switching it on again doesn't repeat alerts for breaches already reported. When a changed SLA (a lower goal, for example) shows that a closed item breached in the past, the item is counted as breached in the report, without an alert. Below a Pro licence no SLA alerts are sent."),
             P("The **SLA report** on the Insights tab, and the **SLAs** gadget, show for each SLA how many items met it, how many breached it, and how many open items are on track or already over, for the dates you choose (up to a year)."),
             H("Approvals"),
-            P("Space admins add approval rules in the space's **Settings** tab, on **Work setup → Service levels**, under **Approvals**, with **Add approval rule**. A rule names one transition of a workflow the space uses (for example **Done** in the default workflow) and who approves:"),
+            P("Space admins add approval rules in **Space setup**, on **How work runs → Service levels**, under **Approvals**, with **Add approval rule**. A rule names one transition of a workflow the space uses (for example **Done** in the default workflow) and who approves:"),
             UL([
                 "**People** you pick.",
                 "**Roles in the space**: everyone with that role (space admins, managers, contributors).",

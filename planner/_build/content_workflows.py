@@ -7,8 +7,8 @@ WORKFLOWS = [
         desc="The statuses work items move through, their categories and purposes",
         keywords=["status", "statuses", "category", "to do", "in progress", "done", "purpose", "review", "blocked"],
         blocks=[
-            P("A status says where a work item is: **To do**, **In review**, **Waiting for customer**. Workflows use them, and one status can be in many workflows. Find them in **Settings → Statuses**; you need the global permission **Manage Planner configuration** (`planner_config:manage`)."),
-            SHOT("settings-statuses.png", "Settings → Statuses: the list with each status's category and purpose"),
+            P("A status says where a work item is: **To do**, **In review**, **Waiting for customer**. Workflows use them, and one status can be in many workflows. Find them in **Planner configuration → Statuses**; you need the global permission **Manage Planner configuration** (`planner_config:manage`)."),
+            SHOT("settings-statuses.png", "Planner configuration → Statuses: the list with each status's category and purpose"),
             H("Categories"),
             P("Every status belongs to one of three categories. Boards, reports, filters and a parent's progress read the category, not the status, so teams with different statuses still add up."),
             TABLE(["Category", "Means", "Examples"], [
@@ -27,7 +27,7 @@ WORKFLOWS = [
             ]),
             H("Add or change a status"),
             STEPS([
-                "Open Settings → Statuses|Select **Add status**, or the pencil next to a status.",
+                "Open Planner configuration → Statuses|Select **Add status**, or the pencil next to a status.",
                 "Name it|Give the name, and its name in other languages if your teams read them.",
                 "Choose its category and purpose|The colour is the category's unless you pick another.",
                 "Save|Workflows that use the status show the change at once.",
@@ -43,14 +43,14 @@ WORKFLOWS = [
         keywords=["workflow", "transition", "condition", "validator", "post function", "draft", "publish",
                   "allow all", "field rule", "required field", "expression", "CEL", "status migration", "versions"],
         blocks=[
-            P("A workflow is the statuses a work item can be in and the transitions between them. Each transition can have **conditions** (who may take it and when), **validators** (what must be true to take it) and **post functions** (what happens after). Find workflows in **Settings → Workflows**; you need the global permission **Manage Planner configuration** (`planner_config:manage`)."),
-            SHOT("settings-workflows.png", "Settings → Workflows: the workflows, their published version and drafts, and status migrations"),
+            P("A workflow is the statuses a work item can be in and the transitions between them. Each transition can have **conditions** (who may take it and when), **validators** (what must be true to take it) and **post functions** (what happens after). Find workflows in **Planner configuration → Workflows**; you need the global permission **Manage Planner configuration** (`planner_config:manage`)."),
+            SHOT("settings-workflows.png", "Planner configuration → Workflows: the workflows, their published version and drafts, and status migrations"),
             H("Drafts and versions"),
             P("Changes go to the workflow's **draft**. Nobody's work changes until you **Publish**: the draft becomes the next version, and every space whose workflow scheme uses the workflow uses the new version at once. Older versions are listed on the **Versions** tab. **Discard draft** goes back to the published version."),
             P("If someone else saved the draft since you opened it, saving tells you so instead of overwriting their changes; reload the page to see them."),
             H("Edit a workflow"),
             STEPS([
-                "Open the workflow|**Settings → Workflows**, then its name. To start a new one, select **Add workflow**, empty or as a copy of another.",
+                "Open the workflow|**Planner configuration → Workflows**, then its name. To start a new one, select **Add workflow**, empty or as a copy of another.",
                 "Statuses|On the **Statuses** tab add or remove statuses, and choose where new items start. Their order matters for field rules that apply \"from this status onward\".",
                 "Transitions|On the **Transitions** tab select **Add transition**: its name, the status it leads to, and the statuses it leaves from (or **From any status**). Add conditions, validators and post functions under it.",
                 "Field rules|On the **Field rules** tab make fields required or read-only in some statuses.",
@@ -104,7 +104,7 @@ WORKFLOWS = [
             UL([
                 "The version is published at once and the items move in the background. Until an item has moved, it can't be transitioned.",
                 "A migration stays running for about a minute after its items have moved, then checks once more and moves anything that was moved into a dropped status while the change was being published.",
-                "Progress is under **Settings → Workflows → Status migrations**. Automation can react when a migration finishes (`workflow.status_migration.finish`).",
+                "Progress is under **Planner configuration → Workflows → Status migrations**. Automation can react when a migration finishes (`workflow.status_migration.finish`).",
             ]),
             SHOT("settings-workflow-mapping.png", "Choosing where items in a removed status go before publishing"),
             H("Events"),
@@ -116,8 +116,8 @@ WORKFLOWS = [
         desc="Which workflow each work type uses, and which scheme a space uses",
         keywords=["workflow scheme", "scheme", "work type", "space settings", "switch workflow"],
         blocks=[
-            P("A workflow scheme says which workflow each work type uses: a default workflow, and others for the work types that need their own (bugs, for example). Each space uses one scheme. Find them in **Settings → Workflow schemes**; you need the global permission **Manage Planner configuration** (`planner_config:manage`). New spaces use the built-in **Default** scheme."),
-            SHOT("settings-workflow-schemes.png", "Settings → Workflow schemes: each scheme's default workflow and its work types"),
+            P("A workflow scheme says which workflow each work type uses: a default workflow, and others for the work types that need their own (bugs, for example). Each space uses one scheme. Find them in **Planner configuration → Workflow schemes**; you need the global permission **Manage Planner configuration** (`planner_config:manage`). New spaces use the built-in **Default** scheme."),
+            SHOT("settings-workflow-schemes.png", "Planner configuration → Workflow schemes: each scheme's default workflow and its work types"),
             STEPS([
                 "Add or edit a scheme|Select **Add scheme**, or the pencil next to one.",
                 "Choose the default workflow|Every work type without its own uses it. Only published workflows can be chosen.",
@@ -125,13 +125,13 @@ WORKFLOWS = [
                 "Save|Spaces on the scheme use the change at once.",
             ]),
             H("Change the scheme of a space"),
-            P("People who hold **space:settings** in a space switch it to another workflow scheme in the space's settings."),
+            P("People who hold **space:settings** in a space switch it to another workflow scheme in Space setup."),
             STEPS([
-                "Open the space's settings|Open the space's **Settings** tab, then **Work setup → Schemes**.",
+                "Open Space setup|Open **Space setup**, then **How work runs → Schemes**.",
                 "Pick the workflow scheme|Choose another scheme in **Workflow scheme**, then **Switch scheme**.",
                 "Map removed statuses|If items are in statuses the new workflows don't have, a dialog asks where each status's items go, as when publishing a workflow.",
             ]),
-            P("The space uses the new scheme at once and the items move in the background; progress is under **Settings → Workflows → Status migrations**."),
+            P("The space uses the new scheme at once and the items move in the background; progress is under **Planner configuration → Workflows → Status migrations**."),
             P("Through the [REST API](rest-api.html#spaces): `PUT /api/planner/spaces/{key}/schemes/workflows` (or `…/workflow-scheme`). When statuses with items would be dropped, the first request answers `409 status_mapping_required` with the statuses and item counts; send it again with a `mapping`."),
             P("Changing a space's scheme, or a scheme's work types, waits for transitions already under way. A transition that was checked against the old configuration is refused with \"the workflow changed, try again\"."),
             NOTE("A scheme a space uses can't be deleted, and a workflow a scheme uses can't be deleted. If a scheme is deleted while a space is being switched onto it, one of the two is refused."),

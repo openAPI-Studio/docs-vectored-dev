@@ -251,7 +251,7 @@ BOARD = [
                   "graph", "longest chain", "loop", "analytics", "heatmap", "trend", "predictability", "export csv",
                   "save as svg", "needs your answer", "show chain", "dependency trend gadget", "dependency heatmap gadget"],
         blocks=[
-            P("The dependency board shows every dependency of one scope in one place. It is a space's **Dependencies** tab, and the **Dependencies** page in the navigation for dependencies across spaces."),
+            P("The dependency board shows every dependency of one scope in one place. It is a space's **Dependencies** tab, and **All dependencies** in the main navigation for dependencies across spaces."),
             SHOT("deps-board-list.png", "A space's Dependencies tab: the summary line, the views and the List"),
             H("Where to find it"),
             UL([
@@ -397,13 +397,13 @@ AGREEMENT = [
             H("Needs your answer"),
             P("The dependency board's summary line says \"2 need your answer\": dependencies asked for and not answered, not done, where you may link items in the space of the item waited on. Choose it to open the List with the **Needs your answer** filter."),
             H("The setting"),
-            P("Administrators with **Manage Planner configuration** choose, in **Settings → Link types** under **Agreement between teams**, **Asking to confirm**:"),
+            P("Administrators with **Manage Planner configuration** choose, in **Planner configuration → Link types** under **Agreement between teams**, **Asking to confirm**:"),
             TABLE(["Choice", "What it means"], [
                 ["**When the person adding it chooses to**", "The default. People tick \"Ask to confirm\" when they add such a dependency, or ask later from its row"],
                 ["**Always, for every dependency between teams or spaces**", "Every dependency between two teams or two spaces is asked for when it is added. The dialog says so instead of showing the tick. Dependencies added before stay as they are"],
                 ["**Never**", "Nobody can ask. Dependencies already asked for can still be confirmed or declined"],
             ]),
-            SHOT("deps-agreement-setting.png", "Settings → Link types: Agreement between teams"),
+            SHOT("deps-agreement-setting.png", "Planner configuration → Link types: Agreement between teams"),
             H("Who is told"),
             TABLE(["Who", "Hears when"], [
                 ["The giving side", "It was asked to confirm"],
