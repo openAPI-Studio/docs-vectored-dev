@@ -41,6 +41,9 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Import", "Import work items from a CSV file from a space's own **Settings → Import**, with the new **Import work items** permission (the Admin role by default), into that space only. Every CSV import now opens a review table first: match columns to fields or add a field, see each row's errors and warnings, fix a row in its preview, change values in many rows, **Revalidate**, then create; rows that fail can be downloaded with the reason or fixed and tried again for 7 days. See [Import from a CSV file](csv-import.html)."),
+    ("2026-12-22", "Import", "Changed: a CSV import takes at most 10,000 rows (it was 50,000); Jira imports still take up to 50,000 work items. A CSV import from **Settings → Planner → Import** goes through the review table instead of the dry run report. See [Import work](import.html)."),
+    ("2026-12-22", "Kee", "Ask Kee how to import a CSV and it answers with the steps that fit what you may do, and **Show me** points at each control on the screen; Kee never runs an import. See [How-tos and Show me](kee.html#how-tos-and-show-me)."),
     ("2026-12-21", "Spaces", "The 24 gallery images for spaces are redrawn as simple flat shapes in one colour each, so they stay sharp at small sizes such as the left nav. Spaces keep the image they had; only its drawing changed. See [Space image](spaces.html#space-image)."),
     ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
     ("2026-12-21", "Kee", "On a phone, **Ask Kee** is a round button floating over the page instead of a button in the crowded top bar; press and hold it, then drag, to move it, and it stays where you leave it. See [Kee in Agile Planner](kee.html)."),
@@ -188,7 +191,7 @@ INTRO = [
         ["**Scaled Agile**", "[SAFe](docs/safe.html) with Agile Release Trains and program increments, [solution trains](docs/solution-trains.html) and [portfolios](docs/portfolios.html), each turned on per space."],
         ["**Code, chat and plugins**", "[Development tools](docs/development.html) that show branches, pull requests, builds and deployments on items and can move them, [Slack and Teams apps](docs/chat-apps.html), and [plugins](docs/plugins.html) a space turns on."],
         ["**With the Wiki**", "[Wiki pages](docs/wiki-integration.html) on work items, a space's documents in its Docs tab, and items made from a page's tasks."],
-        ["**Bring your work**", "[Imports](docs/import.html) from CSV, Jira Cloud and Jira Data Center, with a dry run first."],
+        ["**Bring your work**", "[Imports](docs/import.html) from CSV, Jira Cloud and Jira Data Center. A CSV file is reviewed row by row before anything is created, also from a space's own settings."],
         ["**Kept healthy**", "[Configuration health](docs/configuration-health.html) against Agile Planner's limits, and weekly integrity checks with a repair button."],
         ["**Open to your tools**", "Every change raises an [event](docs/events.html) for policies, automation and plugins, and everything works through the [REST API](docs/rest-api.html)."],
     ]),

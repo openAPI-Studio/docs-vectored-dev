@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-283 screenshots. Save each one into `planner/assets/` using the
+288 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -539,7 +539,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Import work
 
 - [ ] `import-new.png`
-      The Import page: source, space, the CSV file field and Check import
+      Settings → Planner → Import: Import from, Into space, and the file or Jira fields
 - [ ] `import-report.png`
       The dry run report with mappings, people without an account and items not imported
 - [ ] `import-hosts.png`
@@ -548,6 +548,19 @@ realistic but fictional names and figures rather than real people's data.
       An import running, with its progress and Cancel import
 - [ ] `import-create-space.png`
       The create-space dialog with Import work into it
+
+## Import from a CSV file
+
+- [ ] `import-choose-file.png`
+      A space's Settings → Import: Into this space, the drop zone with its limits, Download a sample CSV for this space and Recent imports here
+- [ ] `import-review-table.png`
+      The review table: the banner with Revalidate, the filters, Find in rows, Change values and Add a field, columns with their fields, and cells marked red and amber
+- [ ] `import-row-preview.png`
+      Preview of a row in the item panel: its fields with a message on one, Not imported from this row, and Cancel and Update CSV
+- [ ] `import-change-values.png`
+      Change values before creating: Replace values for Priority, each value in the file with its rows and what it becomes
+- [ ] `import-result.png`
+      The result: items created, rows failed and created with a warning, and Rows that failed with Download failed rows as CSV and Fix them and try again
 
 ## SLAs and approvals
 

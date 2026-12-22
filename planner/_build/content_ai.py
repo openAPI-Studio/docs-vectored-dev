@@ -6,7 +6,7 @@ AI = [
         label="Kee in Planner", title="Kee in Agile Planner", icon="help",
         desc="Ask Kee about your work: answers with their sources, changes as proposals you apply, words to queries, and a Kee switch per space",
         keywords=["kee", "ai", "assistant", "ask kee", "proposal", "apply", "discard", "words to pql", "write the query",
-                  "natural language", "wiki", "sources", "turn kee off", "space settings", "kee:use"],
+                  "natural language", "wiki", "sources", "turn kee off", "space settings", "kee:use", "show me", "how-to", "walkthrough"],
         blocks=[
             P("Kee is the assistant built into Agile Planner. Ask it about your work in your own words: what's open in a sprint, what changed on an item, what a linked Wiki page says. Kee reads only what you can see, answers with the items and pages it used, and proposes changes that you apply yourself."),
             P("Kee needs a **Pro** licence and AI set up by an administrator in **Settings → AI**: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need **Use Kee** (`kee:use`, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee."),
@@ -49,6 +49,9 @@ AI = [
             H("Search in your own words"),
             P("On the [Search tab](search-and-filters.html), describe what you're looking for under **Describe what you're looking for** (\"my open bugs in PAY due this week\") and choose **Write the query**. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in **Settings → AI**."),
             SHOT("kee-words-to-pql.png", "The Search tab with a sentence and the query Kee wrote from it"),
+            H("How-tos and Show me"),
+            P("Ask Kee how to do something in Agile Planner, such as \"how do I import a CSV?\", and it answers from these docs, with the steps that fit what you may do: holders of **Import work items** get the import from the space's settings, Planner administrators also the import into any space and from Jira, and people who can't import are told who can import or give them the permission. When the steps are for the screen you are on, **Show me** points at each control in turn; you make every click yourself, and a step whose control isn't on the screen shows as text."),
+            P("Kee explains imports, the review table and failed rows, but never runs an import, never changes an import's rows and never creates items from one. See [Import from a CSV file](csv-import.html)."),
             H("Dependencies"),
             P("Kee can explain why a dependency is in conflict, find risky chains, propose the fewest date moves that clear conflicts, turn meeting notes into dependencies, and raise risks, all as proposals you apply. See [Kee and dependencies](dependency-kee.html)."),
             H("Turning Kee off in a space"),
