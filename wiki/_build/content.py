@@ -23,6 +23,9 @@ from content_space_looks import SPACE_LOOKS
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Pages", "[Live links](links-and-dates.html): paste the address of a page, post or whiteboard, or type **[[** and part of its title, and the link shows the current title, with a short preview when you point at it. In pages, comments, Q&A, calendar events and whiteboards."),
+    ("2026-12-22", "Agile Planner", "Links to Agile Planner items show the item's key, title and status wherever you write. Clicking one opens its details, with **Open in Planner** and **Copy link**."),
+    ("2026-12-22", "Pages", "[Dates and times](links-and-dates.html#dates-and-times) are picked from a calendar with a time list, also in comments and Q&A. A date with a time shows in each reader's own time zone."),
     ("2026-12-22", "Slides", "An HTML deck now shows its first slide straight away, in the page and in the editor, instead of a dark title card until play. Every slide is shown whole, scaled to fit, so nothing is cut off on a phone or in a narrow page, and the next and previous buttons no longer scroll the page. See [Slides](slides.html)."),
     ("2026-12-22", "Q&A", "[Search](search.html) finds a question by the words in its answers, shows the passage that matched and opens that answer. The ask form also suggests questions whose answers fit yours."),
     ("2026-12-22", "Q&A", "**Answer my own question** on the ask form posts a question together with its answer, so something you already solved is there for the next person. See [Answer your own question](qna.html#answer-your-own-question)."),
