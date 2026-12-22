@@ -803,7 +803,7 @@ REFERENCE = [
             ]),
             P("The Wiki calls Agile Planner at `/api/link/v1/planner/…` with a person's link token; these routes aren't for other callers. Reasons: `wiki_account_not_connected`, `wiki_unreachable`, `wiki_refused`, `wiki_space_not_mapped`, `wiki_link_unavailable`, `wiki_input_invalid`."),
             H("Imports"),
-            P("Imports under `/api/planner/imports` need `planner_config:manage` and `space:settings` in the space imported into. Imports under `/api/planner/spaces/{key}/imports` need `items:import` and `items:create` in that space, and reach that space's imports only (another space's import answers 404). AI agents get `403 agent_barred`. A CSV file has at most 10,000 rows, 10 MB and 500 columns; a Jira import at most 50,000 work items."),
+            P("Imports under `/api/planner/imports` need `planner_config:manage` and `space:settings` in the space imported into. Imports under `/api/planner/spaces/{key}/imports` need `items:import` and `items:create` in that space, and reach that space's imports only (another space's import answers 404). AI agents get `403 agent_barred`. A CSV file has at most 10,000 rows, 10 MB and 500 columns; a Jira import at most 200,000 work items."),
             TABLE(["Method and path", "What it does"], [
                 ["`GET /api/planner/imports`", "The 50 newest imports into spaces you administer"],
                 ["`POST /api/planner/imports/csv?space=KEY`", "Multipart field `file`; read and staged for review"],

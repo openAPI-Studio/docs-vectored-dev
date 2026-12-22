@@ -51,6 +51,7 @@ AI = [
             SHOT("kee-words-to-pql.png", "The Search tab with a sentence and the query Kee wrote from it"),
             H("How-tos and Show me"),
             P("Ask Kee how to do something in Agile Planner, such as \"how do I import a CSV?\", and it answers from these docs, with the steps that fit what you may do: holders of **Import work items** get the import from the space's settings, Planner administrators also the import into any space and from Jira, and people who can't import are told who can import or give them the permission. **Show me** points at each control in turn, starting from any screen, with a link to the right one when there is one; you make every click yourself, and a step whose control isn't on the screen shows as text. The answer names the pages it used under **From the product docs**, and chats you open again from **Earlier chats** still have their steps."),
+            SHOT("kee-how-to-show-me.png", "Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from"),
             P("Kee explains imports, the review table and failed rows, but never runs an import, never changes an import's rows and never creates items from one. See [Import from a CSV file](csv-import.html)."),
             H("Dependencies"),
             P("Kee can explain why a dependency is in conflict, find risky chains, propose the fewest date moves that clear conflicts, turn meeting notes into dependencies, and raise risks, all as proposals you apply. See [Kee and dependencies](dependency-kee.html)."),
