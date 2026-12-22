@@ -1093,6 +1093,9 @@ window.VC_NEW = {
    "what-changed-in-words": "2026-11-24"
   },
   "wiki/docs/qna.html": {
+   "answer-your-own-question": "2026-12-22",
+   "kee-and-ai-apps-in-q-a": "2026-12-22",
+   "questions-about-a-page": "2026-12-22",
    "suggestions-from-kee": "2026-11-24"
   },
   "wiki/docs/search.html": {
