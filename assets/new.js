@@ -905,6 +905,7 @@ window.VC_NEW = {
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
    "opening-a-work-item": "2026-12-06",
+   "picking-a-date": "2026-12-22",
    "the-item-page": "2026-12-06"
   },
   "rewardhub-monday/docs/ai-assist.html": {

@@ -90,18 +90,18 @@ IMPORTS = [
             STEPS([
                 ("Open the space's settings|Open the space and choose its **Settings** tab.", "space-tabs.settings"),
                 ("Open Import|Choose **Import** in the settings list. You see it when you hold **Import work items** in the space.", "space-settings-menu.import"),
-                ("Choose the file|Drop a CSV file on the page, or choose **choose a file**. When it is read, choose **Open the review table**. Nothing is created yet.", "import.choose-file"),
+                ("Choose the file|Drop a CSV file on the page, or choose **Choose a file**. When it is read, choose **Open the review table**. Nothing is created yet.", "import.choose-file"),
                 ("Fix what fails|Rows with an error are marked red. Fix them in the table, then choose **Revalidate** to check every row again.", "import.revalidate"),
                 ("Create|Choose **Create N items**. Rows that still have errors are skipped and listed in the result.", "import.create"),
             ], howto="import-csv-into-a-space", task="Import work items from a CSV into this space"),
             SHOT("import-choose-file.png", "A space's Settings → Import: Into this space, the drop zone with its limits, Download a sample CSV for this space and Recent imports here"),
-            P("**Recent imports here** lists the space's earlier imports with who started them and how they ended (**Done**, **Partly done** or **Cancelled**); open one to see its result."),
+            P("**Recent imports here** lists the space's earlier imports and where each one stands (**To review**, **Under way**, **Done**, **Partly done**, **Failed** or **Cancelled**); open one to go on with it or to see its result."),
             H("Import into any space"),
             P("Planner administrators import into any space from **Settings → Planner → Import**, where the page also offers Jira."),
             STEPS([
                 ("Open Import|Open **Settings → Planner → Import**.", "admin-settings-nav.import"),
                 ("Choose the space|Under **Import from**, choose **CSV file**, then pick the space under **Into space**.", "admin-import.space"),
-                ("Choose the file|Drop a CSV file on the page, or choose **choose a file**, then **Open the review table**.", "import.choose-file"),
+                ("Choose the file|Drop a CSV file on the page, or choose **Choose a file**, then **Open the review table**.", "import.choose-file"),
                 ("Fix what fails|Fix the rows marked red and choose **Revalidate**.", "import.revalidate"),
                 ("Create|Choose **Create N items**.", "import.create"),
             ], howto="import-csv-into-any-space", task="Import a CSV into any space from Settings → Planner → Import"),
@@ -109,7 +109,7 @@ IMPORTS = [
             UL([
                 "UTF-8, at most **10,000 rows**, **10 MB** and **500 columns**. The first row names the columns.",
                 "Only a **Summary** column is required. Any other header is matched to a field of the space by its name; you can change every match in the next step.",
-                "**Download a sample CSV for this space** gives a file with a column for each of the space's fields, to fill in.",
+                "**Download a sample CSV for this space** gives a file to fill in, with columns for the space's fields. It leaves out Reporter, Sprint, Fix versions and Parent, which you can add yourself.",
                 "Jira's CSV export works as it is (parents named by **Parent id** are found by their issue id).",
                 "Cells are kept as text. A cell that looks like a spreadsheet formula (starting with =, +, - or @) is imported as the text it is.",
                 "A file with more rows is refused before anything is read: split it into several files. (Jira imports from **Settings → Planner → Import** take up to 50,000 work items.)",
@@ -126,7 +126,7 @@ IMPORTS = [
             P("The review table holds every row of your file. It scrolls both ways and loads more rows as you scroll. **Row**, **Key** and **Summary** stay on the left and **View** on the right while you scroll."),
             SHOT("import-review-table.png", "The review table: the banner with Revalidate, the filters, Find in rows, Change values and Add a field, columns with their fields, and cells marked red and amber"),
             TABLE(["A cell marked", "Means"], [
-                ["**Red** (error)", "The row will fail: it is skipped when you create, and listed in the result. For example \"Story points must be a number.\" or \"No component called “Mobile” in this space.\""],
+                ["**Red** (error)", "The row will fail: it is skipped when you create, and listed in the result. For example \"“many” is not a number.\" or \"This field has no value “Severe”.\""],
                 ["**Amber** (warning)", "The row will be created, with the change the message names. For example \"No sprint called “Sprint 9”. A future sprint with this name would be created.\""],
             ]),
             UL([
@@ -147,7 +147,7 @@ IMPORTS = [
                 ("Check again|When you have fixed the rows, choose **Revalidate**.", "import.revalidate"),
             ], howto="fix-import-rows", task="Find rows with problems, fix one in the preview and revalidate"),
             SHOT("import-row-preview.png", "Preview of a row in the item panel: its fields with a message on one, Not imported from this row, and Cancel and Update CSV"),
-            P("If the row was changed meanwhile, for example in another tab, saving says so: reload the row and make your change again."),
+            P("If the row was changed meanwhile, for example in another tab, Agile Planner says so and shows the newest version; what you typed in other fields stays."),
             H("Change values in many rows"),
             P("**Change values** changes a field in many rows at once, in one go."),
             TABLE(["Tab", "What it does"], [
@@ -162,8 +162,8 @@ IMPORTS = [
             ], howto="change-import-values", task="Replace a value in every row, or set a value for many rows"),
             SHOT("import-change-values.png", "Change values before creating: Replace values for Priority, each value in the file with its rows and what it becomes"),
             H("Create the items"),
-            P("**Create N items** creates the items as you, in the background. You can leave the page: you get a notification when it ends. **Stop creating** stops before the next row; the items already created stay. Imported items notify nobody and start no [automations](automation.html), and only one import per space runs at a time."),
-            P("Rows that still fail are skipped, each recorded with the field and the reason. The result counts the items created (with their keys), the rows that failed (nothing was written for them) and the items created with a warning, and **Open the N items in Plan** shows the new items."),
+            P("**Create N items** creates the items as you, in the background. You can leave the page and come back to it from **Recent imports**. If rows still have errors, or changed since the last check, you are asked to confirm first. **Stop creating** stops before the next row; the items already created stay. Imported items notify nobody and start no [automations](automation.html), and only one import per space runs at a time."),
+            P("Rows that still fail are skipped, each recorded with the field and the reason. The result counts the items created (with their keys), the rows that failed (nothing was written for them) and the items created with a warning, and **Open the N items** shows the new items on the Search tab."),
             SHOT("import-result.png", "The result: items created, rows failed and created with a warning, and Rows that failed with Download failed rows as CSV and Fix them and try again"),
             H("Failed rows"),
             STEPS([
@@ -184,8 +184,8 @@ IMPORTS = [
             P("Importing from a space's settings needs **Import work items** (`items:import`) in that space, as well as **Create work items**. The default permission scheme gives it to the space's **Admin** role only. To see who holds it, or to let someone import:"),
             STEPS([
                 ("Open the space's settings|Open the space and choose its **Settings** tab.", "space-tabs.settings"),
-                "Open Who can|Choose **People → Who can** in the settings list.",
-                ("See who holds it|Pick **Import work items**: the roles, members and groups that hold it in the space are listed.", "who-can.import-permission"),
+                ("Open Who can|Choose **People → Who can** in the settings list.", "space-settings-menu.who-can"),
+                ("See who holds it|Pick `items:import` (Import work items): the roles, members and groups that hold it in the space are listed.", "who-can.import-permission"),
                 "Give it|Give the person one of those roles under **People → Members and roles**. To give the permission to another role, someone who holds **Manage Planner roles** ticks **Import work items** for that role in the space's [permission scheme](permission-schemes.html#edit-the-grid).",
             ], howto="let-someone-import", task="Give a role the Import work items permission"),
             H("Ask Kee"),
