@@ -98,6 +98,7 @@ WIKI = [
                 ["`planner-wiki-events`", "Every minute", "Reads the Wiki's events for mapped Wiki spaces, as each mapping's owner"],
                 ["`planner-wiki-prune-views`", "Daily at 03:40 (can be run by hand)", "Removes saved copies of pages nobody has looked at for a week"],
                 ["`applink-reprove`", "Daily at 03:41 (can be changed and run by hand)", "Proves links with our own products again, so they keep working on Standard"],
+                ["`applink-refresh`", "Daily at 04:23 (can be changed and run by hand)", "Reads the name and icon of linked installations again, so a favicon or name changed in the Wiki shows in Agile Planner"],
             ]),
         ])),
 ]
