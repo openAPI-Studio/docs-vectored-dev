@@ -147,7 +147,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `boards-move-dialog.png`
       The Move dialog
 - [ ] `boards-backlog.png`
-      A Scrum backlog with a planning poker round
+      A Scrum backlog with a team estimation round
 - [ ] `boards-settings.png`
       Board settings: columns with WIP limits and statuses
 - [ ] `boards-settings-scrum.png`
@@ -430,7 +430,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Calendar
 
 - [x] `calendar-month.png`
-      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a program increment, a release, a standup and a due date on the grid
+      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a planning cycle, a release, a standup and a due date on the grid
 - [ ] `calendar-event.png`
       The event dialog with the kind picker open
 - [ ] `calendar-wiki-events.png`
@@ -673,62 +673,62 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `flow-gadgets.png`
       A dashboard with the Throughput, Forecast and DORA metrics gadgets
 
-## SAFe & the Program tab
+## Multi-team planning
 
-- [ ] `space-settings-safe.png`
-      Space settings → Features with the SAFe list set to SAFe Essential
-- [ ] `safe-train-setup.png`
-      The Program tab's Set up the train form
-- [ ] `safe-program-tab.png`
-      The Program tab: the train, the PI picker, the PI banner and the views, on the Program board
-- [ ] `safe-train-kanban.png`
-      The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit
-- [ ] `safe-settings.png`
-      The train's settings: program increments, cadence, teams and roles
-- [ ] `safe-pi-banner.png`
-      The PI banner with the confidence vote open and a vote of 2 asking for a reason
-- [ ] `safe-program-board.png`
+- [ ] `space-settings-multi-team.png`
+      Space settings → Features with the multi-team planning list set to Program
+- [ ] `multi-team-program-setup.png`
+      The Program tab's Set up the program form
+- [ ] `multi-team-program-tab.png`
+      The Program tab: the program, the cycle picker, the cycle banner and the views, on the Program board
+- [ ] `multi-team-program-kanban.png`
+      The Program Kanban with Features and Technical work items by program stage, one stage over its WIP limit
+- [ ] `multi-team-settings.png`
+      The program's settings: planning cycles, cadence, teams and roles
+- [ ] `multi-team-cycle-banner.png`
+      The cycle banner with the confidence vote open and a vote of 2 asking for a reason
+- [ ] `multi-team-program-board.png`
       The program board with two teams, a milestone and a late dependency
-- [ ] `safe-objectives.png`
-      PI objectives with planned and actual business value and the train's predictability
-- [ ] `safe-insights.png`
-      Inspect and Adapt with the predictability history and a problem-solving workshop
+- [ ] `multi-team-objectives.png`
+      Cycle objectives with planned and actual business value and the program's delivered vs planned
+- [ ] `multi-team-insights.png`
+      Cycle review with the delivered vs planned history and a problem-solving workshop
 
-## Solution trains
+## Program groups
 
-- [ ] `solution-setup.png`
-      The solution train set-up form
-- [ ] `solution-backlog.png`
-      The solution backlog: capabilities with how many of their features are done
-- [ ] `solution-board.png`
-      The solution board with two trains, a supplier and a dependency planned too late
-- [ ] `solution-intent.png`
-      Solution intent: a fixed compliance requirement with two linked items and its evidence count
+- [ ] `program-group-setup.png`
+      The program group set-up form
+- [ ] `program-group-backlog.png`
+      The program group backlog: large features with how many of their features are done
+- [ ] `program-group-board.png`
+      The program group board with two programs, a supplier and a dependency planned too late
+- [ ] `program-group-requirements.png`
+      Requirements: a fixed compliance requirement with two linked items and its evidence count
 - [ ] `item-compliance-evidence.png`
-      An item's Solution requirements block: one requirement with evidence given, one needing evidence
-- [ ] `solution-traceability.png`
+      An item's Requirements block: one requirement with evidence given, one needing evidence
+- [ ] `program-group-traceability.png`
       Traceability from a requirement to features and stories, with stories passed
-- [ ] `solution-planning.png`
-      PI planning with the solution objectives, the trains' plans and the pre-PI planning agenda
-- [ ] `solution-settings.png`
-      Solution train settings: people and roles, trains and suppliers
+- [ ] `program-group-planning.png`
+      Cycle planning with the program group objectives, the programs' plans and the agenda for before cycle planning
+- [ ] `program-group-settings.png`
+      Program group settings: people and roles, programs and suppliers
 
 ## Portfolios
 
 - [ ] `portfolio-kanban.png`
       The portfolio Kanban with value stream budgets above six columns, and an epic's panel open
 - [ ] `portfolio-epic-panel.png`
-      An epic's panel with its hypothesis, WSJF, decision, cost approval and forecast
+      An epic's panel with its expected outcome, priority score, decision, cost approval and forecast
 - [ ] `portfolio-budgets.png`
-      Budgets and guardrails: two value streams with spend, hours, AI cost and investment mix
+      Budgets and limits: two value streams with spend, hours, AI cost and investment mix
 - [ ] `portfolio-themes.png`
-      Themes and OKRs: a strategic theme with its goal's key results and aligned epics
+      Priorities and OKRs: a strategic priority with its goal's key results and aligned epics
 - [ ] `portfolio-participatory-budgeting.png`
       A participatory budgeting session with a participant's allocation and what is left
-- [ ] `portfolio-self-assessment.png`
-      A self-assessment with its radar of dimensions and the trend
+- [ ] `portfolio-health-check.png`
+      A health check with its radar of statements and the trend
 - [ ] `portfolios-enterprise.png`
-      The enterprise view with two portfolios and the enterprise strategic themes
+      The enterprise view with two portfolios and the enterprise strategic priorities
 
 ## Chat apps
 

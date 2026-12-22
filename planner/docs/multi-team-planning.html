@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-team planning and the Program tab — Agile Planner Docs</title>
+  <meta name="description" content="Programs, planning cycles, cycle objectives, the confidence vote, the program board, risks and cycle review (Enterprise)">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <h1 class="vc-h1">Multi-team planning and the Program tab</h1>
+      <p class="vc-lede">Programs, planning cycles, cycle objectives, the confidence vote, the program board, risks and cycle review (Enterprise)</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Agile Planner supports planning across several teams in four configurations: <strong class="text-text">Program</strong>, <strong class="text-text">Program group</strong>, <strong class="text-text">Portfolio</strong> and <strong class="text-text">All levels</strong>. This page covers what every multi-team space has: a program that plans the space's Features and Technical work items in planning cycles, on the space's <strong class="text-text">Program</strong> tab. <a href="program-groups.html" class="text-cta hover:underline">Program groups</a> add the Program group layer, and <a href="portfolios.html" class="text-cta hover:underline">portfolios</a> the Portfolio layer.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Multi-team planning needs the <strong class="text-text">Enterprise</strong> licence. It is off in every space until the space turns it on: a space made from a multi-team template starts with that template's configuration, every other space starts with multi-team planning off. A space with multi-team planning off shows none of it: no Program or Portfolio tab, no multi-team work types or fields, and no multi-team roles in its menus.</p></div>
+      <h2 id="turn-multi-team-planning-on-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Turn multi-team planning on in a space</h2>
+      <p class="text-muted mb-4">Open the space's <strong class="text-text">Settings</strong> tab and, under <strong class="text-text">General → Features</strong>, pick a configuration in <strong class="text-text">Multi-team planning</strong>: <strong class="text-text">Off</strong>, <strong class="text-text">Program</strong>, <strong class="text-text">Program group</strong>, <strong class="text-text">Portfolio</strong> or <strong class="text-text">All levels</strong>. You need <strong class="text-text">space:settings</strong>. The list shows only with an Enterprise licence (or in a space that already runs multi-team planning, so it can be turned off).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/space-settings-multi-team.png" alt="Space settings → Features with the multi-team planning list set to Program" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">space-settings-multi-team.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Features with the multi-team planning list set to Program</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Features with the multi-team planning list set to Program</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Once multi-team planning is on, the space gets the <strong class="text-text">Program</strong> tab, the technical work types and the multi-team fields (the priority score parts, the program stage and business value). Turning multi-team planning off hides all of it again; nothing is deleted, and switching back shows it as it was. Choosing a smaller configuration hides the <a href="program-groups.html" class="text-cta hover:underline">program group</a> or the <a href="portfolios.html" class="text-cta hover:underline">portfolio</a> the same way.</p>
+      <h2 id="set-up-the-program" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Set up the program</h2>
+      <p class="text-muted mb-4">A space runs at most one program. Until it has one, the Program tab says so; an organization administrator (who holds <strong class="text-text">Manage multi-team planning</strong>, <span class="font-mono text-sm break-words">planner_multi_team:manage</span>) sets it up there.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the Program tab</span> &mdash; In the multi-team space, open <strong class="text-text">Program</strong>. You see <strong class="text-text">Set up the program</strong>.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Give the <strong class="text-text">Program name</strong> (the space's name and "program" to start with).</li><li class="pl-2"><span class="text-text font-medium">Pick the cadence</span> &mdash; Choose the <strong class="text-text">Days per iteration</strong> (7 to 28) and the <strong class="text-text">Iterations per cycle</strong> (2 to 8).</li><li class="pl-2"><span class="text-text font-medium">Create</span> &mdash; Choose <strong class="text-text">Set up the program</strong>. You become its Program lead.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-program-setup.png" alt="The Program tab&#x27;s Set up the program form" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-program-setup.png</p>
+          <p class="text-xs text-muted max-w-md">The Program tab's Set up the program form</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Program tab's Set up the program form</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The first program of the installation also adds the team roles (Scrum Master and Product Owner) to <a href="teams.html#team-roles" class="text-cta hover:underline">Teams</a>; an administrator's later changes to them are kept.</p>
+      <h2 id="the-program-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The Program tab</h2>
+      <p class="text-muted mb-4">The tab shows the program's name, how many teams it has and the space's multi-team configuration, a <strong class="text-text">Planning cycle</strong> list to pick a cycle (the current one first), the cycle's banner, and the program's views. In a Program group or All levels space, a <strong class="text-text">Program group</strong> link opens the <a href="program-groups.html" class="text-cta hover:underline">program group</a>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-program-tab.png" alt="The Program tab: the program, the cycle picker, the cycle banner and the views, on the Program board" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-program-tab.png</p>
+          <p class="text-xs text-muted max-w-md">The Program tab: the program, the cycle picker, the cycle banner and the views, on the Program board</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Program tab: the program, the cycle picker, the cycle banner and the views, on the Program board</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>View</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Program backlog</strong></td><td>The program space's Features and Technical work items, highest priority score first, with expected benefit, urgency, risk reduction and effort (the first 500)</td></tr><tr><td><strong class="text-text">Team breakouts</strong></td><td>Each team's load per iteration on the board and its draft cycle objectives</td></tr><tr><td><strong class="text-text">Program board</strong></td><td>A row per team and a column per iteration, the milestones, and the dependencies between Features</td></tr><tr><td><strong class="text-text">Program Kanban</strong></td><td>Features and Technical work items by program stage, from Ideas to Done, with each stage's WIP limit</td></tr><tr><td><strong class="text-text">Objectives</strong></td><td>The program's and each team's cycle objectives with business value and delivered vs planned</td></tr><tr><td><strong class="text-text">Risks</strong></td><td>The cycle's risks by response, and its impediments</td></tr><tr><td><strong class="text-text">Insights</strong></td><td>Cycle review: delivered vs planned, its history by cycle, and the problem-solving workshop</td></tr><tr><td><strong class="text-text">Program sync</strong></td><td>The delivery sync and product sync notes, by day</td></tr><tr><td><strong class="text-text">Program demo</strong></td><td>The Features done in an iteration, and the demo feedback</td></tr><tr><td><strong class="text-text">Settings</strong></td><td>The program's cycles, cadence, teams and roles</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Only what you can see is shown: Features, stories and risks in spaces or security levels you can't read are left out of every view.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-program-kanban.png" alt="The Program Kanban with Features and Technical work items by program stage, one stage over its WIP limit" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-program-kanban.png</p>
+          <p class="text-xs text-muted max-w-md">The Program Kanban with Features and Technical work items by program stage, one stage over its WIP limit</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Program Kanban with Features and Technical work items by program stage, one stage over its WIP limit</figcaption>
+      </figure>
+      <h2 id="planning-cycles" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Planning cycles</h2>
+      <p class="text-muted mb-4">In <strong class="text-text">Settings → Planning cycles</strong>, people who run the program create a cycle with a <strong class="text-text">Name</strong> and a <strong class="text-text">Start</strong>. A cycle has the program's number of iterations of the program's length, and, when the cadence says so, a buffer sprint last. Cycles of a program never overlap.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Align sprints</strong> creates a sprint for each iteration on the board of every Scrum team on the program, and skips sprints that are already there, so aligning again only adds what is missing. It is safe to repeat: if a server stopped while it was making the sprints, aligning again picks up the sprint already made and never creates a second one with the same name and dates. The answer says how many sprints were created and how many boards were skipped. <strong class="text-text">Close</strong> ends a cycle at the cycle review: its objectives and delivered vs planned are kept as they were.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-settings.png" alt="The program&#x27;s settings: planning cycles, cadence, teams and roles" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-settings.png</p>
+          <p class="text-xs text-muted max-w-md">The program's settings: planning cycles, cadence, teams and roles</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The program's settings: planning cycles, cadence, teams and roles</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Cycles show as bands on the <a href="planning-board.html" class="text-cta hover:underline">planning board</a> and on the <a href="calendar.html" class="text-cta hover:underline">calendars</a> of the program's teams.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Teams without a Scrum board have no iterations, so their work doesn't show on the program board.</p></div>
+      <h2 id="the-cycle-banner-and-the-confidence-vote" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. The cycle banner and the confidence vote</h2>
+      <p class="text-muted mb-4">The banner above the views shows the cycle's name, its state (planned, executing or closed), its dates and how many iterations it has. Beside it is the confidence vote, a fist of five.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the vote</span> &mdash; Whoever runs the cycle chooses <strong class="text-text">Open the vote</strong>.</li><li class="pl-2"><span class="text-text font-medium">Vote</span> &mdash; Everyone on the program who may vote picks 1 to 5. A vote of 1 or 2 asks <strong class="text-text">Why is your confidence low?</strong>: the reason is required, and it opens a risk on the cycle. The risk doesn't name who voted.</li><li class="pl-2"><span class="text-text font-medium">Reveal</span> &mdash; <strong class="text-text">Reveal the votes</strong> shows the average and how many voted. Until then, votes stay hidden, and you see only your own.</li><li class="pl-2"><span class="text-text font-medium">Close</span> &mdash; <strong class="text-text">Close the vote</strong> ends it.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-cycle-banner.png" alt="The cycle banner with the confidence vote open and a vote of 2 asking for a reason" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-cycle-banner.png</p>
+          <p class="text-xs text-muted max-w-md">The cycle banner with the confidence vote open and a vote of 2 asking for a reason</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The cycle banner with the confidence vote open and a vote of 2 asking for a reason</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The tally never names anyone, and AI agents never vote.</p>
+      <h2 id="the-program-board" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. The program board</h2>
+      <p class="text-muted mb-4">Each Feature or Technical work item sits in its team's row, at the iteration of its last story in the cycle's sprints. Milestones run along the top. A dependency is marked <strong class="text-text">Late</strong> when the work it waits on lands in a later iteration. Under the board are the cycle objectives and the risks by response.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-program-board.png" alt="The program board with two teams, a milestone and a late dependency" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-program-board.png</p>
+          <p class="text-xs text-muted max-w-md">The program board with two teams, a milestone and a late dependency</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The program board with two teams, a milestone and a late dependency</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The program board has a new screen, switched on per program: dependencies in words on both cards with <strong class="text-text">Confirm</strong>, capacity per cell, rows by team or objective, and a baseline. See <a href="program-board.html" class="text-cta hover:underline">Program board</a>.</p></div>
+      <h2 id="cycle-objectives-and-business-value" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Cycle objectives and business value</h2>
+      <p class="text-muted mb-4">Each team and the program have objectives, <strong class="text-text">Committed</strong> or <strong class="text-text">Uncommitted</strong>. <strong class="text-text">Planned business value</strong> and <strong class="text-text">Actual business value</strong> (1 to 10) are set by sponsors only, never by the Program lead. Delivered vs planned is the actual over the planned business value of committed objectives, per team and for the program.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-objectives.png" alt="Cycle objectives with planned and actual business value and the program&#x27;s delivered vs planned" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-objectives.png</p>
+          <p class="text-xs text-muted max-w-md">Cycle objectives with planned and actual business value and the program's delivered vs planned</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Cycle objectives with planned and actual business value and the program's delivered vs planned</figcaption>
+      </figure>
+      <h2 id="risks-program-sync-and-the-program-demo" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Risks, program sync and the program demo</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Risks</strong> lists the cycle's risks with their risk response (Resolved, Owned, Accepted, Mitigated, or No response yet) and its impediments. Add one by its summary, or by an item's key.</li><li><strong class="text-text">Program sync</strong> keeps the delivery sync and product sync notes for each day.</li><li><strong class="text-text">Program demo</strong> lists the Features finished in an iteration with their stories, and the demo feedback.</li></ul>
+      <h2 id="cycle-review" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Cycle review</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Insights</strong> shows the cycle's delivered vs planned and its history by cycle, and the problem-solving workshop: name the problem, list its causes (people, process, tools, program, environment or other), and vote for the three that matter most (three votes each). <strong class="text-text">Add to the next cycle</strong> turns an improvement into an item on the next cycle's backlog.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/multi-team-insights.png" alt="Cycle review with the delivered vs planned history and a problem-solving workshop" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">multi-team-insights.png</p>
+          <p class="text-xs text-muted max-w-md">Cycle review with the delivered vs planned history and a problem-solving workshop</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Cycle review with the delivered vs planned history and a problem-solving workshop</figcaption>
+      </figure>
+      <h2 id="roles" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Roles</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>What it may do</th></tr></thead><tbody><tr><td>Program lead</td><td>Runs the program: its settings, teams, roles, cycles, objectives, vote and sync notes; everything except setting business value</td></tr><tr><td>Product lead</td><td>Keeps the program objectives and the sync notes, and votes</td></tr><tr><td>Technical lead</td><td>Keeps the sync notes, and votes</td></tr><tr><td>Sponsor</td><td>Sets the planned and actual business value of cycle objectives</td></tr><tr><td>Program member</td><td>Sees the program and votes in the confidence vote</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">The program's roles are given in <strong class="text-text">Settings → Roles</strong>. Signed-in members of the program's organization can read it. Public readers and people of other organizations see nothing. An API token reads programs only when it carries a program permission. Teams join the program in <strong class="text-text">Settings → Teams</strong>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
