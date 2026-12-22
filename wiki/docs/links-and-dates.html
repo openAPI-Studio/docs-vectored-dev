@@ -42,7 +42,7 @@
       <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
       <p class="text-muted mb-4">A link to another page of the Wiki shows that page's own title, and a link to an <a href="agile-planner.html" class="text-cta hover:underline">Agile Planner</a> item shows its key, title and status. Both are read when someone opens the page, so a renamed page or a finished item is right everywhere. Dates and times are picked from a calendar and shown to each reader in their own language and time zone.</p>
       <p class="text-muted mb-4">They work wherever you write:</p>
-      <div class="tbl-wrap"><table><thead><tr><th>Where</th><th>Links</th><th>Dates and times</th></tr></thead><tbody><tr><td>Pages, blog posts and templates</td><td>Yes, with <strong class="text-text">[[</strong> to search</td><td>Yes</td></tr><tr><td>Page comments, written with <strong class="text-text">Formatting</strong></td><td>Yes, with <strong class="text-text">[[</strong> to search</td><td>Yes</td></tr><tr><td>Q&amp;A questions and answers</td><td>Yes, with <strong class="text-text">[[</strong> to search</td><td>Yes</td></tr><tr><td>The plain comment box, Q&amp;A comments, whiteboard comments and the description of a calendar event</td><td>Yes: paste the address</td><td>Type them as text</td></tr><tr><td>Whiteboards</td><td>As cards</td><td>Type them as text</td></tr></tbody></table></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Where</th><th>Links</th><th>Dates and times</th></tr></thead><tbody><tr><td>Pages, blog posts and templates</td><td>Yes, with <strong class="text-text">[[</strong> to search</td><td>Yes</td></tr><tr><td>Page comments, written with <strong class="text-text">Formatting</strong></td><td>Yes, with <strong class="text-text">[[</strong> to search</td><td>Yes</td></tr><tr><td>Q&amp;A questions and answers</td><td>Yes, with <strong class="text-text">[[</strong> to search</td><td>Yes</td></tr><tr><td>The plain comment box, Q&amp;A comments, whiteboard comments and the description of a calendar event</td><td>Yes: paste the address</td><td>Dates written as text</td></tr><tr><td>Whiteboards</td><td>As cards</td><td>Type them as text</td></tr></tbody></table></div>
       <h2 id="link-to-a-page-or-an-item" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Link to a page or an item</h2>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Copy the address</span> &mdash; Of a page, a blog post, a whiteboard or an Agile Planner item, from your browser's address bar.</li><li class="pl-2"><span class="text-text font-medium">Paste it</span> &mdash; Into the text. The address turns into the title. <strong class="text-text">Ctrl+Z</strong> (⌘Z on a Mac) turns it back into the plain address.</li></ol>
       <p class="text-muted mb-4">Or search without leaving the text: type <strong class="text-text">[[</strong> and part of a title, choose with <strong class="text-text">↑</strong> and <strong class="text-text">↓</strong>, and press <strong class="text-text">Enter</strong>. The <strong class="text-text">Link</strong> button in the toolbar searches the same way.</p>
@@ -168,6 +168,20 @@
       </figure>
       <p class="text-muted mb-4">Click a date in the editor to change or <strong class="text-text">Remove</strong> it.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A <strong class="text-text">date</strong> is the same day for everyone, written in each reader's language.</li><li>A <strong class="text-text">date and time</strong> is one moment: each reader sees it in their own time zone.</li><li>A <strong class="text-text">time</strong> alone is shown as it was written, with no time zone.</li><li>Dates can be from 1900 to 2200.</li></ul>
+      <p class="text-muted mb-4">Dates you wrote as text are dates too, on pages that are already published as well: <span class="font-mono text-sm break-words">2026-12-15</span>, <span class="font-mono text-sm break-words">15 Dec 2026</span>, <span class="font-mono text-sm break-words">December 15, 2026</span>, <span class="font-mono text-sm break-words">15-Dec-2026</span> or <span class="font-mono text-sm break-words">15.12.2026</span>, with English or German month names. The words stay as you wrote them. Readers click one to see the calendar; in the editor, clicking one opens the picker to choose another day.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/links-written-date.png" alt="A reader clicking a date that was written as text: its day in the calendar" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">links-written-date.png</p>
+          <p class="text-xs text-muted max-w-md">A reader clicking a date that was written as text: its day in the calendar</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A reader clicking a date that was written as text: its day in the calendar</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A date such as <span class="font-mono text-sm break-words">03/04/2026</span> stays plain text, because it is a different day in different countries. So does a date without its year, in code or in the words of a link.</p>
       <p class="text-muted mb-4">Readers can click a date to see its day in a calendar, and for a moment also their own time and the time where it was written. Looking never changes the page.</p>
       <figure class="shot mb-6">
         <img src="../assets/links-date-reader.png" alt="A reader clicking a date and time: the day in the calendar and the reader&#x27;s own time" loading="lazy"
@@ -181,7 +195,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A reader clicking a date and time: the day in the calendar and the reader's own time</figcaption>
       </figure>
-      <p class="text-muted mb-4">In a <a href="tasks.html" class="text-cta hover:underline">task</a>, the first date is its due date. With a time, the task shows as overdue from that moment; task reports and alerts go by the day.</p>
+      <p class="text-muted mb-4">In a <a href="tasks.html" class="text-cta hover:underline">task</a>, the first date picked from the calendar is its due date; a date written as text is not. With a time, the task shows as overdue from that moment; task reports and alerts go by the day.</p>
       <h2 id="on-a-phone" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. On a phone</h2>
       <p class="text-muted mb-4">The item's details, a link's menu and the picker open from the bottom of the screen.</p>
       <figure class="shot mb-6">

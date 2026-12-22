@@ -24,6 +24,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Pages", "Dates written as text, such as `2026-12-15` or `15 Dec 2026`, now open a calendar on a click, on existing pages too, and in comments, Q&A and calendar events. In the editor, a click lets you pick another day. See [Dates and times](links-and-dates.html#dates-and-times)."),
+    ("2026-12-22", "Pages", "Fixed: dates could not be added in an editor opened right after an update of the Wiki until the page was loaded again."),
     ("2026-12-22", "Pages", "[Live links](links-and-dates.html): paste the address of a page, post or whiteboard, or type **[[** and part of its title, and the link shows the current title, with a short preview when you point at it. In pages, comments, Q&A, calendar events and whiteboards."),
     ("2026-12-22", "Agile Planner", "Links to Agile Planner items show the item's key, title and status wherever you write. Clicking one opens its details, with **Open in Planner** and **Copy link**."),
     ("2026-12-22", "Pages", "[Dates and times](links-and-dates.html#dates-and-times) are picked from a calendar with a time list, also in comments and Q&A. A date with a time shows in each reader's own time zone."),
