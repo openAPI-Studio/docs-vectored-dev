@@ -250,7 +250,7 @@ USER_C = [
                 ["Pages, blog posts and templates", "Yes, with **[[** to search", "Yes"],
                 ["Page comments, written with **Formatting**", "Yes, with **[[** to search", "Yes"],
                 ["Q&A questions and answers", "Yes, with **[[** to search", "Yes"],
-                ["The plain comment box, Q&A comments, whiteboard comments and the description of a calendar event", "Yes: paste the address", "Type them as text"],
+                ["The plain comment box, Q&A comments, whiteboard comments and the description of a calendar event", "Yes: paste the address", "Dates written as text"],
                 ["Whiteboards", "As cards", "Type them as text"],
             ]),
 
@@ -311,9 +311,12 @@ USER_C = [
                 "A **time** alone is shown as it was written, with no time zone.",
                 "Dates can be from 1900 to 2200.",
             ]),
+            P("Dates you wrote as text are dates too, on pages that are already published as well: `2026-12-15`, `15 Dec 2026`, `December 15, 2026`, `15-Dec-2026` or `15.12.2026`, with English or German month names. The words stay as you wrote them. Readers click one to see the calendar; in the editor, clicking one opens the picker to choose another day."),
+            SHOT("links-written-date.png", "A reader clicking a date that was written as text: its day in the calendar"),
+            P("A date such as `03/04/2026` stays plain text, because it is a different day in different countries. So does a date without its year, in code or in the words of a link."),
             P("Readers can click a date to see its day in a calendar, and for a moment also their own time and the time where it was written. Looking never changes the page."),
             SHOT("links-date-reader.png", "A reader clicking a date and time: the day in the calendar and the reader's own time"),
-            P("In a [task](tasks.html), the first date is its due date. With a time, the task shows as overdue from that moment; task reports and alerts go by the day."),
+            P("In a [task](tasks.html), the first date picked from the calendar is its due date; a date written as text is not. With a time, the task shows as overdue from that moment; task reports and alerts go by the day."),
 
             H("On a phone"),
             P("The item's details, a link's menu and the picker open from the bottom of the screen."),

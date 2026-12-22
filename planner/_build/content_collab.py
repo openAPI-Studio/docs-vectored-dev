@@ -24,6 +24,7 @@ COLLAB = [
                 "In the editor, clicking a link opens a menu to show the plain address instead, change the link or remove it.",
                 "An item or page you can't open never shows its title. A Wiki page asks you to connect your account when you haven't.",
                 "Type **//** to pick a date, a time or both from a calendar. A date with a time shows in each reader's own time zone.",
+                "A date written as text, such as `2026-12-15` or `15 Dec 2026`, opens a calendar too; in the editor, click it to pick another day. A date such as `03/04/2026` stays plain text, because it is a different day in different countries.",
             ]),
             SHOT("items-link-details.png", "Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki"),
             NOTE("Emails and other messages show the plain address. An item that moved to another space is found by its new key; a link with the old key can say that it can't be opened."),
