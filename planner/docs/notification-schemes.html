@@ -39,21 +39,21 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Notification schemes</strong> (global permission <strong class="text-text">Manage Planner configuration</strong>, <span class="font-mono text-sm break-words">planner_config:manage</span>; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under <a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>; new spaces use the built-in <strong class="text-text">Default</strong> scheme.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Planner configuration → Notification schemes</strong> (global permission <strong class="text-text">Manage Planner configuration</strong>, <span class="font-mono text-sm break-words">planner_config:manage</span>; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under <a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>; new spaces use the built-in <strong class="text-text">Default</strong> scheme.</p>
       <p class="text-muted mb-4">For each change (item created, assigned, status changed, new comment, field changed, work logged) tick <strong class="text-text">Reporter</strong>, <strong class="text-text">Assignee</strong>, <strong class="text-text">Creator</strong> or <strong class="text-text">Watchers</strong>, and add space roles, groups or people fields.</p>
       <p class="text-muted mb-4">The built-in <strong class="text-text">Default</strong> scheme tells the reporter, the assignee and the watchers about every change except plain field changes, which tell only the watchers. An installation upgraded from an earlier version gets this only if nobody had changed its Default scheme; an edited one is kept as it is.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>People are told only about items they can see, and their own <a href="notifications.html#your-preferences" class="text-cta hover:underline">preferences</a> decide the channel.</li><li>Mentions always tell the person mentioned.</li><li>The built-in scheme can't be deleted. A scheme spaces use can't be deleted until they pick another.</li></ul>
       <figure class="shot mb-6">
-        <img src="../assets/settings-notification-schemes.png" alt="Settings → Planner → Notification schemes with the change-by-recipient grid" loading="lazy"
+        <img src="../assets/settings-notification-schemes.png" alt="Planner configuration → Notification schemes with the change-by-recipient grid" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">settings-notification-schemes.png</p>
-          <p class="text-xs text-muted max-w-md">Settings → Planner → Notification schemes with the change-by-recipient grid</p>
+          <p class="text-xs text-muted max-w-md">Planner configuration → Notification schemes with the change-by-recipient grid</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Settings → Planner → Notification schemes with the change-by-recipient grid</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Planner configuration → Notification schemes with the change-by-recipient grid</figcaption>
       </figure>
       <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Events</h2>
       <p class="text-muted mb-4"><span class="font-mono text-sm break-words">notification_scheme.create</span>, <span class="font-mono text-sm break-words">notification_scheme.update</span> and <span class="font-mono text-sm break-words">notification_scheme.delete</span>, before (a policy can refuse) and after. See <a href="events.html#configuration" class="text-cta hover:underline">Events</a>.</p>

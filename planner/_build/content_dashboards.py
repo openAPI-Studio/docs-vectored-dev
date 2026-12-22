@@ -8,7 +8,7 @@ DASHBOARDS = [
         keywords=["dashboard", "gadget", "wallboard", "tv", "grid", "share", "public dashboard", "default dashboard",
                   "number", "filter results", "two-dimensional", "breakdown", "sprint health", "release progress"],
         blocks=[
-            P("A dashboard puts the numbers, lists and charts your team looks at every day on one page: how many bugs are open, what's assigned to you, how the sprint is going. Open **Dashboards** in the left navigation to see the dashboards you can open: your own, the ones shared with you, and the ones everyone sees. A space's dashboards are on the space's **Dashboards** tab."),
+            P("A dashboard puts the numbers, lists and charts your team looks at every day on one page: how many bugs are open, what's assigned to you, how the sprint is going. Open **All dashboards** in the left navigation to see the dashboards you can open: your own, the ones shared with you, and the ones everyone sees. A space's dashboards are on the space's **Dashboards** tab."),
             SHOT("dashboards-view.png", "A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table"),
             H("Creating a dashboard"),
             STEPS([
@@ -57,8 +57,8 @@ DASHBOARDS = [
                 ["Dependency trend, Dependency heatmap", "Open [dependencies](dependency-board.html#analytics) by health over time, and which teams or spaces depend on each other most, for the spaces you choose", "Standard (more than one space: Pro)"],
                 ["Agent activity, Agents, Agent deliveries, People and agents throughput, Agent acceptance, Review queue, Agent spend, Agent cycle time, Blocked agents, Agent estimate accuracy", "What [AI agents](agents.html#insights-and-dashboards) do; listed once a space has an agent", "Pro"],
                 ["Throughput, Cycle time scatter, Aging work in progress", "A board's [flow metrics](flow-metrics.html#flow-gadgets), offered while a space has flow metrics turned on", "Standard"],
-                ["Flow efficiency, Forecast, DORA metrics", "A board's flow efficiency and forecast; a space's DORA metrics", "Pro"],
-                ["SAFe flow metrics", "Flow velocity, time, load, distribution, efficiency and predictability of some spaces", "Enterprise"],
+                ["Active time, Forecast, DORA metrics", "A board's active time and forecast; a space's DORA metrics", "Pro"],
+                ["Multi-team flow metrics", "Throughput, cycle time, work in progress, work mix, active time and delivered vs planned of some spaces", "Enterprise"],
                 ["Plugin gadgets", "Gadgets from installed plugins (**From plugins**)", "Pro"],
             ]),
             P("**Add a gadget** lists only the gadgets your licence includes: the others are left out, not shown locked, and **From plugins** is left out too while plugin gadgets aren't included. Plugins add their gadgets to the list while they are active. The [Insights](insights.html#adding-a-report-to-a-dashboard) tab can also add a report's gadget to a dashboard."),
@@ -71,7 +71,7 @@ DASHBOARDS = [
                 "**Only me**",
                 "**Spaces, groups and people I choose**: each can also be allowed to edit it (**Can edit**). Spaces are named by key, groups and people by number for now.",
                 "**Everyone signed in**",
-                "**Anyone with the link**: the dashboard opens without signing in, read-only. This needs the **Share Planner dashboards publicly** permission (organization administrators hold it) and anonymous access turned on in **Settings → Security**. People who aren't signed in see what the gadgets show to you; plugin gadgets aren't shown.",
+                "**Anyone with the link**: the dashboard opens without signing in, read-only. This needs the **Share Planner dashboards publicly** permission (organization administrators hold it) and anonymous access turned on in **System and access → Security**. People who aren't signed in see what the gadgets show to you; plugin gadgets aren't shown.",
             ]),
             SHOT("dashboards-sharing.png", "Details and sharing with a space and a group"),
             P("Anyone who can open a dashboard can **Copy** it as their own. Administrators with **Manage Planner configuration** can make a dashboard everyone's default (**Make default**). Deleting a dashboard moves it to the trash; wallboards skip it."),
@@ -86,10 +86,10 @@ DASHBOARDS = [
 
     ("dashboard-limits", dict(
         label="Dashboard limits", title="Dashboard limits", icon="gear",
-        desc="Settings → Planner → Dashboards: gadgets per dashboard, refresh floors and data requests per person; the gadget workers per server",
+        desc="Planner configuration → Dashboard limits: gadgets per dashboard, refresh floors and data requests per person; the gadget workers per server",
         keywords=["dashboard limits", "gadget limit", "heavy gadgets", "refresh", "rate limit", "settings", "PLANNER_GADGET_WORKERS", "PLANNER_GADGET_HEAVY_WORKERS", "environment variable"],
         blocks=[
-            P("**Settings → Planner → Dashboards** sets limits that keep dashboards from slowing the server down. It needs **Manage Planner configuration** (`planner_config:manage`)."),
+            P("**Planner configuration → Dashboard limits** sets limits that keep dashboards from slowing the server down. It needs **Manage Planner configuration** (`planner_config:manage`)."),
             TABLE(["Setting", "Default", "Range"], [
                 ["Gadgets per dashboard", "20", "1 to 30"],
                 ["Heavy gadgets per dashboard", "5", "0 to 5"],
@@ -98,9 +98,9 @@ DASHBOARDS = [
                 ["Heavy gadgets refresh at most every (minutes)", "15", "15 to 60"],
                 ["Data requests per person a minute", "30", "1 to 30"],
             ]),
-            SHOT("settings-planner-dashboards.png", "Settings → Planner → Dashboards"),
+            SHOT("settings-planner-dashboards.png", "Planner configuration → Dashboard limits"),
             P("Lowering a limit doesn't change existing dashboards: a dashboard over the new limit shows its first gadgets and says so. Changes raise the `dashboard.settings.update` event and are in the audit log."),
-            P("When many gadgets take too long on one server, that server shows cached results only for five minutes, and **Settings → System check** warns about it."),
+            P("When many gadgets take too long on one server, that server shows cached results only for five minutes, and **System and access → System check** warns about it."),
             H("Server settings"),
             P("How many gadgets a server computes at once is set per server with environment variables, not in Settings: each server of a cluster can have its own. Whole numbers from 1 to 256; any other value stops the server at startup."),
             TABLE(["Variable", "Default", "What it sets"], [

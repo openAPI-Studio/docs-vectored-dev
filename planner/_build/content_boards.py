@@ -1,21 +1,21 @@
-"""Boards, backlogs and planning poker."""
+"""Boards, backlogs and team estimation."""
 from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT
 
 BOARDS = [
     ("boards", dict(
         label="Boards & backlog", title="Boards and backlog", icon="kanban",
-        desc="Scrum and Kanban boards with WIP limits, swimlanes and live updates; backlogs and planning poker",
+        desc="Scrum and Kanban boards with WIP limits, swimlanes and live updates; backlogs and team estimation",
         keywords=["board", "scrum", "kanban", "column", "wip limit", "swimlane", "quick filter", "class of service",
-                  "backlog", "planning poker", "estimate", "drag and drop", "keyboard", "live", "wip_busy"],
+                  "backlog", "team estimation", "estimate", "drag and drop", "keyboard", "live", "wip_busy"],
         blocks=[
             P("A board shows a space's work as columns: **To Do**, **In Progress** and **Done** to start with, each column showing one or more statuses. Scrum boards plan in sprints and always have a backlog; Kanban boards show a continuous flow, with an optional backlog. A space's Plan, Sprint and Flow tabs show its boards ([Getting around](getting-around.html#inside-a-space)). **Boards**, on **My work**, lists every board you can open: your own, boards shared with you, and boards over spaces you manage."),
             SHOT("boards-list.png", "The boards list with a Scrum and a Kanban board"),
-            NOTE("Boards have new screens, switched on per board: the [Sprint board](sprint-board.html), the [Kanban board](kanban-board.html) and a new [settings page](board-settings.html). This page describes the classic board, which every board opens on until one of its admins chooses **Try the new board**, and what both share: creating boards, WIP limits, live updates, the backlog, planning poker and permissions. See [What changed on boards](boards-whats-new.html)."),
+            NOTE("Boards have new screens, switched on per board: the [Sprint board](sprint-board.html), the [Kanban board](kanban-board.html) and a new [settings page](board-settings.html). This page describes the classic board, which every board opens on until one of its admins chooses **Try the new board**, and what both share: creating boards, WIP limits, live updates, the backlog, team estimation and permissions. See [What changed on boards](boards-whats-new.html)."),
             H("A space's default board"),
-            P("Each space has a default board: the one its Sprint tab (Scrum and SAFe spaces) or Flow tab (Kanban, Scrumban and Blank spaces) shows. Agile Planner makes it from the space's [template](spaces.html#choosing-a-template), named after the space (\"WEB board\"; \"Board WEB\" in German) and shared with the space, so a team can start at once: create items in the space, then move them across the board."),
+            P("Each space has a default board: the one its Sprint tab (Scrum and multi-team spaces) or Flow tab (Kanban, Scrumban and Blank spaces) shows. Agile Planner makes it from the space's [template](spaces.html#choosing-a-template), named after the space (\"WEB board\"; \"Board WEB\" in German) and shared with the space, so a team can start at once: create items in the space, then move them across the board."),
             SHOT("space-default-board.png", "A Scrum space's Sprint tab showing its default board"),
-            P("To show another board, open the space's **Settings** tab, choose **Work setup → Default board**, pick a board, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only boards you can open are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
-            SHOT("space-settings-default-board.png", "Space settings, Default board"),
+            P("To show another board, open **Space setup**, choose **How work runs → Default board**, pick a board, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only boards you can open are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
+            SHOT("space-settings-default-board.png", "Space setup, Default board"),
             H("Creating a board"),
             STEPS([
                 "Open Boards|Choose **Create board**.",
@@ -50,11 +50,11 @@ BOARDS = [
             P("A board estimates in people (story points, original estimate or item count), in tokens (for AI agents' work), or both. Columns and the backlog show the totals. Estimating in tokens is offered only while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is on, and needs the token estimate fields in the spaces' field layouts."),
             H("The backlog"),
             P("Open **Backlog** from a board. A Scrum board's backlog lists its running and future sprints, then the open items in no sprint, by rank, 200 at a time; plan the sprints on the space's [Plan tab](sprints.html#planning-a-sprint). A Kanban board with a backlog lists its first column's items there instead of on the board, and can remind you to replenish the board every few days. Move items up and down with the arrows (**Rank backlog**), and narrow the list by parent."),
-            SHOT("boards-backlog.png", "A Scrum backlog with a planning poker round"),
-            H("Planning poker"),
+            SHOT("boards-backlog.png", "A Scrum backlog with a team estimation round"),
+            H("Team estimation"),
             STEPS([
                 "Start a round|In the backlog, choose the estimate button next to an item.",
-                "Vote|Everyone with **Run estimation** votes with a card of the deck: 0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40, 100, ? or a coffee break. In a token round, vote a number of tokens.",
+                "Vote|Everyone with **Run estimation** votes with a card of the deck: 0, 1, 2, 3, 5, 8, 13, 21, ? or a coffee break. In a token round, vote a number of tokens.",
                 "Reveal|Votes stay hidden until someone chooses **Reveal**.",
                 "Close|Choose the estimate and **Close round**. Agile Planner saves it on the item (story points, or the token estimate for a token round); you need to be able to edit the item.",
             ]),
@@ -63,13 +63,13 @@ BOARDS = [
             P("The board's admins (its owner, people it is shared with for editing, and people with **Manage boards** in all of its spaces) change its settings: name, query, sharing, columns and their statuses, limits, policies and checklists, swimlanes, quick filters, estimation, WIP mode and limit per person, classes of service, the Done window, the open-card cap and, on Kanban boards, the backlog and replenishment. Open boards reload when the settings are saved. When someone else saved in between, your save is refused and you reload. A board can be shared with spaces, and with groups and people of your organization; shares with spaces you can't see stay when you save."),
             SHOT("boards-settings.png", "Board settings: columns with WIP limits and statuses"),
             SHOT("boards-settings-scrum.png", "Board settings of a Scrum board, without the Kanban flow settings"),
-            P("Deleting a board keeps all its items; only the board and its planning poker rounds go. Board changes raise `board.create`, `board.update` and `board.delete`, so policies can restrict them; planning poker raises `planner.poker_round.change`. See [Events](events.html#boards)."),
+            P("Deleting a board keeps all its items; only the board and its estimation rounds go. Board changes raise `board.create`, `board.update` and `board.delete`, so policies can restrict them; team estimation raises `planner.estimation_round.change`. See [Events](events.html#boards)."),
             H("Permissions"),
             TABLE(["Space permission", "Default role", "What it allows"], [
                 ["Create boards (`boards:create`)", "Contributor", "Create a board over the space"],
                 ["Manage boards (`boards:manage`)", "Manager", "Open and change every board over the space"],
                 ["Rank backlog (`backlog:rank`)", "Manager", "Change the order of items on boards and in backlogs"],
-                ["Run estimation (`estimation:run`)", "Contributor", "Start and vote in planning poker"],
+                ["Run estimation (`estimation:run`)", "Contributor", "Start and vote in team estimation"],
                 ["Transition items (`items:transition`)", "Contributor", "Move cards between columns"],
             ]),
         ])),
