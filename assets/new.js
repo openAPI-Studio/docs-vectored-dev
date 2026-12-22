@@ -464,6 +464,7 @@ window.VC_NEW = {
   "wiki/docs/kee.html": "2026-11-22",
   "wiki/docs/labels-and-feedback.html": "2026-11-19",
   "wiki/docs/link-cards.html": "2026-11-21",
+  "wiki/docs/links-and-dates.html": "2026-12-22",
   "wiki/docs/lists-of-pages.html": "2026-11-21",
   "wiki/docs/macro-toolkit.html": "2026-12-03",
   "wiki/docs/macros.html": "2026-11-19",
@@ -808,6 +809,9 @@ window.VC_NEW = {
   },
   "planner/docs/calendar.html": {
    "wiki-events-on-your-calendar": "2026-12-19"
+  },
+  "planner/docs/collaboration.html": {
+   "links-and-dates-in-text": "2026-12-22"
   },
   "planner/docs/dependency-sync.html": {
    "risks-and-risk-response": "2026-12-22"
