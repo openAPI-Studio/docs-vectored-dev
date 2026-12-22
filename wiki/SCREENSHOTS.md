@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-367 screenshots. Save each one into `wiki/assets/` using the
+372 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -343,8 +343,18 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `qna-list.png`
       The Q&A list: questions with their votes, answers and tags, and the tabs and order
+- [ ] `search-answer-match.png`
+      Search results for a word that is only in an answer: the question, marked From the accepted answer, with the passage
+- [ ] `qna-answer-own-question.png`
+      The ask form with Answer my own question ticked: the details, your answer and Mark it as the accepted answer
 - [ ] `qna-kee-suggests.png`
       Kee suggests under a new question: a page that may answer it and a person who could answer, seen only by the asker
+- [ ] `ask-kee-qna-answer.png`
+      Ask Kee answering from Q&A, with the question under Sources marked Accepted answer
+- [ ] `ask-kee-qna-proposal.png`
+      A proposed question with its answer in the Ask Kee panel, with Apply, Ask for changes and Discard
+- [ ] `qna-added-with-app.png`
+      A question and its accepted answer, each with the label Added with Claude Desktop
 - [ ] `qna-question.png`
       A question with its votes, an accepted answer and comments
 
@@ -767,7 +777,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Q&amp;A moderation
 
 - [ ] `qna-moderation-settings.png`
-      Q&A → Settings: Allow public questions
+      Q&A → Settings: Allow public questions, and Let Kee and AI apps use Q&A
 
 ## Template library
 
@@ -839,7 +849,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-outside-apps-tab.png`
       Settings → Kee → Outside AI apps: the switch, and for each group of tools what apps may do
 - [ ] `kee-outside-apps-toolsets.png`
-      What apps may do: Core set to Read and change, Tool search always on, Product docs and Versions set to Read
+      What apps may do: Core and Questions and answers set to Read and change, Tool search always on, Product docs and Search set to Read
 - [ ] `kee-outside-apps-admin-level.png`
       What apps may do: Space members set to Read, and Wiki administration with its Administration tools badge set to Read, change and administer, with the note on what an app needs
 - [ ] `kee-outside-apps-admin-confirm.png`
