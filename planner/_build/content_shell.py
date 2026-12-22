@@ -21,16 +21,9 @@ SHELL = [
                 ["**Wiki**", "The Wiki that Agile Planner is [linked with](wiki-integration.html), in a new tab. Shown only while a Wiki is linked, with that Wiki's own icon. With several linked Wikis there is an entry for each, by name."],
                 ["**Administration**", "[Settings](#administration), for people who may change something there"],
             ]),
-            SHOT("main-menu.png", "The left navigation with Dashboards, My work, All work items, Teams, Pinned, Spaces and the linked Wiki, beside My overview"),
+            SHOT("main-menu.png", "The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside a dashboard"),
             H("My overview"),
-            P("Agile Planner opens on the [default dashboard](dashboards.html) you or your administrator chose. While there is none, it shows **My overview**, which needs no setup:"),
-            UL([
-                "**Assigned to me**: your open work items.",
-                "**Recently updated**: what changed last among the items you can open, whoever changed it.",
-                "**Waiting on someone**: your open items that wait for another item.",
-                "**Finished this week**: items completed since the week began, by anyone.",
-            ]),
-            P("**All** in a panel's header opens the same list in **All work items**; a panel with nothing in it is left out. **All dashboards**, above the title, lists the dashboards you can open and creates new ones."),
+            P("Agile Planner opens on the [default dashboard](dashboards.html) you or your administrator chose. While there is none, it shows **My overview**, a ready-made dashboard that needs no setup: what is assigned to you, due and overdue, your work by status and on a timeline, what you finished, and how work moves in your spaces. **Customize** makes a copy you can change. See [My overview](dashboards.html#my-overview)."),
             H("Pins"),
             P("**Pinned** is your own part of the navigation: nobody else sees it, and it is the same on every computer you sign in on. It starts with **Goals** and **Dependencies** (with a licence that includes planning across spaces), and with [Kee studio](kee-studio.html) on an Enterprise licence while Kee is on, for people who may make agents. Remove the ones you don't use."),
             TABLE(["You can pin", "How it opens"], [

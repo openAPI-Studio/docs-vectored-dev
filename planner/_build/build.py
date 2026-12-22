@@ -20,7 +20,7 @@ GROUPS = [
                     "program-board", "board-settings", "blocking-work", "planner-suggestions", "standup", "sprints", "releases",
                     "planning-board", "dependencies", "item-links", "timeline-lines", "dependency-board",
                     "program-board-strings", "dependency-agreement", "outside-dependencies", "dependency-sync",
-                    "dependency-search", "dependency-automation", "dependency-kee", "ceremonies", "calendar", "insights", "dashboards", "search-and-filters", "table-view",
+                    "dependency-search", "dependency-automation", "dependency-kee", "ceremonies", "calendar", "insights", "dashboards", "dashboard-filters", "search-and-filters", "table-view",
                     "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee", "kee-studio",
                     "kee-agents-build", "kee-agents-share", "kee-agents-use",
                     "wiki-integration", "automation", "service-levels", "forms", "goals", "flow-metrics", "multi-team-planning",

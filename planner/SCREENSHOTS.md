@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-296 screenshots. Save each one into `planner/assets/` using the
+303 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -11,7 +11,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Getting around
 
 - [x] `main-menu.png`
-      The left navigation with Dashboards, My work, All work items, Teams, Pinned, Spaces and the linked Wiki, beside My overview
+      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside a dashboard
 - [x] `pins-add.png`
       Pin to your menu: finding something to pin, with the ones already pinned marked
 - [x] `pins-arrange.png`
@@ -280,16 +280,33 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Dashboards
 
-- [ ] `dashboards-view.png`
-      A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table
-- [ ] `dashboards-edit.png`
-      Editing a dashboard: the grid, a gadget being resized, and the Add a gadget panel
-- [ ] `dashboards-gadget-settings.png`
-      A gadget's settings: title, a saved filter, and the field to group by
-- [ ] `dashboards-sharing.png`
-      Details and sharing with a space and a group
-- [ ] `dashboards-wallboard.png`
-      Wallboard mode showing the second of three dashboards
+- [x] `dashboards-view.png`
+      A team dashboard: figures of the sprint, a burndown, work by status and by person, capacity, velocity and what was finished each week
+- [x] `dashboards-my-overview.png`
+      My overview: figures and lists of your own work, then the work in your spaces
+- [x] `dashboards-new.png`
+      Create dashboard, with an empty dashboard and five templates
+- [x] `dashboards-edit.png`
+      Editing a dashboard, with the list of gadgets to add
+- [x] `dashboards-gadget-settings.png`
+      A chart's settings: its shape, items, fields and measure
+- [x] `dashboards-sharing.png`
+      Sharing a dashboard with two spaces
+- [x] `dashboards-send.png`
+      Sending a dashboard by email every Monday at 8:00
+- [x] `dashboards-wallboard.png`
+      A wallboard showing the first of two dashboards on a large screen
+
+## Charts and filters
+
+- [x] `dashboards-filtered.png`
+      One person picked in Work by person: the other gadgets show their items only
+- [x] `dashboards-items.png`
+      The items behind the part that was clicked
+- [x] `dashboards-three-fields.png`
+      Three fields in one chart: assignee by stage with priority in each cell, and points by component as bubbles
+- [x] `dashboards-filter-setup.png`
+      Setting up a dashboard's filter menus and quick filters
 
 ## Dashboard limits
 
