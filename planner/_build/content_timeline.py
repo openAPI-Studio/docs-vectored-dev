@@ -79,6 +79,6 @@ TIMELINE = [
             P("Switch **Layout** to **Calendar** to see the space's [calendar](calendar.html) in the same tab."),
             H("Licence"),
             P("Planning boards are in Standard. A planning board over several spaces needs Pro."),
-            NOTE("Program increments are not drawn on the axis yet."),
+            NOTE("Planning cycles are not drawn on the axis yet."),
         ])),
 ]

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-284 screenshots. Save each one into `planner/assets/` using the
+294 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -15,9 +15,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `my-work-overview.png`
       My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
 - [ ] `shell-spaces-panel.png`
-      The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space settings
+      The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space setup
 - [x] `space-shell-kanban.png`
-      A Kanban space: its header with New item, and the Flow and Settings tabs
+      A space's menu beside the main navigation, with Space setup at the bottom, and the board
+- [x] `administration-planner-configuration.png`
+      Administration: the Planner configuration menu with its groups, Find a page, and System and access at the bottom
+- [x] `administration-system-access.png`
+      System and access open beside Planner configuration, which is a strip of icons
 
 ## Spaces
 
@@ -29,16 +33,16 @@ realistic but fictional names and figures rather than real people's data.
       The Create space dialog with the template picker
 - [ ] `space-setting-up.png`
       The Sprint tab while the space is set up
-- [ ] `space-settings-details.png`
-      Space settings: the grouped list (General, People, Work setup, Intake, Automation, Connections, Kee, Danger zone) beside the Details page
+- [x] `space-settings-details.png`
+      Space setup: its menu in groups (General, People, How work runs, Intake, Connections, Danger zone) beside the Details page, and the space's menu as icons
 - [ ] `space-image-picker.png`
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
-      Settings → Planner → Space categories with a count of spaces per category
+      Planner configuration → Space categories with a count of spaces per category
 - [ ] `space-settings-features.png`
-      Space settings → Features in a plain space
-- [ ] `space-settings-schemes.png`
-      Space settings, Schemes: the work type, workflow, field layout, security and permission scheme of the space
+      Space setup → Features in a plain space
+- [x] `space-settings-schemes.png`
+      Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
 - [ ] `space-members.png`
       The members list with role pickers and the find box
 - [ ] `space-who-can.png`
@@ -47,7 +51,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Space roles & permission schemes
 
 - [ ] `settings-space-roles.png`
-      Settings → Space roles
+      Planner configuration → Space roles
 - [ ] `settings-permission-schemes.png`
       The list of permission schemes with how many spaces use each
 - [ ] `settings-permission-scheme-grid.png`
@@ -56,7 +60,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Fields
 
 - [ ] `fields-list.png`
-      Settings → Fields, Fields tab: built-in, locked and custom fields with their type and search option
+      Planner configuration → Fields, Fields tab: built-in, locked and custom fields with their type and search option
 - [ ] `fields-create.png`
       The Add a field dialog for a dropdown field
 - [ ] `fields-contexts.png`
@@ -88,12 +92,12 @@ realistic but fictional names and figures rather than real people's data.
 ## Statuses
 
 - [ ] `settings-statuses.png`
-      Settings → Statuses: the list with each status's category and purpose
+      Planner configuration → Statuses: the list with each status's category and purpose
 
 ## Workflows
 
 - [ ] `settings-workflows.png`
-      Settings → Workflows: the workflows, their published version and drafts, and status migrations
+      Planner configuration → Workflows: the workflows, their published version and drafts, and status migrations
 - [ ] `settings-workflow-editor.png`
       The workflow editor: a transition with a condition, a validator and a post function
 - [ ] `settings-workflow-mapping.png`
@@ -102,12 +106,12 @@ realistic but fictional names and figures rather than real people's data.
 ## Workflow schemes
 
 - [ ] `settings-workflow-schemes.png`
-      Settings → Workflow schemes: each scheme's default workflow and its work types
+      Planner configuration → Workflow schemes: each scheme's default workflow and its work types
 
 ## Security levels
 
 - [ ] `security-levels-scheme.png`
-      Settings → Security levels with a scheme, its default level and two levels with their members
+      Planner configuration → Security levels with a scheme, its default level and two levels with their members
 
 ## Work items
 
@@ -141,13 +145,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-default-board.png`
       A Scrum space's Sprint tab showing its default board
 - [ ] `space-settings-default-board.png`
-      Space settings, Default board
+      Space setup, Default board
 - [ ] `boards-board.png`
       A Kanban board with WIP limits, a quick filter and swimlanes
 - [ ] `boards-move-dialog.png`
       The Move dialog
 - [ ] `boards-backlog.png`
-      A Scrum backlog with a planning poker round
+      A Scrum backlog with a team estimation round
 - [ ] `boards-settings.png`
       Board settings: columns with WIP limits and statuses
 - [ ] `boards-settings-scrum.png`
@@ -286,7 +290,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Dashboard limits
 
 - [ ] `settings-planner-dashboards.png`
-      Settings → Planner → Dashboards
+      Planner configuration → Dashboard limits
 
 ## Search & saved filters
 
@@ -384,7 +388,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `deps-needs-answer.png`
       The List filtered on Needs your answer, with Confirm and Decline in What you can do
 - [ ] `deps-agreement-setting.png`
-      Settings → Link types: Agreement between teams
+      Planner configuration → Link types: Agreement between teams
 
 ## Outside parties
 
@@ -430,7 +434,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Calendar
 
 - [x] `calendar-month.png`
-      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a program increment, a release, a standup and a due date on the grid
+      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a planning cycle, a release, a standup and a due date on the grid
 - [ ] `calendar-event.png`
       The event dialog with the kind picker open
 - [ ] `calendar-wiki-events.png`
@@ -440,8 +444,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Automation
 
-- [ ] `automation-space-settings.png`
-      Space settings with the Automation group open: Automations and Automation runs, and the list of automations
+- [x] `automation-space-settings.png`
+      A space's Automations page, with the list of automations
 - [ ] `automation-list.png`
       The Automations list: the On switch, name, last run and who each automation acts as, with New automation, Import and Export all
 - [ ] `automation-builder.png`
@@ -455,9 +459,9 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `automation-run.png`
       One run on the canvas: steps marked done, failed and didn't run, with a failed step's details and Retry from the failed step
 - [ ] `automation-settings.png`
-      Settings → Planner → Automation
+      Planner configuration → Global automations
 - [ ] `automation-global-list.png`
-      Settings → Planner → Automation: the settings, then the Global automations list
+      Planner configuration → Global automations: the settings, then the Global automations list
 
 ## Kee in Planner
 
@@ -473,13 +477,15 @@ realistic but fictional names and figures rather than real people's data.
       The connect card for a linked Wiki in the Ask Kee panel
 - [ ] `kee-words-to-pql.png`
       The Search tab with a sentence and the query Kee wrote from it
+- [x] `kee-how-to-show-me.png`
+      Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
-      Space settings: the Kee section with its switch
+      Space setup: the Kee section with its switch
 
 ## AI apps
 
 - [ ] `settings-planner-ai-apps.png`
-      Settings → Planner → AI apps: the switch, the address and what apps may do with each toolset
+      Planner configuration → AI apps: the switch, the address and what apps may do with each toolset
 
 ## Kee studio
 
@@ -490,7 +496,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-studio-empty.png`
       Kee studio with no Kee agents yet: the short explanation and New Kee agent
 - [ ] `settings-ai-kee-studio.png`
-      Settings → AI → Features and access: the Kee studio feature switched on, and the three Kee agent permissions in the grid
+      System and access → Kee → Features and access: the Kee studio feature switched on, and the three Kee agent permissions in the grid
 
 ## Build a Kee agent
 
@@ -520,7 +526,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Wiki integration
 
 - [ ] `settings-applications-links-standard.png`
-      Settings → Applications on a Standard licence: Linked instances and Link an instance
+      System and access → Applications on a Standard licence: Linked instances and Link an instance
 - [ ] `settings-applications-links-not-proven.png`
       A linked instance marked Not proven, with Prove again
 - [ ] `planner-wiki-pages-panel.png`
@@ -540,8 +546,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Import work
 
-- [ ] `import-new.png`
-      The Import page: source, space, the CSV file field and Check import
+- [x] `import-new.png`
+      Planner configuration → CSV and Jira import: Import from, Into space, and the file or Jira fields
 - [ ] `import-report.png`
       The dry run report with mappings, people without an account and items not imported
 - [ ] `import-hosts.png`
@@ -550,6 +556,19 @@ realistic but fictional names and figures rather than real people's data.
       An import running, with its progress and Cancel import
 - [ ] `import-create-space.png`
       The create-space dialog with Import work into it
+
+## Import from a CSV file
+
+- [x] `import-choose-file.png`
+      Space setup → Import a file: Into this space, the drop zone with its limits, Download a sample CSV for this space and Recent imports here
+- [x] `import-review-table.png`
+      The review table: the banner with Revalidate, the filters, Find in rows, Change values and Add a field, columns with their fields, and cells marked red and amber
+- [x] `import-row-preview.png`
+      Preview of a row in the item panel: its fields with a message on one, Not imported from this row, and Cancel and Update CSV
+- [x] `import-change-values.png`
+      Change values before creating: Replace values for Priority, each value in the file with its rows and what it becomes
+- [x] `import-result.png`
+      The result: items created, rows failed and created with a warning, and Rows that failed with Download failed rows as CSV and Fix them and try again
 
 ## SLAs and approvals
 
@@ -577,7 +596,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `portal.png`
       A space's request portal
 - [ ] `settings-email-intake.png`
-      Settings → Planner → Email intake
+      Planner configuration → Email intake
 
 ## Goals and status updates
 
@@ -595,7 +614,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Development tools
 
 - [ ] `development-connections.png`
-      Settings → Planner → Development with two connections and their health
+      Planner configuration → Git providers with two connections and their health
 - [ ] `development-wizard.png`
       The Connect a provider dialog for GitHub
 - [ ] `development-secret.png`
@@ -603,7 +622,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `development-repositories.png`
       A connection's repositories, three chosen
 - [ ] `space-settings-repositories.png`
-      Space settings → Repositories with two repositories
+      Space setup → Repositories with two repositories
 - [ ] `item-development.png`
       A work item's Development tab with a pull request, a branch and a failed build
 - [ ] `item-development-create-branch.png`
@@ -611,9 +630,9 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `item-development-create-pr.png`
       The Open a pull request dialog with the branch, title and description
 - [ ] `space-settings-development-workflow.png`
-      Space settings → Development workflow with three rules on, smart commits, the branch template and status checks
+      Space setup → Repositories: Development workflow with three rules on, smart commits, the branch template and status checks
 - [ ] `space-settings-development-base-branches.png`
-      Space settings → Development workflow with the Other base branches field
+      Space setup → Repositories: Development workflow with the Other base branches field
 - [ ] `item-development-rules-log.png`
       An item's Development tab with the Workflow rules log: a rule done and one skipped with its reason
 - [ ] `automation-development-group.png`
@@ -622,7 +641,7 @@ realistic but fictional names and figures rather than real people's data.
 ## AI agents
 
 - [ ] `agents-settings.png`
-      Settings → Planner → AI agents: the agents, how to connect one, and the wake hosts
+      Planner configuration → Agent policies: the agents, how to connect one, and the wake hosts
 - [ ] `agents-space-tab.png`
       A space's Agents tab: its agents and the items they hold, with the time left on each lease
 - [ ] `agents-policy.png`
@@ -633,14 +652,14 @@ realistic but fictional names and figures rather than real people's data.
 ## Plugins in a space
 
 - [ ] `planner-space-plugins.png`
-      Space settings → Plugins with a plugin's points and their switches, and a configuration pack
+      Space setup → Space plugins with a plugin's points and their switches, and a configuration pack
 - [ ] `planner-space-plugins-pack.png`
       The review of a configuration pack before it is applied
 
 ## Flow metrics & forecasts
 
 - [ ] `space-settings-features-flow-metrics.png`
-      Space settings → Features with the Flow metrics switch on
+      Space setup → Features with the Flow metrics switch on
 - [ ] `flow-throughput.png`
       The Insights tab with the Flow group open on Throughput, per week
 - [ ] `flow-cycle-time.png`
@@ -656,67 +675,67 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `flow-gadgets.png`
       A dashboard with the Throughput, Forecast and DORA metrics gadgets
 
-## SAFe & the Program tab
+## Multi-team planning
 
-- [ ] `space-settings-safe.png`
-      Space settings → Features with the SAFe list set to SAFe Essential
-- [ ] `safe-train-setup.png`
-      The Program tab's Set up the train form
-- [ ] `safe-program-tab.png`
-      The Program tab: the train, the PI picker, the PI banner and the views, on the Program board
-- [ ] `safe-train-kanban.png`
-      The Train Kanban with Features and Enablers by ART stage, one stage over its WIP limit
-- [ ] `safe-settings.png`
-      The train's settings: program increments, cadence, teams and roles
-- [ ] `safe-pi-banner.png`
-      The PI banner with the confidence vote open and a vote of 2 asking for a reason
-- [ ] `safe-program-board.png`
+- [ ] `space-settings-multi-team.png`
+      Space setup → Features with the multi-team planning list set to Program
+- [ ] `multi-team-program-setup.png`
+      The Program tab's Set up the program form
+- [ ] `multi-team-program-tab.png`
+      The Program tab: the program, the cycle picker, the cycle banner and the views, on the Program board
+- [ ] `multi-team-program-kanban.png`
+      The Program Kanban with Features and Technical work items by program stage, one stage over its WIP limit
+- [ ] `multi-team-settings.png`
+      The program's settings: planning cycles, cadence, teams and roles
+- [ ] `multi-team-cycle-banner.png`
+      The cycle banner with the confidence vote open and a vote of 2 asking for a reason
+- [ ] `multi-team-program-board.png`
       The program board with two teams, a milestone and a late dependency
-- [ ] `safe-objectives.png`
-      PI objectives with planned and actual business value and the train's predictability
-- [ ] `safe-insights.png`
-      Inspect and Adapt with the predictability history and a problem-solving workshop
+- [ ] `multi-team-objectives.png`
+      Cycle objectives with planned and actual business value and the program's delivered vs planned
+- [ ] `multi-team-insights.png`
+      Cycle review with the delivered vs planned history and a problem-solving workshop
 
-## Solution trains
+## Program groups
 
-- [ ] `solution-setup.png`
-      The solution train set-up form
-- [ ] `solution-backlog.png`
-      The solution backlog: capabilities with how many of their features are done
-- [ ] `solution-board.png`
-      The solution board with two trains, a supplier and a dependency planned too late
-- [ ] `solution-intent.png`
-      Solution intent: a fixed compliance requirement with two linked items and its evidence count
+- [ ] `program-group-setup.png`
+      The program group set-up form
+- [ ] `program-group-backlog.png`
+      The program group backlog: large features with how many of their features are done
+- [ ] `program-group-board.png`
+      The program group board with two programs, a supplier and a dependency planned too late
+- [ ] `program-group-requirements.png`
+      Requirements: a fixed compliance requirement with two linked items and its evidence count
 - [ ] `item-compliance-evidence.png`
-      An item's Solution requirements block: one requirement with evidence given, one needing evidence
-- [ ] `solution-traceability.png`
+      An item's Requirements block: one requirement with evidence given, one needing evidence
+- [ ] `program-group-traceability.png`
       Traceability from a requirement to features and stories, with stories passed
-- [ ] `solution-planning.png`
-      PI planning with the solution objectives, the trains' plans and the pre-PI planning agenda
-- [ ] `solution-settings.png`
-      Solution train settings: people and roles, trains and suppliers
+- [ ] `program-group-planning.png`
+      Cycle planning with the program group objectives, the programs' plans and the agenda for before cycle planning
+- [ ] `program-group-settings.png`
+      Program group settings: people and roles, programs and suppliers
 
 ## Portfolios
 
 - [ ] `portfolio-kanban.png`
       The portfolio Kanban with value stream budgets above six columns, and an epic's panel open
 - [ ] `portfolio-epic-panel.png`
-      An epic's panel with its hypothesis, WSJF, decision, cost approval and forecast
+      An epic's panel with its expected outcome, priority score, decision, cost approval and forecast
 - [ ] `portfolio-budgets.png`
-      Budgets and guardrails: two value streams with spend, hours, AI cost and investment mix
+      Budgets and limits: two value streams with spend, hours, AI cost and investment mix
 - [ ] `portfolio-themes.png`
-      Themes and OKRs: a strategic theme with its goal's key results and aligned epics
+      Priorities and OKRs: a strategic priority with its goal's key results and aligned epics
 - [ ] `portfolio-participatory-budgeting.png`
       A participatory budgeting session with a participant's allocation and what is left
-- [ ] `portfolio-self-assessment.png`
-      A self-assessment with its radar of dimensions and the trend
+- [ ] `portfolio-health-check.png`
+      A health check with its radar of statements and the trend
 - [ ] `portfolios-enterprise.png`
-      The enterprise view with two portfolios and the enterprise strategic themes
+      The enterprise view with two portfolios and the enterprise strategic priorities
 
 ## Chat apps
 
 - [ ] `chat-settings.png`
-      Settings → Planner → Chat apps with a Slack app, its request URL and health, and the channel subscriptions
+      Planner configuration → Chat apps with a Slack app, its request URL and health, and the channel subscriptions
 - [ ] `chat-install.png`
       The Install a chat app dialog for Slack
 - [ ] `chat-link.png`
@@ -728,6 +747,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `items-comments.png`
       An item's comments: a thread with a reply, reactions, an internal note badge and the comment box
+- [x] `items-link-search.png`
+      Typing [[ in a description: matching work items and Wiki pages
+- [x] `items-link-details.png`
+      Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki
 - [ ] `items-comment-audience.png`
       The Who can see it picker on a new comment, with a role and a group of the writer
 - [ ] `items-attachments.png`
@@ -743,12 +766,12 @@ realistic but fictional names and figures rather than real people's data.
 ## Notification schemes
 
 - [ ] `settings-notification-schemes.png`
-      Settings → Planner → Notification schemes with the change-by-recipient grid
+      Planner configuration → Notification schemes with the change-by-recipient grid
 
 ## Attachment settings
 
 - [ ] `settings-attachments.png`
-      Settings → Planner → Attachments: largest file and blocked extensions
+      Planner configuration → Attachments: largest file and blocked extensions
 
 ## Time tracking
 
@@ -761,7 +784,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `timesheet.png`
       The Timesheet page: a week of work items and days with totals
 - [ ] `settings-time-tracking.png`
-      Settings → Planner → Time tracking with the time settings, the token scale and the price table
+      Planner configuration → Time tracking with the time settings, the token scale and the price table
 - [ ] `settings-time-tracking-tokens.png`
       Time tracking settings with the Track AI agent tokens switch
 

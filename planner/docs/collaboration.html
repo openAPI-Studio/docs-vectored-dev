@@ -57,9 +57,37 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">An item's comments: a thread with a reply, reactions, an internal note badge and the comment box</figcaption>
       </figure>
-      <h2 id="reactions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Reactions</h2>
+      <h2 id="links-and-dates-in-text" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Links and dates in text</h2>
+      <p class="text-muted mb-4">In descriptions, long text fields and comments, paste the address of a work item, or of a page in the linked <a href="wiki-integration.html" class="text-cta hover:underline">Wiki</a>, and it shows its current title; an item also shows its status. Or type <strong class="text-text">[[</strong> and part of a title to find one.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/items-link-search.png" alt="Typing [[ in a description: matching work items and Wiki pages" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">items-link-search.png</p>
+          <p class="text-xs text-muted max-w-md">Typing [[ in a description: matching work items and Wiki pages</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Typing [[ in a description: matching work items and Wiki pages</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Click a link for its details: an item's type, status, assignee, priority, due date and last change, or a page's space and first words, with a button that opens it and <strong class="text-text">Copy link</strong>.</li><li>In the editor, clicking a link opens a menu to show the plain address instead, change the link or remove it.</li><li>An item or page you can't open never shows its title. A Wiki page asks you to connect your account when you haven't.</li><li>Type <strong class="text-text">//</strong> to pick a date, a time or both from a calendar. A date with a time shows in each reader's own time zone.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/items-link-details.png" alt="Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">items-link-details.png</p>
+          <p class="text-xs text-muted max-w-md">Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Emails and other messages show the plain address. An item that moved to another space is found by its new key; a link with the old key can say that it can't be opened.</p></div>
+      <h2 id="reactions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Reactions</h2>
       <p class="text-muted mb-4">Choose the smiley under a comment to add a reaction (thumbs up, thumbs down, laugh, hooray, confused, heart, rocket, eyes). Choose a reaction again to take yours back. Hover a reaction to see how many people chose it.</p>
-      <h2 id="internal-notes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Internal notes</h2>
+      <h2 id="internal-notes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Internal notes</h2>
       <p class="text-muted mb-4">Internal notes are off until a space turns them on under <a href="spaces.html#features" class="text-cta hover:underline">Features</a>; while they are off, the picker is left out and a new restricted comment is refused. People with <strong class="text-text">Add internal notes</strong> (<span class="font-mono text-sm break-words">comments:internal</span>) get a <strong class="text-text">Who can see it</strong> picker on a new comment: everyone who can see the item, people in one of the roles they hold in the space, or people in one of their groups. Only people in that role or group see the note; it is marked with a badge. Notifications of an internal note go only to its readers. People without the permission don't see the picker.</p>
       <figure class="shot mb-6">
         <img src="../assets/items-comment-audience.png" alt="The Who can see it picker on a new comment, with a role and a group of the writer" loading="lazy"
@@ -74,7 +102,7 @@
         <figcaption class="text-xs text-muted mt-2">The Who can see it picker on a new comment, with a role and a group of the writer</figcaption>
       </figure>
       <p class="text-muted mb-4">Events of an internal note (for policies, automation and plugins) say that it is restricted and to whom, but never carry its text.</p>
-      <h2 id="attachments" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Attachments</h2>
+      <h2 id="attachments" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Attachments</h2>
       <p class="text-muted mb-4">Choose <strong class="text-text">Attach files</strong> to add files to an item, or drop a new version of a file onto its <strong class="text-text">Upload</strong> button; earlier versions are kept. Rename or delete files you added; people with <strong class="text-text">Delete all attachments</strong> can delete any. Administrators choose the largest file and the extensions Agile Planner refuses (<a href="attachment-settings.html" class="text-cta hover:underline">Attachment settings</a>).</p>
       <div class="tbl-wrap"><table><thead><tr><th>Kind of file</th><th>What happens on upload</th></tr></thead><tbody><tr><td>JPEG, PNG, GIF and WebP images</td><td>Their location and camera data (EXIF with the GPS position, XMP, IPTC, comments and the extra pictures phones append) is removed; the picture itself is kept as it is. An image Agile Planner can't read far enough to clean is refused (<span class="font-mono text-sm break-words">image_unreadable</span>), never kept with its data.</td></tr><tr><td>HEIC, AVIF and TIFF photos</td><td>Kept as they are, with their data, and only ever downloaded, never shown in the page. Remove their location data before attaching them if it matters.</td></tr><tr><td>Every other file</td><td>Downloaded with its own type; it can't run as a web page in Agile Planner.</td></tr></tbody></table></div>
       <figure class="shot mb-6">
@@ -89,7 +117,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">An item's attachments with size, who added them, version and actions</figcaption>
       </figure>
-      <h2 id="watching-and-votes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Watching and votes</h2>
+      <h2 id="watching-and-votes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Watching and votes</h2>
       <p class="text-muted mb-4">Choose <strong class="text-text">Watch</strong> to hear about every change to an item; the button shows signed-in members how many people watch it (people reading a public space see the button without the count, and the same for votes). People with <strong class="text-text">Manage watchers</strong> can add or remove other people, only people and agents who can see the item. Being mentioned tells you once but doesn't make you a watcher.</p>
       <p class="text-muted mb-4">Choose the vote button to vote for an item (<strong class="text-text">Vote for items</strong>). Votes can't change once the item is done. Voting is off until a space turns it on under <a href="spaces.html#features" class="text-cta hover:underline">Features</a>; while it is off, the button is left out and votes are kept but not shown.</p>
       <figure class="shot mb-6">
@@ -104,12 +132,12 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Watch and vote buttons in an item's header</figcaption>
       </figure>
-      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Limits</h2>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Limits</h2>
       <p class="text-muted mb-4">Each person has a budget per kind of request, shared by every server; over it, Agile Planner answers <span class="font-mono text-sm break-words">429 rate_limited</span> with <span class="font-mono text-sm break-words">Retry-After</span>.</p>
       <div class="tbl-wrap"><table><thead><tr><th>Requests</th><th>Budget per person</th></tr></thead><tbody><tr><td>Uploads (attachments, versions, comment images)</td><td>60 a minute; large files also 30 an hour</td></tr><tr><td>Writing, editing, resolving and deleting comments</td><td>30 a minute</td></tr><tr><td>Reading comment lists</td><td>120 a minute</td></tr><tr><td>Reactions; the mention search; watching and voting</td><td>60 a minute each</td></tr></tbody></table></div>
-      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Permissions</h2>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Permissions</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Space permission</th><th>What it allows</th></tr></thead><tbody><tr><td>Add comments (<span class="font-mono text-sm break-words">comments:add</span>)</td><td>Comment, reply, react, mention</td></tr><tr><td>Add internal notes (<span class="font-mono text-sm break-words">comments:internal</span>)</td><td>Limit a comment to a role or group</td></tr><tr><td>Edit own comments / Edit all comments</td><td>Change your comments / anyone's</td></tr><tr><td>Delete own comments / Delete all comments</td><td>Delete your comments / anyone's</td></tr><tr><td>Add attachments (<span class="font-mono text-sm break-words">attachments:add</span>)</td><td>Attach files, upload versions, rename</td></tr><tr><td>Delete own attachments / Delete all attachments</td><td>Delete your files / anyone's</td></tr><tr><td>Manage watchers (<span class="font-mono text-sm break-words">items:watchers</span>)</td><td>Add and remove other watchers</td></tr><tr><td>Vote for items (<span class="font-mono text-sm break-words">items:vote</span>)</td><td>Vote</td></tr></tbody></table></div>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Events</h2>
       <p class="text-muted mb-4">Comments, reactions, comment images, attachments, watching and votes raise <span class="font-mono text-sm break-words">work_item.comment.*</span>, <span class="font-mono text-sm break-words">work_item.comment.reaction</span>, <span class="font-mono text-sm break-words">work_item.comment_image.upload</span>, <span class="font-mono text-sm break-words">work_item.attachment.*</span>, <span class="font-mono text-sm break-words">work_item.watch</span> and <span class="font-mono text-sm break-words">work_item.vote</span>, before (a policy can refuse) and after. Attachment events carry the type and size Agile Planner found, not what the uploader claimed. See <a href="events.html#comments-files-and-watching" class="text-cta hover:underline">Events</a>.</p>
       </article>
 
