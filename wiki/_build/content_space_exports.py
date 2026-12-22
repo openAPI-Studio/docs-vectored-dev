@@ -47,7 +47,7 @@ SPACE_EXPORTS_USER = [
                 ["**Attachments**", "The files on each page: images, videos, PDFs and other files."],
                 ["**Blog posts**", "The space's blog posts, with their dates, co-authors, covers and the blog's settings. Only for a whole space."],
                 ["**Whiteboards**", "Each board as it is now, with its images when attachments are included. A wiki needs the Enterprise licence to import boards."],
-                ["**Page locks**", "Who may see or edit each locked page. Pages locked away from you are left out either way."],
+                ["**Page locks**", "Who may see or edit each locked page. Pages locked away from you are left out either way. Untick it and every page that only some people may see is left out too, with everything under it, because the archive couldn't say who may see it."],
             ]),
 
             H("While it is made"),
@@ -70,7 +70,8 @@ SPACE_EXPORTS_USER = [
 
             H("Locked pages"),
             P("An export reads the space as the person who started it. Pages behind a [page lock](page-locks.html) you aren't on are left out, with everything under them, and the ready row says how many were left out."),
-            P("A super admin can tick **Include pages locked away from me**. That makes a **Full** export: only super admins can download it, and the people on those locks get an alert that their pages were exported."),
+            P("A super admin can tick **Include pages locked away from me**. That makes a **Full** export: only super admins can download it, and the people on those locks get an alert that their pages were exported. It needs **Page locks** ticked."),
+            P("When you export a page tree from under a locked page, its top page keeps that lock in the archive, so an import doesn't open it. If its top page is behind a lock on who may see it, the export needs **Page locks** ticked."),
             P("In the export list, a page tree whose top page is locked away from you reads **A page tree**, without its title or a link."),
 
             H("How long exports are kept"),
@@ -89,7 +90,14 @@ SPACE_EXPORTS_USER = [
                 "For a whole space: the blog with its posts and settings, the space's icon, category, cover, overview layout, featured pages and page templates.",
                 "A seal made with a key only this wiki holds. When the archive is imported here, the import screen says whether this wiki made it and whether it is unchanged since.",
             ]),
-            P("**Left out:** unpublished pages and drafts, pages locked away from you (unless it is a full export), whiteboard templates, pictures inside comments, and where an inline comment sat in the page (its quoted text becomes the comment's first line on import)."),
+            H("What an archive doesn't hold"),
+            P("The export dialog lists the main things that stay behind. Don't rely on an archive as a full backup of a space."),
+            UL([
+                "The space's members and their roles, its calendars, automations, look and banners, sidebar, space labels and Kee settings.",
+                "Drafts and unpublished pages, and pages locked away from you (unless it is a full export).",
+                "Reactions, reviews, watchers and view counts.",
+                "Whiteboard templates, pictures inside comments, and where an inline comment sat in the page (its quoted text becomes the comment's first line on import).",
+            ]),
             NOTE("A wiki imports archives up to 100 GiB. An export that is larger than that says so on its row from the start, because it couldn't be imported back here."),
             WARN("An archive holds the space's content and the names and emails of the people in it. Store and share it as carefully as the space itself."),
         ])),
@@ -162,7 +170,8 @@ SPACE_EXPORTS_ADMIN = [
                 "Each of those pages gets the archive's page as a new version, but only where the content changed. Pages that already have it are counted as **Pages unchanged**.",
                 "New comments and files are added, and changed files are replaced in place. Comments that came with the earlier import aren't added twice.",
                 "A page edited here since the earlier import is left as it is, and the report says so.",
-                "Each page's history, lock, settings and existing comments stay. Whiteboards from the earlier import are kept as they are.",
+                "A page that was locked in the original since the earlier import gets that lock here before its new content. If the lock can't be set, the page keeps the content it had and the report says so.",
+                "Each page's history, settings, existing comments and any lock it has here stay. Whiteboards from the earlier import are kept as they are.",
                 "Pages new in the archive are added.",
                 "Left unticked, the archive comes in as copies next to those pages.",
             ]),
@@ -225,6 +234,6 @@ SPACE_EXPORTS_ADMIN = [
                 ["Upload part", "16 MiB"],
                 ["A failed or cancelled import can resume for", "7 days"],
             ]),
-            NOTE("Not in this release: unpublished pages, whiteboard templates and pictures inside comments. Matching people by hand on import is planned. Today the check names the people not found."),
+            NOTE("An archive isn't a full backup of a space: members and roles, calendars, automations and the space's look, among others, are not in it. See [What an archive doesn't hold](space-export.html#what-an-archive-doesn-t-hold). After importing a new space, set these up by hand. Matching people by hand on import is planned. Today the check names the people not found."),
         ])),
 ]
