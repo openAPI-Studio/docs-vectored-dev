@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-289 screenshots. Save each one into `planner/assets/` using the
+290 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -473,6 +473,8 @@ realistic but fictional names and figures rather than real people's data.
       The connect card for a linked Wiki in the Ask Kee panel
 - [ ] `kee-words-to-pql.png`
       The Search tab with a sentence and the query Kee wrote from it
+- [x] `kee-how-to-show-me.png`
+      Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
       Space settings: the Kee section with its switch
 
