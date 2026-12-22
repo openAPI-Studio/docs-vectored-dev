@@ -10,13 +10,13 @@ ITEMS = [
         blocks=[
             P("Security levels keep sensitive work items, such as security bugs or HR tasks, away from everyone who isn't meant to see them. An item with a security level is visible only to the people in that level; everyone else, including other members of the space, doesn't see it in lists, boards, search, reports or links. Available on every licence."),
             H("Security schemes"),
-            P("A security scheme is a set of levels. Each space uses one scheme, chosen in the space's settings ([Schemes](spaces.html#schemes)); new spaces use the built-in **Default** scheme, which starts with no levels and can't be deleted. Switching a space to another scheme is refused while its items carry a level the new scheme doesn't have: change those items' levels first. AI agent accounts can't switch it. Open **Settings → Security levels** (global permission **Manage Planner configuration**, `planner_config:manage`) to create schemes, add levels and choose who is in each."),
-            SHOT("security-levels-scheme.png", "Settings → Security levels with a scheme, its default level and two levels with their members"),
+            P("A security scheme is a set of levels. Each space uses one scheme, chosen in Space setup ([Schemes](spaces.html#schemes)); new spaces use the built-in **Default** scheme, which starts with no levels and can't be deleted. Switching a space to another scheme is refused while its items carry a level the new scheme doesn't have: change those items' levels first. AI agent accounts can't switch it. Open **Planner configuration → Security levels** (global permission **Manage Planner configuration**, `planner_config:manage`) to create schemes, add levels and choose who is in each."),
+            SHOT("security-levels-scheme.png", "Planner configuration → Security levels with a scheme, its default level and two levels with their members"),
             H("Who can be in a level"),
             TABLE(["Kind", "Who it lets in"], [
                 ["Person", "One person"],
                 ["Service account", "One service account"],
-                ["Group", "Everyone in a group (**Settings → Groups**); someone added to the group sees the items at once"],
+                ["Group", "Everyone in a group (**System and access → Groups**); someone added to the group sees the items at once"],
                 ["Space role", "Everyone with that role in the item's space (by role key, such as `manager`)"],
                 ["The reporter, The assignee, The creator", "That person on each item"],
                 ["People in a field, Groups in a field", "People named in a people field of the item, or members of the groups in a group field"],
@@ -40,7 +40,7 @@ ITEMS = [
             H("Deleting"),
             P("A scheme that spaces use, or whose levels items carry, can't be deleted; nor can a level that items carry. Move the spaces or items first."),
             H("System check"),
-            P("**Settings → System check** warns (\"Planner security holds\") when a security level change has been hiding work items from everyone for more than an hour, because the change stopped part-way. Run the change again or finish it; the items show again when it completes."),
+            P("**System and access → System check** warns (\"Planner security holds\") when a security level change has been hiding work items from everyone for more than an hour, because the change stopped part-way. Run the change again or finish it; the items show again when it completes."),
             H("Events"),
             P("`security_scheme.change` runs before and after every change to a scheme, one of its levels or a level's members. It carries the action, the level, and for member changes the entries added and removed. Policies can refuse a change (for example, outside a change window); automation can tell a security team when someone is added to a level. See [Events](events.html#security-levels)."),
         ])),
@@ -154,7 +154,7 @@ ITEMS = [
         keywords=["link type", "dependency", "blocks", "relates", "duplicates", "clones", "causes", "wiki link",
                   "wiki address", "default timing", "agreement between teams", "ask to confirm"],
         blocks=[
-            P("**Settings → Link types** lists the kinds of links people add between work items. You need the global permission **Manage Planner configuration** (`planner_config:manage`); AI agent accounts can't change link types, whatever their roles."),
+            P("**Planner configuration → Link types** lists the kinds of links people add between work items. You need the global permission **Manage Planner configuration** (`planner_config:manage`); AI agent accounts can't change link types, whatever their roles."),
             SHOT("settings-link-types.png", "The link types list with a built-in dependency type and the edit dialog"),
             UL([
                 "Built in: depends on, blocks, relates to, duplicates, clones, causes. You can rename and disable them.",
@@ -182,7 +182,7 @@ ITEMS = [
         keywords=["configuration health", "limits", "largest spaces", "integrity", "repair", "roll-ups", "ranks",
                   "system check", "scheduled jobs"],
         blocks=[
-            P("**Settings → Configuration health** shows what to clean up before Agile Planner's limits matter. You need the global permission **Manage Planner configuration** (`planner_config:manage`); AI agent accounts can't open the page, run checks or repairs, whatever their roles."),
+            P("**Planner configuration → Configuration health** shows what to clean up before Agile Planner's limits matter. You need the global permission **Manage Planner configuration** (`planner_config:manage`); AI agent accounts can't open the page, run checks or repairs, whatever their roles."),
             SHOT("settings-configuration-health.png", "Integrity checks with recent runs, and the largest spaces and layouts against their limits"),
             TABLE(["Section", "What it shows", "Limits"], [
                 ["Largest field layouts", "The work types with the most fields on a space's layout", "Warning from 250 fields, flagged above 300; a layout can't hold more than 500"],
@@ -197,10 +197,10 @@ ITEMS = [
                 "**Run check** starts the checks now; **Repair** runs them and fixes what they find. Both start within a minute. Repairs are in the audit log and raise `planner.integrity.repair`.",
                 "The checks: ranks, item numbers, effective security levels, items under trashed parents, roll-ups, configuration snapshots, attachments whose file is gone from storage (repair removes those attachments, only while the server can verify it reads your installation's storage), and sprints, releases and components (open sprints without a board, unfinished items still in a completed sprint, removed versions or components items still hold; repair moves those items again).",
                 "A run shows **Failed** when a check or repair failed, or when it stopped three times before finishing (a server restarting during a long repair doesn't run it twice). Examples of items you can't see show as **Restricted item**.",
-                "**Settings → System check** warns (\"Planner data integrity\") when the last check found problems.",
+                "**System and access → System check** warns (\"Planner data integrity\") when the last check found problems.",
             ]),
             H("Background jobs"),
-            P("Agile Planner's jobs are listed in **Settings → Advanced → Scheduled jobs**. Each runs once in a cluster."),
+            P("Agile Planner's jobs are listed in **System and access → Advanced → Scheduled jobs**. Each runs once in a cluster."),
             TABLE(["Job", "Runs", "Does"], [
                 ["`planner-trash-purge`", "Daily at 03:30 (can be changed and run by hand)", "Deletes work items that have been in the trash for more than 30 days"],
                 ["`planner-rollups`", "Daily at 02:15 (can be changed and run by hand)", "Checks every roll-up and repairs what drifted"],

@@ -40,7 +40,7 @@
 
       <article class="vc-doc">
       <p class="text-muted mb-4">Kee is the assistant built into Agile Planner. Ask it about your work in your own words: what's open in a sprint, what changed on an item, what a linked Wiki page says. Kee reads only what you can see, answers with the items and pages it used, and proposes changes that you apply yourself.</p>
-      <p class="text-muted mb-4">Kee needs a <strong class="text-text">Pro</strong> licence and AI set up by an administrator in <strong class="text-text">Settings → AI</strong>: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need <strong class="text-text">Use Kee</strong> (<span class="font-mono text-sm break-words">kee:use</span>, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee.</p>
+      <p class="text-muted mb-4">Kee needs a <strong class="text-text">Pro</strong> licence and AI set up by an administrator in <strong class="text-text">System and access → Kee</strong>: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need <strong class="text-text">Use Kee</strong> (<span class="font-mono text-sm break-words">kee:use</span>, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-panel-answer.png" alt="The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page" loading="lazy"
              class="rounded-lg border border-border"
@@ -122,7 +122,7 @@
         <figcaption class="text-xs text-muted mt-2">The connect card for a linked Wiki in the Ask Kee panel</figcaption>
       </figure>
       <h2 id="search-in-your-own-words" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Search in your own words</h2>
-      <p class="text-muted mb-4">On the <a href="search-and-filters.html" class="text-cta hover:underline">Search tab</a>, describe what you're looking for under <strong class="text-text">Describe what you're looking for</strong> ("my open bugs in PAY due this week") and choose <strong class="text-text">Write the query</strong>. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in <strong class="text-text">Settings → AI</strong>.</p>
+      <p class="text-muted mb-4">On the <a href="search-and-filters.html" class="text-cta hover:underline">Search tab</a>, describe what you're looking for under <strong class="text-text">Describe what you're looking for</strong> ("my open bugs in PAY due this week") and choose <strong class="text-text">Write the query</strong>. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in <strong class="text-text">System and access → Kee</strong>.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-words-to-pql.png" alt="The Search tab with a sentence and the query Kee wrote from it" loading="lazy"
              class="rounded-lg border border-border"
@@ -136,7 +136,7 @@
         <figcaption class="text-xs text-muted mt-2">The Search tab with a sentence and the query Kee wrote from it</figcaption>
       </figure>
       <h2 id="how-tos-and-show-me" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. How-tos and Show me</h2>
-      <p class="text-muted mb-4">Ask Kee how to do something in Agile Planner, such as "how do I import a CSV?", and it answers from these docs, with the steps that fit what you may do: holders of <strong class="text-text">Import work items</strong> get the import from the space's settings, Planner administrators also the import into any space and from Jira, and people who can't import are told who can import or give them the permission. <strong class="text-text">Show me</strong> points at each control in turn, starting from any screen, with a link to the right one when there is one; you make every click yourself, and a step whose control isn't on the screen shows as text. The answer names the pages it used under <strong class="text-text">From the product docs</strong>, and chats you open again from <strong class="text-text">Earlier chats</strong> still have their steps.</p>
+      <p class="text-muted mb-4">Ask Kee how to do something in Agile Planner, such as "how do I import a CSV?", and it answers from these docs, with the steps that fit what you may do: holders of <strong class="text-text">Import work items</strong> get the import from Space setup, Planner administrators also the import into any space and from Jira, and people who can't import are told who can import or give them the permission. <strong class="text-text">Show me</strong> points at each control in turn, starting from any screen, with a link to the right one when there is one; you make every click yourself, and a step whose control isn't on the screen shows as text. The answer names the pages it used under <strong class="text-text">From the product docs</strong>, and chats you open again from <strong class="text-text">Earlier chats</strong> still have their steps.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-how-to-show-me.png" alt="Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from" loading="lazy"
              class="rounded-lg border border-border"
@@ -153,18 +153,18 @@
       <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Dependencies</h2>
       <p class="text-muted mb-4">Kee can explain why a dependency is in conflict, find risky chains, propose the fewest date moves that clear conflicts, turn meeting notes into dependencies, and raise risks, all as proposals you apply. See <a href="dependency-kee.html" class="text-cta hover:underline">Kee and dependencies</a>.</p>
       <h2 id="turning-kee-off-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Turning Kee off in a space</h2>
-      <p class="text-muted mb-4">A space admin (<strong class="text-text">Change space settings</strong>) can turn Kee off for one space in the space's settings, under <strong class="text-text">Kee → Assistant</strong> (<strong class="text-text">Kee may read this space</strong>). While it's off, Kee, Kee steps of <a href="automation.html" class="text-cta hover:underline">automations</a> and people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises <span class="font-mono text-sm break-words">kee.space.update</span>, which a policy can refuse.</p>
+      <p class="text-muted mb-4">A space admin (<strong class="text-text">Change space settings</strong>) can turn Kee off for one space in Space setup, under <strong class="text-text">Kee → Assistant</strong> (<strong class="text-text">Kee may read this space</strong>). While it's off, Kee, Kee steps of <a href="automation.html" class="text-cta hover:underline">automations</a> and people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises <span class="font-mono text-sm break-words">kee.space.update</span>, which a policy can refuse.</p>
       <figure class="shot mb-6">
-        <img src="../assets/space-settings-kee.png" alt="Space settings: the Kee section with its switch" loading="lazy"
+        <img src="../assets/space-settings-kee.png" alt="Space setup: the Kee section with its switch" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">space-settings-kee.png</p>
-          <p class="text-xs text-muted max-w-md">Space settings: the Kee section with its switch</p>
+          <p class="text-xs text-muted max-w-md">Space setup: the Kee section with its switch</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Space settings: the Kee section with its switch</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Space setup: the Kee section with its switch</figcaption>
       </figure>
       <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Events</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">kee.proposal.apply</span>: a proposal was applied, partly applied or failed. The change itself raises its own event (<span class="font-mono text-sm break-words">work_item.update</span>, <span class="font-mono text-sm break-words">work_item.comment.create</span> and so on) with <span class="font-mono text-sm break-words">via</span> Kee.</li><li><span class="font-mono text-sm break-words">kee.space.update</span>: a space turns Kee on or off (before, which a policy can refuse; after).</li></ul>
