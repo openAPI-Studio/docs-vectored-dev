@@ -27,7 +27,7 @@ SPRINT_BOARD = [
                 "**Add item** opens New work item with the board's space; the new item goes into the sprint shown.",
                 "**Dependencies (3)**, when the sprint's cards name open dependencies, opens the space's [dependency board](dependency-board.html) on that sprint.",
             ]),
-            NOTE("A board over several spaces, opened on its own page, has no single space: **Add item**, **Standup view**, **Ceremonies** and **Releases** are left out there."),
+            NOTE("A board over several spaces, opened on its own page, has no single space: it stands beside the main navigation without a space's menu, and **Add item**, **Standup view**, **Ceremonies** and **Releases** are left out there."),
             H("Which sprint the board shows"),
             P("The board shows the running sprint. With parallel sprints it shows the first one running, and the picker lists the others. Pick **All work on this board** to see every card the board's query matches, in every sprint and outside them; the summary line then says \"All the work on this board, in every sprint and outside them.\""),
             P("When no sprint is running, the board shows all its work and says \"No sprint is running. This is all the work on the board.\" Column counts, lanes, the open-card limit and WIP warnings count the sprint shown. A WIP limit that blocks moves still counts the whole board."),
