@@ -1201,10 +1201,10 @@ USER_A = [
             P("**Bulleted list**, **Numbered list** and **Checklist** start a list; **Indent** and **Outdent** (or **Tab** and **Shift+Tab**) nest an item. Readers see checklist boxes as you left them. A checklist item is a task: **@** someone to assign it and **//** to give it a due date; see [Tasks and task reports](tasks.html)."),
 
             H("Dates"),
-            P("Type **//** at the start of a line or after a space, or choose **/date** or **Insert → Date**, to put a date in the text: pick a day, **Today** or **Tomorrow**. Each reader sees it in their own language and date format. Select a date to change it. In an open task, a date that has passed is shown as overdue."),
+            P("Type **//** at the start of a line or after a space, or choose **/date**, **/time** or **Insert → Date and time**, to pick a date, a time or both from a calendar. Each reader sees it in their own language and time zone. Click a date to change it. In an open task, a date that has passed is shown as overdue. See [Dates and times](links-and-dates.html#dates-and-times)."),
 
             H("Links and mentions"),
-            P("Select text and choose **Link** to link it to a web address (`https://…`), an email (`mailto:…`) or a path in the Wiki (`/spaces/…`). Type **@** and part of a name to mention someone; see [Profile and notifications](profile-and-notifications.html#mentions)."),
+            P("Paste the address of a page or an Agile Planner item, or type **[[** and part of its title: the link shows the current title. See [Live links](links-and-dates.html). To link words of your own, select them and choose **Link**, then search for a page or give a web address (`https://…`), an email (`mailto:…`) or a path in the Wiki (`/spaces/…`). Type **@** and part of a name to mention someone; see [Profile and notifications](profile-and-notifications.html#mentions)."),
 
             H("Tables"),
             P("**Insert table** adds a table with a header row. With the cursor in it, the **Table** tools add a row below or a column after, delete rows, columns or the table, turn the header row on or off, and merge or split cells. For sums and other calculations use a **Spreadsheet table**; see [Blocks and macros](macros.html#spreadsheet-tables)."),
@@ -1230,7 +1230,8 @@ USER_A = [
                 ["Alt+↑ / Alt+↓", "Move the section the cursor is in up / down"],
                 ["Shift+Enter", "Line break inside a paragraph"],
                 ["/", "The \"/\" menu"],
-                ["//", "Insert a date"],
+                ["//", "Insert a date or time"],
+                ["[[", "Find a page or work item to link to"],
                 ["@", "Mention someone"],
                 ["Ctrl+K", "Search"],
                 ["Esc", "Close a menu, let go of a selected section, leave full screen"],

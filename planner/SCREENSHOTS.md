@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-293 screenshots. Save each one into `planner/assets/` using the
+295 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -749,6 +749,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `items-comments.png`
       An item's comments: a thread with a reply, reactions, an internal note badge and the comment box
+- [x] `items-link-search.png`
+      Typing [[ in a description: matching work items and Wiki pages
+- [x] `items-link-details.png`
+      Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki
 - [ ] `items-comment-audience.png`
       The Who can see it picker on a new comment, with a role and a group of the writer
 - [ ] `items-attachments.png`
