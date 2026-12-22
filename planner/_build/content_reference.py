@@ -18,7 +18,7 @@ REFERENCE = [
         keywords=["permission", "global permission", "space permission", "planner_config:manage",
                   "planner_spaces:create", "planner_roles:manage", "default roles", "agents", "anonymous"],
         blocks=[
-            P("Agile Planner has two kinds of permissions: **global** permissions, given through the platform's roles in **Settings → Users → Roles**, and **space** permissions, given to space roles by each space's [permission scheme](permission-schemes.html)."),
+            P("Agile Planner has two kinds of permissions: **global** permissions, given through the platform's roles in **System and access → Users → Roles**, and **space** permissions, given to space roles by each space's [permission scheme](permission-schemes.html)."),
             H("Global permissions"),
             TABLE(["Permission", "Lets a person", "Who holds it"], [
                 ["`planner_spaces:create` (Create Planner spaces)", "Create spaces", "Super admins, and roles you give it to"],
@@ -27,7 +27,7 @@ REFERENCE = [
                 ["`planner_teams:create` (Create Planner teams)", "Create teams (the creator leads them)", "Members and organization administrators"],
                 ["`planner_teams:manage` (Manage every Planner team)", "Manage every team: settings, members, leads, archiving", "Organization administrators"],
                 ["`planner_dashboards:share_public` (Share Planner dashboards publicly)", "Make a [dashboard](dashboards.html#sharing-a-dashboard) open to anyone with its link, while anonymous access is on", "Organization administrators"],
-                ["`planner_outside_apps:connect` (Connect AI apps)", "Connect one's own [AI apps](ai-apps.html) to Agile Planner. Set in **Settings → AI**", "Organization administrators"],
+                ["`planner_outside_apps:connect` (Connect AI apps)", "Connect one's own [AI apps](ai-apps.html) to Agile Planner. Set in **System and access → Kee**", "Organization administrators"],
                 ["`planner_devtools:manage` (Development tools)", "Connect Git and CI/CD providers, choose their repositories and match provider accounts to people ([Development tools](development.html))", "Super admins, and roles you give it to; never AI agents"],
                 ["`planner_multi_team:manage` (Manage multi-team planning)", "Set up [programs](multi-team-planning.html#set-up-the-program) and manage every program of the organization (Enterprise)", "Organization administrators"],
                 ["`planner_program_groups:manage` (Manage program groups)", "Set up [program groups](program-groups.html) and manage every program group of the organization (Enterprise)", "Organization administrators"],
@@ -37,14 +37,14 @@ REFERENCE = [
                 ["`agents:create`, `agents:manage` (Create agents, Manage agents)", "Create [AI agents](agents.html) (space admins and team leads may too); see and change every agent and its policy (Pro)", "Roles you give it to"],
             ]),
             H("Kee studio"),
-            P("The [Kee studio](kee-studio.html) permissions are set in the AI permissions grid, **Settings → AI → Features and access**, not in a role or a permission scheme. Pro."),
+            P("The [Kee studio](kee-studio.html) permissions are set in the AI permissions grid, **System and access → Kee → Features and access**, not in a role or a permission scheme. Pro."),
             TABLE(["Permission", "Lets a person", "Who holds it"], [
                 ["`planner_kee_agents:create` (Make Kee agents)", "Open Kee studio; build, try and publish Kee agents, and share them with people, groups, teams and spaces", "Organization administrators"],
                 ["`planner_kee_agents:share_all` (Share Kee agents with everyone)", "Offer a Kee agent to the whole organization", "Organization administrators"],
                 ["`planner_kee_agents:manage` (Manage everyone's Kee agents)", "See, pause, take over and remove Kee agents made by other people", "Organization administrators"],
             ]),
             P("Using a Kee agent that was shared with you needs only what [Kee](kee.html) needs. AI agent accounts never hold these."),
-            P("The settings of [AI apps](ai-apps.html) need the platform's AI permission to manage AI (`ai:manage`), and using [Kee](kee.html) needs its AI permission to use AI, both set in **Settings → AI**."),
+            P("The settings of [AI apps](ai-apps.html) need the platform's AI permission to manage AI (`ai:manage`), and using [Kee](kee.html) needs its AI permission to use AI, both set in **System and access → Kee**."),
             H("API token scopes"),
             TABLE(["Scope", "Lets a token", "Who may give it"], [
                 ["`wiki_link:use` (Use the linked Wiki)", "Reach the [linked Wiki](wiki-integration.html) through Kee and automations as its owner. A person's own browser session needs no scope", "Members and organization administrators, on their own tokens"],
@@ -53,7 +53,7 @@ REFERENCE = [
             ]),
             NOTE("An API token never acts as a super admin, even when its owner is one. Configuring Agile Planner through the API needs a token with the configuration scope (`planner_config:manage`), or an owner whose role grants it."),
             H("Space permissions"),
-            P("The default roles are what the default permission scheme gives; your schemes may differ. The grid in **Settings → Permission schemes** shows them in these groups. This list includes permissions of features that come in later updates; the grid shows only the rows of features that are there and that your licence includes (and the token log permissions only while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is on). Grants stored for hidden rows are kept."),
+            P("The default roles are what the default permission scheme gives; your schemes may differ. The grid in **Planner configuration → Permission schemes** shows them in these groups. This list includes permissions of features that come in later updates; the grid shows only the rows of features that are there and that your licence includes (and the token log permissions only while [Track AI agent tokens](time-tracking.html#track-ai-agent-tokens) is on). Grants stored for hidden rows are kept."),
             P("**Space**"),
             perms([
                 ["`space:browse`", "See the space and its items", ALL],
@@ -75,7 +75,7 @@ REFERENCE = [
                 ["`items:schedule`", "Set start, end and due dates, also by moving bars on the [planning board](planning-board.html)", CON],
                 ["`items:clone`", "Clone items", CON],
                 ["`items:move`", "Move items to another space", MAN],
-                ["`items:import`", "[Import work items](csv-import.html) from a CSV file into the space, from its **Settings → Import** (with `items:create`)", A],
+                ["`items:import`", "[Import work items](csv-import.html) from a CSV file into the space, from its **Space setup → Import a file** (with `items:create`)", A],
                 ["`items:delete_own`", "Delete items you reported", MAN],
                 ["`items:delete`", "Delete any item, restore items from the trash", MAN],
                 ["`items:bulk_change`", "Change many items at once from the [Search tab](search-and-filters.html#change-many-items-at-once), and undo such a change (Pro)", MAN],
@@ -143,7 +143,7 @@ REFERENCE = [
             H("Spaces and permission schemes"),
             TABLE(["Event", "When", "Before (can refuse)", "After"], [
                 ["`space.create`", "A space is created from a template", "Yes", "Yes"],
-                ["`space.update`", "A space's settings or one of its schemes change; lists the settings that changed (such as `image`, `category_id`, `description`)", "Yes", "Yes"],
+                ["`space.update`", "Space setup or one of its schemes change; lists the settings that changed (such as `image`, `category_id`, `description`)", "Yes", "Yes"],
                 ["`space.archive`", "A space is archived or restored", "Yes", "Yes"],
                 ["`space.delete`", "A space is deleted", "Yes", "Yes"],
                 ["`planner.space.visibility`", "A space's visibility changes, or a space is created internal or public (for example, to forbid public spaces)", "Yes", "Yes"],
@@ -319,7 +319,7 @@ REFERENCE = [
                 ["`planner.automation.create`", "An [automation](automation.html) is created, for a space or (global) for several or all spaces (for example, forbid web requests to some sites, or Kee steps)", "Yes", "Yes"],
                 ["`planner.automation.update`", "An automation is changed, paused, resumed or given a new owner", "Yes", "Yes"],
                 ["`planner.automation.delete`", "An automation is deleted with its run log", "Yes", "Yes"],
-                ["`planner.automation_settings.update`", "**Settings → Planner → Automation** changes", "Yes", "Yes"],
+                ["`planner.automation_settings.update`", "**Planner configuration → Global automations** changes", "Yes", "Yes"],
                 ["`work_item.date.due`", "An item's date reached the day an automation waits for (Date reached, Item overdue); raised once per automation, item, field and day", "No", "Yes"],
             ]),
             P("The automation events refuse the change when a policy can't be checked."),
@@ -355,7 +355,7 @@ REFERENCE = [
                 ["`planner.import.cancelled`", "An import is cancelled; what it wrote stays", "Yes", "Yes"],
                 ["`planner.import.finished`", "An import ends (done, failed or cancelled), with counts; its Jira credential is deleted with it", "No", "Yes"],
             ]),
-            P("Each import event carries `scope`: `space` for an import from a space's settings, `admin` for one from **Settings → Planner → Import**. Work items, comments and attachments an import writes raise their own events with `via` import."),
+            P("Each import event carries `scope`: `space` for an import from Space setup, `admin` for one from **Planner configuration → CSV and Jira import**. Work items, comments and attachments an import writes raise their own events with `via` import."),
             H("SLAs and approvals"),
             TABLE(["Event", "When", "Before (can refuse)", "After"], [
                 ["`planner.sla.create`, `.update`, `.delete`", "An [SLA](service-levels.html#slas) is added, changed (or switched on or off; the space's timers are recomputed) or deleted with its timers", "Yes", "Yes"],
@@ -435,7 +435,7 @@ REFERENCE = [
         desc="The Agile Planner routes, the permission each needs, and the errors they answer",
         keywords=["api", "rest", "routes", "token", "errors", "reason", "409", "idempotency", "etag"],
         blocks=[
-            P("Every Agile Planner screen works through the same REST API, under `/api/planner/`. Call it with an API token (**Settings → API tokens**, or your profile) as `Authorization: Bearer <token>`. The server's OpenAPI document describes every route in full; this page lists them with the permission each needs."),
+            P("Every Agile Planner screen works through the same REST API, under `/api/planner/`. Call it with an API token (**System and access → API tokens**, or your profile) as `Authorization: Bearer <token>`. The server's OpenAPI document describes every route in full; this page lists them with the permission each needs."),
             NOTE("An API token never acts as a super admin, even when its owner is one. Configuration routes need a token with the configuration scope (`planner_config:manage`), or an owner whose role grants it. AI agent accounts get `403 agent_barred` from every administration route."),
             H("Errors"),
             P("An error answers with an HTTP status, a stable `reason` and a message in the caller's language (send `Accept-Language`). Fields named in `details` say which input was wrong. Common reasons:"),

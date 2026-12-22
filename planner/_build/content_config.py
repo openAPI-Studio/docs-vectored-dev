@@ -9,7 +9,7 @@ CONFIG = [
                   "field layout", "layout scheme", "required", "search option", "trash", "restore", "limits"],
         blocks=[
             P("Fields hold what people record on work items: the summary and description, the assignee and priority, story points, and any field your organization adds. Field layouts decide which fields each work type shows, where, and which are required."),
-            NOTE("Where: **Settings → Fields**, with the tabs **Fields**, **Trash**, **Field layouts** and **Layout schemes**. Who: people with the global permission **Manage Planner configuration** (`planner_config:manage`). Licence: Standard; formula fields need Pro."),
+            NOTE("Where: **Planner configuration → Fields**, with the tabs **Fields**, **Trash**, **Field layouts** and **Layout schemes**. Who: people with the global permission **Manage Planner configuration** (`planner_config:manage`). Licence: Standard; formula fields need Pro."),
             H("Built-in and custom fields"),
             P("Every installation has the built-in fields (summary, description, status, assignee, priority, labels, due date, estimates and so on) and three locked fields: **Story points**, **Team** and **Flagged**. You can rename built-in fields and change their descriptions; you can't delete them or change their type. Locked fields can't be deleted either."),
             P("Custom fields are the ones you add. Each gets an ID such as `field_10100` that never changes, so filters, boards and the API keep working when you rename it. Its type never changes either. Names and descriptions can have a text per language."),
@@ -32,12 +32,12 @@ CONFIG = [
             ]),
             P("**Add field** lists the everyday types first and the others under **More types**. It lists only the types your licence includes: below Pro, the Formula and Roll-up types aren't listed (rather than shown locked)."),
             STEPS([
-                "Open Settings → Fields|Stay on the **Fields** tab and select **Add field**.",
+                "Open Planner configuration → Fields|Stay on the **Fields** tab and select **Add field**.",
                 "Choose the type and a name|Add translations of the name if your teams read other languages. Some types have settings of their own.",
                 "Choose how the field is searched|Or keep the default (below).",
                 "Save|Then add the field to a field layout so people see it.",
             ]),
-            SHOT("fields-list.png", "Settings → Fields, Fields tab: built-in, locked and custom fields with their type and search option"),
+            SHOT("fields-list.png", "Planner configuration → Fields, Fields tab: built-in, locked and custom fields with their type and search option"),
             SHOT("fields-create.png", "The Add a field dialog for a dropdown field"),
             H("Search options"),
             P("Each field has a search option that decides how filters can search it: as words or as an exact value for text, as a range for numbers and dates, by option, or not at all. Changing it re-indexes the field in the background; filters use the old option until the new one is ready."),
@@ -101,7 +101,7 @@ CONFIG = [
                   "hierarchy", "level", "parent", "work type scheme", "icon"],
         blocks=[
             P("Work types are the kinds of work people create: epics, stories, tasks, bugs and so on. Each work type sits on one level of the hierarchy, and the levels decide what can be a parent of what."),
-            NOTE("Where: **Settings → Work types**, with the tabs **Work types**, **Hierarchy** and **Schemes**. Who: people with the global permission **Manage Planner configuration** (`planner_config:manage`). Licence: Standard; levels of your own need Pro."),
+            NOTE("Where: **Planner configuration → Work types**, with the tabs **Work types**, **Hierarchy** and **Schemes**. Who: people with the global permission **Manage Planner configuration** (`planner_config:manage`). Licence: Standard; levels of your own need Pro."),
             H("The hierarchy"),
             P("Every installation starts with five levels, from the top:"),
             TABLE(["Level", "Work types on it", "Parent can be"], [
@@ -117,7 +117,7 @@ CONFIG = [
             P("With a Pro licence you can add levels, for example **Initiative** above Epic, or **Large feature** between Feature and Epic. A new level goes directly above the level you choose, and the level below can then have items of the new level as parents. An installation has at most 10 levels."),
             P("You can delete a level you added once no work type sits on it; the levels below it take over its parents. The five built-in levels can be renamed but not deleted."),
             STEPS([
-                "Open the Hierarchy tab|In **Settings → Work types**.",
+                "Open the Hierarchy tab|In **Planner configuration → Work types**.",
                 "Add a level|Select **Add level**.",
                 "Name it|Enter its name, and translations if you want them.",
                 "Place it|Choose the level to place it above, and whether its items can have children in other spaces.",
@@ -126,7 +126,7 @@ CONFIG = [
             H("Work types"),
             P("Each work type has a name and an optional description (both translatable), an icon and a level. Work types show everywhere as outline icons in the text colour; a colour set on a type before is kept but no longer drawn. The level is fixed once the type is created. An installation has at most 200 work types."),
             STEPS([
-                "Open Settings → Work types|Stay on the **Work types** tab.",
+                "Open Planner configuration → Work types|Stay on the **Work types** tab.",
                 "Add a work type|Select **Add work type**.",
                 "Describe it|Enter a name, choose its level and an icon.",
                 "Save|Select **Save**.",
