@@ -845,7 +845,9 @@ window.VC_NEW = {
    "the-default-layout": "2026-12-06"
   },
   "planner/docs/getting-around.html": {
-   "goals": "2026-12-14"
+   "administration": "2026-12-22",
+   "goals": "2026-12-14",
+   "working-with-the-menus": "2026-12-22"
   },
   "planner/docs/import.html": {
    "the-jira-dry-run": "2026-12-22"
@@ -916,7 +918,8 @@ window.VC_NEW = {
    "features": "2026-12-06",
    "setting-up-your-space": "2026-12-06",
    "space-categories": "2026-12-15",
-   "space-image": "2026-12-15"
+   "space-image": "2026-12-15",
+   "space-setup": "2026-12-22"
   },
   "planner/docs/sprints.html": {
    "the-plan-tab": "2026-12-19"
