@@ -97,7 +97,7 @@ CONFIG = [
     ("work-types", dict(
         label="Work types & hierarchy", title="Work types and hierarchy", icon="shapes",
         desc="Epics, stories, tasks and your own work types, the levels they sit on, and work type schemes",
-        keywords=["work type", "issue type", "epic", "feature", "story", "task", "bug", "incident", "sub-task",
+        keywords=["work type", "item type", "epic", "feature", "story", "task", "bug", "incident", "sub-task",
                   "hierarchy", "level", "parent", "work type scheme", "icon"],
         blocks=[
             P("Work types are the kinds of work people create: epics, stories, tasks, bugs and so on. Each work type sits on one level of the hierarchy, and the levels decide what can be a parent of what."),
@@ -114,7 +114,7 @@ CONFIG = [
             P("An item's parent must sit on a level its own level allows. On the **Hierarchy** tab you can allow more than one level, for example let tasks hang straight off features as well as stories. You can also say whether items on a level may have children in other spaces; sub-tasks always stay in their parent's space."),
             SHOT("work-types-hierarchy.png", "The Hierarchy tab with the five built-in levels and the work types on each"),
             H("Levels of your own (Pro)"),
-            P("With a Pro licence you can add levels, for example **Initiative** above Epic, or **Capability** between Feature and Epic. A new level goes directly above the level you choose, and the level below can then have items of the new level as parents. An installation has at most 10 levels."),
+            P("With a Pro licence you can add levels, for example **Initiative** above Epic, or **Large feature** between Feature and Epic. A new level goes directly above the level you choose, and the level below can then have items of the new level as parents. An installation has at most 10 levels."),
             P("You can delete a level you added once no work type sits on it; the levels below it take over its parents. The five built-in levels can be renamed but not deleted."),
             STEPS([
                 "Open the Hierarchy tab|In **Settings → Work types**.",

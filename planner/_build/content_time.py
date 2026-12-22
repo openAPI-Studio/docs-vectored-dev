@@ -69,7 +69,7 @@ TIME = [
         keywords=["team", "lead", "member", "join", "request to join", "members only", "archive", "team role",
                   "myTeams", "membersOfTeam"],
         blocks=[
-            P("A team is a named group of people that work is planned, measured and shared by. It is one record for the whole product: the Team field on work items and the teams of boards and plans all point at the same team, so you define a team once. A team can work across several spaces, and a space can hold several teams. Available on every licence; SAFe team attributes need Enterprise."),
+            P("A team is a named group of people that work is planned, measured and shared by. It is one record for the whole product: the Team field on work items and the teams of boards and plans all point at the same team, so you define a team once. A team can work across several spaces, and a space can hold several teams. Available on every licence; multi-team team attributes need Enterprise."),
             H("Finding your teams"),
             P("Open **Teams** in the sidebar. **My teams** lists the teams you are in, directly or through a group. **All teams** is your organization's directory: every team visible to everyone, and the members-only teams you are in. **Archived** lists archived teams."),
             SHOT("teams-directory.png", "Teams → My teams with two teams, their leads, member counts and your role"),
@@ -99,7 +99,7 @@ TIME = [
                 "Time zone (empty: each member's own)",
                 "Default capacity per sprint, in points",
                 "Notify members when someone mentions the team",
-                "SAFe team type and method (Enterprise), shown when SAFe is in use",
+                "Multi-team team type and method (Enterprise), shown when multi-team planning is in use",
             ]),
             H("Archiving"),
             P("Leads archive a team when it stops working together. An archived team leaves the directory, pickers and **My teams**; work keeps its team value and searches such as `team = \"Payments\"` still find it. Restore it from the **Archived** list."),
@@ -113,7 +113,7 @@ TIME = [
             H("AI agents in teams"),
             P("Agents can be members, so their work shows in team capacity and reports, and they see who is in their teams. Agents never create, change, archive or manage the members of a team, and never join one themselves; people add them. An agent can leave a team."),
             H("Team roles"),
-            P("**Settings → Planner → Roles** lists the team roles (**Lead**, **Member**, and roles your administrator or SAFe adds) with what each may do on every team (needs **Manage Planner roles**). Custom team roles get their permissions there."),
+            P("**Settings → Planner → Roles** lists the team roles (**Lead**, **Member**, and roles your administrator or multi-team planning adds) with what each may do on every team (needs **Manage Planner roles**). Custom team roles get their permissions there."),
             TABLE(["Team permission", "Held by default", "What it allows"], [
                 ["`team:browse`", "Members and leads", "See the members of a members-only team"],
                 ["`team:manage`", "Leads", "Change a team's settings, archive it"],

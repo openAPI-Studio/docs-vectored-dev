@@ -222,7 +222,7 @@ ITEMS = [
                 ["`planner-time-rollup-subtrees`", "Every 5 seconds", "Recomputes time and token sums below an item whose parent, level or trash state changed"],
                 ["`planner-time-rollups`", "Daily at 02:45 (can be changed and run by hand)", "Checks every time and token sum and repairs what drifted"],
                 ["`planner-team-snapshots`", "Daily at 00:20 (can be changed and run by hand)", "Records each team's membership of the day, for reports"],
-                ["`planner-poker-cleanup`", "Hourly", "Removes closed planning poker rounds after a day, open ones after 14 days, and rounds whose item is gone"],
+                ["`planner-estimation-cleanup`", "Hourly", "Removes closed estimation rounds after a day, open ones after 14 days, and rounds whose item is gone"],
                 ["`planner-search-reindex`", "Every 30 seconds (can be run by hand)", "Rebuilds the search index of spaces queued for it"],
                 ["`planner-search-reconcile`", "Every 10 minutes (can be run by hand)", "Compares the search index with the work items and queues a rebuild of spaces that drifted"],
                 ["`planner-space-setup`", "Every minute", "Finishes setting up new spaces from their template, and sets up spaces made before templates"],
