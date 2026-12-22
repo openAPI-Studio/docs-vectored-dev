@@ -27,7 +27,7 @@ GROUPS = [
                     "solution-trains", "portfolios", "agents", "plugins"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
                    "security-levels", "link-types", "notification-schemes", "attachment-settings", "dashboard-limits",
-                   "orphaned-content", "search", "ai-apps", "chat-apps", "development", "import", "configuration-health"]),
+                   "orphaned-content", "search", "ai-apps", "chat-apps", "development", "import", "csv-import", "configuration-health"]),
     ("Reference", ["permissions", "events", "rest-api", "licence-tiers", "changelog"]),
 ]
 

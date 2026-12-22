@@ -41,6 +41,9 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Import", "Import work items from a CSV file from a space's own **Settings → Import**, with the new **Import work items** permission (the Admin role by default), into that space only. Every CSV import now opens a review table first: match columns to fields or add a field, see each row's errors and warnings, fix a row in its preview, change values in many rows, **Revalidate**, then create; rows that fail can be downloaded with the reason or fixed and tried again for 7 days. See [Import from a CSV file](csv-import.html)."),
+    ("2026-12-22", "Import", "Changed: a CSV import takes at most 10,000 rows (it was 50,000); Jira imports are unchanged. A CSV import from **Settings → Planner → Import** goes through the review table instead of the dry run report. See [Import work](import.html)."),
+    ("2026-12-22", "Kee", "Ask Kee how to import a CSV and it answers with the steps that fit what you may do, and **Show me** points at each control on the screen; Kee never runs an import. See [How-tos and Show me](kee.html#how-tos-and-show-me)."),
     ("2026-12-22", "Dates", "Every date opens the same calendar: type a date (`22 Dec`, `+3d`, `fri`), use Today, Tomorrow, End of sprint or Next Monday, or pick a day, with the sprint shaded. In the item panel, choose the date itself to change it; the day you pick is saved at once. See [Picking a date](work-items.html#picking-a-date)."),
     ("2026-12-22", "Work items", "The item panel and **New work item** arrange fields by the layout: up to 8 **key fields** first, then the layout's sections with counts (open or closed as you left them), long text, tables and checklists at full width and folded, a **With values / All / Empty** switch, and **Find a field** past 12 fields. Field layouts gain a **Key field** tick. See [Work items](work-items.html#opening-a-work-item)."),
     ("2026-12-21", "Spaces", "The 24 gallery images for spaces are redrawn as simple flat shapes in one colour each, so they stay sharp at small sizes such as the left nav. Spaces keep the image they had; only its drawing changed. See [Space image](spaces.html#space-image)."),
@@ -190,7 +193,7 @@ INTRO = [
         ["**Scaled Agile**", "[SAFe](docs/safe.html) with Agile Release Trains and program increments, [solution trains](docs/solution-trains.html) and [portfolios](docs/portfolios.html), each turned on per space."],
         ["**Code, chat and plugins**", "[Development tools](docs/development.html) that show branches, pull requests, builds and deployments on items and can move them, [Slack and Teams apps](docs/chat-apps.html), and [plugins](docs/plugins.html) a space turns on."],
         ["**With the Wiki**", "[Wiki pages](docs/wiki-integration.html) on work items, a space's documents in its Docs tab, and items made from a page's tasks."],
-        ["**Bring your work**", "[Imports](docs/import.html) from CSV, Jira Cloud and Jira Data Center, with a dry run first."],
+        ["**Bring your work**", "[Imports](docs/import.html) from CSV, Jira Cloud and Jira Data Center. A CSV file is reviewed row by row before anything is created, also from a space's own settings."],
         ["**Kept healthy**", "[Configuration health](docs/configuration-health.html) against Agile Planner's limits, and weekly integrity checks with a repair button."],
         ["**Open to your tools**", "Every change raises an [event](docs/events.html) for policies, automation and plugins, and everything works through the [REST API](docs/rest-api.html)."],
     ]),

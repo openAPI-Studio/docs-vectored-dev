@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-284 screenshots. Save each one into `planner/assets/` using the
+290 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -473,6 +473,8 @@ realistic but fictional names and figures rather than real people's data.
       The connect card for a linked Wiki in the Ask Kee panel
 - [ ] `kee-words-to-pql.png`
       The Search tab with a sentence and the query Kee wrote from it
+- [x] `kee-how-to-show-me.png`
+      Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
       Space settings: the Kee section with its switch
 
@@ -540,8 +542,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Import work
 
-- [ ] `import-new.png`
-      The Import page: source, space, the CSV file field and Check import
+- [x] `import-new.png`
+      Settings → Planner → Import: Import from, Into space, and the file or Jira fields
 - [ ] `import-report.png`
       The dry run report with mappings, people without an account and items not imported
 - [ ] `import-hosts.png`
@@ -550,6 +552,19 @@ realistic but fictional names and figures rather than real people's data.
       An import running, with its progress and Cancel import
 - [ ] `import-create-space.png`
       The create-space dialog with Import work into it
+
+## Import from a CSV file
+
+- [x] `import-choose-file.png`
+      A space's Settings → Import: Into this space, the drop zone with its limits, Download a sample CSV for this space and Recent imports here
+- [x] `import-review-table.png`
+      The review table: the banner with Revalidate, the filters, Find in rows, Change values and Add a field, columns with their fields, and cells marked red and amber
+- [x] `import-row-preview.png`
+      Preview of a row in the item panel: its fields with a message on one, Not imported from this row, and Cancel and Update CSV
+- [x] `import-change-values.png`
+      Change values before creating: Replace values for Priority, each value in the file with its rows and what it becomes
+- [x] `import-result.png`
+      The result: items created, rows failed and created with a warning, and Rows that failed with Download failed rows as CSV and Fix them and try again
 
 ## SLAs and approvals
 
