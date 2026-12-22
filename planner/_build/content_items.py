@@ -243,6 +243,7 @@ ITEMS = [
                 ["`planner-wiki-prune-views`", "Daily at 03:40 (can be run by hand)", "Removes saved copies of Wiki pages nobody looked at for a week"],
                 ["`planner-imports`", "Every 5 seconds", "Works through dry runs and imports in progress"],
                 ["`applink-reprove`", "Daily at 03:41 (can be changed and run by hand)", "Proves links with the Wiki and other Agile Planner installations again, so they keep working on Standard"],
+                ["`applink-refresh`", "Daily at 04:23 (can be changed and run by hand)", "Reads the name and icon of linked installations again, so a favicon or name changed in the Wiki shows in Agile Planner"],
             ]),
         ])),
 ]
