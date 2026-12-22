@@ -113,7 +113,7 @@ USER_A = [
                 ["**Whiteboards**", "A whiteboard's title and the text on it (needs a licence with whiteboards)"],
                 ["**Calendar events**", "An event's title and description, in the calendars you can see"],
                 ["**Calendars**", "A calendar's name and description"],
-                ["**Questions**", "Title and text of a question in [Q&A](qna.html), when you may read Q&A. Marked **Answered** when it has an accepted answer"],
+                ["**Questions**", "Title and text of a question in [Q&A](qna.html) and of its answers, when you may read Q&A. Each question is listed once: found by an answer, it shows that answer's passage and opens at it. Marked **Answered** when it has an accepted answer"],
             ]),
             P("Only what you could open yourself is found: nothing of a space you can't see, no page under a lock you aren't on (nor its comments, files or whiteboards), no drafts, and nothing in the trash. Results from a mirror space are marked **Mirror**, and from an archived space **Archived**."),
 

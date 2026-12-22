@@ -905,6 +905,7 @@ window.VC_NEW = {
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
    "opening-a-work-item": "2026-12-06",
+   "picking-a-date": "2026-12-22",
    "the-item-page": "2026-12-06"
   },
   "rewardhub-monday/docs/ai-assist.html": {
@@ -1092,6 +1093,9 @@ window.VC_NEW = {
    "what-changed-in-words": "2026-11-24"
   },
   "wiki/docs/qna.html": {
+   "answer-your-own-question": "2026-12-22",
+   "kee-and-ai-apps-in-q-a": "2026-12-22",
+   "questions-about-a-page": "2026-12-22",
    "suggestions-from-kee": "2026-11-24"
   },
   "wiki/docs/search.html": {

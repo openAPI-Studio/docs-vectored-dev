@@ -830,6 +830,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
                 ["`wiki-analytics-links`", "Every hour", "Reads the links of published pages, for the broken links report", "Run now"],
                 ["`wiki-analytics-retention`", "Daily at 02:45", "Deletes raw page views after 90 days, who read what after 25 months, and searches that found nothing after 90 days. The daily numbers are kept", "Change schedule, run now"],
                 ["`wiki_qna_reputation`", "Every 15 minutes", "Recomputes people's [Q&amp;A](qna.html) reputation", "Change schedule, run now"],
+                ["`wiki_qna_search_fill`", "Every 5 minutes", "After an upgrade, prepares questions asked before search looked inside answers, so their answers are found too; does nothing once they are done", "Run now"],
                 ["`wiki_qna_drafts_cleanup`", "Daily at 03:23", "Deletes answer drafts nobody changed for 30 days", "Change schedule, run now"],
                 ["`wiki_qna_images_cleanup`", "Every 10 minutes", "Deletes question and answer images no post has shown for 31 days, and the files of deleted images", "Run now"],
             ]),
