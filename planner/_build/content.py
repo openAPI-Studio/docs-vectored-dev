@@ -41,6 +41,7 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Work items", "Dates written as text, such as `2026-12-15` or `15 Dec 2026`, now open a calendar on a click in descriptions, long text fields and comments. See [Links and dates in text](collaboration.html#links-and-dates-in-text)."),
     ("2026-12-22", "Work items", "Links to work items and Wiki pages in descriptions, long text fields and comments show the current title and open their details on a click; type **[[** to find one, and **//** to add a date or time. See [Links and dates in text](collaboration.html#links-and-dates-in-text)."),
     ("2026-12-22", "Boards", "Fixed: **Try the new board** now opens the new board in a space's Sprint and Flow pages too; it was saved, but the space kept showing the classic board. Boards already set to the new board open on it there. See [What changed on boards](boards-whats-new.html#try-the-new-board-and-go-back)."),
     ("2026-12-22", "Navigation", "Fixed: a board's own page, its backlog and its settings keep the menu of the board's space at the side. A board over several spaces has no space menu."),

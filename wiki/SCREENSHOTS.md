@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-383 screenshots. Save each one into `wiki/assets/` using the
+384 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -511,6 +511,8 @@ realistic but fictional names and figures rather than real people's data.
       A whiteboard with a page card and a work item card; the selected item's details are open
 - [ ] `links-date-picker.png`
       The picker with Date and time chosen: December 2026, a time of day, and Today, Tomorrow and Next week
+- [ ] `links-written-date.png`
+      A reader clicking a date that was written as text: its day in the calendar
 - [ ] `links-date-reader.png`
       A reader clicking a date and time: the day in the calendar and the reader's own time
 - [ ] `links-phone.png`
