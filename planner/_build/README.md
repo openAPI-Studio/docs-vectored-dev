@@ -17,6 +17,7 @@ with one guide: every page is in `docs/`.
 |---|---|
 | `engine.py` | Copy of the Wiki engine, with one guide |
 | `build.py` | The sidebar groups; builds the pages and writes `planner/assets/nav-local.js` |
+| `index.py` | The docs index for Kee (below) |
 | `content.py` | The overview intro, Getting started, the changelog, and the list of every page |
 | `content_spaces.py` | Spaces, space roles and permission schemes |
 | `content_config.py` | Fields and field layouts, work types and the hierarchy |
@@ -37,7 +38,7 @@ with one guide: every page is in `docs/`.
 | `content_ai.py` | Kee in Planner; AI apps (`/mcp/planner`) |
 | `content_studio.py` | Kee studio: Kee agents, building, sharing and using them in Ask Kee |
 | `content_wiki.py` | The Wiki integration, Planner's side, and links with the Wiki on Standard |
-| `content_imports.py` | Imports from CSV, Jira Cloud and Jira Data Center |
+| `content_imports.py` | Import work (where to import, Jira) and Import from a CSV file (the review table, with its how-tos) |
 | `content_slas.py` | Time in status, SLAs and approvals |
 | `content_intake.py` | Forms, public forms, the request portal and email intake |
 | `content_goals.py` | Goals, key results and status updates |
@@ -62,6 +63,19 @@ rule sends every Planner change here:
 Screenshots go in `planner/assets/` under the name their `SHOT` gives;
 `SCREENSHOTS.md` lists every slot, ticked once its image is in `planner/assets/`.
 
-There is no docs index for Kee yet (`index.py` in `wiki/_build`): when one
-is added here, run `make planner-docs-index` in the depotex repo in the same
-change, or its `check-planner-docs-index` fails.
+## Docs index for Kee
+
+`index.py` (a port of `wiki/_build/index.py`, same format) writes the docs as
+data for Kee in Agile Planner: pages, their sections as Markdown, and every
+how-to `STEPS(..., howto=, task=)` block with the anchors its steps point at,
+for **Show me**. It is never written under `planner/` here. In the depotex
+repo:
+
+```bash
+make planner-docs-index DOCS_SITE=<this repo>        # writes apps/planner/backend/internal/docsindex/docs-index.json
+make check-planner-docs-index DOCS_SITE=<this repo>  # fails while that file is stale
+```
+
+Any change to Planner's pages makes the committed index stale: run
+`make planner-docs-index` in the depotex repo in the same change. A how-to's
+anchors must be ones the Planner frontend registers; its tests check that.

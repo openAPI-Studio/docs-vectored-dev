@@ -9,7 +9,7 @@ PLANNER = [
                      "planner.workflow.condition", "planner.pql.function", "planner.config.pack", "planner_item", "planner_space"],
         "blocks": [
             NOTE("This page is for the Agile Planner, which isn't released yet. Its points need plugin API 2 and a Pro licence in the installation."),
-            P("A Planner plugin declares what it adds in `plugin.yaml`: `ui.slots` for its own screens (frame points), and `extends` for data the Planner draws or calls (see [Extend a product](extend-a-product.html)). It needs `requires: {pluginApi: 2}` and the `extends:points` permission. Points marked *in a space* are turned on per space by its admins (Space settings → Plugins); the others work installation-wide while the plugin is active."),
+            P("A Planner plugin declares what it adds in `plugin.yaml`: `ui.slots` for its own screens (frame points), and `extends` for data the Planner draws or calls (see [Extend a product](extend-a-product.html)). It needs `requires: {pluginApi: 2}` and the `extends:points` permission. Points marked *in a space* are turned on per space by its admins (**Space setup → Space plugins**); the others work installation-wide while the plugin is active."),
             FILE("plugin.yaml", "id: com.example.risk\nrequires: {pluginApi: 2}\npermissions: [extends:points]\nextends:\n  - point: planner.board.badge\n    key: risk\n    label: {en: Risk, de: Risiko}\n"),
             H("Points the Planner draws or calls today"),
             TABLE(["Point", "Kind", "In a space", "What the plugin gives"], [

@@ -39,7 +39,7 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4"><strong class="text-text">Settings → Planner → Orphaned content</strong> decides what happens to saved filters, dashboards and boards whose owner was deactivated, or whose AI agent account was deleted. It needs <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>); AI agent accounts never get this page.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Planner configuration → Orphaned content</strong> decides what happens to saved filters, dashboards and boards whose owner was deactivated, or whose AI agent account was deleted. It needs <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>); AI agent accounts never get this page.</p>
       <figure class="shot mb-6">
         <img src="../assets/settings-orphaned-content.png" alt="The rules per kind, the content steward, and the dry run" loading="lazy"
              class="rounded-lg border border-border"
@@ -73,7 +73,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The orphaned content report</figcaption>
       </figure>
-      <p class="text-muted mb-4">Cleanup runs once a day, at 03:30 by default (<span class="font-mono text-sm break-words">planner-cleanup</span> in <strong class="text-text">Settings → Advanced → Scheduled jobs</strong>). Each step raises an event: <span class="font-mono text-sm break-words">planner.cleanup.reassigned</span>, <span class="font-mono text-sm break-words">.trashed</span>, <span class="font-mono text-sm break-words">.restored</span> or <span class="font-mono text-sm break-words">.purged</span>; saving the rules raises <span class="font-mono text-sm break-words">planner.cleanup.rules_changed</span>. See <a href="events.html#search-tab-and-saved-filters" class="text-cta hover:underline">Events</a>.</p>
+      <p class="text-muted mb-4">Cleanup runs once a day, at 03:30 by default (<span class="font-mono text-sm break-words">planner-cleanup</span> in <strong class="text-text">System and access → Advanced → Scheduled jobs</strong>). Each step raises an event: <span class="font-mono text-sm break-words">planner.cleanup.reassigned</span>, <span class="font-mono text-sm break-words">.trashed</span>, <span class="font-mono text-sm break-words">.restored</span> or <span class="font-mono text-sm break-words">.purged</span>; saving the rules raises <span class="font-mono text-sm break-words">planner.cleanup.rules_changed</span>. See <a href="events.html#search-tab-and-saved-filters" class="text-cta hover:underline">Events</a>.</p>
       </article>
 
       <div data-vc="pagefoot"></div>

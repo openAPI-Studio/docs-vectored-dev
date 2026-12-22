@@ -199,8 +199,8 @@ USER_C = [
             P("Every item of a **Checklist** is a task. A task can name who does it and when it is due, and a **Task report** block lists tasks from many pages: the open tasks of a project, or each reader's own."),
 
             H("Dates"),
-            P("A date is a day written as a small chip that every reader sees in their own language and date format. Insert one with **/date**, **Insert → Date**, or by typing `//` at the start of a line or after a space. Pick a day, or **Today** or **Tomorrow**; select a date later to change it."),
-            SHOT("editor-date-picker.png", "Typing // in a task: the date field with Today and Tomorrow"),
+            P("A date is a day written as a small chip that every reader sees in their own language and date format. Insert one with **/date**, **Insert → Date and time**, or by typing `//` at the start of a line or after a space; click it later to change it. It can carry a time too: see [Dates and times](links-and-dates.html#dates-and-times)."),
+            SHOT("links-date-picker.png", "The date and time picker, with Today, Tomorrow and Next week"),
             P("Dates can be from 1900 to 2200. In a page downloaded as Word or PDF, a date is written in the language of the person downloading it."),
 
             H("Assign a task and give it a due date"),
@@ -235,6 +235,104 @@ USER_C = [
             NOTE("When someone's personal data is erased, their tasks lose their assignee in reports. Their personal data export lists the tasks assigned to them."),
         ])),
 
+    # ------------------------------------------------------------------
+    ("links-and-dates", dict(
+        label="Live links &amp; dates", title="Live links, dates and times", icon="link",
+        desc="Links to pages and Agile Planner items that show today's title and status, a quick look on click, and dates and times picked from a calendar",
+        keywords=["link", "live link", "smart link", "page link", "paste a link", "[[", "live title", "chip", "preview", "hover",
+                  "work item", "planner link", "popup", "copy link", "date", "time", "datetime", "date and time", "calendar", "time picker",
+                  "clock", "time zone", "//", "/date", "/time"],
+        blocks=[
+            H("Overview"),
+            P("A link to another page of the Wiki shows that page's own title, and a link to an [Agile Planner](agile-planner.html) item shows its key, title and status. Both are read when someone opens the page, so a renamed page or a finished item is right everywhere. Dates and times are picked from a calendar and shown to each reader in their own language and time zone."),
+            P("They work wherever you write:"),
+            TABLE(["Where", "Links", "Dates and times"], [
+                ["Pages, blog posts and templates", "Yes, with **[[** to search", "Yes"],
+                ["Page comments, written with **Formatting**", "Yes, with **[[** to search", "Yes"],
+                ["Q&A questions and answers", "Yes, with **[[** to search", "Yes"],
+                ["The plain comment box, Q&A comments, whiteboard comments and the description of a calendar event", "Yes: paste the address", "Type them as text"],
+                ["Whiteboards", "As cards", "Type them as text"],
+            ]),
+
+            H("Link to a page or an item"),
+            STEPS([
+                "Copy the address|Of a page, a blog post, a whiteboard or an Agile Planner item, from your browser's address bar.",
+                "Paste it|Into the text. The address turns into the title. **Ctrl+Z** (⌘Z on a Mac) turns it back into the plain address.",
+            ]),
+            P("Or search without leaving the text: type **[[** and part of a title, choose with **↑** and **↓**, and press **Enter**. The **Link** button in the toolbar searches the same way."),
+            SHOT("links-search.png", "Typing [[pay in a page: matching pages with their space, and work items with their status"),
+            UL([
+                "Select words first and paste the address onto them to keep your own words as the link.",
+                "Only the pages and items you can open are found. Work items are listed once an administrator has linked Agile Planner and you have connected your account.",
+                "A link with words of its own stays as you wrote it.",
+            ]),
+
+            H("Change how a link looks"),
+            P("In the editor, click the link to open its menu."),
+            SHOT("links-menu.png", "The menu of a link in the editor: Show as Live title, Plain link or Card, then Open, Change link and Remove link"),
+            TABLE(["Choice", "What it does"], [
+                ["**Live title**", "The title of the page or item, kept up to date"],
+                ["**Plain link**", "The address itself, as an ordinary link"],
+                ["**Card**", "A [link card](link-cards.html), on pages, posts and templates"],
+                ["**Open**, **Change link**, **Remove link**", "Open what it links to, choose something else, or keep only the text"],
+            ]),
+
+            H("What readers see"),
+            P("Point at a link to a page for a short preview: its space, title, the start of its text and who changed it last. Click to open the page."),
+            SHOT("links-page-preview.png", "Pointing at a page link shows the page's space, title and last change"),
+            P("Click an Agile Planner item for its details in a small window: type, status, assignee, priority, due date and last change. **Open in Planner** opens the item and **Copy link** copies its address. Hold **Ctrl** (⌘ on a Mac) while you click to go straight to the item."),
+            SHOT("links-planner-popup.png", "Clicking a work item: its details, Open in Planner and Copy link"),
+            P("The same links in other places:"),
+            SHOT("links-comment.png", "A comment written in the plain box, with a page link and a work item"),
+            SHOT("links-qna.png", "An answer in Q&A with a work item and a date"),
+            SHOT("links-calendar-event.png", "A calendar event whose description links to a page and a work item"),
+            SHOT("links-whiteboard.png", "A whiteboard with a page card and a work item card; the selected item's details are open"),
+
+            H("What people can't open"),
+            UL([
+                "A page you can't open, or that is gone, shows **Page not available**. The two are never told apart, and its title is never shown.",
+                "An Agile Planner item you can't open shows its key only. If you haven't connected your account, the window offers **Connect your account**.",
+                "The text stores only the address, never a title, so nobody learns a title from a link.",
+                "In a [public question](qna.html), links to the Wiki's own pages are left out for visitors, and a pasted address reads **[…]**. Visitors never see anything of Agile Planner.",
+            ]),
+
+            H("Dates and times"),
+            STEPS([
+                "Open the picker|Type **//** at the start of a line or after a space, type **/date** or **/time**, or choose **Insert → Date and time**.",
+                "Choose what to add|**Date**, **Time** or **Date and time**.",
+                "Pick it|Click a day, or use the arrow keys; **Today**, **Tomorrow** and **Next week** are one click. Type a time such as `15:30`, or pick one from the list.",
+                "Add it|Choose **Done** or press **Enter**.",
+            ]),
+            SHOT("links-date-picker.png", "The picker with Date and time chosen: December 2026, a time of day, and Today, Tomorrow and Next week"),
+            P("Click a date in the editor to change or **Remove** it."),
+            UL([
+                "A **date** is the same day for everyone, written in each reader's language.",
+                "A **date and time** is one moment: each reader sees it in their own time zone.",
+                "A **time** alone is shown as it was written, with no time zone.",
+                "Dates can be from 1900 to 2200.",
+            ]),
+            P("Readers can click a date to see its day in a calendar, and for a moment also their own time and the time where it was written. Looking never changes the page."),
+            SHOT("links-date-reader.png", "A reader clicking a date and time: the day in the calendar and the reader's own time"),
+            P("In a [task](tasks.html), the first date is its due date. With a time, the task shows as overdue from that moment; task reports and alerts go by the day."),
+
+            H("On a phone"),
+            P("The item's details, a link's menu and the picker open from the bottom of the screen."),
+            SHOT("links-phone.png", "On a phone: a work item's details, and the date and time picker"),
+
+            H("Exports, email and Kee"),
+            UL([
+                "Word and PDF downloads print the titles that the person downloading may see, and dates in their language.",
+                "Emails and alerts show the plain address.",
+                "[Kee](kee.html) reads the titles of linked pages you can open, and can write dates and times.",
+                "When you [import from Confluence](confluence-import.html), links to pages that had no words of their own become live links.",
+            ]),
+            NOTE("While the Wiki is being upgraded, dates with a time and times are offered only once every server runs the new version. See [Upgrades](upgrades.html#new-blocks-during-an-upgrade)."),
+
+            H("API"),
+            TABLE(["Method", "Path", "Who", "What"], [
+                ["GET", "`/api/wiki/page-links`", "Anyone who can read the pages", "`refs` (up to 100, separated by commas, such as `eng/pages/{id}`): the title, space and status of the ones you can open, and `missing` for the rest. With `preview=1` and one reference, also its first words and last change"],
+            ]),
+        ])),
     # ------------------------------------------------------------------
     ("link-cards", dict(
         label="Link cards", title="Link cards and link previews", icon="link",
@@ -417,6 +515,7 @@ USER_C = [
                 "Insert it|Choose **Insert**.",
             ]),
             P("Readers see the item's key, summary and status, linked to Agile Planner. Someone who can't open the item there sees **Restricted item**, without its key or title."),
+            P("Pasting an item's address makes the same chip, in pages, comments, Q&A, calendar events and whiteboards. Click it for the item's details and **Open in Planner**. See [Live links](links-and-dates.html#what-readers-see)."),
             SHOT("planner-work-item-chip.png", "A work item chip in a paragraph, with its status"),
             H("Make a new item from a page"),
             STEPS([

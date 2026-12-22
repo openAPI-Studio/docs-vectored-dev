@@ -81,7 +81,7 @@ CLEANUP = [
         keywords=["orphaned content", "cleanup", "owner left", "deactivated", "successor", "steward", "dry run",
                   "trash", "grace period"],
         blocks=[
-            P("**Settings → Planner → Orphaned content** decides what happens to saved filters, dashboards and boards whose owner was deactivated, or whose AI agent account was deleted. It needs **Manage Planner configuration** (`planner_config:manage`); AI agent accounts never get this page."),
+            P("**Planner configuration → Orphaned content** decides what happens to saved filters, dashboards and boards whose owner was deactivated, or whose AI agent account was deleted. It needs **Manage Planner configuration** (`planner_config:manage`); AI agent accounts never get this page."),
             SHOT("settings-orphaned-content.png", "The rules per kind, the content steward, and the dry run"),
             P("Nothing happens until an administrator has looked at the **dry run** (every record cleanup holds, the next step for each and from when) and chosen **Start cleanup**. Saving rules that move or remove more than before (turning a kind on, shorter periods, trash or give away instead of only report) stops cleanup until the dry run has been looked at and started again."),
             H("Rules"),
@@ -99,6 +99,6 @@ CLEANUP = [
             H("Report"),
             P("The report lists every record with its stage and next step (**Open only** hides the finished ones). **Restore** brings back trashed content; **Leave alone** keeps a record out of cleanup. **Download CSV** exports the report."),
             SHOT("settings-orphaned-content-report.png", "The orphaned content report"),
-            P("Cleanup runs once a day, at 03:30 by default (`planner-cleanup` in **Settings → Advanced → Scheduled jobs**). Each step raises an event: `planner.cleanup.reassigned`, `.trashed`, `.restored` or `.purged`; saving the rules raises `planner.cleanup.rules_changed`. See [Events](events.html#search-tab-and-saved-filters)."),
+            P("Cleanup runs once a day, at 03:30 by default (`planner-cleanup` in **System and access → Advanced → Scheduled jobs**). Each step raises an event: `planner.cleanup.reassigned`, `.trashed`, `.restored` or `.purged`; saving the rules raises `planner.cleanup.rules_changed`. See [Events](events.html#search-tab-and-saved-filters)."),
         ])),
 ]

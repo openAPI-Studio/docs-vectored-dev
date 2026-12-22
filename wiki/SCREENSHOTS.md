@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-374 screenshots. Save each one into `wiki/assets/` using the
+385 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -488,12 +488,37 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Tasks &amp; task reports
 
-- [ ] `editor-date-picker.png`
-      Typing // in a task: the date field with Today and Tomorrow
+- [ ] `links-date-picker.png`
+      The date and time picker, with Today, Tomorrow and Next week
 - [ ] `page-tasks.png`
       A checklist of tasks, each with its assignee and due date, one of them overdue
 - [ ] `page-task-report.png`
       A task report of open tasks in two spaces, by due date: text, due date, assignee and page
+
+## Live links &amp; dates
+
+- [ ] `links-search.png`
+      Typing [[pay in a page: matching pages with their space, and work items with their status
+- [ ] `links-menu.png`
+      The menu of a link in the editor: Show as Live title, Plain link or Card, then Open, Change link and Remove link
+- [ ] `links-page-preview.png`
+      Pointing at a page link shows the page's space, title and last change
+- [ ] `links-planner-popup.png`
+      Clicking a work item: its details, Open in Planner and Copy link
+- [ ] `links-comment.png`
+      A comment written in the plain box, with a page link and a work item
+- [ ] `links-qna.png`
+      An answer in Q&A with a work item and a date
+- [ ] `links-calendar-event.png`
+      A calendar event whose description links to a page and a work item
+- [ ] `links-whiteboard.png`
+      A whiteboard with a page card and a work item card; the selected item's details are open
+- [ ] `links-date-picker.png`
+      The picker with Date and time chosen: December 2026, a time of day, and Today, Tomorrow and Next week
+- [ ] `links-date-reader.png`
+      A reader clicking a date and time: the day in the calendar and the reader's own time
+- [ ] `links-phone.png`
+      On a phone: a work item's details, and the date and time picker
 
 ## Link cards
 
