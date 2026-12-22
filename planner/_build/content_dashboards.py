@@ -8,11 +8,11 @@ DASHBOARDS = [
         keywords=["dashboard", "gadget", "wallboard", "tv", "grid", "share", "public dashboard", "default dashboard",
                   "number", "filter results", "two-dimensional", "breakdown", "sprint health", "release progress"],
         blocks=[
-            P("A dashboard puts the numbers, lists and charts your team looks at every day on one page: how many bugs are open, what's assigned to you, how the sprint is going. Open **All dashboards** in the left navigation to see the dashboards you can open: your own, the ones shared with you, and the ones everyone sees. A space's dashboards are on the space's **Dashboards** tab."),
+            P("A dashboard puts the numbers, lists and charts your team looks at every day on one page: how many bugs are open, what's assigned to you, how the sprint is going. **Dashboards** in the left navigation opens your home dashboard, or [My overview](getting-around.html#my-overview) while you have none; **All dashboards** above it lists the dashboards you can open: your own, the ones shared with you, and the ones everyone sees. A space's dashboards are on the space's **Dashboards** tab."),
             SHOT("dashboards-view.png", "A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table"),
             H("Creating a dashboard"),
             STEPS([
-                "Start it|Open **Dashboards** and choose **Create dashboard**, or, for a space's dashboard, choose it on the space's **Dashboards** tab.",
+                "Start it|Open **Dashboards**, then **All dashboards**, and choose **Create dashboard**, or, for a space's dashboard, choose it on the space's **Dashboards** tab.",
                 "Describe it|Name it, describe it if you like, pick how often it refreshes (**Only when opened**, or every few minutes) and who sees it.",
                 "Save|Choose **Save**. The empty dashboard opens.",
                 "Add gadgets|Choose **Edit**, then **Add a gadget**, and pick gadgets from the list.",

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-292 screenshots. Save each one into `planner/assets/` using the
+294 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -10,9 +10,13 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Getting around
 
-- [x] `shell-home.png`
-      Home with two spaces, and the Spaces list in the left navigation
-- [ ] `my-work-overview.png`
+- [x] `main-menu.png`
+      The left navigation with Dashboards, My work, All work items, Teams, Pinned, Spaces and the linked Wiki, beside My overview
+- [x] `pins-add.png`
+      Pin to your menu: finding something to pin, with the ones already pinned marked
+- [x] `pins-arrange.png`
+      Arranging pins: handles, names to change, a group, and Done
+- [x] `my-work-overview.png`
       My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
 - [ ] `shell-spaces-panel.png`
       The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space setup
@@ -294,8 +298,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Search & saved filters
 
-- [ ] `search-tab.png`
-      The Search tab in Query mode with results, the column picker and Save search
+- [x] `all-work-items.png`
+      All work items in Query mode with results, the column picker and Save search
 - [ ] `search-query-problem.png`
       A query with an unknown field, the problem shown under the editor
 - [ ] `search-save-dialog.png`
@@ -476,7 +480,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-connect-card.png`
       The connect card for a linked Wiki in the Ask Kee panel
 - [ ] `kee-words-to-pql.png`
-      The Search tab with a sentence and the query Kee wrote from it
+      All work items with a sentence and the query Kee wrote from it
 - [x] `kee-how-to-show-me.png`
       Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
