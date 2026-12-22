@@ -259,6 +259,7 @@ window.VC_NEW = {
   "planner/docs/chat-apps.html": "2026-12-14",
   "planner/docs/collaboration.html": "2026-12-06",
   "planner/docs/configuration-health.html": "2026-12-04",
+  "planner/docs/csv-import.html": "2026-12-22",
   "planner/docs/dashboard-limits.html": "2026-12-06",
   "planner/docs/dashboards.html": "2026-12-06",
   "planner/docs/dependencies.html": "2026-12-21",
@@ -840,13 +841,17 @@ window.VC_NEW = {
   "planner/docs/getting-around.html": {
    "goals": "2026-12-14"
   },
+  "planner/docs/import.html": {
+   "the-jira-dry-run": "2026-12-22"
+  },
   "planner/docs/insights.html": {
    "below-the-board-s-reports": "2026-12-14"
   },
   "planner/docs/kee.html": {
    "ask-with-a-kee-agent": "2026-12-20",
    "dependencies": "2026-12-21",
-   "earlier-chats-and-new-chats": "2026-12-20"
+   "earlier-chats-and-new-chats": "2026-12-20",
+   "how-tos-and-show-me": "2026-12-22"
   },
   "planner/docs/link-types.html": {
    "agreement-between-teams": "2026-12-21",
