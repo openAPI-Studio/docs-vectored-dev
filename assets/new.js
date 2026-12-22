@@ -289,6 +289,7 @@ window.VC_NEW = {
   "planner/docs/kee.html": "2026-12-14",
   "planner/docs/licence-tiers.html": "2026-12-04",
   "planner/docs/link-types.html": "2026-12-04",
+  "planner/docs/multi-team-planning.html": "2026-12-22",
   "planner/docs/notification-schemes.html": "2026-12-06",
   "planner/docs/notifications.html": "2026-12-06",
   "planner/docs/orphaned-content.html": "2026-12-06",
@@ -301,14 +302,13 @@ window.VC_NEW = {
   "planner/docs/portfolios.html": "2026-12-14",
   "planner/docs/program-board-strings.html": "2026-12-21",
   "planner/docs/program-board.html": "2026-12-20",
+  "planner/docs/program-groups.html": "2026-12-22",
   "planner/docs/releases.html": "2026-12-06",
   "planner/docs/rest-api.html": "2026-12-04",
-  "planner/docs/safe.html": "2026-12-14",
   "planner/docs/search-and-filters.html": "2026-12-06",
   "planner/docs/search.html": "2026-12-06",
   "planner/docs/security-levels.html": "2026-12-04",
   "planner/docs/service-levels.html": "2026-12-14",
-  "planner/docs/solution-trains.html": "2026-12-14",
   "planner/docs/spaces.html": "2026-12-04",
   "planner/docs/sprint-board.html": "2026-12-20",
   "planner/docs/sprints.html": "2026-12-06",
@@ -803,8 +803,14 @@ window.VC_NEW = {
    "the-list": "2026-12-19",
    "where-automations-are": "2026-12-19"
   },
+  "planner/docs/boards.html": {
+   "team-estimation": "2026-12-22"
+  },
   "planner/docs/calendar.html": {
    "wiki-events-on-your-calendar": "2026-12-19"
+  },
+  "planner/docs/dependency-sync.html": {
+   "risks-and-risk-response": "2026-12-22"
   },
   "planner/docs/events.html": {
    "ai-agents": "2026-12-14",
@@ -822,8 +828,8 @@ window.VC_NEW = {
    "imports": "2026-12-14",
    "kee-and-ai-apps": "2026-12-14",
    "kee-studio": "2026-12-20",
+   "multi-team-planning": "2026-12-22",
    "plugins": "2026-12-14",
-   "safe": "2026-12-14",
    "search": "2026-12-06",
    "search-tab-and-saved-filters": "2026-12-06",
    "slas-and-approvals": "2026-12-14",
@@ -861,6 +867,14 @@ window.VC_NEW = {
    "api-token-scopes": "2026-12-14",
    "kee-studio": "2026-12-20"
   },
+  "planner/docs/portfolios.html": {
+   "budgets-and-limits": "2026-12-22",
+   "priorities-and-okrs": "2026-12-22",
+   "team-health-checks": "2026-12-22"
+  },
+  "planner/docs/program-board-strings.html": {
+   "the-program-s-setting": "2026-12-22"
+  },
   "planner/docs/rest-api.html": {
    "ai-agents": "2026-12-14",
    "automation": "2026-12-14",
@@ -878,10 +892,10 @@ window.VC_NEW = {
    "kee-and-ai-apps": "2026-12-14",
    "kee-studio": "2026-12-20",
    "links-with-other-installations": "2026-12-14",
+   "multi-team-planning": "2026-12-22",
    "planning-board": "2026-12-14",
    "plugins": "2026-12-14",
    "reports": "2026-12-06",
-   "safe": "2026-12-14",
    "search": "2026-12-06",
    "search-tab-and-saved-filters": "2026-12-06",
    "slas-and-approvals": "2026-12-14",
@@ -912,6 +926,9 @@ window.VC_NEW = {
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
    "the-item-page": "2026-12-06"
+  },
+  "planner/index.html": {
+   "3-trademarks": "2026-12-22"
   },
   "rewardhub-monday/docs/ai-assist.html": {
    "which-models-answer": "2026-09-26"
