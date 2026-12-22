@@ -24,6 +24,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-22", "Slides", "An HTML deck now shows its first slide straight away, in the page and in the editor, instead of a dark title card until play. Every slide is shown whole, scaled to fit, so nothing is cut off on a phone or in a narrow page, and the next and previous buttons no longer scroll the page. See [Slides](slides.html)."),
     ("2026-12-22", "Q&A", "[Search](search.html) finds a question by the words in its answers, shows the passage that matched and opens that answer. The ask form also suggests questions whose answers fit yours."),
     ("2026-12-22", "Q&A", "**Answer my own question** on the ask form posts a question together with its answer, so something you already solved is there for the next person. See [Answer your own question](qna.html#answer-your-own-question)."),
     ("2026-12-22", "Kee", "Ask Kee reads Q&A and names the answer it used, and can write a question, an answer, a comment or an edit for you: nothing is posted until you apply it. See [Kee and AI apps in Q&A](qna.html#kee-and-ai-apps-in-q-a)."),

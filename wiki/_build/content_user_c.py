@@ -297,7 +297,7 @@ USER_C = [
             SHOT("slides-reading.png", "A page with an HTML deck: the deck's title slide, the controls below it and the caption"),
             UL([
                 "Below the deck: previous and next, the slide counter (**3 / 12**), a progress bar, **Present** and **Open in new tab**. Once the deck has focus, the arrow keys work too.",
-                "An HTML deck shows its title and first lines until someone presses play; only then does the deck load and run.",
+                "An HTML deck shows its first slide (or the start slide) as soon as you scroll to it, the whole slide scaled to fit, on a phone as on a wide screen. Stepping through it never moves the page.",
                 "Under it, the caption: the title the editor gave it, the kind of deck and its slide count.",
             ]),
 
@@ -313,7 +313,7 @@ USER_C = [
             NOTE("PowerPoint, Keynote and OpenDocument decks (`.pptx`, `.ppt`, `.key`, `.odp`) aren't taken: export them as PDF from your slide tool and add the PDF. Attach the original file with a [File block](files-and-attachments.html) if people need it."),
 
             H("Change a deck"),
-            P("In the editor a deck is shown as a still: it doesn't run while you type. Select it for a bar with settings, present, download and remove."),
+            P("In the editor a deck shows its start slide as a still picture: clicks and keys don't reach it while you type. Select it for a bar with settings, present, download and remove."),
             SHOT("slides-editor.png", "A selected deck in the editor with its bar and the Slides settings panel"),
             TABLE(["Setting", "What it does"], [
                 ["**Title**", "Shown under the deck, in search and in exports."],
