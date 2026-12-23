@@ -76,8 +76,9 @@ SHELL = [
             P("The menu follows how the space works. Pages of features a space doesn't use, or that you may not open, are left out, not shown locked. A longer menu is in groups: **Work**, **Look ahead**, **Measure** and **Connected**. These docs also call these pages the space's tabs."),
             TABLE(["Page", "Shows", "Which spaces have it"], [
                 ["**Plan**", "Sprints with each person's load, then the backlog ([Sprints](sprints.html)); on a Kanban board, its backlog", "Scrum, Scrumban and multi-team spaces"],
-                ["**Sprint**", "The running sprint's strip and the Scrum board", "Scrum and multi-team spaces"],
-                ["**Flow**", "The Kanban board, with its [flow strip](flow-metrics.html#the-flow-strip-on-kanban-boards) once the space turns flow metrics on", "Kanban, Scrumban and Blank spaces"],
+                ["**Sprint**", "The [Sprint board](sprint-board.html) on the running sprint", "Scrum and multi-team spaces"],
+                ["**Flow**", "The [Kanban board](kanban-board.html), with [flow figures](flow-metrics.html#flow-figures-on-kanban-boards) once the space turns flow metrics on", "Kanban, Scrumban and Blank spaces"],
+                ["**Releases**", "The space's [releases and components](releases.html)", "Every space"],
                 ["**Program**", "The space's program and its planning cycles ([multi-team planning and the Program tab](multi-team-planning.html))", "Spaces with multi-team planning on (Enterprise), for signed-in members"],
                 ["**Portfolio**", "The space's [portfolio](portfolios.html)", "Spaces set to Portfolio or All levels (Enterprise), for signed-in members"],
                 ["**Insights**", "[Reports](insights.html) and [flow metrics](flow-metrics.html) on the space's boards", "Everyone with **View reports** in the space"],
@@ -88,7 +89,7 @@ SHELL = [
                 ["A plugin's page", "What the [plugin](plugins.html) shows", "Spaces that turned the plugin on (Pro)"],
                 ["**Space setup**, at the bottom", "A second menu over the first, with everything about [how the space is set up](spaces.html#space-setup)", "The space's members and admins"],
             ]),
-            P("A Blank space with a Scrum board also gets Plan and Sprint. Plan, Sprint and Flow show the space's [default board](boards.html#a-space-s-default-board). When a space has several boards of the tab's kind, pick one above the board; Agile Planner remembers your choice in this browser. A space without a board of the kind offers **Create a board**. Sprint and Flow link to the space's [releases](releases.html). Each of the three tabs can also show its items as a [table](table-view.html)."),
+            P("A Blank space with a Scrum board also gets Plan and Sprint. Plan, Sprint and Flow show the space's [default board](boards.html#a-space-s-default-board). When a space has several boards of the tab's kind, pick one above the board; Agile Planner remembers your choice in this browser. A space without a board of the kind offers **Create a board**. Each of the three tabs can also show its items as a [table](table-view.html)."),
             H("Working with the menus"),
             P("Menus stack from the main navigation outwards, and one is open at a time; the ones before it are strips of icons. Point at an icon to see its name."),
             UL([
