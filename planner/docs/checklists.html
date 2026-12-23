@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklists — Agile Planner Docs</title>
+  <meta name="description" content="A checklist on every work item: ticked with a click, written in Markdown, with templates per space and per work item type, due dates, people and rules that hold work back">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Checklists</h1>
+      <p class="vc-lede">A checklist on every work item: ticked with a click, written in Markdown, with templates per space and per work item type, due dates, people and rules that hold work back</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4"><strong class="text-text">Planner Checklists</strong> is a plugin that comes with Agile Planner. It adds a checklist to work items, below their fields: lines people tick with one click, each with its own person, due date and priority. Templates add the right lines to the right kind of work, for the whole installation or for one space.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Checklists need <strong class="text-text">Pro</strong> or Enterprise. On Standard nobody sees them, and no rule of theirs holds work back. What was written stays and is there again with the right licence.</p></div>
+      <h2 id="turn-checklists-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Turn checklists on</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install the plugin</span> &mdash; An administrator opens <strong class="text-text">Administration → System and access → Plugins</strong>, chooses <strong class="text-text">Browse built-in plugins</strong>, installs <strong class="text-text">Planner Checklists</strong> and approves its permissions.</li><li class="pl-2"><span class="text-text font-medium">Turn it on in a space</span> &mdash; A space admin opens <strong class="text-text">Space setup → Space plugins</strong> and turns on what Planner Checklists offers: the checklist on work items, badges, reports and the rest.</li><li class="pl-2"><span class="text-text font-medium">Give it a minute</span> &mdash; The space's roles get the plugin's permissions within about a minute.</li></ol>
+      <p class="text-muted mb-4">Until a space turns it on, nothing of it shows there.</p>
+      <h2 id="work-with-a-checklist" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Work with a checklist</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-item.png" alt="A work item with its checklist below the fields: sections, people, due dates and required lines" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-item.png</p>
+          <p class="text-xs text-muted max-w-md">A work item with its checklist below the fields: sections, people, due dates and required lines</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A work item with its checklist below the fields: sections, people, due dates and required lines</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The checklist is on the item's <strong class="text-text">Overview</strong> tab, below the fields, on the full page, in the side panel and on a phone.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Tick</strong> a line with a click on its box. Everyone who has the item open sees it at once.</li><li><strong class="text-text">Add</strong> a line in the box at the end, or with <strong class="text-text">+</strong> beside a section. <span class="font-mono text-sm break-words">@</span> names a person, and <span class="font-mono text-sm break-words">!</span> at the start makes the line required. Paste several lines to add them all.</li><li><strong class="text-text">Everything else</strong> is under <strong class="text-text">…</strong> beside a line: its text and details, status, priority, person and due date, moving, deleting, and <strong class="text-text">Turn into a work item</strong>.</li><li><strong class="text-text">Move</strong> lines by dragging, or with <strong class="text-text">Move up</strong> and <strong class="text-text">Move down</strong>.</li><li><strong class="text-text">Filter</strong> with <strong class="text-text">All</strong>, <strong class="text-text">Open</strong> and <strong class="text-text">Mine</strong>.</li><li><strong class="text-text">More options</strong> (<strong class="text-text">…</strong> at the top) has the history, saving the list as a template, export as Markdown or CSV, and setting every line at once.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-line-options.png" alt="The options of a line: text, details, status, priority, person and due date" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-line-options.png</p>
+          <p class="text-xs text-muted max-w-md">The options of a line: text, details, status, priority, person and due date</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The options of a line: text, details, status, priority, person and due date</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A line is <strong class="text-text">To do</strong>, <strong class="text-text">In progress</strong>, <strong class="text-text">Done</strong> or <strong class="text-text">Skipped</strong>. A space can add names of its own. Done and skipped lines count as finished.</p>
+      <h2 id="keyboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Keyboard</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Key</th><th>What it does, with a line's box focused</th></tr></thead><tbody><tr><td>Space</td><td>Ticks the line, or unticks it</td></tr><tr><td>Up, Down</td><td>Goes to the line above or below</td></tr><tr><td>Alt + Up, Alt + Down</td><td>Moves the line</td></tr><tr><td>Enter</td><td>Opens the line's options</td></tr></tbody></table></div>
+      <h2 id="write-the-list-as-markdown" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Write the list as Markdown</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Markdown</strong> shows the whole list as text beside a preview. If someone changes the list while you write, nothing is lost: you see both and choose.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-markdown.png" alt="The checklist as Markdown, with its preview" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-markdown.png</p>
+          <p class="text-xs text-muted max-w-md">The checklist as Markdown, with its preview</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The checklist as Markdown, with its preview</figcaption>
+      </figure>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">## Build
+- [x] ! Card list loads from the provider
+- [~] Remove a saved card @Alex due:2026-12-30 priority:high
+  &gt; Ask before removing.
+- [ ] Works on a phone
+- [-] Support for gift cards</code></pre>
+      <div class="tbl-wrap"><table><thead><tr><th>Write</th><th>For</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">- [ ]</span>, <span class="font-mono text-sm break-words">- [~]</span>, <span class="font-mono text-sm break-words">- [x]</span>, <span class="font-mono text-sm break-words">- [-]</span></td><td>To do, in progress, done, skipped. <span class="font-mono text-sm break-words">[Waiting]</span> sets a status of your space by its name</td></tr><tr><td><span class="font-mono text-sm break-words">!</span> before the text</td><td>A required line</td></tr><tr><td><span class="font-mono text-sm break-words">@name</span> at the end</td><td>The person the line is for. Type <span class="font-mono text-sm break-words">@</span> and pick one. <span class="font-mono text-sm break-words">@me</span> is you</td></tr><tr><td><span class="font-mono text-sm break-words">due:2026-12-30</span>, <span class="font-mono text-sm break-words">due:+3d</span>, <span class="font-mono text-sm break-words">due:tomorrow</span></td><td>The due date. <span class="font-mono text-sm break-words">+3d</span>, <span class="font-mono text-sm break-words">+2w</span> and <span class="font-mono text-sm break-words">+1m</span> count from today, in a template from the day it is added</td></tr><tr><td><span class="font-mono text-sm break-words">priority:high</span></td><td><span class="font-mono text-sm break-words">highest</span>, <span class="font-mono text-sm break-words">high</span>, <span class="font-mono text-sm break-words">medium</span>, <span class="font-mono text-sm break-words">low</span> or <span class="font-mono text-sm break-words">lowest</span></td></tr><tr><td><span class="font-mono text-sm break-words">## Heading</span></td><td>A section with its own progress. Two or more <span class="font-mono text-sm break-words"># Headings</span> become tabs</td></tr><tr><td>An indented <span class="font-mono text-sm break-words">&gt;</span> below a line</td><td>Details of that line</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Lines can hold <span class="font-mono text-sm break-words"><strong class="text-text">bold</strong></span>, <span class="font-mono text-sm break-words">*italic*</span>, `<span class="font-mono text-sm break-words"> </span>code<span class="font-mono text-sm break-words"> </span>` and links.</p>
+      <h2 id="progress-on-boards-and-in-my-work" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Progress on boards and in My work</h2>
+      <p class="text-muted mb-4">Cards and rows on Plan and on boards show how far the checklist is, such as <strong class="text-text">5/12</strong>: green when it is finished, amber when a line is overdue.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-plan.png" alt="Plan with the checklist&#x27;s progress on each work item" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-plan.png</p>
+          <p class="text-xs text-muted max-w-md">Plan with the checklist's progress on each work item</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Plan with the checklist's progress on each work item</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">My work → Checklists</strong> lists the lines given to you from every space, by due date. Tick them there, or open the work item.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-my-work.png" alt="My work → Checklists with overdue, today&#x27;s and later lines" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-my-work.png</p>
+          <p class="text-xs text-muted max-w-md">My work → Checklists with overdue, today's and later lines</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">My work → Checklists with overdue, today's and later lines</figcaption>
+      </figure>
+      <p class="text-muted mb-4">People are told when someone gives them a line, and reminded once on the day a line is due. A space can turn either off.</p>
+      <h2 id="templates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Templates</h2>
+      <p class="text-muted mb-4">A template is a ready checklist. Some add themselves; others are offered under <strong class="text-text">Add template</strong> on the work item.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Templates</th><th>Where</th><th>Who</th></tr></thead><tbody><tr><td>Default templates, for every space or the ones you name</td><td><strong class="text-text">Administration → Planner configuration → Checklists</strong></td><td>Planner administrators</td></tr><tr><td>A space's own templates</td><td><strong class="text-text">Space setup → Checklists</strong></td><td>People with <strong class="text-text">Manage checklist templates</strong> in the space</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-default-templates.png" alt="Planner configuration → Checklists with the default templates" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-default-templates.png</p>
+          <p class="text-xs text-muted max-w-md">Planner configuration → Checklists with the default templates</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Planner configuration → Checklists with the default templates</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start one</span> &mdash; Choose <strong class="text-text">New template</strong>, or <strong class="text-text">Ready-made templates</strong> to start from one of ours.</li><li class="pl-2"><span class="text-text font-medium">Write the lines</span> &mdash; Use the same Markdown. <span class="font-mono text-sm break-words">@assignee</span> and <span class="font-mono text-sm break-words">@reporter</span> become the work item's people, and <span class="font-mono text-sm break-words">due:+3d</span> a day three days after the template is added. You can also import a CSV or Markdown file.</li><li class="pl-2"><span class="text-text font-medium">Choose the types</span> &mdash; Under <strong class="text-text">For these types</strong>, tick the types of work item it is for. None ticked means every type.</li><li class="pl-2"><span class="text-text font-medium">Choose when</span> &mdash; Under <strong class="text-text">Add it</strong>: <strong class="text-text">By hand only</strong>, <strong class="text-text">When a work item is created</strong>, <strong class="text-text">When a work item gets a status</strong>, or <strong class="text-text">As soon as the conditions fit</strong> (type, priority or labels).</li><li class="pl-2"><span class="text-text font-medium">Save</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-template.png" alt="A template with its lines, types and rule" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-template.png</p>
+          <p class="text-xs text-muted max-w-md">A template with its lines, types and rule</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A template with its lines, types and rule</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Space setup → Checklists</strong> also shows what each type of work item gets. There a space admin switches a default template off, gives it a rule of its own, or copies it to change it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-space-templates.png" alt="Space setup → Checklists: what each type gets, the space&#x27;s templates and the default ones" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-space-templates.png</p>
+          <p class="text-xs text-muted max-w-md">Space setup → Checklists: what each type gets, the space's templates and the default ones</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space setup → Checklists: what each type gets, the space's templates and the default ones</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Copies or links.</strong> Normally a work item gets its own copy, and later changes to the template don't touch it. With <strong class="text-text">Keep work items linked to this template</strong>, unfinished work items follow the template within a few minutes. The text of linked lines is changed in the template only.</li><li><strong class="text-text">Add to work items</strong> adds a template to existing unfinished work items. Items that have it already are left alone.</li><li>A template that adds itself does so once per work item. If you remove its lines, they stay away.</li></ul>
+      <h2 id="hold-work-back-until-lines-are-finished" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Hold work back until lines are finished</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">Rules</strong>, a space admin can keep work items out of a status, such as Done, until the required lines, every line or the lines of one section are finished. It is off until you add a rule. The checklist says what is missing, and whoever moves the item too early is told which lines are open.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/checklists-rules.png" alt="A rule that holds work items back from Done, and the other rules of the space" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">checklists-rules.png</p>
+          <p class="text-xs text-muted max-w-md">A rule that holds work items back from Done, and the other rules of the space</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A rule that holds work items back from Done, and the other rules of the space</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The same page sets the statuses in which a checklist is read-only, and lets people tick their own lines on items they can only view (off by default). Rules in <strong class="text-text">Planner configuration → Checklists</strong> are the starting point for spaces that saved none of their own.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">If the plugin can't answer, for example while it restarts, the move goes through.</p></div>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Permissions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Permission</th><th>Lets people</th><th>Given to, in the default permission scheme</th></tr></thead><tbody><tr><td>Tick checklist lines</td><td>Set the status of lines on items they can edit</td><td>Contributors, managers, admins</td></tr><tr><td>Edit checklists</td><td>Add, change, move and delete lines, add templates</td><td>Contributors, managers, admins</td></tr><tr><td>Manage checklist templates</td><td>Create templates in the space and choose when they are added</td><td>Managers, admins</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Everyone who can see a work item sees its checklist. Spaces with a <a href="permission-schemes.html" class="text-cta hover:underline">permission scheme</a> of their own don't get these permissions by themselves: add them to the scheme's roles.</p>
+      <h2 id="search-reports-and-dashboards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Search, reports and dashboards</h2>
+      <p class="text-muted mb-4">Use these in <a href="search-and-filters.html" class="text-cta hover:underline">search</a> and saved filters, such as <span class="font-mono text-sm break-words">key in checklistOpen()</span>. Most take a space's key to look in one space only.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>Finds work items</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">checklistOpen()</span></td><td>with open lines</td></tr><tr><td><span class="font-mono text-sm break-words">checklistDone()</span></td><td>whose checklist is finished</td></tr><tr><td><span class="font-mono text-sm break-words">checklistRequiredOpen()</span></td><td>with open required lines</td></tr><tr><td><span class="font-mono text-sm break-words">checklistOverdue()</span></td><td>with an overdue line</td></tr><tr><td><span class="font-mono text-sm break-words">checklistMine()</span></td><td>with an open line for you</td></tr><tr><td><span class="font-mono text-sm break-words">checklistTemplate("Definition of done")</span></td><td>that have the template</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Insights → Plugin reports</strong> has <strong class="text-text">Checklist lines by template</strong>. Dashboards offer <strong class="text-text">Checklist completion</strong>, <strong class="text-text">Open checklist lines by person</strong> and <strong class="text-text">My checklist lines</strong> under <strong class="text-text">From plugins</strong>.</p>
+      <h2 id="automations-and-kee" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Automations and Kee</h2>
+      <p class="text-muted mb-4"><a href="automation.html" class="text-cta hover:underline">Automations</a> can start when a checklist is completed, a line changes status or is assigned, or a template is added. They can add a template and set the status of lines.</p>
+      <p class="text-muted mb-4"><a href="kee.html" class="text-cta hover:underline">Kee</a> can read a checklist, list the templates, add lines, set a line's status and add a template. It proposes changes, and you apply them.</p>
+      <h2 id="limits-and-data" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Limits and data</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>200 lines on a work item, sections included; 100 lines in a template; 50 templates in a space and 200 default ones; 20 statuses of your own.</li><li>The history of a checklist is kept for 365 days.</li><li>Checklists live in the plugin's own part of the database, apart from work items. Uninstalling the plugin asks whether to keep them.</li><li>A work item deleted for good takes its checklist with it, at the latest the next night.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

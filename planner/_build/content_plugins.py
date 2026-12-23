@@ -11,6 +11,7 @@ PLUGINS = [
         blocks=[
             P("Plugins can add to Agile Planner: tabs in a space, panels and tabs on work items, buttons on a board's toolbar, panels on releases, report pages, badges on board cards, reports on the Insights tab, field types, workflow rules, PQL functions and configuration packs. A plugin works in a space only when that space's admins turn it on. Field types, workflow rules and PQL functions are installation-wide, set up by Agile Planner administrators."),
             NOTE("Plugins in Agile Planner need **Pro**. An administrator first installs the plugin and approves its permissions under **System and access → Plugins**."),
+            P("Agile Planner comes with one plugin of its own: [Checklists](checklists.html) on work items, with templates."),
             H("Turn a plugin on in a space"),
             STEPS([
                 "Open the page|Open **Space setup** and choose **Connections → Space plugins**.",
