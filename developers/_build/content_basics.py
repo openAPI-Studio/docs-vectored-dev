@@ -195,7 +195,7 @@ BASICS = [
         "blocks": [
             P("`plugin.yaml` is the plugin's contract with the administrator who installs it: what it is, what it may do, where it appears and what it needs. The server checks it on upload and refuses a package whose manifest is wrong, so most mistakes show up before anyone runs the code."),
             H("Identity"),
-            FILE("plugin.yaml", "name: osv-lite                  # how it's shown and addressed; lowercase, digits and -\nid: com.example.osv-lite        # permanent: names its data, bound to its signing key\nversion: 1.2.0                  # semantic version; raise it with every package\ntitle: {en: OSV scanner, de: OSV-Scanner}  # optional: the display name, by language\ntype: embedded\ndescription: Checks the components listed in SBOMs against OSV.dev.\nauthor: Example Ltd\nicon: ui/icon.svg               # optional: an SVG in the package, drawn in the theme's colour\ndocsUrl: https://example.com/osv-lite\nrequires: {pluginApi: 1}        # the plugin API version this needs\n"),
+            FILE("plugin.yaml", "name: osv-lite                  # how it's shown and addressed; lowercase, digits and -\nid: com.example.osv-lite        # permanent: names its data, bound to its signing key\nversion: 1.3.0                  # semantic version; raise it with every package\ntitle: {en: OSV scanner, de: OSV-Scanner}  # optional: the display name, by language\ntype: embedded\ndescription: Checks the components listed in SBOMs against OSV.dev.\nauthor: Example Ltd\nicon: ui/icon.svg               # optional: an SVG in the package, drawn in the theme's colour\ndocsUrl: https://example.com/osv-lite\nrequires: {pluginApi: 1}        # the plugin API version this needs\n"),
             UL([
                 "`id` is permanent. Use a reverse domain you control. It is required when the plugin keeps data (`db:own`, `kv:own`): the data is named after it, and the first install binds it to your signing key.",
                 f"`requires.pluginApi` is the lowest plugin API the plugin needs (this is {PLUGIN_API}). A server with an older API refuses the package with a clear message instead of failing at a call. Always set it.",
@@ -217,6 +217,7 @@ BASICS = [
                 ["Read artifacts and their documentation (Depotex, in AI tools)", "`artifacts:read`, `docs:search`", "`mcp`"],
                 ["Quarantine, release and promote (Depotex, in AI write tools)", "`artifacts:write`", "`mcp`"],
                 ["Call the REST API from its screens as the viewer", "`api:explore`", "`ui.slots`"],
+                ["Read or change the product's work items as the person using the plugin (the Agile Planner)", "`items:read`, `items:write`", "`requires.pluginApi: 3`"],
                 ["Add to a product's extension points (products that offer them)", "`extends:points`", "`extends`, `id`"],
                 ["Take data from outside systems (products that offer it)", "`inbound:receive`", "`inbound`"],
                 ["Run scheduled tasks (products that offer them)", "`tasks:schedule`", "`tasks`"],

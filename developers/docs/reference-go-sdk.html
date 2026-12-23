@@ -39,7 +39,7 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.2.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
+      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.3.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm .
 # or let pluginpack build, then zip and sign:
 pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
@@ -72,7 +72,9 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
       <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">PutFile(item Item, name string, data []byte) (*File, error)</span></td><td>Stores a file on an item (at most 8 MiB in one call, and the manifest's storage.files.maxFileMiB), counted in the plugin's quota. The call acts for the person it is made for (a screen's or a tool's), who must be able to change the item; in a task or an after-event, as the plugin's background work, which the product may refuse. Errors: not_found (no such item, or not visible), permission_denied, too_large, quota_exceeded, invalid (the product refused the name or type).</td></tr><tr><td><span class="font-mono text-sm break-words">ListFiles(item Item) ([]File, error)</span></td><td>Lists the plugin's files on an item, newest first (at most 200).</td></tr><tr><td><span class="font-mono text-sm break-words">GetFile(id string) (*File, error)</span></td><td>Returns one of the plugin's files.</td></tr><tr><td><span class="font-mono text-sm break-words">ReadFile(id string, offset, length int64) (data []byte, eof bool, err error)</span></td><td>Reads up to length bytes (at most 1 MiB) of a file from offset; eof is true once the end is read.</td></tr><tr><td><span class="font-mono text-sm break-words">LinkFile(id string) (*FileLink, error)</span></td><td>Returns a FileLink to a file for the person the call is for (a screen's, an extension's or a tool's call; refused in tasks).</td></tr><tr><td><span class="font-mono text-sm break-words">DeleteFile(id string) error</span></td><td>Deletes one of the plugin's files.</td></tr><tr><td><span class="font-mono text-sm break-words">FilesUsage() (*FileUsage, error)</span></td><td>Returns the plugin's files in all, against its quota.</td></tr></tbody></table></div>
       <h2 id="errors" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Errors</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">(e *HostError) Error() string</span></td><td></td></tr></tbody></table></div>
-      <h2 id="types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Types</h2>
+      <h2 id="other-functions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Other functions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">OnPersonalData(fn func(PersonalDataCall) PersonalDataResult)</span></td><td>Registers the handler of personal data requests.</td></tr><tr><td><span class="font-mono text-sm break-words">CallProduct(name string, args, out any) error</span></td><td>Asks the product the plugin extends to do one of its calls (its documentation lists them and their arguments), such as reading work items' facts, and decodes the answer into out (nil: ignored). It acts for the person the plugin's call is for, with their access; in an after-event or a scheduled task there is no person, and the product answers only for places where the plugin is switched on. Reading needs the permission items:read, changing something items:write (telling people something alerts:create), each with requires.pluginApi: 3. A call that changes something works only where the plugin was called for a change: a screen's action declared write (ExtensionCall.Write), an after-event, a task, an automation action. Never in a tool call of an AI application. A refused call returns a *HostError: not_found (missing, or not visible to the person), permission_denied, invalid (the message starts with the product's reason).</td></tr></tbody></table></div>
+      <h2 id="types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Types</h2>
       <p class="text-muted mb-4">The types handlers receive and return, as declared in the SDK.</p>
       <p class="text-muted mb-4"><strong class="text-text">Alert</strong>: An alert the plugin sends (needs the alerts:create permission).</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Alert struct {
@@ -187,14 +189,17 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">ExtensionCall</strong>: A call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ExtensionCall struct {
-	Point            string          `json:&quot;point&quot;`
-	Key              string          `json:&quot;key&quot;`
-	Scope            *Scope          `json:&quot;scope,omitempty&quot;`
-	Viewer           int64           `json:&quot;viewer,omitempty&quot;`
-	AccessGeneration string          `json:&quot;accessGeneration,omitempty&quot;`
-	Config           json.RawMessage `json:&quot;config,omitempty&quot;`
-	Input            json.RawMessage `json:&quot;input&quot;`
-	Settings         Settings        `json:&quot;settings&quot;`
+	Point            string `json:&quot;point&quot;`
+	Key              string `json:&quot;key&quot;`
+	Scope            *Scope `json:&quot;scope,omitempty&quot;`
+	Viewer           int64  `json:&quot;viewer,omitempty&quot;`
+	AccessGeneration string `json:&quot;accessGeneration,omitempty&quot;`
+	// Write: the call is made for a change, so product calls that change
+	// something work in it (CallProduct); in others they are refused.
+	Write    bool            `json:&quot;write,omitempty&quot;`
+	Config   json.RawMessage `json:&quot;config,omitempty&quot;`
+	Input    json.RawMessage `json:&quot;input&quot;`
+	Settings Settings        `json:&quot;settings&quot;`
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">ExtensionResult</strong>: The answer: Output (it must fit the point's answer schema, else it counts as a failure), or Error.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ExtensionResult struct {
@@ -233,6 +238,18 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Item struct {
 	Kind string `json:&quot;kind&quot;`
 	ID   string `json:&quot;id&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">PersonalDataCall</strong>: Asks the plugin about what it keeps about a person (manifest personalData: true, requires.pluginApi: 3). Export: answer it. Otherwise the person was erased: delete it or make it nameless.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type PersonalDataCall struct {
+	Export   bool     `json:&quot;-&quot;`
+	User     int64    `json:&quot;user&quot;`
+	Settings Settings `json:&quot;settings&quot;`
+}</code></pre>
+      <p class="text-muted mb-4"><strong class="text-text">PersonalDataResult</strong>: The answer: Data (an export; nil when there is nothing), Again when a batch is erased and more is left (at most 20 times in a row), or Error (an erasure is asked again later).</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type PersonalDataResult struct {
+	Data  any    `json:&quot;data,omitempty&quot;`
+	Again bool   `json:&quot;again,omitempty&quot;`
+	Error string `json:&quot;error,omitempty&quot;`
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">Request</strong>: An HTTP request to a URL on the manifest's outbound list.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type Request struct {
