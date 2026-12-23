@@ -259,6 +259,7 @@ window.VC_NEW = {
   "planner/docs/ceremonies.html": "2026-12-14",
   "planner/docs/changelog.html": "2026-12-04",
   "planner/docs/chat-apps.html": "2026-12-14",
+  "planner/docs/checklists.html": "2026-12-23",
   "planner/docs/collaboration.html": "2026-12-06",
   "planner/docs/configuration-health.html": "2026-12-04",
   "planner/docs/csv-import.html": "2026-12-22",
