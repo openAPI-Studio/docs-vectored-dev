@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-316 screenshots. Save each one into `planner/assets/` using the
+311 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -162,28 +162,26 @@ realistic but fictional names and figures rather than real people's data.
       The Move dialog
 - [ ] `boards-backlog.png`
       A Scrum backlog with a team estimation round
-- [ ] `boards-settings.png`
-      Board settings: columns with WIP limits and statuses
-- [ ] `boards-settings-scrum.png`
-      Board settings of a Scrum board, without the Kanban flow settings
 
 ## Sprint board
 
-- [ ] `sprint-board.png`
+- [x] `sprint-board.png`
       The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature
 - [ ] `sprint-board-picker.png`
       The Sprint picker open, with the running sprint, a sprint not started and All work on this board
-- [ ] `sprint-board-details.png`
+- [x] `sprint-board-details.png`
       Board details: load per person, scope changes since the start, and limits, idle work and burndown
 - [ ] `sprint-board-lanes.png`
       The Lanes switch open, and lanes by feature with the No feature lane at the bottom
-- [ ] `sprint-board-move-undo.png`
+- [x] `sprint-board-move-undo.png`
       A card just moved, with the message that says where it went and Undo
+- [x] `board-card-menu.png`
+      A card's menu on the Sprint board, open on Move to sprint
 
 ## Kanban board
 
-- [ ] `kanban-board.png`
-      The Kanban board: the summary line with cycle time and throughput, an Expedite lane, a split column and cards with their age
+- [x] `kanban-board.png`
+      The Kanban board in lanes by class of service, with the Expedite lane and its policy on top
 - [ ] `kanban-board-details.png`
       Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow
 - [ ] `kanban-board-card-age.png`
@@ -193,8 +191,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Program board
 
-- [ ] `program-board.png`
-      The new program board: iterations as columns, a row per team with planned points, milestones and cards with their dependencies
+- [x] `program-board.png`
+      The program board: iterations as columns, a row per team with planned points, and cards with their dependencies
 - [ ] `program-board-objectives.png`
       The program board with rows by objective
 - [ ] `program-board-confirm-dependency.png`
@@ -202,11 +200,11 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `program-board-plan-dialog.png`
       The Plan dialog with the iteration picker and Where its stories put it
 - [ ] `program-board-settings.png`
-      Board settings of a program board: Rows and iterations, Dependencies, Cards, Suggestions and Screen
+      Board settings of a program board: Rows and iterations, Dependencies, Cards and Suggestions
 
 ## Board settings
 
-- [ ] `board-settings-general.png`
+- [x] `board-settings-general.png`
       Board settings, General
 - [ ] `board-settings-columns.png`
       Board settings, Columns and limits: a row per column with its statuses and limit, and one column's More settings open
@@ -242,34 +240,27 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `standup-wrap-up.png`
       The standup's wrap-up step with the sprint goal, what is done and the pace
 
-## What changed on boards
-
-- [ ] `boards-try-new.png`
-      A classic board with the offer A new look for this board is ready. and Try the new board
-- [ ] `boards-back-to-classic.png`
-      More board actions on the new board with Back to the classic board and Use the classic board for everyone
-
 ## Sprints
 
-- [ ] `sprints-plan.png`
-      The Plan tab with a running and a future sprint, the load per person and the backlog
-- [ ] `sprints-plan-view-options.png`
+- [x] `sprints-plan.png`
+      The Plan tab with the running sprint, its load per person and its items, and the next sprint
+- [x] `plan-row-menu.png`
+      A row's menu on the Plan tab
+- [x] `sprints-plan-view-options.png`
       The Plan tab's View options with swimlanes by assignee
 - [ ] `sprints-start.png`
       The Start sprint dialog
-- [ ] `sprints-strip.png`
-      The sprint strip with its burndown and watch list
 - [ ] `sprints-complete.png`
       The Complete sprint dialog
 
 ## Releases & components
 
-- [ ] `releases-list.png`
-      A space's releases and its components
-- [ ] `releases-release-dialog.png`
+- [x] `releases-list.png`
+      A space's Releases page with its upcoming releases, their dates and progress
+- [x] `releases-release-dialog.png`
       Releasing a version with open items
-- [ ] `releases-page.png`
-      A release's page with its progress and known issues
+- [x] `releases-page.png`
+      A release's page with its progress, open and done items
 
 ## Insights & reports
 
@@ -281,8 +272,6 @@ realistic but fictional names and figures rather than real people's data.
       Cumulative flow over 90 days
 - [ ] `insights-control-chart.png`
       The control chart with the median and 85th percentile lines
-- [ ] `sprint-strip-burndown.png`
-      The sprint strip with its small burndown
 
 ## Dashboards
 
@@ -445,8 +434,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Ceremonies
 
-- [ ] `ceremonies-bar.png`
-      The ceremonies bar on a Scrum board's Sprint tab
+- [x] `ceremonies-menu.png`
+      The Ceremonies menu in a Sprint board's header
 - [ ] `ceremonies-standup.png`
       Standup mode: one person's items with the goals, idle and flagged badges and the timer
 - [ ] `ceremonies-review.png`
@@ -701,8 +690,6 @@ realistic but fictional names and figures rather than real people's data.
       A forecast of when the board's open items will be done, with 50%, 85% and 95% dates
 - [ ] `portfolio-epic-forecast-off.png`
       An epic's panel whose forecast needs flow metrics turned on
-- [ ] `flow-strip-kanban.png`
-      A Kanban board with the flow strip above its columns
 - [ ] `flow-gadgets.png`
       A dashboard with the Throughput, Forecast and DORA metrics gadgets
 

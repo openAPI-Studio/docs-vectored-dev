@@ -1,19 +1,19 @@
-"""Flow metrics and forecasts: the Insights flow reports, forecasts, the Kanban flow strip and the flow gadgets."""
+"""Flow metrics and forecasts: the Insights flow reports, forecasts, the figures on Kanban boards and the flow gadgets."""
 from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT
 
 FLOW = [
     ("flow-metrics", dict(
         label="Flow metrics & forecasts", title="Flow metrics and forecasts", icon="activity",
-        desc="Throughput, cycle time, aging work, active time, sprint health, Monte Carlo forecasts, DORA and multi-team flow metrics, and the Kanban flow strip",
+        desc="Throughput, cycle time, aging work, active time, sprint health, Monte Carlo forecasts, DORA and multi-team flow metrics, and the figures on Kanban boards",
         keywords=["flow", "flow metrics", "throughput", "cycle time", "scatter", "aging", "aging wip", "work in progress",
                   "active time", "sprint health", "forecast", "monte carlo", "when will it be done", "how many",
                   "dora", "deployment frequency", "lead time for changes", "change failure rate", "time to restore",
                   "multi-team flow", "work in progress", "work mix", "flow strip", "sle",
                   "service level expectation", "gadget", "reports:view"],
         blocks=[
-            P("Flow metrics show how work moves through a board: how much gets done, how long it takes, what is getting old, and when the rest is likely to be done. They are rebuilt from each item's history, so they are exact after the fact. Once a space turns them on, you find them in its **Insights** tab, in the flow strip over its Kanban board, and as dashboard gadgets."),
+            P("Flow metrics show how work moves through a board: how much gets done, how long it takes, what is getting old, and when the rest is likely to be done. They are rebuilt from each item's history, so they are exact after the fact. Once a space turns them on, you find them in its **Insights** tab, on its Kanban board, and as dashboard gadgets."),
             H("Turn flow metrics on"),
-            P("Flow metrics are off in every space until someone turns them on: **Space setup → Features → Flow metrics** in the space (needs **space:settings**). While they are off, the space shows no flow strip on its boards, Insights lists no throughput, cycle time, aging work in progress, sprint health, active time, forecast or multi-team flow metrics, and no forecast is worked out for it."),
+            P("Flow metrics are off in every space until someone turns them on: **Space setup → Features → Flow metrics** in the space (needs **space:settings**). While they are off, its boards show no flow figures and no ages against a target, Insights lists no throughput, cycle time, aging work in progress, sprint health, active time, forecast or multi-team flow metrics, and no forecast is worked out for it."),
             SHOT("space-settings-features-flow-metrics.png", "Space setup → Features with the Flow metrics switch on"),
             P("Multi-team flow metrics need both [multi-team planning](multi-team-planning.html#turn-multi-team-planning-on-in-a-space) and Flow metrics turned on in the space. DORA metrics don't depend on this switch: they are listed once the space has a repository."),
             P("Like every report, they need **View reports** in the space and count only the items you can see, so two people can see different numbers. Figures can lag a change on the board by up to a minute."),
@@ -52,10 +52,9 @@ FLOW = [
             P("A new forecast is worked out in the background: the report says **Working out the forecast** and shows the answer a moment later, on its own. A forecast is kept for an hour, so asking again gives the same answer. A date further than two years away can't be asked for, and a board that finished nothing in the last 12 weeks has nothing to forecast."),
             NOTE("A [portfolio](portfolios.html#the-portfolio-kanban) epic's panel uses the same forecast for the epic's open items. When flow metrics are off in the spaces it would read, the panel shows the number of open items and says that forecasts need flow metrics turned on in Space setup."),
             SHOT("portfolio-epic-forecast-off.png", "An epic's panel whose forecast needs flow metrics turned on"),
-            H("The flow strip on Kanban boards"),
-            P("A Kanban board shows **Flow at a glance** above its columns: items in progress against the WIP limit, items finished this week, the 85th percentile cycle time, items past their SLE and, with Pro, active time. The WIP limit is the sum of the in-progress columns' limits, and is left out when one of them has none."),
-            SHOT("flow-strip-kanban.png", "A Kanban board with the flow strip above its columns"),
-            NOTE("The flow strip shows only on Kanban boards over one space that turned flow metrics on, to people who hold **View reports** there. Scrum boards, boards over several spaces, spaces with flow metrics off and public readers don't get it; the same figures are in the Insights flow reports."),
+            H("Flow figures on Kanban boards"),
+            P("A Kanban board's summary line shows the cycle time, the throughput, the oldest item in flight and, with Pro, a forecast; each card in progress shows its age against its target; **Details** adds the cycle time by class of service, the oldest work and the limits. See [Kanban board](kanban-board.html#the-summary-line)."),
+            NOTE("The figures show to people who hold **View reports** in a space that turned flow metrics on. Scrum boards and public readers don't get them; the reports are in Insights."),
             H("Flow gadgets"),
             P("Seven gadgets put the flow reports on a [dashboard](dashboards.html#gadgets): **Throughput**, **Cycle time scatter**, **Aging work in progress** and, with Pro, **Active time**, **Forecast** and **DORA metrics**; with Enterprise, **Multi-team flow metrics**. Each is set to a board (DORA to a space; multi-team flow metrics to some spaces), for a period of at most a year. All but **DORA metrics** are offered only while at least one space has [flow metrics turned on](#turn-flow-metrics-on), and count only spaces that have."),
             SHOT("flow-gadgets.png", "A dashboard with the Throughput, Forecast and DORA metrics gadgets"),
