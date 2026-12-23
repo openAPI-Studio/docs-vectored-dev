@@ -241,6 +241,11 @@
           "key": "priority",
           "type": "int",
           "doc": "before-hooks: lower runs first (0–1000)"
+        },
+        {
+          "key": "fallback",
+          "type": "string",
+          "doc": "Fallback is what the plugin suggests when a before-hook of its own can't answer, on events a product scopes to its places: \"open\" (the action goes on: the hook only helps) or empty (the event's default). Someone who manages the place can choose otherwise; a security event always refuses. Needs requires.pluginApi: 3."
         }
       ]
     },
