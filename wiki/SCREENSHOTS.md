@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-394 screenshots. Save each one into `wiki/assets/` using the
+400 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -1070,6 +1070,21 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Database: the connection, two stored logins with Rotate now, the rotation schedule and the servers
 - [ ] `database-rotate.png`
       The Rotate now dialog names the login that gets a new password
+
+## Two-step verification
+
+- [ ] `two-step-setup.png`
+      Setting up an authenticator app: the QR code, the key to type by hand, and the first code
+- [ ] `login-two-step.png`
+      The second step of signing in: the 6-digit code, or a recovery code instead
+- [ ] `two-step-recovery-codes.png`
+      The ten recovery codes, shown once, with Copy, Download and Print
+- [ ] `profile-two-step-card.png`
+      Two-step verification in the profile settings once it is on
+- [ ] `settings-security-two-step.png`
+      Settings → Security → Two-step verification, with the number of people the change reaches
+- [ ] `users-two-step.png`
+      Settings → Users with the Two-step badge
 
 ## Set up Workbench
 

@@ -173,6 +173,11 @@ _PLATFORM_EVENTS = [
         ['`auth.login.failed`', 'after', 'no', 'A sign-in is refused (wrong credentials, inactive or locked account).'],
         ['`auth.logout`', 'after', 'no', 'A user signs out.'],
         ['`auth.session.revoke`', 'after', 'no', 'Sessions are ended (by the user, an admin or the system).'],
+        ['`auth.mfa.enable`', 'after', 'no', 'A person turns on two-step verification'],
+        ['`auth.mfa.disable`', 'after', 'no', 'A person turns off their two-step verification'],
+        ['`auth.mfa.reset`', 'after', 'no', 'An administrator, or `--reset-mfa` on the server, removes a person’s two-step verification'],
+        ['`auth.mfa.recovery_codes.regenerate`', 'after', 'no', 'A person makes a new set of recovery codes'],
+        ['`auth.mfa.recovery_code.use`', 'after', 'no', 'A recovery code is used to sign in'],
         ['`mcp.key.create`', 'before, after', 'yes · policies', "A person makes an MCP key: a static key an AI agent without OAuth uses on one plugin's MCP server, acting as that person until it expires."],
         ['`mcp.key.revoke`', 'before, after', 'yes · policies', 'An MCP key is revoked by its owner or an administrator; it stops working at once on every server.'],
         ['`oauth.client.create`', 'before, after', 'yes', 'An OAuth application is registered: it can then ask people to let it act for them.'],
@@ -219,6 +224,7 @@ _PLATFORM_EVENTS = [
     ]),
     ('Security', [
         ['`auth.session_policy.update`', 'before, after', 'yes', 'The session policy (idle timeout, maximum length, Remember me, sessions per person) changes.'],
+        ['`auth.mfa.policy.update`', 'before, after', 'yes', 'Who must use two-step verification, or the days to set it up, changes'],
         ['`security.captcha.update`', 'before, after', 'yes', 'The CAPTCHA settings change: provider, keys, or which events ask for a CAPTCHA.'],
     ]),
     ('Settings', [
@@ -348,6 +354,7 @@ PLATFORM_OPERATE = [
                 ["AI default model", "Kee is on but has no default model, or the default's provider hasn't been tested since it changed", "The default model's provider rejects its credentials or keeps failing"],
                 ["AI providers (each server)", "", "This server's last call to a provider failed (network, proxy, credentials or role)"],
                 ["Secure cookies (each server)", "`AUTH_COOKIE_SECURE=false` while the Wiki is reached at an address other than localhost, so session cookies could travel over plain HTTP. Serve the Wiki over HTTPS (or terminate TLS in a reverse proxy in front of it) and remove the setting", ""],
+                ["Server clock (each server)", "The server's clock is more than 30 seconds from the database's: right codes from authenticator apps may be refused there ([two-step verification](two-step-verification.html)). Turn on time synchronization (NTP)"],
             ]),
             P("A check that doesn't answer within its time limit (usually 20 seconds) counts as a problem. A server that doesn't report within five minutes is marked as not reporting."),
 
