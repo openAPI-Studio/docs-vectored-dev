@@ -185,7 +185,10 @@ pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
 	OrgID      *int64         `json:&quot;orgId,omitempty&quot;`
 	DeliveryID int64          `json:&quot;deliveryId,omitempty&quot;` // after: stable across retries
 	Attempt    int            `json:&quot;attempt,omitempty&quot;`
-	Settings   Settings       `json:&quot;settings&quot;`
+	// Locale is the language of the person a before-event waits for (&quot;de&quot;),
+	// where the product tells it; &quot;&quot; otherwise. Write Deny&#x27;s message in it.
+	Locale   string   `json:&quot;locale,omitempty&quot;`
+	Settings Settings `json:&quot;settings&quot;`
 }</code></pre>
       <p class="text-muted mb-4"><strong class="text-text">ExtensionCall</strong>: A call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">type ExtensionCall struct {

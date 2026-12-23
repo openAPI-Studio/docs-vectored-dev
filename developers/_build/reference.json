@@ -1451,7 +1451,7 @@
       },
       {
         "name": "Event",
-        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\tSettings   Settings       `json:\"settings\"`\n}",
+        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\t// Locale is the language of the person a before-event waits for (\"de\"),\n\t// where the product tells it; \"\" otherwise. Write Deny's message in it.\n\tLocale   string   `json:\"locale,omitempty\"`\n\tSettings Settings `json:\"settings\"`\n}",
         "doc": "Event is what the host sends for each subscribed event.",
         "file": "guest.go"
       },

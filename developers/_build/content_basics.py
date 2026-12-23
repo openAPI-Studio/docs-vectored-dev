@@ -276,6 +276,7 @@ BASICS = [
             TABLE(["Field", "What it is"], [
                 ["`Phase`", "`before` or `after`."],
                 ["`Event`", "The event's name, such as `depot.repository.create`. One handler gets every event the plugin subscribed to."],
+                ["`Locale`", "Before-events only: the language of the person who is waiting, such as `de`, where the product tells it (Agile Planner does). Write the message of `guest.Deny` in it; empty: use English."],
                 ["`Payload`", "The event's fields. Before: what is about to happen. After: what happened. Sensitive fields (passwords, tokens) are never included."],
                 ["`Actor`", "Who did it: a user name, or `plugin:<name>` when a plugin did."],
                 ["`OrgID`", "The organisation, where the product has one."],
