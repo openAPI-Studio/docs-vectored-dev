@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-414 screenshots. Save each one into `wiki/assets/` using the
+424 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -632,6 +632,15 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-looks-kee-proposal.png`
       Ask Kee proposing a new space look: the look now and after, with Apply
 
+## Export a space
+
+- [ ] `export-import-tab.png`
+      Space settings → Export & import: the space's exports with their status, size and expiry, and Export space…
+- [ ] `export-space-dialog.png`
+      The Export space dialog: the whole space or one page tree, and what to include
+- [ ] `export-page-tree-menu.png`
+      A page's ⋯ menu with Export this page tree…
+
 ## Macro toolkit
 
 - [ ] `editor-insert-plugin-group.png`
@@ -875,6 +884,23 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `search-engines-and-robots-settings.png`
       Settings → Security → Search engines: the three choices and what robots.txt serves now
+
+## Space exports and restore
+
+- [ ] `space-exports-settings.png`
+      Settings → Space exports: storage used and the export settings
+- [ ] `space-exports-list.png`
+      All exports: Download, Keep or Stop keeping, and Delete, with the Kept and Full badges
+- [ ] `import-space-upload.png`
+      A checked archive: the space, what it holds, the people found here, and "Made by this wiki and unchanged since"
+- [ ] `import-space-key-taken.png`
+      The archive's key is taken: free keys suggested, the new space's name and visibility
+- [ ] `import-space-update.png`
+      Into an existing space with Update the pages an earlier import made ticked
+- [ ] `import-space-update-report.png`
+      The report of an update: pages unchanged, nothing written twice, the whiteboard kept
+- [ ] `import-space-report.png`
+      The report of an import as a new space
 
 ## Set up Kee
 

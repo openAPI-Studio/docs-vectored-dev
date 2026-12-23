@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sprints — Agile Planner Docs</title>
-  <meta name="description" content="Plan sprints on the Plan tab, set capacity, start and complete them, and follow them in the sprint strip">
+  <meta name="description" content="Plan sprints on the Plan tab, set capacity, start and complete them, and follow the running one">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -34,27 +34,41 @@
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
       <h1 class="vc-h1">Sprints</h1>
-      <p class="vc-lede">Plan sprints on the Plan tab, set capacity, start and complete them, and follow them in the sprint strip</p>
+      <p class="vc-lede">Plan sprints on the Plan tab, set capacity, start and complete them, and follow the running one</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
       <p class="text-muted mb-4">A sprint is a time-boxed iteration of a Scrum board: you plan it from the backlog, start it, work it on the board and complete it. Each sprint has a name, an optional goal, a start and an end date, and the teams it is for. Every sprint keeps its own address, which stays the same when it is renamed. Multi-team spaces call their sprints iterations.</p>
       <figure class="shot mb-6">
-        <img src="../assets/sprints-plan.png" alt="The Plan tab with a running and a future sprint, the load per person and the backlog" loading="lazy"
+        <img src="../assets/sprints-plan.png" alt="The Plan tab with the running sprint, its load per person and its items, and the next sprint" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">sprints-plan.png</p>
-          <p class="text-xs text-muted max-w-md">The Plan tab with a running and a future sprint, the load per person and the backlog</p>
+          <p class="text-xs text-muted max-w-md">The Plan tab with the running sprint, its load per person and its items, and the next sprint</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The Plan tab with a running and a future sprint, the load per person and the backlog</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The Plan tab with the running sprint, its load per person and its items, and the next sprint</figcaption>
       </figure>
       <h2 id="the-plan-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The Plan tab</h2>
-      <p class="text-muted mb-4">The Plan tab stacks the board's open sprints above the backlog. Each sprint is a card with its state, item count, dates and goal, its buttons (<strong class="text-text">Capacity</strong>, <strong class="text-text">Start sprint</strong>, <strong class="text-text">Complete sprint</strong>, <strong class="text-text">Edit</strong>), and a bar per person showing their load against their capacity. The running sprint also shows how much is done, the days left and its burndown. Each row shows the item's key, summary, parent, assignee and estimate; choose the key or the parent to open it in a panel.</p>
-      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Quick filters</strong> of the board narrow the sprints and the backlog; <strong class="text-text">Clear</strong> removes them.</li><li>Choose a person's initials in the space's header to show only their items, with a card of their items, load and items in the sprint. Choose <strong class="text-text">Clear filter</strong> (or the initials again) to show everyone. In a space with more than five members, <strong class="text-text">+N</strong> lists the rest.</li><li><strong class="text-text">View options</strong> changes how the tab looks for you, on this board, in this browser: <strong class="text-text">Swimlanes</strong> (none, by assignee or by parent) with their own load, collapse or expand all lanes, <strong class="text-text">Show parent</strong> beside each summary, and <strong class="text-text">Only children of</strong> a parent item. <strong class="text-text">Reset to default</strong> puts it back.</li><li>Team estimation (the gauge on a row, and the open rounds above the sprints) is shown only to people who hold <strong class="text-text">Run estimation</strong> in the board's spaces. Boards that estimate in tokens also offer the deck choice in View options.</li></ul>
+      <p class="text-muted mb-4">The Plan tab stacks the board's open sprints above the backlog. Each sprint is a card with its state, item count, dates and goal, its buttons (<strong class="text-text">Capacity</strong>, <strong class="text-text">Start sprint</strong>, <strong class="text-text">Complete sprint</strong>, <strong class="text-text">Edit</strong>), and each person's load against their capacity, by name. The running sprint also shows how much is done, the days left and its burndown. Each row shows the item's type, key, summary, parent, owner by name and estimate, in columns that line up; choose the key or the parent to open it in a panel.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Quick filters</strong> of the board narrow the sprints and the backlog; <strong class="text-text">Clear</strong> removes them.</li><li>Choose a person's initials in the space's header to show only their items, with a card of their items, load and items in the sprint. Choose <strong class="text-text">Clear filter</strong> (or the initials again) to show everyone. In a space with more than five members, <strong class="text-text">+N</strong> lists the rest.</li><li><strong class="text-text">View options</strong> changes how the tab looks for you, on this board, in this browser: <strong class="text-text">Swimlanes</strong> (none, by assignee or by parent) with their own load, collapse or expand all lanes, <strong class="text-text">Show parent</strong> beside each summary, and <strong class="text-text">Only children of</strong> a parent item. <strong class="text-text">Reset to default</strong> puts it back.</li><li>Team estimation (in a row's menu, and the open rounds above the sprints) is shown only to people who hold <strong class="text-text">Run estimation</strong> in the board's spaces. Boards that estimate in tokens also offer the deck choice in View options.</li></ul>
+      <h2 id="a-row-s-menu" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. A row's menu</h2>
+      <p class="text-muted mb-4">Right-click a row, choose its <strong class="text-text">…</strong> button, or press Shift+F10 on a focused row: <strong class="text-text">Move to top</strong>, <strong class="text-text">Move up</strong>, <strong class="text-text">Move down</strong> and <strong class="text-text">Move to bottom</strong> of its section, <strong class="text-text">Move to sprint</strong>, <strong class="text-text">Move to backlog</strong>, <strong class="text-text">Set release</strong>, <strong class="text-text">Assign to</strong>, <strong class="text-text">Priority</strong>, <strong class="text-text">Team estimation</strong>, <strong class="text-text">Block…</strong>, <strong class="text-text">Delete</strong>, and <strong class="text-text">Open</strong> and <strong class="text-text">Copy link</strong>. Entries you may not use are left out, and each change offers <strong class="text-text">Undo</strong>. <strong class="text-text">Move to bottom</strong> goes below every item of the backlog, also those not loaded yet.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/plan-row-menu.png" alt="A row&#x27;s menu on the Plan tab" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">plan-row-menu.png</p>
+          <p class="text-xs text-muted max-w-md">A row's menu on the Plan tab</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A row's menu on the Plan tab</figcaption>
+      </figure>
       <figure class="shot mb-6">
         <img src="../assets/sprints-plan-view-options.png" alt="The Plan tab&#x27;s View options with swimlanes by assignee" loading="lazy"
              class="rounded-lg border border-border"
@@ -67,13 +81,13 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Plan tab's View options with swimlanes by assignee</figcaption>
       </figure>
-      <h2 id="planning-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Planning a sprint</h2>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the Plan tab</span> &mdash; In a Scrum or multi-team space, open <strong class="text-text">Plan</strong>. It shows the board's open sprints, then the backlog.</li><li class="pl-2"><span class="text-text font-medium">Create a sprint</span> &mdash; Choose <strong class="text-text">Create sprint</strong>. Leave the name empty for the next number ("Sprint 4"), or name it; add a goal and the dates if you know them.</li><li class="pl-2"><span class="text-text font-medium">Move items into it</span> &mdash; Drag items from the backlog onto the sprint. From the keyboard, focus an item and press Alt with Up or Down to move it to the previous or next section (a sprint or the backlog), or choose <strong class="text-text">Move to</strong> (the arrows on the row) and pick the sprint or the backlog.</li><li class="pl-2"><span class="text-text font-medium">Set capacity</span> &mdash; Choose <strong class="text-text">Capacity</strong> and enter each person's capacity in the board's estimate: story points, hours or items.</li></ol>
+      <h2 id="planning-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Planning a sprint</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the Plan tab</span> &mdash; In a Scrum or multi-team space, open <strong class="text-text">Plan</strong>. It shows the board's open sprints, then the backlog.</li><li class="pl-2"><span class="text-text font-medium">Create a sprint</span> &mdash; Choose <strong class="text-text">Create sprint</strong>. Leave the name empty for the next number ("Sprint 4"), or name it; add a goal and the dates if you know them.</li><li class="pl-2"><span class="text-text font-medium">Move items into it</span> &mdash; Drag items from the backlog onto the sprint. From the keyboard, focus an item and press Alt with Up or Down to move it to the previous or next section (a sprint or the backlog), or use the row's menu.</li><li class="pl-2"><span class="text-text font-medium">Set capacity</span> &mdash; Choose <strong class="text-text">Capacity</strong> and enter each person's capacity in the board's estimate: story points, hours or items.</li></ol>
       <p class="text-muted mb-4">Each sprint shows its items, its load against the capacity, and the load per person (<strong class="text-text">Load per person</strong>). A person over their capacity is marked; load with nobody assigned is shown on its own. Capacity can be set for people who already have items in the sprint.</p>
       <p class="text-muted mb-4">You need <strong class="text-text">Manage sprints</strong> in every space of the board to create, change, start, complete and delete sprints. Moving an item needs <strong class="text-text">Rank backlog</strong> in the item's space, and the right to edit the item.</p>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Moving an item into a sprint is the same change as editing its Sprint field: it shows in the item's history and raises the item's <span class="font-mono text-sm break-words">work_item.update</span> event. You can put an item only into a sprint of a board you can see, and never into a completed sprint. A move changes no status, so the board's WIP limits count the same before and after.</p></div>
       <p class="text-muted mb-4">At most 50 items move at once, and a board has at most 100 open sprints. A Kanban board's sprints (the planning sprints of a Scrumban space) are planned through the <a href="rest-api.html#sprints-releases-and-components" class="text-cta hover:underline">REST API</a> for now; the Plan tab of a Kanban board shows its backlog.</p>
-      <h2 id="starting-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Starting a sprint</h2>
+      <h2 id="starting-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Starting a sprint</h2>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose Start sprint</span> &mdash; On the Plan tab, choose <strong class="text-text">Start sprint</strong> on a future sprint.</li><li class="pl-2"><span class="text-text font-medium">Check the dates and goal</span> &mdash; Both dates are needed to start.</li><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; Choose <strong class="text-text">Start</strong>.</li></ol>
       <p class="text-muted mb-4">Starting records the sprint's committed scope: its items and their estimates at that moment, which the <a href="insights.html#burndown-and-burnup" class="text-cta hover:underline">sprint reports</a> compare against. A board runs one sprint at a time unless its settings allow parallel sprints.</p>
       <p class="text-muted mb-4">When items of the sprint wait on work outside it that nobody has agreed to, the dialog warns "3 items wait on work nobody has agreed to." with <strong class="text-text">Go through them</strong>, which opens <a href="dependency-sync.html" class="text-cta hover:underline">Sync mode</a> on the sprint.</p>
@@ -89,21 +103,9 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Start sprint dialog</figcaption>
       </figure>
-      <h2 id="the-sprint-strip" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. The sprint strip</h2>
-      <p class="text-muted mb-4">While a sprint runs, a strip above the board on the <strong class="text-text">Sprint</strong> tab shows its goal, the days left, how much is done against the total, a small <a href="insights.html#in-the-sprint-strip" class="text-cta hover:underline">burndown</a>, and a watch list: flagged items, items added after the start, and items that haven't changed for 3 days.</p>
-      <figure class="shot mb-6">
-        <img src="../assets/sprints-strip.png" alt="The sprint strip with its burndown and watch list" loading="lazy"
-             class="rounded-lg border border-border"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
-          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">sprints-strip.png</p>
-          <p class="text-xs text-muted max-w-md">The sprint strip with its burndown and watch list</p>
-        </div>
-        <figcaption class="text-xs text-muted mt-2">The sprint strip with its burndown and watch list</figcaption>
-      </figure>
-      <h2 id="completing-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Completing a sprint</h2>
+      <h2 id="following-the-running-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Following the running sprint</h2>
+      <p class="text-muted mb-4">On the <strong class="text-text">Sprint</strong> tab, the <a href="sprint-board.html#the-summary-line" class="text-cta hover:underline">Sprint board's summary line</a> says the goal, the progress and pace, what was added and who is over capacity; <strong class="text-text">Details</strong> holds the rest. On the Plan tab, the running sprint's card shows how much is done against the total, the days left, a small <a href="insights.html#on-the-plan-tab" class="text-cta hover:underline">burndown</a>, and a watch list: flagged items, items added after the start, and items that haven't changed for 3 days.</p>
+      <h2 id="completing-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Completing a sprint</h2>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose Complete sprint</span> &mdash; On the Plan tab, choose <strong class="text-text">Complete sprint</strong> on the running sprint.</li><li class="pl-2"><span class="text-text font-medium">Pick where unfinished items go</span> &mdash; A future sprint, <strong class="text-text">A new sprint</strong>, or <strong class="text-text">The backlog</strong>.</li><li class="pl-2"><span class="text-text font-medium">Complete</span> &mdash; Choose <strong class="text-text">Complete</strong>.</li></ol>
       <p class="text-muted mb-4">The sprint records what was done and what wasn't. Unfinished items move in the background; until they have, the sprint shows <strong class="text-text">Moving items</strong>. A completed sprint takes no more items, by a move or by editing the Sprint field.</p>
       <figure class="shot mb-6">
@@ -118,13 +120,13 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Complete sprint dialog</figcaption>
       </figure>
-      <h2 id="deleting-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Deleting a sprint</h2>
+      <h2 id="deleting-a-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Deleting a sprint</h2>
       <p class="text-muted mb-4">A future sprint can be deleted from its edit dialog (<strong class="text-text">Delete sprint</strong>). It disappears at once and its items go back to the backlog. When a board is deleted, its running sprint is completed into the backlog and its future sprints are deleted.</p>
-      <h2 id="ai-agents-and-tokens" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. AI agents and tokens</h2>
-      <p class="text-muted mb-4">While your installation <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">tracks AI agent tokens</a> and the board estimates in tokens, a sprint can have a token budget, AI agent accounts get a token capacity, and the Plan tab and the sprint strip show the token load and whether the sprint is over its budget. With token tracking off, none of this is shown and token budgets can't be set.</p>
-      <h2 id="finding-items-by-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Finding items by sprint</h2>
+      <h2 id="ai-agents-and-tokens" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. AI agents and tokens</h2>
+      <p class="text-muted mb-4">While your installation <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">tracks AI agent tokens</a> and the board estimates in tokens, a sprint can have a token budget, AI agent accounts get a token capacity, and the Plan tab and the board's details show the token load and whether the sprint is over its budget. With token tracking off, none of this is shown and token budgets can't be set.</p>
+      <h2 id="finding-items-by-sprint" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Finding items by sprint</h2>
       <p class="text-muted mb-4">In the Planner query language, name a sprint by its name or its address: <span class="font-mono text-sm break-words">sprint = "Sprint 4"</span>. The functions <span class="font-mono text-sm break-words">openSprints()</span>, <span class="font-mono text-sm break-words">futureSprints()</span> and <span class="font-mono text-sm break-words">closedSprints()</span> find items in running, planned or completed sprints; pass a space key to narrow them, as in <span class="font-mono text-sm break-words">sprint in openSprints(ABC)</span>. You only find sprints of boards you can see.</p>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Events</h2>
       <p class="text-muted mb-4">Sprints raise <span class="font-mono text-sm break-words">sprint.create</span>, <span class="font-mono text-sm break-words">sprint.update</span>, <span class="font-mono text-sm break-words">sprint.delete</span>, <span class="font-mono text-sm break-words">sprint.start</span>, <span class="font-mono text-sm break-words">sprint.complete</span> (policies can refuse each of them before it happens) and <span class="font-mono text-sm break-words">sprint.scope_change</span> after an item is added to or removed from a running sprint. See <a href="events.html#sprints-releases-and-components" class="text-cta hover:underline">Events</a>.</p>
       </article>
 

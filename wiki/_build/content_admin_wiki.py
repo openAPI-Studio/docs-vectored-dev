@@ -930,6 +930,7 @@ admin:
         keywords=["import", "confluence", "confluence export", "xml export", "markdown", "md", "zip", "migration", "migrate from confluence", "max size", "imports disabled"],
         blocks=[
             P("Space admins can bring pages into their space from a **Confluence space export** or from **Markdown** files. Administrators decide whether imports are allowed and how large an export may be. How a space admin runs an import is in the user guide's [Import & export](import-and-export.html)."),
+            P("Space archives made by this wiki's own export are imported by a super admin under **Settings → Space exports** instead: see [Space exports and restore](space-exports.html)."),
             H("Settings"),
             SHOT("confluence-import-settings.png", "Settings → Security → Imports: Allow imports and the largest export"),
             P("**Settings → Security → Imports** (`settings:write`):"),

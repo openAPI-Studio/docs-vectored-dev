@@ -132,7 +132,7 @@ LINKS_TAB = [
             P("**New work item** has an optional **Waits for** row when you may link items in the space. Pick the item the new one waits for, and a dependency is added once the item is made. If the link can't be added, the item is still created and a message says why."),
             SHOT("deps-create-waits-for.png", "New work item with the Waits for row"),
             H("Block a card and add a dependency"),
-            P("On the new boards, the **Block** dialog has **Also add a dependency: pick the item this one waits for next**. Tick it, block the card, and the dependency dialog opens on the card. See [Blocking work](blocking-work.html)."),
+            P("On a board, the **Block** dialog has **Also add a dependency: pick the item this one waits for next**. Tick it, block the card, and the dependency dialog opens on the card. See [Blocking work](blocking-work.html)."),
         ])),
 ]
 
@@ -371,7 +371,7 @@ STRINGS = [
             SHOT("deps-program-strings-setting.png", "Board settings of a program board: Dependency strings the board opens with"),
             H("The same picture as a Grid"),
             P("The [dependency board's Grid](dependency-board.html#grid) shows a cycle's cards and strings too, with every team, iteration and milestone, and can save them as SVG."),
-            NOTE("The classic program board has no strings. The program group board has none yet."),
+            NOTE("The program group board has none yet."),
         ])),
 ]
 
