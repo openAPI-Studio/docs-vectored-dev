@@ -243,7 +243,8 @@ USER_B = [
             SHOT("comments-kee-rewrite.png", "Kee rewriting a comment: the changes marked, Use this, Keep mine and Try again"),
 
             H("Comment on part of a page"),
-            P("People who edit the page can comment on text in the editor: select the text, then use the comment button in the toolbar. "
+            P("On a published page, everyone who can comment selects the text and chooses **Comment**. They can also [suggest an edit](selected-text.html#suggest-an-edit), which the page's editors accept or decline. See [Selected text](selected-text.html). "
+              "In the editor, select the text, then use the comment button in the toolbar or right-click it. "
               "The thread shows the text it is about (**On part of the page**), and **Show in the page** finds it. If that text is later removed, the thread says so and stays."),
 
             H("Resolve, edit and delete"),

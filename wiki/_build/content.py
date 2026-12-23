@@ -9,6 +9,7 @@ from engine import H, P, UL, TABLE, NOTE, SHOT
 from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
+from content_selected_text import SELECTED_TEXT
 from content_macro_toolkit import MACRO_TOOLKIT
 from content_workbench import WORKBENCH_SHARED, WORKBENCH_ADMIN
 from content_admin_wiki import ADMIN_WIKI
@@ -26,6 +27,10 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Pages", "**Select text on a page** and act on it: comment, suggest an edit, make an Agile Planner item or a new page from it, ask a question, add a calendar event, ask Kee, copy a link to the text or send it to someone. Use the bar, a right-click, or press and hold on a phone. Everyone who may comment can now comment on the text of a published page. See [Selected text](selected-text.html)."),
+    ("2026-12-23", "Editor", "**Right-click in the editor** (press and hold on a phone) for formatting, links, tables, images and blocks. **Ctrl+K** links the selected text to a page, a heading, an address or a new page; links can open in a new tab, and images can carry a link. See [While you write](selected-text.html#while-you-write)."),
+    ("2026-12-23", "Spaces", "Space admins choose what readers can do with selected text in **Space settings → Selected text**. See [Choose what readers can do](selected-text.html#choose-what-readers-can-do)."),
+    ("2026-12-23", "Agile Planner", "Fixed: making a new item from **Add a work item** in the editor could fail because the page wasn't found."),
     ("2026-12-23", "Agile Planner", "Put an Agile Planner **dashboard** on a page, all of it or chosen gadgets, with filters that work there. See [Show a dashboard](agile-planner.html#show-a-dashboard)."),
     ("2026-12-23", "Agile Planner", "Show Agile Planner **dependencies** on a page as a grid with lines, a list or a matrix: a space's, a board's, a sprint's, a cycle's or a program group's. See [Show dependencies](agile-planner.html#show-dependencies)."),
     ("2026-12-23", "Agile Planner", "Show Agile Planner **goals** on a page: a space's, a team's, one goal with everything under it, or the ones you choose, with health, progress, key results and the newest status update. See [Show goals](agile-planner.html#show-goals)."),
@@ -266,4 +271,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + WORKBENCH_SHARED + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + WORKBENCH_ADMIN + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + WORKBENCH_SHARED + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + WORKBENCH_ADMIN + CHANGELOG_PAGE
