@@ -967,6 +967,13 @@ window.VC_NEW = {
    "team-goals": "2026-12-23",
    "team-icons": "2026-12-23"
   },
+  "planner/docs/wiki-integration.html": {
+   "dashboards-on-wiki-pages": "2026-12-23",
+   "dependencies-on-wiki-pages": "2026-12-23",
+   "forms-on-wiki-pages": "2026-12-23",
+   "goals-on-wiki-pages": "2026-12-23",
+   "teams-on-wiki-pages": "2026-12-23"
+  },
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
    "opening-a-work-item": "2026-12-06",
@@ -1084,7 +1091,13 @@ window.VC_NEW = {
    "new-blocks-during-an-upgrade": "2026-11-21"
   },
   "wiki/docs/agile-planner.html": {
-   "agile-planner-dates-on-your-calendars": "2026-12-19"
+   "agile-planner-dates-on-your-calendars": "2026-12-19",
+   "mention-or-show-a-team": "2026-12-23",
+   "put-a-form-on-a-page": "2026-12-23",
+   "show-a-dashboard": "2026-12-23",
+   "show-dependencies": "2026-12-23",
+   "show-goals": "2026-12-23",
+   "use-a-saved-filter": "2026-12-23"
   },
   "wiki/docs/analytics.html": {
    "tidy-a-space": "2026-12-03"
