@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Mobile", "Fixed: menus stay on the screen on a phone and scroll when they are long, and date and time boxes fit their form on an iPhone."),
     ("2026-12-23", "Storage", "Fixed: on Amazon S3 and MinIO a file larger than 5 GB could not be stored (the upload ended with an error after its last byte), and one larger than about 48 GB ran out of upload parts. Both sizes now work without changing the part size. Parts of uploads that never finished are removed from the bucket after a day."),
     ("2026-12-23", "Storage", "With local disk storage, an upload that says its size is refused at once when the disk has no room for it (`507`, reason `storage_full`), before anything is received."),
     ("2026-12-23", "Docker", "A layer pushed in several chunks is stored chunk by chunk and put together once at the end; before, every chunk rewrote all the chunks before it. A space whose quota is full now refuses a layer before receiving it."),
