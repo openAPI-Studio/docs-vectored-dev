@@ -9,8 +9,8 @@ CEREMONIES = [
                   "split", "story splitting", "story map", "user story map", "retrospective", "retro", "anonymous",
                   "dot voting", "action items", "sailboat", "4 ls", "start stop continue", "ceremonies:run"],
         blocks=[
-            P("A Scrum board's **Sprint** tab has a **Ceremonies** bar with the team's ceremonies: **Standup**, **Review**, **Refinement**, **Story map**, **Retrospectives** and **Calendar**. People who may manage sprints also see **Ceremony settings**. Ceremonies are for the members of the board's spaces. Taking part (adding retro cards and votes, ticking readiness checks, placing stories on the map, making items from feedback) needs **Run ceremonies** (`ceremonies:run`, Contributors and up by default)."),
-            SHOT("ceremonies-bar.png", "The ceremonies bar on a Scrum board's Sprint tab"),
+            P("A Scrum board's header has **Standup view** and a **Ceremonies** menu with the team's other ceremonies: **Review**, **Refinement**, **Story map**, **Retrospectives** and **Calendar**. People who may manage sprints also see **Ceremony settings** there. Ceremonies are for the members of the board's spaces. Taking part (adding retro cards and votes, ticking readiness checks, placing stories on the map, making items from feedback) needs **Run ceremonies** (`ceremonies:run`, Contributors and up by default)."),
+            SHOT("ceremonies-menu.png", "The Ceremonies menu in a Sprint board's header"),
             H("Ceremony settings"),
             P("**Ceremony settings** needs **Manage sprints** (`sprints:manage`):"),
             UL([
@@ -23,7 +23,7 @@ CEREMONIES = [
             ]),
             H("Run a standup"),
             STEPS([
-                "Open it|On the board's Sprint tab, choose **Standup**.",
+                "Open it|On the board's Sprint tab, choose **Standup view**.",
                 "Look at the sprint|The page shows the product goal, the sprint goal and how many items are left, idle or flagged.",
                 "Go through people|Each person's items are shown in turn. Choose **Next person** or **Previous person**.",
                 "Keep time|With a timer set, choose **Start timer** to count down for the current person. Moving to the next person resets it.",
@@ -72,7 +72,7 @@ CEREMONIES = [
             P("A calendar puts a team's dates in one place: sprints, releases, planning cycles (with multi-team planning), ceremonies, due dates, events people create, and who is away. It fills itself from the spaces and teams you can see, and you only ever see what you're allowed to see."),
             TABLE(["Calendar", "Where", "Who"], [
                 ["**My calendar**", "**My work → Calendar**", "Everything from your spaces and teams, plus your own events"],
-                ["**Space calendar**", "The **Calendar** button of a Scrum board's ceremonies bar, or the **Timeline** tab's **Calendar** layout", "One space's dates, for its members"],
+                ["**Space calendar**", "**Calendar** in a Scrum board's **Ceremonies** menu, or the **Timeline** tab's **Calendar** layout", "One space's dates, for its members"],
                 ["**Team calendar**", "A team's page", "A team's dates and who is away, for its members and leads"],
             ]),
             SHOT("calendar-month.png", "My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a planning cycle, a release, a standup and a due date on the grid"),

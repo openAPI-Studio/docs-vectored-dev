@@ -1400,6 +1400,8 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
             ]),
             SHOT("settings-applications-links-credentials.png", "New credentials for a linked installation"),
             P("On **Standard**, **Change credentials** isn't available: remove the link on both sides and link again. That also removes people's connections and what was connected through the link, such as the pages connected to work items."),
+            P("A newer version of the Wiki can offer Agile Planner more than the link allowed when it was made, such as teams. The link then says so in **Linked instances**: choose **Update access**, check the list of permissions and confirm. It widens what Agile Planner may do here only for people who connect their account, and only within what each of them may do. People who connected before connect once more to use it. Nothing changes until you confirm."),
+            SHOT("settings-applications-links-access.png", "Update access: the permissions a linked installation gets"),
 
             H("AI agents"),
             P("An **AI agent** application lets an AI application use the tools that [plugins](plugins.html) serve over MCP, for the person who signs it in. The quickest way is **Connect an AI app** in the plugin's setup guide or in its panel on the plugin's page, which asks only which AI app it is (see [Connect an AI app](plugins.html)); everyone signed in finds the connection details in their [profile settings](profile-and-notifications.html) under **Access → Connect an AI agent**. To set every option yourself, register one under **Settings → Access management → Applications** with the kind **AI agent**:"),
