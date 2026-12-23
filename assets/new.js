@@ -112,6 +112,7 @@ window.VC_NEW = {
   "depotex/admin/users-and-directories.html": "2026-11-02",
   "depotex/docs/advisories.html": "2026-12-04",
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
+  "depotex/docs/advisory-pymilvus-hijacked-release.html": "2026-12-23",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
   "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
