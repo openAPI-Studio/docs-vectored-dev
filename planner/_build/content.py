@@ -41,6 +41,8 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link. See [Documents in the Wiki](wiki-integration.html#link-with-the-wiki)."),
+    ("2026-12-23", "Wiki integration", "The linked Wiki's icon also shows in **Profile → Connected apps**."),
     ("2026-12-22", "Work items", "Dates written as text, such as `2026-12-15` or `15 Dec 2026`, now open a calendar on a click in descriptions, long text fields and comments. See [Links and dates in text](collaboration.html#links-and-dates-in-text)."),
     ("2026-12-22", "Wiki integration", "Added: a linked Wiki shows its favicon under **System and access → Applications**, also while you make the link, and a favicon or name changed in the Wiki reaches Agile Planner within a day. See [Documents in the Wiki](wiki-integration.html)."),
     ("2026-12-22", "Work items", "Links to work items and Wiki pages in descriptions, long text fields and comments show the current title and open their details on a click; type **[[** to find one, and **//** to add a date or time. See [Links and dates in text](collaboration.html#links-and-dates-in-text)."),

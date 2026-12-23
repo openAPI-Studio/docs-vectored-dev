@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-384 screenshots. Save each one into `wiki/assets/` using the
+385 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -975,6 +975,8 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Applications on a Standard licence: Linked instances and Link an instance
 - [ ] `settings-applications-links-not-proven.png`
       A linked instance marked Not proven, with Prove again
+- [ ] `settings-applications-links-credentials.png`
+      New credentials for a linked installation
 
 ## API tokens
 
