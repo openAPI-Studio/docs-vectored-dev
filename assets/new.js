@@ -1094,6 +1094,12 @@ window.VC_NEW = {
    "formatting-links-and-images": "2026-12-01",
    "rewrite-a-comment-with-kee": "2026-12-01"
   },
+  "wiki/docs/covers.html": {
+   "cover-width": "2026-12-23"
+  },
+  "wiki/docs/drafts-and-publishing.html": {
+   "unpublished-changes": "2026-12-23"
+  },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
    "copy-and-paste-between-pages": "2026-12-01",
