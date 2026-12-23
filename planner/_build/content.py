@@ -42,6 +42,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Plan", "The **Plan** tab is one screen in every space. Scrumban spaces now have sprint cards with each person's load, dragging, the person filter and **View options**, and show their planning sprints. A board's own backlog page looks the same. See [Planning in a Scrumban space](sprints.html#planning-in-a-scrumban-space)."),
     ("2026-12-23", "Wiki integration", "**Dashboards** can be shown on the pages of a linked Wiki, all of one or chosen gadgets. See [Dashboards on Wiki pages](wiki-integration.html#dashboards-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "**Dependencies** can be shown on the pages of a linked Wiki as a grid, a list or a matrix. See [Dependencies on Wiki pages](wiki-integration.html#dependencies-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "**Goals** can be shown on the pages of a linked Wiki, with their health, progress and key results. See [Goals on Wiki pages](wiki-integration.html#goals-on-wiki-pages)."),
