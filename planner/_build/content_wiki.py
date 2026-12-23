@@ -101,6 +101,12 @@ WIKI = [
                 "Everyone sees only the goals they can open here. Nothing of a goal is stored in the Wiki.",
                 "A status update posted here shows on the page the next time it is read.",
             ]),
+            H("Dependencies on Wiki pages"),
+            P("A Wiki page can show the open [dependencies](dependencies.html) of a space, a planning board, a sprint, a cycle or a program group, as the same grid, list or matrix as here."),
+            UL([
+                "Everyone sees only the items they can open here; the others are counted, never named. Nothing of them is stored in the Wiki.",
+                "For cycles and program groups on a link made before this release, choose **Update access** in **Settings → Applications**; people then connect their account in the Wiki once more.",
+            ]),
             H("Publish reports and meeting notes"),
             P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),

@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-410 screenshots. Save each one into `wiki/assets/` using the
+412 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -592,6 +592,10 @@ realistic but fictional names and figures rather than real people's data.
       The Add goals window with two goals chosen
 - [ ] `planner-goals-block.png`
       The goals of a space on a page, with the key results of one open
+- [ ] `planner-dependencies-picker.png`
+      The Add dependencies window with a space chosen
+- [ ] `planner-dependencies-block.png`
+      The dependencies of a space on a page: teams beside weeks, with lines between the items
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`

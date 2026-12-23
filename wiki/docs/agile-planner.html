@@ -261,9 +261,40 @@
       <p class="text-muted mb-4">Goals under another goal are indented below it. The arrow before a goal opens its key results with their value, target and progress, and its name opens it in Agile Planner. The last line shows the newest status update among the goals. The arrows in the corner read everything again.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each reader sees only the goals they can see in Agile Planner; the others are left out without a word.</li><li>Readers who haven't connected their account are asked to. When the space, goal or team is gone or closed to them, the block says so without a name.</li></ul>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Goals need the Wiki and Agile Planner on this release or later, on every server.</p></div>
-      <h2 id="tasks-that-are-work-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Tasks that are work items</h2>
+      <h2 id="show-dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Show dependencies</h2>
+      <p class="text-muted mb-4">Show which work waits for which, from the <a href="../../planner/docs/dependency-board.html" class="text-cta hover:underline">dependencies</a> of Agile Planner: who gives, who needs, and where the dates don't fit.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add it</span> &mdash; Type <strong class="text-text">/dependency</strong> and choose <strong class="text-text">Dependency board</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose whose</span> &mdash; A <strong class="text-text">Space</strong>, a <strong class="text-text">Planning board</strong>, a <strong class="text-text">Sprint</strong>, a <strong class="text-text">Cycle</strong> or a <strong class="text-text">Program group</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose how it opens</span> &mdash; <strong class="text-text">Grid</strong>, <strong class="text-text">List</strong> or <strong class="text-text">Matrix</strong>. Readers can switch between them. Cycles, sprints and program groups offer the views they have in Agile Planner.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Choose <strong class="text-text">Insert</strong> and publish the page.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-dependencies-picker.png" alt="The Add dependencies window with a space chosen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-dependencies-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Add dependencies window with a space chosen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Add dependencies window with a space chosen</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-dependencies-block.png" alt="The dependencies of a space on a page: teams beside weeks, with lines between the items" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-dependencies-block.png</p>
+          <p class="text-xs text-muted max-w-md">The dependencies of a space on a page: teams beside weeks, with lines between the items</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dependencies of a space on a page: teams beside weeks, with lines between the items</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>View</th><th>What it shows</th></tr></thead><tbody><tr><td>Grid</td><td>Teams beside weeks, sprints or iterations, a card for each item and a line from the item that gives to the one that waits. Green is on track, dashed amber at risk, red a conflict: needed before it is ready. Point at a card to see only its lines.</td></tr><tr><td>List</td><td>Each dependency with both items, their teams, its state and the dates it is needed and ready. The most urgent come first.</td></tr><tr><td>Matrix</td><td>How many dependencies each team, or each space, has on another, and how many are off track.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Choose an item to see its details; <strong class="text-text">Open in Planner</strong> goes to it. Phones open the list, and the grid scrolls sideways.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each reader sees only the items they can see in Agile Planner. A dependency on an item they can't see is counted and marked with a lock, without its name.</li><li>Readers who haven't connected their account are asked to. When the space, board, sprint or cycle is gone or closed to them, the block says so without a name.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Dependencies need the Wiki and Agile Planner on this release or later, on every server. For cycles and program groups on a link made before it, an administrator chooses <strong class="text-text">Update access</strong> in Agile Planner (<strong class="text-text">Settings → Applications</strong>), and people connect their account once more.</p></div>
+      <h2 id="tasks-that-are-work-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Tasks that are work items</h2>
       <p class="text-muted mb-4">A task turned into a work item (made from the page, or an item connected in the page's details panel) moves its item to done when you tick it and publish the page. The move is made as the person who publishes, so it happens only where they may move the item in Agile Planner. A chip typed or pasted into a task, an item connected only from Agile Planner, or a task that first appears already ticked moves nothing. Unticking a task doesn't move the item back.</p>
-      <h2 id="connected-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Connected items</h2>
+      <h2 id="connected-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Connected items</h2>
       <p class="text-muted mb-4">The page's details panel lists the <strong class="text-text">Work items</strong> connected to the page: made from it, connected by key, or connected from Agile Planner. Editors of the page can connect an item by its key and disconnect one. Items you can't open are counted, never named.</p>
       <figure class="shot mb-6">
         <img src="../assets/planner-connected-items.png" alt="The Work items section of a page&#x27;s details panel" loading="lazy"
@@ -277,9 +308,9 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Work items section of a page's details panel</figcaption>
       </figure>
-      <h2 id="templates-for-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Templates for items</h2>
+      <h2 id="templates-for-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Templates for items</h2>
       <p class="text-muted mb-4">In a template, add a work item chip and choose <strong class="text-text">The item a page is created from</strong>. When Agile Planner creates a page from that template for an item (for example a release's notes), the chip shows that item.</p>
-      <h2 id="agile-planner-dates-on-your-calendars" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Agile Planner dates on your calendars</h2>
+      <h2 id="agile-planner-dates-on-your-calendars" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Agile Planner dates on your calendars</h2>
       <p class="text-muted mb-4">Once you have connected your account, your <a href="calendar.html" class="text-cta hover:underline">calendars</a> also show Agile Planner's dates, read live from Agile Planner as you: sprints, releases, ceremonies and events.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">My calendar</strong> shows your Agile Planner <strong class="text-text">My calendar</strong>.</li><li>A space's calendars show the dates of the Agile Planner spaces that keep their documents in this space (mapped on their <strong class="text-text">Docs</strong> tab).</li></ul>
       <p class="text-muted mb-4">They are listed under <strong class="text-text">From the planner</strong> as chips you can hide, and each carries a small Agile Planner mark. They stay in Agile Planner: you can't change or delete them here, and <strong class="text-text">Open in the planner</strong> opens them there. Nothing is copied into the Wiki, so they show only what you may read in Agile Planner. In the other direction, Agile Planner shows your Wiki events the same way.</p>
@@ -296,17 +327,17 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark</figcaption>
       </figure>
-      <h2 id="search" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Search</h2>
+      <h2 id="search" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Search</h2>
       <p class="text-muted mb-4">The <a href="search.html" class="text-cta hover:underline">search</a> lists <strong class="text-text">Work items</strong> from Agile Planner next to pages, for people who connected their account. Selecting one opens it in Agile Planner.</p>
-      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Automations</h2>
+      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Automations</h2>
       <p class="text-muted mb-4"><a href="automate-a-space.html" class="text-cta hover:underline">Space automations</a> get two steps under <strong class="text-text">Work items</strong>: <strong class="text-text">Create work item</strong> and <strong class="text-text">Move work item</strong>. They run as the automation's owner through their Agile Planner account, and appear only while Agile Planner is linked. Their settings name the <strong class="text-text">Planner link</strong> (only when several are linked), the <strong class="text-text">Planner space</strong>, the item type and summary, or the item and the status to move it to; later steps can use their outputs (the item's key and address, whether it moved and its status).</p>
-      <h2 id="kee-and-outside-ai-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Kee and outside AI apps</h2>
+      <h2 id="kee-and-outside-ai-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Kee and outside AI apps</h2>
       <p class="text-muted mb-4">Kee can read work items for you (by key, by query, or the items connected to a page), as you. It can also use Agile Planner's own read-only tools (sprints, boards, reports and more) when Agile Planner serves its tools to you: Agile Planner on Pro with its <a href="../../planner/docs/ai-apps.html" class="text-cta hover:underline">AI apps</a> switched on. Through the link the Wiki only reads; it never writes in Agile Planner this way, and Agile Planner's own tool search isn't offered. Everything else on this page works on Standard. For <a href="../admin/kee-outside-apps.html" class="text-cta hover:underline">outside AI apps</a>, administrators turn the <strong class="text-text">Linked planner</strong> group of tools on; it is off by default and listed only while Agile Planner is linked. See <a href="kee-tools.html#the-tools" class="text-cta hover:underline">Kee's tools</a>.</p>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Events</h2>
       <p class="text-muted mb-4">Connecting a work item to a page raises <span class="font-mono text-sm break-words">page.work_item.connect</span>, and disconnecting one <span class="font-mono text-sm break-words">page.work_item.disconnect</span> (before, which a policy can refuse, and after), here or because Agile Planner connected them. See <a href="events.html#pages" class="text-cta hover:underline">Events</a>.</p>
-      <h2 id="what-it-needs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. What it needs</h2>
+      <h2 id="what-it-needs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. What it needs</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>An administrator links the two installations. On Standard, a link with Agile Planner works when both are on Standard or higher; see <a href="../admin/licensing.html" class="text-cta hover:underline">Licensing</a>.</li><li>Each person connects their own account.</li><li>Readers need nothing else: what they see follows their own access in Agile Planner.</li></ul>
-      <h2 id="api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. API</h2>
+      <h2 id="api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. API</h2>
       <p class="text-muted mb-4">Your routes are under <span class="font-mono text-sm break-words">/api/wiki/work-items</span> (<span class="font-mono text-sm break-words">/links</span>, <span class="font-mono text-sm break-words">/items</span>, <span class="font-mono text-sm break-words">/query</span>, <span class="font-mono text-sm break-words">/spaces</span>, and <span class="font-mono text-sm break-words">POST /api/wiki/work-items</span> to create an item) and a page's connected items under the page. Agile Planner calls the Wiki at <span class="font-mono text-sm break-words">/api/link/v1/wiki/…</span> with a person's link token; those routes aren't for other callers.</p>
       </article>
 
