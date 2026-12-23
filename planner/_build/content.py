@@ -42,6 +42,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Update access** gives a linked Wiki the permissions a newer version offers, without linking again, and features an update of the Wiki adds are picked up within a day or with **Test**. See [Documents in the Wiki](wiki-integration.html)."),
     ("2026-12-23", "Teams", "New: teams have an **icon**, picked when you create the team and changed with **Edit team**. It shows wherever the team does, work items, backlogs and boards included. See [Team icons](teams.html#team-icons)."),
     ("2026-12-23", "Teams", "New: **official teams** show a check mark when they meet the conditions your administrators choose, and **goals** can be attached to a team. See [Official teams](teams.html#official-teams)."),
     ("2026-12-23", "Fields", "New field types: **Team from a list** and **Teams, searchable**. The built-in Team field can now be filled in on work items too. See [Team fields](fields.html#team-fields)."),

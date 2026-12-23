@@ -30,6 +30,8 @@ WIKI = [
             ]),
             SHOT("settings-applications-links-credentials.png", "New credentials for a linked installation"),
             P("On **Standard**, **Change credentials** isn't available: remove the link on both sides and link again. That also removes people's connections and what was connected through the link, such as the pages connected to work items."),
+            P("A newer version of Agile Planner can offer the Wiki more than the link allowed when it was made, such as teams. The link then says so in **Linked instances**: choose **Update access**, check the list of permissions and confirm. It widens what the Wiki may do here only for people who connect their account, and only within what each of them may do. People who connected before connect once more to use it. Nothing changes until you confirm."),
+            SHOT("settings-applications-links-access.png", "Update access: the permissions a linked installation gets"),
             H("Connect your account"),
             STEPS([
                 "Open a work item|Under **Wiki pages**, choose **Connect account**. You can also connect under **Profile → Connected apps → Linked installations**.",
@@ -106,7 +108,7 @@ WIKI = [
                 ["`planner-wiki-events`", "Every minute", "Reads the Wiki's events for mapped Wiki spaces, as each mapping's owner"],
                 ["`planner-wiki-prune-views`", "Daily at 03:40 (can be run by hand)", "Removes saved copies of pages nobody has looked at for a week"],
                 ["`applink-reprove`", "Daily at 03:41 (can be changed and run by hand)", "Proves links with our own products again, so they keep working on Standard"],
-                ["`applink-refresh`", "Daily at 04:23 (can be changed and run by hand)", "Reads the name and icon of linked installations again, so a favicon or name changed in the Wiki shows in Agile Planner"],
+                ["`applink-refresh`", "Daily at 04:23 (can be changed and run by hand)", "Reads the name, icon and features of linked installations again, so a favicon or name changed in the Wiki, or a feature an update adds, shows in Agile Planner"],
             ]),
         ])),
 ]

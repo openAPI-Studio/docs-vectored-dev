@@ -24,6 +24,7 @@ from content_space_looks import SPACE_LOOKS
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Integrations", "**Update access** gives a linked Agile Planner the permissions a newer version offers, without linking again, and features an update of Agile Planner adds are picked up within a day or with **Test**. See [Link another installation](oauth-applications.html#link-another-installation)."),
     ("2026-12-23", "Pages", "A page's cover now has a [width of its own](covers.html#cover-width): **Narrow**, **Medium**, **Full width** or **Edge to edge** without rounded corners. Until you choose one it matches the page's width, also on the published page: covers of narrow pages are now as wide as their text. Blog posts too."),
     ("2026-12-23", "Pages", "Changes to a published page's cover wait for **Publish** and are kept in every version; restoring a version brings its cover back. Before, they showed to readers at once. A space overview's cover still changes at once."),
     ("2026-12-23", "Pages", "A label beside **Publish** counts [unpublished changes](drafts-and-publishing.html#unpublished-changes) and lists them, replaced pictures, slide decks and files included. The page's history says what each version changed and shows old and new covers, pictures and decks side by side, and restoring a version brings back its files."),
