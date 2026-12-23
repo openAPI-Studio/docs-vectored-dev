@@ -124,7 +124,7 @@ SBOM = [
             ]),
             UL([
                 "A vulnerability assessed **not affected** or **fixed** leaves the counts: the version's badge and side panel, the Browse filter and the application's report say what still applies, and show how many were assessed away.",
-                "An uploaded CycloneDX document that carries its own analysis (`vulnerabilities[].analysis`) brings those statements along, marked as the document's own; a person's statement replaces them.",
+                "An uploaded CycloneDX document that carries its own analysis (`vulnerabilities[].analysis`) brings those statements along, marked as the document's own; a person's statement replaces them. So does a build attestation's SBOM. An SBOM file that came with a package is the package author's word about their own package: its \"not affected\" and \"fixed\" are shown as **under investigation**, with what the SBOM said, and hide nothing until a person confirms them.",
                 "**Export VEX** on the vulnerabilities panel downloads the statements as a **CycloneDX VEX** document (with the advisories' ratings and the affected components) or as **CSAF 2.0 VEX**, to hand to customers or auditors.",
                 "Each statement names who made it and when; making, changing and removing one is in the audit log and raises `sbom.vex.update` / `sbom.vex.delete`, so a policy can require a justification or a detail.",
             ]),
