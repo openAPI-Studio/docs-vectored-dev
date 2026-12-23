@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-312 screenshots. Save each one into `planner/assets/` using the
+313 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -248,6 +248,8 @@ realistic but fictional names and figures rather than real people's data.
       A row's menu on the Plan tab
 - [x] `sprints-plan-view-options.png`
       The Plan tab's View options with swimlanes by assignee
+- [x] `sprints-plan-scrumban.png`
+      The Plan tab of a Scrumban space with its running planning sprint, the next one and the backlog
 - [ ] `sprints-start.png`
       The Start sprint dialog
 - [ ] `sprints-complete.png`

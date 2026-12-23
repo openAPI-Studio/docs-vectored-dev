@@ -796,6 +796,7 @@ FORMATS = [
             CODE('from huggingface_hub import snapshot_download\nsnapshot_download("acme/demo", revision="v1.0")   # reads HF_ENDPOINT and HF_TOKEN'),
             P("Libraries that load from the Hub (`from_pretrained`, `load_dataset`) use the same variables. The repository's **Usage** tab shows them with your address filled in."),
             NOTE("Depotex doesn't offer Xet storage. Downloads fall back to plain HTTP on their own, but uploads of large files need `HF_HUB_DISABLE_XET=1` when the `hf_xet` package is installed, so they go through Git LFS."),
+            P("**Large files.** A file of 256 MiB or more is uploaded in pieces of 64 MiB (larger pieces for files over 64 GB): when a piece fails, huggingface_hub sends that piece again, not the whole file. When the last piece has arrived, Depotex puts the file together and checks its SHA-256, which for a file of tens of gigabytes takes a few minutes during which the client waits. The repository's size limit applies to the whole file (10 GiB unless changed under **Settings → Repositories** or in the repository's settings: raise it before uploading larger model files), and the space's quota and upload rules are checked with the first piece. Pieces of an upload that was abandoned are removed after a day."),
             P("Uploads need huggingface_hub 0.11 or later; older versions send commits in a form Depotex doesn't read, and can only download."),
             H("Repositories, branches and tags"),
             UL([
@@ -827,7 +828,7 @@ FORMATS = [
                 ["`HUGGINGFACE_UPLOAD_LINK_TTL`", "`2h`", "How long a large-file upload link works (1m–48h)"],
                 ["`HUGGINGFACE_GC_GRACE`", "`24h`", "How long content no commit uses is kept before it's removed (1h–30 days)"],
             ]),
-            P("The artifact size limit (**Settings → Repositories**) applies to every file."),
+            P("The artifact size limit (**Settings → Repositories**) applies to every file. The addresses of a large file's pieces work for 24 hours, or `HUGGINGFACE_UPLOAD_LINK_TTL` when that is longer."),
             H("Limits"),
             UL([
                 "No Xet storage (see above).",
