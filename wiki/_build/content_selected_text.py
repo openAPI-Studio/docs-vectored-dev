@@ -100,7 +100,7 @@ SELECTED_TEXT = [
             P("An image can carry a link too: right-click it and choose **Add a link**."),
 
             H("On a phone or tablet"),
-            P("Press and hold a word and drag the handles to select more. On a page, the strip at the bottom of the screen has the main actions; in the editor it has bold, italic, underline, link, highlight, comment and Kee. **More** has everything else. Your phone's own small menu may show as well: both work."),
+            P("Press and hold a word and drag the two handles to select more. On a page, the strip at the bottom of the screen has the main actions; tap anywhere else to let go of the text. In the editor the strip has bold, italic, underline, link, highlight, comment and Kee. Your phone's own small menu (Copy, Look Up) may show as well, for example on an iPhone: both work. **More** has everything else."),
             SHOT("selected-text-phone.png", "On a phone: the actions on a page, everything under More, and the editor's strip"),
 
             H("Turn it off for yourself"),

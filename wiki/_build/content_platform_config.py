@@ -814,6 +814,7 @@ PLATFORM_CONFIG = [
             UL([
                 "Every server of a cluster needs the same access: the same instance or task role, or permission to assume the role (`sts:AssumeRole`).",
                 "The role (or the server's role) needs `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` and `s3:ListBucket` on the bucket.",
+                "Files larger than 5 GB and larger than about 48 GB need nothing extra: the server copies and sends them in parts sized to the file.",
                 "Running the Wiki in Docker on EC2 with IMDSv2: set the instance's metadata hop limit to 2, or containers can't reach the instance role.",
                 "When credentials can't be had, the test says so: the server has no role, or the role can't be assumed (check its trust policy and the external ID).",
             ]),

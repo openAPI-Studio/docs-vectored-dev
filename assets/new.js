@@ -961,6 +961,7 @@ window.VC_NEW = {
   "planner/docs/sprints.html": {
    "a-row-s-menu": "2026-12-23",
    "following-the-running-sprint": "2026-12-23",
+   "order-items": "2026-12-23",
    "planning-in-a-scrumban-space": "2026-12-23",
    "the-plan-tab": "2026-12-19"
   },

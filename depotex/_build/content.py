@@ -57,6 +57,14 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Mobile", "Fixed: menus stay on the screen on a phone and scroll when they are long, and date and time boxes fit their form on an iPhone."),
+    ("2026-12-23", "Storage", "Fixed: on Amazon S3 and MinIO a file larger than 5 GB could not be stored (the upload ended with an error after its last byte), and one larger than about 48 GB ran out of upload parts. Both sizes now work without changing the part size. Parts of uploads that never finished are removed from the bucket after a day."),
+    ("2026-12-23", "Storage", "With local disk storage, an upload that says its size is refused at once when the disk has no room for it (`507`, reason `storage_full`), before anything is received."),
+    ("2026-12-23", "Docker", "A layer pushed in several chunks is stored chunk by chunk and put together once at the end; before, every chunk rewrote all the chunks before it. A space whose quota is full now refuses a layer before receiving it."),
+    ("2026-12-23", "Hugging Face", "Files of 256 MiB and more are uploaded in pieces of 64 MiB when the client offers it (huggingface_hub does): a piece that fails is sent again on its own, not the whole file. Quotas and upload rules are checked with the first piece."),
+    ("2026-12-23", "Image scans", "A scan now has a memory limit (`IMAGE_SCAN_MAX_MEMORY`, half of the server's memory by default) and runs at a lower priority than the server, so scanning a large image on a small server no longer slows requests or takes the server down. An image over the limit, or one whose scan stopped the server three times, is not tried again, and the new **Images and packages not scanned** line of the system check counts them."),
+    ("2026-12-23", "Install", "The Caddy and nginx examples and the Helm chart's ingress now send package-manager paths (`/v2`, `/v1`, `/repository`, `/terraform`) straight to the server, so image layers and model files of many gigabytes no longer pass through the web app, and the nginx example no longer caps them at 64 MB. The Helm chart scans images up to 3 GiB compressed (was 1 GiB). Existing proxies keep working unchanged."),
+    ("2026-12-23", "Uploads", "A server stores at most 64 client uploads at the same time (`ARTIFACT_MAX_CONCURRENT_UPLOADS`). One more waits up to 30 seconds for a free slot, then gets `503` (reason `uploads_busy`) so the client retries, which keeps a burst of uploads from exhausting a small server's memory."),
     ("2026-12-23", "Sign-in", "**Two-step verification**: sign in with your password and a 6-digit code from an authenticator app, with ten recovery codes. Turn it on under your profile's **Security**; administrators can require it for administrators or everyone, with a grace period, under **Settings → Security → Two-step verification**, and remove it for someone who lost their phone (new permission `users:reset_mfa`, or `--reset-mfa` on the server). On every license tier. See [Two-step verification](two-step-verification.html)."),
     ("2026-12-23", "Integrations", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link."),
     ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
@@ -288,13 +296,16 @@ PAGES = [
             P("**Route the API to the server.** Everything under `/api` is answered by the server: the API the pages call, and the WebSocket at `/api/ws` that delivers alerts at once. Have the proxy in front of Depotex send `/api` (and paths under it) straight to the backend with WebSocket upgrades allowed, and everything else to the frontend:"),
             TABLE(["Path", "Goes to", "Notes"], [
                 ["`/api`, `/api/…`", "Backend (port 8080 by default)", "Allow the WebSocket upgrade; keep idle connections open for at least an hour; no body limit of the proxy's own"],
-                ["Everything else", "Frontend (port 3000 by default)", "Pages, scripts and styles, and package-manager traffic, which the frontend passes on"],
+                ["`/v2`, `/v2/…`, `/v1/…`, `/repository/…`, `/terraform/…`, `/.well-known/terraform.json`", "Backend", "Package-manager traffic. No body limit and no buffering of the proxy's own; allow an hour for a request. Recommended: the frontend passes these on too when they reach it, but every byte then goes through the web app"],
+                ["Everything else", "Frontend (port 3000 by default)", "Pages, scripts and styles"],
             ]),
             CODE("""# Caddy
 depotex.example.com {
     encode zstd gzip
     @api path /api /api/*
     reverse_proxy @api 127.0.0.1:8080
+    @packages path /v2 /v2/* /v1/* /repository/* /terraform/* /.well-known/terraform.json
+    reverse_proxy @packages 127.0.0.1:8080
     reverse_proxy 127.0.0.1:3000
 }
 
@@ -315,6 +326,21 @@ location /api/ {
     client_max_body_size 0;       # the server applies its own limits
     proxy_request_buffering off;
 }
+location ~ ^/(v2|v1|repository|terraform)/ {   # package managers: image layers, model files
+    proxy_pass http://127.0.0.1:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 0;       # each repository has its own size limit
+    proxy_request_buffering off;  # nothing is written to the proxy's disk on the way in…
+    proxy_buffering off;          # …or on the way out
+    proxy_max_temp_file_size 0;
+    proxy_read_timeout 1h;        # a large upload is checked and stored after its last byte
+    proxy_send_timeout 1h;
+}
 location / {
     proxy_pass http://127.0.0.1:3000;
     proxy_set_header Host $host;
@@ -323,6 +349,7 @@ location / {
     proxy_set_header X-Forwarded-Proto $scheme;
 }"""),
             P("The server sets the security headers of API responses itself and refuses requests that are too large, so it is safe to reach this way. It doesn't compress: turn compression on at the proxy, as in the examples. Cloud load balancers (AWS ALB, Azure Application Gateway, Google Cloud Load Balancing) pass WebSockets through; add a path rule for `/api/*` to the backend and raise the idle timeout. The [Helm chart](kubernetes.html)'s ingress routes `/api` this way by default."),
+            P("**Large uploads and downloads.** A Docker layer of a few gigabytes or a model file of tens of gigabytes is one request to `/v2` or `/repository`. Send those paths to the backend as above: the server reads and stores them as a stream, so its memory doesn't grow with the file's size. A proxy that buffers request bodies, caps their size (nginx's default is 1 MB) or times out while the server checks and stores the file after its last byte is the usual reason a large push fails. A request can last as long as the upload takes, plus the time to move the file into place: allow an hour."),
             P("The web frontend can pass API calls on too, and does when a request for `/api` reaches it, so an installation without this route keeps working. Two things differ then: WebSockets can't pass, so alerts refresh every 30 seconds and the system check shows a **Live updates** warning unless at least `/api/ws` is routed to the backend; and every call uses the frontend's CPU as well as the server's."),
             P("A proxy on another host than the server must be in the server's `TRUSTED_PROXIES`: the server removes `X-Forwarded-For`, `X-Forwarded-Host`, `X-Forwarded-Proto` and `X-Real-IP` from any sender that isn't listed. The system check's **Forwarded headers** line on each server says when that happened and from which address."),
             P("**Request size.** The server refuses API requests (`/api`) larger than 32 MiB with `413 payload_too_large`, the largest it takes there: an SBOM upload (`BROWSE_GUARD_MAX_SBOM`). Uploads to repositories, from the browser or a package manager, and vulnerability data bundles aren't limited this way. API requests that go through the web frontend are checked there first, against `FRONTEND_API_BODY_LIMIT` bytes (default `33554432`, 32 MiB); raise it with `BROWSE_GUARD_MAX_SBOM`, or when `PLUGIN_MAX_PACKAGE_SIZE` goes above 31 MiB. Under `/api`, let the proxy take bodies of any size (nginx: `client_max_body_size 0` in that location) and leave the limits to the server; elsewhere it must allow your largest package upload."),
