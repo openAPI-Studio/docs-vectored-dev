@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-311 screenshots. Save each one into `planner/assets/` using the
+316 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -67,6 +67,10 @@ realistic but fictional names and figures rather than real people's data.
       Planner configuration → Fields, Fields tab: built-in, locked and custom fields with their type and search option
 - [ ] `fields-create.png`
       The Add a field dialog for a dropdown field
+- [x] `fields-team-types.png`
+      Adding a Team from a list field and choosing the teams on its list
+- [x] `fields-team-item.png`
+      A work item with its Team and a Teams field called Supporting teams
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
 - [ ] `fields-layout-rules.png`
@@ -86,8 +90,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `work-types-hierarchy.png`
       The Hierarchy tab with the five built-in levels and the work types on each
-- [ ] `work-types-list.png`
-      The Work types tab listing the built-in types with their icons and levels
+- [x] `work-types-fields.png`
+      The Story work type's page: its fields, with one added and the choice of which types to change
+- [x] `work-types-list.png`
+      The Work types tab: each type with its level, its number of fields and Edit
 - [ ] `work-types-dialog.png`
       Adding a work type: name, level and icon
 - [ ] `work-types-schemes.png`
@@ -830,12 +836,16 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Teams
 
-- [ ] `teams-directory.png`
-      Teams → My teams with two teams, their leads, member counts and your role
-- [ ] `teams-create.png`
-      The Create a team dialog
-- [ ] `teams-team-page.png`
-      A team's page: leads, settings, members with roles and an AI agent badge
+- [x] `teams-directory.png`
+      Teams → My teams: each team with its icon, leads, member count and your role; Checkout is an official team
+- [x] `teams-create.png`
+      The Create a team dialog with the icon gallery open
+- [x] `teams-team-page.png`
+      A team's page: its icon with the check mark, Edit team, goals, status and the official team conditions
+- [x] `teams-goals.png`
+      Attaching goals on a team's page
+- [x] `official-teams.png`
+      Planner configuration → Official teams: the conditions, their numbers and the days a team keeps the mark
 
 ## Search engine
 

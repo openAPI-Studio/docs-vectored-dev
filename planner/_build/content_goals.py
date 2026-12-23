@@ -32,6 +32,7 @@ GOALS = [
             SHOT("goals-key-results.png", "A goal with its key results and progress bars"),
             H("Contributing work"),
             P("Under **Contributing work**, link work items by key (such as WEB-12) or plans by their ID. People see the links to work they can see, and a count of the rest. An item's panel lists the goals it contributes to."),
+            P("A goal can also be attached to the [teams](teams.html#team-goals) working towards it, on the team's page."),
             H("Health and status updates"),
             P("A status update has a health (**On track**, **At risk**, **Off track** or **Done**) and a few lines of text. The subject's health is the one of its latest update. A goal also shows the health of what sits under it (its child goals and linked work), and a plan the health of its items."),
             P("Status panels are on goals, on Epics and items above them (in the item's panel), on plans (the space's [planning board](planning-board.html)), on [releases](releases.html) and on [teams](teams.html)."),
