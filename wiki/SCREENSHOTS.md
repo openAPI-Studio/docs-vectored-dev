@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-412 screenshots. Save each one into `wiki/assets/` using the
+414 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -596,6 +596,10 @@ realistic but fictional names and figures rather than real people's data.
       The Add dependencies window with a space chosen
 - [ ] `planner-dependencies-block.png`
       The dependencies of a space on a page: teams beside weeks, with lines between the items
+- [ ] `planner-dashboards-picker.png`
+      The Planner dashboard window, warning that only the author can open the chosen dashboard
+- [ ] `planner-dashboards-block.png`
+      A dashboard on a page: the filter bar, figures, charts and a list of items
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`

@@ -42,6 +42,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Dashboards** can be shown on the pages of a linked Wiki, all of one or chosen gadgets. See [Dashboards on Wiki pages](wiki-integration.html#dashboards-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "**Dependencies** can be shown on the pages of a linked Wiki as a grid, a list or a matrix. See [Dependencies on Wiki pages](wiki-integration.html#dependencies-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "**Goals** can be shown on the pages of a linked Wiki, with their health, progress and key results. See [Goals on Wiki pages](wiki-integration.html#goals-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "**Forms** can be placed on the pages of a linked Wiki and sent from there. See [Forms on Wiki pages](wiki-integration.html#forms-on-wiki-pages)."),

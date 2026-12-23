@@ -24,6 +24,7 @@ from content_space_looks import SPACE_LOOKS
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Agile Planner", "Put an Agile Planner **dashboard** on a page, all of it or chosen gadgets, with filters that work there. See [Show a dashboard](agile-planner.html#show-a-dashboard)."),
     ("2026-12-23", "Agile Planner", "Show Agile Planner **dependencies** on a page as a grid with lines, a list or a matrix: a space's, a board's, a sprint's, a cycle's or a program group's. See [Show dependencies](agile-planner.html#show-dependencies)."),
     ("2026-12-23", "Agile Planner", "Show Agile Planner **goals** on a page: a space's, a team's, one goal with everything under it, or the ones you choose, with health, progress, key results and the newest status update. See [Show goals](agile-planner.html#show-goals)."),
     ("2026-12-23", "Agile Planner", "Put an Agile Planner **form** on a page: readers fill it in and send it from the page in their own name, files included. See [Put a form on a page](agile-planner.html#put-a-form-on-a-page)."),

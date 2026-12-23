@@ -107,6 +107,13 @@ WIKI = [
                 "Everyone sees only the items they can open here; the others are counted, never named. Nothing of them is stored in the Wiki.",
                 "For cycles and program groups on a link made before this release, choose **Update access** in **Settings → Applications**; people then connect their account in the Wiki once more.",
             ]),
+            H("Dashboards on Wiki pages"),
+            P("A Wiki page can show a [dashboard](dashboards.html), all of it or chosen gadgets, with its filters."),
+            UL([
+                "Only people who can open the dashboard here see it there, so share it with the page's readers. The figures are those of the items each reader can see.",
+                "Gadgets for the calendar, service levels, goals, dependencies, flow and AI agents, and those of plugins, show a link to the dashboard instead.",
+                "On a link made before this release, choose **Update access** in **Settings → Applications**; people then connect their account in the Wiki once more.",
+            ]),
             H("Publish reports and meeting notes"),
             P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),
