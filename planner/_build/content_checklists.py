@@ -61,7 +61,7 @@ CHECKLISTS = [
             P("A template is a ready checklist. Some add themselves; others are offered under **Add template** on the work item."),
             TABLE(["Templates", "Where", "Who"], [
                 ["Default templates, for every space or the ones you name", "**Administration → Planner configuration → Checklists**", "Planner administrators"],
-                ["A space's own templates", "**Space setup → Checklists**", "People with **Manage checklist templates** in the space"],
+                ["A space's own templates", "**Space setup → Checklists**", "Space admins. Others with **Manage checklist templates** can save a work item's list as a template"],
             ]),
             SHOT("checklists-default-templates.png", "Planner configuration → Checklists with the default templates"),
             STEPS([
