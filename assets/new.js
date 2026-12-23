@@ -112,6 +112,7 @@ window.VC_NEW = {
   "depotex/admin/users-and-directories.html": "2026-11-02",
   "depotex/docs/advisories.html": "2026-12-04",
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
+  "depotex/docs/advisory-pymilvus-hijacked-release.html": "2026-12-23",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
   "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
@@ -804,6 +805,7 @@ window.VC_NEW = {
    "dependencies": "2026-12-21",
    "export-and-import": "2026-12-19",
    "history": "2026-12-19",
+   "let-kee-draft-an-automation": "2026-12-23",
    "the-builder": "2026-12-19",
    "the-list": "2026-12-19",
    "where-automations-are": "2026-12-19"
@@ -873,6 +875,7 @@ window.VC_NEW = {
   },
   "planner/docs/kee.html": {
    "ask-with-a-kee-agent": "2026-12-20",
+   "automations": "2026-12-23",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
    "how-tos-and-show-me": "2026-12-22"

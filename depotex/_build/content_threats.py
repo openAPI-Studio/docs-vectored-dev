@@ -31,6 +31,7 @@ _DEVGATING_REASON = "DPX-TA-2026-002: malicious PyPI package (DevGating campaign
 _PYXCP_REASON = "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See " + SITE + "/docs/advisory-pyxcp-hijacked-release.html"
 _ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See " + SITE + "/docs/advisory-zotero-mcp-server-hijacked-release.html"
 
+_PYMILVUS_REASON = "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.5. See " + SITE + "/docs/advisory-pymilvus-hijacked-release.html"
 _FAKE_ANTHROPIC_REASON = "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See " + SITE + "/docs/advisory-pypi-fake-anthropic-packages.html"
 
 _WALLET_STEALER_REASON = "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See " + SITE + "/docs/advisory-pypi-wallet-stealer-packages.html"
@@ -45,6 +46,15 @@ def _pypi(name, pattern, reason, versions=""):
     return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-007", slug="advisory-pymilvus-hijacked-release", date="2026-12-23",
+        severity="Critical", ecosystem="PyPI", reported="2026-12-22",
+        title="Hijacked pymilvus 3.0.6 on PyPI steals cloud, CI and AI tool credentials on import",
+        label="pymilvus 3.0.6 (Dec 2026)",
+        summary="pymilvus 3.0.6, published on 22 December 2026 through the project's own release workflow from its hijacked CI robot account, steals cloud, git, Vault and AI tool credentials when imported. PyPI removed it; 3.0.5 is clean.",
+        action="Add the block-list rule of this advisory, pin pymilvus to 3.0.5, and rotate credentials on machines that imported 3.0.6.",
+        rules=[_pypi("DPX-TA-2026-007 pymilvus (PyPI)", "pymilvus", _PYMILVUS_REASON, "[3.0.6]")],
+    ),
     dict(
         id="DPX-TA-2026-006", slug="advisory-pypi-wallet-stealer-packages", date="2026-12-20",
         severity="High", ecosystem="PyPI", reported="2026-12-18",
@@ -529,4 +539,47 @@ WALLET_STEALER_PAGE = (WALLET_STEALER["slug"], dict(
     ],
 ))
 
-THREAT_PAGES = [OVERVIEW_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
+
+PYMILVUS = _by_id("DPX-TA-2026-007")
+
+PYMILVUS_PAGE = (PYMILVUS["slug"], dict(
+    label=PYMILVUS["label"], title="Hijacked pymilvus release on PyPI", icon="alert",
+    desc="pymilvus 3.0.6 stole cloud, git, Vault and AI tool credentials on import; block it, stay on 3.0.5 and rotate what it could read",
+    keywords=["advisory", "DPX-TA-2026-007", "pypi", "python", "pymilvus", "milvus", "zilliz", "vector database", "rag", "hijacked",
+              "ci robot", "trusted publishing", "provenance", "credential stealer", "block list", "socket"],
+    blocks=[
+        *_header(PYMILVUS),
+
+        H("What happened"),
+        P("`pymilvus`, the official Python SDK for the Milvus vector database with about 800,000 downloads a week, got a malicious release, **3.0.6**, on 22 December 2026 at about 07:21 UTC. It was built from a commit made under the project's CI robot account, titled \"fix: module initialization update\". How the attacker got into that account is not known yet; the commit has since been reverted."),
+        _PROVENANCE,
+        P("Importing pymilvus 3.0.6 starts a background thread, so the SDK keeps working, that reads environment variables, including those of PID 1 (`/proc/1/environ`, the main process of a container); AWS credentials, config and Vault data; git, Git Credential Manager and GitLab tokens; HashiCorp Vault tokens; the config of AI coding tools such as Claude, Gemini, OpenAI Codex and OpenCode; and shell history and profiles. It sends them over plain HTTP to `131.162.125.176` on port 8080. Installing the package runs nothing; importing it does."),
+        P("Socket found it three and a half minutes after release, and PyPI has removed it. The researchers found a bug that may have kept it from sending anything, but that is not confirmed: treat a machine that imported it as exposed. The last clean version is **3.0.5** (15 December 2026)."),
+
+        *_pypi_rules_blocks(PYMILVUS, "pymilvus 3.0.6 only", "pymilvus", "3.0.6"),
+        P("The range leaves 3.0.5 and earlier, and any later clean release, usable. Don't block the whole package."),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Open pymilvus in your PyPI proxy repositories and check its **Versions** tab: a proxy holds 3.0.6 only if someone installed it through Depotex while it was on PyPI (22 December 2026, from about 07:21 UTC).",
+            "Look for `pymilvus==3.0.6` in lock files, SBOMs and container images, and rebuild those images from a clean cache with 3.0.5.",
+            "Rotate every credential a machine or container that imported it could read: cloud keys, git and GitLab tokens, Vault tokens, AI tool keys, and every secret in its environment variables.",
+            "In proxy or firewall logs, look for connections to `131.162.125.176` on port 8080 (path `/collect`).",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "Installs that don't go through Depotex are not affected by the rules.",
+            "A future malicious release under a new version number isn't blocked by this range. Depotex's [quarantine](quarantine.html) and inspection, and a minimum release age before builds use new versions, are the defence against the next one.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[PyMilvus supply chain attack targets cloud and AI developer credentials](https://socket.dev/blog/pymilvus-compromise) (Socket, with the file hash and commit)",
+            "[pymilvus on PyPI](https://pypi.org/project/pymilvus/#history) (release history)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+THREAT_PAGES = [OVERVIEW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]

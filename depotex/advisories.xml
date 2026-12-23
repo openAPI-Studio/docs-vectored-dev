@@ -6,7 +6,15 @@
     <atom:link href="https://docs.vectored.dev/depotex/advisories.xml" rel="self" type="application/rss+xml"/>
     <description>Security fixes in Depotex, and threats in public registries with the rules that block them.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[Critical] DPX-TA-2026-007: Hijacked pymilvus 3.0.6 on PyPI steals cloud, CI and AI tool credentials on import</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pymilvus-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-007</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. pymilvus 3.0.6, published on 22 December 2026 through the project&#x27;s own release workflow from its hijacked CI robot account, steals cloud, git, Vault and AI tool credentials when imported. PyPI removed it; 3.0.5 is clean. Add the block-list rule of this advisory, pin pymilvus to 3.0.5, and rotate credentials on machines that imported 3.0.6.</description>
+    </item>
     <item>
       <title>[High] DPX-TA-2026-006: 14 fake crypto wallet packages on PyPI steal credentials when Python starts</title>
       <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html</link>
