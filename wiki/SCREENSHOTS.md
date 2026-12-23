@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-397 screenshots. Save each one into `wiki/assets/` using the
+399 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -562,8 +562,12 @@ realistic but fictional names and figures rather than real people's data.
       A work item chip in a paragraph, with its status
 - [ ] `planner-create-item.png`
       The Add a work item dialog with A new item selected
+- [ ] `planner-list-settings.png`
+      The settings of a work item list: the query, the items it matches, and the columns
 - [ ] `planner-list-block.png`
       A work item list as a table on a page
+- [ ] `planner-list-filter.png`
+      Saved filters in a work item list's settings, with the warning for one that isn't shared
 - [ ] `planner-status-block.png`
       A progress report for a sprint
 - [ ] `planner-connected-items.png`

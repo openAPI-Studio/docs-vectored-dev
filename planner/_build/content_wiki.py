@@ -88,6 +88,7 @@ WIKI = [
             UL([
                 "PQL: `key in wikiPages()` finds items with a connected page; `key in wikiPagesIn(\"DOC\")` those with a page in a given Wiki space; `key in wikiPagesUpdated(\"-7d\")` those whose pages changed since.",
                 "The global search lists matching Wiki pages next to items, only pages you can read.",
+                "Lists of items on Wiki pages can follow a [saved filter](search-and-filters.html) of yours: change the filter here and the pages show the new result. Share the filter so that the pages' readers see the list too.",
             ]),
             SHOT("planner-wiki-card-badge.png", "A board card with its Wiki page count"),
             H("Dashboards"),
