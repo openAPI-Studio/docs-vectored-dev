@@ -804,6 +804,7 @@ window.VC_NEW = {
    "dependencies": "2026-12-21",
    "export-and-import": "2026-12-19",
    "history": "2026-12-19",
+   "let-kee-draft-an-automation": "2026-12-23",
    "the-builder": "2026-12-19",
    "the-list": "2026-12-19",
    "where-automations-are": "2026-12-19"
@@ -873,6 +874,7 @@ window.VC_NEW = {
   },
   "planner/docs/kee.html": {
    "ask-with-a-kee-agent": "2026-12-20",
+   "automations": "2026-12-23",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
    "how-tos-and-show-me": "2026-12-22"
