@@ -70,6 +70,21 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A linked instance marked Not proven, with Prove again</figcaption>
       </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Test</strong> asks the Wiki whether it still accepts this installation's credentials. It says <strong class="text-text">refused</strong> after someone chose <strong class="text-text">New secret</strong> for this installation's application there: people then can't connect their account from here, while the other direction keeps working. To repair it without losing anyone's connection (<strong class="text-text">Pro</strong>):</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Make a new secret</span> &mdash; In the Wiki, open <strong class="text-text">Settings → Applications</strong>, choose the application of this installation, then <strong class="text-text">New secret</strong>. Copy the client ID and the secret.</li><li class="pl-2"><span class="text-text font-medium">Enter it here</span> &mdash; In <strong class="text-text">System and access → Applications → Linked instances</strong>, choose <strong class="text-text">Change credentials</strong> on the link, paste both and choose <strong class="text-text">Save and test</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-applications-links-credentials.png" alt="New credentials for a linked installation" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-applications-links-credentials.png</p>
+          <p class="text-xs text-muted max-w-md">New credentials for a linked installation</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">New credentials for a linked installation</figcaption>
+      </figure>
+      <p class="text-muted mb-4">On <strong class="text-text">Standard</strong>, <strong class="text-text">Change credentials</strong> isn't available: remove the link on both sides and link again. That also removes people's connections and what was connected through the link, such as the pages connected to work items.</p>
       <h2 id="connect-your-account" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Connect your account</h2>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open a work item</span> &mdash; Under <strong class="text-text">Wiki pages</strong>, choose <strong class="text-text">Connect account</strong>. You can also connect under <strong class="text-text">Profile → Connected apps → Linked installations</strong>.</li><li class="pl-2"><span class="text-text font-medium">Sign in</span> &mdash; Sign in to the Wiki if it asks (with single sign-on this is one click).</li><li class="pl-2"><span class="text-text font-medium">Come back</span> &mdash; You return to Agile Planner.</li></ol>
       <p class="text-muted mb-4">Agile Planner never sees your Wiki password. Until you connect, pages show <strong class="text-text">Connect your Wiki account to see this page</strong> instead of their titles.</p>

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-294 screenshots. Save each one into `planner/assets/` using the
+295 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -529,6 +529,8 @@ realistic but fictional names and figures rather than real people's data.
       System and access → Applications on a Standard licence: Linked instances and Link an instance
 - [ ] `settings-applications-links-not-proven.png`
       A linked instance marked Not proven, with Prove again
+- [x] `settings-applications-links-credentials.png`
+      New credentials for a linked installation
 - [ ] `planner-wiki-pages-panel.png`
       An item's Wiki pages section with a readable page, a restricted page and the address field
 - [ ] `planner-wiki-create-page.png`
