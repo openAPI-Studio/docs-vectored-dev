@@ -68,7 +68,7 @@ USER_C = [
             ]),
 
             H("Versions of a file"),
-            P("Upload a newer version of a file and it replaces the old one everywhere: every File block, list, gallery, image and link that shows the file shows the new version, and its address stays the same. Published versions of the page keep the file they were published with, so readers see the new version once you publish the page."),
+            P("Upload a newer version of a file and it replaces the old one everywhere: every File block, list, gallery, image and link that shows the file shows the new version, and its address stays the same. Published versions of the page keep the file they were published with, so readers see the new version once you publish the page. The editor shows it straight away and counts it under [unpublished changes](drafts-and-publishing.html#unpublished-changes)."),
             STEPS([
                 "Open the versions|Choose **Versions** on a File block, or the clock button on a row of an attachments list.",
                 "Upload|Choose **Upload new version** and pick the file. It must be the same kind of file as the old one (an image for an image, a PDF for a PDF); anything else is refused, and can be attached as a new file instead.",
@@ -79,7 +79,7 @@ USER_C = [
             UL([
                 "Readers see **Versions** once a file has two published versions, and only the versions a published version of the page showed.",
                 "An older version is kept while a published version of the page shows it; others are deleted when the next version is uploaded. Every version counts toward the page's 500 files and 1 GB.",
-                "Comparing two versions of the page in **History** shows each side's images as they were then.",
+                "Comparing two versions of the page in **History** shows each side's images, slide decks and files as they were then.",
                 "Restoring an old version of the page shows the latest version of each file. A copy of a page copies only the latest version of each file.",
             ]),
 

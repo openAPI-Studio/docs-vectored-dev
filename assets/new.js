@@ -856,6 +856,7 @@ window.VC_NEW = {
   "planner/docs/fields.html": {
    "formulas-and-roll-ups": "2026-12-20",
    "rules-that-show-hide-or-require-a-field": "2026-12-20",
+   "team-fields": "2026-12-23",
    "the-default-layout": "2026-12-06"
   },
   "planner/docs/getting-around.html": {
@@ -940,11 +941,19 @@ window.VC_NEW = {
   "planner/docs/sprints.html": {
    "the-plan-tab": "2026-12-19"
   },
+  "planner/docs/teams.html": {
+   "official-teams": "2026-12-23",
+   "team-goals": "2026-12-23",
+   "team-icons": "2026-12-23"
+  },
   "planner/docs/work-items.html": {
    "creating-a-work-item": "2026-12-06",
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
    "the-item-page": "2026-12-06"
+  },
+  "planner/docs/work-types.html": {
+   "edit-a-work-type-and-its-fields": "2026-12-23"
   },
   "planner/index.html": {
    "3-trademarks": "2026-12-22"
@@ -1084,6 +1093,12 @@ window.VC_NEW = {
   "wiki/docs/comments.html": {
    "formatting-links-and-images": "2026-12-01",
    "rewrite-a-comment-with-kee": "2026-12-01"
+  },
+  "wiki/docs/covers.html": {
+   "cover-width": "2026-12-23"
+  },
+  "wiki/docs/drafts-and-publishing.html": {
+   "unpublished-changes": "2026-12-23"
   },
   "wiki/docs/editor.html": {
    "columns": "2026-11-21",
