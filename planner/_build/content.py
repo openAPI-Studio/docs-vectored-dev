@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
     ("2026-12-23", "Checklists", "New with Pro: **Planner Checklists**, a plugin that comes with Agile Planner. Work items get a checklist below their fields, ticked with a click or written in Markdown, with a person, due date and priority for each line. Templates for the whole installation and for each space add themselves by type of work item, and rules can hold work back until lines are finished. See [Checklists](checklists.html)."),
+    ("2026-12-23", "Permission schemes", "Fixed: while a plugin with permissions of its own was switched off, a permission scheme could not be saved, and space admins could not give the roles that hold them."),
     ("2026-12-23", "People", "Profile pictures show wherever a person is marked: the members in a space's header, Plan, boards, lists, menus, person fields, comments and team members. People without a picture keep their initials."),
     ("2026-12-23", "Plan", "The **Plan** tab is one screen in every space. Scrumban spaces now have sprint cards with each person's load, dragging, the person filter and **View options**, and show their planning sprints. A board's own backlog page looks the same. See [Planning in a Scrumban space](sprints.html#planning-in-a-scrumban-space)."),
     ("2026-12-23", "Wiki integration", "**Dashboards** can be shown on the pages of a linked Wiki, all of one or chosen gadgets. See [Dashboards on Wiki pages](wiki-integration.html#dashboards-on-wiki-pages)."),
