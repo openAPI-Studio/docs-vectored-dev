@@ -113,6 +113,7 @@ BROWSE = [
                 ["`IMAGE_SCAN_MAX_UNPACKED`", "17179869184", "Largest image scanned once its layers are expanded, or conda package once unpacked, in bytes"],
                 ["`IMAGE_SCAN_MAX_LAYERS`", "128", "Most layers an image scanned may have"],
                 ["`IMAGE_SCAN_MAX_PLATFORMS`", "4", "Images of one multi-platform tag scanned (linux/amd64 and linux/arm64 first)"],
+                ["`IMAGE_SCAN_MAX_MEMORY`", "half of the server's memory (its container's limit when it has one), between 512 MiB and 4 GiB", "Memory one scan may use, in bytes; 0 for no limit. A scan that goes over is stopped, and the image or package gets no scan result and isn't tried again"],
                 ["`VULN_ARCHIVE_MAX_BYTES`", "2147483648", "Largest OSV archive downloaded or uploaded for offline vulnerability data, in bytes; written to the system temp directory while it is imported"],
                 ["`IMAGE_SCAN_TMP_DIR`", "the system temp directory", "Where an image or conda package is laid out and expanded while it is scanned; needs room for the largest one expanded. Emptied after each scan"],
                 ["`BROWSE_GUARD_MAX_DOC`", "1048576", "Documentation text kept per file for AI document search (READMEs, changelogs, guides, package descriptions), in bytes; longer text is cut, never refused"],
