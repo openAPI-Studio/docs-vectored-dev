@@ -26,6 +26,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Mobile", "Fixed on phones: **Starts** and **Ends** were too wide for the event form on an iPhone, and the **All day** switch was drawn out of shape."),
+    ("2026-12-23", "Mobile", "Fixed on phones: the page's **⋯** menu and the editor's **Publish**, unpublished changes and **Insert** menus could run off the screen. They now stay on it and scroll when they are long."),
     ("2026-12-23", "Mobile", "Text selected on a page with a finger stays marked while you scroll, with two handles to select more or less. See [On a phone or tablet](selected-text.html#on-a-phone-or-tablet)."),
     ("2026-12-23", "Storage", "Fixed: on Amazon S3 and MinIO a file larger than 5 GB could not be moved into place, and one larger than about 48 GB ran out of upload parts. With local disk storage, an upload that says its size is refused at once when the disk has no room for it."),
     ("2026-12-23", "Pages", "**Select text on a page** and act on it: comment, suggest an edit, make an Agile Planner item or a new page from it, ask a question, add a calendar event, ask Kee, copy a link to the text or send it to someone. Use the bar, a right-click, or press and hold on a phone. Everyone who may comment can now comment on the text of a published page. See [Selected text](selected-text.html)."),
