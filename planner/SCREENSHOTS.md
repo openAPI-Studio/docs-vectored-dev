@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-295 screenshots. Save each one into `planner/assets/` using the
+301 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -744,6 +744,21 @@ realistic but fictional names and figures rather than real people's data.
       The Link your chat account page naming the Slack account, its member ID and the workspace with its ID before Link account
 - [ ] `notifications-prefs-chat.png`
       Notification preferences with the Chat column and the Chat accounts list
+
+## Two-step verification
+
+- [x] `two-step-setup.png`
+      Setting up an authenticator app: the QR code, the key to type by hand, and the first code
+- [x] `login-two-step.png`
+      The second step of signing in: the 6-digit code, or a recovery code instead
+- [x] `two-step-recovery-codes.png`
+      The ten recovery codes, shown once, with Copy, Download and Print
+- [x] `profile-two-step-card.png`
+      Two-step verification in the profile settings once it is on
+- [x] `settings-security-two-step.png`
+      Settings → Security → Two-step verification, with the number of people the change reaches
+- [x] `users-two-step.png`
+      Settings → Users with the Two-step badge
 
 ## Comments, files & watching
 

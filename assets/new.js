@@ -153,6 +153,7 @@ window.VC_NEW = {
   "depotex/docs/security-advisories.html": "2026-11-02",
   "depotex/docs/spaces.html": "2026-10-13",
   "depotex/docs/terraform.html": "2026-10-13",
+  "depotex/docs/two-step-verification.html": "2026-12-23",
   "depotex/docs/vibe-artifacts.html": "2026-10-14",
   "depotex/docs/yum.html": "2026-10-13",
   "developers/docs/ai-tools.html": "2026-12-03",
@@ -318,6 +319,7 @@ window.VC_NEW = {
   "planner/docs/teams.html": "2026-12-06",
   "planner/docs/time-tracking.html": "2026-12-06",
   "planner/docs/timeline-lines.html": "2026-12-21",
+  "planner/docs/two-step-verification.html": "2026-12-23",
   "planner/docs/wiki-integration.html": "2026-12-14",
   "planner/docs/work-items.html": "2026-12-04",
   "planner/docs/work-types.html": "2026-12-04",
@@ -485,6 +487,7 @@ window.VC_NEW = {
   "wiki/docs/space-sidebar.html": "2026-12-06",
   "wiki/docs/spaces.html": "2026-11-19",
   "wiki/docs/tasks.html": "2026-11-21",
+  "wiki/docs/two-step-verification.html": "2026-12-23",
   "wiki/docs/whiteboards.html": "2026-11-19",
   "wiki/index.html": "2026-11-19"
  },

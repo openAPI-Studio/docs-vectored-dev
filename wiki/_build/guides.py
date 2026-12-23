@@ -34,10 +34,10 @@ ADMIN = [
 ]
 
 # In docs/, listed in both sidebars.
-SHARED = ["changelog", "api-tokens", "oauth-applications", "spaces", "access-requests", "automate-a-space", "covers", "space-sidebar", "space-looks", "events", "kee-tools", "kee-scheduled-help", "kee-space-digest"]
+SHARED = ["changelog", "api-tokens", "two-step-verification", "oauth-applications", "spaces", "access-requests", "automate-a-space", "covers", "space-sidebar", "space-looks", "events", "kee-tools", "kee-scheduled-help", "kee-space-digest"]
 
 USER_GROUPS = [
-    ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "alerts",
+    ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "two-step-verification", "alerts",
                     "api-tokens", "@admin"]),
     ("Spaces & pages", ["spaces", "covers", "space-sidebar", "space-looks", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
                         "page-history-and-versions", "comments", "editing-together", "copies-and-templates",
@@ -58,7 +58,7 @@ ADMIN_GROUPS = [
                    "oauth-applications", "api-tokens", "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),
     ("Spaces & content", ["spaces", "access-requests", "covers", "space-sidebar", "space-looks", "analytics-settings", "calendar-feeds", "confluence-import", "space-exports", "template-library", "space-automations", "automate-a-space", "qna-moderation"]),
     ("Kee (AI)", ["kee-setup", "kee-providers", "kee-access", "kee-limits", "kee-data", "kee-search", "kee-outside-apps", "kee-scheduled-help", "kee-space-digest", "kee-tools"]),
-    ("Security", ["security-hardening", "anonymous-access", "search-engines-and-robots", "policies",
+    ("Security", ["security-hardening", "two-step-verification", "anonymous-access", "search-engines-and-robots", "policies",
                   "logging-and-audit", "personal-data"]),
     ("Operate", ["system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin",
                  "events", "automation", "plugins"]),

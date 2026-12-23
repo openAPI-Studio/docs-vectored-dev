@@ -24,6 +24,7 @@ from content_groups import GROUPS
 from content_upstreams import UPSTREAMS
 from content_storage import STORAGE
 from content_database import DATABASE
+from content_twostep import TWO_STEP
 from content_encryptionkey import ENCRYPTION_KEY
 from content_backups import BACKUPS
 from content_integrity import INTEGRITY
@@ -56,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Sign-in", "**Two-step verification**: sign in with your password and a 6-digit code from an authenticator app, with ten recovery codes. Turn it on under your profile's **Security**; administrators can require it for administrators or everyone, with a grace period, under **Settings → Security → Two-step verification**, and remove it for someone who lost their phone (new permission `users:reset_mfa`, or `--reset-mfa` on the server). On every license tier. See [Two-step verification](two-step-verification.html)."),
     ("2026-12-23", "Integrations", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link."),
     ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
     ("2026-12-21", "Phones", "Fixed on phones: **Create** and the help menu no longer run off the left of the screen, and **API tokens** in the menu opens your tokens instead of showing as coming soon."),
@@ -452,6 +454,7 @@ location / {
     *REPO_SETTINGS,
     *STORAGE,
     *DATABASE,
+    *TWO_STEP,
     *ENCRYPTION_KEY,
     *MIGRATE,
     *BACKUPS,
