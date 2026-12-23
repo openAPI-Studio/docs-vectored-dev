@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-400 screenshots. Save each one into `wiki/assets/` using the
+405 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -84,6 +84,10 @@ realistic but fictional names and figures rather than real people's data.
       A page cover in the editor, above the title
 - [ ] `covers-reposition.png`
       Repositioning a page cover: drag the image, then Save position
+- [ ] `covers-width-menu.png`
+      The Width menu on a page cover: Narrow, Medium, Full width, Edge to edge and Match page width
+- [ ] `covers-edge-to-edge.png`
+      A published page with an edge-to-edge cover above a narrow column of text
 - [ ] `covers-customise.png`
       Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel
 - [ ] `covers-settings.png`
@@ -222,6 +226,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `drafts-and-publishing-editor.png`
       A page in the editor: the save state and Publish at the top, and the page's status in Page details
+- [ ] `drafts-and-publishing-unpublished.png`
+      The unpublished changes label beside Publish, opened: Content edited, Cover changed and a replaced slide deck
 - [ ] `drafts-and-publishing-publish.png`
       The publish dialog: a note about what changed and the minor change box
 - [ ] `drafts-and-publishing-plans.png`
@@ -236,8 +242,12 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Page history &amp; versions
 
+- [ ] `page-history-changes.png`
+      The History tab of the editor: the draft with Cover changed, and version 2 with Content edited, Cover changed and 1 file replaced
 - [ ] `page-history-and-versions-compare.png`
       Page history comparing two versions side by side, with an added and a changed block
+- [ ] `page-history-files.png`
+      Page history: the older and newer cover side by side with Width changed, and a replaced slide deck shown before and after
 - [ ] `page-history-change-summary.png`
       Page history comparing version 3 with version 4, with What changed from version 3 to 4 written by Kee above the marked changes
 - [ ] `kee-history-mark.png`

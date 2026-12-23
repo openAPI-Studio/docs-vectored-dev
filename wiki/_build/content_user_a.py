@@ -491,7 +491,7 @@ USER_A = [
             SHOT("covers-space-overview.png", "A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards"),
 
             H("Change a space's cover"),
-            P("Space admins see the cover's buttons when they point at it (on a phone they are always shown). Every change applies at once; there is nothing to save."),
+            P("Space admins see the cover's buttons when they point at it (on a phone they are always shown). Every change to a space's cover applies at once; there is nothing to save."),
             STEPS([
                 "Open the space's **Overview** and point at the cover.",
                 "Choose **Change cover**. **Patterns** offers a colour, **Soft** or **Vivid**, and a pattern; **Brand images** offers your organization's images; **Upload** takes a PNG, JPEG or WebP of up to 10 MB.",
@@ -500,17 +500,33 @@ USER_A = [
             ]),
             SHOT("covers-picker.png", "The cover picker: colours, Soft or Vivid, and the patterns"),
             P("The pencil on the space icon opens the icon's settings. A space without a cover shows **Add cover** to its admins."),
-            P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
+            P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it; on a published page, readers then see it at the next publish. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
 
             H("Page covers"),
-            P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for **Publish**. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
+            P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Width**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover."),
+            P("A cover is part of the page's draft: readers keep seeing the published one until you select **Publish**. Changing nothing but the cover is enough to publish a new version, and every version keeps the cover it was published with. See [Page history & versions](page-history-and-versions.html)."),
             STEPS([
                 ("Open the page or blog post and choose **Edit**. The cover can't be changed on the published page.", "page.edit"),
                 ("Above the title, choose **Add cover**, or point at the cover and choose **Change cover** for another pattern, a brand image or an upload.", "page-edit.cover"),
-                ("Choose **Reposition** to drag the picture into place and **Save position**, **Shuffle** for another pattern, or the bin to remove the cover. Each change is saved at once.", "page-edit.cover"),
+                ("Choose **Reposition** to drag the picture into place and **Save position**, **Shuffle** for another pattern, or the bin to remove the cover.", "page-edit.cover"),
+                ("Choose **Width** to make the cover narrower, wider or edge to edge.", "page-edit.cover-width"),
+                ("Select **Publish**. Readers see the new cover from then on.", "page-edit.publish"),
             ], howto="change-a-page-cover", task="Add or change the cover of a page or blog post"),
             SHOT("covers-page.png", "A page cover in the editor, above the title"),
             SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
+
+            H("Cover width"),
+            P("A cover is as wide as its page until you choose a width of its own: point at the cover in the editor and choose **Width**."),
+            TABLE(["Width", "What it looks like"], [
+                ["**Narrow**", "As wide as the text of a narrow page, with rounded corners."],
+                ["**Medium**", "As wide as a medium page, with rounded corners."],
+                ["**Full width**", "The whole page area inside its margins, with rounded corners."],
+                ["**Edge to edge**", "From the side menu to the edge of the window, touching the bar above, with square corners."],
+                ["**Match page width**", "Follows the page: when the page's width changes, so does the cover. This is how every cover starts."],
+            ]),
+            SHOT("covers-width-menu.png", "The Width menu on a page cover: Narrow, Medium, Full width, Edge to edge and Match page width"),
+            SHOT("covers-edge-to-edge.png", "A published page with an edge-to-edge cover above a narrow column of text"),
+            P("The editor and **Preview** show the cover as readers will see it. On a phone every cover runs edge to edge. Blog posts have the same widths. A space overview's cover always fills the overview."),
             P("Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard."),
             P("New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → Look & feel → Covers on new pages**."),
 

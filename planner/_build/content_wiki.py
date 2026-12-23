@@ -37,6 +37,7 @@ WIKI = [
                 "Come back|You return to Agile Planner.",
             ]),
             P("Agile Planner never sees your Wiki password. Until you connect, pages show **Connect your Wiki account to see this page** instead of their titles."),
+            P("While the Wiki is linked, the left navigation has a **Wiki** entry that opens it in a new tab, with the Wiki's own icon. You can also [pin](getting-around.html#pins) single Wiki pages there."),
             H("An item's Wiki pages"),
             P("The **Wiki pages** section of an item lists the pages connected to it: the title and Wiki space of each page you can read, or only its address and why (**You can't read this page**). If the Wiki doesn't answer, you see the last copy you read, marked **Saved copy: the Wiki didn't answer**. A page the nightly check couldn't find is marked **Page not found in the last check**. Wiki addresses written in the item's text are listed under **Mentioned in the text**, with the page's title if you can read it."),
             STEPS([
