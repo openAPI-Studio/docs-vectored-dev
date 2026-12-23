@@ -42,6 +42,10 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Teams", "New: teams have an **icon**, picked when you create the team and changed with **Edit team**. It shows wherever the team does, work items, backlogs and boards included. See [Team icons](teams.html#team-icons)."),
+    ("2026-12-23", "Teams", "New: **official teams** show a check mark when they meet the conditions your administrators choose, and **goals** can be attached to a team. See [Official teams](teams.html#official-teams)."),
+    ("2026-12-23", "Fields", "New field types: **Team from a list** and **Teams, searchable**. The built-in Team field can now be filled in on work items too. See [Team fields](fields.html#team-fields)."),
+    ("2026-12-23", "Work types", "New: **Edit** on a work type opens its page, where you add, order and remove its fields. See [Edit a work type and its fields](work-types.html#edit-a-work-type-and-its-fields)."),
     ("2026-12-23", "Sign-in", "**Two-step verification**: sign in with your password and a 6-digit code from an authenticator app, with ten recovery codes. Turn it on under your profile's **Security**; administrators can require it for administrators or everyone, with a grace period, under **Settings → Security → Two-step verification**, and remove it for someone who lost their phone (new permission `users:reset_mfa`, or `--reset-mfa` on the server). On every license tier. See [Two-step verification](two-step-verification.html)."),
     ("2026-12-23", "Wiki integration", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link. See [Documents in the Wiki](wiki-integration.html#link-with-the-wiki)."),
     ("2026-12-23", "Wiki integration", "The linked Wiki's icon also shows in **Profile → Connected apps**."),
