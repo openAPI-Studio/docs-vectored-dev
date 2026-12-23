@@ -147,7 +147,7 @@ PROGRAM_BOARD = [
             H("Try the new program board"),
             P("On the classic program board, people who may change the board's settings see \"A new program board is ready to try.\" with **Try the new board**. In **Board settings**, **Screen → The board everyone opens** switches the program between **Classic** and **New** for everyone. On a program switched to the new board, **Classic board** in the header goes back for one visit."),
             H("The header and the summary line"),
-            P("The header names the cycle, the program, the number of teams and the cycle's dates. Its buttons: **Search this program** (the Search tab over the program's spaces), **Objectives**, **Board settings**, **Set baseline**, **Classic board** and **Add feature**, which opens New work item in the program space on the Feature type."),
+            P("The header names the cycle, the program, the number of teams and the cycle's dates. Its buttons: **Search this program** (All work items over the program's spaces), **Objectives**, **Board settings**, **Set baseline**, **Classic board** and **Add feature**, which opens New work item in the program space on the Feature type."),
             P("The summary line says what needs attention, or \"Nothing needs attention\":"),
             UL([
                 "**Cycle objectives**: \"6 of 8 on track\".",
@@ -226,7 +226,7 @@ BOARD_SETTINGS = [
             TABLE(["Setting", "What it does"], [
                 ["**Name**", "Shown in the board list and at the top of the board"],
                 ["**Board screen**", "**Classic board** or **New board**. Everyone opens the board on this screen; on the new board each person can still go back to the classic board for themselves"],
-                ["**Work on this board**", "**Its own query** or **A saved filter**. Leave the spaces out of the query: the board adds them. An empty query shows all work of its spaces. A board that follows a saved filter says which one; change the filter itself on the [Search tab](search-and-filters.html), or switch to its own query to stop following it"],
+                ["**Work on this board**", "**Its own query** or **A saved filter**. Leave the spaces out of the query: the board adds them. An empty query shows all work of its spaces. A board that follows a saved filter says which one; change the filter itself on [All work items](search-and-filters.html), or switch to its own query to stop following it"],
                 ["**Spaces**", "The spaces the board is over. **Add space** needs **Create boards** in that space. A board over several spaces needs a Pro licence"],
                 ["**Done column shows** / **Done clears**", "**After a number of days** (1 to 365; 14 to start with): work resolved longer ago leaves the Done column. **Every Monday** (Kanban): the Done column starts empty each Monday"],
                 ["**Most open cards drawn**", "A board that matches more open work asks for a narrower filter. 5,000 to start with, up to 20,000"],
