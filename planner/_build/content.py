@@ -42,6 +42,14 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Dashboards** can be shown on the pages of a linked Wiki, all of one or chosen gadgets. See [Dashboards on Wiki pages](wiki-integration.html#dashboards-on-wiki-pages)."),
+    ("2026-12-23", "Wiki integration", "**Dependencies** can be shown on the pages of a linked Wiki as a grid, a list or a matrix. See [Dependencies on Wiki pages](wiki-integration.html#dependencies-on-wiki-pages)."),
+    ("2026-12-23", "Wiki integration", "**Goals** can be shown on the pages of a linked Wiki, with their health, progress and key results. See [Goals on Wiki pages](wiki-integration.html#goals-on-wiki-pages)."),
+    ("2026-12-23", "Wiki integration", "**Forms** can be placed on the pages of a linked Wiki and sent from there. See [Forms on Wiki pages](wiki-integration.html#forms-on-wiki-pages)."),
+    ("2026-12-23", "Wiki integration", "**Teams** can be mentioned and shown on the pages of a linked Wiki. A link made before needs **Update access**, and people connect their account once more. See [Teams on Wiki pages](wiki-integration.html#teams-on-wiki-pages)."),
+    ("2026-12-23", "Wiki integration", "Lists on pages of a linked Wiki can follow your **saved filters** and show your own fields as columns, and a query written there can be saved as a filter here. See [Documents in the Wiki](wiki-integration.html)."),
+    ("2026-12-23", "Search", "Fixed: a text search without an order could fail while a new item was still being indexed."),
+    ("2026-12-23", "Wiki integration", "**Update access** gives a linked Wiki the permissions a newer version offers, without linking again, and features an update of the Wiki adds are picked up within a day or with **Test**. See [Documents in the Wiki](wiki-integration.html)."),
     ("2026-12-23", "Boards", "New look for the Plan tab and every board: names beside initials, readable counts, icons and tags in light and dark, and rows that line up. See [Sprint board](sprint-board.html) and [Sprints](sprints.html#the-plan-tab)."),
     ("2026-12-23", "Boards", "Changed: the classic boards are gone. Every board opens on the Sprint, Kanban or Program board, with its settings and cards as they were. See [What changed on boards](boards-whats-new.html)."),
     ("2026-12-23", "Boards", "New: right-click a card or a row on the Plan tab, the backlog and every board to move it to the top or bottom, to a column, a sprint or the backlog, and to set its release, person or priority, with **Undo**. See [A card's menu](sprint-board.html#a-card-s-menu)."),

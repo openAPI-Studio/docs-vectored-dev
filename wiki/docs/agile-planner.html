@@ -76,8 +76,21 @@
         <figcaption class="text-xs text-muted mt-2">The Add a work item dialog with A new item selected</figcaption>
       </figure>
       <h2 id="lists-roadmaps-and-progress-reports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Lists, roadmaps and progress reports</h2>
-      <div class="tbl-wrap"><table><thead><tr><th>Block</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Work item list</strong></td><td>The items a query finds, as a table (choose the columns and how many), a count, or a chart grouped by a field</td></tr><tr><td><strong class="text-text">Roadmap</strong></td><td>The items a query finds on a timeline, by their start and due dates</td></tr><tr><td><strong class="text-text">Progress report</strong></td><td>How many of a query's items are done, in progress and to do, for example a sprint's or a release's</td></tr></tbody></table></div>
-      <p class="text-muted mb-4">Type <strong class="text-text">/</strong> and the block's name, write the <strong class="text-text">Query</strong> in Agile Planner's query language (for example <span class="font-mono text-sm break-words">space = PAY AND status != Done</span>), and give it a <strong class="text-text">Title</strong> if you like. Each reader sees only the items they may open, read when the page opens. These blocks need every server of the Wiki on this release.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Block</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Work item list</strong></td><td>The items a query or a saved filter finds, as a table (any columns, your own fields too), a count, or a chart grouped by status or assignee</td></tr><tr><td><strong class="text-text">Roadmap</strong></td><td>The items a query or a saved filter finds on a timeline, by their start and due dates</td></tr><tr><td><strong class="text-text">Progress report</strong></td><td>How many of a query's items are done, in progress and to do, for example a sprint's or a release's</td></tr></tbody></table></div>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Insert</span> &mdash; Type <strong class="text-text">/planner</strong> and choose the block.</li><li class="pl-2"><span class="text-text font-medium">Say which items</span> &mdash; Under <strong class="text-text">Write a query</strong>, use Agile Planner's query language, for example <span class="font-mono text-sm break-words">space = PAY AND status != Done</span>. Fields and values are suggested as you type; the arrow keys and <strong class="text-text">Tab</strong> take one. Or choose one of your <strong class="text-text">Saved filters</strong>.</li><li class="pl-2"><span class="text-text font-medium">Check it</span> &mdash; The window shows how many items match and the first of them, or what is wrong with the query.</li><li class="pl-2"><span class="text-text font-medium">Choose the columns</span> &mdash; For a table, tick the <strong class="text-text">Columns</strong> and drag them into order. Your own fields are marked <strong class="text-text">Custom field</strong>.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Give it a <strong class="text-text">Title</strong> if you like, choose how many <strong class="text-text">Items</strong> it shows at first, and choose <strong class="text-text">Insert</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-list-settings.png" alt="The settings of a work item list: the query, the items it matches, and the columns" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-list-settings.png</p>
+          <p class="text-xs text-muted max-w-md">The settings of a work item list: the query, the items it matches, and the columns</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The settings of a work item list: the query, the items it matches, and the columns</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Each reader sees only the items and fields they may open in Agile Planner. On the page, a click on a column's name sorts the table for you alone, <strong class="text-text">Show more</strong> adds rows, and the icons in the corner read the block again or open the same items in Agile Planner.</p>
       <figure class="shot mb-6">
         <img src="../assets/planner-list-block.png" alt="A work item list as a table on a page" loading="lazy"
              class="rounded-lg border border-border"
@@ -90,6 +103,23 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A work item list as a table on a page</figcaption>
       </figure>
+      <h2 id="use-a-saved-filter" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Use a saved filter</h2>
+      <p class="text-muted mb-4">A block that uses a saved filter follows it: change the filter in Agile Planner, and every page that uses it shows the new result. A query written in the block stays on that page. To turn one into the other, choose <strong class="text-text">Save as a Planner filter</strong> under the query.</p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">A filter you save from the Wiki is yours alone, and other readers see nothing in the block until you share it in Agile Planner. The window warns you when a filter isn't shared.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-list-filter.png" alt="Saved filters in a work item list&#x27;s settings, with the warning for one that isn&#x27;t shared" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-list-filter.png</p>
+          <p class="text-xs text-muted max-w-md">Saved filters in a work item list's settings, with the warning for one that isn't shared</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Saved filters in a work item list's settings, with the warning for one that isn't shared</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>The block says</th><th>Why</th></tr></thead><tbody><tr><td>Connect your account</td><td>You haven't connected your Agile Planner account yet</td></tr><tr><td>Agile Planner didn't answer</td><td>It is down or slow; choose <strong class="text-text">Try again</strong></td></tr><tr><td>The saved filter is gone, or you can't open it</td><td>Ask the page's author to share the filter in Agile Planner</td></tr><tr><td>Agile Planner needs an update</td><td>Saved filters need Agile Planner on this release or later</td></tr><tr><td>Sign in to see this</td><td>Visitors who aren't signed in see nothing of Agile Planner</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Saved filters, own fields and suggestions need the Wiki and Agile Planner on this release or later, on every server.</p>
       <figure class="shot mb-6">
         <img src="../assets/planner-status-block.png" alt="A progress report for a sprint" loading="lazy"
              class="rounded-lg border border-border"
@@ -102,9 +132,199 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A progress report for a sprint</figcaption>
       </figure>
-      <h2 id="tasks-that-are-work-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Tasks that are work items</h2>
+      <h2 id="mention-or-show-a-team" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Mention or show a team</h2>
+      <p class="text-muted mb-4">Agile Planner's teams work on your pages too. Mention one to tell its members, or place it on the page as a name or a card, which tells nobody.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Mention a team</span> &mdash; Type <strong class="text-text">@</strong> and part of the team's name. Teams are listed under the people. Choose the team.</li><li class="pl-2"><span class="text-text font-medium">Check who is told</span> &mdash; Click the team's name in the text: the window says how many of its members will be told.</li><li class="pl-2"><span class="text-text font-medium">Publish</span> &mdash; The members get an alert. A later publish doesn't tell them again.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-team-mention.png" alt="The @ menu with people and Agile Planner teams" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-team-mention.png</p>
+          <p class="text-xs text-muted max-w-md">The @ menu with people and Agile Planner teams</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The @ menu with people and Agile Planner teams</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A member is told when they have connected their own Agile Planner account and can open the page. Nobody else is, and a team can choose in Agile Planner not to be told at all.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Name a team without telling anyone</span> &mdash; Type <strong class="text-text">/team</strong> and choose <strong class="text-text">Team</strong>.</li><li class="pl-2"><span class="text-text font-medium">Pick it</span> &mdash; Find the team, then choose <strong class="text-text">A name in the text</strong> or <strong class="text-text">A card</strong>.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Choose <strong class="text-text">Insert</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-team-picker.png" alt="The Add a team window with a team chosen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-team-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Add a team window with a team chosen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Add a team window with a team chosen</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A click on a team opens a small window with its members. An <a href="../../planner/docs/teams.html#official-teams" class="text-cta hover:underline">official team</a> has a check mark on its icon, and its window also shows its description, team leads, goals, latest status and time zone. <strong class="text-text">Open in Planner</strong> goes to the team, <strong class="text-text">See its work</strong> to its work items.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-team-window.png" alt="The window of an official team, opened from its name in a sentence" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-team-window.png</p>
+          <p class="text-xs text-muted max-w-md">The window of an official team, opened from its name in a sentence</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The window of an official team, opened from its name in a sentence</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-team-card.png" alt="A team as a card on a page" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-team-card.png</p>
+          <p class="text-xs text-muted max-w-md">A team as a card on a page</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A team as a card on a page</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Names, icons and members are read from Agile Planner each time, as the reader: a renamed team shows its new name everywhere. Where a team shows its members only to members, others see the window without the list. Someone who can't open a team sees that a team is mentioned, never which one.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Teams need the Wiki and Agile Planner on this release or later. On a link made before it, an administrator chooses <strong class="text-text">Update access</strong> in Agile Planner (<strong class="text-text">Settings → Applications</strong>), and people connect their account once more. Teams can be mentioned on pages, not yet in comments, Q&amp;A or calendar events.</p></div>
+      <h2 id="put-a-form-on-a-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Put a form on a page</h2>
+      <p class="text-muted mb-4">A form from Agile Planner can sit on a page, so people send a request where they read about it. Each reader sends it in their own name, with their own Agile Planner account.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add it</span> &mdash; Type <strong class="text-text">/form</strong> and choose <strong class="text-text">Form</strong>.</li><li class="pl-2"><span class="text-text font-medium">Pick the form</span> &mdash; Find it by name, or paste its address. You see the forms of the spaces you can open.</li><li class="pl-2"><span class="text-text font-medium">Choose how it shows</span> &mdash; <strong class="text-text">On the page</strong> shows the questions in the text. <strong class="text-text">Behind a button</strong> shows a button, with a text of your choice, that opens the form in a window.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Choose <strong class="text-text">Insert</strong> and publish the page. While you write, the form is a preview and can't be sent.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-form-picker.png" alt="The Add a form window with a form chosen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-form-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Add a form window with a form chosen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Add a form window with a form chosen</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Readers answer the questions, add files where the form takes them, and choose <strong class="text-text">Send</strong>. Required questions have a red star.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-form-block.png" alt="A form filled in on a page, with a file" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-form-block.png</p>
+          <p class="text-xs text-muted max-w-md">A form filled in on a page, with a file</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A form filled in on a page, with a file</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The confirmation shows the work item that was made, with a link, or a reference when the sender can't open the item. <strong class="text-text">See my requests</strong> opens the sender's requests in Agile Planner.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-form-sent.png" alt="The confirmation after a form was sent" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-form-sent.png</p>
+          <p class="text-xs text-muted max-w-md">The confirmation after a form was sent</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The confirmation after a form was sent</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>If no answer comes back, the form keeps what was written and asks to send it again. It counts only once.</li><li>Readers who haven't connected their account are asked to. Those who can't use the form, or whose form was switched off, are told so without its name.</li><li>The window for adding a form warns when senders won't become the reporters of the items it makes. That depends on the permissions of the person who last saved the form in Agile Planner.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Forms need the Wiki and Agile Planner on this release or later, on every server.</p></div>
+      <h2 id="show-goals" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Show goals</h2>
+      <p class="text-muted mb-4">Show the <a href="../../planner/docs/goals.html" class="text-cta hover:underline">goals</a> of Agile Planner where people read about the work: how each one is doing, how far it is, whose it is and when it ends.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add them</span> &mdash; Type <strong class="text-text">/goals</strong> and choose <strong class="text-text">Goals</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose which</span> &mdash; <strong class="text-text">A space</strong> shows every goal of a space that isn't archived, <strong class="text-text">One goal</strong> a goal and everything under it, <strong class="text-text">Chosen goals</strong> only the ones you tick (up to 50), <strong class="text-text">A team</strong> the goals a team works toward.</li><li class="pl-2"><span class="text-text font-medium">Give it a title</span> &mdash; Optional. Without one the block is named after the space, goal or team.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Choose <strong class="text-text">Insert</strong> and publish the page.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-goals-picker.png" alt="The Add goals window with two goals chosen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-goals-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Add goals window with two goals chosen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Add goals window with two goals chosen</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-goals-block.png" alt="The goals of a space on a page, with the key results of one open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-goals-block.png</p>
+          <p class="text-xs text-muted max-w-md">The goals of a space on a page, with the key results of one open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The goals of a space on a page, with the key results of one open</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Goals under another goal are indented below it. The arrow before a goal opens its key results with their value, target and progress, and its name opens it in Agile Planner. The last line shows the newest status update among the goals. The arrows in the corner read everything again.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each reader sees only the goals they can see in Agile Planner; the others are left out without a word.</li><li>Readers who haven't connected their account are asked to. When the space, goal or team is gone or closed to them, the block says so without a name.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Goals need the Wiki and Agile Planner on this release or later, on every server.</p></div>
+      <h2 id="show-dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Show dependencies</h2>
+      <p class="text-muted mb-4">Show which work waits for which, from the <a href="../../planner/docs/dependency-board.html" class="text-cta hover:underline">dependencies</a> of Agile Planner: who gives, who needs, and where the dates don't fit.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add it</span> &mdash; Type <strong class="text-text">/dependency</strong> and choose <strong class="text-text">Dependency board</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose whose</span> &mdash; A <strong class="text-text">Space</strong>, a <strong class="text-text">Planning board</strong>, a <strong class="text-text">Sprint</strong>, a <strong class="text-text">Cycle</strong> or a <strong class="text-text">Program group</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose how it opens</span> &mdash; <strong class="text-text">Grid</strong>, <strong class="text-text">List</strong> or <strong class="text-text">Matrix</strong>. Readers can switch between them. Cycles, sprints and program groups offer the views they have in Agile Planner.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Choose <strong class="text-text">Insert</strong> and publish the page.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-dependencies-picker.png" alt="The Add dependencies window with a space chosen" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-dependencies-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Add dependencies window with a space chosen</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Add dependencies window with a space chosen</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-dependencies-block.png" alt="The dependencies of a space on a page: teams beside weeks, with lines between the items" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-dependencies-block.png</p>
+          <p class="text-xs text-muted max-w-md">The dependencies of a space on a page: teams beside weeks, with lines between the items</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dependencies of a space on a page: teams beside weeks, with lines between the items</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>View</th><th>What it shows</th></tr></thead><tbody><tr><td>Grid</td><td>Teams beside weeks, sprints or iterations, a card for each item and a line from the item that gives to the one that waits. Green is on track, dashed amber at risk, red a conflict: needed before it is ready. Point at a card to see only its lines.</td></tr><tr><td>List</td><td>Each dependency with both items, their teams, its state and the dates it is needed and ready. The most urgent come first.</td></tr><tr><td>Matrix</td><td>How many dependencies each team, or each space, has on another, and how many are off track.</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Choose an item to see its details; <strong class="text-text">Open in Planner</strong> goes to it. Phones open the list, and the grid scrolls sideways.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each reader sees only the items they can see in Agile Planner. A dependency on an item they can't see is counted and marked with a lock, without its name.</li><li>Readers who haven't connected their account are asked to. When the space, board, sprint or cycle is gone or closed to them, the block says so without a name.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Dependencies need the Wiki and Agile Planner on this release or later, on every server. For cycles and program groups on a link made before it, an administrator chooses <strong class="text-text">Update access</strong> in Agile Planner (<strong class="text-text">Settings → Applications</strong>), and people connect their account once more.</p></div>
+      <h2 id="show-a-dashboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Show a dashboard</h2>
+      <p class="text-muted mb-4">Put a <a href="../../planner/docs/dashboards.html" class="text-cta hover:underline">dashboard</a> of Agile Planner on a page, all of it or a few of its gadgets. It is drawn on the page itself, and its filters work there.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add it</span> &mdash; Type <strong class="text-text">/dashboard</strong> and choose <strong class="text-text">Dashboard</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose the dashboard</span> &mdash; Search by name, or paste its address. The list says who can open each one.</li><li class="pl-2"><span class="text-text font-medium">Choose what to show</span> &mdash; <strong class="text-text">The whole dashboard</strong>, or <strong class="text-text">Chosen gadgets only</strong> and tick the gadgets.</li><li class="pl-2"><span class="text-text font-medium">Insert it</span> &mdash; Choose <strong class="text-text">Insert</strong> and publish the page.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-dashboards-picker.png" alt="The Planner dashboard window, warning that only the author can open the chosen dashboard" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-dashboards-picker.png</p>
+          <p class="text-xs text-muted max-w-md">The Planner dashboard window, warning that only the author can open the chosen dashboard</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Planner dashboard window, warning that only the author can open the chosen dashboard</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-dashboards-block.png" alt="A dashboard on a page: the filter bar, figures, charts and a list of items" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-dashboards-block.png</p>
+          <p class="text-xs text-muted max-w-md">A dashboard on a page: the filter bar, figures, charts and a list of items</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A dashboard on a page: the filter bar, figures, charts and a list of items</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Choose a period, a field or a quick filter above the gadgets, or a part of a chart, and the other gadgets follow. <strong class="text-text">Clear</strong> takes it all back. What you choose is only for you. Choose an item to see its details; <strong class="text-text">Open in Planner</strong> goes to the dashboard. On a phone the gadgets stand under one another.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each reader needs access to the dashboard in Agile Planner, and sees the figures of the items they can see there. Someone who can't open it sees a message in its place, without the dashboard's name.</li><li><strong class="text-text">Only you</strong> in the list means nobody else can open that dashboard yet. Choose <strong class="text-text">Share it in Planner</strong> to change that.</li><li>Gadgets for the calendar, service levels, goals, dependencies, flow and AI agents, and those of plugins, are only drawn in Agile Planner. Their place on the page has a link there.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Dashboards need the Wiki and Agile Planner on this release or later, on every server. On a link made before it, an administrator chooses <strong class="text-text">Update access</strong> in Agile Planner (<strong class="text-text">Settings → Applications</strong>), and people connect their account once more.</p></div>
+      <h2 id="tasks-that-are-work-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Tasks that are work items</h2>
       <p class="text-muted mb-4">A task turned into a work item (made from the page, or an item connected in the page's details panel) moves its item to done when you tick it and publish the page. The move is made as the person who publishes, so it happens only where they may move the item in Agile Planner. A chip typed or pasted into a task, an item connected only from Agile Planner, or a task that first appears already ticked moves nothing. Unticking a task doesn't move the item back.</p>
-      <h2 id="connected-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Connected items</h2>
+      <h2 id="connected-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Connected items</h2>
       <p class="text-muted mb-4">The page's details panel lists the <strong class="text-text">Work items</strong> connected to the page: made from it, connected by key, or connected from Agile Planner. Editors of the page can connect an item by its key and disconnect one. Items you can't open are counted, never named.</p>
       <figure class="shot mb-6">
         <img src="../assets/planner-connected-items.png" alt="The Work items section of a page&#x27;s details panel" loading="lazy"
@@ -118,9 +338,9 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Work items section of a page's details panel</figcaption>
       </figure>
-      <h2 id="templates-for-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Templates for items</h2>
+      <h2 id="templates-for-items" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Templates for items</h2>
       <p class="text-muted mb-4">In a template, add a work item chip and choose <strong class="text-text">The item a page is created from</strong>. When Agile Planner creates a page from that template for an item (for example a release's notes), the chip shows that item.</p>
-      <h2 id="agile-planner-dates-on-your-calendars" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Agile Planner dates on your calendars</h2>
+      <h2 id="agile-planner-dates-on-your-calendars" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Agile Planner dates on your calendars</h2>
       <p class="text-muted mb-4">Once you have connected your account, your <a href="calendar.html" class="text-cta hover:underline">calendars</a> also show Agile Planner's dates, read live from Agile Planner as you: sprints, releases, ceremonies and events.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">My calendar</strong> shows your Agile Planner <strong class="text-text">My calendar</strong>.</li><li>A space's calendars show the dates of the Agile Planner spaces that keep their documents in this space (mapped on their <strong class="text-text">Docs</strong> tab).</li></ul>
       <p class="text-muted mb-4">They are listed under <strong class="text-text">From the planner</strong> as chips you can hide, and each carries a small Agile Planner mark. They stay in Agile Planner: you can't change or delete them here, and <strong class="text-text">Open in the planner</strong> opens them there. Nothing is copied into the Wiki, so they show only what you may read in Agile Planner. In the other direction, Agile Planner shows your Wiki events the same way.</p>
@@ -137,17 +357,17 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark</figcaption>
       </figure>
-      <h2 id="search" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Search</h2>
+      <h2 id="search" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Search</h2>
       <p class="text-muted mb-4">The <a href="search.html" class="text-cta hover:underline">search</a> lists <strong class="text-text">Work items</strong> from Agile Planner next to pages, for people who connected their account. Selecting one opens it in Agile Planner.</p>
-      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Automations</h2>
+      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Automations</h2>
       <p class="text-muted mb-4"><a href="automate-a-space.html" class="text-cta hover:underline">Space automations</a> get two steps under <strong class="text-text">Work items</strong>: <strong class="text-text">Create work item</strong> and <strong class="text-text">Move work item</strong>. They run as the automation's owner through their Agile Planner account, and appear only while Agile Planner is linked. Their settings name the <strong class="text-text">Planner link</strong> (only when several are linked), the <strong class="text-text">Planner space</strong>, the item type and summary, or the item and the status to move it to; later steps can use their outputs (the item's key and address, whether it moved and its status).</p>
-      <h2 id="kee-and-outside-ai-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Kee and outside AI apps</h2>
+      <h2 id="kee-and-outside-ai-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Kee and outside AI apps</h2>
       <p class="text-muted mb-4">Kee can read work items for you (by key, by query, or the items connected to a page), as you. It can also use Agile Planner's own read-only tools (sprints, boards, reports and more) when Agile Planner serves its tools to you: Agile Planner on Pro with its <a href="../../planner/docs/ai-apps.html" class="text-cta hover:underline">AI apps</a> switched on. Through the link the Wiki only reads; it never writes in Agile Planner this way, and Agile Planner's own tool search isn't offered. Everything else on this page works on Standard. For <a href="../admin/kee-outside-apps.html" class="text-cta hover:underline">outside AI apps</a>, administrators turn the <strong class="text-text">Linked planner</strong> group of tools on; it is off by default and listed only while Agile Planner is linked. See <a href="kee-tools.html#the-tools" class="text-cta hover:underline">Kee's tools</a>.</p>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. Events</h2>
       <p class="text-muted mb-4">Connecting a work item to a page raises <span class="font-mono text-sm break-words">page.work_item.connect</span>, and disconnecting one <span class="font-mono text-sm break-words">page.work_item.disconnect</span> (before, which a policy can refuse, and after), here or because Agile Planner connected them. See <a href="events.html#pages" class="text-cta hover:underline">Events</a>.</p>
-      <h2 id="what-it-needs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. What it needs</h2>
+      <h2 id="what-it-needs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. What it needs</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>An administrator links the two installations. On Standard, a link with Agile Planner works when both are on Standard or higher; see <a href="../admin/licensing.html" class="text-cta hover:underline">Licensing</a>.</li><li>Each person connects their own account.</li><li>Readers need nothing else: what they see follows their own access in Agile Planner.</li></ul>
-      <h2 id="api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. API</h2>
+      <h2 id="api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. API</h2>
       <p class="text-muted mb-4">Your routes are under <span class="font-mono text-sm break-words">/api/wiki/work-items</span> (<span class="font-mono text-sm break-words">/links</span>, <span class="font-mono text-sm break-words">/items</span>, <span class="font-mono text-sm break-words">/query</span>, <span class="font-mono text-sm break-words">/spaces</span>, and <span class="font-mono text-sm break-words">POST /api/wiki/work-items</span> to create an item) and a page's connected items under the page. Agile Planner calls the Wiki at <span class="font-mono text-sm break-words">/api/link/v1/wiki/…</span> with a person's link token; those routes aren't for other callers.</p>
       </article>
 

@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-408 screenshots. Save each one into `wiki/assets/` using the
+424 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -566,10 +566,40 @@ realistic but fictional names and figures rather than real people's data.
       A work item chip in a paragraph, with its status
 - [ ] `planner-create-item.png`
       The Add a work item dialog with A new item selected
+- [ ] `planner-list-settings.png`
+      The settings of a work item list: the query, the items it matches, and the columns
 - [ ] `planner-list-block.png`
       A work item list as a table on a page
+- [ ] `planner-list-filter.png`
+      Saved filters in a work item list's settings, with the warning for one that isn't shared
 - [ ] `planner-status-block.png`
       A progress report for a sprint
+- [ ] `planner-team-mention.png`
+      The @ menu with people and Agile Planner teams
+- [ ] `planner-team-picker.png`
+      The Add a team window with a team chosen
+- [ ] `planner-team-window.png`
+      The window of an official team, opened from its name in a sentence
+- [ ] `planner-team-card.png`
+      A team as a card on a page
+- [ ] `planner-form-picker.png`
+      The Add a form window with a form chosen
+- [ ] `planner-form-block.png`
+      A form filled in on a page, with a file
+- [ ] `planner-form-sent.png`
+      The confirmation after a form was sent
+- [ ] `planner-goals-picker.png`
+      The Add goals window with two goals chosen
+- [ ] `planner-goals-block.png`
+      The goals of a space on a page, with the key results of one open
+- [ ] `planner-dependencies-picker.png`
+      The Add dependencies window with a space chosen
+- [ ] `planner-dependencies-block.png`
+      The dependencies of a space on a page: teams beside weeks, with lines between the items
+- [ ] `planner-dashboards-picker.png`
+      The Planner dashboard window, warning that only the author can open the chosen dashboard
+- [ ] `planner-dashboards-block.png`
+      A dashboard on a page: the filter bar, figures, charts and a list of items
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`
@@ -1017,6 +1047,8 @@ realistic but fictional names and figures rather than real people's data.
       A linked instance marked Not proven, with Prove again
 - [ ] `settings-applications-links-credentials.png`
       New credentials for a linked installation
+- [ ] `settings-applications-links-access.png`
+      Update access: the permissions a linked installation gets
 
 ## API tokens
 
