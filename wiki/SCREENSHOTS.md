@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-401 screenshots. Save each one into `wiki/assets/` using the
+405 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -574,6 +574,14 @@ realistic but fictional names and figures rather than real people's data.
       Saved filters in a work item list's settings, with the warning for one that isn't shared
 - [ ] `planner-status-block.png`
       A progress report for a sprint
+- [ ] `planner-team-mention.png`
+      The @ menu with people and Agile Planner teams
+- [ ] `planner-team-picker.png`
+      The Add a team window with a team chosen
+- [ ] `planner-team-window.png`
+      The window of an official team, opened from its name in a sentence
+- [ ] `planner-team-card.png`
+      A team as a card on a page
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`

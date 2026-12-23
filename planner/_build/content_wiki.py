@@ -81,6 +81,13 @@ WIKI = [
             ]),
             P("Each item is made in this space as you and connected to the page, up to 50 at a time; you need **Create items**. Choosing **Create** again after a lost connection doesn't make the items twice."),
             SHOT("planner-wiki-items-from-page.png", "The Create work items from this page dialog"),
+            H("Teams on Wiki pages"),
+            P("In the Wiki, people can mention a [team](teams.html) like a person, or show it on a page as a name or a card. A click on it opens the team's members and, for an [official team](teams.html#official-teams), its description, leads, goals, latest status and time zone, with links back to Agile Planner."),
+            UL([
+                "Everyone sees of a team what they see of it here: a team that shows its members only to members keeps them hidden there too.",
+                "Mentioning a team tells the members who connected their account and can open the page. Turn off mentions in the team's settings and nobody is told.",
+                "On a link made before this release, choose **Update access** in **Settings → Applications**; people then connect their account in the Wiki once more to see who is in a team.",
+            ]),
             H("Publish reports and meeting notes"),
             P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),
