@@ -29,6 +29,7 @@ PROFILE = [
             H("Security"),
             UL([
                 "**Password**: enter your current password and the new one twice; the form says at once when the two don't match. Changing it signs you out on your other devices.",
+                "**Two-step verification**: add a 6-digit code from an authenticator app to signing in, and manage your recovery codes. See [Two-step verification](two-step-verification.html).",
                 "**Your data**: **Download my data** saves a JSON file with everything Depotex stores about you.",
             ]),
             SHOT("profile-security.png", "Profile settings → Security: change your password, download your data"),
