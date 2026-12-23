@@ -56,6 +56,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Integrations", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link."),
     ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
     ("2026-12-21", "Phones", "Fixed on phones: **Create** and the help menu no longer run off the left of the screen, and **API tokens** in the menu opens your tokens instead of showing as coming soon."),
     ("2026-12-14", "Reliability", "When the server is stopped or not answering, Depotex now shows **Cannot reach the server** and keeps trying, instead of the setup wizard; this happened behind Caddy or a Kubernetes ingress, which answer for a stopped server themselves. A server whose database is briefly unavailable as it starts no longer starts in setup mode either."),
