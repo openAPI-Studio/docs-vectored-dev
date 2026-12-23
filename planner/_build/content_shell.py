@@ -75,7 +75,7 @@ SHELL = [
             SHOT("space-shell-kanban.png", "A space's menu beside the main navigation, with Space setup at the bottom, and the board"),
             P("The menu follows how the space works. Pages of features a space doesn't use, or that you may not open, are left out, not shown locked. A longer menu is in groups: **Work**, **Look ahead**, **Measure** and **Connected**. These docs also call these pages the space's tabs."),
             TABLE(["Page", "Shows", "Which spaces have it"], [
-                ["**Plan**", "Sprints with each person's load, then the backlog ([Sprints](sprints.html)); on a Kanban board, its backlog", "Scrum, Scrumban and multi-team spaces"],
+                ["**Plan**", "Sprints with each person's load, then the backlog ([Sprints](sprints.html)). The same screen in every space that has it", "Scrum, Scrumban and multi-team spaces"],
                 ["**Sprint**", "The [Sprint board](sprint-board.html) on the running sprint", "Scrum and multi-team spaces"],
                 ["**Flow**", "The [Kanban board](kanban-board.html), with [flow figures](flow-metrics.html#flow-figures-on-kanban-boards) once the space turns flow metrics on", "Kanban, Scrumban and Blank spaces"],
                 ["**Releases**", "The space's [releases and components](releases.html)", "Every space"],
