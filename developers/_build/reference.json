@@ -1,6 +1,6 @@
 {
-  "pluginApi": 2,
-  "sdkVersion": "1.2.0",
+  "pluginApi": 3,
+  "sdkVersion": "1.3.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
@@ -78,6 +78,14 @@
     },
     {
       "name": "files:items",
+      "doc": ""
+    },
+    {
+      "name": "",
+      "doc": ""
+    },
+    {
+      "name": "",
       "doc": ""
     }
   ],
@@ -207,6 +215,11 @@
           "key": "rbac",
           "type": "*RBAC",
           "doc": "RBAC are the permissions the plugin adds to roles (rbac.go): checked like any permission, held through roles an administrator grants. Needs requires.pluginApi: 2 or later."
+        },
+        {
+          "key": "personalData",
+          "type": "bool",
+          "doc": "PersonalData: the plugin keeps something about people in its own database and answers personal data requests (personaldata.go). Needs requires.pluginApi: 3 or later."
         }
       ]
     },
@@ -228,6 +241,11 @@
           "key": "priority",
           "type": "int",
           "doc": "before-hooks: lower runs first (0–1000)"
+        },
+        {
+          "key": "fallback",
+          "type": "string",
+          "doc": "Fallback is what the plugin suggests when a before-hook of its own can't answer, on events a product scopes to its places: \"open\" (the action goes on: the hook only helps) or empty (the event's default). Someone who manages the place can choose otherwise; a security event always refuses. Needs requires.pluginApi: 3."
         }
       ]
     },
@@ -1328,6 +1346,18 @@
         "file": "inbound.go"
       },
       {
+        "name": "OnPersonalData",
+        "decl": "func OnPersonalData(fn func(PersonalDataCall) PersonalDataResult)",
+        "doc": "OnPersonalData registers the handler of personal data requests.",
+        "file": "personaldata.go"
+      },
+      {
+        "name": "CallProduct",
+        "decl": "func CallProduct(name string, args, out any) error",
+        "doc": "CallProduct asks the product the plugin extends to do one of its calls (its documentation lists them and their arguments), such as reading work items' facts, and decodes the answer into out (nil: ignored). It acts for the person the plugin's call is for, with their access; in an after-event or a scheduled task there is no person, and the product answers only for places where the plugin is switched on.\n\nReading needs the permission items:read, changing something items:write (telling people something alerts:create), each with requires.pluginApi: 3. A call that changes something works only where the plugin was called for a change: a screen's action declared write (ExtensionCall.Write), an after-event, a task, an automation action. Never in a tool call of an AI application. A refused call returns a *HostError: not_found (missing, or not visible to the person), permission_denied, invalid (the message starts with the product's reason).",
+        "file": "product.go"
+      },
+      {
         "name": "RunTask",
         "decl": "func RunTask(name string, fn func(TaskCall) TaskResult)",
         "doc": "RunTask registers the handler of one of the manifest's tasks, by name.",
@@ -1421,13 +1451,13 @@
       },
       {
         "name": "Event",
-        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\tSettings   Settings       `json:\"settings\"`\n}",
+        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\t// Locale is the language of the person a before-event waits for (\"de\"),\n\t// where the product tells it; \"\" otherwise. Write Deny's message in it.\n\tLocale   string   `json:\"locale,omitempty\"`\n\tSettings Settings `json:\"settings\"`\n}",
         "doc": "Event is what the host sends for each subscribed event.",
         "file": "guest.go"
       },
       {
         "name": "ExtensionCall",
-        "decl": "type ExtensionCall struct {\n\tPoint            string          `json:\"point\"`\n\tKey              string          `json:\"key\"`\n\tScope            *Scope          `json:\"scope,omitempty\"`\n\tViewer           int64           `json:\"viewer,omitempty\"`\n\tAccessGeneration string          `json:\"accessGeneration,omitempty\"`\n\tConfig           json.RawMessage `json:\"config,omitempty\"`\n\tInput            json.RawMessage `json:\"input\"`\n\tSettings         Settings        `json:\"settings\"`\n}",
+        "decl": "type ExtensionCall struct {\n\tPoint            string `json:\"point\"`\n\tKey              string `json:\"key\"`\n\tScope            *Scope `json:\"scope,omitempty\"`\n\tViewer           int64  `json:\"viewer,omitempty\"`\n\tAccessGeneration string `json:\"accessGeneration,omitempty\"`\n\t// Write: the call is made for a change, so product calls that change\n\t// something work in it (CallProduct); in others they are refused.\n\tWrite    bool            `json:\"write,omitempty\"`\n\tConfig   json.RawMessage `json:\"config,omitempty\"`\n\tInput    json.RawMessage `json:\"input\"`\n\tSettings Settings        `json:\"settings\"`\n}",
         "doc": "ExtensionCall is a call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.",
         "file": "extend.go"
       },
@@ -1466,6 +1496,18 @@
         "decl": "type Item struct {\n\tKind string `json:\"kind\"`\n\tID   string `json:\"id\"`\n}",
         "doc": "Item is an item of the product's a file is bound to: Kind is one of the kinds the product offers (such as planner_item), ID its id or key.",
         "file": "files.go"
+      },
+      {
+        "name": "PersonalDataCall",
+        "decl": "type PersonalDataCall struct {\n\tExport   bool     `json:\"-\"`\n\tUser     int64    `json:\"user\"`\n\tSettings Settings `json:\"settings\"`\n}",
+        "doc": "PersonalDataCall asks the plugin about what it keeps about a person (manifest personalData: true, requires.pluginApi: 3). Export: answer it. Otherwise the person was erased: delete it or make it nameless.",
+        "file": "personaldata.go"
+      },
+      {
+        "name": "PersonalDataResult",
+        "decl": "type PersonalDataResult struct {\n\tData  any    `json:\"data,omitempty\"`\n\tAgain bool   `json:\"again,omitempty\"`\n\tError string `json:\"error,omitempty\"`\n}",
+        "doc": "PersonalDataResult is the answer: Data (an export; nil when there is nothing), Again when a batch is erased and more is left (at most 20 times in a row), or Error (an erasure is asked again later).",
+        "file": "personaldata.go"
       },
       {
         "name": "Request",
