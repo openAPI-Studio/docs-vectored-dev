@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-396 screenshots. Save each one into `wiki/assets/` using the
+398 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -114,6 +114,10 @@ realistic but fictional names and figures rather than real people's data.
       A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels
 - [ ] `pages-reading-bar.png`
       The bar above a page: the path, Published, the lock, the eye shaded while watching, Download, ⋯ and Edit
+- [ ] `pages-reading-outline.png`
+      A published page on a large screen: the centred column, the cover above it and On this page in the right margin
+- [ ] `pages-reading-outline-menu.png`
+      On this page as a menu in the bar above the page, on a laptop screen
 - [ ] `pages-move.png`
       Move: choose the page to put it under and where among its neighbours
 - [ ] `pages-trash.png`

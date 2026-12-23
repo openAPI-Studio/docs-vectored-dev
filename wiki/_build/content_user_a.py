@@ -623,6 +623,9 @@ USER_A = [
             SHOT("pages-reading-view.png", "A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels"),
             P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it stays shaded while you watch the page and sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **Download** saves the page as a Word document or PDF ([Import and export](import-and-export.html)), **⋯** holds the rest (**Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
             SHOT("pages-reading-bar.png", "The bar above a page: the path, Published, the lock, the eye shaded while watching, Download, ⋯ and Edit"),
+            P("The page's text sits in a column centred on the screen. **On this page** lists the page's sections once it has two or more headings and marks the one you are reading. Where the screen has room beside the column, it stays in view in the right margin, with **Comments** and **Back to top** under it. On a smaller screen, or a page set to Medium or Full width, it is a menu in the bar above the page. On a phone it folds under the byline. Jumping to a section stops just below the bar, so the heading is never hidden."),
+            SHOT("pages-reading-outline.png", "A published page on a large screen: the centred column, the cover above it and On this page in the right margin"),
+            SHOT("pages-reading-outline-menu.png", "On this page as a menu in the bar above the page, on a laptop screen"),
 
             H("The page tree"),
             P("The left side of a space lists its pages as a tree. The arrow next to a page shows or hides the pages under it. Readers see published pages only; editors see every page, with a badge for drafts and pages in review."),
@@ -1201,8 +1204,9 @@ USER_A = [
             UL([
                 "The editor changes at once, so you write at the width people read.",
                 "The width belongs to the page, like heading numbers: readers see the new width as soon as you pick it, without publishing, and they have no control of their own. Everyone who edits the page can change it.",
+                "Narrow is a 720 px column and Medium up to 960 px; Full width uses the whole screen. The column is always centred.",
+                "At Medium and Full width, running text, headings, lists and callouts stay about 760 px wide in the middle of the column so lines stay easy to read. Tables, pictures, code, expand panels and slides use the whole width.",
                 "On a phone, and on any screen narrower than the chosen width, the page fills the screen whatever is chosen.",
-                "Lines of text get long at full width on a big screen. A row of [columns](#columns) keeps them short.",
                 "A copy of a page starts narrow. Word and PDF exports use the paper's width.",
             ]),
             SHOT("page-width-full.png", "A published page at full width on a large screen"),
