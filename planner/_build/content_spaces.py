@@ -11,7 +11,7 @@ SPACES = [
                   "image", "icon", "gallery", "initials", "upload", "category", "space categories", "star",
                   "starred", "details", "lead", "description", "time zone", "language", "danger zone"],
         blocks=[
-            P("A space holds work items, their boards, sprints and releases. Each space has its own key, members, visibility, permission scheme and features. Your spaces are listed on **Home** and in the **Spaces** panel of the left navigation ([Starred and recent spaces](getting-around.html#spaces-in-the-navigation)); **All spaces** lists every space you can read. How a space looks inside is on [Getting around](getting-around.html#inside-a-space)."),
+            P("A space holds work items, their boards, sprints and releases. Each space has its own key, members, visibility, permission scheme and features. Your spaces are in the **Spaces** panel of the left navigation ([Starred and recent spaces](getting-around.html#spaces-in-the-navigation)); **All spaces** lists every space you can read. How a space looks inside is on [Getting around](getting-around.html#inside-a-space)."),
             H("All spaces"),
             P("**All spaces** (**View all spaces** at the foot of the Spaces panel) lists every space you can read, each with its [image](#space-image), name and key, its lead and its category. Find a space by name or key, and narrow the list:"),
             UL([
@@ -23,7 +23,7 @@ SPACES = [
             H("Create a space"),
             P("You need the global permission **Create Planner spaces** (`planner_spaces:create`). Super admins hold it; give it to others with a role in **System and access → Users → Roles**."),
             STEPS([
-                "Start|On **Home** or in **All spaces**, select **Create space**.",
+                "Start|In **All spaces**, select **Create space**.",
                 "Name it and give it a key|The key has 2 to 10 capital letters and digits and starts with a letter. Item keys start with it: PAY-1, PAY-2 and so on.",
                 "Pick a template|Scrum, Kanban, Scrumban, Blank, or one of the multi-team templates (Program, Program group, Portfolio, All levels), which need the Enterprise licence. Templates your licence doesn't include are left out of the list. See [Choosing a template](#choosing-a-template).",
                 "Describe it (optional)|The dialog starts with a random gallery image; choose **Change** beside it to pick another or initials ([Space image](#space-image); an image of your own is uploaded later, in Space setup). Add a **Description** (up to 2000 characters) and, once your installation has [categories](#space-categories), a **Category**.",
