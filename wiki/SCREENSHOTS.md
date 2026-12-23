@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-408 screenshots. Save each one into `wiki/assets/` using the
+410 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -588,6 +588,10 @@ realistic but fictional names and figures rather than real people's data.
       A form filled in on a page, with a file
 - [ ] `planner-form-sent.png`
       The confirmation after a form was sent
+- [ ] `planner-goals-picker.png`
+      The Add goals window with two goals chosen
+- [ ] `planner-goals-block.png`
+      The goals of a space on a page, with the key results of one open
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`

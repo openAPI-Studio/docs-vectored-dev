@@ -95,6 +95,12 @@ WIKI = [
                 "If the person who last saved the form may not set a reporter in the space, that person becomes the reporter instead of the sender. The Wiki says so when the form is picked.",
                 "Changes to the form show on every page at once.",
             ]),
+            H("Goals on Wiki pages"),
+            P("A Wiki page can show [goals](goals.html): those of a space, of a team, one goal with everything under it, or goals chosen one by one. The page shows their health, progress, owner, end date and key results, and the newest status update."),
+            UL([
+                "Everyone sees only the goals they can open here. Nothing of a goal is stored in the Wiki.",
+                "A status update posted here shows on the page the next time it is read.",
+            ]),
             H("Publish reports and meeting notes"),
             P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),
