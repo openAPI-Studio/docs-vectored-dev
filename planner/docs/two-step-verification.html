@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Step Verification — Agile Planner Docs</title>
+  <meta name="description" content="Sign in with your password and a 6-digit code from an authenticator app; recovery codes, requiring it for administrators or everyone, and resetting it for someone who lost their phone">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></div>
+      <h1 class="vc-h1">Two-Step Verification</h1>
+      <p class="vc-lede">Sign in with your password and a 6-digit code from an authenticator app; recovery codes, requiring it for administrators or everyone, and resetting it for someone who lost their phone</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">With two-step verification, signing in to Agile Planner with your password also asks for a 6-digit code from an authenticator app on your phone. Someone who learns your password still can't sign in. It is available on every license tier, and anyone can turn it on for their own account; administrators can require it.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>You want to</th><th>Go to</th></tr></thead><tbody><tr><td>Turn it on for your own account</td><td><a href="#set-it-up" class="text-cta hover:underline">Set it up</a></td></tr><tr><td>Sign in without your phone</td><td><a href="#recovery-codes" class="text-cta hover:underline">Recovery codes</a></td></tr><tr><td>Require it for administrators or everyone</td><td><a href="#require-it" class="text-cta hover:underline">Require it</a></td></tr><tr><td>Help someone who lost their phone and their codes</td><td><a href="#reset-it-for-someone" class="text-cta hover:underline">Reset it for someone</a></td></tr></tbody></table></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Any authenticator app works</strong>: Google Authenticator, Microsoft Authenticator, 1Password, Authy, Bitwarden and others that make time-based codes (TOTP). Nothing is sent to your phone, so it works without a signal.</li><li><strong class="text-text">Single sign-on is not asked for a code here.</strong> People who sign in through your identity provider take their second step there.</li><li><strong class="text-text">API tokens are unchanged.</strong> Command-line tools and build servers keep using their tokens; a code is asked only where a person types a password.</li></ul>
+      <h2 id="set-it-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Set it up</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open your profile settings</span> &mdash; Choose your picture at the top right, then <strong class="text-text">Security</strong>. Under <strong class="text-text">Two-step verification</strong> choose <strong class="text-text">Set up authenticator app</strong> and enter your password.</li><li class="pl-2"><span class="text-text font-medium">Scan the QR code</span> &mdash; In your authenticator app add an account and scan the code. If you can't scan it, type the key shown beside it into the app.</li><li class="pl-2"><span class="text-text font-medium">Enter the 6-digit code the app shows</span> &mdash; Choose <strong class="text-text">Turn on</strong>. Nothing changes at sign-in until this code is accepted.</li><li class="pl-2"><span class="text-text font-medium">Save your recovery codes</span> &mdash; Ten codes are shown once. Copy, download or print them and keep them away from your phone, then choose <strong class="text-text">I saved them</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/two-step-setup.png" alt="Setting up an authenticator app: the QR code, the key to type by hand, and the first code" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">two-step-setup.png</p>
+          <p class="text-xs text-muted max-w-md">Setting up an authenticator app: the QR code, the key to type by hand, and the first code</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Setting up an authenticator app: the QR code, the key to type by hand, and the first code</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Your other sessions are signed out when you turn it on, and you get an email saying it was turned on. From then on, after your password, the sign-in page asks for the code.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/login-two-step.png" alt="The second step of signing in: the 6-digit code, or a recovery code instead" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">login-two-step.png</p>
+          <p class="text-xs text-muted max-w-md">The second step of signing in: the 6-digit code, or a recovery code instead</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The second step of signing in: the 6-digit code, or a recovery code instead</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A sign-in waits five minutes for its code. Five wrong codes end it and you start again with your password; wrong codes also count toward the account lockout, like wrong passwords.</p></div>
+      <h2 id="recovery-codes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Recovery codes</h2>
+      <p class="text-muted mb-4">Each recovery code signs you in once when you can't use your app: on the code step choose <strong class="text-text">Use a recovery code</strong>. You get an email each time one is used.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/two-step-recovery-codes.png" alt="The ten recovery codes, shown once, with Copy, Download and Print" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">two-step-recovery-codes.png</p>
+          <p class="text-xs text-muted max-w-md">The ten recovery codes, shown once, with Copy, Download and Print</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The ten recovery codes, shown once, with Copy, Download and Print</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Your profile's <strong class="text-text">Security</strong> section shows how many are left, and warns when two or fewer remain.</li><li><strong class="text-text">Make new recovery codes</strong> replaces the whole set; the old codes stop working. It asks for your password.</li><li><strong class="text-text">Turn off</strong> removes the second step and the codes. It asks for your password, and isn't offered while your administrators require two-step verification.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/profile-two-step-card.png" alt="Two-step verification in the profile settings once it is on" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">profile-two-step-card.png</p>
+          <p class="text-xs text-muted max-w-md">Two-step verification in the profile settings once it is on</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Two-step verification in the profile settings once it is on</figcaption>
+      </figure>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Resetting your password by email does not remove two-step verification. If you lose both your phone and your recovery codes, ask an administrator to <a href="#reset-it-for-someone" class="text-cta hover:underline">reset it</a>.</p></div>
+      <h2 id="require-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Require it</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">Settings → Security → Two-step verification</strong>, people with the <span class="font-mono text-sm break-words">settings:write</span> permission choose who must use it:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Level</th><th>Who must set it up</th></tr></thead><tbody><tr><td><strong class="text-text">Optional</strong> (default)</td><td>Nobody; each person decides</td></tr><tr><td><strong class="text-text">Administrators</strong></td><td>Everyone who can open Settings</td></tr><tr><td><strong class="text-text">Everyone</strong></td><td>Every person who signs in with a password</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-security-two-step.png" alt="Settings → Security → Two-step verification, with the number of people the change reaches" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-security-two-step.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Security → Two-step verification, with the number of people the change reaches</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Security → Two-step verification, with the number of people the change reaches</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Days to set it up</strong> (0 to 30, 7 by default) is the grace period. Until it ends people see a reminder; after it they can't do anything else until they have set it up, on sessions that are already open too. With 0 days that happens at once, and may include you.</li><li>New accounts get the same number of days from the day they are created.</li><li>The page says how many people haven't set it up yet before you save, and afterwards how many still haven't.</li><li>Accounts that only use single sign-on are never counted or asked.</li></ul>
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Users</strong> shows a <strong class="text-text">Two-step</strong> badge beside everyone who has it, and a user's page shows since when.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/users-two-step.png" alt="Settings → Users with the Two-step badge" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">users-two-step.png</p>
+          <p class="text-xs text-muted max-w-md">Settings → Users with the Two-step badge</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings → Users with the Two-step badge</figcaption>
+      </figure>
+      <h2 id="reset-it-for-someone" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Reset it for someone</h2>
+      <p class="text-muted mb-4">For a person who lost their phone and their recovery codes: open <strong class="text-text">Settings → Users</strong>, the person, then <strong class="text-text">⋯ → Remove two-step verification</strong>. This needs the <span class="font-mono text-sm break-words">users:reset_mfa</span> permission, which organization admins hold. Their app and recovery codes stop working, and they sign in with their password alone; if it is required, they set it up again then. They are told by email. You can't reset your own this way: use <strong class="text-text">Turn off</strong> in your profile.</p>
+      <p class="text-muted mb-4">When no administrator can sign in, reset it on the server itself:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">planner-server --reset-mfa admin@example.com</code></pre>
+      <p class="text-muted mb-4">Run it with the server's usual environment (the encryption key and database). It removes that person's second step, prints what it did and exits; a running server needs no restart.</p>
+      <h2 id="what-is-recorded" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. What is recorded</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The audit log and the <a href="events.html" class="text-cta hover:underline">events</a> <span class="font-mono text-sm break-words">auth.mfa.enable</span>, <span class="font-mono text-sm break-words">auth.mfa.disable</span>, <span class="font-mono text-sm break-words">auth.mfa.reset</span>, <span class="font-mono text-sm break-words">auth.mfa.recovery_codes.regenerate</span>, <span class="font-mono text-sm break-words">auth.mfa.recovery_code.use</span> and <span class="font-mono text-sm break-words">auth.mfa.policy.update</span> record each change; a sign-in records whether a code or a recovery code was used.</li><li>The key your app holds is stored encrypted with the installation's encryption key, and recovery codes are stored only as hashes.</li><li>A downloaded copy of your personal data says since when two-step verification is on, never the key or the codes.</li></ul>
+      <h2 id="troubleshooting" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Troubleshooting</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>The right code is refused</td><td>Check the phone's clock is set automatically. Codes depend on the time; the server accepts 30 seconds either side. Administrators: the <strong class="text-text">Server clock</strong> system check warns when a server's own clock is off</td></tr><tr><td>A code worked a moment ago and is refused now</td><td>Each code signs in once. Wait for the app to show the next one</td></tr><tr><td>"The code wasn't given in time"</td><td>The sign-in waited more than five minutes, or five wrong codes were tried. Sign in again</td></tr><tr><td>No two-step verification in the profile</td><td>The account signs in only with single sign-on, where the identity provider does the second step</td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
