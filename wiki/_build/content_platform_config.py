@@ -1393,6 +1393,14 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
                 "Events: `applink.create`, `applink.update`, `applink.delete` and `applink.connect`. A link refused on Standard raises none, and proving a link again changes no link.",
             ]),
 
+            P("**Test** asks Agile Planner whether it still accepts this installation's credentials. It says **refused** after someone chose **New secret** for this installation's application there: people then can't connect their account from here, while the other direction keeps working. To repair it without losing anyone's connection (**Pro**):"),
+            STEPS([
+                "Make a new secret|In Agile Planner, open **System and access → Applications**, choose the application of this installation, then **New secret**. Copy the client ID and the secret.",
+                "Enter it here|In **Settings → Applications → Linked instances**, choose **Change credentials** on the link, paste both and choose **Save and test**.",
+            ]),
+            SHOT("settings-applications-links-credentials.png", "New credentials for a linked installation"),
+            P("On **Standard**, **Change credentials** isn't available: remove the link on both sides and link again. That also removes people's connections and what was connected through the link, such as the pages connected to work items."),
+
             H("AI agents"),
             P("An **AI agent** application lets an AI application use the tools that [plugins](plugins.html) serve over MCP, for the person who signs it in. The quickest way is **Connect an AI app** in the plugin's setup guide or in its panel on the plugin's page, which asks only which AI app it is (see [Connect an AI app](plugins.html)); everyone signed in finds the connection details in their [profile settings](profile-and-notifications.html) under **Access → Connect an AI agent**. To set every option yourself, register one under **Settings → Access management → Applications** with the kind **AI agent**:"),
             UL([
