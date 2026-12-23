@@ -100,11 +100,11 @@ SELECTED_TEXT = [
             P("An image can carry a link too: right-click it and choose **Add a link**."),
 
             H("On a phone or tablet"),
-            P("Press and hold a word and drag the two handles to select more. On a page, the strip at the bottom of the screen has the main actions, in place of your phone's own menu; tap anywhere else to let go of the text. In the editor the strip has bold, italic, underline, link, highlight, comment and Kee, and your phone's own small menu shows as well: both work. **More** has everything else."),
+            P("Press and hold a word and drag the two handles to select more. On a page, the strip at the bottom of the screen has the main actions; tap anywhere else to let go of the text. In the editor the strip has bold, italic, underline, link, highlight, comment and Kee. Your phone's own small menu (Copy, Look Up) may show as well, for example on an iPhone: both work. **More** has everything else."),
             SHOT("selected-text-phone.png", "On a phone: the actions on a page, everything under More, and the editor's strip"),
 
             H("Turn it off for yourself"),
-            P("Open your profile settings and choose **Selected text** to turn off the bar, the right-click menu or both. The choice is kept in the browser you make it in. With the bar off, a phone shows its own menu on selected text again."),
+            P("Open your profile settings and choose **Selected text** to turn off the bar, the right-click menu or both. The choice is kept in the browser you make it in."),
 
             H("Choose what readers can do"),
             P("A space's admins decide which actions its readers get."),
