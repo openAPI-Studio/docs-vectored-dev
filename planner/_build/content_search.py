@@ -1,15 +1,15 @@
-"""The Search tab, saved filters, subscriptions and bulk changes; orphaned content cleanup."""
+"""All work items (search), saved filters, subscriptions and bulk changes; orphaned content cleanup."""
 from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT
 
 SEARCH_TAB = [
     ("search-and-filters", dict(
         label="Search & saved filters", title="Search and saved filters", icon="search",
-        desc="The Search tab with pickers and PQL, saved and shared filters, email subscriptions and bulk changes",
-        keywords=["search", "pql", "query", "saved filter", "favourite", "share filter", "export", "csv",
+        desc="All work items with pickers and PQL, saved and shared filters, email subscriptions and bulk changes",
+        keywords=["search", "all work items", "pql", "query", "saved filter", "favourite", "share filter", "export", "csv",
                   "subscription", "email", "bulk change", "bulk edit", "undo", "used by", "needs attention"],
         blocks=[
-            P("The **Search** tab finds work items across every space you can see. Open it from **My work**, or choose **Search all work items** under the search box in the top bar. Results only ever show items you may see, in spaces where you hold **Search** (`search:use`): a filter someone shares with you shows you your own results, not theirs. **Search** is the permission of the Search tab and the [table view](table-view.html) only; boards, dashboard gadgets and reports have their own access and don't ask for it."),
-            SHOT("search-tab.png", "The Search tab in Query mode with results, the column picker and Save search"),
+            P("**All work items** in the left navigation lists the work items of every space you can see, last updated first, and finds the ones you ask for. You can also choose **Search all work items** under the search box in the top bar. Results only ever show items you may see, in spaces where you hold **Search** (`search:use`): a filter someone shares with you shows you your own results, not theirs. **Search** is the permission of this page and the [table view](table-view.html) only; boards, dashboard gadgets and reports have their own access and don't ask for it."),
+            SHOT("all-work-items.png", "All work items in Query mode with results, the column picker and Save search"),
             H("Search with pickers or a query"),
             P("**Pickers** builds a query from a space key, a work type, a status, the assignee (anyone, me, unassigned) and words the items contain; the query it builds is shown underneath. **Query** takes a query in the Planner query language (PQL). Suggestions appear as you type: fields, operators, values and functions you can use. Use the arrow keys and Tab to take one. Enter runs the query; Shift+Enter adds a line."),
             P("A query that can't run is not run: each problem is shown with its column and, where there is one, a suggestion."),

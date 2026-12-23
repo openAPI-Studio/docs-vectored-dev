@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-301 screenshots. Save each one into `planner/assets/` using the
+315 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -10,9 +10,13 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Getting around
 
-- [x] `shell-home.png`
-      Home with two spaces, and the Spaces list in the left navigation
-- [ ] `my-work-overview.png`
+- [x] `main-menu.png`
+      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside a dashboard
+- [x] `pins-add.png`
+      Pin to your menu: finding something to pin, with the ones already pinned marked
+- [x] `pins-arrange.png`
+      Arranging pins: handles, names to change, a group, and Done
+- [x] `my-work-overview.png`
       My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
 - [ ] `shell-spaces-panel.png`
       The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space setup
@@ -63,6 +67,10 @@ realistic but fictional names and figures rather than real people's data.
       Planner configuration → Fields, Fields tab: built-in, locked and custom fields with their type and search option
 - [ ] `fields-create.png`
       The Add a field dialog for a dropdown field
+- [x] `fields-team-types.png`
+      Adding a Team from a list field and choosing the teams on its list
+- [x] `fields-team-item.png`
+      A work item with its Team and a Teams field called Supporting teams
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
 - [ ] `fields-layout-rules.png`
@@ -82,8 +90,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `work-types-hierarchy.png`
       The Hierarchy tab with the five built-in levels and the work types on each
-- [ ] `work-types-list.png`
-      The Work types tab listing the built-in types with their icons and levels
+- [x] `work-types-fields.png`
+      The Story work type's page: its fields, with one added and the choice of which types to change
+- [x] `work-types-list.png`
+      The Work types tab: each type with its level, its number of fields and Edit
 - [ ] `work-types-dialog.png`
       Adding a work type: name, level and icon
 - [ ] `work-types-schemes.png`
@@ -276,16 +286,33 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Dashboards
 
-- [ ] `dashboards-view.png`
-      A team dashboard with sprint days remaining, open bugs, sprint health, a burndown and a two-dimensional table
-- [ ] `dashboards-edit.png`
-      Editing a dashboard: the grid, a gadget being resized, and the Add a gadget panel
-- [ ] `dashboards-gadget-settings.png`
-      A gadget's settings: title, a saved filter, and the field to group by
-- [ ] `dashboards-sharing.png`
-      Details and sharing with a space and a group
-- [ ] `dashboards-wallboard.png`
-      Wallboard mode showing the second of three dashboards
+- [x] `dashboards-view.png`
+      A team dashboard: figures of the sprint, a burndown, work by status and by person, capacity, velocity and what was finished each week
+- [x] `dashboards-my-overview.png`
+      My overview: figures and lists of your own work, then the work in your spaces
+- [x] `dashboards-new.png`
+      Create dashboard, with an empty dashboard and five templates
+- [x] `dashboards-edit.png`
+      Editing a dashboard, with the list of gadgets to add
+- [x] `dashboards-gadget-settings.png`
+      A chart's settings: its shape, items, fields and measure
+- [x] `dashboards-sharing.png`
+      Sharing a dashboard with two spaces
+- [x] `dashboards-send.png`
+      Sending a dashboard by email every Monday at 8:00
+- [x] `dashboards-wallboard.png`
+      A wallboard showing the first of two dashboards on a large screen
+
+## Charts and filters
+
+- [x] `dashboards-filtered.png`
+      One person picked in Work by person: the other gadgets show their items only
+- [x] `dashboards-items.png`
+      The items behind the part that was clicked
+- [x] `dashboards-three-fields.png`
+      Three fields in one chart: assignee by stage with priority in each cell, and points by component as bubbles
+- [x] `dashboards-filter-setup.png`
+      Setting up a dashboard's filter menus and quick filters
 
 ## Dashboard limits
 
@@ -294,8 +321,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Search & saved filters
 
-- [ ] `search-tab.png`
-      The Search tab in Query mode with results, the column picker and Save search
+- [x] `all-work-items.png`
+      All work items in Query mode with results, the column picker and Save search
 - [ ] `search-query-problem.png`
       A query with an unknown field, the problem shown under the editor
 - [ ] `search-save-dialog.png`
@@ -476,7 +503,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-connect-card.png`
       The connect card for a linked Wiki in the Ask Kee panel
 - [ ] `kee-words-to-pql.png`
-      The Search tab with a sentence and the query Kee wrote from it
+      All work items with a sentence and the query Kee wrote from it
 - [x] `kee-how-to-show-me.png`
       Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
@@ -807,12 +834,16 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Teams
 
-- [ ] `teams-directory.png`
-      Teams → My teams with two teams, their leads, member counts and your role
-- [ ] `teams-create.png`
-      The Create a team dialog
-- [ ] `teams-team-page.png`
-      A team's page: leads, settings, members with roles and an AI agent badge
+- [x] `teams-directory.png`
+      Teams → My teams: each team with its icon, leads, member count and your role; Checkout is an official team
+- [x] `teams-create.png`
+      The Create a team dialog with the icon gallery open
+- [x] `teams-team-page.png`
+      A team's page: its icon with the check mark, Edit team, goals, status and the official team conditions
+- [x] `teams-goals.png`
+      Attaching goals on a team's page
+- [x] `official-teams.png`
+      Planner configuration → Official teams: the conditions, their numbers and the days a team keeps the mark
 
 ## Search engine
 

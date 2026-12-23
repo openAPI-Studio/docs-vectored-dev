@@ -44,7 +44,12 @@ USER_B = [
               "See [Editing together](editing-together.html) for working on a page with other people."),
 
             H("Preview"),
-            P("**Preview** at the top shows the draft as readers will see it once you publish, with heading and figure numbers. **Edit** goes back to the editor."),
+            P("**Preview** at the top shows the draft as readers will see it once you publish, with its cover, heading and figure numbers. **Edit** goes back to the editor."),
+
+            H("Unpublished changes"),
+            P("Once a page is published, a label beside **Publish** counts what readers don't see yet, such as **3 unpublished changes**. Select it for the list: the title, the content, the cover, and each picture, slide deck or file you replaced, by name. The label goes when you publish."),
+            SHOT("drafts-and-publishing-unpublished.png", "The unpublished changes label beside Publish, opened: Content edited, Cover changed and a replaced slide deck"),
+            P("Any one of them is enough to publish a new version. The published page shows you the same as every reader, so a file you replaced shows its old version there until you publish. An [attachments list](files-and-attachments.html) always shows the latest files."),
 
             H("Publish a version"),
             STEPS([
@@ -130,17 +135,20 @@ USER_B = [
                   "changes"],
         blocks=[
             H("Overview"),
-            P("Each time a page is published, the Wiki keeps that version for good: its title and content, who published it and when, the note about what changed, and whether it was minor. "
+            P("Each time a page is published, the Wiki keeps that version for good: its title and content, its cover, the files it shows, who published it and when, the note about what changed, and whether it was minor. "
               "Versions are numbered 1, 2, 3 and so on. Readers always see the latest one."),
 
             H("Versions in the editor"),
-            P("**Versions** in Page details lists the newest versions, with **Older versions** for the rest. Each one has:"),
+            P("The **History** tab beside the page lists the newest versions, with **Older versions** for the rest. Under each one you see what it changed: the title, the content, the cover, and how many files were replaced. **Draft** at the top lists what isn't published yet."),
+            SHOT("page-history-changes.png", "The History tab of the editor: the draft with Cover changed, and version 2 with Content edited, Cover changed and 1 file replaced"),
+            P("Each version has:"),
             TABLE(["Button", "What it does"], [
                 ["**Open**", "Shows that version as readers saw it."],
                 ["**Compare**", "Compares it with the version before."],
-                ["**Restore**", "Replaces the draft with that version, for everyone editing the page, and opens the publish dialog. Readers see it once you publish."],
+                ["**Restore**", "Replaces the draft with that version, for everyone editing the page: its text, its cover and the files it showed. Then the publish dialog opens. Readers see it once you publish."],
             ]),
             P("Restoring changes only the draft: you can still edit before you publish, or undo it. A version published from a restore says which version it restores, as long as the draft wasn't changed in between."),
+            NOTE("A file comes back as a new version of itself, so the newer one stays in the file's **Versions**. Versions published before 23 December 2026 don't show a cover, and restoring one leaves the page's cover as it is."),
             STEPS([
                 ("Open the page and select **Edit**.", "page.edit"),
                 ("Open **Page details**, the side panel of the editor, if it is hidden.", "page-edit.details"),
@@ -161,8 +169,10 @@ USER_B = [
                 "Pick the two versions in **Compare** and **With**: by default the newest against the one before.",
                 "**Inline** shows the changes in one column, **Side by side** in two (on wider screens).",
                 "Added and removed words are marked inside each block, and a change the text doesn't show (an image's caption, a table cell, a box's settings) is named under it.",
+                "A changed cover, picture, slide deck or other replaced file is shown at the top, the older one beside the newer one, even when the words are the same.",
                 "Unchanged parts are folded; select **Show … unchanged blocks** to see them.",
             ]),
+            SHOT("page-history-files.png", "Page history: the older and newer cover side by side with Width changed, and a replaced slide deck shown before and after"),
             P("People who edit the page can switch **Show** to **Draft history** to compare snapshots of the draft the same way. See [Drafts & publishing](drafts-and-publishing.html#draft-history)."),
 
             H("What changed, in words"),
