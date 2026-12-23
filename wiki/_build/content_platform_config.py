@@ -76,7 +76,7 @@ PLATFORM_CONFIG = [
             P("Select a user in **Settings → Users** to open their page. The header shows their name, email, username, status, role and directory. Below it, a banner explains any state that keeps them from signing in normally (locked, disabled, invitation not accepted, shadowed, must choose a new password), with the fix beside it: **Unlock**, **Enable** or **Resend invitation**."),
             SHOT("users-and-directories-user.png", "A user's page: profile, sign-in and security, and groups"),
             UL([
-                "**Overview**: their profile and groups, and a **Sign-in & security** card with their last sign-in, failed attempts, password state and latest sign-ins (`users:security`, or your own page).",
+                "**Overview**: their profile and groups, and a **Sign-in & security** card with their last sign-in, failed attempts, password state, [two-step verification](two-step-verification.html) and latest sign-ins (`users:security`, or your own page). **⋯ → Remove two-step verification** (`users:reset_mfa`) is for someone who lost their phone and recovery codes.",
                 "**Sign-in history**: every sign-in, newest first, with the address and browser. Filter it to **Signed in** or **Refused**; refused ones say why. Shown with `users:security`, or on your own page.",
                 "**Privacy**: download their personal data or anonymize them (see below). Shown to people with `users:export` or `users:anonymize`.",
             ]),
@@ -1550,6 +1550,7 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN" https://wiki.example.com/api/users
             H("Browser security"),
             UL([
                 "Leave the web app's Content-Security-Policy enforced (the default): don't set `CSP_ENFORCE=false` in production, and look into any `[csp]` line in its log.",
+                "Require [two-step verification](two-step-verification.html) for administrators at least (**Settings → Security → Two-step verification**), and give `users:reset_mfa` only to the people who may remove it for others.",
                 "Give `users:security` (other people's sign-in history and addresses) only to the people who investigate sign-ins; organization admins hold it by default.",
             ]),
             H("Identity and access"),

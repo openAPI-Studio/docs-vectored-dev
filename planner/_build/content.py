@@ -37,10 +37,12 @@ from content_plugins import PLUGINS
 from content_safe import SAFE
 from content_flow import FLOW
 from content_chat import CHAT
+from content_twostep import TWO_STEP
 
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Sign-in", "**Two-step verification**: sign in with your password and a 6-digit code from an authenticator app, with ten recovery codes. Turn it on under your profile's **Security**; administrators can require it for administrators or everyone, with a grace period, under **Settings → Security → Two-step verification**, and remove it for someone who lost their phone (new permission `users:reset_mfa`, or `--reset-mfa` on the server). On every license tier. See [Two-step verification](two-step-verification.html)."),
     ("2026-12-23", "Wiki integration", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link. See [Documents in the Wiki](wiki-integration.html#link-with-the-wiki)."),
     ("2026-12-23", "Wiki integration", "The linked Wiki's icon also shows in **Profile → Connected apps**."),
     ("2026-12-22", "Branding", "Added: Agile Planner has its own icon, a mountain with a path up to a flag, on browser tabs, on a phone's home screen, and beside its name in the menu and on the sign-in page. A logo or favicon your organization sets still replaces it."),
@@ -286,5 +288,5 @@ CHANGELOG_PAGE = [
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
-         + AGENTS + PLUGINS + FLOW + SAFE + CHAT + COLLAB + TIME + CLEANUP + REFERENCE
+         + AGENTS + PLUGINS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)
