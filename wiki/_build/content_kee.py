@@ -345,7 +345,7 @@ KEE_USER = [
                 ["`get_question`", "Core", "read", "Reads one question with its answers (the accepted one first) and their comments. Links to pages the person can't read are left out", "Read Q&A"],
                 ["`create_page`", "Core", "change", "Creates a page as a draft under a parent page, from text with headings and lists. Never publishes. Takes an optional `idempotency_key` so an app that retries makes the page once", "Edit pages in the space"],
                 ["`update_page`", "Core", "change", "Changes a page: the whole text or one section (a heading and what is under it), a new title, and publishes only when asked. Blocks the model can't write (merged tables, embeds, files) come back unchanged", "Edit pages in the space"],
-                ["`add_comment`", "Core", "change", "Comments on a page, or replies in a thread. Takes an optional `idempotency_key`", "Comment in the space"],
+                ["`add_comment`", "Core", "change", "Comments on a page or on words of it (`quote`), replies in a thread, or suggests an edit to the words (`suggestion`). Takes an optional `idempotency_key`", "Comment in the space"],
                 ["`set_page_labels`", "Core", "change", "Adds and removes a page's labels in one go", "Edit pages in the space"],
                 ["`search_docs`", "Product docs", "read", "Searches the Wiki's own product documentation (this site, as built into the running version) for how to do something or what a setting does", "Use Kee"],
                 ["`get_doc_page`", "Product docs", "read", "Reads one page of the product documentation, or one of its sections", "Use Kee"],

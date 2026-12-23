@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-424 screenshots. Save each one into `wiki/assets/` using the
+434 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -604,6 +604,29 @@ realistic but fictional names and figures rather than real people's data.
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`
       My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark
+
+## Selected text
+
+- [ ] `selected-text-menu.png`
+      The menu on selected text: comment, suggest an edit, create from this text, Kee, copy and send
+- [ ] `selected-text-comment.png`
+      A comment on a few words of a page
+- [ ] `selected-text-suggestion.png`
+      A suggested edit, with Accept and Decline for the page's editors
+- [ ] `selected-text-work-item.png`
+      New work item from the selected text
+- [ ] `selected-text-mark.png`
+      PAY-1001 beside the text it was made from
+- [ ] `selected-text-new-page.png`
+      New page from the selected text
+- [ ] `selected-text-editor-menu.png`
+      The editor's menu on selected text
+- [ ] `selected-text-link.png`
+      Add a link: find a page, a heading or paste an address
+- [ ] `selected-text-phone.png`
+      On a phone: the actions on a page, everything under More, and the editor's strip
+- [ ] `selected-text-space-settings.png`
+      Space settings, Selected text: one switch for each action
 
 ## Space looks and themes
 

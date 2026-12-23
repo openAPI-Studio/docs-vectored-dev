@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Text — Wiki Docs</title>
+  <meta name="description" content="Select text on a page to comment on it, suggest an edit, make a work item or a new page, ask Kee and more; format and link with a right-click while you write">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+      <h1 class="vc-h1">Selected Text</h1>
+      <p class="vc-lede">Select text on a page to comment on it, suggest an edit, make a work item or a new page, ask Kee and more; format and link with a right-click while you write</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">Select text on a published page and a small bar appears above it with the most used actions. <strong class="text-text">Right-click</strong> the selected text for all of them. On a phone or tablet, <strong class="text-text">press and hold</strong> a word: the actions are at the bottom of the screen, and <strong class="text-text">More</strong> opens the rest.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-menu.png" alt="The menu on selected text: comment, suggest an edit, create from this text, Kee, copy and send" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-menu.png</p>
+          <p class="text-xs text-muted max-w-md">The menu on selected text: comment, suggest an edit, create from this text, Kee, copy and send</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The menu on selected text: comment, suggest an edit, create from this text, Kee, copy and send</figcaption>
+      </figure>
+      <p class="text-muted mb-4">You see only what you may do on this page. The same menu, with formatting, works <a href="#while-you-write" class="text-cta hover:underline">while you write</a>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Shift + right-click</strong> always opens your browser's own menu. So does a right-click where nothing is selected.</li><li>The keyboard's menu key, or <strong class="text-text">Shift+F10</strong>, opens the menu on the text you selected.</li><li>Text the page shows from somewhere else, such as an included page, can be copied, searched and asked about, but not commented on.</li></ul>
+      <h2 id="comment-on-the-text" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Comment on the text</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select the text on the page.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Comment</strong> in the bar, or right-click the text and choose <strong class="text-text">Comment on this</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Write your comment and select <strong class="text-text">Comment</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-comment.png" alt="A comment on a few words of a page" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-comment.png</p>
+          <p class="text-xs text-muted max-w-md">A comment on a few words of a page</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A comment on a few words of a page</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Everyone who can comment on the page can comment on its text, not only the people who edit it. The text gets a coloured line; click it to read the comments, reply or resolve them. The thread is also under the page with the text it is about.</p>
+      <p class="text-muted mb-4">When the page changes, the comment stays with its words. If they are rewritten or removed, the comment stays under the page with the old words quoted. Resolved threads aren't marked while <strong class="text-text">Show comments</strong> is on <strong class="text-text">Open</strong>. The page marks its first 20 threads until more are loaded.</p>
+      <h2 id="suggest-an-edit" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Suggest an edit</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select the text you would change.</span></li><li class="pl-2"><span class="text-text font-medium">Right-click it and choose <strong class="text-text">Suggest an edit</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Change the text under <strong class="text-text">Change it to</strong>. Leave it empty to suggest taking the text out. <strong class="text-text">How it will read</strong> shows the result.</span></li><li class="pl-2"><span class="text-text font-medium">Say why, if you like, and select <strong class="text-text">Send</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-suggestion.png" alt="A suggested edit, with Accept and Decline for the page&#x27;s editors" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-suggestion.png</p>
+          <p class="text-xs text-muted max-w-md">A suggested edit, with Accept and Decline for the page's editors</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A suggested edit, with Accept and Decline for the page's editors</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A suggestion is a comment that carries the new text, so it needs the right to comment. The page's editors see <strong class="text-text">Accept</strong> and <strong class="text-text">Decline</strong> on it. <strong class="text-text">Accept</strong> puts the change in the page's draft, ready to <a href="drafts-and-publishing.html" class="text-cta hover:underline">publish</a>, and the page's history names the person who suggested it. If the text was changed meanwhile, accepting says so and nothing is written.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Accepting only changes text within one paragraph. Text that holds a mention, a date or another block is changed by hand.</p></div>
+      <h2 id="create-a-work-item" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Create a work item</h2>
+      <p class="text-muted mb-4">With a <a href="agile-planner.html" class="text-cta hover:underline">linked Agile Planner</a> and your account connected, the selected text becomes a work item. You need the right to create items in Agile Planner, not the right to edit the page.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select the text on the page.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Work item</strong> in the bar, or right-click the text and choose <strong class="text-text">Work item in Planner</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Check the title, the <strong class="text-text">Planner space</strong> and the <strong class="text-text">Type</strong>. The description quotes the text and links back to it.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Create</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-work-item.png" alt="New work item from the selected text" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-work-item.png</p>
+          <p class="text-xs text-muted max-w-md">New work item from the selected text</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">New work item from the selected text</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The item shows as a small mark beside the text for readers who may open it in Agile Planner. The page itself doesn't change, and no new version is made.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-mark.png" alt="PAY-1001 beside the text it was made from" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-mark.png</p>
+          <p class="text-xs text-muted max-w-md">PAY-1001 beside the text it was made from</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">PAY-1001 beside the text it was made from</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Select several rows of a list or table and the menu offers an item for each. Untick the ones you don't want, change titles and types, and put them all under one item. Up to 50 at a time.</li><li><strong class="text-text">Put it under</strong> takes the key of an existing item. It shows when Agile Planner is on this release or later; on a link made before it, an administrator chooses <strong class="text-text">Update access</strong> in Agile Planner (<strong class="text-text">Settings → Applications</strong>).</li></ul>
+      <h2 id="create-a-page-with-this-title" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Create a page with this title</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select the text that names the new page.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">New page</strong> in the bar, or right-click the text and choose <strong class="text-text">Page with this title</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose where the page goes and what it starts from.</span></li><li class="pl-2"><span class="text-text font-medium">Keep <strong class="text-text">Turn the selected text into a link to the new page</strong> ticked to link it, if you can edit this page, and select <strong class="text-text">Create and open</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-new-page.png" alt="New page from the selected text" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-new-page.png</p>
+          <p class="text-xs text-muted max-w-md">New page from the selected text</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">New page from the selected text</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The link shows to readers at once. When the page has unpublished changes, the link waits in its draft with them.</p>
+      <h2 id="more-you-can-do" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. More you can do</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Choose</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Ask a question</strong></td><td>Asks in <a href="qna.html" class="text-cta hover:underline">Q&amp;A</a> with the text quoted and the page linked. Questions already asked about it show first. Everyone in your organization can read a question, so on a private space the panel warns you.</td></tr><tr><td><strong class="text-text">Calendar event</strong></td><td>Adds an event to one of the space's <a href="calendar.html" class="text-cta hover:underline">calendars</a>, on the date in the text if there is one</td></tr><tr><td><strong class="text-text">Ask Kee</strong></td><td><strong class="text-text">Explain this</strong>, <strong class="text-text">Make it shorter to read</strong>, <strong class="text-text">Translate</strong>, <strong class="text-text">Find related pages</strong>, <strong class="text-text">Find the tasks in it</strong> or your own question. Needs <a href="kee.html" class="text-cta hover:underline">Kee</a> on in the space.</td></tr><tr><td><strong class="text-text">Search the wiki for this</strong></td><td>Opens the search with the text</td></tr><tr><td><strong class="text-text">Copy link to this text</strong></td><td>Copies an address that opens the page and marks the text</td></tr><tr><td><strong class="text-text">Send to someone</strong></td><td>Sends the page to up to 10 people who can read it, with a note. They get an alert that opens the page at the text.</td></tr><tr><td><strong class="text-text">Edit from here</strong></td><td>Opens the editor at the text</td></tr><tr><td><strong class="text-text">Copy as a table</strong></td><td>Copies rows of a table so that they paste into a spreadsheet</td></tr></tbody></table></div>
+      <h2 id="while-you-write" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. While you write</h2>
+      <p class="text-muted mb-4">In the page editor, right-click selected text, a link, a table cell, an image or a block. The menu fits what you clicked:</p>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-editor-menu.png" alt="The editor&#x27;s menu on selected text" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-editor-menu.png</p>
+          <p class="text-xs text-muted max-w-md">The editor's menu on selected text</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The editor's menu on selected text</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>On</th><th>The menu has</th></tr></thead><tbody><tr><td>Selected text</td><td>Formatting, <strong class="text-text">Add a link</strong>, <strong class="text-text">Turn into</strong> (heading, list, quote, panel and more), <strong class="text-text">Align</strong>, <strong class="text-text">Comment on this</strong>, <strong class="text-text">Rewrite with Kee</strong>, <strong class="text-text">Work item in Planner</strong>, <strong class="text-text">Page with this title</strong>, cut, copy and paste</td></tr><tr><td>A link</td><td><strong class="text-text">Open</strong>, <strong class="text-text">Change the link</strong>, <strong class="text-text">Copy the address</strong>, <strong class="text-text">Show as a card</strong>, <strong class="text-text">Remove the link</strong></td></tr><tr><td>A table cell</td><td>Rows and columns, header, merge and split, and a work item from the selected rows</td></tr><tr><td>An image or another block</td><td><strong class="text-text">Settings</strong>, a link for an image, a comment, <strong class="text-text">Duplicate</strong> and <strong class="text-text">Delete</strong></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">With nothing selected in plain text, a right-click opens your browser's menu, so its spelling suggestions stay in reach.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Some browsers don't let a menu paste. The menu then names the keys to press.</p></div>
+      <h2 id="add-or-change-a-link" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Add or change a link</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">In the editor, select the text and press <strong class="text-text">Ctrl+K</strong> (<strong class="text-text">⌘K</strong> on a Mac), or right-click it and choose <strong class="text-text">Add a link</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Type to find a page, paste an address, or choose <strong class="text-text">A heading on this page</strong> or <strong class="text-text">Make a new page with this title</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Tick <strong class="text-text">Open in a new tab</strong> if the link should.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-link.png" alt="Add a link: find a page, a heading or paste an address" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-link.png</p>
+          <p class="text-xs text-muted max-w-md">Add a link: find a page, a heading or paste an address</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Add a link: find a page, a heading or paste an address</figcaption>
+      </figure>
+      <p class="text-muted mb-4">An image can carry a link too: right-click it and choose <strong class="text-text">Add a link</strong>.</p>
+      <h2 id="on-a-phone-or-tablet" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. On a phone or tablet</h2>
+      <p class="text-muted mb-4">Press and hold a word and drag the handles to select more. On a page, the strip at the bottom of the screen has the main actions; in the editor it has bold, italic, underline, link, highlight, comment and Kee. <strong class="text-text">More</strong> has everything else. Your phone's own small menu may show as well: both work.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-phone.png" alt="On a phone: the actions on a page, everything under More, and the editor&#x27;s strip" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-phone.png</p>
+          <p class="text-xs text-muted max-w-md">On a phone: the actions on a page, everything under More, and the editor's strip</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">On a phone: the actions on a page, everything under More, and the editor's strip</figcaption>
+      </figure>
+      <h2 id="turn-it-off-for-yourself" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Turn it off for yourself</h2>
+      <p class="text-muted mb-4">Open your profile settings and choose <strong class="text-text">Selected text</strong> to turn off the bar, the right-click menu or both. The choice is kept in the browser you make it in.</p>
+      <h2 id="choose-what-readers-can-do" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Choose what readers can do</h2>
+      <p class="text-muted mb-4">A space's admins decide which actions its readers get.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Space settings</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Selected text</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Turn each action on or off.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/selected-text-space-settings.png" alt="Space settings, Selected text: one switch for each action" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">selected-text-space-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings, Selected text: one switch for each action</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings, Selected text: one switch for each action</figcaption>
+      </figure>
+      <p class="text-muted mb-4">A switch never gives anyone more rights: commenting still needs the right to comment, creating a page the right to create one. People who edit a page can always make work items from it.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
