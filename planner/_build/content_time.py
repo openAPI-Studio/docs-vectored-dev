@@ -130,7 +130,7 @@ TIME = [
                   "public readers", "system check", "pql"],
         blocks=[
             P("Agile Planner answers every search, board and filter with one of two engines. Without a search engine set up, Postgres answers on its own: fine for one server and up to about a million work items. With an OpenSearch cluster set up in **System and access → Search engine**, OpenSearch answers, and Postgres checks every result before it is shown, so nobody sees a work item they may not see, even for a moment after its security level changed."),
-            P("To find work items, use the [Search tab](search-and-filters.html); this page is about the engine behind it, boards and dashboards."),
+            P("To find work items, use [All work items](search-and-filters.html); this page is about the engine behind it, boards and dashboards."),
             TABLE(["", "Postgres only", "With OpenSearch"], [
                 ["Servers", "One", "One or a cluster (a cluster requires OpenSearch)"],
                 ["Work items", "Up to about a million (the system check recommends a search engine beyond)", "Millions"],

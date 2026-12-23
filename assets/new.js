@@ -261,6 +261,7 @@ window.VC_NEW = {
   "planner/docs/collaboration.html": "2026-12-06",
   "planner/docs/configuration-health.html": "2026-12-04",
   "planner/docs/csv-import.html": "2026-12-22",
+  "planner/docs/dashboard-filters.html": "2026-12-23",
   "planner/docs/dashboard-limits.html": "2026-12-06",
   "planner/docs/dashboards.html": "2026-12-06",
   "planner/docs/dependencies.html": "2026-12-21",
@@ -816,6 +817,12 @@ window.VC_NEW = {
   "planner/docs/collaboration.html": {
    "links-and-dates-in-text": "2026-12-22"
   },
+  "planner/docs/dashboards.html": {
+   "adding-and-arranging-gadgets": "2026-12-23",
+   "my-overview": "2026-12-23",
+   "sending-a-dashboard-by-email": "2026-12-23",
+   "using-a-dashboard": "2026-12-23"
+  },
   "planner/docs/dependency-sync.html": {
    "risks-and-risk-response": "2026-12-22"
   },
@@ -853,7 +860,8 @@ window.VC_NEW = {
   },
   "planner/docs/getting-around.html": {
    "administration": "2026-12-22",
-   "goals": "2026-12-14",
+   "my-overview": "2026-12-23",
+   "pins": "2026-12-23",
    "working-with-the-menus": "2026-12-22"
   },
   "planner/docs/import.html": {
@@ -902,6 +910,7 @@ window.VC_NEW = {
    "kee-studio": "2026-12-20",
    "links-with-other-installations": "2026-12-14",
    "multi-team-planning": "2026-12-22",
+   "pins": "2026-12-23",
    "planning-board": "2026-12-14",
    "plugins": "2026-12-14",
    "reports": "2026-12-06",

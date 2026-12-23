@@ -251,7 +251,7 @@ BOARD = [
                   "graph", "longest chain", "loop", "analytics", "heatmap", "trend", "predictability", "export csv",
                   "save as svg", "needs your answer", "show chain", "dependency trend gadget", "dependency heatmap gadget"],
         blocks=[
-            P("The dependency board shows every dependency of one scope in one place. It is a space's **Dependencies** tab, and **All dependencies** in the main navigation for dependencies across spaces."),
+            P("The dependency board shows every dependency of one scope in one place. It is a space's **Dependencies** tab, and **Dependencies** under **Pinned** in the main navigation for dependencies across spaces."),
             SHOT("deps-board-list.png", "A space's Dependencies tab: the summary line, the views and the List"),
             H("Where to find it"),
             UL([
@@ -533,7 +533,7 @@ SEARCH = [
                   "hasAtRisk", "crossSpaceDependency", "crossTeamDependency", "externalDependency",
                   "unconfirmedDependency", "dependencyHealth", "search dependencies"],
         blocks=[
-            P("The [Search tab](search-and-filters.html), saved filters, boards, gadgets and automations can find items by their dependencies. These functions are in Standard."),
+            P("The [All work items](search-and-filters.html), saved filters, boards, gadgets and automations can find items by their dependencies. These functions are in Standard."),
             H("Links and the hierarchy"),
             TABLE(["Function", "Finds", "Example"], [
                 ["`linkedTo(KEY)`, `linkedTo(KEY, \"type\")`", "Items linked to KEY, of any type or of one link type", "`key in linkedTo(\"PAY-12\", \"blocks\")`"],

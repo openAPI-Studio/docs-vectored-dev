@@ -17,7 +17,7 @@ IMPORTS = [
                 ["**Planner configuration → CSV and Jira import**", "People who hold **Manage Planner configuration** (`planner_config:manage`) and **Change space settings** in the space they import into", "Any space they administer", "A CSV file (up to 10,000 rows), Jira Cloud or Jira Data Center (up to 200,000 work items)"],
             ]),
             P("A CSV import from either place goes through the same steps: choose a file, review and fix every row, then create the items. See [Import from a CSV file](csv-import.html). Importing from Jira stays with administrators, and starts with a dry run (below)."),
-            P("AI agents can't import. Imports are in Standard. An import only ever adds work items: it never changes items the space already has. To change many existing items at once, use [Change many items at once](search-and-filters.html#change-many-items-at-once) on the Search tab."),
+            P("AI agents can't import. Imports are in Standard. An import only ever adds work items: it never changes items the space already has. To change many existing items at once, use [Change many items at once](search-and-filters.html#change-many-items-at-once) in All work items."),
             SHOT("import-new.png", "Planner configuration → CSV and Jira import: Import from, Into space, and the file or Jira fields"),
             H("The Jira dry run"),
             P("A Jira import starts with a dry run. Agile Planner reads the project and shows a report: how many work items, comments, attachments and links will come in, which work types, statuses and fields each source value maps to, which people have no account here, and which items can't be imported and why. Nothing is written until you choose **Import N work items**."),
@@ -165,7 +165,7 @@ IMPORTS = [
             SHOT("import-change-values.png", "Change values before creating: Replace values for Priority, each value in the file with its rows and what it becomes"),
             H("Create the items"),
             P("**Create N items** creates the items as you, in the background. You can leave the page and come back to it from **Recent imports**. Rows are checked again as they are created, also the ones you changed since the last check. If rows still have errors, or changed since the last check, you are asked to confirm first. **Stop creating** stops before the next row; the items already created stay. Imported items notify nobody and start no [automations](automation.html), and a space takes one import at a time: finish or cancel the one in review before you start another. If an administrator's import is waiting in the space, ask them to finish it."),
-            P("Rows that still fail are skipped, each recorded with the field and the reason. The result counts the items created (with their keys), the rows that failed (nothing was written for them) and the items created with a warning, and **Open the N items** shows the new items on the Search tab."),
+            P("Rows that still fail are skipped, each recorded with the field and the reason. The result counts the items created (with their keys), the rows that failed (nothing was written for them) and the items created with a warning, and **Open the N items** shows the new items in All work items."),
             SHOT("import-result.png", "The result: items created, rows failed and created with a warning, and Rows that failed with Download failed rows as CSV and Fix them and try again"),
             H("Failed rows"),
             STEPS([
@@ -177,7 +177,7 @@ IMPORTS = [
             P("Failed rows, with your edits, are kept for **7 days** after the import ends, then deleted. Download them or try again before then. An import that ended as **Failed** part of the way keeps the rows it had not created in the same way. Failed rows can be tried again once: after that, the result opens the import they went to (a retry cancelled before it created anything doesn't count). When a person's data is erased, their email address is removed from these rows too."),
             H("What an import doesn't do"),
             UL([
-                "It never updates existing items: every row becomes a new work item. To change many items the space already has, use [Change many items at once](search-and-filters.html#change-many-items-at-once) on the Search tab.",
+                "It never updates existing items: every row becomes a new work item. To change many items the space already has, use [Change many items at once](search-and-filters.html#change-many-items-at-once) in All work items.",
                 "It never changes your file.",
                 "An import from Space setup never adds to another space.",
                 "It creates no accounts: people are matched by email address, and an assignee who matches nobody is an error to fix. A reporter who matches nobody is a warning: you become the reporter.",
