@@ -642,10 +642,16 @@ window.VC_NEW = {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
   },
+  "developers/docs/planner.html": {
+   "personal-data": "2026-12-23",
+   "read-and-change-work-items": "2026-12-23",
+   "screens-that-read-and-save": "2026-12-23"
+  },
   "developers/docs/reference-go-sdk.html": {
    "extension-points-products-that-offer-them": "2026-12-04",
    "files-on-items-products-that-offer-them": "2026-12-04",
    "inbound-endpoints-products-that-offer-them": "2026-12-04",
+   "other-functions": "2026-12-23",
    "scheduled-tasks-products-that-offer-them": "2026-12-04"
   },
   "developers/docs/reference-manifest.html": {
