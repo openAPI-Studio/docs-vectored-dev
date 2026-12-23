@@ -56,7 +56,7 @@ CHECKLISTS = [
             SHOT("checklists-plan.png", "Plan with the checklist's progress on each work item"),
             P("**My work → Checklists** lists the lines given to you from every space, by due date. Tick them there, or open the work item."),
             SHOT("checklists-my-work.png", "My work → Checklists with overdue, today's and later lines"),
-            P("People are told when someone gives them a line, and reminded once on the day a line is due. A space can turn either off."),
+            P("People are told when someone gives them a line, and reminded once on the day a line is due, from 7 in the morning in the space's time zone. A space can turn either off."),
             H("Templates"),
             P("A template is a ready checklist. Some add themselves; others are offered under **Add template** on the work item."),
             TABLE(["Templates", "Where", "Who"], [
@@ -75,7 +75,8 @@ CHECKLISTS = [
             P("**Space setup → Checklists** also shows what each type of work item gets. There a space admin switches a default template off, gives it a rule of its own, or copies it to change it."),
             SHOT("checklists-space-templates.png", "Space setup → Checklists: what each type gets, the space's templates and the default ones"),
             UL([
-                "**Copies or links.** Normally a work item gets its own copy, and later changes to the template don't touch it. With **Keep work items linked to this template**, unfinished work items follow the template within a few minutes. The text of linked lines is changed in the template only.",
+                "**Copies or links.** Normally a work item gets its own copy, and later changes to the template don't touch it. With **Keep work items linked to this template**, unfinished work items follow the template within a few minutes. The text of linked lines is changed in the template only. A line you reword a little stays ticked where it was ticked; a line you replace with another starts open.",
+                "**Moving to another space.** The checklist moves along with its ticks. A status the new space doesn't have becomes to do, in progress, done or skipped, whichever it counted as. Lines linked to a template the new space isn't offered become the work item's own, and the new space's templates that add themselves **as soon as the conditions fit** are added.",
                 "**Add to work items** adds a template to existing unfinished work items. Items that have it already are left alone.",
                 "A template that adds itself does so once per work item. If you remove its lines, they stay away.",
             ]),
@@ -107,7 +108,7 @@ CHECKLISTS = [
             P("[Kee](kee.html) can read a checklist, list the templates, add lines, set a line's status and add a template. It proposes changes, and you apply them."),
             H("Limits and data"),
             UL([
-                "200 lines on a work item, sections included; 100 lines in a template; 50 templates in a space and 200 default ones; 20 statuses of your own.",
+                "200 lines on a work item, sections included (a linked template that grows may take a list past that); 100 lines in a template; 50 templates in a space and 200 default ones; 20 statuses of your own.",
                 "The history of a checklist is kept for 365 days.",
                 "Checklists live in the plugin's own part of the database, apart from work items. Uninstalling the plugin asks whether to keep them.",
                 "A work item deleted for good takes its checklist with it, at the latest the next night.",
