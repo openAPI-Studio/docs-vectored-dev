@@ -216,7 +216,7 @@ ITEMS = [
                 ["`planner-field-trash-purge`", "Daily at 03:35 (can be changed)", "Purges custom fields that have been in the trash for 30 days"],
                 ["`planner-field-purge`", "Every 30 seconds", "Removes the values of purged fields from work items"],
                 ["`planner-space-purge`", "Every minute", "Removes the contents of deleted spaces"],
-                ["`planner-permission-defaults`", "Every 5 minutes", "Gives permissions an update added to every permission scheme"],
+                ["`planner-permission-defaults`", "Every minute", "Gives permissions an update added to every permission scheme, and a plugin's permissions to the roles of the default one"],
                 ["`planner-notify-batch`", "Every minute", "Sends the waiting notification emails (one per person; once a day for digests), checking each item again for its recipient"],
                 ["`planner-attachment-cleanup`", "Hourly (can be run by hand)", "Removes the files of deleted attachments, comment images never posted (after a day), and the records of sent emails"],
                 ["`planner-time-rollup-subtrees`", "Every 5 seconds", "Recomputes time and token sums below an item whose parent, level or trash state changed"],
