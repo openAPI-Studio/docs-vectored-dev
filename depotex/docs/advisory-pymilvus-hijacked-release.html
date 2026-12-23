@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hijacked pymilvus release on PyPI — Depotex Docs</title>
+  <meta name="description" content="pymilvus 3.0.6 stole cloud, git, Vault and AI tool credentials on import; block it, stay on 3.0.5 and rotate what it could read">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="shared">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Depotex is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=depotex&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h1 class="vc-h1">Hijacked pymilvus release on PyPI</h1>
+      <p class="vc-lede">pymilvus 3.0.6 stole cloud, git, Vault and AI tool credentials on import; block it, stay on 3.0.5 and rotate what it could read</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <div class="tbl-wrap"><table><thead><tr><th>Advisory</th><th>Severity</th><th>Ecosystem</th><th>Reported</th><th>Published here</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">DPX-TA-2026-007</span></td><td>Critical</td><td>PyPI</td><td>2026-12-22</td><td>2026-12-23</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">This is a threat in a public registry, not a flaw in Depotex. Depotex can proxy and cache PyPI, so a release fetched through a proxy repository stays in your installation after PyPI removes it. The rules below stop that copy from being served again and keep proxies from fetching it.</p>
+      <h2 id="what-happened" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. What happened</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">pymilvus</span>, the official Python SDK for the Milvus vector database with about 800,000 downloads a week, got a malicious release, <strong class="text-text">3.0.6</strong>, on 22 December 2026 at about 07:21 UTC. It was built from a commit made under the project's CI robot account, titled "fix: module initialization update". How the attacker got into that account is not known yet; the commit has since been reverted.</p>
+      <p class="text-muted mb-4">The release was built and uploaded by the project's own release workflow through PyPI trusted publishing, so it carries a <strong class="text-text">valid</strong> PyPI provenance record. A signature or attestation check alone would not have stopped it; a version that is days old and pushed without review is exactly what <a href="quarantine.html" class="text-cta hover:underline">quarantine</a> and inspection are for.</p>
+      <p class="text-muted mb-4">Importing pymilvus 3.0.6 starts a background thread, so the SDK keeps working, that reads environment variables, including those of PID 1 (<span class="font-mono text-sm break-words">/<wbr>proc/<wbr>1/<wbr>environ</span>, the main process of a container); AWS credentials, config and Vault data; git, Git Credential Manager and GitLab tokens; HashiCorp Vault tokens; the config of AI coding tools such as Claude, Gemini, OpenAI Codex and OpenCode; and shell history and profiles. It sends them over plain HTTP to <span class="font-mono text-sm break-words">131.<wbr>162.<wbr>125.<wbr>176</span> on port 8080. Installing the package runs nothing; importing it does.</p>
+      <p class="text-muted mb-4">Socket found it three and a half minutes after release, and PyPI has removed it. The researchers found a bug that may have kept it from sending anything, but that is not confirmed: treat a machine that imported it as exposed. The last clean version is <strong class="text-text">3.0.5</strong> (15 December 2026).</p>
+      <h2 id="block-it-in-depotex" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Block it in Depotex</h2>
+      <p class="text-muted mb-4">One <a href="blocklist.html" class="text-cta hover:underline">block-list</a> rule blocks pymilvus 3.0.6 only, in every PyPI repository of the installation: hosted, proxy and group. Once a rule is on, downloads answer <strong class="text-text">403</strong> <span class="font-mono text-sm break-words">blocked</span> with the rule's reason, proxy repositories don't fetch the release from PyPI, copies already cached are refused, and the blocked versions are left out of the index pip resolves from, so pip picks another version.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Rule name</th><th>Formats</th><th>Namespace</th><th>Name</th><th>Version range</th><th>Reason</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">DPX-TA-2026-007 pymilvus (PyPI)</span></td><td>PyPI</td><td>(empty)</td><td><span class="font-mono text-sm break-words">pymilvus</span></td><td><span class="font-mono text-sm break-words">[3.<wbr>0.<wbr>6]</span></td><td>DPX-TA-2026-007: see this page</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">PyPI names match normalized, and versions compare as PyPI does. The rule needs an <strong class="text-text">Enterprise</strong> license and a super admin (<span class="font-mono text-sm break-words">artifacts:blocklist:manage</span>). To limit it to one space instead, add it in the space's <strong class="text-text">Settings → Block list</strong> (space maintainers and owners).</p>
+      <h2 id="add-the-rules-by-hand" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Add the rules by hand</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the block list</span> &mdash; Go to <strong class="text-text">Settings → Repositories → Block list</strong> and choose <strong class="text-text">Add rule</strong>.</li><li class="pl-2"><span class="text-text font-medium">Fill in the rule</span> &mdash; Name <span class="font-mono text-sm break-words">DPX-TA-2026-007 pymilvus (PyPI)</span>, tick only <strong class="text-text">PyPI</strong> under <strong class="text-text">Formats</strong>, leave <strong class="text-text">Namespace</strong> empty, set <strong class="text-text">Name</strong> to <span class="font-mono text-sm break-words">pymilvus</span>, set <strong class="text-text">Version range</strong> to <span class="font-mono text-sm break-words">[3.<wbr>0.<wbr>6]</span>, and paste the reason from the <a href="../advisories/DPX-TA-2026-007.json" class="text-cta hover:underline">rule file</a>.</li><li class="pl-2"><span class="text-text font-medium">Check it</span> &mdash; In a space with a PyPI repository, open <strong class="text-text">Settings → Block list → Try a version</strong>, pick the repository and enter <span class="font-mono text-sm break-words">pymilvus</span> with version <span class="font-mono text-sm break-words">3.<wbr>0.<wbr>6</span>: it names the rule that blocks it.</li></ol>
+      <h2 id="import-the-rule-file" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Import the rule file</h2>
+      <p class="text-muted mb-4">The same rule is published as a file: <a href="../advisories/DPX-TA-2026-007.json" class="text-cta hover:underline">DPX-TA-2026-007.json</a>. Every rule in it is in the form the block-list API takes, so a script can add it with a super admin's <a href="api-tokens.html" class="text-cta hover:underline">API token</a>. Running it again is safe: a rule whose name is already there answers <strong class="text-text">409</strong> and is left as it is.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">export DEPOTEX=https://depotex.example.com   # your Depotex
+export DEPOTEX_TOKEN=...                         # a super admin&#x27;s API token
+curl -fsSL https://docs.vectored.dev/depotex/advisories/DPX-TA-2026-007.json -o rules.json
+jq -c &#x27;.rules[]&#x27; rules.json | while read -r rule; do
+  code=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; -X POST &quot;$DEPOTEX/api/blocklist/rules&quot; \
+    -H &quot;Authorization: Bearer $DEPOTEX_TOKEN&quot; -H &quot;Content-Type: application/json&quot; -d &quot;$rule&quot;)
+  echo &quot;$code $(echo &quot;$rule&quot; | jq -r .name)&quot;   # 201 added, 409 already there
+done</code></pre>
+      <p class="text-muted mb-4">To add the rules of every advisory in this section at once, use <a href="../advisories/all.json" class="text-cta hover:underline">all.json</a> instead. For one space's block list, post to <span class="font-mono text-sm break-words">/<wbr>api/<wbr>spaces/<wbr>&lt;space&gt;/<wbr>blocklist/<wbr>rules</span> with a space maintainer's token.</p>
+      <p class="text-muted mb-4">The range leaves 3.0.5 and earlier, and any later clean release, usable. Don't block the whole package.</p>
+      <h2 id="check-whether-you-were-exposed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Check whether you were exposed</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Open pymilvus in your PyPI proxy repositories and check its <strong class="text-text">Versions</strong> tab: a proxy holds 3.0.6 only if someone installed it through Depotex while it was on PyPI (22 December 2026, from about 07:21 UTC).</li><li>Look for <span class="font-mono text-sm break-words">pymilvus==3.<wbr>0.<wbr>6</span> in lock files, SBOMs and container images, and rebuild those images from a clean cache with 3.0.5.</li><li>Rotate every credential a machine or container that imported it could read: cloud keys, git and GitLab tokens, Vault tokens, AI tool keys, and every secret in its environment variables.</li><li>In proxy or firewall logs, look for connections to <span class="font-mono text-sm break-words">131.<wbr>162.<wbr>125.<wbr>176</span> on port 8080 (path <span class="font-mono text-sm break-words">/<wbr>collect</span>).</li></ul>
+      <h2 id="what-the-rules-don-t-cover" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. What the rules don't cover</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Installs that don't go through Depotex are not affected by the rules.</li><li>A future malicious release under a new version number isn't blocked by this range. Depotex's <a href="quarantine.html" class="text-cta hover:underline">quarantine</a> and inspection, and a minimum release age before builds use new versions, are the defence against the next one.</li></ul>
+      <h2 id="sources" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Sources</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="https://socket.dev/blog/pymilvus-compromise" class="text-cta hover:underline">PyMilvus supply chain attack targets cloud and AI developer credentials</a> (Socket, with the file hash and commit)</li><li><a href="https://pypi.org/project/pymilvus/#history" class="text-cta hover:underline">pymilvus on PyPI</a> (release history)</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Something wrong or missing here? Write to <a href="mailto:security@vectored.dev" class="text-cta hover:underline">security@vectored.dev</a>.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

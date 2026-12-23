@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-315 screenshots. Save each one into `planner/assets/` using the
+316 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -475,6 +475,8 @@ realistic but fictional names and figures rather than real people's data.
       A space's Automations page, with the list of automations
 - [ ] `automation-list.png`
       The Automations list: the On switch, name, last run and who each automation acts as, with New automation, Import and Export all
+- [ ] `kee-automation-draft.png`
+      A card in Ask Kee with a drafted automation: its trigger and steps, saved switched off, and Open the automation
 - [ ] `automation-builder.png`
       The builder canvas: the trigger card, steps, a condition with two branches and a loop, with the side panel open on a step
 - [ ] `automation-history.png`
