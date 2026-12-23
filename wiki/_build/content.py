@@ -14,6 +14,7 @@ from content_admin_wiki import ADMIN_WIKI
 from content_platform_config import PLATFORM_CONFIG
 from content_platform_operate import PLATFORM_OPERATE
 from content_database import DATABASE
+from content_twostep import TWO_STEP
 from content_encryptionkey import ENCRYPTION_KEY
 from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
@@ -23,6 +24,7 @@ from content_space_looks import SPACE_LOOKS
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Sign-in", "**Two-step verification**: sign in with your password and a 6-digit code from an authenticator app, with ten recovery codes. Turn it on under your profile's **Security**; administrators can require it for administrators or everyone, with a grace period, under **Settings → Security → Two-step verification**, and remove it for someone who lost their phone (new permission `users:reset_mfa`, or `--reset-mfa` on the server). On every license tier. See [Two-step verification](two-step-verification.html)."),
     ("2026-12-23", "Integrations", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link. See [Link another installation](oauth-applications.html#link-another-installation)."),
     ("2026-12-23", "Integrations", "A linked Agile Planner shows its icon under **Settings → Applications**, in **Profile → Connected apps** and beside a page's connected items; a name or icon changed there reaches the Wiki within a day."),
     ("2026-12-22", "Pages", "Dates written as text, such as `2026-12-15` or `15 Dec 2026`, now open a calendar on a click, on existing pages too, and in comments, Q&A and calendar events. In the editor, a click lets you pick another day. See [Dates and times](links-and-dates.html#dates-and-times)."),
@@ -246,4 +248,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + CHANGELOG_PAGE
