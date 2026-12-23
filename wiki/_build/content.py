@@ -21,6 +21,7 @@ from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
 from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
 from content_space_looks import SPACE_LOOKS
+from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
@@ -56,6 +57,8 @@ CHANGELOG = [
     ("2026-12-14", "Space looks", "**Reset to the wiki's look** in Space settings → Look & feel → Theme sets a space back to the Wiki's colours, background and side navigation and stops using a ready-made theme, as a draft to publish. See [Space looks](space-looks.html#reset-to-the-wiki-s-look)."),
     ("2026-12-13", "Spaces", "Space admins can pin a Kee agent to a space's sidebar while Kee is on in the space. It shows only to the people the agent is shared with and opens Ask Kee with the agent picked. See [Customise a space's sidebar](space-sidebar.html#pin-a-kee-agent)."),
     ("2026-12-13", "Space looks", "Space settings now show the space's colours and side navigation; the pages filter and Space settings link follow the theme; the Custom look mark no longer sits under the sidebar; a ready-made widget shows only once its settings are filled in."),
+    ("2026-12-13", "Spaces", "Space admins can export a space, or one page and everything under it, as a space archive with its pages, versions, comments, files, whiteboards and blog, and download it; super admins list every export in **Settings → Space exports**, set how long exports are kept and how much room they may take, and restore an archive into a new space, an empty space, or an earlier import of the same archive. See [Export a space](space-export.html) and [Space exports and restore](space-exports.html)."),
+    ("2026-12-13", "Events", "New events `space.export.start`, `space.export.complete`, `space.export.download`, `space.export.keep`, `space.export.delete`, `export_settings.update`, `space.restore.start` and `space.restore.complete`. See [Events](events.html)."),
     ("2026-12-12", "Plugins", "The Wiki comes with the **Workbench** plugin (Pro): write and run JavaScript against the wiki as yourself, with dry runs that list every change first, saved scripts, a function library, a record of every run and **Put back** for labels, moves and new pages. Scripts are off until an administrator switches them on; super admins get an admin console with background jobs, CSV downloads and calls to outside services they allow. See [Workbench](workbench.html) and [Set up Workbench](workbench-setup.html)."),
     ("2026-12-12", "Spaces", "With Workbench active, space automations get **Run a script** and **Script check** steps, which run as the automation's owner in its own space, and eight templates in the template gallery, such as **Check required sections**, **Broken links report** and **Archive old meeting notes**. Super admins can hide them under **Templates offered**. See [Script steps in automations](workbench-automations.html)."),
     ("2026-12-12", "Plugins", "Plugin scripts can run on a dedicated runner, on machines of their own, instead of in the server: set `PLUGIN_RUNNER_URL` and `PLUGIN_RUNNER_TOKEN` and choose it per plugin. There is no fallback when the runner is down. See [Workbench: the dedicated runner](workbench-runner.html)."),
@@ -256,4 +259,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + MACRO_TOOLKIT + WORKBENCH_SHARED + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + WORKBENCH_ADMIN + CHANGELOG_PAGE
+PAGES = USER_A + USER_B + USER_C + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + WORKBENCH_SHARED + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + WORKBENCH_ADMIN + CHANGELOG_PAGE

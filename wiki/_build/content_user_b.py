@@ -458,6 +458,7 @@ USER_B = [
         desc="Bring Markdown or a Confluence space into a space, and download a page as Word or PDF",
         keywords=["import", "export", "markdown", "md", "zip", "confluence", "word", "docx", "pdf", "download", "print"],
         blocks=[
+            NOTE("To take a whole space, or one page with everything under it, to another wiki or keep it as a backup, export it as a space archive instead: see [Export a space](space-export.html)."),
             H("Download a page as Word or PDF"),
             P("**Download** above a published page offers **Word document (.docx)** or **PDF**. In the editor it is in Page details once the page has a version. "
               "Anyone who can read the page can download it, readers who aren't signed in too."),
