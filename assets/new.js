@@ -484,6 +484,7 @@ window.VC_NEW = {
   "wiki/docs/qna.html": "2026-11-19",
   "wiki/docs/reviews.html": "2026-11-19",
   "wiki/docs/search.html": "2026-11-19",
+  "wiki/docs/selected-text.html": "2026-12-23",
   "wiki/docs/slides.html": "2026-11-22",
   "wiki/docs/space-calendars.html": "2026-11-30",
   "wiki/docs/space-export.html": "2026-12-23",
