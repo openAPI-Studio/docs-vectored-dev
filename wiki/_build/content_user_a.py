@@ -190,13 +190,14 @@ USER_A = [
         keywords=["profile", "avatar", "theme", "dark mode", "language", "notifications", "watch", "stop watching", "mention", "@", "preferences", "mute", "password", "sessions"],
         blocks=[
             H("Your profile settings"),
-            P("Open your profile settings from the profile menu (your picture or initials, top right) with **Edit Profile**. The sections are in three groups: **Account** (Profile, Preferences, Notifications), **Sign-in** (Security, Active sessions) and **Access** (API tokens, Connected apps, and sections that installed plugins add). On a phone the sections are a row of tabs above the content."),
+            P("Open your profile settings from the profile menu (your picture or initials, top right) with **Edit Profile**. The sections are in three groups: **Account** (Profile, Preferences, Notifications), **Sign-in** (Security, Active sessions) and **Access** (API tokens, Connected apps, **Calendar and reviews**, and sections that installed plugins add). On a phone the sections are a row of tabs above the content."),
             UL([
                 "**Profile**: change your avatar (a preset picture, or upload JPEG, PNG or WebP up to 2 MB) and see your name, email and role. An administrator changes your name and email.",
                 "**Preferences**: the theme and language (below).",
                 "**Notifications**: which alerts you get (below).",
                 "**Security**: change your password, and **Download my data**.",
                 "**Active sessions**: where you are signed in; sign out one session or all the others.",
+                "**Calendar and reviews**: which invitations, reminders and reviews reach you in the Wiki and by email, your time zone and hours. See [What you are told](calendar-invitations.html#what-you-are-told).",
                 "**API tokens**: tokens for scripts and integrations. See [API tokens](api-tokens.html).",
                 "**Connected apps**: applications you allowed to act for you. See [OAuth applications](oauth-applications.html).",
                 "**Kee** (while Kee is on): how many Kee requests you have used today and when the count starts again. See [Kee](kee.html#your-daily-limit).",
@@ -235,7 +236,7 @@ USER_A = [
                 "A summary below says what you'll receive. Changes wait in a bar at the bottom until you **Save preferences** or **Discard** them.",
             ]),
             SHOT("profile-and-notifications-preferences.png", "Profile settings → Notifications: opt-out, muted and forced categories"),
-            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Email and digest delivery of page alerts isn't available yet. To stop alerts about one page, choose the eye above it (**Stop watching**)."),
+            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Invitations, reminders and reviews also come by email (choose which under **Calendar and reviews**); email delivery of other page alerts isn't available yet. To stop alerts about one page, choose the eye above it (**Stop watching**)."),
         ])),
 
     # ------------------------------------------------------------------
@@ -264,7 +265,9 @@ USER_A = [
                 ["**Review requested: <page>**", "Someone asked you to review a page. See [Reviews](reviews.html)"],
                 ["**<page> was approved** / **Changes requested on <page>**", "A reviewer answered your request"],
                 ["**A review of <page> is overdue**", "The date for a review you were asked for has passed"],
-                ["**<page> is due for review**", "A page's review-by date has passed. See [Calendar](calendar.html)"],
+                ["**<page> is due for review**", "The review-by date of a page you keep up to date is today, or has passed. See [Reviews](reviews.html#review-by-dates)"],
+                ["Invitations to events", "You are invited, an event you are invited to changes or is cancelled, or someone answers yours. See [Invitations and reminders](calendar-invitations.html)"],
+                ["Event reminders", "Before an event, as the event or your own reminder says"],
                 ["**A scheduled publish of <page> didn't happen**", "A publish you scheduled couldn't be made, or the draft changed after you scheduled it"],
                 ["**New feedback on <page>**", "A reader answered \"Was this page helpful?\" with No and left a note. See [Labels and feedback](labels-and-feedback.html)"],
                 ["Q&A alerts", "Answers, comments, accepted answers, mentions and new questions with a tag you follow. See [Q&A](qna.html)"],

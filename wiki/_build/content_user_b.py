@@ -90,7 +90,7 @@ USER_B = [
         label="Reviews", title="Reviews and Review-by Dates", icon="check",
         desc="Ask people to review a draft, approve or ask for changes, and keep pages from going stale",
         keywords=["review", "review request", "approve", "approval", "ask for changes", "reviewer", "due date", "overdue",
-                  "review by", "stale", "reminder"],
+                  "review by", "stale", "reminder", "email", "morning email"],
         blocks=[
             H("Overview"),
             P("A review request asks people who edit the space to read a page's draft and approve it or ask for changes. "
@@ -102,7 +102,7 @@ USER_B = [
                 "Open the page and find **Reviews**|In Page details, beside the page.",
                 "Select **Ask for review**|Search people who edit this space and pick up to 10. You can't ask yourself.",
                 "Add a note and a date (both optional)|What the reviewer should look at, and **Review by**: a day up to a year ahead.",
-                "Select **Send request**|Each reviewer gets an alert now, and another if the date passes before they answer. Reviewers whose account is suspended aren't alerted.",
+                "Select **Send request**|Each reviewer gets an alert and an email now, and is reminded when the date comes (see [Reminders](#reminders)). Reviewers whose account is suspended aren't told.",
             ]),
             SHOT("reviews-request.png", "The Ask for a review dialog with a reviewer picked, a note and a date"),
             P("Asking for a review needs permission to see people in the space, because it names them. You can't ask the same person twice while their request is open; "
@@ -119,12 +119,16 @@ USER_B = [
             NOTE("Your administrators can require an approval before a page is published, with a [policy](policies.html). Each reviewer counts once, by their latest answer since the last publish."),
 
             H("On the calendar"),
-            P("Open requests show on the [calendar](calendar.html) on the day they are due, as **Review due**."),
+            P("Open requests show on the [calendar](calendar.html) on the day they are due, as **Review due**. In [My calendar](my-calendar.html), **Only reviews asked of me** leaves out the ones asked of other people."),
 
             H("Review-by dates"),
             P("A review-by date is a reminder that a page should be checked again by a certain day, so it doesn't go stale. "
               "Under **Plans** in Page details, **Set a review-by date** picks a day up to five years ahead; **Change the date** and **Remove the date** change it. "
-              "When the day comes, the person who set it gets an alert. Review-by dates show on the calendar too, and readers see a published page's date there."),
+              "The person who set it is reminded a week before and on the day, and alerted once it has passed. When they left or can no longer edit the page, the space's admins are told instead. Review-by dates show on the calendar too, and readers see a published page's date there."),
+            H("Reminders"),
+            P("Reviews asked of you and pages you keep up to date come in one email in the morning, only on days when something is due: a review two days before its date, on the day and the day after, a review-by date a week before and on the day. On the day itself there is an alert too."),
+            SHOT("reviews-morning-email.png", "The morning email: two reviews asked of you, one overdue and one due today, and a page you keep up to date"),
+            P("Choose the hour, or turn these emails or alerts off, under **Calendar and reviews** in your profile settings. See [What you are told](calendar-invitations.html#what-you-are-told)."),
             P("Pages nobody has published in 180 days also show in [content health](analytics.html#content-health)."),
         ])),
 
@@ -963,6 +967,7 @@ USER_B = [
                 ["Calendars in a space", "20, archived ones included"],
                 ["Events in a space", "5,000, across all its calendars"],
                 ["Addresses for other calendar apps", "20 per person"],
+                ["People invited to an event", "200. See [Invitations and reminders](calendar-invitations.html#limits)"],
                 ["Title and description of an event", "200 and 2,000 characters"],
                 ["Name and description of a calendar", "100 and 500 characters"],
                 ["One event", "Up to a year when all day, up to 31 days with times"],
@@ -972,20 +977,21 @@ USER_B = [
             ]),
 
             H("Licence"),
-            P("Calendars are part of the **Standard** licence: several calendars per space, My calendar, the calendar finder and the addresses for other calendar apps. Kee and outside AI apps need the licence those features need (see [Licensing](licensing.html))."),
+            P("Calendars are part of the **Standard** licence: several calendars per space, My calendar, the calendar finder, invitations and reminders, and the addresses for other calendar apps. Kee and outside AI apps need the licence those features need (see [Licensing](licensing.html))."),
 
             H("Kee and outside AI apps"),
-            P("[Ask Kee](ask-kee.html) and [outside AI apps](connect-ai-apps.html) can read and change calendars for you, with your access, through six tools in the **Calendar** group:"),
+            P("[Ask Kee](ask-kee.html) and [outside AI apps](connect-ai-apps.html) can read and change calendars for you, with your access, through seven tools in the **Calendar** group:"),
             TABLE(["Tool", "What it does"], [
                 ["`list_calendars`", "Lists the calendars you can see, with their space, colour, who may add events and whether they are in your calendar"],
-                ["`list_events`", "Lists events, leave and page dates between two days (up to 100 days), by space, by calendar or from your own calendar, or as a short summary by day; or reads one event"],
-                ["`save_event`", "Adds an event, or changes one: the whole series, one day of a repeating event, or that day and the later ones; sets its type"],
+                ["`list_events`", "Lists events, leave and page dates between two days (up to 100 days), by space, by calendar or from your own calendar, or as a short summary by day; or the invitations you haven't answered; or reads one event"],
+                ["`save_event`", "Adds an event, or changes one: the whole series, one day of a repeating event, or that day and the later ones; sets its type and place, invites people and sets their reminders"],
                 ["`delete_event`", "Deletes an event, one day of a repeating event, or that day and the later ones"],
+                ["`answer_invitation`", "Answers an invitation of yours with yes, maybe or no, for every time or one day"],
                 ["`save_calendar`", "Creates a calendar or changes its settings, including archiving it, for people who can change the space's settings"],
                 ["`delete_calendar`", "Deletes a calendar with all its events; never a space's first calendar"],
             ]),
             UL([
-                "In Ask Kee, the four tools that change something only propose: nothing is added, changed or deleted until you select **Apply**. Kee knows when you ask from a calendar screen.",
+                "In Ask Kee, the five tools that change something only propose: nothing is added, changed or deleted until you select **Apply**. Kee knows when you ask from a calendar screen.",
                 "A proposed event is a card under Kee's answer, **Proposed event**, with the title, when it is, the calendar and the space. **Apply** adds it as you, **Ask for changes** lets you tell Kee what to change, and **Discard** drops it. Kee reads the calendars first, so it can also answer questions such as what is planned before a freeze.",
                 "An outside AI app changes calendars at once, as you, only when it may change the Wiki (registered for it, and you agreed when signing in) and an administrator set the **Calendar** group to **Read and change**. Its sign-in screen says it may \"create and change pages, comments, labels and calendar events where you can, as you\".",
                 "Every change goes through the same checks as in the calendar screens: the space, the calendar's **Who can add events**, the limits, the audit log and the events. Nothing of a space whose admins turned Kee off is ever read or changed.",
@@ -996,7 +1002,7 @@ USER_B = [
             P("Kee isn't told your browser's time zone, so a time you give it may be read in another zone: check the time on the card before you apply it. See [What Kee can do](kee-tools.html#the-tools)."),
 
             H("Events, audit and API"),
-            P("Creating, changing and deleting a calendar raises `calendar.create`, `calendar.update` and `calendar.delete`; events raise `calendar.event.create`, `calendar.event.update` and `calendar.event.delete`, which name the calendar and the event's type, and for one day of a repeating event the scope and the day. All of them are blocking, so [policies](policies.html) can refuse them. Each change is in the [audit log](logging-and-audit.html). Your own choices (in my calendar, favourite, show or hide) and the order of calendars raise no event. See [Events](events.html#calendar)."),
+            P("Creating, changing and deleting a calendar raises `calendar.create`, `calendar.update` and `calendar.delete`; events raise `calendar.event.create`, `calendar.event.update` and `calendar.event.delete`, which name the calendar and the event's type, and for one day of a repeating event the scope and the day. Inviting people raises `calendar.event.invite`. All of these are blocking, so [policies](policies.html) can refuse them. Answers raise `calendar.event.answer` and reminders `calendar.event.remind`. Each change is in the [audit log](logging-and-audit.html). Your own choices (in my calendar, favourite, show or hide) and the order of calendars raise no event. See [Events](events.html#calendar)."),
             TABLE(["Method", "Path", "Permission", "What it does"], [
                 ["GET", "`/api/calendar`", "Signed in; read each space", "Entries between `from` and `to` (at most 100 days), for `space=`, `calendar=` (an id, or `pagedates:<space key>`) or `mine=1`; `tz` for the time zone; `type=` (repeatable, or `none`) for events of those types. Each entry has its `type`"],
                 ["GET", "`/api/calendars`", "Signed in", "The calendar finder: calendars and page dates of the spaces you can read, `q` to search, `filter=starred` or `mine`, paged"],
@@ -1007,8 +1013,12 @@ USER_B = [
                 ["GET, PATCH", "`/api/spaces/{key}/calendars/{id}`", "Read the space; to change, change its settings", "One calendar; change it, or archive it (`archived`)"],
                 ["DELETE", "`/api/spaces/{key}/calendars/{id}?events=n`", "Change the space's settings", "Delete the calendar and its events; `events` must be the number it holds now"],
                 ["GET", "`/api/spaces/{key}/calendar/events/{id}`", "Read the space", "One event, with its repeat and its changed days"],
-                ["POST", "`/api/spaces/{key}/calendar/events`", "The calendar's **Who can add events**", "Add an event or leave (`calendar` picks the calendar, `type` what it is: `meeting`, `release`, `deadline`, `milestone`, `holiday`, `training`, `maintenance`, `on_call`, `travel`, `birthday`, or none; `kind: leave` for leave, which takes no type)"],
-                ["PUT, DELETE", "`/api/spaces/{key}/calendar/events/{id}`", "Edit pages, or the reader who added it", "Change or delete; for a repeating event `scope=this`, `following` or `all` with `occurrence=YYYY-MM-DD`. Leaving `type` out keeps it, `\"\"` clears it; an unknown type is refused (`invalid_type`)"],
+                ["POST", "`/api/spaces/{key}/calendar/events`", "The calendar's **Who can add events**", "Add an event or leave (`place`, `invitees` with `people`, `groups` and `emails`, `reminders`; `calendar` picks the calendar, `type` what it is: `meeting`, `release`, `deadline`, `milestone`, `holiday`, `training`, `maintenance`, `on_call`, `travel`, `birthday`, or none; `kind: leave` for leave, which takes no type)"],
+                ["PUT, DELETE", "`/api/spaces/{key}/calendar/events/{id}`", "Edit pages, or the reader who added it", "Change or delete; for a repeating event `scope=this`, `following` or `all` with `occurrence=YYYY-MM-DD`. Leaving `type` out keeps it, `\"\"` clears it; an unknown type is refused (`invalid_type`). `invitees` replaces the list; `tell` holds the `message` for people invited, and `quiet` to not tell them of a new title or description. DELETE takes `message` in its body"],
+                ["GET", "`/api/calendar/events/{id}`", "Read the space, or be invited", "One event with its place, the answers, who is invited (for those who may see people), your own answer and your reminders; `occurrence=` for one day"],
+                ["PUT", "`/api/calendar/events/{id}/answer`", "Be invited", "Your answer: `answer` (`yes`, `maybe`, `no`), a `note`, and `occurrence` for one day only"],
+                ["PUT", "`/api/calendar/events/{id}/reminders`", "See the event", "Your own reminders: up to 3, each `by` (`email`, `wiki`) and `minutes` before"],
+                ["GET", "`/api/calendar/invitations`", "Signed in", "The invitations you haven't answered"],
                 ["POST", "`/api/calendar/events/bulk`", "Signed in; each event as its own route", "Move up to 200 events by a number of days, to another calendar, or delete them"],
                 ["GET", "`/api/calendar/events/{id}/ics`", "Read the space", "One event as an `.ics` file"],
                 ["GET, POST", "`/api/calendar/feeds`", "A browser session", "Your addresses for other calendar apps; make one (the address is in the answer once)"],
@@ -1135,7 +1145,7 @@ USER_B = [
             ], howto="add-an-event-in-my-calendar", task="Add an event from My calendar to one of your calendars"),
 
             H("The full form"),
-            SHOT("calendar-new-event.png", "New event: the title, What it is (the type: Release) and the calendar, then the days with All day and a weekly repeat on Mon, Wed and Fri that never ends, and the description"),
+            SHOT("calendar-new-event.png", "New event: the title, What it is and the calendar, the days with All day and the repeat, Where, Invite people and the description"),
             TABLE(["Field", "What it does"], [
                 ["**Title**", "What the calendar shows for the event (for leave, what to show, such as Holiday)"],
                 ["**What it is**", "The event's type (see [Event types](#event-types)); **Leave** is your own time off, always whole days. The types open in a grid over the form"],
@@ -1143,6 +1153,9 @@ USER_B = [
                 ["**Starts**, **Ends** / **Last day**", "When it begins and ends. Times are in your browser's time zone, and the event repeats on that clock"],
                 ["**All day**", "A switch beside the dates: whole days, up to a year; off, a start and an end time, up to 31 days"],
                 ["**Repeat**", "See [Repeating events](#repeating-events)"],
+                ["**Where**", "A room, a meeting link or both; a link shows as **Join**. Up to 500 characters"],
+                ["**Invite people**", "People and groups who get an invitation. See [Invitations and reminders](calendar-invitations.html)"],
+                ["**Remind invited people**", "Up to three reminders, by email or in the Wiki"],
                 ["**Description**", "Up to 2,000 characters"],
             ]),
 
@@ -1209,6 +1222,100 @@ USER_B = [
             ]),
             SHOT("calendar-events-scope.png", "Delete this repeating event?: Only Wed, Dec 9, This one and all later ones, Every one, and Delete"),
             P("A cancelled day disappears from the calendar and from other calendar apps; a changed day shows its own title and time there too. One repeating event can have up to 500 changed or cancelled days."),
+        ])),
+
+    ("calendar-invitations", dict(
+        label="Invitations and reminders", title="Invitations and reminders", icon="send",
+        desc="Invite people to an event, see who is coming, answer from the wiki, an email or your own calendar app, and get reminded",
+        keywords=["invite", "invitation", "attendees", "guests", "answer", "accept", "decline", "maybe", "rsvp", "remind", "reminder", "email",
+                  "outlook", "google calendar", "apple calendar", "meeting link", "join", "room", "place", "waiting for your answer", "cancel", "without an account"],
+        blocks=[
+            H("Overview"),
+            P("Invite people to an event of a [space calendar](space-calendars.html) and each of them gets an email they can add to Outlook, Google Calendar or Apple Calendar. They answer yes, maybe or no; everyone invited sees who is coming, and everyone is reminded before it starts. When the event moves or is cancelled, their own calendar follows."),
+            P("The emails need [email](email.html) set up on the server. Without it, invitations and reminders still show in the Wiki."),
+
+            H("Invite people"),
+            STEPS([
+                "Select **Calendar** in the left menu, or **Calendars** in a space's sidebar.",
+                ("Select **New event** and then **More options**, or open an event and select **Edit**.", "calendar.new-event"),
+                ("Under **Where**, type a room, a meeting link, or both.", "event-form.place"),
+                ("Under **Invite people**, type a name and pick the person or the group.", "event-form.invite"),
+                ("Check **Remind invited people**: a day before by email and 15 minutes before in the Wiki, unless you change it.", "event-form.reminders"),
+                ("Select **Save and invite**.", "event-form.save"),
+            ], howto="invite-people-to-an-event", task="Invite people to a calendar event"),
+            SHOT("calendar-invitations-form.png", "The event form: where it is, the people invited, the search offering someone who can't open the space, the reminders and Save"),
+            UL([
+                "You can invite up to 200 people. A group is invited as the people in it now: someone who joins the group later isn't invited.",
+                "Whoever may change the event may invite people. You also need to be allowed to see people's profiles.",
+                "Someone marked **Can't open this space** can still be invited. They see that event and nothing else of the space, not even who else is invited.",
+                "Time off can't have invited people.",
+                "**Duplicate** copies the event without the people invited.",
+                "The emails go out about a minute after you save, so a quick correction is part of the same email.",
+            ]),
+
+            H("People without an account"),
+            P("When your administrators allow it, type an email address under **Invite people** to invite someone who has no account in the Wiki. They get the same email and answer from it. Only addresses at the domains your administrators listed can be invited. See [Calendar emails](calendar-emails.html#invite-people-without-an-account)."),
+
+            H("Answer an invitation"),
+            P("Invitations you haven't answered are listed under **Waiting for your answer** beside [My calendar](my-calendar.html), and the event is drawn with a dashed outline until you do. Your invitations are in your calendar even when you don't follow the calendar they are in; untick **Invitations** to hide them."),
+            STEPS([
+                "Select **Calendar** in the left menu.",
+                ("Under **Waiting for your answer**, select **Yes**, **Maybe** or **No**. Select the event's title to read it first.", "calendar.waiting"),
+                "For an event that repeats, open it and choose **Every time** or only that day. **Add a note** sends a few words with your answer.",
+            ], howto="answer-an-invitation", task="Answer an invitation to a calendar event"),
+            SHOT("calendar-invitations-waiting.png", "My calendar with an invitation under Waiting for your answer, and the event's details with who is coming and Yes, Maybe and No"),
+            TABLE(["Where you answer", "How it works"], [
+                ["In the Wiki", "Beside My calendar, in the event's details or from the alert. You can change your answer until the event is over"],
+                ["In the email", "**Yes**, **Maybe** and **No** open a page with your answer marked. It counts when you select **Send answer**. You don't need to sign in"],
+                ["In your calendar app", "Press Accept, Tentative or Decline in Outlook, Google Calendar or Apple Calendar, as for any invitation. The Wiki reads that answer when your administrators [gave it an address for answers](calendar-emails.html#answers-from-calendar-apps); if not, answer from the email"],
+            ]),
+            SHOT("calendar-invitations-email.png", "An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No"),
+            SHOT("calendar-invitations-answer-page.png", "The page an email's button opens: the event, the answer marked, Every time or only one day, a note and Send answer"),
+
+            H("See who is coming"),
+            P("Open the event: its details count the answers and list each person with theirs, their note, and whether it was for one day only or came from their calendar app. **Email not delivered** marks someone the email didn't reach. Whoever invited people is alerted of each answer in the Wiki, and can ask for one email a day about them (see [What you are told](#what-you-are-told))."),
+            SHOT("calendar-invitations-answers.png", "An event's details: 9 invited, the count of yes, maybe, no and waiting, and each person's answer"),
+
+            H("Change or cancel an event"),
+            P("When you change an event people are invited to, the Wiki shows what they will be told before it saves. You can add a message."),
+            UL([
+                "A new time, repeat or place is always sent, and moves the event in people's own calendars.",
+                "A new time asks everyone again if they can come.",
+                "When only the title, the type or the description changes, **Save without telling** keeps it quiet.",
+                "Changing or deleting one day of a repeating event tells people about that day only.",
+                "Deleting an event, or taking someone off the list, sends a cancellation that removes it from their calendar. Deleting a whole space sends none.",
+            ]),
+            SHOT("calendar-invitations-tell.png", "Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people"),
+
+            H("Reminders"),
+            P("The event's own reminders go to everyone invited who hasn't said no: up to three, by email or in the Wiki. For a whole-day event they come on a day before or on the day, at the hour you chose for all-day reminders."),
+            P("Anyone who can see an event can add reminders of their own, invited or not: open it and select **Remind me** (or **Change**)."),
+
+            H("What you are told"),
+            P("Open your profile settings and select **Calendar and reviews** to choose, for each kind, whether it reaches you in the Wiki, by email or not at all."),
+            SHOT("calendar-invitations-my-notifications.png", "Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice"),
+            TABLE(["Kind", "At first"], [
+                ["**Invitations, changes and cancellations**", "In the Wiki and by email"],
+                ["**Reminders before events**", "In the Wiki and by email, as the event says"],
+                ["**Answers to events you made**", "In the Wiki. By email it is one a day, only when something changed"],
+                ["**A review is asked of you**", "In the Wiki and by email, straight away"],
+                ["**Reviews due and pages to keep up to date**", "In the Wiki and by email: one email in the morning, on days when something is due. See [Reviews](reviews.html#reminders)"],
+            ]),
+            UL([
+                "**Your time zone** is taken from your browser until you pick one. Emails show times in it.",
+                "**Morning email at** and **All-day reminders at** are hours of your day, 9:00 at first.",
+                "**Leave events I was emailed out of my calendar address** stops an event from showing twice when Outlook or Google also reads [your calendar's address](my-calendar.html#use-a-calendar-in-another-calendar-app).",
+            ]),
+
+            H("Limits"),
+            TABLE(["What", "Limit"], [
+                ["People invited to an event", "200"],
+                ["Reminders", "3 on an event, and 3 of your own"],
+                ["Where", "500 characters"],
+                ["A message about a change, a note with an answer", "1,000 and 500 characters"],
+                ["Emails one person may cause in a day", "1,000, unless your administrators changed it"],
+            ]),
+            P("Invitations and reminders are part of the **Standard** licence."),
         ])),
 
     ("my-calendar", dict(

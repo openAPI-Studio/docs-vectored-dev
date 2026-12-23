@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar emails — Wiki Admin Guide</title>
+  <meta name="description" content="Turn invitation and reminder emails on or off, read the answers people give in Outlook, Google and Apple Calendar, and allow inviting people without an account">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="admin">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      <h1 class="vc-h1">Calendar emails</h1>
+      <p class="vc-lede">Turn invitation and reminder emails on or off, read the answers people give in Outlook, Google and Apple Calendar, and allow inviting people without an account</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">People <a href="../docs/calendar-invitations.html" class="text-cta hover:underline">invite each other to events</a> of the Wiki's calendars and are reminded of them by email. <strong class="text-text">Settings → Calendar emails</strong> holds the choices for the whole installation; it needs the <span class="font-mono text-sm break-words">settings:write</span> permission. Available on every licence tier.</p>
+      <p class="text-muted mb-4"><a href="email.html" class="text-cta hover:underline">Email</a> must be set up first. Until it is, invitations and reminders show in the Wiki only.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-emails-settings.png" alt="Settings, Calendar emails: sending on, the answer address with its status and test, inviting people without an account at two domains, and the daily limit" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-emails-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Settings, Calendar emails: sending on, the answer address with its status and test, inviting people without an account at two domains, and the daily limit</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Settings, Calendar emails: sending on, the answer address with its status and test, inviting people without an account at two domains, and the daily limit</figcaption>
+      </figure>
+      <h2 id="turn-the-emails-on-or-off" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Turn the emails on or off</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Settings → Calendar emails</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Switch <strong class="text-text">Send invitations and reminders by email</strong> on or off. It is on at first.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Save</strong>.</span></li></ol>
+      <p class="text-muted mb-4">Off, people still see invitations and reminders in the Wiki. Each person can also turn their own emails off, under <strong class="text-text">Calendar and reviews</strong> in their profile settings.</p>
+      <p class="text-muted mb-4">The emails come from the Wiki's own sending address, with the name of the person who invited (<strong class="text-text">Nora Berg via Wiki</strong>), so they pass your sender checks. Each person's email names only them: the addresses of the others are never in it.</p>
+      <h2 id="answers-from-calendar-apps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Answers from calendar apps</h2>
+      <p class="text-muted mb-4">When someone presses Accept in Outlook, Google Calendar or Apple Calendar, the app sends the answer by email to the address the invitation came from. Give the Wiki an address it can read those answers at. Without one, people answer with the buttons in the email, which always works.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose a mailbox name your mail server or provider can hand over, such as <span class="font-mono text-sm break-words">calendar@example.com</span>. Mail to <span class="font-mono text-sm break-words">calendar+anything@example.com</span> must arrive too.</span></li><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Settings → Calendar emails</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Type it under <strong class="text-text">Answer address</strong> and select <strong class="text-text">Save</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Copy the delivery secret. It is shown only once; <strong class="text-text">Make a new secret</strong> replaces it.</span></li><li class="pl-2"><span class="text-text font-medium">Set up your mail server to deliver each message to the address under <strong class="text-text">Your mail server delivers to</strong> (below).</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Send a test invitation</strong>, open it in your calendar app and press Accept.</span></li><li class="pl-2"><span class="text-text font-medium">Load the page again: it says <strong class="text-text">Working</strong> and when the last answer was read.</span></li></ol>
+      <p class="text-muted mb-4">The mail server posts each message as it received it, with the envelope's recipient when it isn't in the message's own headers:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">curl -X POST &#x27;https://wiki.example.com/api/calendar/answers?recipient=calendar%2Bk3v9@example.com&#x27; \
+  -H &#x27;Authorization: Bearer &lt;delivery secret&gt;&#x27; \
+  -H &#x27;Content-Type: message/rfc822&#x27; \
+  --data-binary @message.eml</code></pre>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Postfix can pipe a mailbox to such a command; most email services have an inbound route that can call a web address.</li><li>The Wiki answers 202 for every message it could take in, with what became of it (<span class="font-mono text-sm break-words">counted</span>, <span class="font-mono text-sm break-words">test</span>, <span class="font-mono text-sm break-words">unknown_address</span>, <span class="font-mono text-sm break-words">old</span> and so on), so your mail server doesn't send it again.</li><li>Each invitation has its own address behind the <span class="font-mono text-sm break-words">+</span>, signed by the Wiki. The answer counts for that person whatever the sender says, and a made-up address counts for nobody.</li><li>People invited before you set the address keep answering with the buttons in the email: their calendar app knows the event by its first sender.</li><li>The route takes up to 6,000 messages an hour from one network address.</li></ul>
+      <h2 id="invite-people-without-an-account" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Invite people without an account</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open <strong class="text-text">Settings → Calendar emails</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Switch on <strong class="text-text">Invite people without an account</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Only these domains</strong>, add each domain people may be invited at, such as <span class="font-mono text-sm break-words">partner.example</span>.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Save</strong>.</span></li></ol>
+      <p class="text-muted mb-4">It is off at first. On, anyone who can change an event can type an address at one of the domains. The person sees that event's title, time, place and notes in the email and on the answer page, and nothing else of the Wiki.</p>
+      <h2 id="emails-a-person-may-cause-in-a-day" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Emails a person may cause in a day</h2>
+      <p class="text-muted mb-4">Invitations, changes and cancellations count together, per person who made the change: 1,000 a day at first. Someone who reaches it can still save events that invite nobody. Reminders don't count.</p>
+      <h2 id="events-policies-and-audit" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Events, policies and audit</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Inviting raises <span class="font-mono text-sm break-words">calendar.event.invite</span>, which a <a href="policies.html" class="text-cta hover:underline">policy</a> can refuse; answers raise <span class="font-mono text-sm break-words">calendar.event.answer</span> and reminders <span class="font-mono text-sm break-words">calendar.event.remind</span>. See <a href="../docs/events.html#calendar" class="text-cta hover:underline">Events</a>.</li><li>Saving this page is recorded in the <a href="logging-and-audit.html" class="text-cta hover:underline">audit log</a>, without the secret.</li><li>The emails are sent by <a href="scheduler.html" class="text-cta hover:underline">scheduled jobs</a>, once per cluster.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

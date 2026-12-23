@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitations and reminders — Wiki Docs</title>
+  <meta name="description" content="Invite people to an event, see who is coming, answer from the wiki, an email or your own calendar app, and get reminded">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      <h1 class="vc-h1">Invitations and reminders</h1>
+      <p class="vc-lede">Invite people to an event, see who is coming, answer from the wiki, an email or your own calendar app, and get reminded</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">Invite people to an event of a <a href="space-calendars.html" class="text-cta hover:underline">space calendar</a> and each of them gets an email they can add to Outlook, Google Calendar or Apple Calendar. They answer yes, maybe or no; everyone invited sees who is coming, and everyone is reminded before it starts. When the event moves or is cancelled, their own calendar follows.</p>
+      <p class="text-muted mb-4">The emails need <a href="../admin/email.html" class="text-cta hover:underline">email</a> set up on the server. Without it, invitations and reminders still show in the Wiki.</p>
+      <h2 id="invite-people" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Invite people</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Calendar</strong> in the left menu, or <strong class="text-text">Calendars</strong> in a space's sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">New event</strong> and then <strong class="text-text">More options</strong>, or open an event and select <strong class="text-text">Edit</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Where</strong>, type a room, a meeting link, or both.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Invite people</strong>, type a name and pick the person or the group.</span></li><li class="pl-2"><span class="text-text font-medium">Check <strong class="text-text">Remind invited people</strong>: a day before by email and 15 minutes before in the Wiki, unless you change it.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Save and invite</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-form.png" alt="The event form: where it is, the people invited, the search offering someone who can&#x27;t open the space, the reminders and Save" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-form.png</p>
+          <p class="text-xs text-muted max-w-md">The event form: where it is, the people invited, the search offering someone who can't open the space, the reminders and Save</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The event form: where it is, the people invited, the search offering someone who can't open the space, the reminders and Save</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>You can invite up to 200 people. A group is invited as the people in it now: someone who joins the group later isn't invited.</li><li>Whoever may change the event may invite people. You also need to be allowed to see people's profiles.</li><li>Someone marked <strong class="text-text">Can't open this space</strong> can still be invited. They see that event and nothing else of the space, not even who else is invited.</li><li>Time off can't have invited people.</li><li><strong class="text-text">Duplicate</strong> copies the event without the people invited.</li><li>The emails go out about a minute after you save, so a quick correction is part of the same email.</li></ul>
+      <h2 id="people-without-an-account" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. People without an account</h2>
+      <p class="text-muted mb-4">When your administrators allow it, type an email address under <strong class="text-text">Invite people</strong> to invite someone who has no account in the Wiki. They get the same email and answer from it. Only addresses at the domains your administrators listed can be invited. See <a href="../admin/calendar-emails.html#invite-people-without-an-account" class="text-cta hover:underline">Calendar emails</a>.</p>
+      <h2 id="answer-an-invitation" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Answer an invitation</h2>
+      <p class="text-muted mb-4">Invitations you haven't answered are listed under <strong class="text-text">Waiting for your answer</strong> beside <a href="my-calendar.html" class="text-cta hover:underline">My calendar</a>, and the event is drawn with a dashed outline until you do. Your invitations are in your calendar even when you don't follow the calendar they are in; untick <strong class="text-text">Invitations</strong> to hide them.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Calendar</strong> in the left menu.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Waiting for your answer</strong>, select <strong class="text-text">Yes</strong>, <strong class="text-text">Maybe</strong> or <strong class="text-text">No</strong>. Select the event's title to read it first.</span></li><li class="pl-2"><span class="text-text font-medium">For an event that repeats, open it and choose <strong class="text-text">Every time</strong> or only that day. <strong class="text-text">Add a note</strong> sends a few words with your answer.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-waiting.png" alt="My calendar with an invitation under Waiting for your answer, and the event&#x27;s details with who is coming and Yes, Maybe and No" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-waiting.png</p>
+          <p class="text-xs text-muted max-w-md">My calendar with an invitation under Waiting for your answer, and the event's details with who is coming and Yes, Maybe and No</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">My calendar with an invitation under Waiting for your answer, and the event's details with who is coming and Yes, Maybe and No</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Where you answer</th><th>How it works</th></tr></thead><tbody><tr><td>In the Wiki</td><td>Beside My calendar, in the event's details or from the alert. You can change your answer until the event is over</td></tr><tr><td>In the email</td><td><strong class="text-text">Yes</strong>, <strong class="text-text">Maybe</strong> and <strong class="text-text">No</strong> open a page with your answer marked. It counts when you select <strong class="text-text">Send answer</strong>. You don't need to sign in</td></tr><tr><td>In your calendar app</td><td>Press Accept, Tentative or Decline in Outlook, Google Calendar or Apple Calendar, as for any invitation. The Wiki reads that answer when your administrators <a href="../admin/calendar-emails.html#answers-from-calendar-apps" class="text-cta hover:underline">gave it an address for answers</a>; if not, answer from the email</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-email.png" alt="An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-email.png</p>
+          <p class="text-xs text-muted max-w-md">An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-answer-page.png" alt="The page an email&#x27;s button opens: the event, the answer marked, Every time or only one day, a note and Send answer" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-answer-page.png</p>
+          <p class="text-xs text-muted max-w-md">The page an email's button opens: the event, the answer marked, Every time or only one day, a note and Send answer</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The page an email's button opens: the event, the answer marked, Every time or only one day, a note and Send answer</figcaption>
+      </figure>
+      <h2 id="see-who-is-coming" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. See who is coming</h2>
+      <p class="text-muted mb-4">Open the event: its details count the answers and list each person with theirs, their note, and whether it was for one day only or came from their calendar app. <strong class="text-text">Email not delivered</strong> marks someone the email didn't reach. Whoever invited people is alerted of each answer in the Wiki, and can ask for one email a day about them (see <a href="#what-you-are-told" class="text-cta hover:underline">What you are told</a>).</p>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-answers.png" alt="An event&#x27;s details: 9 invited, the count of yes, maybe, no and waiting, and each person&#x27;s answer" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-answers.png</p>
+          <p class="text-xs text-muted max-w-md">An event's details: 9 invited, the count of yes, maybe, no and waiting, and each person's answer</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An event's details: 9 invited, the count of yes, maybe, no and waiting, and each person's answer</figcaption>
+      </figure>
+      <h2 id="change-or-cancel-an-event" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Change or cancel an event</h2>
+      <p class="text-muted mb-4">When you change an event people are invited to, the Wiki shows what they will be told before it saves. You can add a message.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A new time, repeat or place is always sent, and moves the event in people's own calendars.</li><li>A new time asks everyone again if they can come.</li><li>When only the title, the type or the description changes, <strong class="text-text">Save without telling</strong> keeps it quiet.</li><li>Changing or deleting one day of a repeating event tells people about that day only.</li><li>Deleting an event, or taking someone off the list, sends a cancellation that removes it from their calendar. Deleting a whole space sends none.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-tell.png" alt="Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-tell.png</p>
+          <p class="text-xs text-muted max-w-md">Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people</figcaption>
+      </figure>
+      <h2 id="reminders" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Reminders</h2>
+      <p class="text-muted mb-4">The event's own reminders go to everyone invited who hasn't said no: up to three, by email or in the Wiki. For a whole-day event they come on a day before or on the day, at the hour you chose for all-day reminders.</p>
+      <p class="text-muted mb-4">Anyone who can see an event can add reminders of their own, invited or not: open it and select <strong class="text-text">Remind me</strong> (or <strong class="text-text">Change</strong>).</p>
+      <h2 id="what-you-are-told" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. What you are told</h2>
+      <p class="text-muted mb-4">Open your profile settings and select <strong class="text-text">Calendar and reviews</strong> to choose, for each kind, whether it reaches you in the Wiki, by email or not at all.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/calendar-invitations-my-notifications.png" alt="Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">calendar-invitations-my-notifications.png</p>
+          <p class="text-xs text-muted max-w-md">Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Kind</th><th>At first</th></tr></thead><tbody><tr><td><strong class="text-text">Invitations, changes and cancellations</strong></td><td>In the Wiki and by email</td></tr><tr><td><strong class="text-text">Reminders before events</strong></td><td>In the Wiki and by email, as the event says</td></tr><tr><td><strong class="text-text">Answers to events you made</strong></td><td>In the Wiki. By email it is one a day, only when something changed</td></tr><tr><td><strong class="text-text">A review is asked of you</strong></td><td>In the Wiki and by email, straight away</td></tr><tr><td><strong class="text-text">Reviews due and pages to keep up to date</strong></td><td>In the Wiki and by email: one email in the morning, on days when something is due. See <a href="reviews.html#reminders" class="text-cta hover:underline">Reviews</a></td></tr></tbody></table></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Your time zone</strong> is taken from your browser until you pick one. Emails show times in it.</li><li><strong class="text-text">Morning email at</strong> and <strong class="text-text">All-day reminders at</strong> are hours of your day, 9:00 at first.</li><li><strong class="text-text">Leave events I was emailed out of my calendar address</strong> stops an event from showing twice when Outlook or Google also reads <a href="my-calendar.html#use-a-calendar-in-another-calendar-app" class="text-cta hover:underline">your calendar's address</a>.</li></ul>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Limits</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody><tr><td>People invited to an event</td><td>200</td></tr><tr><td>Reminders</td><td>3 on an event, and 3 of your own</td></tr><tr><td>Where</td><td>500 characters</td></tr><tr><td>A message about a change, a note with an answer</td><td>1,000 and 500 characters</td></tr><tr><td>Emails one person may cause in a day</td><td>1,000, unless your administrators changed it</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Invitations and reminders are part of the <strong class="text-text">Standard</strong> licence.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
