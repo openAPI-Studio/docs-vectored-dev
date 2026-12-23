@@ -195,7 +195,7 @@ BASICS = [
         "blocks": [
             P("`plugin.yaml` is the plugin's contract with the administrator who installs it: what it is, what it may do, where it appears and what it needs. The server checks it on upload and refuses a package whose manifest is wrong, so most mistakes show up before anyone runs the code."),
             H("Identity"),
-            FILE("plugin.yaml", "name: osv-lite                  # how it's shown and addressed; lowercase, digits and -\nid: com.example.osv-lite        # permanent: names its data, bound to its signing key\nversion: 1.2.0                  # semantic version; raise it with every package\ntitle: {en: OSV scanner, de: OSV-Scanner}  # optional: the display name, by language\ntype: embedded\ndescription: Checks the components listed in SBOMs against OSV.dev.\nauthor: Example Ltd\nicon: ui/icon.svg               # optional: an SVG in the package, drawn in the theme's colour\ndocsUrl: https://example.com/osv-lite\nrequires: {pluginApi: 1}        # the plugin API version this needs\n"),
+            FILE("plugin.yaml", "name: osv-lite                  # how it's shown and addressed; lowercase, digits and -\nid: com.example.osv-lite        # permanent: names its data, bound to its signing key\nversion: 1.3.0                  # semantic version; raise it with every package\ntitle: {en: OSV scanner, de: OSV-Scanner}  # optional: the display name, by language\ntype: embedded\ndescription: Checks the components listed in SBOMs against OSV.dev.\nauthor: Example Ltd\nicon: ui/icon.svg               # optional: an SVG in the package, drawn in the theme's colour\ndocsUrl: https://example.com/osv-lite\nrequires: {pluginApi: 1}        # the plugin API version this needs\n"),
             UL([
                 "`id` is permanent. Use a reverse domain you control. It is required when the plugin keeps data (`db:own`, `kv:own`): the data is named after it, and the first install binds it to your signing key.",
                 f"`requires.pluginApi` is the lowest plugin API the plugin needs (this is {PLUGIN_API}). A server with an older API refuses the package with a clear message instead of failing at a call. Always set it.",
@@ -217,6 +217,7 @@ BASICS = [
                 ["Read artifacts and their documentation (Depotex, in AI tools)", "`artifacts:read`, `docs:search`", "`mcp`"],
                 ["Quarantine, release and promote (Depotex, in AI write tools)", "`artifacts:write`", "`mcp`"],
                 ["Call the REST API from its screens as the viewer", "`api:explore`", "`ui.slots`"],
+                ["Read or change the product's work items as the person using the plugin (the Agile Planner)", "`items:read`, `items:write`", "`requires.pluginApi: 3`"],
                 ["Add to a product's extension points (products that offer them)", "`extends:points`", "`extends`, `id`"],
                 ["Take data from outside systems (products that offer it)", "`inbound:receive`", "`inbound`"],
                 ["Run scheduled tasks (products that offer them)", "`tasks:schedule`", "`tasks`"],
@@ -261,6 +262,7 @@ BASICS = [
                 "`guest.Modify(payload)`: carry on with changed values. Only the event's **mutable** fields can change; changes to others are dropped and logged.",
             ]),
             P("All plugins on one operation together have 5 seconds by default (`PLUGIN_PREHOOK_TIMEOUT`), and they add to the time of every such operation, so keep before-handlers fast: no slow network calls here. If it fails or runs out of time, the event's fail mode decides: most events carry on (fail open), security events refuse the operation (fail closed). In products that offer it (the Agile Planner, not released yet), a place's administrators may choose, per plugin and operation, to let an operation go on when your check can't answer; security checks always stop it. There, when several plugins' checks on a place's operation together take longer than 30 seconds, the checks left over count as failed and each follows its own choice."),
+            P("There, a plugin that is switched on per place is asked only about places it is on in. A check that only helps, and should never hold work up when it can't answer, may say so with `fallback: open` on the hook (`requires: {pluginApi: 3}`): that is what happens until an administrator chooses otherwise."),
             CODE("func before(e guest.Event) guest.Result {\n\tname, _ := e.Payload[\"name\"].(string)\n\tif strings.HasPrefix(name, \"tmp-\") {\n\t\treturn guest.Deny(\"Repository names can't start with \\\"tmp-\\\".\")\n\t}\n\tif d, _ := e.Payload[\"description\"].(string); d == \"\" {\n\t\te.Payload[\"description\"] = \"Created by \" + e.Actor // description is mutable\n\t\treturn guest.Modify(e.Payload)\n\t}\n\treturn guest.Allow()\n}"),
             H("After: reliably, once it happened"),
             P("An after-event is stored together with the change, in the same transaction, and delivered from there once per installation, on any server. Delivery is **at least once**: if your handler returns `guest.Retry(err)`, fails or times out, it is delivered again later with backoff, and finally marked dead."),
@@ -274,6 +276,7 @@ BASICS = [
             TABLE(["Field", "What it is"], [
                 ["`Phase`", "`before` or `after`."],
                 ["`Event`", "The event's name, such as `depot.repository.create`. One handler gets every event the plugin subscribed to."],
+                ["`Locale`", "Before-events only: the language of the person who is waiting, such as `de`, where the product tells it (Agile Planner does). Write the message of `guest.Deny` in it; empty: use English."],
                 ["`Payload`", "The event's fields. Before: what is about to happen. After: what happened. Sensitive fields (passwords, tokens) are never included."],
                 ["`Actor`", "Who did it: a user name, or `plugin:<name>` when a plugin did."],
                 ["`OrgID`", "The organisation, where the product has one."],

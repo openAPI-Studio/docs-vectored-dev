@@ -33,6 +33,7 @@ from content_intake import INTAKE
 from content_goals import GOALS
 from content_devtools import DEVTOOLS
 from content_agents import AGENTS
+from content_checklists import CHECKLISTS
 from content_plugins import PLUGINS
 from content_safe import SAFE
 from content_flow import FLOW
@@ -42,6 +43,9 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Checklists", "New with Pro: **Planner Checklists**, a plugin that comes with Agile Planner. Work items get a checklist below their fields, ticked with a click or written in Markdown, with a person, due date and priority for each line. Templates for the whole installation and for each space add themselves by type of work item, and rules can hold work back until lines are finished. See [Checklists](checklists.html)."),
+    ("2026-12-23", "Permission schemes", "Fixed: while a plugin with permissions of its own was switched off, a permission scheme could not be saved, and space admins could not give the roles that hold them."),
+    ("2026-12-23", "Plan", "Drag an item to any place in the backlog or a sprint; a line shows where it will land. Someone picked from **+N** in the space's header gets a face of their own there, and choosing them again shows everyone. People with items on the tab but no role in the space are in the header too."),
     ("2026-12-23", "People", "Profile pictures show wherever a person is marked: the members in a space's header, Plan, boards, lists, menus, person fields, comments and team members. People without a picture keep their initials."),
     ("2026-12-23", "Plan", "The **Plan** tab is one screen in every space. Scrumban spaces now have sprint cards with each person's load, dragging, the person filter and **View options**, and show their planning sprints. A board's own backlog page looks the same. See [Planning in a Scrumban space](sprints.html#planning-in-a-scrumban-space)."),
     ("2026-12-23", "Wiki integration", "**Dashboards** can be shown on the pages of a linked Wiki, all of one or chosen gadgets. See [Dashboards on Wiki pages](wiki-integration.html#dashboards-on-wiki-pages)."),
@@ -321,5 +325,5 @@ CHANGELOG_PAGE = [
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
-         + AGENTS + PLUGINS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
+         + AGENTS + PLUGINS + CHECKLISTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

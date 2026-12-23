@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-313 screenshots. Save each one into `planner/assets/` using the
+322 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -679,6 +679,27 @@ realistic but fictional names and figures rather than real people's data.
       Space setup → Space plugins with a plugin's points and their switches, and a configuration pack
 - [ ] `planner-space-plugins-pack.png`
       The review of a configuration pack before it is applied
+
+## Checklists
+
+- [x] `checklists-item.png`
+      A work item with its checklist below the fields: sections, people, due dates and required lines
+- [x] `checklists-line-options.png`
+      The options of a line: text, details, status, priority, person and due date
+- [x] `checklists-markdown.png`
+      The checklist as Markdown, with its preview
+- [x] `checklists-plan.png`
+      Plan with the checklist's progress on each work item
+- [x] `checklists-my-work.png`
+      My work → Checklists with overdue, today's and later lines
+- [x] `checklists-default-templates.png`
+      Planner configuration → Checklists with the default templates
+- [x] `checklists-template.png`
+      A template with its lines, types and rule
+- [x] `checklists-space-templates.png`
+      Space setup → Checklists: what each type gets, the space's templates and the default ones
+- [x] `checklists-rules.png`
+      A rule that holds work items back from Done, and the other rules of the space
 
 ## Flow metrics & forecasts
 

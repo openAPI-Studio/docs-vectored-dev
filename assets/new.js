@@ -259,6 +259,7 @@ window.VC_NEW = {
   "planner/docs/ceremonies.html": "2026-12-14",
   "planner/docs/changelog.html": "2026-12-04",
   "planner/docs/chat-apps.html": "2026-12-14",
+  "planner/docs/checklists.html": "2026-12-23",
   "planner/docs/collaboration.html": "2026-12-06",
   "planner/docs/configuration-health.html": "2026-12-04",
   "planner/docs/csv-import.html": "2026-12-22",
@@ -642,10 +643,16 @@ window.VC_NEW = {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
   },
+  "developers/docs/planner.html": {
+   "personal-data": "2026-12-23",
+   "read-and-change-work-items": "2026-12-23",
+   "screens-that-read-and-save": "2026-12-23"
+  },
   "developers/docs/reference-go-sdk.html": {
    "extension-points-products-that-offer-them": "2026-12-04",
    "files-on-items-products-that-offer-them": "2026-12-04",
    "inbound-endpoints-products-that-offer-them": "2026-12-04",
+   "other-functions": "2026-12-23",
    "scheduled-tasks-products-that-offer-them": "2026-12-04"
   },
   "developers/docs/reference-manifest.html": {
@@ -961,6 +968,7 @@ window.VC_NEW = {
   "planner/docs/sprints.html": {
    "a-row-s-menu": "2026-12-23",
    "following-the-running-sprint": "2026-12-23",
+   "order-items": "2026-12-23",
    "planning-in-a-scrumban-space": "2026-12-23",
    "the-plan-tab": "2026-12-19"
   },
