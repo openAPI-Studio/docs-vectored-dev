@@ -521,6 +521,7 @@ USER_C = [
             P("Pasting an item's address makes the same chip, in pages, comments, Q&A, calendar events and whiteboards. Click it for the item's details and **Open in Planner**. See [Live links](links-and-dates.html#what-readers-see)."),
             SHOT("planner-work-item-chip.png", "A work item chip in a paragraph, with its status"),
             H("Make a new item from a page"),
+            P("You don't need to edit the page: select text on the published page and choose **Work item**. The item shows as a small mark beside the text. See [Create a work item](selected-text.html#create-a-work-item). In the editor:"),
             STEPS([
                 "Select|Select the text that should become the item's summary.",
                 "Insert|Choose **Work item** in the toolbar's insert menu.",

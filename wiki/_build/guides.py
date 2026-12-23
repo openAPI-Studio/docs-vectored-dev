@@ -40,7 +40,7 @@ USER_GROUPS = [
     ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "two-step-verification", "alerts",
                     "api-tokens", "@admin"]),
     ("Spaces & pages", ["spaces", "covers", "space-sidebar", "space-looks", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
-                        "page-history-and-versions", "comments", "editing-together", "copies-and-templates",
+                        "page-history-and-versions", "selected-text", "comments", "editing-together", "copies-and-templates",
                         "attachments-and-media", "files-and-attachments", "slides", "lists-of-pages", "links-and-dates", "tasks", "link-cards",
                         "labels-and-feedback", "import-and-export", "space-export", "mirror-spaces", "blogs", "whiteboards"]),
     ("Kee (AI)", ["kee", "kee-editor", "kee-writing-helpers", "kee-suggestions", "kee-images", "kee-summaries", "ask-kee", "kee-studio", "connect-ai-apps", "kee-scheduled-help", "kee-space-digest", "kee-import-cleanup", "kee-tools"]),
