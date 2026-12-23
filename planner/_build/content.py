@@ -42,6 +42,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Forms** can be placed on the pages of a linked Wiki and sent from there. See [Forms on Wiki pages](wiki-integration.html#forms-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "**Teams** can be mentioned and shown on the pages of a linked Wiki. A link made before needs **Update access**, and people connect their account once more. See [Teams on Wiki pages](wiki-integration.html#teams-on-wiki-pages)."),
     ("2026-12-23", "Wiki integration", "Lists on pages of a linked Wiki can follow your **saved filters** and show your own fields as columns, and a query written there can be saved as a filter here. See [Documents in the Wiki](wiki-integration.html)."),
     ("2026-12-23", "Search", "Fixed: a text search without an order could fail while a new item was still being indexed."),

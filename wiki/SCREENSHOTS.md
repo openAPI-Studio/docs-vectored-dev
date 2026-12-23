@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-405 screenshots. Save each one into `wiki/assets/` using the
+408 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -582,6 +582,12 @@ realistic but fictional names and figures rather than real people's data.
       The window of an official team, opened from its name in a sentence
 - [ ] `planner-team-card.png`
       A team as a card on a page
+- [ ] `planner-form-picker.png`
+      The Add a form window with a form chosen
+- [ ] `planner-form-block.png`
+      A form filled in on a page, with a file
+- [ ] `planner-form-sent.png`
+      The confirmation after a form was sent
 - [ ] `planner-connected-items.png`
       The Work items section of a page's details panel
 - [ ] `calendar-planner-dates.png`

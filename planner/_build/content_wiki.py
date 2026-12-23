@@ -88,6 +88,13 @@ WIKI = [
                 "Mentioning a team tells the members who connected their account and can open the page. Turn off mentions in the team's settings and nobody is told.",
                 "On a link made before this release, choose **Update access** in **Settings → Applications**; people then connect their account in the Wiki once more to see who is in a team.",
             ]),
+            H("Forms on Wiki pages"),
+            P("A [form](forms.html) can be placed on a Wiki page. Whoever reads the page fills it in there and sends it with their own Agile Planner account, so the request arrives as if they had opened the form here: the same work item, the same reporter, and a line in their **My requests**."),
+            UL([
+                "Only forms that are switched on, in spaces the reader can open, can be used. Others see that a form is there, not which one.",
+                "If the person who last saved the form may not set a reporter in the space, that person becomes the reporter instead of the sender. The Wiki says so when the form is picked.",
+                "Changes to the form show on every page at once.",
+            ]),
             H("Publish reports and meeting notes"),
             P("From the Docs tab, **Publish to the Wiki** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),
