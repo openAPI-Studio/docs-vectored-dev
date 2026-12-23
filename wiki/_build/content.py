@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Mobile", "Selecting text on a page with a finger shows only the Wiki's actions: the phone's own menu (Copy, Look Up, Search) no longer opens over them. See [On a phone or tablet](selected-text.html#on-a-phone-or-tablet)."),
     ("2026-12-23", "Storage", "Fixed: on Amazon S3 and MinIO a file larger than 5 GB could not be moved into place, and one larger than about 48 GB ran out of upload parts. With local disk storage, an upload that says its size is refused at once when the disk has no room for it."),
     ("2026-12-23", "Pages", "**Select text on a page** and act on it: comment, suggest an edit, make an Agile Planner item or a new page from it, ask a question, add a calendar event, ask Kee, copy a link to the text or send it to someone. Use the bar, a right-click, or press and hold on a phone. Everyone who may comment can now comment on the text of a published page. See [Selected text](selected-text.html)."),
     ("2026-12-23", "Editor", "**Right-click in the editor** (press and hold on a phone) for formatting, links, tables, images and blocks. **Ctrl+K** links the selected text to a page, a heading, an address or a new page; links can open in a new tab, and images can carry a link. See [While you write](selected-text.html#while-you-write)."),
