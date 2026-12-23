@@ -41,6 +41,8 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link. See [Documents in the Wiki](wiki-integration.html#link-with-the-wiki)."),
+    ("2026-12-23", "Wiki integration", "The linked Wiki's icon also shows in **Profile → Connected apps**."),
     ("2026-12-22", "Navigation", "New: **Pinned** in the left navigation, where each person keeps what they use: boards, dashboards, saved searches, teams, work items, pages of the linked Wiki, agents and any web address, in the order and groups they like. Goals, Dependencies and Kee studio (Enterprise) are pinned to start with. See [Pins](getting-around.html#pins)."),
     ("2026-12-22", "Navigation", "Changed: **Home** is gone. Agile Planner opens on **Dashboards**, first in the left navigation: your home dashboard, or the new **My overview** while you have none. **All work items** (it was the Search tab of My work) and **Teams** have entries of their own, and **Dependencies** (it was All dependencies) and **Goals** are pins. See [Getting around](getting-around.html)."),
     ("2026-12-22", "Wiki integration", "Added: while a Wiki is linked, the left navigation has a **Wiki** entry that opens it in a new tab, with the Wiki's own icon."),

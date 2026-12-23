@@ -23,6 +23,13 @@ WIKI = [
                 "Both installations need a version that links with our own products on Standard.",
             ]),
             SHOT("settings-applications-links-not-proven.png", "A linked instance marked Not proven, with Prove again"),
+            P("**Test** asks the Wiki whether it still accepts this installation's credentials. It says **refused** after someone chose **New secret** for this installation's application there: people then can't connect their account from here, while the other direction keeps working. To repair it without losing anyone's connection (**Pro**):"),
+            STEPS([
+                "Make a new secret|In the Wiki, open **Settings → Applications**, choose the application of this installation, then **New secret**. Copy the client ID and the secret.",
+                "Enter it here|In **System and access → Applications → Linked instances**, choose **Change credentials** on the link, paste both and choose **Save and test**.",
+            ]),
+            SHOT("settings-applications-links-credentials.png", "New credentials for a linked installation"),
+            P("On **Standard**, **Change credentials** isn't available: remove the link on both sides and link again. That also removes people's connections and what was connected through the link, such as the pages connected to work items."),
             H("Connect your account"),
             STEPS([
                 "Open a work item|Under **Wiki pages**, choose **Connect account**. You can also connect under **Profile → Connected apps → Linked installations**.",
