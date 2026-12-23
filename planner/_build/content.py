@@ -41,6 +41,8 @@ from content_chat import CHAT
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Wiki integration", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link. See [Documents in the Wiki](wiki-integration.html#link-with-the-wiki)."),
+    ("2026-12-23", "Wiki integration", "The linked Wiki's icon also shows in **Profile → Connected apps**."),
     ("2026-12-22", "Dashboards", "New look and a new way of working: dashboards have a filter bar, quick filters, views and named sections, and a click on a chart filters the whole page. Edit in one panel, with a live preview of every change and gadgets you drag in. See [Dashboards](dashboards.html)."),
     ("2026-12-22", "Dashboards", "New: the **Chart** and **Pivot table** gadgets show items by one, two or (Pro) three fields in nine shapes, with colour groups and measures of your own. See [Charts and filters](dashboard-filters.html)."),
     ("2026-12-22", "Dashboards", "New gadgets: Gauge, Trend, Timeline, Sprint capacity, Pull requests and deployments, Approvals waiting, Requests, Retrospective actions, Time logged, Automation runs, Cycle objectives and Portfolio budgets. See [Gadgets](dashboards.html#gadgets)."),
