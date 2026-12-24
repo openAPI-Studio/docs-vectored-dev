@@ -1027,10 +1027,14 @@ window.VC_NEW = {
    "teams-on-wiki-pages": "2026-12-23"
   },
   "planner/docs/work-items.html": {
+   "changing-the-status-on-the-page": "2026-12-24",
+   "child-items-on-the-page": "2026-12-24",
    "creating-a-work-item": "2026-12-06",
+   "fields-on-the-page": "2026-12-24",
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
-   "the-item-page": "2026-12-06"
+   "the-item-page": "2026-12-06",
+   "the-page-on-other-screens": "2026-12-24"
   },
   "planner/docs/work-types.html": {
    "edit-a-work-type-and-its-fields": "2026-12-23",
