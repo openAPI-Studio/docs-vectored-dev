@@ -24,7 +24,7 @@ GROUPS = [
                     "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee", "kee-studio",
                     "kee-agents-build", "kee-agents-share", "kee-agents-use",
                     "wiki-integration", "automation", "service-levels", "forms", "goals", "flow-metrics", "multi-team-planning",
-                    "program-groups", "portfolios", "agents", "plugins", "checklists", "tests", "test-library", "test-rounds", "test-reports"]),
+                    "program-groups", "portfolios", "agents", "plugins", "checklists", "tests", "test-library", "test-rounds", "test-automation", "test-reports"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
                    "security-levels", "link-types", "notification-schemes", "attachment-settings", "dashboard-limits",
                    "orphaned-content", "search", "ai-apps", "chat-apps", "development", "import", "csv-import", "configuration-health"]),

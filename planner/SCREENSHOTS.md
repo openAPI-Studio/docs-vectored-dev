@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-336 screenshots. Save each one into `planner/assets/` using the
+340 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -732,12 +732,23 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `tests-bug.png`
       A new bug from a failed step, filled in from the test
 
+## Results from build pipelines
+
+- [x] `tests-automated.png`
+      Builds with what passed and failed, and the round their results went to
+- [x] `tests-unlinked.png`
+      Tests of the code that aren't linked to a test yet
+- [x] `tests-build.png`
+      A build with its failures grouped by error
+
 ## Coverage and test reports
 
 - [x] `tests-coverage.png`
       Coverage of stories with their tests, results and bugs
 - [x] `tests-report.png`
       A round report with its results, failures and bugs
+- [x] `tests-release.png`
+      The checks of a release with what is still open
 - [x] `tests-templates.png`
       Report templates and the list of fields
 

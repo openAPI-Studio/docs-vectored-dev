@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results from build pipelines — Agile Planner Docs</title>
+  <meta name="description" content="Send JUnit, TestNG, NUnit, xUnit, TRX or Cucumber results from a build pipeline to Agile Planner's tests and rounds">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Results from build pipelines</h1>
+      <p class="vc-lede">Send JUnit, TestNG, NUnit, xUnit, TRX or Cucumber results from a build pipeline to Agile Planner's tests and rounds</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Your pipeline can send the results of its automated tests after each build. They show under <strong class="text-text">Tests → Automated</strong>, count in rounds next to the tests people run by hand, and count for the coverage of your stories.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-automated.png" alt="Builds with what passed and failed, and the round their results went to" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-automated.png</p>
+          <p class="text-xs text-muted max-w-md">Builds with what passed and failed, and the round their results went to</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Builds with what passed and failed, and the round their results went to</figcaption>
+      </figure>
+      <h2 id="connect-a-pipeline" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Connect a pipeline</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Create a token</span> &mdash; A space admin opens <strong class="text-text">Space setup → Space plugins → Tokens for outside systems</strong>, chooses <strong class="text-text">Test results from a pipeline</strong> and copies the token. It is shown once. To let pipelines make rounds from a plan, also choose a service account that belongs to this space only and may plan tests there.</li><li class="pl-2"><span class="text-text font-medium">Keep it as a secret</span> &mdash; Store the token in your pipeline's secrets, never in the repository.</li><li class="pl-2"><span class="text-text font-medium">Send the file</span> &mdash; After the tests ran, send their result file as below, also when tests failed.</li></ol>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">curl -sf -X POST &quot;$PLANNER_URL/api/inbound/planner-tests/results&quot; \
+  -H &quot;Authorization: Bearer $PLANNER_TOKEN&quot; \
+  -H &quot;X-Test-Round: Nightly&quot; \
+  -H &quot;X-Test-Build: $BUILD_NUMBER&quot; \
+  -H &quot;X-Test-Branch: $BRANCH&quot; \
+  -H &quot;X-Test-Link: $BUILD_URL&quot; \
+  --data-binary @results.xml</code></pre>
+      <p class="text-muted mb-4">Files of <strong class="text-text">JUnit</strong>, <strong class="text-text">TestNG</strong>, <strong class="text-text">NUnit</strong> 2 and 3, <strong class="text-text">xUnit</strong>, <strong class="text-text">TRX</strong> (Visual Studio) and <strong class="text-text">Cucumber</strong> JSON are read, up to 20 MB and 20,000 tests each. Most other test tools can write JUnit's format. Send several files of one build one after the other with the same headers. A file is read in the background, usually within seconds.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Header</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">X-Test-Round</span></td><td>Title or key of an open round. The linked tests in it get the results</td></tr><tr><td><span class="font-mono text-sm break-words">X-Test-Plan</span></td><td>Name of a plan. Each build gets its own round with the plan's tests. Needs a token with a service account</td></tr><tr><td><span class="font-mono text-sm break-words">X-Test-Environment</span></td><td>Name of an environment. Needed when the round has several</td></tr><tr><td><span class="font-mono text-sm break-words">X-Test-Build</span></td><td>Name or number of the build</td></tr><tr><td><span class="font-mono text-sm break-words">X-Test-Branch</span></td><td>The branch it was built from</td></tr><tr><td><span class="font-mono text-sm break-words">X-Test-Link</span></td><td>Address of the build, to open it from Planner</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">All are optional. Without a round or plan, a file is only kept under <strong class="text-text">Automated</strong>. If something didn't fit, such as a round that is already finished, the build says so and nothing is changed.</p>
+      <h2 id="link-the-tests-of-your-code" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Link the tests of your code</h2>
+      <p class="text-muted mb-4">A result counts for a test in the library once the two are linked. Put the test's key, such as <span class="font-mono text-sm break-words">SHOP-214</span>, in the name or a tag of the test in your code, and it is linked by itself. Or open <strong class="text-text">Automated → Not linked</strong>, tick tests and choose <strong class="text-text">Link to a test</strong>, <strong class="text-text">Make tests</strong> to get a new test for each, or <strong class="text-text">Ignore</strong>. When several tests of your code are linked to one test, it passes only if all of them pass.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-unlinked.png" alt="Tests of the code that aren&#x27;t linked to a test yet" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-unlinked.png</p>
+          <p class="text-xs text-muted max-w-md">Tests of the code that aren't linked to a test yet</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Tests of the code that aren't linked to a test yet</figcaption>
+      </figure>
+      <h2 id="a-build-and-its-bugs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. A build and its bugs</h2>
+      <p class="text-muted mb-4">A build shows its failures in groups: tests that failed with the same error are one group, so one cause gets one bug. <strong class="text-text">New bug</strong> fills in the error, the tests and the link to the build. The bug stays with the group: later builds that fail the same way show it, and when it is fixed and the tests pass, it counts as tested again.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-build.png" alt="A build with its failures grouped by error" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-build.png</p>
+          <p class="text-xs text-muted max-w-md">A build with its failures grouped by error</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A build with its failures grouped by error</figcaption>
+      </figure>
+      <h2 id="unsteady-tests" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Unsteady tests</h2>
+      <p class="text-muted mb-4">A test that changed between passed and failed at least three times in its last 20 results is listed under <strong class="text-text">Unsteady</strong>. Someone with <strong class="text-text">Set up tests</strong> can <strong class="text-text">Set aside</strong> such a test until a day, at most 180 days ahead: until then its failures count as skipped in rounds, while its results are still kept.</p>
+      <h2 id="branches" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Branches</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">Space setup → Tests → Build pipelines</strong> a space admin can name the one branch that counts, such as <span class="font-mono text-sm break-words">main</span>. Builds of other branches are kept, but change no round and no history.</p>
+      <h2 id="what-is-kept" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. What is kept</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The newest 500 builds of a space, for up to 90 days; tests of the code for 180 days after they were last sent. Results recorded in rounds stay.</li><li>Only failed and skipped tests are kept one by one, with the first 2,000 characters of their message. Passed ones are counted.</li><li>One token may send 60 files a minute. What was sent and what became of it is listed under the tokens for 7 days.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
