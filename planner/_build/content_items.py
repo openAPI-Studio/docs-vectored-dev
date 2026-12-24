@@ -232,6 +232,7 @@ ITEMS = [
                 ["`planner-report-days`", "Every 30 minutes", "Prepares the daily figures of boards whose cumulative flow someone opened in the last 90 days"],
                 ["`planner-filter-subscriptions`", "Every 15 minutes", "Sends the filter subscription emails that are due"],
                 ["`planner-bulk-change`", "Every 10 seconds", "Works through running bulk changes"],
+                ["`planner-search-exports`", "Every 10 seconds", "Prepares large exports of search results, giving way to people using Agile Planner, and deletes them after 24 hours"],
                 ["`planner-cleanup`", "Daily at 03:30 (can be changed, run by hand and turned off)", "Takes the next step of orphaned content cleanup, once started, and checks up to 2,000 saved filters a day for queries that no longer work"],
                 ["`planner-recurring-items`", "Every minute", "Makes the items of recurring series that are due"],
                 ["`planner-undo`", "Every 10 seconds", "Works through requested undos of bulk changes"],
