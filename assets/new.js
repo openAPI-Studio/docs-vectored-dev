@@ -1105,6 +1105,7 @@ window.VC_NEW = {
   "wiki/docs/agile-planner.html": {
    "agile-planner-dates-on-your-calendars": "2026-12-19",
    "mention-or-show-a-team": "2026-12-23",
+   "open-agile-planner": "2026-12-24",
    "put-a-form-on-a-page": "2026-12-23",
    "show-a-dashboard": "2026-12-23",
    "show-dependencies": "2026-12-23",
