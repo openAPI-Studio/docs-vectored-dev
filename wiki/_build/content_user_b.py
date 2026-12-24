@@ -124,7 +124,28 @@ USER_B = [
             H("Review-by dates"),
             P("A review-by date is a reminder that a page should be checked again by a certain day, so it doesn't go stale. "
               "Under **Plans** in Page details, **Set a review-by date** picks a day up to five years ahead; **Change the date** and **Remove the date** change it. "
-              "The person who set it is reminded a week before and on the day, and alerted once it has passed. When they left or can no longer edit the page, the space's admins are told instead. Review-by dates show on the calendar too, and readers see a published page's date there."),
+              "Under **Who looks after it** you can name someone else who edits the space. The person who looks after it (whoever set the date, if nobody is named) is reminded a week before and on the day, and alerted once it has passed. When they left or can no longer edit the page, the space's admins are told instead. Review-by dates show on the calendar too, and readers see a published page's date there."),
+            P("The page is on [the list of reviews](dashboard.html#all-your-reviews) of whoever looks after it."),
+
+            H("Still right"),
+            P("When you checked a page and nothing needs to change, say so instead of publishing it again. Nothing on the page changes and its readers don't see it."),
+            STEPS([
+                "Open **Reviews** from your [dashboard](dashboard.html#all-your-reviews) and find the page.",
+                ("Choose **Still right**. It is also beside the date under **Plans** in Page details.", "reviews.still-right"),
+                "Under **Check it again**, choose when to be reminded next, or **Don't check it again**.",
+                "Choose **Still right** to save.",
+            ], howto="say-a-page-is-still-right", task="Say a page is still right and set the next date to check it"),
+            SHOT("reviews-still-right.png", "The Still right window, with when to check the page again"),
+
+            H("Hand a page to someone else"),
+            P("Someone else can look after a page's date: they find it on their review list and get the reminders. They need to be able to edit the space, and you need to see its people."),
+            STEPS([
+                "Open **Reviews** from your dashboard and find the page.",
+                ("Open its **⋯** menu and choose **Hand over to someone**.", "reviews.more"),
+                "Find the person, and change the date if you like.",
+                "Choose **Hand over**. They get an alert.",
+            ], howto="hand-a-page-to-someone-else", task="Let someone else check a page by its review-by date"),
+            SHOT("reviews-hand-over.png", "Handing a page over: who looks after it, and until when"),
             H("Reminders"),
             P("Reviews asked of you and pages you keep up to date come in one email in the morning, only on days when something is due: a review two days before its date, on the day and the day after, a review-by date a week before and on the day. On the day itself there is an alert too."),
             SHOT("reviews-morning-email.png", "The morning email: two reviews asked of you, one overdue and one due today, and a page you keep up to date"),
@@ -569,7 +590,7 @@ USER_B = [
             P("A space's posts appear here only while its admins keep **Show posts in the company Blogs page** on. While [anonymous access](anonymous-access.html) is on, visitors who aren't signed in see the posts of public spaces, without the tabs or a feed address."),
 
             H("Latest posts on your dashboard"),
-            P("Your **Dashboard** shows **Latest posts**: the five newest posts from the blogs you follow and from the spaces you are a member of, with **All blogs** to open the Blogs page."),
+            P("The **Latest blog posts** card of [your dashboard](dashboard.html) shows the five newest posts from the blogs you follow and from the spaces you are a member of, with **All blogs** to open the Blogs page. Add the card with **Customise** if you don't have it."),
             STEPS([
                 "Choose **Dashboard** in the left menu.",
                 "Find the **Latest posts** card and choose a post to read it.",

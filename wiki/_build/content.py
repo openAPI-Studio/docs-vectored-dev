@@ -9,6 +9,7 @@ from engine import H, P, UL, TABLE, NOTE, SHOT
 from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
+from content_dashboard import DASHBOARD
 from content_selected_text import SELECTED_TEXT
 from content_macro_toolkit import MACRO_TOOLKIT
 from content_admin_wiki import ADMIN_WIKI
@@ -26,6 +27,10 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Dashboard", "**A new dashboard**: what waits for your review, your tasks from every page, what people did since your last visit, coming events, popular pages and more. Add, move and remove cards with **Customise**; there are 19. See [Your dashboard](dashboard.html)."),
+    ("2026-12-24", "Reviews", "**All your reviews in one list**: drafts waiting for your answer and pages to check by a date, from every space. **Still right** says a page needs no change and sets the next date, and a page's date can be handed to someone else. See [Still right](reviews.html#still-right)."),
+    ("2026-12-24", "Kee", "Kee can sum up what changed since your last visit, on the dashboard. Ask Kee and outside AI apps can also list your reviews, your tasks and recent activity, with three new tools. See [What changed, summed up](dashboard.html#what-changed-summed-up)."),
+    ("2026-12-24", "Administration", "Set the dashboard everyone starts with, and pin an announcement on it. New events `dashboard.default.update`, `dashboard.announcement.update` and `page.review_by.check`. See [For administrators](dashboard.html#for-administrators)."),
     ("2026-12-24", "Agile Planner", "A linked **Agile Planner** has its own entry in the sidebar, which opens it in a new tab. See [Open Agile Planner](agile-planner.html#open-agile-planner)."),
     ("2026-12-23", "Calendars", "**Invite people to events**: people and groups get an email they can add to Outlook, Google or Apple Calendar, answer yes, maybe or no, and see who is coming. Events can have a place or a meeting link, and moving or cancelling one follows in people's own calendars. See [Invitations and reminders](calendar-invitations.html)."),
     ("2026-12-23", "Calendars", "**Reminders** before events, by email or in the Wiki: up to three per event, and your own on any event you can see. See [Reminders](calendar-invitations.html#reminders)."),
@@ -277,4 +282,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + CHANGELOG_PAGE
