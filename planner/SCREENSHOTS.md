@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-359 screenshots. Save each one into `planner/assets/` using the
+362 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -131,8 +131,12 @@ realistic but fictional names and figures rather than real people's data.
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
       A work item on its own page: the description, child items and links in the wide column, the fields and time at the side
+- [x] `item-page-tree.png`
+      The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
 - [x] `item-page-status.png`
       The status menu on a work item's page: each move with the status it leads to, and a box to find one
+- [x] `item-page-changes.png`
+      Activity on a work item's page: a changed description compared word by word, and a priority changed from Medium to High
 - [x] `item-page-phone.png`
       A work item's page on a phone: the status, the description and the fields in one column
 - [x] `item-create.png`
@@ -905,6 +909,8 @@ realistic but fictional names and figures rather than real people's data.
       The Who can see it picker on a new comment, with a role and a group of the writer
 - [ ] `items-attachments.png`
       An item's attachments with size, who added them, version and actions
+- [x] `item-page-watchers.png`
+      The watchers panel on a work item's page: your own switch, three watchers and a box to add someone
 - [ ] `items-watch-vote.png`
       The Watch and vote buttons in an item's header
 
