@@ -67,6 +67,7 @@ PLANNER = [
             UL([
                 "The Planner checks the caller, the space, your permission (for an API token, also its scopes) and the arguments before it calls you. Arguments come from the path, then the query (`GET`, `DELETE`) or the JSON body, and unknown ones are refused.",
                 "Every method but `GET` is a change: only there can you write. A caller may send `Idempotency-Key`, and a repeated call within a day gets the first answer without reaching you.",
+                "`agent` in the call says that an AI agent account asks, and `app` the app it came through when known. Use it when agents' work follows rules of its own.",
                 "Check what the permission doesn't say: whether this person may see or change the very thing they name.",
             ]),
             H("Tools for AI apps and agents"),
