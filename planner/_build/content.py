@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Fields", "**Priority takes contexts**: give a space, or one work type in it, its own default priority, help text and choice of priorities. See [Contexts and options](fields.html#contexts-and-options)."),
+    ("2026-12-24", "Fields", "Fixed: a new work item is saved with the default priority that the **New item** form shows. Before, it had no priority unless someone picked one."),
     ("2026-12-24", "Tests", "**Automated tests show what happened** (Enterprise): a build lists every test in it with links, a test of your code opens with why it failed, its last output and its last 20 builds, and an automated test in the library starts with its code and results. On work items, the **Tests** section has room around it. An administrator updates **Planner Tests** to 1.4.0 to get it."),
     ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
     ("2026-12-24", "Work items", "Fixed: **Child items** on a work item's full page showed an error instead of the list."),
