@@ -564,9 +564,11 @@ USER_A = [
         keywords=["sidebar", "left nav", "navigation", "rail", "shortcuts", "pin", "pinned", "my pins", "links", "external link", "subpage count", "lock mark", "customise sidebar", "kee agent", "agent", "pin agent"],
         blocks=[
             H("What the sidebar shows"),
-            P("Every space has a sidebar beside its pages. From the top: the space's name and icon, the space's **shortcuts** (Overview first, Space settings last), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. A space that never changed it shows Overview, Blog, Calendars and Space settings, with subpage counts and lock marks in the tree."),
+            P("Every space has a sidebar beside its pages. From the top: the space's name and icon, the space's **shortcuts** (Overview first), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. **Space settings** is at the bottom, for the people who can open it. A space that never changed it shows Overview, Blog and Calendars, with subpage counts and lock marks in the tree."),
             P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
             SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
+
+            P("To find a page in a long tree, choose the search button next to **Pages** (or press **F**) and type part of its title: the matches replace the tree, each with where it is. **Esc** clears what you typed, and once more closes the field."),
 
             H("Hide and show the sidebar"),
             P("Point at the sidebar and choose **«** next to the space's name to hide it, so the page takes the whole width. While it is hidden, **» Pages** at the start of the bar above the page brings it back. **[** hides and shows it from the keyboard, and **F** opens it with the cursor in **Filter pages**. On a phone the sidebar isn't beside the page: **»** opens it over the page, and the button in its corner closes it. The Wiki remembers in this browser whether you hid it."),
@@ -576,7 +578,7 @@ USER_A = [
             H("Customise the sidebar"),
             P("Space admins arrange the sidebar for everyone in the sidebar itself. Nothing changes for others until you choose **Save**; **Cancel** throws your changes away."),
             STEPS([
-                ("In the space's sidebar, choose **Customise sidebar** below the shortcuts (or **Space settings → Look & feel → Sidebar**).", "space-rail.customise"),
+                ("In the space's sidebar, choose the **Customise sidebar** button at the bottom, next to Space settings (or **Space settings → Look & feel → Sidebar**).", "space-rail.customise"),
                 ("Under **Shortcuts**, move a shortcut with the arrows, hide it with the eye, or remove it with **✕**. Overview and Space settings always show.", "space-rail.customising"),
                 ("Choose **Add shortcut** for Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash or Import. Each says who can open it.", "space-rail.add-shortcut"),
                 ("Under **Page tree**, turn **Subpage counts** and **Lock marks** on or off. The tree below shows the change at once.", "space-rail.customising"),
@@ -622,14 +624,17 @@ USER_A = [
         keywords=["page", "pages", "tree", "new page", "child page", "move", "reorder", "delete", "trash", "restore", "status", "draft", "published", "archived", "breadcrumbs"],
         blocks=[
             H("Reading a page"),
-            P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, the byline under it, the content, and at the bottom the pages under it, \"Was this page helpful?\" and [comments](comments.html)."),
-            P("The byline shows the picture and name of the person who changed the page last, and under them when it last changed, how long it takes to read and its version (a link to [Page history](page-history-and-versions.html) once it has more than one). Its [labels](labels-and-feedback.html) follow as chips; choose one to see every page with it. **Summarise with Kee** sits at the right of the byline while [Kee](kee.html) is on for you, and on its own row on a phone. On a phone, editors also see the page's status (Published, Draft…) next to the name."),
+            P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, the byline under it, the content, and at the bottom \"Was this page helpful?\", links to the **Previous** and **Next** page and [comments](comments.html)."),
+            P("The byline shows the picture and name of the person who changed the page last, and under them when it last changed, how long it takes to read and its version (a link to [Page history](page-history-and-versions.html) once it has more than one). Its [labels](labels-and-feedback.html) follow as chips; choose one to see every page with it. **Summarise with Kee** sits at the right of the byline while [Kee](kee.html) is on for you, and on its own row on a phone. A page that isn't published shows editors its status (Draft, In review…)."),
             SHOT("pages-reading-view.png", "A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels"),
-            P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it stays shaded while you watch the page and sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **Download** saves the page as a Word document or PDF ([Import and export](import-and-export.html)), **⋯** holds the rest (**Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
-            SHOT("pages-reading-bar.png", "The bar above a page: the path, Published, the lock, the eye shaded while watching, Download, ⋯ and Edit"),
+            P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status when it isn't published, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it stays shaded while you watch the page and sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **⋯** holds the rest (**Download** as a Word document or PDF, see [Import and export](import-and-export.html), **Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
+            SHOT("pages-reading-bar.png", "The bar above a page: the path, the eye shaded while watching, ⋯ and Edit"),
             P("The page's text sits in a column centred on the screen. **On this page** lists the page's sections once it has two or more headings and marks the one you are reading. Where the screen has room beside the column, it stays in view in the right margin, with **Comments** and **Back to top** under it. On a smaller screen, or a page set to Medium or Full width, it is a menu in the bar above the page. On a phone it folds under the byline. Jumping to a section stops just below the bar, so the heading is never hidden."),
             SHOT("pages-reading-outline.png", "A published page on a large screen: the centred column, the cover above it and On this page in the right margin"),
             SHOT("pages-reading-outline-menu.png", "On this page as a menu in the bar above the page, on a laptop screen"),
+
+            P("**Previous** and **Next** under the page go through the space's pages in the order of the page tree, from top to bottom, so you can read a guide from start to end. Only pages you may open are offered; a page at the start or end of the tree has one link."),
+            SHOT("pages-reading-end.png", "The end of a page: Was this page helpful?, the Previous and Next links and a comment"),
 
             H("The page tree"),
             P("The left side of a space lists its pages as a tree. The arrow next to a page shows or hides the pages under it. Readers see published pages only; editors see every page, with a badge for drafts and pages in review."),
@@ -1208,7 +1213,7 @@ USER_A = [
             UL([
                 "The editor changes at once, so you write at the width people read.",
                 "The width belongs to the page, like heading numbers: readers see the new width as soon as you pick it, without publishing, and they have no control of their own. Everyone who edits the page can change it.",
-                "Narrow is a 720 px column and Medium up to 960 px; Full width uses the whole screen. The column is always centred.",
+                "Narrow is a 680 px column and Medium up to 960 px; Full width uses the whole screen. The column is always centred.",
                 "At Medium and Full width, running text, headings, lists and callouts stay about 760 px wide in the middle of the column so lines stay easy to read. Tables, pictures, code, expand panels and slides use the whole width.",
                 "On a phone, and on any screen narrower than the chosen width, the page fills the screen whatever is chosen.",
                 "A copy of a page starts narrow. Word and PDF exports use the paper's width.",
