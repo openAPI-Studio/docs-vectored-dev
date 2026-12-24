@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-444 screenshots. Save each one into `wiki/assets/` using the
+453 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -226,6 +226,23 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `editor-block-settings.png`
       A Poll block selected in the editor, with its settings in the side panel's Block tab
 
+## Your dashboard
+
+- [ ] `dashboard-overview.png`
+      The dashboard: pages to pick up, the activity, reviews and tasks waiting, coming events and the most read pages
+- [ ] `dashboard-news.png`
+      Kee's summary of what changed since the last visit, with links to the pages
+- [ ] `dashboard-customise.png`
+      Customising: the cards with a dashed frame, and the list of cards to add beside them
+- [ ] `dashboard-reviews.png`
+      The Reviews page: overdue, this week and later, with Still right, Edit and Review changes
+- [ ] `dashboard-phone.png`
+      The dashboard on a phone, with the counts at the top
+- [ ] `dashboard-first-day.png`
+      The dashboard of an empty wiki: make a space, import one, invite people
+- [ ] `dashboard-announcement.png`
+      An announcement at the top of the dashboard
+
 ## Drafts &amp; publishing
 
 - [ ] `drafts-and-publishing-editor.png`
@@ -243,6 +260,10 @@ realistic but fictional names and figures rather than real people's data.
       Reviews in Page details: one reviewer approved, one was asked and the request is due on a date
 - [ ] `reviews-request.png`
       The Ask for a review dialog with a reviewer picked, a note and a date
+- [ ] `reviews-still-right.png`
+      The Still right window, with when to check the page again
+- [ ] `reviews-hand-over.png`
+      Handing a page over: who looks after it, and until when
 - [ ] `reviews-morning-email.png`
       The morning email: two reviews asked of you, one overdue and one due today, and a page you keep up to date
 
