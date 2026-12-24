@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Writing tests — Agile Planner Docs</title>
-  <meta name="description" content="The test library: folders, kinds of tests, steps, data rows, shared steps, versions, import from Excel and CSV">
+  <meta name="description" content="The test library: folders, kinds of tests, steps, data rows, shared steps, versions, import from Excel, CSV and other test tools">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -34,7 +34,7 @@
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
       <h1 class="vc-h1">Writing tests</h1>
-      <p class="vc-lede">The test library: folders, kinds of tests, steps, data rows, shared steps, versions, import from Excel and CSV</p>
+      <p class="vc-lede">The test library: folders, kinds of tests, steps, data rows, shared steps, versions, import from Excel, CSV and other test tools</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
@@ -77,7 +77,7 @@
       <h2 id="many-tests-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Many tests at once</h2>
       <p class="text-muted mb-4">Tick tests in the list to move them, set their priority, owner or minutes, add them to a round, or retire them. A retired test keeps its results and is left out of new rounds. A test in Planner's trash is gone from the library, counts and coverage until it is restored. A test moved to another space goes to the top of that space's library; the results of its rounds stay with the rounds.</p>
       <h2 id="import-and-export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Import and export</h2>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose the file</span> &mdash; Choose <strong class="text-text">Import tests</strong> and drop an Excel (.xlsx) or CSV file. One row for each step, up to 5,000 tests in a file.</li><li class="pl-2"><span class="text-text font-medium">Check the columns</span> &mdash; Planner guesses what each column holds from its heading. Correct what is wrong. Columns can have any name and any order.</li><li class="pl-2"><span class="text-text font-medium">Import</span> &mdash; Choose <strong class="text-text">Mark them ready</strong> if they can go into rounds at once. Keep the page open until it is done. If the connection breaks, <strong class="text-text">Go on</strong> continues where it stopped, without making a test twice. What could not be imported is listed with the reason, and the rest is in the library.</li></ol>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose the file</span> &mdash; Choose <strong class="text-text">Import tests</strong> and drop a file: Excel (.xlsx) or CSV with one row for each step, the XML file another test tool exports, or a <span class="font-mono text-sm break-words">.feature</span> file (several in a .zip). Up to 5,000 tests in a file.</li><li class="pl-2"><span class="text-text font-medium">Check it</span> &mdash; In Excel and CSV files Planner guesses what each column holds from its heading. Correct what is wrong; columns can have any name and any order. XML and <span class="font-mono text-sm break-words">.feature</span> files need no columns. The first tests are shown as they will be.</li><li class="pl-2"><span class="text-text font-medium">Import</span> &mdash; Choose <strong class="text-text">Mark them ready</strong> if they can go into rounds at once. Keep the page open until it is done. If the connection breaks, <strong class="text-text">Go on</strong> continues where it stopped, without making a test twice. What could not be imported is listed with the reason, and the rest is in the library.</li></ol>
       <figure class="shot mb-6">
         <img src="../assets/tests-import.png" alt="Importing tests: what each column of the file holds" loading="lazy"
              class="rounded-lg border border-border"
@@ -90,6 +90,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Importing tests: what each column of the file holds</figcaption>
       </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Sections, suites and folders of the file become folders. Formatted text becomes plain text; pictures in it are not taken along.</li><li>Tests get new keys. Tick <strong class="text-text">Keep the old numbers as labels</strong> to find them by the old ones.</li><li>Keys of work items in columns such as <strong class="text-text">References</strong>, or in tags such as <span class="font-mono text-sm break-words">@SHOP-12</span>, are linked when those items are in your space.</li><li>In a <span class="font-mono text-sm break-words">.feature</span> file each scenario becomes a test, and the examples of an outline become data rows.</li><li>Only the tests are imported, not their old results. For results of automated tests see <a href="test-automation.html" class="text-cta hover:underline">Results from build pipelines</a>.</li></ul>
       <p class="text-muted mb-4">Every test in the file becomes a new test; existing ones are never changed. <strong class="text-text">Download an example</strong> shows a file that fits. <strong class="text-text">Export</strong> saves the tests of a list as Excel or CSV in the same form.</p>
       </article>
 
