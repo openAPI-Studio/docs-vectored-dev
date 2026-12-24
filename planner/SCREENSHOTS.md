@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-362 screenshots. Save each one into `planner/assets/` using the
+364 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -272,7 +272,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `releases-release-dialog.png`
       Releasing a version with open items
 - [x] `releases-page.png`
-      A release's page with its progress, open and done items
+      A release's page with its progress, its items, the components they belong to and its notes
+- [x] `releases-components.png`
+      The Components tab, choosing who leads a component
+- [x] `releases-component-new-item.png`
+      New work item with the component Search picked and its lead filled in as Assignee
 
 ## Insights & reports
 
