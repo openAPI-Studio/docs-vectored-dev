@@ -833,6 +833,9 @@ window.VC_NEW = {
   "planner/docs/calendar.html": {
    "wiki-events-on-your-calendar": "2026-12-19"
   },
+  "planner/docs/checklists.html": {
+   "statuses": "2026-12-24"
+  },
   "planner/docs/collaboration.html": {
    "links-and-dates-in-text": "2026-12-22"
   },
