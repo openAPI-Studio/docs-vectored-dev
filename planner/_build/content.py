@@ -43,6 +43,9 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Boards", "New: the board's name above a board is a menu: switch between the space's boards, search all boards, or create one. A board made in a space brings its own tab and is shared with the space. See [Switching boards](boards.html#switching-boards)."),
+    ("2026-12-24", "Boards", "Changed: the faces in a space's header show only on Plan, the boards and the table, where they now filter the Sprint and Flow boards too. Boards have one **New item** button, in the space's header; on the Sprint tab the new item goes into the sprint shown. See [Getting around](getting-around.html#inside-a-space)."),
+    ("2026-12-24", "API", "New: `GET /api/planner/boards` searches by name with `q`."),
     ("2026-12-24", "Table view", "The table on Plan, Sprint and Flow is redesigned: click a cell to change it, the status and sprint included, click a heading to sort, fold groups that show how much is done, tick rows to change several at once, right-click for the item's menu, and arrange columns under **View options**. On a phone it shows cards. See [Table view](table-view.html)."),
     ("2026-12-24", "Work items", "Fixed: the **Sprint** field of an item and the table's Sprint column showed a number; they show the sprint's name."),
     ("2026-12-24", "Checklists", "The checklist settings are easier to use, in Space setup and in Planner configuration. Templates have a search, a view by work type and an editor where you drag lines into order; statuses are one short list; rules read as sentences, and a space can go back to following administration. Changes to statuses and rules are saved at once. Update the plugin to 1.1.0 to get this."),
