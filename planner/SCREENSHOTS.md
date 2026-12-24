@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-325 screenshots. Save each one into `planner/assets/` using the
+344 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -706,6 +706,59 @@ realistic but fictional names and figures rather than real people's data.
       Statuses with one the space added
 - [x] `checklists-rules.png`
       A rule that holds work items back from Done, and the other rules of the space
+
+## Tests
+
+- [x] `tests-library.png`
+      The Tests tab with the library: folders on the left, tests with their version and last result
+- [x] `tests-settings.png`
+      Space setup → Tests with environments, results, causes and rules
+
+## Writing tests
+
+- [x] `tests-steps.png`
+      A test with its steps, what it checks and its versions
+- [x] `tests-versions.png`
+      Two versions of a test side by side with what changed
+- [x] `tests-import.png`
+      Importing tests: what each column of the file holds
+
+## Running tests
+
+- [x] `tests-plan.png`
+      A plan with its suites and rounds
+- [x] `tests-round.png`
+      A round's board: testers in rows, results in columns
+- [x] `tests-order.png`
+      The tests of a round in their order, two of them waiting for another
+- [x] `tests-run.png`
+      The run window: the list of tests, the steps with their marks, and what the test is about
+- [x] `tests-bug.png`
+      A new bug from a failed step, filled in from the test
+
+## Results from build pipelines
+
+- [x] `tests-automated.png`
+      Builds with what passed and failed, and the round their results went to
+- [x] `tests-unlinked.png`
+      Tests of the code that aren't linked to a test yet
+- [x] `tests-build.png`
+      A build with its failures grouped by error
+
+## Coverage and test reports
+
+- [x] `tests-coverage.png`
+      Coverage of stories on each environment, with one opened to its tests, results and bugs
+- [x] `tests-overview.png`
+      The Reports tab with its figures, charts and the list of all reports
+- [x] `tests-report.png`
+      A round report with its results, failures and bugs
+- [x] `tests-release.png`
+      The checks of a release with what is still open
+- [x] `tests-pack.png`
+      Making an audit pack of a round
+- [x] `tests-templates.png`
+      Report templates and the list of fields
 
 ## Flow metrics & forecasts
 

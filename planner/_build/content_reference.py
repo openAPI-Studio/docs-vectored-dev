@@ -1023,6 +1023,7 @@ REFERENCE = [
                 ["Multi-team flow metrics", "", "", "✓"],
                 ["[Chat apps](chat-apps.html) for Slack and Microsoft Teams", "", "✓", "✓"],
                 ["[Checklists](checklists.html) on work items, the plugin that comes with Agile Planner", "", "✓", "✓"],
+                ["[Tests](tests.html): test cases, rounds, coverage and test reports, a plugin that comes with Agile Planner", "", "", "✓"],
                 ["[Plugins in a space](plugins.html): Planner's extension points", "", "✓", "✓"],
                 ["Running as a cluster", "", "✓", "✓"],
             ]),

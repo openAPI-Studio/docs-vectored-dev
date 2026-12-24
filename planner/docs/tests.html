@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests — Agile Planner Docs</title>
+  <meta name="description" content="Test management in Agile Planner: turning it on, how tests, plans, rounds and results fit together, settings, permissions, search and limits">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Tests</h1>
+      <p class="vc-lede">Test management in Agile Planner: turning it on, how tests, plans, rounds and results fit together, settings, permissions, search and limits</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4"><strong class="text-text">Planner Tests</strong> is a plugin that comes with Agile Planner. It adds a <strong class="text-text">Tests</strong> tab to a space: a library of test cases with versions, plans and rounds, a window for running tests with evidence and bugs, coverage of your stories, and reports you can print or fill into your own Word and Excel files.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Tests need <strong class="text-text">Enterprise</strong>. If the licence ends, everything stays readable and can still be exported, but nothing can be changed. Below Pro, plugins are off as a whole and the tab isn't shown; what was written stays and is there again with the right licence.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-library.png" alt="The Tests tab with the library: folders on the left, tests with their version and last result" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-library.png</p>
+          <p class="text-xs text-muted max-w-md">The Tests tab with the library: folders on the left, tests with their version and last result</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Tests tab with the library: folders on the left, tests with their version and last result</figcaption>
+      </figure>
+      <h2 id="how-it-fits-together" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. How it fits together</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody><tr><td><strong class="text-text">Test</strong></td><td>Something to check, with its steps. It is a work item of the type <strong class="text-text">Test case</strong>, so it has a key, a page, comments, watchers and history like any other</td></tr><tr><td><strong class="text-text">Version</strong></td><td>What a test said at one time. You change a draft and mark it ready; rounds use ready versions</td></tr><tr><td><strong class="text-text">Shared steps</strong></td><td>Steps written once and used in many tests, such as signing in</td></tr><tr><td><strong class="text-text">Plan</strong></td><td>What to test for a release, in <strong class="text-text">suites</strong>: groups of tests such as Smoke or Payments</td></tr><tr><td><strong class="text-text">Round</strong></td><td>One pass through a set of tests, each on the environments you tick</td></tr><tr><td><strong class="text-text">Environment</strong></td><td>A browser, a device or a server you test on</td></tr><tr><td><strong class="text-text">Result</strong></td><td>One try at a test. Trying again adds a result and never replaces one</td></tr><tr><td><strong class="text-text">Coverage</strong></td><td>How the stories and requirements your tests check stand</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Read on in <a href="test-library.html" class="text-cta hover:underline">Writing tests</a>, <a href="test-rounds.html" class="text-cta hover:underline">Running tests</a>, <a href="test-automation.html" class="text-cta hover:underline">Results from build pipelines</a> and <a href="test-reports.html" class="text-cta hover:underline">Coverage and test reports</a>.</p>
+      <h2 id="turn-it-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Turn it on</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Install the plugin</span> &mdash; An administrator opens <strong class="text-text">Administration → System and access → Plugins</strong>, chooses <strong class="text-text">Browse built-in plugins</strong>, installs <strong class="text-text">Planner Tests</strong> and approves its permissions.</li><li class="pl-2"><span class="text-text font-medium">Turn it on in a space</span> &mdash; A space admin opens <strong class="text-text">Space setup → Space plugins</strong> and turns on what Planner Tests offers.</li><li class="pl-2"><span class="text-text font-medium">Add the work types</span> &mdash; On the same page, under <strong class="text-text">Configuration packs</strong>, choose <strong class="text-text">Review</strong> next to <strong class="text-text">Testing work types</strong> and apply it. It adds the types <strong class="text-text">Test case</strong>, <strong class="text-text">Shared steps</strong> and <strong class="text-text">Test round</strong>, a review workflow for them, and links from a test to what it checks and to the bugs it finds. This needs <strong class="text-text">Manage Planner configuration</strong> too.</li><li class="pl-2"><span class="text-text font-medium">Name your environments</span> &mdash; Open <strong class="text-text">Space setup → Tests</strong> and add the browsers, devices or servers you test on.</li></ol>
+      <p class="text-muted mb-4">The space's roles get the plugin's permissions within about a minute. Test cases, shared steps and rounds stay off Plan and boards and don't count in velocity, burndown or flow figures. Bugs are ordinary work items and count like any other.</p>
+      <h2 id="settings-of-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Settings of a space</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-settings.png" alt="Space setup → Tests with environments, results, causes and rules" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Space setup → Tests with environments, results, causes and rules</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space setup → Tests with environments, results, causes and rules</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Environments</strong></td><td>What a round can run on. One you take out stays on old results</td></tr><tr><td><strong class="text-text">Results</strong></td><td>Passed, Failed, Blocked and Skipped are always there. Add your own, such as <strong class="text-text">Passed with remarks</strong>, and choose which of the four each counts as in totals and reports</td></tr><tr><td><strong class="text-text">Causes of failures</strong></td><td>What people choose from when a test fails or is blocked. Reports count them</td></tr><tr><td><strong class="text-text">Work type of bugs</strong></td><td>What <strong class="text-text">New bug</strong> creates in the run window</td></tr><tr><td><strong class="text-text">Before a release goes out</strong></td><td>The checks a release has to pass, and whether it is <a href="test-reports.html" class="text-cta hover:underline">held back</a> until it does</td></tr><tr><td><strong class="text-text">Rules for running tests</strong></td><td>Whether a failed test needs a bug, a failed or blocked one a note, a result a build; whether testers may correct steps and set results by hand; whether a new version needs its review too; whether a fixed bug asks for a retest; whether testers are told about tests given to them; whether time is measured</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Results of tests are separate from the status of the work item. The status says how far the writing is (Draft, In review, Ready, Retired) and follows Planner's own workflow, which you can change like any other.</p>
+      <h2 id="permissions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Permissions</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Permission</th><th>Lets people</th><th>Given to, in the default permission scheme</th></tr></thead><tbody><tr><td>See tests</td><td>Open the tests pages, results and reports</td><td>Everyone in the space</td></tr><tr><td>Write tests</td><td>Create tests, write steps and versions, sort them into folders</td><td>Contributors, managers, admins</td></tr><tr><td>Run tests</td><td>Run tests, record results and evidence, raise bugs</td><td>Contributors, managers, admins</td></tr><tr><td>Plan tests</td><td>Make plans and rounds, assign testers, choose versions, manage report templates</td><td>Managers, admins</td></tr><tr><td>Change others' results</td><td>Correct a finished result, with a reason that is kept</td><td>Managers, admins</td></tr><tr><td>Set up testing</td><td>The settings above</td><td>Admins</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Spaces with a <a href="permission-schemes.html" class="text-cta hover:underline">permission scheme</a> of their own don't get these permissions by themselves: add them to the scheme's roles. A test with a <a href="security-levels.html" class="text-cta hover:underline">security level</a> is left out of lists, counts and reports for people who may not see it.</p>
+      <h2 id="search" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Search</h2>
+      <p class="text-muted mb-4">Use these in <a href="search-and-filters.html" class="text-cta hover:underline">search</a> and saved filters, such as <span class="font-mono text-sm break-words">key in testsIn("Refunds/Card refunds")</span>.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Function</th><th>Finds</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">testsIn("Refunds/Card refunds")</span></td><td>tests in a library folder and the folders under it</td></tr><tr><td><span class="font-mono text-sm break-words">testsWithResult("Failed")</span>, <span class="font-mono text-sm break-words">testsWithResult("Failed", "4.2 smoke test", "Chrome")</span></td><td>tests by their last result, or by result in a round and on an environment</td></tr><tr><td><span class="font-mono text-sm break-words">testsInRound("4.2 smoke test")</span></td><td>tests a round holds, by the round's title or key</td></tr><tr><td><span class="font-mono text-sm break-words">testsNotRunSince("-90d")</span></td><td>tests nobody ran since a date, or for so many days</td></tr><tr><td><span class="font-mono text-sm break-words">testsWithNewVersion("4.2 smoke test")</span></td><td>tests with a newer ready version than the round uses</td></tr><tr><td><span class="font-mono text-sm break-words">testRounds("Open")</span>, <span class="font-mono text-sm break-words">testRounds("Open", "4.2")</span></td><td>rounds by state, and by the release of their plan</td></tr><tr><td><span class="font-mono text-sm break-words">testedItems("Failing")</span></td><td>work items that tests check, by <a href="test-reports.html" class="text-cta hover:underline">coverage</a>: Covered (shown as Passed), Failing, Blocked, Partly run or Not run</td></tr><tr><td><span class="font-mono text-sm break-words">bugsFromTests()</span>, <span class="font-mono text-sm break-words">bugsFromTests("4.2 smoke test")</span></td><td>bugs raised while testing, for a round, a release or all</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Search results can show the columns <strong class="text-text">Library path</strong>, <strong class="text-text">Test version</strong>, <strong class="text-text">Last result</strong> and <strong class="text-text">Last round</strong>. A saved filter with these functions also works in the wiki's <a href="wiki-integration.html" class="text-cta hover:underline">work item list</a>.</p>
+      <h2 id="dashboards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Dashboards</h2>
+      <p class="text-muted mb-4"><a href="dashboards.html" class="text-cta hover:underline">Dashboards</a> offer eight gadgets under <strong class="text-text">From plugins</strong>: <strong class="text-text">My tests to run</strong>, <strong class="text-text">Round progress</strong>, <strong class="text-text">Open bugs from testing</strong>, <strong class="text-text">Results by environment</strong>, <strong class="text-text">Release readiness</strong>, <strong class="text-text">Test coverage</strong>, <strong class="text-text">Test failures over time</strong> and <strong class="text-text">Unsteady tests</strong>.</p>
+      <h2 id="automation" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Automation</h2>
+      <p class="text-muted mb-4"><a href="automation.html" class="text-cta hover:underline">Automation rules</a> can start when a test failed, when a work item's tests fail or it is covered now, when every test of a round is done, when a round is finished or when a build was read. They can add a work item's tests to a round, start a round from a plan or ask for tests to be run again, and check whether a work item is covered or a release is ready. The rule acts with the permissions of the account it runs as.</p>
+      <h2 id="kee-and-ai-agents" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Kee and AI agents</h2>
+      <p class="text-muted mb-4"><a href="kee.html" class="text-cta hover:underline">Kee</a> can find and read tests, say what is tested and what a release still misses, and tell you what you have left to run. It can also draft tests from a story's <strong class="text-text">Done when</strong> list, rewrite the steps of a draft, start a round from a plan and record a result you describe. You see each change first and apply it. Drafted tests wait for a person to mark them ready, and a result recorded this way says so.</p>
+      <p class="text-muted mb-4"><a href="agents.html" class="text-cta hover:underline">AI agents</a> can use the same tools with the permissions of their own account.</p>
+      <h2 id="on-cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. On cards</h2>
+      <p class="text-muted mb-4">Cards on boards and on Plan show how a story's tests stand, so a failing one is seen before the story is moved to done. A test shows its last result and a round how far it is.</p>
+      <h2 id="limits-and-data" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Limits and data</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>200 steps and 100 data rows in a test; 2,000 folders, 8 deep; 50 environments and 20 results of your own in a space; 10,000 tests times environments in a round; 20 rounds in one report; 50 files on a result, 100 MB each.</li><li>Versions, results and evidence live in the plugin's own part of the database, apart from work items. It may grow to 1,000 MB; an administrator can raise that on the plugin's page. Uninstalling the plugin asks whether to keep the data.</li><li>Many people testing at once: an operator can let each server answer more of them at a time with the environment variables <span class="font-mono text-sm break-words">PLUGIN_INSTANCES</span> (2) and <span class="font-mono text-sm break-words">PLUGIN_MAX_CONCURRENT</span>.</li></ul>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
