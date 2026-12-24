@@ -38,7 +38,7 @@ SEARCH_TAB = [
             ]),
             P("A function that takes a query between its brackets runs it as you: it only follows items you can open, and it stops at 10,000 items. A filter you can't open counts as unknown. Counts of links include links to items you can't open; the items themselves are never shown."),
             H("Columns and export"),
-            P("**Columns** picks which fields the results show; your choice is kept with a saved filter. **Export CSV** downloads up to 10,000 results with the shown columns, from the spaces where you hold **Export search results** (`search:export`). Cells that would start a spreadsheet formula are quoted."),
+            P("**Columns** picks which fields the results show; your choice is kept with a saved filter. Plugins turned on in the spaces of the results can offer columns of their own, filled in for the rows on screen; results can't be sorted by them, and exports leave them out. **Export CSV** downloads up to 10,000 results with the shown columns, from the spaces where you hold **Export search results** (`search:export`). Cells that would start a spreadsheet formula are quoted."),
             H("Save a search"),
             STEPS([
                 "Save it|Run a search, then choose **Save search**.",

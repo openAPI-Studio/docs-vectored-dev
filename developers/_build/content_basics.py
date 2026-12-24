@@ -202,6 +202,14 @@ BASICS = [
                 "`version` must change with every package you ship. Administrators see it, and it says which package each server runs.",
                 "`title` is the name people see where a product groups your screens (the Wiki's Insert menu, for one): `en` required, one line of at most 60 characters. Without it, places show `name`.",
             ]),
+            H("Licence tier"),
+            P("Plugins run on installations with a Pro or Enterprise licence. A plugin that needs Enterprise says so (plugin API 4):"),
+            FILE("plugin.yaml", "requires:\n  pluginApi: 4\n  license: enterprise    # pro (the default) or enterprise\n  licenseEnded: read     # stop (the default) or read\n"),
+            UL([
+                "It can be installed on any licence plugins run under, but activating it without its tier is refused, and the plugin's page says which licence it needs.",
+                "`licenseEnded` says what an active plugin does when the licence no longer includes it. `stop`: nothing runs. `read`: its screens still answer calls that change nothing, `ExtensionCall.ReadOnly` is true, its database and files can be read but not changed, and hooks, tasks and tools don't run. Say on your screens that nothing new can be added.",
+                "Its data stays either way, and it runs again as soon as the licence includes it.",
+            ]),
             H("Permissions"),
             P("A plugin asks for permissions in `permissions`, and an administrator approves exactly that list when activating it. Each part of the manifest needs its permission, and the server refuses a manifest that has one without the other:"),
             TABLE(["To…", "Ask for", "And declare"], [
