@@ -828,6 +828,7 @@ window.VC_NEW = {
    "where-things-went": "2026-12-23"
   },
   "planner/docs/boards.html": {
+   "switching-boards": "2026-12-24",
    "team-estimation": "2026-12-22"
   },
   "planner/docs/calendar.html": {
