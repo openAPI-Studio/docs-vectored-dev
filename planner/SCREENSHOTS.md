@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-323 screenshots. Save each one into `planner/assets/` using the
+324 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -327,12 +327,14 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Table view
 
-- [ ] `table-view-board.png`
-      The Sprint tab as a table: columns, a group heading with its count, and the item count
-- [ ] `table-view-edit.png`
-      A cell being edited, and the Undo message after saving
-- [ ] `table-view-save.png`
-      The Save view dialog with the share option
+- [x] `table-view-board.png`
+      The Plan tab as a table: rows grouped by person, each group with its count, how much is done and its points
+- [x] `table-view-options.png`
+      View options: the columns to show, the parent switch, Save as a view and Export CSV
+- [x] `table-view-edit.png`
+      The Status cell of an item open, with the step its workflow allows
+- [x] `table-view-bulk.png`
+      Three ticked rows and the bar with what can be changed for all of them
 
 ## Item templates & recurring items
 
