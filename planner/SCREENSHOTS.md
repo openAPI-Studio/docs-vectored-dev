@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-344 screenshots. Save each one into `planner/assets/` using the
+345 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -628,13 +628,15 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Goals and status updates
 
-- [ ] `goals-page.png`
-      The Goals page: goals as a tree, with progress and health
-- [ ] `goals-key-results.png`
-      A goal with its key results and progress bars
-- [ ] `goals-status-panel.png`
-      A status panel: health, the composer and the timeline
-- [ ] `goals-status-settings.png`
+- [x] `goals-page.png`
+      The Goals page: goals by time frame, with status, progress and the time that has passed
+- [x] `goals-new.png`
+      A new goal with its time frame and a key result
+- [x] `goals-key-results.png`
+      A goal: progress against the calendar, key results with a value being updated, updates and details
+- [x] `goals-status-panel.png`
+      Posting an update on a goal, with the earlier ones under it
+- [x] `goals-status-settings.png`
       Status settings with the schedule (Pro)
 - [ ] `dashboards-goal-gadgets.png`
       The Goal progress and Status updates gadgets
