@@ -320,6 +320,7 @@ window.VC_NEW = {
   "planner/docs/statuses.html": "2026-12-04",
   "planner/docs/table-view.html": "2026-12-06",
   "planner/docs/teams.html": "2026-12-06",
+  "planner/docs/test-api.html": "2026-12-24",
   "planner/docs/test-automation.html": "2026-12-24",
   "planner/docs/test-library.html": "2026-12-24",
   "planner/docs/test-reports.html": "2026-12-24",
