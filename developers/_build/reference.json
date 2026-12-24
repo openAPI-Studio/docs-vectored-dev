@@ -1,6 +1,6 @@
 {
-  "pluginApi": 4,
-  "sdkVersion": "1.4.0",
+  "pluginApi": 5,
+  "sdkVersion": "1.5.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
@@ -968,6 +968,11 @@
           "key": "write",
           "type": "bool",
           "doc": "Write: the permission allows a change, not only a read."
+        },
+        {
+          "key": "agents",
+          "type": "bool",
+          "doc": "Agents: an agent account whose role holds it may use it, in products that let credentials hold plugins' permissions. Without it an agent never holds it, whatever its roles."
         }
       ]
     }
@@ -1015,6 +1020,12 @@
         "name": "LinkFile",
         "decl": "func LinkFile(id string) (*FileLink, error)",
         "doc": "LinkFile returns a FileLink to a file for the person the call is for (a screen's, an extension's or a tool's call; refused in tasks).",
+        "file": "files.go"
+      },
+      {
+        "name": "LinkUpload",
+        "decl": "func LinkUpload(item Item, name string) (*UploadLink, error)",
+        "doc": "LinkUpload makes a one-time address for a file on an item, for a caller that can't send it through the call itself (an AI agent's screenshot, a script's log). It is a credential of the person the call is for, who must be able to change the item then and when the file comes: give it to them only, never store or log it. Works only in calls made for a change. Needs requires.pluginApi: 5. Errors: unavailable, not_found, permission_denied, invalid.",
         "file": "files.go"
       },
       {
@@ -1625,6 +1636,12 @@
         "decl": "type ToolResult struct {\n\tContent           []Content `json:\"content,omitempty\"`\n\tStructuredContent any       `json:\"structuredContent,omitempty\"`\n\tIsError           bool      `json:\"isError,omitempty\"`\n\tError             string    `json:\"error,omitempty\"`\n}",
         "doc": "ToolResult is a tool's answer. IsError reports a failure the AI application should see (bad arguments, nothing found); Error reports a plugin failure, which the host logs and counts against the plugin.",
         "file": "guest.go"
+      },
+      {
+        "name": "UploadLink",
+        "decl": "type UploadLink struct {\n\tFileID    string    `json:\"fileId\"`\n\tURL       string    `json:\"url\"`\n\tToken     string    `json:\"token\"`\n\tExpiresAt time.Time `json:\"expiresAt\"`\n\tMaxBytes  int64     `json:\"maxBytes\"`\n}",
+        "doc": "UploadLink is an address one file may be sent to, once, within 15 minutes: POST the file as the request's body to URL with the header \"Authorization: Bearer \u003cToken\u003e\". The file then has the id FileID.",
+        "file": "files.go"
       },
       {
         "name": "VersionFile",

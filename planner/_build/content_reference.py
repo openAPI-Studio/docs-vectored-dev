@@ -460,6 +460,13 @@ REFERENCE = [
                 ["`rejected_by_hook`", "A policy or plugin refused the change"],
                 ["`rate_limited`", "Over a per-person budget (429, with `Retry-After`)"],
             ]),
+            H("Plugin operations"),
+            P("Plugins add operations of their own under `/api/planner/spaces/{key}/plugins/{plugin}/`, with any of `GET`, `POST`, `PUT`, `PATCH` and `DELETE`. Which ones are there depends on the active [plugins](plugins.html): the OpenAPI document (`GET /api/openapi.json`) lists them with their arguments and answers."),
+            UL([
+                "Each needs `space:browse` and the plugin's own permission it names, from your role in the space. A token must name that permission among its scopes (`token_scope_missing` otherwise).",
+                "Send `Idempotency-Key` with a change to make a retry safe: within 24 hours the same key gives the first answer again. The same key with other arguments answers `retry_key_reused`, one still running `retry_key_running`.",
+                "Refusals: `plugin_api_unknown` (no such operation), `plugin_api_off` (the plugin isn't on in this space), `plugin_api_permission`, `plugin_api_invalid` (an argument) and `plugin_api_refused` or a reason of the plugin's own.",
+            ]),
             H("Spaces"),
             TABLE(["Method and path", "Permission", "What it does"], [
                 ["`GET /api/planner/spaces`", "Anyone (public spaces), signed in", "Spaces you can see. Filters: `q`, `archived`, `category` (a category's id, or `none`) and `starred=true` (only the spaces you starred; signed in). Each space carries its `image`, `category_name` and `starred`"],

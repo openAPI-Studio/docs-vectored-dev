@@ -94,6 +94,7 @@ AI = [
                 ["**Automations**", "A space's automations and the global ones: what they do, what they can be built from, their run log; start one that is run by hand. Writing an automation isn't offered to apps", "Read"],
                 ["**Goals and status updates**", "[Goals](goals.html#kee-and-ai-apps): browse and read goals and statuses; post status updates", "Read"],
                 ["**Development**", "An item's [development](development.html): branches, commits, pull requests, builds, deployments and tags", "Read"],
+                ["**Plugins**", "The tools of the [plugins](plugins.html) turned on in a space, each under its own name", "Read"],
                 ["**Product docs**", "Search and read these docs, so an app can say how something is done in Agile Planner", "Read"],
             ]),
             P("The **Agent queue** toolset is offered only to [AI agents](agents.html) on their own connections, never to people's apps."),

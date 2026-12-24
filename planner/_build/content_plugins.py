@@ -74,6 +74,13 @@ PLUGINS = [
                 "Pages a plugin adds to space settings are shown only to the space's admins.",
                 "In public spaces, people who aren't signed in see nothing from plugins, and plugin PQL functions don't run there.",
             ]),
+            H("Plugins, the API and AI apps"),
+            UL([
+                "A plugin can add operations to the [REST API](rest-api.html#plugin-operations), and tools for [AI apps](ai-apps.html) and [AI agents](agents.html). They work only in spaces where the plugin is on.",
+                "Each needs one of the plugin's own permissions, from the person's role in the space. An API token must name that permission too: pick it when you make the token.",
+                "An AI agent holds a plugin's permission only when the plugin offers it to agents and the agent's role in the space has it.",
+                "For a large file, a plugin can give an app or script an address that takes one file, once, within 15 minutes.",
+            ]),
             H("Calls from other systems"),
             P("A plugin can receive calls from another system, such as test results, for a space. A space admin manages the tokens for those calls and can bind a token to a service account; only a service account whose only role is in that space can be chosen, so calls through it can't reach other spaces. While it handles such a call, the plugin reaches work items of that space only."),
             H("Events"),

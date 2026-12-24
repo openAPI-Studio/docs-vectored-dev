@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Plugins", "Plugins can add operations to the REST API, and offer their tools to AI apps and AI agents under their own names, when an administrator allows the **Plugins** toolset. API tokens and connected apps can now hold a plugin's permissions. See [Plugins, the API and AI apps](plugins.html#plugins-the-api-and-ai-apps)."),
     ("2026-12-24", "Tests", "Fixed in Planner Tests 1.2.2: the window for running a test that is not part of a round squeezed the steps into a narrow column. An administrator updates the plugin in the plugin settings."),
     ("2026-12-24", "Timeline", "**Turn on Timeline** under **Space setup → Features** gives a space its Timeline tab in one click, without making a planning board by hand. See [Turn on the Timeline](planning-board.html#turn-on-the-timeline)."),
     ("2026-12-24", "Boards", "Fixed: picking a Planning board that covers several spaces keeps you in the space you are in, instead of opening the first space's Timeline."),
