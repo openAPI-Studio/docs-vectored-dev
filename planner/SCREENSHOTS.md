@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-345 screenshots. Save each one into `planner/assets/` using the
+353 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -315,17 +315,33 @@ realistic but fictional names and figures rather than real people's data.
 ## Search & saved filters
 
 - [x] `all-work-items.png`
-      All work items in Query mode with results, the column picker and Save search
+      All work items in Query mode: results with work type icons and two custom fields as columns, Columns, Export and Save search
 - [ ] `search-query-problem.png`
       A query with an unknown field, the problem shown under the editor
-- [ ] `search-save-dialog.png`
+- [x] `search-columns.png`
+      The Columns panel with the shown columns in order, two custom fields among them, and the fields to add
+- [x] `search-export.png`
+      The Export dialog for more than 10,000 rows: every result or the selected rows, the columns in order, and Prepare ZIP
+- [x] `search-my-exports.png`
+      My exports with two ZIP files ready to download and until when
+- [x] `search-save-dialog.png`
       The Save search dialog with sharing
+- [x] `search-saved-filters.png`
+      The Saved filters tab: filters with their star, name, owner, who can open them and when they changed
 - [ ] `search-filter-details.png`
       Used by, Filter needs attention and the earlier versions
 - [ ] `search-subscribe.png`
       The Subscribe dialog
-- [ ] `search-bulk-change.png`
-      A bulk change running, with its progress and failures
+- [x] `search-selection-bar.png`
+      Five ticked results and the bar with Status, Assignee, Priority, Sprint, Edit fields and More
+- [x] `search-bulk-status.png`
+      Change status for five items: the statuses of their workflow, each with how many items can move there
+- [x] `search-bulk-edit.png`
+      Edit fields for five items: a severity set, an environment added and the due date moved by five days
+- [x] `search-bulk-check.png`
+      Check the change: how many items change, each field with its count, and what stays as it is
+- [x] `search-bulk-change.png`
+      The report of a finished bulk change, with Undo and until when
 
 ## Table view
 
