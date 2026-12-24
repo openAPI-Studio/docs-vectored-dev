@@ -149,7 +149,7 @@ TESTS = [
             H("The order of tests"),
             P("**Order and versions** shows the tests of a round in their order. Move a test up or down, or tick several and move them together; the run window follows that order. A test can also wait for another one: until that one is **finished**, or until it has **passed**. **Order as in another round** takes over the order and the waits of an earlier round."),
             SHOT("tests-order.png", "The tests of a round in their order, two of them waiting for another"),
-            P("Waiting counts for each environment by itself. A tester who opens a waiting test sees what it waits for and can still choose **Run it anyway**; the result then says it was run early."),
+            P("Waiting counts for each environment by itself. A tester who opens a waiting test sees what it waits for and can still choose **Run it anyway**; the result then says it was run early, as does one set by hand before its turn."),
             H("Finish a round"),
             P("**Finish the round** locks its results. A test somebody is in the middle of stays as it is and can't be saved until the round is opened again."),
             H("The run window"),
@@ -263,7 +263,7 @@ TESTS = [
             SHOT("tests-pack.png", "Making an audit pack of a round"),
             UL([
                 "Pages to read: an overview and one page for each round, with every step, note, correction and bug.",
-                "Tables for a spreadsheet: results, steps, corrections, bugs, and which work item each result covers.",
+                "Tables for a spreadsheet: results, steps, corrections, bugs, and each result next to the work items its test checks today.",
                 "The evidence files as they were attached, unless you leave them out.",
                 "`checksums.txt` with the SHA-256 checksum of every file, so anyone can check that nothing was changed since.",
             ]),
