@@ -43,7 +43,7 @@ realistic but fictional names and figures rather than real people's data.
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
       Planner configuration → Space categories with a count of spaces per category
-- [ ] `space-settings-features.png`
+- [x] `space-settings-features.png`
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
       Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space

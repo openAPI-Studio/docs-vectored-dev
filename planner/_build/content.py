@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Timeline", "**Turn on Timeline** under **Space setup → Features** gives a space its Timeline tab in one click, without making a planning board by hand. See [Turn on the Timeline](planning-board.html#turn-on-the-timeline)."),
     ("2026-12-24", "Boards", "Fixed: picking a Planning board that covers several spaces keeps you in the space you are in, instead of opening the first space's Timeline."),
     ("2026-12-24", "Goals", "Goals are redesigned. The list groups goals by time frame, space or owner, shows progress against the time that has passed, and has tabs with counts, such as **Needs attention**. On a goal you update a key result in place, post an update with one click on how it is going, and find work to link by name. A new goal takes its quarter and key results in one dialog. See [Goals and status updates](goals.html)."),
     ("2026-12-24", "Tests", "Fixed in Planner Tests 1.2.1: opening **Reports** could show a message about too many calls. An administrator updates the plugin in the plugin settings."),

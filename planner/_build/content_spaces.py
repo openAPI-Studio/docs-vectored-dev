@@ -125,6 +125,7 @@ SPACES = [
                 ["Multi-team planning (Enterprise)", "A multi-team configuration: **Program**, **Program group**, **Portfolio** or **All levels**, with the Program tab, the multi-team work types and fields. See [multi-team planning and the Program tab](multi-team-planning.html#turn-multi-team-planning-on-in-a-space)", "Off, unless made from a multi-team template"],
             ]),
             SHOT("space-settings-features.png", "Space setup → Features in a plain space"),
+            P("Below the switches, **Turn on Timeline** gives the space its **Timeline** tab in one click, for people who may create boards there (**boards:create**). See [Turn on the Timeline](planning-board.html#turn-on-the-timeline)."),
             P("The switches hold everywhere, not only on screen:"),
             UL([
                 "Work items, their history, board cards and the time summary leave out the fields of a switched-off feature. Setting one is refused (`field_switched_off`), and so is logging work while time tracking is off (`time_tracking_off`) or logging tokens while token tracking is off (`token_tracking_off`).",
