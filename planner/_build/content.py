@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
     ("2026-12-24", "Fields", "**A colour and an icon for each priority**: choose them in Priority's default context, and boards, lists, menus and work items use them. See [A priority's colour and icon](fields.html#a-priority-s-colour-and-icon)."),
+    ("2026-12-24", "Fields", "Options of a field, priorities included, can be translated: choose the pencil beside an option and open **Translations**. See [Contexts and options](fields.html#contexts-and-options)."),
     ("2026-12-24", "Boards", "Fixed: priorities you added or renamed now show under their own names on boards, in the board's filter and lanes, on the Plan tab and in stand-ups. Cards mark the top two priorities of your list, whatever they are called."),
     ("2026-12-24", "Fields", "**Priority takes contexts**: give a space, or one work type in it, its own default priority, help text and choice of priorities. See [Contexts and options](fields.html#contexts-and-options)."),
     ("2026-12-24", "Fields", "Fixed: a new work item is saved with the default priority that the **New item** form shows. Before, it had no priority unless someone picked one."),
