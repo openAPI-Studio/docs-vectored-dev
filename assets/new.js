@@ -320,6 +320,7 @@ window.VC_NEW = {
   "planner/docs/statuses.html": "2026-12-04",
   "planner/docs/table-view.html": "2026-12-06",
   "planner/docs/teams.html": "2026-12-06",
+  "planner/docs/test-api.html": "2026-12-24",
   "planner/docs/test-automation.html": "2026-12-24",
   "planner/docs/test-library.html": "2026-12-24",
   "planner/docs/test-reports.html": "2026-12-24",
@@ -651,13 +652,18 @@ window.VC_NEW = {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
   },
+  "developers/docs/files-on-items.html": {
+   "large-files-from-outside": "2026-12-24"
+  },
   "developers/docs/manifest.html": {
    "licence-tier": "2026-12-24"
   },
   "developers/docs/planner.html": {
+   "operations-in-the-rest-api": "2026-12-24",
    "personal-data": "2026-12-23",
    "read-and-change-work-items": "2026-12-23",
-   "screens-that-read-and-save": "2026-12-23"
+   "screens-that-read-and-save": "2026-12-23",
+   "tools-for-ai-apps-and-agents": "2026-12-24"
   },
   "developers/docs/reference-go-sdk.html": {
    "extension-points-products-that-offer-them": "2026-12-04",
@@ -932,6 +938,7 @@ window.VC_NEW = {
   },
   "planner/docs/plugins.html": {
    "plugins-that-need-enterprise": "2026-12-24",
+   "plugins-the-api-and-ai-apps": "2026-12-24",
    "room-for-a-plugin-s-data": "2026-12-24"
   },
   "planner/docs/portfolios.html": {
@@ -965,6 +972,7 @@ window.VC_NEW = {
    "multi-team-planning": "2026-12-22",
    "pins": "2026-12-23",
    "planning-board": "2026-12-14",
+   "plugin-operations": "2026-12-24",
    "plugins": "2026-12-14",
    "reports": "2026-12-06",
    "search": "2026-12-06",

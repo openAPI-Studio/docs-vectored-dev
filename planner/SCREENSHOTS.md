@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-355 screenshots. Save each one into `planner/assets/` using the
+357 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -766,6 +766,13 @@ realistic but fictional names and figures rather than real people's data.
       Tests of the code that aren't linked to a test yet
 - [x] `tests-build.png`
       A build with its failures grouped by error
+
+## Tests: API and AI agents
+
+- [x] `tests-agents.png`
+      A round an AI agent works on: its cards say so, and two of its results wait for a person
+- [x] `tests-agents-confirm.png`
+      What an AI agent found, waiting for a person to confirm it or send it back
 
 ## Coverage and test reports
 
