@@ -10,7 +10,15 @@ TIMELINE = [
         blocks=[
             P("A planning board shows a space's work as a plan: the hierarchy as a tree on one side, each item's planned dates as a bar on a time axis beside it, and dependencies as lines between the bars. It is the space's **Timeline** tab, which shows in spaces that have a planning board you can open."),
             SHOT("planning-board-overview.png", "The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning"),
+            H("Turn on the Timeline"),
+            P("Open **Space setup → Features** and choose **Turn on Timeline**. This creates a planning board called Timeline over the whole space, shared with everyone who can open the space, and the tab appears at once. It needs **space:settings** to open the page and **boards:create** for the button, and isn't offered in an archived space."),
+            UL([
+                "If you already have a planning board of your own here that is still private, the button is **Share it with the space** instead: only you saw the tab until now, and sharing the board shows it to everyone.",
+                "Once the Timeline is on, the page links to it. To turn it off, delete the planning board under **Boards**.",
+                "The same button is on the Timeline page itself when a space has no planning board yet.",
+            ]),
             H("Create a planning board"),
+            P("Create one by hand for a narrower plan, one over several spaces, or one shared with chosen people."),
             STEPS([
                 "Start|Open **Boards** under **My work** and choose **Create board**.",
                 "Choose the kind|Pick **Planning**, give it a name, and choose its space. A planning board over several spaces needs Pro.",

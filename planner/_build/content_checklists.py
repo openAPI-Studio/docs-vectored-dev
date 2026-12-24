@@ -19,7 +19,7 @@ CHECKLISTS = [
             P("Until a space turns it on, nothing of it shows there."),
             H("Work with a checklist"),
             SHOT("checklists-item.png", "A work item with its checklist below the fields: sections, people, due dates and required lines"),
-            P("The checklist is on the item's **Overview** tab, below the fields, on the full page, in the side panel and on a phone."),
+            P("In the side panel the checklist is on the item's **Overview** tab, below the fields. On the item's full page it is a section of its own; an item without a checklist has a **Checklist** button beside **Add** there."),
             UL([
                 "**Tick** a line with a click on its box. Everyone who has the item open sees it at once.",
                 "**Add** a line in the box at the end, or with **+** beside a section. `@` names a person, and `!` at the start makes the line required. Paste several lines to add them all.",

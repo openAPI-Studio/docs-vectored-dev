@@ -34,6 +34,7 @@ from content_goals import GOALS
 from content_devtools import DEVTOOLS
 from content_agents import AGENTS
 from content_checklists import CHECKLISTS
+from content_tests import TESTS
 from content_plugins import PLUGINS
 from content_safe import SAFE
 from content_flow import FLOW
@@ -43,7 +44,23 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
+    ("2026-12-24", "Work items", "Fixed: **Child items** on a work item's full page showed an error instead of the list."),
+    ("2026-12-24", "Work items", "A work item's full page is redesigned: everything on one page without tabs, one status button that lists the moves allowed now, fields changed in place at the side, child items as a table, a line for what needs attention, and a layout for every screen from a phone to a very wide one. The side panel is unchanged. See [The item page](work-items.html#the-item-page)."),
+    ("2026-12-24", "Tests", "**AI agents can run tests** (Enterprise): give an agent runs of a round, and it goes through the steps, attaches what it saw and raises bugs. Its results are marked, and a space can ask a person to confirm them first. Tests, plans, rounds, results and reports also have a REST API. Update the **Planner Tests** plugin to 1.3.0 to get both. See [Tests through the API and AI agents](test-api.html)."),
+    ("2026-12-24", "Plugins", "Plugins can add operations to the REST API, and offer their tools to AI apps and AI agents under their own names, when an administrator allows the **Plugins** toolset. API tokens and connected apps can now hold a plugin's permissions. See [Plugins, the API and AI apps](plugins.html#plugins-the-api-and-ai-apps)."),
+    ("2026-12-24", "Search", "**All work items** is redesigned: work type icons, custom fields as columns in any order, and an export of just the columns on screen. More than 10,000 rows are prepared in the background as a ZIP of CSV files, with an alert when it is ready and 24 hours to download it. See [Columns and export](search-and-filters.html#columns-and-export)."),
+    ("2026-12-24", "Search", "Changing many items at once (Pro) now covers up to 10,000 items and every kind of field, statuses, work types, moves, copies, links, comments, watching, automations and Wiki pages. It shows what will change before it runs, and field edits, status changes, type changes and moves can be undone for 24 hours. **Changed:** watchers and assignees are no longer alerted by a bulk change unless you turn it on. See [Change many items at once](search-and-filters.html#change-many-items-at-once)."),
+    ("2026-12-24", "Search", "A **Saved filters** tab lists every filter you can open, with its owner, and a switcher above the search opens another one. See [Find your saved filters](search-and-filters.html#find-your-saved-filters)."),
+    ("2026-12-24", "Tests", "Fixed in Planner Tests 1.2.2: the window for running a test that is not part of a round squeezed the steps into a narrow column. An administrator updates the plugin in the plugin settings."),
+    ("2026-12-24", "Timeline", "**Turn on Timeline** under **Space setup → Features** gives a space its Timeline tab in one click, without making a planning board by hand. See [Turn on the Timeline](planning-board.html#turn-on-the-timeline)."),
+    ("2026-12-24", "Boards", "Fixed: picking a Planning board that covers several spaces keeps you in the space you are in, instead of opening the first space's Timeline."),
+    ("2026-12-24", "Goals", "Goals are redesigned. The list groups goals by time frame, space or owner, shows progress against the time that has passed, and has tabs with counts, such as **Needs attention**. On a goal you update a key result in place, post an update with one click on how it is going, and find work to link by name. A new goal takes its quarter and key results in one dialog. See [Goals and status updates](goals.html)."),
+    ("2026-12-24", "Tests", "Fixed in Planner Tests 1.2.1: opening **Reports** could show a message about too many calls. An administrator updates the plugin in the plugin settings."),
+    ("2026-12-24", "Plugins", "Fixed: a plugin's page in a space, such as **Tests**, uses the full height of the page, and its menu entry shows the plugin's own icon."),
     ("2026-12-24", "Work types", "A work type can be kept off planning: its items stay off Plan, boards and planning reports, and still show in lists and search. See [Work types kept off planning](work-types.html#work-types-kept-off-planning)."),
+    ("2026-12-24", "Tests", "New with Enterprise: **Planner Tests**, a plugin that comes with Agile Planner. Test cases with versions in a library, plans and rounds with a board, a window for running tests with evidence and bugs filled in from the failed step, coverage of your stories, results from your build pipelines, checks that say whether a release is tested, reports with your own Word and Excel templates, an audit pack with the evidence, import from Excel, CSV and other test tools, automation steps, tools for Kee, gadgets and search functions. A space can hold a release back until its tests are done. See [Tests](tests.html)."),
+    ("2026-12-24", "Spaces", "Fixed: a deleted space made from the Scrumban template could stay in the database instead of being removed for good in the background."),
     ("2026-12-24", "Plugins", "Plugins can add columns to search results, pages in a browser tab of their own, and gadgets to dashboards; Checklists' three gadgets now show under **From plugins**. Configuration packs can bring workflows and place their fields, and give a space its own copy of a scheme it shares. A plugin can need an Enterprise licence, and administrators set how large its database may grow. See [Plugins in a space](plugins.html)."),
     ("2026-12-24", "Boards", "New: the board's name above a board is a menu: switch between the space's boards, search all boards, or create one. A board made in a space brings its own tab and is shared with the space. See [Switching boards](boards.html#switching-boards)."),
     ("2026-12-24", "Boards", "Changed: the faces in a space's header show only on Plan, the boards and the table, where they now filter the Sprint and Flow boards too. Boards have one **New item** button, in the space's header; on the Sprint tab the new item goes into the sprint shown. See [Getting around](getting-around.html#inside-a-space)."),
@@ -334,5 +351,5 @@ CHANGELOG_PAGE = [
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
-         + AGENTS + PLUGINS + CHECKLISTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
+         + AGENTS + PLUGINS + CHECKLISTS + TESTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

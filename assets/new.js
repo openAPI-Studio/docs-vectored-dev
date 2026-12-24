@@ -320,6 +320,12 @@ window.VC_NEW = {
   "planner/docs/statuses.html": "2026-12-04",
   "planner/docs/table-view.html": "2026-12-06",
   "planner/docs/teams.html": "2026-12-06",
+  "planner/docs/test-api.html": "2026-12-24",
+  "planner/docs/test-automation.html": "2026-12-24",
+  "planner/docs/test-library.html": "2026-12-24",
+  "planner/docs/test-reports.html": "2026-12-24",
+  "planner/docs/test-rounds.html": "2026-12-24",
+  "planner/docs/tests.html": "2026-12-24",
   "planner/docs/time-tracking.html": "2026-12-06",
   "planner/docs/timeline-lines.html": "2026-12-21",
   "planner/docs/two-step-verification.html": "2026-12-23",
@@ -646,13 +652,18 @@ window.VC_NEW = {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
   },
+  "developers/docs/files-on-items.html": {
+   "large-files-from-outside": "2026-12-24"
+  },
   "developers/docs/manifest.html": {
    "licence-tier": "2026-12-24"
   },
   "developers/docs/planner.html": {
+   "operations-in-the-rest-api": "2026-12-24",
    "personal-data": "2026-12-23",
    "read-and-change-work-items": "2026-12-23",
-   "screens-that-read-and-save": "2026-12-23"
+   "screens-that-read-and-save": "2026-12-23",
+   "tools-for-ai-apps-and-agents": "2026-12-24"
   },
   "developers/docs/reference-go-sdk.html": {
    "extension-points-products-that-offer-them": "2026-12-04",
@@ -676,7 +687,8 @@ window.VC_NEW = {
    "start-a-task-yourself": "2026-12-24"
   },
   "developers/docs/screens.html": {
-   "permissions-of-your-own": "2026-12-04"
+   "permissions-of-your-own": "2026-12-04",
+   "while-a-screen-loads": "2026-12-24"
   },
   "forms/docs/access-control.html": {
    "access-levels": "2026-06-19",
@@ -897,6 +909,9 @@ window.VC_NEW = {
    "pins": "2026-12-23",
    "working-with-the-menus": "2026-12-22"
   },
+  "planner/docs/goals.html": {
+   "the-goals-page": "2026-12-24"
+  },
   "planner/docs/import.html": {
    "the-jira-dry-run": "2026-12-22"
   },
@@ -919,8 +934,12 @@ window.VC_NEW = {
    "api-token-scopes": "2026-12-14",
    "kee-studio": "2026-12-20"
   },
+  "planner/docs/planning-board.html": {
+   "turn-on-the-timeline": "2026-12-24"
+  },
   "planner/docs/plugins.html": {
    "plugins-that-need-enterprise": "2026-12-24",
+   "plugins-the-api-and-ai-apps": "2026-12-24",
    "room-for-a-plugin-s-data": "2026-12-24"
   },
   "planner/docs/portfolios.html": {
@@ -954,6 +973,7 @@ window.VC_NEW = {
    "multi-team-planning": "2026-12-22",
    "pins": "2026-12-23",
    "planning-board": "2026-12-14",
+   "plugin-operations": "2026-12-24",
    "plugins": "2026-12-14",
    "reports": "2026-12-06",
    "search": "2026-12-06",
@@ -966,6 +986,7 @@ window.VC_NEW = {
    "wiki-integration": "2026-12-14"
   },
   "planner/docs/search-and-filters.html": {
+   "find-your-saved-filters": "2026-12-24",
    "more-you-can-ask-in-a-query": "2026-12-20"
   },
   "planner/docs/spaces.html": {
@@ -1007,10 +1028,14 @@ window.VC_NEW = {
    "teams-on-wiki-pages": "2026-12-23"
   },
   "planner/docs/work-items.html": {
+   "changing-the-status-on-the-page": "2026-12-24",
+   "child-items-on-the-page": "2026-12-24",
    "creating-a-work-item": "2026-12-06",
+   "fields-on-the-page": "2026-12-24",
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
-   "the-item-page": "2026-12-06"
+   "the-item-page": "2026-12-06",
+   "the-page-on-other-screens": "2026-12-24"
   },
   "planner/docs/work-types.html": {
    "edit-a-work-type-and-its-fields": "2026-12-23",

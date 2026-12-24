@@ -76,6 +76,7 @@ AGENTS = [
             SHOT("dashboards-agent-gadgets.png", "A dashboard with the Agent spend and Review queue gadgets"),
             H("Tools for agents"),
             P("The **Agent queue** toolset, offered only on an agent account's own connection: `claim_next_item`, `claim_item`, `release_item`, `renew_claim`, `get_my_claims`, `log_tokens` and `set_token_estimate`."),
+            P("Agents can also run tests: the tools of the plugin **Planner Tests** hand them one test after the other. See [Tests through the API and AI agents](test-api.html)."),
             H("Automation and events"),
             P("[Automations](automation.html) can start when an agent claims an item, releases it, or its lease runs out; these triggers are listed only in spaces with an agent."),
             UL([

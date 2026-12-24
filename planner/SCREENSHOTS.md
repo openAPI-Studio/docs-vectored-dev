@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-325 screenshots. Save each one into `planner/assets/` using the
+357 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -43,7 +43,7 @@ realistic but fictional names and figures rather than real people's data.
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
       Planner configuration → Space categories with a count of spaces per category
-- [ ] `space-settings-features.png`
+- [x] `space-settings-features.png`
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
       Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
@@ -130,7 +130,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
-      A work item on its own page
+      A work item on its own page: the description, child items and links in the wide column, the fields and time at the side
+- [x] `item-page-status.png`
+      The status menu on a work item's page: each move with the status it leads to, and a box to find one
+- [x] `item-page-phone.png`
+      A work item's page on a phone: the status, the description and the fields in one column
 - [x] `item-create.png`
       The New work item dialog with its Fields menu
 
@@ -315,17 +319,33 @@ realistic but fictional names and figures rather than real people's data.
 ## Search & saved filters
 
 - [x] `all-work-items.png`
-      All work items in Query mode with results, the column picker and Save search
+      All work items in Query mode: results with work type icons and two custom fields as columns, Columns, Export and Save search
 - [ ] `search-query-problem.png`
       A query with an unknown field, the problem shown under the editor
-- [ ] `search-save-dialog.png`
+- [x] `search-columns.png`
+      The Columns panel with the shown columns in order, two custom fields among them, and the fields to add
+- [x] `search-export.png`
+      The Export dialog for more than 10,000 rows: every result or the selected rows, the columns in order, and Prepare ZIP
+- [x] `search-my-exports.png`
+      My exports with two ZIP files ready to download and until when
+- [x] `search-save-dialog.png`
       The Save search dialog with sharing
+- [x] `search-saved-filters.png`
+      The Saved filters tab: filters with their star, name, owner, who can open them and when they changed
 - [ ] `search-filter-details.png`
       Used by, Filter needs attention and the earlier versions
 - [ ] `search-subscribe.png`
       The Subscribe dialog
-- [ ] `search-bulk-change.png`
-      A bulk change running, with its progress and failures
+- [x] `search-selection-bar.png`
+      Five ticked results and the bar with Status, Assignee, Priority, Sprint, Edit fields and More
+- [x] `search-bulk-status.png`
+      Change status for five items: the statuses of their workflow, each with how many items can move there
+- [x] `search-bulk-edit.png`
+      Edit fields for five items: a severity set, an environment added and the due date moved by five days
+- [x] `search-bulk-check.png`
+      Check the change: how many items change, each field with its count, and what stays as it is
+- [x] `search-bulk-change.png`
+      The report of a finished bulk change, with Undo and until when
 
 ## Table view
 
@@ -628,13 +648,15 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Goals and status updates
 
-- [ ] `goals-page.png`
-      The Goals page: goals as a tree, with progress and health
-- [ ] `goals-key-results.png`
-      A goal with its key results and progress bars
-- [ ] `goals-status-panel.png`
-      A status panel: health, the composer and the timeline
-- [ ] `goals-status-settings.png`
+- [x] `goals-page.png`
+      The Goals page: goals by time frame, with status, progress and the time that has passed
+- [x] `goals-new.png`
+      A new goal with its time frame and a key result
+- [x] `goals-key-results.png`
+      A goal: progress against the calendar, key results with a value being updated, updates and details
+- [x] `goals-status-panel.png`
+      Posting an update on a goal, with the earlier ones under it
+- [x] `goals-status-settings.png`
       Status settings with the schedule (Pro)
 - [ ] `dashboards-goal-gadgets.png`
       The Goal progress and Status updates gadgets
@@ -706,6 +728,66 @@ realistic but fictional names and figures rather than real people's data.
       Statuses with one the space added
 - [x] `checklists-rules.png`
       A rule that holds work items back from Done, and the other rules of the space
+
+## Tests
+
+- [x] `tests-library.png`
+      The Tests tab with the library: folders on the left, tests with their version and last result
+- [x] `tests-settings.png`
+      Space setup → Tests with environments, results, causes and rules
+
+## Writing tests
+
+- [x] `tests-steps.png`
+      A test with its steps, what it checks and its versions
+- [x] `tests-versions.png`
+      Two versions of a test side by side with what changed
+- [x] `tests-import.png`
+      Importing tests: what each column of the file holds
+
+## Running tests
+
+- [x] `tests-plan.png`
+      A plan with its suites and rounds
+- [x] `tests-round.png`
+      A round's board: testers in rows, results in columns
+- [x] `tests-order.png`
+      The tests of a round in their order, two of them waiting for another
+- [x] `tests-run.png`
+      The run window: the list of tests, the steps with their marks, and what the test is about
+- [x] `tests-bug.png`
+      A new bug from a failed step, filled in from the test
+
+## Results from build pipelines
+
+- [x] `tests-automated.png`
+      Builds with what passed and failed, and the round their results went to
+- [x] `tests-unlinked.png`
+      Tests of the code that aren't linked to a test yet
+- [x] `tests-build.png`
+      A build with its failures grouped by error
+
+## Tests: API and AI agents
+
+- [x] `tests-agents.png`
+      A round an AI agent works on: its cards say so, and two of its results wait for a person
+- [x] `tests-agents-confirm.png`
+      What an AI agent found, waiting for a person to confirm it or send it back
+
+## Coverage and test reports
+
+- [x] `tests-coverage.png`
+      Coverage of stories on each environment, with one opened to its tests, results and bugs
+- [x] `tests-overview.png`
+      The Reports tab with its figures, charts and the list of all reports
+- [x] `tests-report.png`
+      A round report with its results, failures and bugs
+- [x] `tests-release.png`
+      The checks of a release with what is still open
+- [x] `tests-pack.png`
+      Making an audit pack of a round
+- [x] `tests-templates.png`
+      Report templates and the list of fields
 
 ## Flow metrics & forecasts
 

@@ -11,7 +11,7 @@ PLUGINS = [
         blocks=[
             P("Plugins can add to Agile Planner: tabs in a space, panels and tabs on work items, buttons on a board's toolbar, panels on releases, report pages, badges on board cards, reports on the Insights tab, field types, workflow rules, PQL functions and configuration packs. A plugin works in a space only when that space's admins turn it on. Field types, workflow rules and PQL functions are installation-wide, set up by Agile Planner administrators."),
             NOTE("Plugins in Agile Planner need **Pro**. An administrator first installs the plugin and approves its permissions under **System and access → Plugins**."),
-            P("Agile Planner comes with one plugin of its own: [Checklists](checklists.html) on work items, with templates."),
+            P("Agile Planner comes with two plugins of its own: [Checklists](checklists.html) on work items, with templates, and [Tests](tests.html), test management with a library, rounds, coverage and reports."),
             H("Turn a plugin on in a space"),
             STEPS([
                 "Open the page|Open **Space setup** and choose **Connections → Space plugins**.",
@@ -73,6 +73,13 @@ PLUGINS = [
                 "A plugin may store files on work items, as the person using it. A plugin's scheduled tasks may store files only on items without a security level, and only in spaces where the plugin is on.",
                 "Pages a plugin adds to space settings are shown only to the space's admins.",
                 "In public spaces, people who aren't signed in see nothing from plugins, and plugin PQL functions don't run there.",
+            ]),
+            H("Plugins, the API and AI apps"),
+            UL([
+                "A plugin can add operations to the [REST API](rest-api.html#plugin-operations), and tools for [AI apps](ai-apps.html) and [AI agents](agents.html). They work only in spaces where the plugin is on.",
+                "Each needs one of the plugin's own permissions, from the person's role in the space. An API token must name that permission too: pick it when you make the token.",
+                "An AI agent holds a plugin's permission only when the plugin offers it to agents and the agent's role in the space has it.",
+                "For a large file, a plugin can give an app or script an address that takes one file, once, within 15 minutes.",
             ]),
             H("Calls from other systems"),
             P("A plugin can receive calls from another system, such as test results, for a space. A space admin manages the tokens for those calls and can bind a token to a service account; only a service account whose only role is in that space can be chosen, so calls through it can't reach other spaces. While it handles such a call, the plugin reaches work items of that space only."),
