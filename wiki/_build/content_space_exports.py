@@ -17,7 +17,7 @@ SPACE_EXPORTS_USER = [
             P("A space admin can export their space, or one page tree of it (a page and every page under it), as a **space archive**: one `.zip` file in the Wiki's own format. "
               "A super admin can import the archive again later, on this wiki or on another one, as a new space or into an existing space. See [Space exports and restore](space-exports.html)."),
             P("Use it to keep a copy of a space before a big change, to move a space to another installation, or to hand a page tree to another team. "
-              "To download one page as Word or PDF, use **Download** above the page instead ([Import & export](import-and-export.html#download-a-page-as-word-or-pdf))."),
+              "To download one page as Word or PDF, use **Download** in the page's **⋯** menu instead ([Import & export](import-and-export.html#download-a-page-as-word-or-pdf))."),
 
             H("Who can export"),
             UL([

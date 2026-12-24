@@ -235,12 +235,13 @@ USER_B = [
         blocks=[
             H("Overview"),
             P("People signed in who can read a page see its comments under it. Anyone with the space's Commenter, Editor or Admin role can comment and reply; Viewers read them."),
-            SHOT("comments-threads.png", "Comments under a page: a thread with a reply, and a resolved thread"),
+            SHOT("comments-threads.png", "Comments under a page: a thread with a reply, the filter and the comment box"),
+            P("The list starts with the open threads; the menu at its right switches to **Resolved** or **All**. When every thread is resolved, choose **Show resolved comments** to see them."),
 
             H("Comment and reply"),
             STEPS([
-                "Open the page and go to **Comments**, under its text.",
-                ("Write in **Add a comment…**. Type **@** to mention someone.", "page.comment"),
+                "Open the page and go to the end of its text.",
+                ("Click **Add a comment…** and write. Type **@** to mention someone.", "page.comment"),
                 "Select **Comment**. The people watching the page are told.",
             ], howto="comment-on-a-page", task="Comment on a page"),
             UL([
@@ -486,9 +487,9 @@ USER_B = [
         blocks=[
             NOTE("To take a whole space, or one page with everything under it, to another wiki or keep it as a backup, export it as a space archive instead: see [Export a space](space-export.html)."),
             H("Download a page as Word or PDF"),
-            P("**Download** above a published page offers **Word document (.docx)** or **PDF**. In the editor it is in Page details once the page has a version. "
+            P("Open a published page's **⋯** menu and choose **Download Word document (.docx)** or **Download PDF**. In the editor the same menu has them once the page has a version. "
               "Anyone who can read the page can download it, readers who aren't signed in too."),
-            SHOT("import-and-export-download.png", "The Download menu above a page: Word document or PDF"),
+            SHOT("import-and-export-download.png", "A page's ⋯ menu with Download Word document and Download PDF"),
             UL([
                 "The file holds the published version you are looking at, never the draft: heading and figure numbers, tables of contents, lists, tables, code, boxes, images with captions, and the content of blocks that show other pages you may read.",
                 "PNG, JPEG and GIF images are included; other images and videos become a note or a link.",

@@ -44,6 +44,8 @@ COLLAB = [
             SHOT("items-attachments.png", "An item's attachments with size, who added them, version and actions"),
             H("Watching and votes"),
             P("Choose **Watch** to hear about every change to an item; the button shows signed-in members how many people watch it (people reading a public space see the button without the count, and the same for votes). People with **Manage watchers** can add or remove other people, only people and agents who can see the item. Being mentioned tells you once but doesn't make you a watcher."),
+            P("On an item's [own page](work-items.html#the-item-page) the button opens a panel instead: a switch for your own watching, everyone who watches the item, and, with **Manage watchers**, a button to remove each person and **Add someone** to find a person of the space by name."),
+            SHOT("item-page-watchers.png", "The watchers panel on a work item's page: your own switch, three watchers and a box to add someone"),
             P("Choose the vote button to vote for an item (**Vote for items**). Votes can't change once the item is done. Voting is off until a space turns it on under [Features](spaces.html#features); while it is off, the button is left out and votes are kept but not shown."),
             SHOT("items-watch-vote.png", "The Watch and vote buttons in an item's header"),
             H("Limits"),

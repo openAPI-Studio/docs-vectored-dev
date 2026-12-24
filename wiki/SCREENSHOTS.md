@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-453 screenshots. Save each one into `wiki/assets/` using the
+454 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -113,11 +113,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `pages-reading-view.png`
       A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels
 - [ ] `pages-reading-bar.png`
-      The bar above a page: the path, Published, the lock, the eye shaded while watching, Download, ⋯ and Edit
+      The bar above a page: the path, the eye shaded while watching, ⋯ and Edit
 - [ ] `pages-reading-outline.png`
       A published page on a large screen: the centred column, the cover above it and On this page in the right margin
 - [ ] `pages-reading-outline-menu.png`
       On this page as a menu in the bar above the page, on a laptop screen
+- [ ] `pages-reading-end.png`
+      The end of a page: Was this page helpful?, the Previous and Next links and a comment
 - [ ] `pages-move.png`
       Move: choose the page to put it under and where among its neighbours
 - [ ] `pages-trash.png`
@@ -283,7 +285,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Comments
 
 - [ ] `comments-threads.png`
-      Comments under a page: a thread with a reply, and a resolved thread
+      Comments under a page: a thread with a reply, the filter and the comment box
 - [ ] `comments-rich-editor.png`
       A comment opened in the formatting editor: bold text, a list, a link and a screenshot
 - [ ] `comments-kee-rewrite.png`
@@ -326,7 +328,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Import &amp; export
 
 - [ ] `import-and-export-download.png`
-      The Download menu above a page: Word document or PDF
+      A page's ⋯ menu with Download Word document and Download PDF
 - [ ] `export-blog-post-pdf.png`
       The first page of a blog post downloaded as PDF: title, date and authors, cover image
 - [ ] `import-and-export-report.png`

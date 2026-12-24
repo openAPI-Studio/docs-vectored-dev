@@ -15,7 +15,7 @@ PLUGINS = [
             H("Turn a plugin on in a space"),
             STEPS([
                 "Open the page|Open **Space setup** and choose **Connections → Space plugins**.",
-                "Turn on what it offers|Under **Plugins**, find the plugin and turn on what it offers in this space: a space tab, panels on work items, card badges, reports and the rest.",
+                "Turn on what it offers|Under **Plugins**, find the plugin and turn on its switch: everything it offers works in this space (a space tab, panels on work items, card badges, reports and the rest), and turning it off hides all of it. **Choose parts** switches one part at a time.",
                 "See it|People in the space see the plugin's additions the next time they open the page.",
             ]),
             SHOT("planner-space-plugins.png", "Space setup → Space plugins with a plugin's points and their switches, and a configuration pack"),

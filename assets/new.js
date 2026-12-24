@@ -1035,7 +1035,9 @@ window.VC_NEW = {
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
    "the-item-page": "2026-12-06",
-   "the-page-on-other-screens": "2026-12-24"
+   "the-page-on-other-screens": "2026-12-24",
+   "what-changed": "2026-12-24",
+   "where-the-item-is": "2026-12-24"
   },
   "planner/docs/work-types.html": {
    "edit-a-work-type-and-its-fields": "2026-12-23",
