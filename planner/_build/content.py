@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Plugins", "Fixed: in **Space setup → Plugins**, the switch for the REST API operations a plugin adds showed a long technical text instead of its name."),
     ("2026-12-24", "Work items", "A work item's page shows every parent above it with its type's icon, and **Tree** opens the parents, the items beside it and the items under it. See [Where the item is](work-items.html#where-the-item-is)."),
     ("2026-12-24", "Work items", "**Activity** shows each changed field with its old and new value, and **Show changes** compares a changed description word by word. See [What changed](work-items.html#what-changed)."),
     ("2026-12-24", "Work items", "The watch button on a work item's page opens a list of everyone who watches the item, where you can add and remove people. See [Watching and votes](collaboration.html#watching-and-votes)."),
