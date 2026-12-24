@@ -451,6 +451,7 @@ window.VC_NEW = {
   "wiki/docs/connect-ai-apps.html": "2026-11-24",
   "wiki/docs/copies-and-templates.html": "2026-11-19",
   "wiki/docs/covers.html": "2026-11-29",
+  "wiki/docs/dashboard.html": "2026-12-24",
   "wiki/docs/drafts-and-publishing.html": "2026-11-19",
   "wiki/docs/editing-together.html": "2026-11-19",
   "wiki/docs/editor.html": "2026-11-19",
@@ -832,6 +833,9 @@ window.VC_NEW = {
   "planner/docs/calendar.html": {
    "wiki-events-on-your-calendar": "2026-12-19"
   },
+  "planner/docs/checklists.html": {
+   "statuses": "2026-12-24"
+  },
   "planner/docs/collaboration.html": {
    "links-and-dates-in-text": "2026-12-22"
   },
@@ -1202,7 +1206,9 @@ window.VC_NEW = {
    "suggestions-from-kee": "2026-11-24"
   },
   "wiki/docs/reviews.html": {
-   "reminders": "2026-12-24"
+   "hand-a-page-to-someone-else": "2026-12-24",
+   "reminders": "2026-12-24",
+   "still-right": "2026-12-24"
   },
   "wiki/docs/search.html": {
    "filters": "2026-12-02",

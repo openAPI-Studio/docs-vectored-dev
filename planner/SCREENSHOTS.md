@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-322 screenshots. Save each one into `planner/assets/` using the
+323 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -695,9 +695,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `checklists-default-templates.png`
       Planner configuration → Checklists with the default templates
 - [x] `checklists-template.png`
-      A template with its lines, types and rule
+      A template with its lines, work types and when it is added
 - [x] `checklists-space-templates.png`
-      Space setup → Checklists: what each type gets, the space's templates and the default ones
+      Space setup → Checklists with the space's own templates and the ones from administration
+- [x] `checklists-statuses.png`
+      Statuses with one the space added
 - [x] `checklists-rules.png`
       A rule that holds work items back from Done, and the other rules of the space
 
