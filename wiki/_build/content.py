@@ -27,6 +27,10 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Pages", "**Pages are easier to read**: larger, calmer text with more room between headings and list items, blue links, tables without boxes, and **On this page** beside the text on laptop screens too. The editor shows the same. Narrow pages are 680 px wide. See [Reading a page](pages-and-the-page-tree.html#reading-a-page)."),
+    ("2026-12-24", "Pages", "**Previous** and **Next** links at the end of a page follow the order of the page tree."),
+    ("2026-12-24", "Pages", "A calmer bar above pages: the status shows only when a page isn't published, and **Download** is in the **⋯** menu."),
+    ("2026-12-24", "Spaces", "A calmer space sidebar: the page filter opens from the search button next to **Pages** (or **F**), and **Space settings** and **Customise sidebar** are at the bottom."),
     ("2026-12-24", "Plugins", "Updates to built-in plugins are offered on their rows in Settings → Plugins, with an Updates tab and Update all; another build of the installed version is offered as Reinstall, no longer as an update to the same version."),
     ("2026-12-24", "Plugins", "A plugin's page is split into Overview, Permissions, Places it extends, Screens and events, and Settings, and a plugin that extends many places lists them grouped by kind with a search."),
     ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
