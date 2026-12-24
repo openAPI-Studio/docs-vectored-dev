@@ -49,6 +49,7 @@ CHANGELOG = [
     ("2026-12-24", "Boards", "Fixed: priorities you added or renamed now show under their own names on boards, in the board's filter and lanes, on the Plan tab and in stand-ups. Cards mark the top two priorities of your list, whatever they are called."),
     ("2026-12-24", "Fields", "**Priority takes contexts**: give a space, or one work type in it, its own default priority, help text and choice of priorities. See [Contexts and options](fields.html#contexts-and-options)."),
     ("2026-12-24", "Fields", "Fixed: a new work item is saved with the default priority that the **New item** form shows. Before, it had no priority unless someone picked one."),
+    ("2026-12-24", "Plugins", "Fixed: in **Space setup → Plugins**, the switch for the REST API operations a plugin adds showed a long technical text instead of its name."),
     ("2026-12-24", "Work items", "A work item's page shows every parent above it with its type's icon, and **Tree** opens the parents, the items beside it and the items under it. See [Where the item is](work-items.html#where-the-item-is)."),
     ("2026-12-24", "Work items", "**Activity** shows each changed field with its old and new value, and **Show changes** compares a changed description word by word. See [What changed](work-items.html#what-changed)."),
     ("2026-12-24", "Work items", "The watch button on a work item's page opens a list of everyone who watches the item, where you can add and remove people. See [Watching and votes](collaboration.html#watching-and-votes)."),
