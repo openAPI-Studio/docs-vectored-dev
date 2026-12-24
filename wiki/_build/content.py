@@ -27,6 +27,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Plugins", "Updates to built-in plugins are offered on their rows in Settings → Plugins, with an Updates tab and Update all; another build of the installed version is offered as Reinstall, no longer as an update to the same version."),
+    ("2026-12-24", "Plugins", "A plugin's page is split into Overview, Permissions, Places it extends, Screens and events, and Settings, and a plugin that extends many places lists them grouped by kind with a search."),
     ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
     ("2026-12-24", "Plugins", "A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it."),
     ("2026-12-24", "Dashboard", "**A new dashboard**: what waits for your review, your tasks from every page, what people did since your last visit, coming events, popular pages and more. Add, move and remove cards with **Customise**; there are 19. See [Your dashboard](dashboard.html)."),
