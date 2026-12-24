@@ -40,21 +40,34 @@
 
       <article class="vc-doc">
       <h2 id="coverage" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Coverage</h2>
-      <p class="text-muted mb-4"><strong class="text-text">Coverage</strong> lists the space's stories and requirements with the tests that check them and how the newest results stand. Filter by state or with a search. <strong class="text-text">Tests and bugs</strong> on a line shows the whole way: the tests, their results on each environment and the bugs they found. The same is on the work item's own page, under <strong class="text-text">Tests</strong>.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Coverage</strong> lists the space's stories and requirements with the tests that check them and how the newest results stand. Each environment has a column of its own, next to the bugs still open. Choose a state at the top, a work type or a search to see fewer. The arrow before a work item opens the whole way under it: the tests, their results on each environment, who ran them and the bugs they found. <strong class="text-text">CSV</strong> downloads the list and <strong class="text-text">Print or save as PDF</strong> prints it. The same is on the work item's own page, under <strong class="text-text">Tests</strong>.</p>
       <figure class="shot mb-6">
-        <img src="../assets/tests-coverage.png" alt="Coverage of stories with their tests, results and bugs" loading="lazy"
+        <img src="../assets/tests-coverage.png" alt="Coverage of stories on each environment, with one opened to its tests, results and bugs" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">tests-coverage.png</p>
-          <p class="text-xs text-muted max-w-md">Coverage of stories with their tests, results and bugs</p>
+          <p class="text-xs text-muted max-w-md">Coverage of stories on each environment, with one opened to its tests, results and bugs</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Coverage of stories with their tests, results and bugs</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Coverage of stories on each environment, with one opened to its tests, results and bugs</figcaption>
       </figure>
       <div class="tbl-wrap"><table><thead><tr><th>State</th><th>When</th></tr></thead><tbody><tr><td>Passed</td><td>Every test passed on every environment it ran on</td></tr><tr><td>Failing</td><td>At least one newest result failed</td></tr><tr><td>Blocked</td><td>None failed, at least one is blocked</td></tr><tr><td>Partly run</td><td>Some have a result and others none yet, or tests were skipped and none failed or is blocked</td></tr><tr><td>Not run</td><td>It has tests, and none ran yet</td></tr><tr><td>No tests</td><td>Nothing checks it</td></tr></tbody></table></div>
       <h2 id="reports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Reports</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Reports</strong> opens on where your testing stands: how many tests were run and whether that is behind the plan, how many of those passed and how that compares with the round before, the bugs still open, and how many work items have tests. Charts below show the days, the suites, the causes of failures and the testers. It is about the open rounds until you choose a round, a plan, a release or an environment. Click a figure, or <strong class="text-text">Open</strong> on a chart, for the whole report. <strong class="text-text">All reports</strong> at the end lists every one.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-overview.png" alt="The Reports tab with its figures, charts and the list of all reports" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-overview.png</p>
+          <p class="text-xs text-muted max-w-md">The Reports tab with its figures, charts and the list of all reports</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Reports tab with its figures, charts and the list of all reports</figcaption>
+      </figure>
       <p class="text-muted mb-4">Choose what a report is about: up to 20 rounds, or the newest 20 of a plan or a release. Print it, save it as PDF from the print window, or download its rows as CSV. <strong class="text-text">Save this report</strong> keeps the choice for everyone in the space.</p>
       <figure class="shot mb-6">
         <img src="../assets/tests-report.png" alt="A round report with its results, failures and bugs" loading="lazy"
@@ -69,7 +82,7 @@
         <figcaption class="text-xs text-muted mt-2">A round report with its results, failures and bugs</figcaption>
       </figure>
       <div class="tbl-wrap"><table><thead><tr><th>Report</th><th>Answers</th></tr></thead><tbody><tr><td>Round report</td><td>One round on a page or two, to print or send</td></tr><tr><td>Day by day</td><td>How many tests were finished each day, and how many are left</td></tr><tr><td>Rounds side by side</td><td>Several rounds next to each other, with their pass rates</td></tr><tr><td>By environment, suite or tester</td><td>Where, in what and with whom tests pass or fail</td></tr><tr><td>All results</td><td>One line for each test and environment, with its version</td></tr><tr><td>Results by version</td><td>How each version of a test went</td></tr><tr><td>Bugs from testing</td><td>Every bug, where it was found and whether it was tested again</td></tr><tr><td>Waiting for a retest</td><td>Bugs that are fixed but not tested again</td></tr><tr><td>Causes of failures</td><td>Why tests failed or were blocked</td></tr><tr><td>Coverage</td><td>Which work items are tested, and how that went</td></tr><tr><td>From work item to bug</td><td>Each work item with its tests, their results and their bugs</td></tr><tr><td>Release readiness</td><td>What is still in the way of a release (below)</td></tr><tr><td>Time planned and spent</td><td>What tests were said to take, what they took and what is left</td></tr><tr><td>Tests that fail most</td><td>Which tests failed most often in the rounds you choose</td></tr><tr><td>Unsteady automated tests</td><td>Tests of your code that pass and fail in turns</td></tr><tr><td>Coverage over time</td><td>How the tested work items stood at the end of each day, from the day you update on</td></tr><tr><td>Tests that cover nothing</td><td>Tests that are linked to no work item</td></tr><tr><td>Tests not run lately</td><td>Tests nobody ran for 30, 90, 180 or 365 days, or ever</td></tr></tbody></table></div>
-      <p class="text-muted mb-4">Tick <strong class="text-text">Send me a summary every Monday</strong> on the Reports page to get the week's results, failures and new bugs of the space as a notification. A week without results sends nothing.</p>
+      <p class="text-muted mb-4">Choose <strong class="text-text">Send me this every Monday</strong> on the Reports page to get the week's results, failures and new bugs of the space as a notification. A week without results sends nothing.</p>
       <h2 id="is-the-release-tested" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Is the release tested?</h2>
       <p class="text-muted mb-4">A release that a test plan is about shows its checks on the release's own page: every round is finished, every test was run, nothing failed, nothing is blocked, no bug is open, no fixed bug waits for its test, and every work item of the release is covered. All rounds of the release count. A test that is in several of them counts as in the newest, so a new build's round takes the place of the one before. A check that couldn't look at everything, for example because of work items you can't see, is never shown as done. The report <strong class="text-text">Release readiness</strong> and the gadget show the same. A space admin chooses the checks that count under <strong class="text-text">Space setup → Tests → Before a release goes out</strong>.</p>
       <figure class="shot mb-6">

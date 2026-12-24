@@ -165,7 +165,7 @@ TESTS = [
                 "**Start over** drops the try you are in with its marks, notes and files, and the test stands as it did before. A try with a bug can't be dropped.",
             ]),
             H("Raise a bug"),
-            P("On a failed step choose **New bug**. Its title, the steps up to there, what should have happened, what happened, the environment and the build are filled in already. The bug is an ordinary work item of the space, linked to the test, the round and the story the test checks. Already known bugs of the test are offered first, to link instead."),
+            P("On a failed step choose **New bug**. Its title, the steps up to there, what should have happened, what happened, the environment and the build are filled in already. The bug is an ordinary work item of the space, linked to the test, the round and the story the test checks. Already known bugs of the test are offered first, to link instead. Set a priority and an assignee, and under **Goes to** choose the backlog or a sprint you may add work to."),
             SHOT("tests-bug.png", "A new bug from a failed step, filled in from the test"),
             P("When the bug is closed, the test that found it waits under **To test again** on **Bugs**, and its tester is told. **Test again** puts it back on their list; the earlier result stays."),
             H("Correct a result"),
@@ -220,8 +220,8 @@ TESTS = [
         keywords=["coverage", "traceability", "audit", "evidence", "checksum", "test report", "bug report", "word template", "excel template", "docx", "xlsx", "pass rate", "sign-off", "export"],
         blocks=[
             H("Coverage"),
-            P("**Coverage** lists the space's stories and requirements with the tests that check them and how the newest results stand. Filter by state or with a search. **Tests and bugs** on a line shows the whole way: the tests, their results on each environment and the bugs they found. The same is on the work item's own page, under **Tests**."),
-            SHOT("tests-coverage.png", "Coverage of stories with their tests, results and bugs"),
+            P("**Coverage** lists the space's stories and requirements with the tests that check them and how the newest results stand. Each environment has a column of its own, next to the bugs still open. Choose a state at the top, a work type or a search to see fewer. The arrow before a work item opens the whole way under it: the tests, their results on each environment, who ran them and the bugs they found. **CSV** downloads the list and **Print or save as PDF** prints it. The same is on the work item's own page, under **Tests**."),
+            SHOT("tests-coverage.png", "Coverage of stories on each environment, with one opened to its tests, results and bugs"),
             TABLE(["State", "When"], [
                 ["Passed", "Every test passed on every environment it ran on"],
                 ["Failing", "At least one newest result failed"],
@@ -231,6 +231,8 @@ TESTS = [
                 ["No tests", "Nothing checks it"],
             ]),
             H("Reports"),
+            P("**Reports** opens on where your testing stands: how many tests were run and whether that is behind the plan, how many of those passed and how that compares with the round before, the bugs still open, and how many work items have tests. Charts below show the days, the suites, the causes of failures and the testers. It is about the open rounds until you choose a round, a plan, a release or an environment. Click a figure, or **Open** on a chart, for the whole report. **All reports** at the end lists every one."),
+            SHOT("tests-overview.png", "The Reports tab with its figures, charts and the list of all reports"),
             P("Choose what a report is about: up to 20 rounds, or the newest 20 of a plan or a release. Print it, save it as PDF from the print window, or download its rows as CSV. **Save this report** keeps the choice for everyone in the space."),
             SHOT("tests-report.png", "A round report with its results, failures and bugs"),
             TABLE(["Report", "Answers"], [
@@ -253,7 +255,7 @@ TESTS = [
                 ["Tests that cover nothing", "Tests that are linked to no work item"],
                 ["Tests not run lately", "Tests nobody ran for 30, 90, 180 or 365 days, or ever"],
             ]),
-            P("Tick **Send me a summary every Monday** on the Reports page to get the week's results, failures and new bugs of the space as a notification. A week without results sends nothing."),
+            P("Choose **Send me this every Monday** on the Reports page to get the week's results, failures and new bugs of the space as a notification. A week without results sends nothing."),
             H("Is the release tested?"),
             P("A release that a test plan is about shows its checks on the release's own page: every round is finished, every test was run, nothing failed, nothing is blocked, no bug is open, no fixed bug waits for its test, and every work item of the release is covered. All rounds of the release count. A test that is in several of them counts as in the newest, so a new build's round takes the place of the one before. A check that couldn't look at everything, for example because of work items you can't see, is never shown as done. The report **Release readiness** and the gadget show the same. A space admin chooses the checks that count under **Space setup → Tests → Before a release goes out**."),
             SHOT("tests-release.png", "The checks of a release with what is still open"),

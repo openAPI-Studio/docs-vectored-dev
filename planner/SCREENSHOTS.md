@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-343 screenshots. Save each one into `planner/assets/` using the
+344 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -748,7 +748,9 @@ realistic but fictional names and figures rather than real people's data.
 ## Coverage and test reports
 
 - [x] `tests-coverage.png`
-      Coverage of stories with their tests, results and bugs
+      Coverage of stories on each environment, with one opened to its tests, results and bugs
+- [x] `tests-overview.png`
+      The Reports tab with its figures, charts and the list of all reports
 - [x] `tests-report.png`
       A round report with its results, failures and bugs
 - [x] `tests-release.png`
