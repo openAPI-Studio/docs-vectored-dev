@@ -43,6 +43,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Checklists", "Fixed: a checklist in a work item's side panel could show huge icons and a lot of empty space when its styling did not load, for example while the server restarted. It now loads the styling again by itself and keeps its size. Update the plugin to 1.0.1 to get this."),
     ("2026-12-23", "Checklists", "New with Pro: **Planner Checklists**, a plugin that comes with Agile Planner. Work items get a checklist below their fields, ticked with a click or written in Markdown, with a person, due date and priority for each line. Templates for the whole installation and for each space add themselves by type of work item, and rules can hold work back until lines are finished. See [Checklists](checklists.html)."),
     ("2026-12-23", "Permission schemes", "Fixed: while a plugin with permissions of its own was switched off, a permission scheme could not be saved, and space admins could not give the roles that hold them."),
     ("2026-12-23", "Plan", "Drag an item to any place in the backlog or a sprint; a line shows where it will land. Someone picked from **+N** in the space's header gets a face of their own there, and choosing them again shows everyone. People with items on the tab but no role in the space are in the header too."),
