@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing tests — Agile Planner Docs</title>
+  <meta name="description" content="The test library: folders, kinds of tests, steps, data rows, shared steps, versions, import from Excel and CSV">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Writing tests</h1>
+      <p class="vc-lede">The test library: folders, kinds of tests, steps, data rows, shared steps, versions, import from Excel and CSV</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Tests live in the <strong class="text-text">Library</strong> on the space's <strong class="text-text">Tests</strong> tab, in folders. The lists above the folders find what needs attention: shared steps, tests that check nothing, tests not run in 90 days and retired ones.</p>
+      <h2 id="write-a-test" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Write a test</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Create it</span> &mdash; Choose <strong class="text-text">New test</strong>, name what it checks and choose its kind.</li><li class="pl-2"><span class="text-text font-medium">Write the steps</span> &mdash; Say what to do and what should happen, one step at a time. Press Enter for the next step, or paste cells from a spreadsheet with <strong class="text-text">Paste from a table</strong>. A step can have pictures.</li><li class="pl-2"><span class="text-text font-medium">Link what it checks</span> &mdash; Under <strong class="text-text">Checks</strong>, add the stories or requirements it covers. Coverage counts from here.</li><li class="pl-2"><span class="text-text font-medium">Mark it ready</span> &mdash; Choose <strong class="text-text">Mark version 1 ready</strong>. From then on it can go into rounds.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-steps.png" alt="A test with its steps, what it checks and its versions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-steps.png</p>
+          <p class="text-xs text-muted max-w-md">A test with its steps, what it checks and its versions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A test with its steps, what it checks and its versions</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Kind</th><th>For</th></tr></thead><tbody><tr><td><strong class="text-text">Step by step</strong></td><td>What to do and what should happen, one step at a time</td></tr><tr><td><strong class="text-text">Scenario</strong></td><td>Given, When, Then in plain sentences</td></tr><tr><td><strong class="text-text">Quick check</strong></td><td>One thing to look at, without steps</td></tr><tr><td><strong class="text-text">Free exploration</strong></td><td>A goal and some time. You note what you find</td></tr><tr><td><strong class="text-text">Automated</strong></td><td>A script runs it. Reading results from a pipeline comes in a later update; until then its result is set by hand</td></tr></tbody></table></div>
+      <h2 id="change-a-test" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Change a test</h2>
+      <p class="text-muted mb-4">Changing a test starts a <strong class="text-text">draft</strong> of its next version. Rounds go on with the version in use until you mark the draft ready, and results always keep the version they were made with. So a small change needs no new test. <strong class="text-text">Compare</strong> shows what changed between two versions, and any earlier version can become the new draft.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-versions.png" alt="Two versions of a test side by side with what changed" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-versions.png</p>
+          <p class="text-xs text-muted max-w-md">Two versions of a test side by side with what changed</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Two versions of a test side by side with what changed</figcaption>
+      </figure>
+      <p class="text-muted mb-4">If the workflow of test cases asks for a review, marking a version ready takes the same way.</p>
+      <h2 id="shared-steps" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Shared steps</h2>
+      <p class="text-muted mb-4">Write steps many tests begin with once, under <strong class="text-text">Shared steps</strong>, and put them into a test with <strong class="text-text">Insert shared steps</strong>. The test keeps the version you added. When there is a newer one, the test says so and you decide when to take it.</p>
+      <h2 id="data-rows" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Data rows</h2>
+      <p class="text-muted mb-4">With <strong class="text-text">Data rows</strong> the steps run once for each row. Name a column in curly brackets in a step, such as <span class="font-mono text-sm break-words">Pay {amount} with {card}</span>, and paste the rows from a spreadsheet.</p>
+      <h2 id="many-tests-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Many tests at once</h2>
+      <p class="text-muted mb-4">Tick tests in the list to move them, set their priority, labels, owner or minutes, add them to a round, or retire them. A retired test keeps its results and is left out of new rounds.</p>
+      <h2 id="import-and-export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Import and export</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose the file</span> &mdash; Choose <strong class="text-text">Import tests</strong> and drop an Excel (.xlsx) or CSV file. One row for each step, up to 5,000 tests in a file.</li><li class="pl-2"><span class="text-text font-medium">Check the columns</span> &mdash; Planner guesses what each column holds from its heading. Correct what is wrong. Columns can have any name and any order.</li><li class="pl-2"><span class="text-text font-medium">Import</span> &mdash; Choose <strong class="text-text">Mark them ready</strong> if they can go into rounds at once. Keep the page open until it is done. What could not be imported is listed with the reason, and the rest is in the library.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-import.png" alt="Importing tests: what each column of the file holds" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-import.png</p>
+          <p class="text-xs text-muted max-w-md">Importing tests: what each column of the file holds</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Importing tests: what each column of the file holds</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Every test in the file becomes a new test; existing ones are never changed. <strong class="text-text">Download an example</strong> shows a file that fits. <strong class="text-text">Export</strong> saves the tests of a list as Excel or CSV in the same form.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

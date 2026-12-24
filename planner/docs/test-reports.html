@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coverage and test reports — Agile Planner Docs</title>
+  <meta name="description" content="Coverage of stories and requirements, the built-in test reports, and your own Word and Excel templates">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Coverage and test reports</h1>
+      <p class="vc-lede">Coverage of stories and requirements, the built-in test reports, and your own Word and Excel templates</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="coverage" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Coverage</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Coverage</strong> lists the space's stories and requirements with the tests that check them and how the newest results stand. Filter by state or with a search. <strong class="text-text">Tests and bugs</strong> on a line shows the whole way: the tests, their results on each environment and the bugs they found. The same is on the work item's own page, under <strong class="text-text">Tests</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-coverage.png" alt="Coverage of stories with their tests, results and bugs" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-coverage.png</p>
+          <p class="text-xs text-muted max-w-md">Coverage of stories with their tests, results and bugs</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Coverage of stories with their tests, results and bugs</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>State</th><th>When</th></tr></thead><tbody><tr><td>Passed</td><td>Every test passed on every environment it ran on</td></tr><tr><td>Failing</td><td>At least one newest result failed</td></tr><tr><td>Blocked</td><td>None failed, at least one is blocked</td></tr><tr><td>Partly run</td><td>Some passed, and others have no result yet or were skipped</td></tr><tr><td>Not run</td><td>It has tests, and none ran yet</td></tr><tr><td>No tests</td><td>Nothing checks it</td></tr></tbody></table></div>
+      <h2 id="reports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Reports</h2>
+      <p class="text-muted mb-4">Choose what a report is about: up to 20 rounds, every round of a plan, or every round for a release. Print it, save it as PDF from the print window, or download its rows as CSV. <strong class="text-text">Save this report</strong> keeps the choice for everyone in the space.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-report.png" alt="A round report with its results, failures and bugs" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-report.png</p>
+          <p class="text-xs text-muted max-w-md">A round report with its results, failures and bugs</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A round report with its results, failures and bugs</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Report</th><th>Answers</th></tr></thead><tbody><tr><td>Round report</td><td>One round on a page or two, to print or send</td></tr><tr><td>Day by day</td><td>How many tests were finished each day, and how many are left</td></tr><tr><td>Rounds side by side</td><td>Several rounds next to each other, with their pass rates</td></tr><tr><td>By environment, suite or tester</td><td>Where, in what and with whom tests pass or fail</td></tr><tr><td>All results</td><td>One line for each test and environment, with its version</td></tr><tr><td>Results by version</td><td>How each version of a test went</td></tr><tr><td>Bugs from testing</td><td>Every bug, where it was found and whether it was tested again</td></tr><tr><td>Waiting for a retest</td><td>Bugs that are fixed but not tested again</td></tr><tr><td>Causes of failures</td><td>Why tests failed or were blocked</td></tr><tr><td>Coverage</td><td>Which work items are tested, and how that went</td></tr><tr><td>From work item to bug</td><td>Each work item with its tests, their results and their bugs</td></tr></tbody></table></div>
+      <h2 id="your-own-word-or-excel-file" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Your own Word or Excel file</h2>
+      <p class="text-muted mb-4">With <strong class="text-text">Make a Word or Excel file</strong> you fill a template with the results of one or several rounds. Four are there from the start: a round report, a bug report, a sign-off page and rounds side by side; add your own with your logo and headings. A Word template gives a Word file, an Excel template an Excel file.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start from one of ours</span> &mdash; Under <strong class="text-text">Reports → Make a Word or Excel file</strong>, choose <strong class="text-text">Download to change it</strong> beside a template and open the file in Word or Excel.</li><li class="pl-2"><span class="text-text font-medium">Put in fields</span> &mdash; Write a field where its value should go, such as <span class="font-mono text-sm break-words">[[round.name]]</span> or <span class="font-mono text-sm break-words">[[total.passrate]]</span>. The list of fields with their meaning is on the same page.</li><li class="pl-2"><span class="text-text font-medium">Repeat what repeats</span> &mdash; Put <span class="font-mono text-sm break-words">[[for each bug]]</span> and <span class="font-mono text-sm break-words">[[end]]</span> around the lines, or the table row, to repeat for each bug, result, round or work item.</li><li class="pl-2"><span class="text-text font-medium">Upload it</span> &mdash; Choose <strong class="text-text">Upload a template</strong>. It is checked at once: a misspelled field is named with the one you probably meant.</li><li class="pl-2"><span class="text-text font-medium">Make the report</span> &mdash; Choose the rounds and <strong class="text-text">Make the report</strong>. It is made in your browser and saved as a file.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-templates.png" alt="Report templates and the list of fields" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-templates.png</p>
+          <p class="text-xs text-muted max-w-md">Report templates and the list of fields</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Report templates and the list of fields</figcaption>
+      </figure>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">Results of [[round.name]], build [[round.build]]
+Passed: [[total.passed]] of [[total.runs]] ([[total.passrate]])
+
+[[for each failed result]]
+[[test.key]] [[test.name]] on [[environment]]: [[result.name]]
+[[end]]</code></pre>
+      <p class="text-muted mb-4">Each upload of a changed template becomes its next version. Templates for every space are managed in <strong class="text-text">Administration → Planner configuration → Test report templates</strong>.</p>
+      <h2 id="the-bugs-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. The Bugs page</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Bugs</strong> lists what testing found, open, waiting for a retest and closed, with the test and round each came from. They are ordinary bugs: they are on your boards and in every other report too.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ from content_goals import GOALS
 from content_devtools import DEVTOOLS
 from content_agents import AGENTS
 from content_checklists import CHECKLISTS
+from content_tests import TESTS
 from content_plugins import PLUGINS
 from content_safe import SAFE
 from content_flow import FLOW
@@ -44,6 +45,8 @@ from content_twostep import TWO_STEP
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
     ("2026-12-24", "Work types", "A work type can be kept off planning: its items stay off Plan, boards and planning reports, and still show in lists and search. See [Work types kept off planning](work-types.html#work-types-kept-off-planning)."),
+    ("2026-12-24", "Tests", "New with Enterprise: **Planner Tests**, a plugin that comes with Agile Planner. Test cases with versions in a library, plans and rounds with a board, a window for running tests with evidence and bugs filled in from the failed step, coverage of your stories, reports with your own Word and Excel templates, import from Excel and CSV, gadgets and search functions. See [Tests](tests.html)."),
+    ("2026-12-24", "Spaces", "Fixed: a deleted space made from the Scrumban template could stay in the database instead of being removed for good in the background."),
     ("2026-12-24", "Plugins", "Plugins can add columns to search results, pages in a browser tab of their own, and gadgets to dashboards; Checklists' three gadgets now show under **From plugins**. Configuration packs can bring workflows and place their fields, and give a space its own copy of a scheme it shares. A plugin can need an Enterprise licence, and administrators set how large its database may grow. See [Plugins in a space](plugins.html)."),
     ("2026-12-24", "Checklists", "The checklist settings are easier to use, in Space setup and in Planner configuration. Templates have a search, a view by work type and an editor where you drag lines into order; statuses are one short list; rules read as sentences, and a space can go back to following administration. Changes to statuses and rules are saved at once. Update the plugin to 1.1.0 to get this."),
     ("2026-12-24", "Checklists", "Fixed: a checklist in a work item's side panel could show huge icons and a lot of empty space when its styling did not load, for example while the server restarted. It now loads the styling again by itself and keeps its size. Update the plugin to 1.0.1 to get this."),
@@ -329,5 +332,5 @@ CHANGELOG_PAGE = [
 
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
-         + AGENTS + PLUGINS + CHECKLISTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
+         + AGENTS + PLUGINS + CHECKLISTS + TESTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)
