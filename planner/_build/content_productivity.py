@@ -15,7 +15,7 @@ PRODUCTIVITY = [
                 "The table shows the items the board shows, limited to the items you may see, in spaces where you hold **Search** (`search:use`). **Load more** brings the next page of rows.",
                 "**Group** groups the rows by assignee, status, priority or sprint, or not at all. A group's heading shows how many items it holds, how many are done and their total; click it to fold the group away. A board's table opens grouped by assignee.",
                 "**Estimate** is what the board estimates with: story points, the original estimate or tokens. A board that only counts items has no such column.",
-                "**Blocked** and **Unestimated** show how many items are blocked or have no estimate; click one to see only those. The faces in the space's header show one person's items, as on the Plan tab.",
+                "**Blocked** and **Unestimated** show how many items are blocked or have no estimate; click one to see only those. The faces in the space's header show one person's items, as on the Plan tab and the boards.",
                 "The **Total** line at the bottom counts every matching item. Sums and averages cover the first 10,000 items, and the table says so when there are more.",
                 "On a phone each item is a card, with **Sort** beside the other buttons.",
             ]),
