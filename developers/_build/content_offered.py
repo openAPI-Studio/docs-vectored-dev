@@ -168,7 +168,7 @@ OFFERED = [
     ("files-on-items", {
         "label": "Files on items", "title": "Keep files on items", "icon": "file",
         "desc": "Attach files to a product's items, such as a test run's log on a test case, with the product's storage and access checks.",
-        "keywords": ["files", "files:items", "storage.files", "PutFile", "ListFiles", "ReadFile", "LinkFile", "DeleteFile", "FilesUsage", "attachments", "quota"],
+        "keywords": ["files", "files:items", "storage.files", "PutFile", "ListFiles", "ReadFile", "LinkFile", "LinkUpload", "DeleteFile", "FilesUsage", "attachments", "quota"],
         "blocks": [
             offered_only("Files on items are kept", "`plugin_files_unsupported` at install"),
             P("A plugin can attach files to the product's items: a test run's log on a test case, an export on a board. The product keeps the files in its own storage, checks who may see and change each item, and deletes the files when the plugin's data is deleted."),
@@ -187,6 +187,14 @@ OFFERED = [
                 "`PutFile` and `DeleteFile` work from tasks and hooks, but in AI tools only from a write tool (`readOnly: false`) that an administrator has switched on, like artifact writes; from a read tool they fail with `permission_denied`.",
                 "A plugin only ever reaches its own files.",
                 "Files count as the plugin's data: the plugin's page lists them in its data summary, uninstalling asks whether to keep or delete them, **Restart and reset data** deletes them, and kept files are deleted with the other leftover data.",
+            ]),
+            H("Large files from outside"),
+            P("A tool or an API operation carries little: an AI agent's screenshot or a script's log often doesn't fit in the call. With plugin API 5, in products that offer it (the Agile Planner), give the caller an address for one file instead."),
+            CODE("link, err := guest.LinkUpload(item, \"checkout.png\")   // only in a call made for a change\n// give link.URL, link.Token and link.ExpiresAt to the caller, who sends:\n//   curl -X POST -H \"Authorization: Bearer $TOKEN\" --data-binary @checkout.png \"$URL\"\n// the file then has the id link.FileID"),
+            UL([
+                "The address takes one file, once, within 15 minutes, as the person the call is for, who must still be able to change the item then. A refused file (too large) leaves it usable.",
+                "Your size cap and quota apply as for any file. `GetFile(link.FileID)` answers `not_found` until the file is there.",
+                "The token is a credential: give it to the caller only, never store or log it.",
             ]),
             H("From the plugin's screens"),
             P("A screen lists, uploads and deletes as the viewer through the product's API, which takes a signed-in session only (API tokens and AI apps' tokens get 403 `plugin_files_session_only`): `GET` and `POST /api/plugin-files/{plugin}/items/{kind}/{id}` (multipart field `file`), `DELETE /api/plugin-files/{plugin}/files/{id}`. Each listed file has a `url` that opens it for that viewer for five minutes. Images (PNG, JPEG, GIF, WebP) open in place; other files download."),
