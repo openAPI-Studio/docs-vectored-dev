@@ -687,7 +687,8 @@ window.VC_NEW = {
    "start-a-task-yourself": "2026-12-24"
   },
   "developers/docs/screens.html": {
-   "permissions-of-your-own": "2026-12-04"
+   "permissions-of-your-own": "2026-12-04",
+   "while-a-screen-loads": "2026-12-24"
   },
   "forms/docs/access-control.html": {
    "access-levels": "2026-06-19",
