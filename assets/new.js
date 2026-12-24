@@ -978,6 +978,11 @@ window.VC_NEW = {
    "planning-in-a-scrumban-space": "2026-12-23",
    "the-plan-tab": "2026-12-19"
   },
+  "planner/docs/table-view.html": {
+   "change-several-items-at-once": "2026-12-24",
+   "rows-and-groups": "2026-12-24",
+   "sort-and-arrange-the-columns": "2026-12-24"
+  },
   "planner/docs/teams.html": {
    "official-teams": "2026-12-23",
    "team-goals": "2026-12-23",
