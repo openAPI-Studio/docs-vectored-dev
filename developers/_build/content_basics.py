@@ -395,6 +395,16 @@ BASICS = [
             H("A screen"),
             P("A screen is an ordinary HTML page. `connect()` from the UI SDK says hello to the product, applies its theme and the person's language, and keeps the frame's height right. Then the page talks to the product only through host methods."),
             FILE("ui/index.html", "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" href=\"kit.css\">\n</head>\n<body>\n  <main id=\"app\"></main>\n  <script type=\"module\">\n    import { connect } from './sdk.js';\n    import { h, render, messages, button } from './kit.js';\n\n    const dx = await connect();\n    const m = messages({\n      en: { title: 'Scan history', copy: 'Copy summary', copied: 'Copied' },\n      de: { title: 'Scan-Verlauf', copy: 'Zusammenfassung kopieren', copied: 'Kopiert' },\n    }, dx);\n\n    const draw = () => render(document.getElementById('app'),\n      h('h1', { text: m.t('title') }),\n      button(m.t('copy'), { onClick: async () => {\n        await dx.request('ui.copy', { text: 'Last scan: 3 findings' });\n        await dx.notify(m.t('copied'), 'success');\n      } }),\n    );\n    draw();\n    m.onChange(draw);\n  </script>\n</body>\n</html>\n"),
+            H("While a screen loads"),
+            P("From the click until your page is there, the product draws grey shapes in its place. Say what your screen looks like with `loading` on the slot (`requires.pluginApi: 6`), and the shapes match it:"),
+            FILE("plugin.yaml", "requires: {pluginApi: 6}\nui:\n  slots:\n    - id: page\n      slot: nav.page\n      label: {en: Scan history}\n      entry: ui/index.html\n      loading:\n        blocks: [tabs, toolbar, table]   # from top to bottom, 1 to 6\n        side: true                       # lines beside the last block, such as a folder tree\n        views:                           # optional: other shapes by the address's `view`\n          board: {blocks: [title, board]}\n"),
+            SHOT("screens-loading.png", "The outline of a screen with tabs, a toolbar, a column of folders and a table, drawn while it loads"),
+            UL([
+                "The blocks are `title`, `tabs`, `toolbar`, `text`, `table`, `board`, `list`, `cards`, `chart` and `form`. On a full page the last one goes on to the bottom.",
+                "`views` is for a screen that opens on different views, where the product passes the address's arguments on (Agile Planner: `dx.context.args.view`).",
+                "The product draws the shapes in the person's theme; none of your code runs for them. Without `loading` it draws a title and lines.",
+                "If the page reads data before it can draw, connect with `connect({ hold: true })` and call `dx.drawn()` after the first drawing. People then see one loading state, not two. After 10 seconds the page is shown in any case.",
+            ]),
             H("Looking like the product"),
             UL([
                 "Style only with the product's `--dx-*` variables (`--dx-color-text`, `--dx-color-primary`, `--dx-space-4`…). `connect()` sets them on the page and updates them when the person switches between light, dark and high contrast. `kit.css` styles common elements with them.",

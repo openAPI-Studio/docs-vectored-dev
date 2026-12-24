@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
     ("2026-12-24", "Plugins", "A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it. See [Plugins](plugins.html)."),
     ("2026-12-23", "Mobile", "Fixed: menus stay on the screen on a phone and scroll when they are long, and date and time boxes fit their form on an iPhone."),
     ("2026-12-23", "SBOMs", "**SPDX 3.0** documents (JSON-LD) and SPDX 2 documents written as YAML are read. Fixed: an SPDX tag-value document that lists files lost its described package and its dependency links; the package named by `documentDescribes` was not shown as the subject; CycloneDX components nested under the described component were missed; and files named `.cyclonedx.json` were not taken for SBOMs."),

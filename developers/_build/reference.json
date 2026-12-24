@@ -1,6 +1,6 @@
 {
-  "pluginApi": 5,
-  "sdkVersion": "1.5.0",
+  "pluginApi": 6,
+  "sdkVersion": "1.6.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
@@ -921,6 +921,11 @@
           "key": "data",
           "type": "*module.UISlotData",
           "doc": "Data are the data actions of a screen in a product's slot: what its frame may ask the plugin's backend to read or change, through the product (module.UISlotData)."
+        },
+        {
+          "key": "loading",
+          "type": "*module.UISlotLoading",
+          "doc": "Loading is the screen's outline, which the host draws while the frame loads (module.UISlotLoading); without one it draws a plain page."
         }
       ]
     },
