@@ -43,6 +43,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Work types", "A work type can be kept off planning: its items stay off Plan, boards and planning reports, and still show in lists and search. See [Work types kept off planning](work-types.html#work-types-kept-off-planning)."),
+    ("2026-12-24", "Plugins", "Plugins can add columns to search results, pages in a browser tab of their own, and gadgets to dashboards; Checklists' three gadgets now show under **From plugins**. Configuration packs can bring workflows and place their fields, and give a space its own copy of a scheme it shares. A plugin can need an Enterprise licence, and administrators set how large its database may grow. See [Plugins in a space](plugins.html)."),
     ("2026-12-24", "Boards", "New: the board's name above a board is a menu: switch between the space's boards, search all boards, or create one. A board made in a space brings its own tab and is shared with the space. See [Switching boards](boards.html#switching-boards)."),
     ("2026-12-24", "Boards", "Changed: the faces in a space's header show only on Plan, the boards and the table, where they now filter the Sprint and Flow boards too. Boards have one **New item** button, in the space's header; on the Sprint tab the new item goes into the sprint shown. See [Getting around](getting-around.html#inside-a-space)."),
     ("2026-12-24", "API", "New: `GET /api/planner/boards` searches by name with `q`."),
