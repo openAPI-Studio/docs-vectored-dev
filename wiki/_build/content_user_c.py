@@ -504,6 +504,9 @@ USER_C = [
         blocks=[
             P("When an administrator links the Wiki with [Agile Planner](../../planner/), you can show work items on pages, make items from a page, move an item to done by ticking its task, and find items in the search. Everything you see comes from Agile Planner as you: you only ever see the items you could open there."),
             NOTE("Nothing of Agile Planner shows until an administrator links the two (**Settings → Applications → Add application → Agile Planner**, see [Link another installation](oauth-applications.html#link-another-installation)) and you connect your own account. Without a link, none of the blocks, menu items or steps below appear."),
+            H("Open Agile Planner"),
+            P("While Agile Planner is linked, **Agile Planner** stands near the bottom of the sidebar, above the settings, and opens it in a new tab. You see it before you connect your account too. When several are linked, each is listed by its name. On a phone it is in the menu."),
+            SHOT("planner-menu-entry.png", "The sidebar with Agile Planner above Org settings"),
             H("Connect your account"),
             STEPS([
                 "Start|Open a page that shows work items and choose **Connect your account**, or go to **Profile → Connected apps → Linked installations**.",

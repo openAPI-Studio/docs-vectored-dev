@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-443 screenshots. Save each one into `wiki/assets/` using the
+444 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -581,6 +581,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Work items from Agile Planner
 
+- [ ] `planner-menu-entry.png`
+      The sidebar with Agile Planner above Org settings
 - [ ] `planner-work-item-chip.png`
       A work item chip in a paragraph, with its status
 - [ ] `planner-create-item.png`
