@@ -52,7 +52,11 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning</figcaption>
       </figure>
-      <h2 id="create-a-planning-board" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Create a planning board</h2>
+      <h2 id="turn-on-the-timeline" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Turn on the Timeline</h2>
+      <p class="text-muted mb-4">Open <strong class="text-text">Space setup → Features</strong> and choose <strong class="text-text">Turn on Timeline</strong>. This creates a planning board called Timeline over the whole space, shared with everyone who can open the space, and the tab appears at once. It needs <strong class="text-text">space:settings</strong> to open the page and <strong class="text-text">boards:create</strong> for the button, and isn't offered in an archived space.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>If you already have a planning board of your own here that is still private, the button is <strong class="text-text">Share it with the space</strong> instead: only you saw the tab until now, and sharing the board shows it to everyone.</li><li>Once the Timeline is on, the page links to it. To turn it off, delete the planning board under <strong class="text-text">Boards</strong>.</li><li>The same button is on the Timeline page itself when a space has no planning board yet.</li></ul>
+      <h2 id="create-a-planning-board" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Create a planning board</h2>
+      <p class="text-muted mb-4">Create one by hand for a narrower plan, one over several spaces, or one shared with chosen people.</p>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; Open <strong class="text-text">Boards</strong> under <strong class="text-text">My work</strong> and choose <strong class="text-text">Create board</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose the kind</span> &mdash; Pick <strong class="text-text">Planning</strong>, give it a name, and choose its space. A planning board over several spaces needs Pro.</li><li class="pl-2"><span class="text-text font-medium">Narrow it</span> &mdash; Optionally narrow it with a query, for example <span class="font-mono text-sm break-words">type in (epic, feature)</span>.</li><li class="pl-2"><span class="text-text font-medium">Create</span> &mdash; The board opens on the space's <strong class="text-text">Timeline</strong> tab.</li></ol>
       <figure class="shot mb-6">
         <img src="../assets/boards-create-planning.png" alt="The Create board dialog with Planning selected" loading="lazy"
@@ -67,9 +71,9 @@
         <figcaption class="text-xs text-muted mt-2">The Create board dialog with Planning selected</figcaption>
       </figure>
       <p class="text-muted mb-4">Opening a planning board from <strong class="text-text">Boards</strong> takes you to its space's Timeline tab. When a space has several planning boards, the tab lets you switch between them.</p>
-      <h2 id="the-tree" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The tree</h2>
+      <h2 id="the-tree" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The tree</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The tree starts at the top level the board's query finds. Open a row to load its children, down to subtasks; rows load 200 at a time (<strong class="text-text">Load more</strong>).</li><li>Items whose parent you can't see on the board are listed under <strong class="text-text">Under other parents</strong>.</li><li>A planning board draws at most 5,000 items. With more, it asks you to narrow its query or use a quick filter.</li><li>You see only items you may see. A dependency on an item you can't see is shown only as a lock with a count, and doesn't count towards warnings.</li></ul>
-      <h2 id="bars-and-dates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Bars and dates</h2>
+      <h2 id="bars-and-dates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Bars and dates</h2>
       <p class="text-muted mb-4">A bar runs from an item's start date to its end date, or between the date fields the board's admins chose. When a date is missing, the bar falls back, in order, to:</p>
       <ol class="text-muted mb-4 space-y-2 list-decimal pl-6"><li>the dates of the item's sprint,</li><li>the earliest start and latest end of the items below it on the board (its children, their children and so on),</li><li>its due date alone, shown as a diamond (a milestone).</li></ol>
       <p class="text-muted mb-4">Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning everything below it, so an Epic's bar covers its stories' sub-tasks too. Only items you can see count. The due date is marked on every row.</p>
@@ -87,7 +91,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The dates dialog of a row</figcaption>
       </figure>
-      <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Dependencies</h2>
+      <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Dependencies</h2>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Drag</span> &mdash; Drag from the dot at the end of a bar (or the smaller one before its start) to another bar. Where you drop chooses the timing.</li><li class="pl-2"><span class="text-text font-medium">Choose</span> &mdash; Pick the link <strong class="text-text">Type</strong> (for example <strong class="text-text">blocks</strong>), the <strong class="text-text">Timing</strong>, and which item waits (<strong class="text-text">Swap which item waits</strong>), then choose <strong class="text-text">Add</strong>. Hold Alt as you drop to skip this.</li></ol>
       <p class="text-muted mb-4">A line runs from the item others wait for to the item that waits, in the colour and dash of its <a href="dependencies.html#how-a-dependency-stands" class="text-cta hover:underline">health</a>. Choose a line, or press Enter or Space on it, to open its popover: the dependency in words, <strong class="text-text">Go to</strong> either item, <strong class="text-text">Edit</strong>, agreement buttons and <strong class="text-text">Remove</strong>, which asks you to confirm. Delete on a focused line goes straight to the confirmation. The row's link button (<strong class="text-text">Dependencies of …</strong>) lists its dependencies and adds, edits or removes them without dragging. Adding and removing needs <strong class="text-text">Link items</strong> (<span class="font-mono text-sm break-words">items:link</span>); the link shows on both items and in their history.</p>
       <p class="text-muted mb-4">A dependency on an item you can't see shows as a lock with a count on the bar, and nothing else about the hidden item.</p>
@@ -104,12 +108,12 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Dragging a dependency from one bar to another, and the type picker</figcaption>
       </figure>
-      <h2 id="warnings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Warnings</h2>
+      <h2 id="warnings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Warnings</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Colour</th><th>Means</th></tr></thead><tbody><tr><td>Red</td><td>A dependency of the item is in conflict because of the order of the dates: it starts (or finishes) before what it waits for is there. The warning clears once the item waited on is done</td></tr><tr><td>Amber</td><td>The item ends after its due date, or falls outside its parent's dates</td></tr></tbody></table></div>
       <p class="text-muted mb-4">Two bars that take their dates only from the same sprint are shown at risk on their line, not with a red warning. The CSV export's <span class="font-mono text-sm break-words">warnings</span> column keeps the earlier rule.</p>
-      <h2 id="group-filter-and-zoom" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Group, filter and zoom</h2>
+      <h2 id="group-filter-and-zoom" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Group, filter and zoom</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Zoom in <strong class="text-text">Days</strong>, <strong class="text-text">Weeks</strong>, <strong class="text-text">Months</strong> or <strong class="text-text">Quarters</strong>; <strong class="text-text">Today</strong> scrolls to today. Sprints and releases show as bands on the axis.</li><li>Quick filters work as on other boards.</li><li>Board admins can group the top rows by space, team, assignee or release. Rows past the board's groups are listed under <strong class="text-text">Other groups</strong>. People who read the spaces only as public readers see the board ungrouped when the grouping field isn't shown to them.</li></ul>
-      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Settings</h2>
+      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Settings</h2>
       <p class="text-muted mb-4">Board admins (<strong class="text-text">Change and delete boards</strong>) open <strong class="text-text">Planning board settings</strong> to choose the date fields bars run between (<strong class="text-text">Bars start at</strong>, <strong class="text-text">Bars end at</strong>: Start date and End date, or custom date fields), the grouping, the default zoom and the <a href="timeline-lines.html#line-settings" class="text-cta hover:underline">dependency line settings</a>. The board's name, query, sharing and quick filters are in the board's settings, as for other boards. Saving raises <span class="font-mono text-sm break-words">board.planning.update</span>, which a policy can refuse.</p>
       <figure class="shot mb-6">
         <img src="../assets/planning-board-settings.png" alt="The planning board settings dialog" loading="lazy"
@@ -123,13 +127,13 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The planning board settings dialog</figcaption>
       </figure>
-      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Export</h2>
+      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Export</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Export CSV</strong> saves every row you can see, in tree order, with its dates, the bar drawn, where its dates come from and its warnings, then three dependency columns: <span class="font-mono text-sm break-words">predecessors</span>, <span class="font-mono text-sm break-words">dependency_health</span> and <span class="font-mono text-sm break-words">dependency_slack</span>. It needs <strong class="text-text">Export search results</strong> (<span class="font-mono text-sm break-words">search:export</span>) in each of the board's spaces.</li><li><strong class="text-text">Export PNG</strong> saves a picture of the rows open now, with their dependency lines, under the same permission. A very large board is cut to the image's largest size, and the board tells you so.</li></ul>
-      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Keyboard and screen readers</h2>
+      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Keyboard and screen readers</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Bars and lines are buttons a screen reader names with the item, its dates and its warnings, or the dependency in words with its health.</li><li>On a focused bar: Left and Right move it, Shift with them changes the end, Alt the start, <strong class="text-text">D</strong> adds a dependency, <strong class="text-text">F</strong> shows only its chain, <strong class="text-text">[</strong> and <strong class="text-text">]</strong> go along the chain, Enter opens the item.</li><li>On a focused line: Enter or Space opens its popover, Delete removes it after you confirm. Escape clears a highlighted chain.</li></ul>
-      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Calendar layout</h2>
+      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Calendar layout</h2>
       <p class="text-muted mb-4">Switch <strong class="text-text">Layout</strong> to <strong class="text-text">Calendar</strong> to see the space's <a href="calendar.html" class="text-cta hover:underline">calendar</a> in the same tab.</p>
-      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Licence</h2>
+      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Licence</h2>
       <p class="text-muted mb-4">Planning boards are in Standard. A planning board over several spaces needs Pro.</p>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Planning cycles are not drawn on the axis yet.</p></div>
       </article>
