@@ -27,6 +27,10 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-23", "Calendars", "**Invite people to events**: people and groups get an email they can add to Outlook, Google or Apple Calendar, answer yes, maybe or no, and see who is coming. Events can have a place or a meeting link, and moving or cancelling one follows in people's own calendars. See [Invitations and reminders](calendar-invitations.html)."),
+    ("2026-12-23", "Calendars", "**Reminders** before events, by email or in the Wiki: up to three per event, and your own on any event you can see. See [Reminders](calendar-invitations.html#reminders)."),
+    ("2026-12-23", "Reviews", "Being asked for a review now comes by email, and reviews due and pages to keep up to date come in one morning email, before the date and not only after it. Choose what you get, and at which hour, under **Calendar and reviews** in your profile settings. See [Reminders](reviews.html#reminders)."),
+    ("2026-12-23", "Administration", "**Settings → Calendar emails**: turn invitation and reminder emails on or off, read answers people give in their calendar app, allow inviting people without an account at chosen domains, and limit how many emails a person may cause. See [Calendar emails](calendar-emails.html)."),
     ("2026-12-23", "Mobile", "Fixed on phones: **Starts** and **Ends** were too wide for the event form on an iPhone, and the **All day** switch was drawn out of shape."),
     ("2026-12-23", "Mobile", "Fixed on phones: the page's **⋯** menu and the editor's **Publish**, unpublished changes and **Insert** menus could run off the screen. They now stay on it and scroll when they are long."),
     ("2026-12-23", "Mobile", "Text selected on a page with a finger stays marked while you scroll, with two handles to select more or less. See [On a phone or tablet](selected-text.html#on-a-phone-or-tablet)."),

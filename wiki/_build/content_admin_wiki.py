@@ -615,7 +615,7 @@ admin:
             TABLE(["Wiki feature", "Tier"], [
                 ["Spaces, pages and the editor with its built-in blocks, drafts, versions, reviews, page restrictions, [access requests](access-requests.html), copies and templates", "Standard"],
                 ["Editing together, comments, attachments and videos, labels and page feedback", "Standard"],
-                ["Q&A, space calendars (several per space, My calendar, the calendar finder) and addresses for calendar apps", "Standard"],
+                ["Q&A, space calendars (several per space, My calendar, the calendar finder), [invitations and reminders](calendar-invitations.html) and addresses for calendar apps", "Standard"],
                 ["Imports (Confluence, Markdown) and exports (Word, PDF)", "Standard"],
                 ["Anonymous access to public spaces and questions", "Standard"],
                 ["Links with Agile Planner (**Settings → Applications → Link an instance**), for [work items from Agile Planner](agile-planner.html); people connect their own account on the other side. Links with anything else (Depotex included), links made by hand and links that act as a service account need Pro", "Standard"],
@@ -879,6 +879,71 @@ admin:
                 ["`wiki-analytics-retention`", "Nightly at 02:45 UTC (editable)", "Removes views and searches past their retention"],
             ]),
             P("They are listed in **Settings → Advanced → Scheduled jobs** ([Scheduled jobs](scheduler.html)). Days are UTC days: a reader far from UTC sees a day's views split at UTC midnight."),
+        ])),
+
+    # --------------------------------------------------------- calendar-emails
+    ("calendar-emails", dict(
+        label="Calendar emails", title="Calendar emails", icon="send",
+        desc="Turn invitation and reminder emails on or off, read the answers people give in Outlook, Google and Apple Calendar, and allow inviting people without an account",
+        keywords=["calendar email", "invitation", "invite", "reminder", "answer address", "accept", "decline", "outlook", "google calendar", "apple calendar",
+                  "inbound", "mail server", "delivery secret", "external", "guest", "without an account", "domains", "limit"],
+        blocks=[
+            H("Overview"),
+            P("People [invite each other to events](calendar-invitations.html) of the Wiki's calendars and are reminded of them by email. **Settings → Calendar emails** holds the choices for the whole installation; it needs the `settings:write` permission. Available on every licence tier."),
+            P("[Email](email.html) must be set up first. Until it is, invitations and reminders show in the Wiki only."),
+            SHOT("calendar-emails-settings.png", "Settings, Calendar emails: sending on, the answer address with its status and test, inviting people without an account at two domains, and the daily limit"),
+
+            H("Turn the emails on or off"),
+            STEPS([
+                "Open **Settings → Calendar emails**.",
+                ("Switch **Send invitations and reminders by email** on or off. It is on at first.", "calendar-emails.send"),
+                "Select **Save**.",
+            ], howto="turn-calendar-emails-on-or-off", task="Turn calendar invitation and reminder emails on or off"),
+            P("Off, people still see invitations and reminders in the Wiki. Each person can also turn their own emails off, under **Calendar and reviews** in their profile settings."),
+            P("The emails come from the Wiki's own sending address, with the name of the person who invited (**Nora Berg via Wiki**), so they pass your sender checks. Each person's email names only them: the addresses of the others are never in it."),
+
+            H("Answers from calendar apps"),
+            P("When someone presses Accept in Outlook, Google Calendar or Apple Calendar, the app sends the answer by email to the address the invitation came from. Give the Wiki an address it can read those answers at. Without one, people answer with the buttons in the email, which always works."),
+            STEPS([
+                "Choose a mailbox name your mail server or provider can hand over, such as `calendar@example.com`. Mail to `calendar+anything@example.com` must arrive too.",
+                "Open **Settings → Calendar emails**.",
+                ("Type it under **Answer address** and select **Save**.", "calendar-emails.answer-address"),
+                "Copy the delivery secret. It is shown only once; **Make a new secret** replaces it.",
+                "Set up your mail server to deliver each message to the address under **Your mail server delivers to** (below).",
+                ("Select **Send a test invitation**, open it in your calendar app and press Accept.", "calendar-emails.test"),
+                "Load the page again: it says **Working** and when the last answer was read.",
+            ], howto="read-answers-from-calendar-apps", task="Let the wiki read answers given in Outlook, Google or Apple Calendar"),
+            P("The mail server posts each message as it received it, with the envelope's recipient when it isn't in the message's own headers:"),
+            CODE("""curl -X POST 'https://wiki.example.com/api/calendar/answers?recipient=calendar%2Bk3v9@example.com' \\
+  -H 'Authorization: Bearer <delivery secret>' \\
+  -H 'Content-Type: message/rfc822' \\
+  --data-binary @message.eml"""),
+            UL([
+                "Postfix can pipe a mailbox to such a command; most email services have an inbound route that can call a web address.",
+                "The Wiki answers 202 for every message it could take in, with what became of it (`counted`, `test`, `unknown_address`, `old` and so on), so your mail server doesn't send it again.",
+                "Each invitation has its own address behind the `+`, signed by the Wiki. The answer counts for that person whatever the sender says, and a made-up address counts for nobody.",
+                "People invited before you set the address keep answering with the buttons in the email: their calendar app knows the event by its first sender.",
+                "The route takes up to 6,000 messages an hour from one network address.",
+            ]),
+
+            H("Invite people without an account"),
+            STEPS([
+                "Open **Settings → Calendar emails**.",
+                ("Switch on **Invite people without an account**.", "calendar-emails.outside"),
+                "Under **Only these domains**, add each domain people may be invited at, such as `partner.example`.",
+                "Select **Save**.",
+            ], howto="allow-inviting-people-without-an-account", task="Allow inviting people without an account to calendar events"),
+            P("It is off at first. On, anyone who can change an event can type an address at one of the domains. The person sees that event's title, time, place and notes in the email and on the answer page, and nothing else of the Wiki."),
+
+            H("Emails a person may cause in a day"),
+            P("Invitations, changes and cancellations count together, per person who made the change: 1,000 a day at first. Someone who reaches it can still save events that invite nobody. Reminders don't count."),
+
+            H("Events, policies and audit"),
+            UL([
+                "Inviting raises `calendar.event.invite`, which a [policy](policies.html) can refuse; answers raise `calendar.event.answer` and reminders `calendar.event.remind`. See [Events](events.html#calendar).",
+                "Saving this page is recorded in the [audit log](logging-and-audit.html), without the secret.",
+                "The emails are sent by [scheduled jobs](scheduler.html), once per cluster.",
+            ]),
         ])),
 
     # ---------------------------------------------------------- calendar-feeds

@@ -44,6 +44,7 @@ with one guide: every page is in `docs/`.
 | `content_goals.py` | Goals, key results and status updates |
 | `content_devtools.py` | Development tools: Git and CI/CD providers, repositories, an item's Development tab, the development workflow |
 | `content_agents.py` | AI agents: the agent queue, policies, wake requests, agent gadgets |
+| `content_checklists.py` | Planner Checklists, the built-in plugin |
 | `content_plugins.py` | Plugins in a space: what plugins add, configuration packs |
 | `content_flow.py` | Flow metrics and forecasts: the Insights flow reports, the Kanban flow strip, flow gadgets |
 | `content_safe.py` | SAFe: the Program tab, solution trains, portfolios |

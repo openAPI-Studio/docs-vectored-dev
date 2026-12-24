@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-443 screenshots. Save each one into `wiki/assets/` using the
+452 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -243,6 +243,8 @@ realistic but fictional names and figures rather than real people's data.
       Reviews in Page details: one reviewer approved, one was asked and the request is due on a date
 - [ ] `reviews-request.png`
       The Ask for a review dialog with a reviewer picked, a note and a date
+- [ ] `reviews-morning-email.png`
+      The morning email: two reviews asked of you, one overdue and one due today, and a page you keep up to date
 
 ## Page history &amp; versions
 
@@ -399,7 +401,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `calendar-events-type-picker.png`
       Quick add with the Type picker open: Meeting, Release, Deadline, Milestone, Holiday, Leave, Training, Maintenance, On call, Travel, Birthday and Other, each with its icon
 - [ ] `calendar-new-event.png`
-      New event: the title, What it is (the type: Release) and the calendar, then the days with All day and a weekly repeat on Mon, Wed and Fri that never ends, and the description
+      New event: the title, What it is and the calendar, the days with All day and the repeat, Where, Invite people and the description
 - [ ] `calendar-events-range-menu.png`
       Three days selected in the month view with the right-click menu: New event on these days, New event in, Add time off, the events on these days, and Move these events to other days…, Move to another calendar and Delete these events…
 - [ ] `calendar-events-shift.png`
@@ -410,6 +412,23 @@ realistic but fictional names and figures rather than real people's data.
       The full form with a monthly repeat: Monthly, every 1 month, On the 2nd Wednesday, and After a number of times, 10
 - [ ] `calendar-events-scope.png`
       Delete this repeating event?: Only Wed, Dec 9, This one and all later ones, Every one, and Delete
+
+## Invitations and reminders
+
+- [ ] `calendar-invitations-form.png`
+      The event form: where it is, the people invited, the search offering someone who can't open the space, the reminders and Save
+- [ ] `calendar-invitations-waiting.png`
+      My calendar with an invitation under Waiting for your answer, and the event's details with who is coming and Yes, Maybe and No
+- [ ] `calendar-invitations-email.png`
+      An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No
+- [ ] `calendar-invitations-answer-page.png`
+      The page an email's button opens: the event, the answer marked, Every time or only one day, a note and Send answer
+- [ ] `calendar-invitations-answers.png`
+      An event's details: 9 invited, the count of yes, maybe, no and waiting, and each person's answer
+- [ ] `calendar-invitations-tell.png`
+      Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people
+- [ ] `calendar-invitations-my-notifications.png`
+      Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice
 
 ## My calendar
 
@@ -878,6 +897,11 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `analytics-settings-health.png`
       Analytics → Content health: stale pages, open drafts, broken links, least helpful pages, searches with no results and Q&A
+
+## Calendar emails
+
+- [ ] `calendar-emails-settings.png`
+      Settings, Calendar emails: sending on, the answer address with its status and test, inviting people without an account at two domains, and the daily limit
 
 ## Calendar feeds
 

@@ -259,6 +259,7 @@ window.VC_NEW = {
   "planner/docs/ceremonies.html": "2026-12-14",
   "planner/docs/changelog.html": "2026-12-04",
   "planner/docs/chat-apps.html": "2026-12-14",
+  "planner/docs/checklists.html": "2026-12-23",
   "planner/docs/collaboration.html": "2026-12-06",
   "planner/docs/configuration-health.html": "2026-12-04",
   "planner/docs/csv-import.html": "2026-12-22",
@@ -387,6 +388,7 @@ window.VC_NEW = {
   "wiki/admin/automation.html": "2026-11-19",
   "wiki/admin/backups.html": "2026-11-19",
   "wiki/admin/branding-and-banners.html": "2026-11-19",
+  "wiki/admin/calendar-emails.html": "2026-12-24",
   "wiki/admin/calendar-feeds.html": "2026-11-19",
   "wiki/admin/confluence-import.html": "2026-11-19",
   "wiki/admin/database-credentials.html": "2026-11-22",
@@ -442,6 +444,7 @@ window.VC_NEW = {
   "wiki/docs/blogs.html": "2026-11-19",
   "wiki/docs/calendar-blocks.html": "2026-11-30",
   "wiki/docs/calendar-events.html": "2026-11-30",
+  "wiki/docs/calendar-invitations.html": "2026-12-24",
   "wiki/docs/calendar.html": "2026-11-19",
   "wiki/docs/changelog.html": "2026-11-19",
   "wiki/docs/comments.html": "2026-11-19",
@@ -642,10 +645,16 @@ window.VC_NEW = {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
   },
+  "developers/docs/planner.html": {
+   "personal-data": "2026-12-23",
+   "read-and-change-work-items": "2026-12-23",
+   "screens-that-read-and-save": "2026-12-23"
+  },
   "developers/docs/reference-go-sdk.html": {
    "extension-points-products-that-offer-them": "2026-12-04",
    "files-on-items-products-that-offer-them": "2026-12-04",
    "inbound-endpoints-products-that-offer-them": "2026-12-04",
+   "other-functions": "2026-12-23",
    "scheduled-tasks-products-that-offer-them": "2026-12-04"
   },
   "developers/docs/reference-manifest.html": {
@@ -1190,6 +1199,9 @@ window.VC_NEW = {
    "kee-and-ai-apps-in-q-a": "2026-12-22",
    "questions-about-a-page": "2026-12-22",
    "suggestions-from-kee": "2026-11-24"
+  },
+  "wiki/docs/reviews.html": {
+   "reminders": "2026-12-24"
   },
   "wiki/docs/search.html": {
    "filters": "2026-12-02",
