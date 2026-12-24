@@ -81,6 +81,8 @@
         <figcaption class="text-xs text-muted mt-2">The Story work type's page: its fields, with one added and the choice of which types to change</figcaption>
       </figure>
       <p class="text-muted mb-4">A work type you added can be deleted while no scheme offers it and no item uses it. The built-in types can be edited but not deleted.</p>
+      <h2 id="work-types-kept-off-planning" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Work types kept off planning</h2>
+      <p class="text-muted mb-4">Some work isn't planned in sprints: test cases, for example. When you add or edit a work type, turn on <strong class="text-text">Keep off Plan, boards and planning reports</strong>, and its items stay off Plan, boards and planning reports such as velocity, burndown and flow. They still show in lists, search, links, dashboards that search for them, and My work.</p>
       <figure class="shot mb-6">
         <img src="../assets/work-types-list.png" alt="The Work types tab: each type with its level, its number of fields and Edit" loading="lazy"
              class="rounded-lg border border-border"
@@ -105,7 +107,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Adding a work type: name, level and icon</figcaption>
       </figure>
-      <h2 id="work-type-schemes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Work type schemes</h2>
+      <h2 id="work-type-schemes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Work type schemes</h2>
       <p class="text-muted mb-4">A work type scheme is the set of work types a space offers, with the type new items start as. New spaces use the <strong class="text-text">Default</strong> scheme, which offers all seven built-in types with Story first; a space picks another in its settings (<a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>), as long as every type its items carry stays in the new scheme. Copy a scheme to start a new one from it.</p>
       <p class="text-muted mb-4">A scheme a space uses can't be deleted; the Default scheme can't be deleted at all. If a scheme is deleted while a space is being switched onto it, one of the two is refused: the delete as "in use", or the switch as an unknown scheme.</p>
       <figure class="shot mb-6">
@@ -120,11 +122,11 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Schemes tab with the Default scheme and a copy</figcaption>
       </figure>
-      <h2 id="names-in-other-languages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Names in other languages</h2>
+      <h2 id="names-in-other-languages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Names in other languages</h2>
       <p class="text-muted mb-4">Names and descriptions have a default text and an optional text per language. People who use Agile Planner in another language see that language's text, or the default when there is none.</p>
-      <h2 id="plugins-and-configuration-packs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Plugins and configuration packs</h2>
+      <h2 id="plugins-and-configuration-packs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Plugins and configuration packs</h2>
       <p class="text-muted mb-4">A configuration pack can add its own work types and add them to existing schemes. Installing the pack again adds nothing twice.</p>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Events</h2>
       <p class="text-muted mb-4">Changes to work types, levels and schemes raise <span class="font-mono text-sm break-words">work_type.change</span>, <span class="font-mono text-sm break-words">hierarchy_level.change</span> and <span class="font-mono text-sm break-words">work_type_scheme.change</span>, before and after the change. Policies can block a change before it happens; automation and plugins can react after it. Every change is also in the audit log. See <a href="events.html#work-types-and-hierarchy" class="text-cta hover:underline">Events</a>.</p>
       </article>
 

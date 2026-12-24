@@ -1,6 +1,6 @@
 {
-  "pluginApi": 3,
-  "sdkVersion": "1.3.0",
+  "pluginApi": 4,
+  "sdkVersion": "1.4.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
@@ -587,6 +587,11 @@
           "key": "maxDuration",
           "type": "string",
           "doc": "MaxDuration is the longest one run may take (\"10m\"; default 5m, at most the installation's maximum). A run still going then is stopped and counts as timed out."
+        },
+        {
+          "key": "onDemand",
+          "type": "bool",
+          "doc": "OnDemand lets the plugin start the task itself (host call tasks.run), on top of its schedule: work a person asked for that takes longer than a screen waits. Needs requires.pluginApi: 4."
         }
       ]
     },
@@ -823,6 +828,16 @@
           "key": "pluginApi",
           "type": "int",
           "doc": "PluginAPI is the lowest plugin API version (pkgfile.PluginAPI) the plugin needs; a server with an older one refuses the package."
+        },
+        {
+          "key": "license",
+          "type": "string",
+          "doc": "License is the licence tier the plugin needs, pro (every plugin's) or enterprise: below it the plugin doesn't activate, and an active one stops (license.go). Needs pluginApi 4 or later."
+        },
+        {
+          "key": "licenseEnded",
+          "type": "string",
+          "doc": "LicenseEnded is what an active plugin does while the licence lacks its tier: stop (the default) or read, which keeps its screens and other extension points answering calls that change nothing (license.go)."
         }
       ]
     },
@@ -1364,6 +1379,12 @@
         "file": "tasks.go"
       },
       {
+        "name": "StartTask",
+        "decl": "func StartTask(name string) error",
+        "doc": "StartTask makes one of the plugin's own tasks declared onDemand run now (usually within a second, once per cluster), for work a person asked for that takes longer than a call may. Keep what was asked in the plugin's database first, and let the screen read the progress the task writes there. Works only in calls made for a change; asked twice before it runs, it runs once. Needs requires.pluginApi: 4.",
+        "file": "tasks.go"
+      },
+      {
         "name": "TaskAgain",
         "decl": "func TaskAgain(state any) TaskResult",
         "doc": "TaskAgain ends a run keeping state and asks to run again soon: a batch of a long job is done and more is waiting.",
@@ -1457,7 +1478,7 @@
       },
       {
         "name": "ExtensionCall",
-        "decl": "type ExtensionCall struct {\n\tPoint            string `json:\"point\"`\n\tKey              string `json:\"key\"`\n\tScope            *Scope `json:\"scope,omitempty\"`\n\tViewer           int64  `json:\"viewer,omitempty\"`\n\tAccessGeneration string `json:\"accessGeneration,omitempty\"`\n\t// Write: the call is made for a change, so product calls that change\n\t// something work in it (CallProduct); in others they are refused.\n\tWrite    bool            `json:\"write,omitempty\"`\n\tConfig   json.RawMessage `json:\"config,omitempty\"`\n\tInput    json.RawMessage `json:\"input\"`\n\tSettings Settings        `json:\"settings\"`\n}",
+        "decl": "type ExtensionCall struct {\n\tPoint            string `json:\"point\"`\n\tKey              string `json:\"key\"`\n\tScope            *Scope `json:\"scope,omitempty\"`\n\tViewer           int64  `json:\"viewer,omitempty\"`\n\tAccessGeneration string `json:\"accessGeneration,omitempty\"`\n\t// Write: the call is made for a change, so product calls that change\n\t// something work in it (CallProduct); in others they are refused.\n\tWrite bool `json:\"write,omitempty\"`\n\t// ReadOnly: the licence no longer includes the plugin and it declared\n\t// requires.licenseEnded: read. Its database answers reads only; screens\n\t// say that nothing new can be done.\n\tReadOnly bool            `json:\"readOnly,omitempty\"`\n\tConfig   json.RawMessage `json:\"config,omitempty\"`\n\tInput    json.RawMessage `json:\"input\"`\n\tSettings Settings        `json:\"settings\"`\n}",
         "doc": "ExtensionCall is a call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.",
         "file": "extend.go"
       },
@@ -1928,12 +1949,14 @@
     "kv.incr",
     "kv.list",
     "kv.set",
+    "tasks.run",
     "viewer.can"
   ],
   "hostCallErrorCodes": [
     "failed",
     "invalid",
     "kv_full",
+    "license_required",
     "not_allowed",
     "not_found",
     "permission_denied",

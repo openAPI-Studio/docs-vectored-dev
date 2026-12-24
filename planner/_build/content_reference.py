@@ -564,7 +564,7 @@ REFERENCE = [
             CODE("curl -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" \\\n  -d '{\"type\":\"<work type ID>\",\"summary\":\"Fix the login page\",\"idempotency_key\":\"4f1c…\"}' \\\n  https://planner.example.com/api/planner/spaces/PAY/items"),
             H("Boards"),
             TABLE(["Method and path", "Permission", "What it does"], [
-                ["`GET /api/planner/boards`", "Signed in", "Boards you can open, including those you manage through `boards:manage` (`space`, `cursor`, `limit`)"],
+                ["`GET /api/planner/boards`", "Signed in", "Boards you can open, including those you manage through `boards:manage` (`space`, `q` for part of the name, `cursor`, `limit`)"],
                 ["`POST /api/planner/boards`", "`boards:create` in every space (several spaces: Pro)", "Create: `name`, `kind` (`scrum` or `kanban`), `spaces`, `query`, `config`, sharing"],
                 ["`GET /api/planner/boards/{uid}`", "Board viewers", "A board with its settings"],
                 ["`PUT /api/planner/boards/{uid}`", "Board admins", "Replace its settings; `version` is required (`409 board_changed` after someone else's save)"],
@@ -706,7 +706,7 @@ REFERENCE = [
             P("Writes by an API token need the `dashboards:share` scope; AI agent accounts can't write. Reasons: `query_unbounded` (a gadget's query must name spaces or be otherwise bounded), `gadget_overlap`, `gadget_invalid`, `dashboard_limit`, `dashboard_changed`, `anonymous_access_off`."),
             H("Table view, templates, recurring items and undo"),
             TABLE(["Method and path", "Permission", "What it does"], [
-                ["`POST /api/planner/table/rows`, `…/totals`, `…/export`", "`space:browse` (export: `search:export`)", "A page of rows (at most 200) with which cells you may edit; the exact count, counts per group, sums and averages over the first 10,000; CSV (at most 10,000 rows)"],
+                ["`POST /api/planner/table/rows`, `…/totals`, `…/export`", "`space:browse` (export: `search:export`)", "A page of rows (at most 200) with the sprint and parent by name and which cells you may edit; the exact count and how many are done, both per group too, sums and averages over the first 10,000; CSV (at most 10,000 rows)"],
                 ["`GET`, `POST /api/planner/views`; `GET`, `PATCH`, `DELETE …/views/{uid}`", "`space:browse`; `boards:create` to share with a space", "Saved views (at most 200 per person); change with `version`"],
                 ["`PUT /api/planner/spaces/{key}/default-view`", "`space:settings`", "Set or clear the space's default view"],
                 ["`GET`, `POST /api/planner/spaces/{key}/item-templates`; `GET`, `PATCH`, `DELETE /api/planner/item-templates/{uid}`", "`space:browse` / `templates:manage`", "Item templates (at most 500 per space, 50 children each)"],

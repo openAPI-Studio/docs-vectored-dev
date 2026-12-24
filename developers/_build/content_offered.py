@@ -144,6 +144,14 @@ OFFERED = [
                 ["`Settings`", "The plugin's settings."],
             ]),
             P("`guest.TaskDone()` ends a run without keeping state."),
+            H("Start a task yourself"),
+            P("Work a person asks for can take longer than a screen may wait: an import, a large export, copying thousands of rows. Declare the task with `onDemand: true` (plugin API 4) and start it from a call made for a change:"),
+            CODE("// in a screen's action declared write: true\nif err := saveRequest(c.Viewer, input); err != nil { // keep what was asked, and by whom, first\n\treturn guest.ExtensionError(err.Error())\n}\nerr := guest.StartTask(\"import\")"),
+            UL([
+                "It usually starts within a second, once across all servers, and still runs on its schedule too.",
+                "Started twice before it runs, it runs once. Started while it runs, it runs once more after.",
+                "The task has no person. Write its progress to your database, and let the screen read it from there.",
+            ]),
             UL([
                 "Make a run harmless to repeat. A run cut short because a server shut down, or because the plugin was deactivated or uninstalled, is recorded as `skipped`; after a shutdown the task is due again at once.",
                 "A run still going at its `maxDuration` is stopped and counts as `timeout`. Keep runs short and carry a cursor in the state with `TaskAgain`, which runs the task again right away, without waiting for the minimum interval between runs, at most 20 times in a row.",

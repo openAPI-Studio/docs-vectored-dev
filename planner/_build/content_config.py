@@ -149,6 +149,8 @@ CONFIG = [
             P("Taking a field off a work type keeps the values already on items. Sections, key fields and rules are still set in the [field layout](fields.html#field-layouts-and-layout-schemes). If you have several layout schemes, choose at the top which one you are changing."),
             SHOT("work-types-fields.png", "The Story work type's page: its fields, with one added and the choice of which types to change"),
             P("A work type you added can be deleted while no scheme offers it and no item uses it. The built-in types can be edited but not deleted."),
+            H("Work types kept off planning"),
+            P("Some work isn't planned in sprints: test cases, for example. When you add or edit a work type, turn on **Keep off Plan, boards and planning reports**, and its items stay off Plan, boards and planning reports such as velocity, burndown and flow. They still show in lists, search, links, dashboards that search for them, and My work."),
             SHOT("work-types-list.png", "The Work types tab: each type with its level, its number of fields and Edit"),
             SHOT("work-types-dialog.png", "Adding a work type: name, level and icon"),
             H("Work type schemes"),

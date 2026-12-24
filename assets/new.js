@@ -646,6 +646,9 @@ window.VC_NEW = {
    "private-spaces-and-dnf5": "2026-10-22",
    "vulnerabilities": "2026-10-22"
   },
+  "developers/docs/manifest.html": {
+   "licence-tier": "2026-12-24"
+  },
   "developers/docs/planner.html": {
    "personal-data": "2026-12-23",
    "read-and-change-work-items": "2026-12-23",
@@ -668,6 +671,9 @@ window.VC_NEW = {
   },
   "developers/docs/reference-slots-services.html": {
    "declarative-data": "2026-12-04"
+  },
+  "developers/docs/scheduled-tasks.html": {
+   "start-a-task-yourself": "2026-12-24"
   },
   "developers/docs/screens.html": {
    "permissions-of-your-own": "2026-12-04"
@@ -828,10 +834,14 @@ window.VC_NEW = {
    "where-things-went": "2026-12-23"
   },
   "planner/docs/boards.html": {
+   "switching-boards": "2026-12-24",
    "team-estimation": "2026-12-22"
   },
   "planner/docs/calendar.html": {
    "wiki-events-on-your-calendar": "2026-12-19"
+  },
+  "planner/docs/checklists.html": {
+   "statuses": "2026-12-24"
   },
   "planner/docs/collaboration.html": {
    "links-and-dates-in-text": "2026-12-22"
@@ -909,6 +919,10 @@ window.VC_NEW = {
    "api-token-scopes": "2026-12-14",
    "kee-studio": "2026-12-20"
   },
+  "planner/docs/plugins.html": {
+   "plugins-that-need-enterprise": "2026-12-24",
+   "room-for-a-plugin-s-data": "2026-12-24"
+  },
   "planner/docs/portfolios.html": {
    "budgets-and-limits": "2026-12-22",
    "priorities-and-okrs": "2026-12-22",
@@ -975,6 +989,11 @@ window.VC_NEW = {
    "planning-in-a-scrumban-space": "2026-12-23",
    "the-plan-tab": "2026-12-19"
   },
+  "planner/docs/table-view.html": {
+   "change-several-items-at-once": "2026-12-24",
+   "rows-and-groups": "2026-12-24",
+   "sort-and-arrange-the-columns": "2026-12-24"
+  },
   "planner/docs/teams.html": {
    "official-teams": "2026-12-23",
    "team-goals": "2026-12-23",
@@ -994,7 +1013,8 @@ window.VC_NEW = {
    "the-item-page": "2026-12-06"
   },
   "planner/docs/work-types.html": {
-   "edit-a-work-type-and-its-fields": "2026-12-23"
+   "edit-a-work-type-and-its-fields": "2026-12-23",
+   "work-types-kept-off-planning": "2026-12-24"
   },
   "planner/index.html": {
    "3-trademarks": "2026-12-22"
