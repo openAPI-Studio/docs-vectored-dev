@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-353 screenshots. Save each one into `planner/assets/` using the
+355 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -130,7 +130,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
-      A work item on its own page
+      A work item on its own page: the description, child items and links in the wide column, the fields and time at the side
+- [x] `item-page-status.png`
+      The status menu on a work item's page: each move with the status it leads to, and a box to find one
+- [x] `item-page-phone.png`
+      A work item's page on a phone: the status, the description and the fields in one column
 - [x] `item-create.png`
       The New work item dialog with its Fields menu
 
