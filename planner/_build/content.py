@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Boards", "Fixed: picking a Planning board that covers several spaces keeps you in the space you are in, instead of opening the first space's Timeline."),
     ("2026-12-24", "Work types", "A work type can be kept off planning: its items stay off Plan, boards and planning reports, and still show in lists and search. See [Work types kept off planning](work-types.html#work-types-kept-off-planning)."),
     ("2026-12-24", "Tests", "New with Enterprise: **Planner Tests**, a plugin that comes with Agile Planner. Test cases with versions in a library, plans and rounds with a board, a window for running tests with evidence and bugs filled in from the failed step, coverage of your stories, results from your build pipelines, checks that say whether a release is tested, reports with your own Word and Excel templates, an audit pack with the evidence, import from Excel, CSV and other test tools, automation steps, tools for Kee, gadgets and search functions. A space can hold a release back until its tests are done. See [Tests](tests.html)."),
     ("2026-12-24", "Spaces", "Fixed: a deleted space made from the Scrumban template could stay in the database instead of being removed for good in the background."),
