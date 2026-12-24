@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
     ("2026-12-24", "Work items", "A work item's full page is redesigned: everything on one page without tabs, one status button that lists the moves allowed now, fields changed in place at the side, child items as a table, a line for what needs attention, and a layout for every screen from a phone to a very wide one. The side panel is unchanged. See [The item page](work-items.html#the-item-page)."),
     ("2026-12-24", "Tests", "**AI agents can run tests** (Enterprise): give an agent runs of a round, and it goes through the steps, attaches what it saw and raises bugs. Its results are marked, and a space can ask a person to confirm them first. Tests, plans, rounds, results and reports also have a REST API. Update the **Planner Tests** plugin to 1.3.0 to get both. See [Tests through the API and AI agents](test-api.html)."),
     ("2026-12-24", "Plugins", "Plugins can add operations to the REST API, and offer their tools to AI apps and AI agents under their own names, when an administrator allows the **Plugins** toolset. API tokens and connected apps can now hold a plugin's permissions. See [Plugins, the API and AI apps](plugins.html#plugins-the-api-and-ai-apps)."),
