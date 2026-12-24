@@ -902,6 +902,9 @@ window.VC_NEW = {
    "pins": "2026-12-23",
    "working-with-the-menus": "2026-12-22"
   },
+  "planner/docs/goals.html": {
+   "the-goals-page": "2026-12-24"
+  },
   "planner/docs/import.html": {
    "the-jira-dry-run": "2026-12-22"
   },
