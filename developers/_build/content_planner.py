@@ -66,8 +66,8 @@ PLANNER = [
             CODE("guest.Extend(\"planner.api.operation\", \"api_finish\", func(c guest.ExtensionCall) guest.ExtensionResult {\n\tvar in struct {\n\t\tSpace struct{ ID int64; Key string } `json:\"space\"`\n\t\tInput struct{ Run int64; Result string } `json:\"input\"`\n\t}\n\t_ = json.Unmarshal(c.Input, &in)\n\tif !open(in.Input.Run) {\n\t\treturn guest.Extended(map[string]any{\"refused\": map[string]any{\"status\": 409, \"reason\": \"run_finished\", \"message\": \"This run is finished\"}})\n\t}\n\treturn guest.Extended(map[string]any{\"result\": finish(in.Input.Run, in.Input.Result)})\n})"),
             UL([
                 "The Planner checks the caller, the space, your permission (for an API token, also its scopes) and the arguments before it calls you. Arguments come from the path, then the query (`GET`, `DELETE`) or the JSON body, and unknown ones are refused.",
-                "Every method but `GET` is a change: only there can you write. A caller may send `Idempotency-Key`, and a repeated call within a day gets the first answer without reaching you.",
-                "`agent` in the call says that an AI agent account asks, and `app` the app it came through when known. Use it when agents' work follows rules of its own.",
+                "Every method but `GET` is a change: only there can you write. A caller may send `Idempotency-Key`, and a repeated call within a day gets the first answer without reaching you. When you didn't answer in time, the call is sent to you again with the same `retryKey`: pass it on to `items.create`, or look up what you wrote by it (together with the viewer and the operation), so nothing is made twice.",
+                "`agent` in the call says that an AI agent account or an outside AI app asks, and `app` the app it came through when known. Use it when agents' work follows rules of its own.",
                 "Check what the permission doesn't say: whether this person may see or change the very thing they name.",
             ]),
             H("Tools for AI apps and agents"),
