@@ -927,6 +927,9 @@ window.VC_NEW = {
    "api-token-scopes": "2026-12-14",
    "kee-studio": "2026-12-20"
   },
+  "planner/docs/planning-board.html": {
+   "turn-on-the-timeline": "2026-12-24"
+  },
   "planner/docs/plugins.html": {
    "plugins-that-need-enterprise": "2026-12-24",
    "room-for-a-plugin-s-data": "2026-12-24"
