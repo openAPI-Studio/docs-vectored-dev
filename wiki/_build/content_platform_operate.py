@@ -78,6 +78,9 @@ _WIKI_EVENTS = [
         ['`page.review.decide`', 'before, after', 'yes · policies', 'A review request on a wiki page is answered by its reviewer (state approved or changes) or cancelled by the person who asked or a space admin (cancelled).'],
         ['`page.review.request`', 'before, after', 'yes · policies', 'Someone who edits a wiki page asks another editor of the space to review its draft, optionally by a date (one event per reviewer).'],
         ['`page.review_by.set`', 'before, after', 'yes · policies', 'Someone who edits a wiki page sets the date it should be reviewed by, or clears it.'],
+        ['`page.review_by.check`', 'before, after', 'yes · policies', "Someone who edits a wiki page checked it by its review-by date and says it is still right, with the next date to check it."],
+        ['`dashboard.default.update`', 'before, after', 'yes · policies', "An administrator sets the dashboard everyone in the organization starts with, or goes back to the product's own."],
+        ['`dashboard.announcement.update`', 'before, after', 'yes · policies', "An administrator writes, changes or takes down the announcement on the dashboard."],
         ['`page.review_by.due`', 'after', 'no', "A wiki page's review-by date is reached (once per date, by the hourly reminder job). Space automations can start on it."],
         ['`page.schedule.cancel`', 'before, after', 'yes · policies', 'Someone who edits a wiki page cancels its scheduled publish, or the scheduled publish is dropped without being made (its draft or title changed, its maker no longer edits the space, the publish was refused); a drop raises the after-event only.'],
         ['`page.schedule.set`', 'before, after', 'yes · policies', 'Someone who edits a wiki page schedules its draft to be published at a time (or moves the time). The publish itself raises page.publish, as the person who scheduled it.'],
@@ -836,7 +839,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             TABLE(["Job", "Schedule", "What it does", "You can"], [
                 ["`wiki-scheduled-publish`", "Every minute", "Publishes drafts whose [scheduled publish](drafts-and-publishing.html) time has come, as the person who scheduled them, while that person is still active and still edits the space. A publish that can never succeed drops the schedule and tells them; a passing failure is tried again", "Run now"],
                 ["`wiki-review-reminders`", "Hourly at :20", "Alerts reviewers once when the date a [review](reviews.html) was asked for has passed", "Change schedule, run now"],
-                ["`wiki-review-by-reminders`", "Hourly at :25", "Tells the person who set a page's review-by date (or the space's admins, when that person can no longer edit it), once, when that date has passed", "Change schedule, run now"],
+                ["`wiki-review-by-reminders`", "Hourly at :25", "Tells the person who looks after a page's review-by date (or the space's admins, when that person can no longer edit it), once, when that date has passed", "Change schedule, run now"],
                 ["`wiki-page-trash-purge`", "Daily at 03:35", "Removes pages that have been in a space's trash for more than 30 days, for good", "Change schedule, run now"],
                 ["`wiki-draft-snapshots`", "Every minute", "Saves a snapshot of drafts that changed, for a page's draft history (once a draft has been idle for 2 minutes, or every 10 minutes while people keep editing)", "Run now"],
                 ["`wiki-draft-snapshot-cleanup`", "Every hour", "Deletes draft snapshots older than 30 days", "Run now"],

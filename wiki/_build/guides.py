@@ -39,7 +39,7 @@ SHARED = ["changelog", "api-tokens", "two-step-verification", "oauth-application
           "workbench", "workbench-api", "workbench-automations", "workbench-cookbook", "workbench-troubleshooting"]
 
 USER_GROUPS = [
-    ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "two-step-verification", "alerts",
+    ("Start here", ["getting-started", "home-and-navigation", "dashboard", "search", "profile-and-notifications", "two-step-verification", "alerts",
                     "api-tokens", "@admin"]),
     ("Spaces & pages", ["spaces", "covers", "space-sidebar", "space-looks", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
                         "page-history-and-versions", "selected-text", "comments", "editing-together", "copies-and-templates",

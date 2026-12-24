@@ -59,7 +59,7 @@ USER_A = [
 
             H("The sidebar"),
             TABLE(["Entry", "What it opens"], [
-                ["**Dashboard**", "Your dashboard: the newest posts of the blogs you follow and of your spaces, and widgets from plugins."],
+                ["**Dashboard**", "What waits for you, what people did and the cards you chose. See [Your dashboard](dashboard.html)."],
                 ["**Spaces**", "Every space you can see. See [Spaces](spaces.html)."],
                 ["**Blogs**", "Posts from every space's blog you can read. See [Space blogs](blogs.html#the-company-blogs-page)."],
                 ["**Q&A**", "Questions and answers for your organization, when you may read them. See [Q&A](qna.html)."],
