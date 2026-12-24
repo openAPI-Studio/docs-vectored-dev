@@ -564,7 +564,7 @@ REFERENCE = [
             CODE("curl -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" \\\n  -d '{\"type\":\"<work type ID>\",\"summary\":\"Fix the login page\",\"idempotency_key\":\"4f1c…\"}' \\\n  https://planner.example.com/api/planner/spaces/PAY/items"),
             H("Boards"),
             TABLE(["Method and path", "Permission", "What it does"], [
-                ["`GET /api/planner/boards`", "Signed in", "Boards you can open, including those you manage through `boards:manage` (`space`, `cursor`, `limit`)"],
+                ["`GET /api/planner/boards`", "Signed in", "Boards you can open, including those you manage through `boards:manage` (`space`, `q` for part of the name, `cursor`, `limit`)"],
                 ["`POST /api/planner/boards`", "`boards:create` in every space (several spaces: Pro)", "Create: `name`, `kind` (`scrum` or `kanban`), `spaces`, `query`, `config`, sharing"],
                 ["`GET /api/planner/boards/{uid}`", "Board viewers", "A board with its settings"],
                 ["`PUT /api/planner/boards/{uid}`", "Board admins", "Replace its settings; `version` is required (`409 board_changed` after someone else's save)"],

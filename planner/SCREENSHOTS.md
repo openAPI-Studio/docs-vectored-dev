@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-342 screenshots. Save each one into `planner/assets/` using the
+343 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -150,12 +150,14 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Boards & backlog
 
-- [ ] `boards-list.png`
+- [x] `boards-list.png`
       The boards list with a Scrum and a Kanban board
 - [ ] `space-default-board.png`
       A Scrum space's Sprint tab showing its default board
 - [ ] `space-settings-default-board.png`
       Space setup, Default board
+- [x] `boards-menu.png`
+      The board menu, with a search across spaces, Create board and All boards
 - [ ] `boards-board.png`
       A Kanban board with WIP limits, a quick filter and swimlanes
 - [ ] `boards-move-dialog.png`
@@ -345,7 +347,7 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `planning-board-overview.png`
       The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
-- [ ] `boards-create-planning.png`
+- [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
       The dates dialog of a row
