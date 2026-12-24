@@ -977,6 +977,7 @@ window.VC_NEW = {
    "wiki-integration": "2026-12-14"
   },
   "planner/docs/search-and-filters.html": {
+   "find-your-saved-filters": "2026-12-24",
    "more-you-can-ask-in-a-query": "2026-12-20"
   },
   "planner/docs/spaces.html": {
