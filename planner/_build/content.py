@@ -44,6 +44,12 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-24", "Work items", "A work item's page shows every parent above it with its type's icon, and **Tree** opens the parents, the items beside it and the items under it. See [Where the item is](work-items.html#where-the-item-is)."),
+    ("2026-12-24", "Work items", "**Activity** shows each changed field with its old and new value, and **Show changes** compares a changed description word by word. See [What changed](work-items.html#what-changed)."),
+    ("2026-12-24", "Work items", "The watch button on a work item's page opens a list of everyone who watches the item, where you can add and remove people. See [Watching and votes](collaboration.html#watching-and-votes)."),
+    ("2026-12-24", "Work items", "A work item's page opens with far fewer requests to the server. Child items show their type's icon, the Team field looks like the other fields until you point at it, and a plugin with nothing on an item waits under **Add**."),
+    ("2026-12-24", "Work items", "Fixed: a description that was cleared, written again and then changed once more could fail to save."),
+    ("2026-12-24", "Plugins", "**Space plugins** has one switch per plugin that turns everything it adds to the space on or off. **Choose parts** still switches one part. See [Plugins in a space](plugins.html)."),
     ("2026-12-24", "Tests", "**Automated tests show what happened** (Enterprise): a build lists every test in it with links, a test of your code opens with why it failed, its last output and its last 20 builds, and an automated test in the library starts with its code and results. On work items, the **Tests** section has room around it. An administrator updates **Planner Tests** to 1.4.0 to get it."),
     ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
     ("2026-12-24", "Work items", "Fixed: **Child items** on a work item's full page showed an error instead of the list."),
