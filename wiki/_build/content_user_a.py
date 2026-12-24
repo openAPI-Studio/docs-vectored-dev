@@ -65,6 +65,7 @@ USER_A = [
                 ["**Q&A**", "Questions and answers for your organization, when you may read them. See [Q&A](qna.html)."],
                 ["**Calendar**", "My calendar: the calendars you chose from every space, with scheduled publishes and review-by dates. Each space has its own under **Calendars** in its sidebar. See [Calendars](calendar.html)."],
                 ["**Analytics**", "Who reads what. Shown only when your licence includes analytics. See [Analytics](analytics.html)."],
+                ["**Agile Planner**", "Your organization's Agile Planner, in a new tab. Near the bottom, shown only while an administrator has linked one. See [Work items from Agile Planner](agile-planner.html#open-agile-planner)."],
                 ["**Org settings** / **Settings**", "At the bottom, for people who manage the installation. See [Settings reference](settings-reference.html)."],
             ]),
             P("Pages that installed [plugins](plugins.html) add are listed under **Plugins** in the sidebar. The button at the top left folds the sidebar. On a phone the sidebar opens from the menu button instead."),
