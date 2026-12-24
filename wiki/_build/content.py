@@ -26,7 +26,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
-    ("2026-12-24", "Plugins", "The **Call limits** card on a plugin's page sets how large the plugin's database may grow. A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it."),
+    ("2026-12-24", "Plugins", "A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it."),
     ("2026-12-24", "Agile Planner", "A linked **Agile Planner** has its own entry in the sidebar, which opens it in a new tab. See [Open Agile Planner](agile-planner.html#open-agile-planner)."),
     ("2026-12-23", "Calendars", "**Invite people to events**: people and groups get an email they can add to Outlook, Google or Apple Calendar, answer yes, maybe or no, and see who is coming. Events can have a place or a meeting link, and moving or cancelling one follows in people's own calendars. See [Invitations and reminders](calendar-invitations.html)."),
     ("2026-12-23", "Calendars", "**Reminders** before events, by email or in the Wiki: up to three per event, and your own on any event you can see. See [Reminders](calendar-invitations.html#reminders)."),

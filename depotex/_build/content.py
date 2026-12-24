@@ -57,7 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
-    ("2026-12-24", "Plugins", "The **Call limits** card sets how large a plugin's database may grow. A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it. See [Plugins](plugins.html)."),
+    ("2026-12-24", "Plugins", "A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it. See [Plugins](plugins.html)."),
     ("2026-12-23", "Mobile", "Fixed: menus stay on the screen on a phone and scroll when they are long, and date and time boxes fit their form on an iPhone."),
     ("2026-12-23", "SBOMs", "**SPDX 3.0** documents (JSON-LD) and SPDX 2 documents written as YAML are read. Fixed: an SPDX tag-value document that lists files lost its described package and its dependency links; the package named by `documentDescribes` was not shown as the subject; CycloneDX components nested under the described component were missed; and files named `.cyclonedx.json` were not taken for SBOMs."),
     ("2026-12-23", "SBOMs", "SBOMs made from lockfiles now read `bun.lock`, `deno.lock`, `pylock.toml`, NuGet's `packages.lock.json` and `gradle.lockfile` too. Fixed: development-only packages of a lockfile shipped inside a package were listed as if installed with it, pnpm lockfiles of version 5 gave wrong versions for packages with peers, and a Poetry, uv or PDM package installed from a git repository or a folder was checked as the PyPI package of the same name."),

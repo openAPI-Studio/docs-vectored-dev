@@ -36,6 +36,8 @@ PLUGINS = [
             ]),
             H("Plugins that need Enterprise"),
             P("A plugin can need an Enterprise licence. It can be installed with Pro, but not activated, and its page under **System and access → Plugins** says which licence it needs. When a licence no longer includes an active plugin, the plugin stops, or, when it is made for that, still shows what it holds without letting anyone add or change anything. Nothing is deleted, and it works again as soon as the licence includes it."),
+            H("Room for a plugin's data"),
+            P("A plugin that keeps a database asks for a size of its own. If it needs more, set **Database size (MB)** on the plugin's page, under **Settings → Call limits**. At its limit the plugin can only read and delete, and super admins get an alert."),
             H("Plugin field types"),
             P("A plugin field type stores its values like one of the built-in kinds (text, keyword, number, date, people or option), so they are searched, sorted and shown the same way. To add one, choose **Add field** in **Planner configuration → Fields**, pick a type marked *(from a plugin)*, then under **Field type from** choose the plugin's type. A field whose plugin is no longer active says **A field type no active plugin offers now**. Values are edited with the built-in editor of their kind; a plugin's own editor isn't drawn yet."),
             P("Plugins may also declare calendar layers, link previews, Git or CI providers, importers, space templates, item actions and bulk actions; Agile Planner doesn't draw or call these yet."),
