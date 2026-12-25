@@ -22,7 +22,7 @@ SPRINT_BOARD = [
                 "**Ceremonies**: the review, refinement, story map, retrospectives and calendar ([Ceremonies](ceremonies.html)).",
                 "**Board settings** opens the [board's settings](board-settings.html).",
                 "**Backlog**, on a board opened outside its space. In the space, the backlog is on the [Plan tab](sprints.html#the-plan-tab), and [releases](releases.html) have their own page.",
-                "**New item**, in the space's header, opens New work item; the new item goes into the sprint shown. On the board's own page the button is **Add item**, in the board's header.",
+                "**Add item**, on the board's own page, opens New work item; the new item goes into the sprint shown. In a space, use **Create** in the top bar or press C: the new item goes to the backlog, and you move it into the sprint on the [Plan tab](sprints.html#the-plan-tab).",
                 "**Dependencies (3)**, when the sprint's cards name open dependencies, opens the space's [dependency board](dependency-board.html) on that sprint.",
             ]),
             NOTE("A board over several spaces, opened on its own page, has no single space: it stands beside the main navigation without a space's menu, and **Add item**, **Standup view** and **Ceremonies** are left out there."),
@@ -95,7 +95,7 @@ KANBAN_BOARD = [
                 "A tag with the program on a board of a multi-team program, and \"Service target 6 days\" when the board has a [service target](board-settings.html#ageing-scope-and-suggestions).",
                 "**Backlog** opens the board's backlog. In a space with a **Plan** tab it is there only while the board keeps its first column in the backlog, and opens that tab.",
                 "**Board settings** opens the [board's settings](board-settings.html).",
-                "**Add item** opens New work item, on the board's own page. In a space, use **New item** in the space's header.",
+                "**Add item** opens New work item, on the board's own page. In a space, use **Create** in the top bar or press C; the board's backlog page has **New item**.",
             ]),
             H("The summary line"),
             UL([
