@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pages and the page tree — Wiki Docs</title>
-  <meta name="description" content="Reading a page, creating pages, page status, moving pages and the trash">
+  <meta name="description" content="Reading a page, creating pages, page status, rearranging pages in the side panel or in Space settings, and the trash">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -34,7 +34,7 @@
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><polyline points="15 2 15 7 20 7"/></svg></div>
       <h1 class="vc-h1">Pages and the page tree</h1>
-      <p class="vc-lede">Reading a page, creating pages, page status, moving pages and the trash</p>
+      <p class="vc-lede">Reading a page, creating pages, page status, rearranging pages in the side panel or in Space settings, and the trash</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
@@ -107,7 +107,7 @@
       </figure>
       <h2 id="the-page-tree" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The page tree</h2>
       <p class="text-muted mb-4">The left side of a space lists its pages as a tree. The arrow next to a page shows or hides the pages under it. Readers see published pages only; editors see every page, with a badge for drafts and pages in review.</p>
-      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A page can be at most 100 levels deep.</li><li>Titles are unique within a space: two pages can't share a title (case is ignored).</li><li>Editors can move a page up or down among its neighbours with the buttons next to it in the tree.</li></ul>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A page can be at most 100 levels deep.</li><li>Titles are unique within a space: two pages can't share a title (case is ignored).</li><li>Editors rearrange pages right in the tree. See <a href="#rearrange-pages-in-the-side-panel" class="text-cta hover:underline">Rearrange pages in the side panel</a>.</li></ul>
       <h2 id="creating-a-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Creating a page</h2>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">In the space, choose <strong class="text-text">New page</strong> above the tree (a top-level page), or <strong class="text-text">Add a page</strong> on a page (a page under it).</span></li><li class="pl-2"><span class="text-text font-medium">Enter the <strong class="text-text">Title</strong>. Under <strong class="text-text">Start from</strong>, keep <strong class="text-text">Empty page</strong> or pick a template: one of the space's or one from the library. A template can create a whole tree of pages. See <a href="copies-and-templates.html" class="text-cta hover:underline">Copies and templates</a>.</span></li><li class="pl-2"><span class="text-text font-medium"><strong class="text-text">Create page</strong> (or <strong class="text-text">Create 6 pages</strong> for a template with pages). The page opens in the <a href="editor.html" class="text-cta hover:underline">editor</a>.</span></li><li class="pl-2"><span class="text-text font-medium">Write the page, then select <strong class="text-text">Publish</strong> so readers can see it.</span></li></ol>
       <p class="text-muted mb-4">A new page starts as a draft: only people who can edit pages in the space see it until it is published. See <a href="drafts-and-publishing.html" class="text-cta hover:underline">Drafts and publishing</a>.</p>
@@ -129,7 +129,67 @@
         <figcaption class="text-xs text-muted mt-2">Move: choose the page to put it under and where among its neighbours</figcaption>
       </figure>
       <p class="text-muted mb-4">The pages under it move with it. A page can't go under itself or one of its own pages, and a published page can only go under a published page. Its address stays the same.</p>
-      <h2 id="deleting-and-the-trash" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Deleting and the trash</h2>
+      <h2 id="rearrange-pages-in-the-side-panel" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Rearrange pages in the side panel</h2>
+      <p class="text-muted mb-4">Everyone who can edit pages in a space can rearrange them in its page tree. A move is saved at once, for everyone, and the message that confirms it has <strong class="text-text">Undo</strong>. People who only read the space don't see the dots or the moves.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and rest the pointer on a page in the tree. After a moment six dots show beside it.</span></li><li class="pl-2"><span class="text-text font-medium">Drag the page. A line shows where it lands between two pages; move the pointer left to take it out a level.</span></li><li class="pl-2"><span class="text-text font-medium">To put it under a page, drop it on the middle of that page, which lights up. Hold it over a closed page to open it.</span></li><li class="pl-2"><span class="text-text font-medium">Let go to move it, or press <strong class="text-text">Escape</strong> to leave it where it was. <strong class="text-text">Undo</strong> in the message puts it back.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/pages-hierarchy-drag.png" alt="Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">pages-hierarchy-drag.png</p>
+          <p class="text-xs text-muted max-w-md">Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Without dragging, open <strong class="text-text">⋯</strong> next to the page, also on a phone:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>In the ⋯ menu</th><th>Keys, with the page's link focused</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Move up</strong>, <strong class="text-text">Move down</strong></td><td>Alt+Shift+↑, Alt+Shift+↓</td><td>Trades places with the page above or below</td></tr><tr><td><strong class="text-text">Move under “…”</strong></td><td>Alt+Shift+→</td><td>Puts it under the page above it</td></tr><tr><td><strong class="text-text">Move out one level</strong></td><td>Alt+Shift+←</td><td>Puts it right after the page it was under</td></tr><tr><td><strong class="text-text">Move to…</strong></td><td></td><td>Picks any page of the space, or the top level</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/pages-hierarchy-menu.png" alt="A page&#x27;s ⋯ menu in the side panel with the moves and their keys" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">pages-hierarchy-menu.png</p>
+          <p class="text-xs text-muted max-w-md">A page's ⋯ menu in the side panel with the moves and their keys</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A page's ⋯ menu in the side panel with the moves and their keys</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>While you drag, a page that can't take the one you hold turns red and says why: a published page can't go under a draft, nothing goes under a whiteboard, and a page can't go under itself.</li><li>A page moved under a <a href="page-locks.html" class="text-cta hover:underline">locked page</a> gets that lock, so fewer people may see or edit it. The Wiki asks before it moves the page.</li><li>Pages locked so that you can't edit them stay where they are.</li><li>A <a href="mirror-spaces.html" class="text-cta hover:underline">mirror space</a> follows its source, so its pages can't be rearranged.</li></ul>
+      <h2 id="rearrange-many-pages-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Rearrange many pages at once</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Space settings → Page hierarchy</strong> shows the space's whole tree on one page, for everyone who can edit its pages. Nothing changes for others until you save, and all moves are saved together or not at all.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the space and select <strong class="text-text">Space settings</strong> in its sidebar.</span></li><li class="pl-2"><span class="text-text font-medium">Select <strong class="text-text">Page hierarchy</strong> under <strong class="text-text">Content</strong> in the settings list.</span></li><li class="pl-2"><span class="text-text font-medium">Drag pages by their six dots, or use <strong class="text-text">⋯</strong> next to a page. Tick several pages to move them together with <strong class="text-text">Move to…</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">For a page far down the tree, type part of its title in <strong class="text-text">Find a page</strong> and use its <strong class="text-text">⋯</strong> menu.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Review</strong> to see each page's old and new place, then <strong class="text-text">Save hierarchy</strong>. <strong class="text-text">Discard</strong> throws the moves away.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/pages-hierarchy-settings.png" alt="Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">pages-hierarchy-settings.png</p>
+          <p class="text-xs text-muted max-w-md">Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/pages-hierarchy-review.png" alt="Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">pages-hierarchy-review.png</p>
+          <p class="text-xs text-muted max-w-md">Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Moved pages are marked <strong class="text-text">Moved</strong> with where they were.</li><li>One save holds up to 200 moved pages. Save, then go on.</li><li>If someone else moved pages meanwhile, nothing is saved: the page loads the new order and puts your moves on it where they still fit, for you to check and save again.</li></ul>
+      <div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Path</th><th>Permission</th><th>What it does</th></tr></thead><tbody><tr><td>GET</td><td><span class="font-mono text-sm break-words">/api/spaces/{key}/hierarchy</span></td><td>Edit pages</td><td>The space's live pages you may see, without their text, in pages of up to 1,000 (<span class="font-mono text-sm break-words">limit</span>, <span class="font-mono text-sm break-words">cursor</span>)</td></tr><tr><td>POST</td><td><span class="font-mono text-sm break-words">/api/spaces/{key}/hierarchy</span></td><td>Edit pages</td><td>Up to 200 <span class="font-mono text-sm break-words">moves</span> of <span class="font-mono text-sm break-words">{id, parentId, afterId or last, fromParentId}</span>, applied in order, all or none. A <span class="font-mono text-sm break-words">parentId</span> of <span class="font-mono text-sm break-words">null</span> is the top level. An error names the page it is about; <span class="font-mono text-sm break-words">page_changed</span> when a page is no longer under <span class="font-mono text-sm break-words">fromParentId</span></td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Each page that gets a new parent raises <span class="font-mono text-sm break-words">page.move</span>, which <a href="../admin/policies.html" class="text-cta hover:underline">policies</a> can refuse; a new order alone raises nothing. See <a href="events.html#pages" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="deleting-and-the-trash" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Deleting and the trash</h2>
       <p class="text-muted mb-4"><strong class="text-text">Delete</strong> on a page moves it, and every page under it, to the space's trash. Deleted blog posts and whiteboards go there too. The <strong class="text-text">Trash</strong> tab of the space's settings lists them, with how many pages each holds, when they were deleted and when they will be removed for good. Search it by title (a page deleted together with its parent is found too) and show only pages, blog posts or whiteboards.</p>
       <figure class="shot mb-6">
         <img src="../assets/pages-trash.png" alt="Trash: deleted pages with Restore and Delete for good" loading="lazy"
