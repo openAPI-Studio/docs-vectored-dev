@@ -27,6 +27,9 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Alerts", "Alerts about blog posts, events, unlocked pages and space exports and imports have readable categories, also in the filters of the notifications page."),
+    ("2026-12-25", "Dashboard", "While you customise the dashboard, **Cancel** and **Done** stay in view when the page scrolls."),
+    ("2026-12-25", "Search", "Fixed: the previews under search results show plain words. They used to show signs such as **##** and table lines. See [Search](search.html)."),
     ("2026-12-25", "Kee", "Fixed: on a phone, the round **Ask Kee** button opens at the first tap after you move it. It used to need a second tap."),
     ("2026-12-25", "Kee", "Kee finds a person by name when a space admin asks **Why can't Robin see this page?**, also someone whose role comes from a group or who has none. It used to need them on the space's member list. See [Check why someone can see a page](spaces.html#check-why-someone-can-see-a-page)."),
     ("2026-12-25", "Settings", "**Settings → General** no longer offers settings for package links, which the Wiki doesn't have, and its examples and those on **Email** show a Wiki address."),
