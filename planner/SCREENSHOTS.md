@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-369 screenshots. Save each one into `planner/assets/` using the
+371 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -653,13 +653,17 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Forms and requests
 
-- [ ] `forms-builder.png`
-      The form builder: questions with a condition, who can send it, and the options
-- [ ] `forms-tab.png`
-      A space's Forms tab with a public form and its actions
-- [ ] `forms-fill-public.png`
-      A public form with the CAPTCHA and the email address
-- [ ] `portal.png`
+- [x] `forms-new.png`
+      Choosing what a new form starts with
+- [x] `forms-builder.png`
+      The form editor: a question open in place, and the form's settings beside it
+- [x] `forms-banner.png`
+      The banner picker with the ready-made patterns
+- [x] `forms-tab.png`
+      A space's Forms tab: a public form, one that needs taking over and one that is off
+- [x] `forms-fill-public.png`
+      A public form with its banner
+- [x] `portal.png`
       A space's request portal
 - [ ] `settings-email-intake.png`
       Planner configuration → Email intake

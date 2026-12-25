@@ -905,6 +905,10 @@ window.VC_NEW = {
   "planner/docs/flow-metrics.html": {
    "flow-figures-on-kanban-boards": "2026-12-23"
   },
+  "planner/docs/forms.html": {
+   "edit-a-form": "2026-12-25",
+   "give-a-form-a-banner": "2026-12-25"
+  },
   "planner/docs/getting-around.html": {
    "administration": "2026-12-22",
    "my-overview": "2026-12-23",
