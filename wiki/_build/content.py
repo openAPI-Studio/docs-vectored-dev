@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Alerts", "Alerts about blog posts, events, unlocked pages and space exports and imports have readable categories, also in the filters of the notifications page."),
     ("2026-12-25", "Dashboard", "While you customise the dashboard, **Cancel** and **Done** stay in view when the page scrolls."),
     ("2026-12-25", "Search", "Fixed: the previews under search results show plain words. They used to show signs such as **##** and table lines. See [Search](search.html)."),
     ("2026-12-25", "Kee studio", "Fixed: every action under **What it may do** now has a clear name and a short description, in English and German, and the arrow on the send button under **Try it** is centred. See [Make an agent](kee-studio.html#make-an-agent)."),
