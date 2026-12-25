@@ -27,7 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
-    ("2026-12-25", "Kee limits and usage", "The usage report shows the whole name of each feature. On a phone, long names wrap."),
+    ("2026-12-25", "Kee limits and usage", "The usage report shows the whole name of each feature, and numbers the rows by person while names are hidden."),
     ("2026-12-25", "HTML blocks", "HTML blocks that Kee writes use the colours of the theme, so they follow light and dark."),
     ("2026-12-25", "Clusters", "During an upgrade from a version such as 1.9 to 1.10, the upgraded server now takes the lead. Before, 1.10 counted as older than 1.9."),
     ("2026-12-25", "Audit log", "**Settings → Logging & profiling → Audit log** shows a readable name for every action in the wiki and its settings, in English and German, with the code beneath it."),
