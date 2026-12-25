@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Tests", "**Planner Tests 1.5.0**: people on the pages of the tests plugin show with their profile picture, also in the tester filter and where you pick testers. An administrator updates the plugin in its settings."),
     ("2026-12-24", "Fields", "**A colour and an icon for each priority**: choose them in Priority's default context, and boards, lists, menus and work items use them. See [A priority's colour and icon](fields.html#a-priority-s-colour-and-icon)."),
     ("2026-12-24", "Fields", "Options of a field, priorities included, can be translated: choose the pencil beside an option and open **Translations**. See [Contexts and options](fields.html#contexts-and-options)."),
     ("2026-12-24", "Boards", "Fixed: priorities you added or renamed now show under their own names on boards, in the board's filter and lanes, on the Plan tab and in stand-ups. Cards mark the top two priorities of your list, whatever they are called."),
