@@ -76,7 +76,7 @@ PLUGINS = [
             ]),
             H("Plugins, the API and AI apps"),
             UL([
-                "A plugin can add operations to the [REST API](rest-api.html#plugin-operations), and tools for [AI apps](ai-apps.html) and [AI agents](agents.html). They work only in spaces where the plugin is on.",
+                "A plugin can add operations to the [REST API](rest-api.html#plugin-operations), and tools for [AI apps](ai-apps.html) and [AI agents](agents.html). They work only in spaces where the plugin is on. A space admin can switch them on or off on their own: **REST API operations** and **Kee tools**, under **Choose parts** in **Space setup → Plugins**.",
                 "Each needs one of the plugin's own permissions, from the person's role in the space. An API token must name that permission too: pick it when you make the token.",
                 "An AI agent holds a plugin's permission only when the plugin offers it to agents and the agent's role in the space has it.",
                 "For a large file, a plugin can give an app or script an address that takes one file, once, within 15 minutes.",

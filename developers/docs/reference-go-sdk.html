@@ -39,7 +39,7 @@
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.6.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
+      <p class="text-muted mb-4">The Go SDK is the <span class="font-mono text-sm break-words">guest</span> package of the module <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go</span> (<a href="../downloads/plugin-sdk-go-1.7.0.zip" class="text-cta hover:underline">download</a>). It builds with the standard Go toolchain for <span class="font-mono text-sm break-words">GOOS=wasip1 GOARCH=wasm</span>. Import it as <span class="font-mono text-sm break-words">vectored.dev/plugin-sdk/go/guest</span>.</p>
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm .
 # or let pluginpack build, then zip and sign:
 pluginpack pack -dir . -key signing.key -out my-plugin.zip</code></pre>
