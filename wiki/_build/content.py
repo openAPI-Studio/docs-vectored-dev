@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Editor", "When you scroll the side panel of the editor, such as the list of versions under History, the content no longer shows through the row of tabs."),
     ("2026-12-25", "Editor", "A file card pasted from another page shows its file right away. Before, it could say File removed until you reloaded the page."),
     ("2026-12-25", "Kee limits and usage", "The usage report shows the whole name of each feature, and numbers the rows by person while names are hidden."),
     ("2026-12-25", "HTML blocks", "HTML blocks that Kee writes use the colours of the theme, so they follow light and dark."),
