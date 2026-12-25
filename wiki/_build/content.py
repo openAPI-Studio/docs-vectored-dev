@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Setup wizard", "After **Complete setup**, the wizard waits until the server has restarted before it opens the sign-in page, so the first sign-in works at once."),
     ("2026-12-25", "Dashboard", "Fixed: Kee's summary of what changed since your last visit names each page once under a line. A page that was changed and commented on was there twice."),
     ("2026-12-25", "Alerts", "Alerts about blog posts, events, unlocked pages and space exports and imports have readable categories, also in the filters of the notifications page."),
     ("2026-12-25", "Dashboard", "While you customise the dashboard, **Cancel** and **Done** stay in view when the page scrolls."),
