@@ -15,7 +15,7 @@ DASHBOARDS = [
             SHOT("dashboards-my-overview.png", "My overview: figures and lists of your own work, then the work in your spaces"),
             H("Creating a dashboard"),
             STEPS([
-                "Start it|Open **All dashboards** and choose **Create dashboard**, or, for a space's dashboard, choose it on the space's **Dashboards** page.",
+                "Start it|Open **All dashboards** and choose **Create dashboard**, or, for a space's dashboard, choose it in the header of the space's **Dashboards** page.",
                 "Pick a start|Name it and pick **Empty** or a template: **Team sprint**, **Delivery overview**, **Support and service levels**, **Release readiness** or **Several teams**. A template asks for the space, board or release it is about and leaves out gadgets your licence doesn't include.",
                 "Change it|The dashboard opens. Choose **Edit** to add, move and set up gadgets, then **Save**.",
             ]),

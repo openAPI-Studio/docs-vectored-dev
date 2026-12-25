@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Spaces", "Changed: **New release**, **New component** and **Create dashboard** are in the page's header on a space's **Releases** and **Dashboards** tabs, where **New item** was. See [Creating and releasing](releases.html#creating-and-releasing)."),
     ("2026-12-25", "Boards", "Fixed: a board with many cards no longer lets the page scroll on into empty space below the footer."),
     ("2026-12-25", "Work items", "Changed: **New item** shows only where the backlog is: on a space's **Plan** tab and on a board's own backlog page. On the other tabs, use **Create** in the top bar or press C; an item created from the Sprint tab goes to the backlog, not into the sprint shown. See [Creating a work item](work-items.html#creating-a-work-item)."),
     ("2026-12-25", "Boards", "Fixed: a Kanban board that keeps no backlog no longer shows a **Backlog** link that leads to an error. Opened directly, its backlog page says that the board has none and links to the setting that turns it on. See [The backlog](boards.html#the-backlog)."),
