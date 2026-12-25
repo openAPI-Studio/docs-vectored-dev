@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Releases", "**Browse** beside every release and component, and **Browse items** on a release's page, open **All work items** with the query already filled in. See [Browsing the items](releases.html#browsing-the-items)."),
     ("2026-12-25", "Kee", "Fixed: on a phone, the round **Ask Kee** button opens at the first tap after you move it. It used to need a second tap."),
     ("2026-12-25", "Spaces", "Changed: **New release**, **New component** and **Create dashboard** are in the page's header on a space's **Releases** and **Dashboards** tabs, where **New item** was. See [Creating and releasing](releases.html#creating-and-releasing)."),
     ("2026-12-25", "Boards", "Fixed: a board with many cards no longer lets the page scroll on into empty space below the footer."),
