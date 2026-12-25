@@ -895,6 +895,7 @@ window.VC_NEW = {
    "wiki-integration": "2026-12-14"
   },
   "planner/docs/fields.html": {
+   "a-priority-s-colour-and-icon": "2026-12-25",
    "formulas-and-roll-ups": "2026-12-20",
    "rules-that-show-hide-or-require-a-field": "2026-12-20",
    "team-fields": "2026-12-23",
