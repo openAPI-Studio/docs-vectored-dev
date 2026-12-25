@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 CHANGELOG = [
     ("2026-12-25", "Kee", "Fixed: on a phone, the round **Ask Kee** button opens at the first tap after you move it. It used to need a second tap."),
     ("2026-12-25", "Kee", "Fixed: **Shorten**, **Improve** and Kee's other writing help no longer stop with **The model reached its length limit** on short text when the model thinks for a long time before it writes."),
+    ("2026-12-25", "Editor", "Fixed: opening a page to look at it no longer shows **1 unpublished change**. It happened with pages that end in a list or a table, and with imported pages the first time someone opened them."),
     ("2026-12-25", "Kee studio", "Fixed: every action under **What it may do** now has a clear name and a short description, in English and German, and the arrow on the send button under **Try it** is centred. See [Make an agent](kee-studio.html#make-an-agent)."),
     ("2026-12-25", "Pages", "**Rearrange pages by dragging them in the side panel**: people who can edit a space's pages change their order or put them under another page, with **Undo**; the **⋯** menu and Alt+Shift with the arrow keys do the same. See [Rearrange pages in the side panel](pages-and-the-page-tree.html#rearrange-pages-in-the-side-panel)."),
     ("2026-12-25", "Spaces", "New **Space settings → Page hierarchy**: the whole page tree on one page. Move many pages, review the changes and save them together. See [Rearrange many pages at once](pages-and-the-page-tree.html#rearrange-many-pages-at-once)."),
