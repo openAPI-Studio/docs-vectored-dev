@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-362 screenshots. Save each one into `planner/assets/` using the
+365 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -71,6 +71,12 @@ realistic but fictional names and figures rather than real people's data.
       Adding a Team from a list field and choosing the teams on its list
 - [x] `fields-team-item.png`
       A work item with its Team and a Teams field called Supporting teams
+- [x] `fields-priority-context.png`
+      Adding a context to Priority for bugs in one space, offering three of the five priorities with High as the default
+- [x] `fields-option-translations.png`
+      Renaming a priority, with its name in German under Translations
+- [x] `fields-priority-look.png`
+      Choosing a colour and an icon for a priority in Priority's default context
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
 - [ ] `fields-layout-rules.png`
