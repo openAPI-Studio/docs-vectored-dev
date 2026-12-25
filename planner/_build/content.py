@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Wiki integration", "A space's **Docs** tab with nothing connected yet has a **Get started** button, and you choose its Wiki spaces from a list you can search and tick. See [The Docs tab](wiki-integration.html#the-docs-tab)."),
     ("2026-12-25", "Wiki integration", "Fixed: the pages list of the **Docs** tab shows all pages at once instead of one at a time with **Load more**."),
     ("2026-12-25", "Wiki integration", "Fixed: pages in the **Docs** tab showed as plain text, without their blocks, for up to a day after the linked Wiki was updated."),
     ("2026-12-25", "Wiki integration", "The **Docs** tab shows Wiki pages the way the Wiki does: covers, pictures, tables, panels, work item lists and more. A page changed in the Wiki updates while you read it, **Show changes** marks what is new, and a dot in the list marks pages changed since you read them. See [Read a page](wiki-integration.html#read-a-page)."),
