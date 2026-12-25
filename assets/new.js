@@ -960,6 +960,7 @@ window.VC_NEW = {
    "the-program-s-setting": "2026-12-22"
   },
   "planner/docs/releases.html": {
+   "browsing-the-items": "2026-12-25",
    "putting-work-in-a-release": "2026-12-23"
   },
   "planner/docs/rest-api.html": {
