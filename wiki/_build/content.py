@@ -27,6 +27,11 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Slides", "After you select Present, the arrow keys, Space, Home and End move the slides right away, on the page and in the editor."),
+    ("2026-12-25", "Slides", "The big numbers on a slide made by Kee stay in one piece: longer values get more room or smaller type instead of breaking in the middle of a word."),
+    ("2026-12-25", "Files", "The settings button on a File, Attachments list or Gallery block opens its settings again."),
+    ("2026-12-25", "Files", "The File dialog, and \"Images I choose\" in the Gallery dialog, list the page's files again instead of saying they couldn't be loaded."),
+    ("2026-12-25", "Files", "On a phone, a file card shows the file's name in full width, with its buttons below it."),
     ("2026-12-25", "Editor", "**Layout** works on a selected picture: it goes into the first column, with room for words next to it."),
     ("2026-12-25", "Editor", "The **Full screen** button stays in view at the end of the toolbar when the side panel is open."),
     ("2026-12-25", "Editor", "**Escape** closes the **Add a link** panel in the editor."),
