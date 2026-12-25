@@ -83,7 +83,7 @@ DATABASE_OWNER_ROLE=depotex"""),
             ]),
             H("Kubernetes and the Helm chart"),
             P("The [Helm chart](helm-chart.html)'s built-in PostgreSQL is set up with two logins from the start: `prime-secrets.sh init` puts both URLs in the app secret, and the chart sets the owner role."),
-            CODE("""deploy/helm/prime-secrets.sh rotate-db -n depotex -r depotex"""),
+            CODE("""./prime-secrets.sh rotate-db -n depotex -r depotex"""),
             UL([
                 "`rotate-db` gives the login the servers aren't using a new password and makes it the preferred one in the secret. Run it twice to change both. The password is hashed before it is sent to PostgreSQL, so it can't end up in the database's statement log.",
                 "With `backend.database.secretAsFile: true` the pods read the secret as files and pick the change up themselves. Without it, restart the server pods when convenient (`kubectl rollout restart statefulset`): until then they keep running on the other login.",

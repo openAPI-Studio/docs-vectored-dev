@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Install", "The Helm chart is published at `oci://ghcr.io/openapi-studio/charts/depotex`, and the server and web app images at `ghcr.io/openapi-studio`, with no sign-in needed: `helm pull` the chart to get `prime-secrets.sh`, and install or upgrade by version. See [Install with Helm](helm-chart.html)."),
     ("2026-12-25", "SBOM", "Fixed: the server's log files no longer contain the full address of a shared SBOM. Links opened before this update can still be in older log files; revoke them if people who shouldn't open them can read those."),
     ("2026-12-25", "Backups", "Fixed: taking a backup on Amazon S3 or MinIO storage no longer stops the server."),
     ("2026-12-24", "Plugins", "Updates to built-in plugins are offered on their rows in Settings → Plugins, with an Updates tab and Update all; another build of the installed version is offered as Reinstall, no longer as an update to the same version. See [Plugins](plugins.html)."),
