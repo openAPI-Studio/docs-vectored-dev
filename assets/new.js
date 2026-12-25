@@ -521,6 +521,9 @@ window.VC_NEW = {
   "depotex/admin/deployment-modes.html": {
    "add-redis-to-a-running-installation": "2026-11-21"
   },
+  "depotex/admin/helm-chart.html": {
+   "1-get-the-chart": "2026-12-25"
+  },
   "depotex/admin/plugins.html": {
    "built-in-plugins": "2026-12-02"
   },
