@@ -35,7 +35,7 @@ ADMIN_NEW = [
 
 # In docs/, listed in both sidebars.
 SHARED = [
-    "changelog", "advisories", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories", "api-tokens", "two-step-verification", "oauth-applications", "repositories", "spaces",
+    "changelog", "advisories", "advisory-adalflow-hijacked-release", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories", "api-tokens", "two-step-verification", "oauth-applications", "repositories", "spaces",
     "repository-settings", "quarantine", "blocklist", "sbom", "events", "vibe-artifacts",
 ]
 
@@ -47,7 +47,7 @@ USER_GROUPS = [
     ("Formats", ["formats", "maven", "npm", "pypi", "go", "helm", "nuget", "cargo", "apt", "yum", "terraform",
                  "huggingface", "git-lfs", "composer", "rubygems", "conda", "conan", "docker", "raw"]),
     ("Security & supply chain", ["sbom", "quarantine", "blocklist", "vibe-artifacts"]),
-    ("Security advisories", ["advisories", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories"]),
+    ("Security advisories", ["advisories", "advisory-adalflow-hijacked-release", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories"]),
     ("Notifications & integrations", ["alerts", "events", "oauth-applications"]),
     ("What's new", ["changelog"]),
 ]
@@ -62,7 +62,7 @@ ADMIN_GROUPS = [
     ("Repositories", ["spaces", "repositories", "upstreams", "repository-settings"]),
     ("Security", ["security-hardening", "two-step-verification", "quarantine", "blocklist", "integrity", "sbom", "vibe-artifacts",
                   "policies", "logging-and-audit"]),
-    ("Security advisories", ["advisories", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories"]),
+    ("Security advisories", ["advisories", "advisory-adalflow-hijacked-release", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories"]),
     ("Operate", ["system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin", "events",
                  "automation", "plugins"]),
     ("Help", ["known-issues", "faq", "support", "changelog"]),

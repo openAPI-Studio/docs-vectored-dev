@@ -111,6 +111,7 @@ window.VC_NEW = {
   "depotex/admin/upstreams.html": "2026-11-02",
   "depotex/admin/users-and-directories.html": "2026-11-02",
   "depotex/docs/advisories.html": "2026-12-04",
+  "depotex/docs/advisory-adalflow-hijacked-release.html": "2026-12-25",
   "depotex/docs/advisory-gguf-chat-template-malware.html": "2026-12-04",
   "depotex/docs/advisory-pymilvus-hijacked-release.html": "2026-12-23",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
@@ -1147,6 +1148,13 @@ window.VC_NEW = {
   },
   "wiki/admin/scheduler.html": {
    "kee-jobs": "2026-11-22"
+  },
+  "wiki/admin/sizing.html": {
+   "a-bigger-machine-or-more-servers": "2026-12-25",
+   "everything-on-one-machine-for-trials-and-tests": "2026-12-25",
+   "recommended-sizes-one-server": "2026-12-25",
+   "recommended-sizes-two-or-more-servers": "2026-12-25",
+   "rules-for-production": "2026-12-25"
   },
   "wiki/admin/upgrades.html": {
    "new-blocks-during-an-upgrade": "2026-11-21"
