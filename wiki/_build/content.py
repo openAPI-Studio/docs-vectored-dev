@@ -27,6 +27,12 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Blocks", "In a spreadsheet table, the cursor stays in the cell after you enter a value or formula in the bar, so you can choose its number format right away."),
+    ("2026-12-25", "Automations", "A notification step without a message no longer fails; the alert names the page or the space."),
+    ("2026-12-25", "Outside AI apps", "The list of registered apps no longer shows an error right after you switch apps on."),
+    ("2026-12-25", "Settings", "The texts of Backups, Storage, Automation rules and the setup wizard no longer mention repositories and artifacts, which the wiki doesn't have."),
+    ("2026-12-25", "Licensing", "A limit in full use now says **At the limit** instead of **Over limit**."),
+    ("2026-12-25", "Kee studio", "Try it, with Start over, stays in view below the top bar while you scroll the settings of an agent."),
     ("2026-12-25", "Slides", "After you select Present, the arrow keys, Space, Home and End move the slides right away, on the page and in the editor."),
     ("2026-12-25", "Slides", "The big numbers on a slide made by Kee stay in one piece: longer values get more room or smaller type instead of breaking in the middle of a word."),
     ("2026-12-25", "Files", "The settings button on a File, Attachments list or Gallery block opens its settings again."),
