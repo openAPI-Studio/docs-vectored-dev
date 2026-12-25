@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Settings", "**Settings → General** no longer offers settings for package links, which the Wiki doesn't have, and its examples and those on **Email** show a Wiki address."),
     ("2026-12-25", "Space looks", "Fixed: **Settings → Space looks** lists every space, so super admins can allow custom CSS and widgets for a space that never had them, and **Find a space** finds one by its name or key. See [Settings for super admins](space-looks.html#settings-for-super-admins)."),
     ("2026-12-25", "Kee", "Fixed: **Shorten**, **Improve** and Kee's other writing help no longer stop with **The model reached its length limit** on short text when the model thinks for a long time before it writes."),
     ("2026-12-25", "Kee studio", "Fixed: every action under **What it may do** now has a clear name and a short description, in English and German, and the arrow on the send button under **Try it** is centred. See [Make an agent](kee-studio.html#make-an-agent)."),
