@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-371 screenshots. Save each one into `planner/assets/` using the
+375 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -112,12 +112,20 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Workflows
 
-- [ ] `settings-workflows.png`
-      Planner configuration → Workflows: the workflows, their published version and drafts, and status migrations
-- [ ] `settings-workflow-editor.png`
-      The workflow editor: a transition with a condition, a validator and a post function
-- [ ] `settings-workflow-mapping.png`
-      Choosing where items in a removed status go before publishing
+- [x] `settings-workflows.png`
+      Planner configuration → Workflows: each workflow's statuses, how many schemes use it, its version, and status migrations
+- [x] `settings-workflow-new.png`
+      The New workflow dialog: ready-made starts, each shown with its statuses
+- [x] `settings-workflow-editor.png`
+      The workflow map with a move selected: its name, where it starts and leads, and its rules in the panel at the side
+- [x] `settings-workflow-table.png`
+      The Table view: the moves from each status to each other status
+- [x] `settings-workflow-status.png`
+      A status selected on the map: the moves out and in, and the fields required while an item is there
+- [x] `settings-workflow-try.png`
+      Try it: a pretend item in To do, the moves a member is offered, and what happened so far
+- [x] `settings-workflow-mapping.png`
+      Publishing a version without a status: what changes, and where its items go
 
 ## Workflow schemes
 

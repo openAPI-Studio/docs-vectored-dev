@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Workflows", "The workflow editor is redesigned. A workflow opens as a map of its statuses and the moves between them: drag to connect and place them, and change a move's rules as plain sentences at the side. New: undo, drafts that save by themselves, a table view, **Try it** to walk a pretend item through the draft, ready-made starts for a new workflow, a list of what changes before you publish, and older versions you can open and copy back. See [Workflows](workflows.html)."),
     ("2026-12-25", "Releases", "**Browse** beside every release and component, and **Browse items** on a release's page, open **All work items** with the query already filled in. See [Browsing the items](releases.html#browsing-the-items)."),
     ("2026-12-25", "Kee", "Fixed: on a phone, the round **Ask Kee** button opens at the first tap after you move it. It used to need a second tap."),
     ("2026-12-25", "Spaces", "Changed: **New release**, **New component** and **Create dashboard** are in the page's header on a space's **Releases** and **Dashboards** tabs, where **New item** was. See [Creating and releasing](releases.html#creating-and-releasing)."),
