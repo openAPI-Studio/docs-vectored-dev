@@ -673,6 +673,8 @@ USER_C = [
             SHOT("calendar-planner-dates.png", "My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark"),
             H("Search"),
             P("The [search](search.html) lists **Work items** from Agile Planner next to pages, for people who connected their account. Selecting one opens it in Agile Planner."),
+            H("Your pages in Agile Planner"),
+            P("A space in Agile Planner can keep its documents in a space here. Its **Docs** tab then shows the pages as they look in the Wiki, to people who connected their account and can open the page here. A published change shows there within about a minute. Editing, comments and history stay in the Wiki. See [The Docs tab](../../planner/docs/wiki-integration.html#the-docs-tab)."),
             H("Automations"),
             P("[Space automations](automate-a-space.html) get two steps under **Work items**: **Create work item** and **Move work item**. They run as the automation's owner through their Agile Planner account, and appear only while Agile Planner is linked. Their settings name the **Planner link** (only when several are linked), the **Planner space**, the item type and summary, or the item and the status to move it to; later steps can use their outputs (the item's key and address, whether it moved and its status)."),
             H("Kee and outside AI apps"),

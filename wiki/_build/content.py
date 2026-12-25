@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Agile Planner", "Pages opened in the **Docs** tab of a linked Agile Planner look the way they do here, and published changes show there within about a minute. See [Your pages in Agile Planner](agile-planner.html#your-pages-in-agile-planner)."),
     ("2026-12-25", "Performance", "**One machine carries more people**: links load ahead when you point at them instead of all at once, and the dashboard's activity and most read pages open faster on a large wiki. See [Sizing & performance](../admin/sizing.html)."),
     ("2026-12-25", "Administration", "**New sizing guide** from new load tests: machine sizes by number of people and pages, and when to use a bigger machine or add servers. For production it recommends PostgreSQL on a machine of its own, and Redis with two or more servers. The sizes are larger than in the previous guide. See [Sizing & performance](../admin/sizing.html)."),
     ("2026-12-25", "Backups", "Fixed: taking a backup on Amazon S3 or MinIO storage no longer stops the server."),
