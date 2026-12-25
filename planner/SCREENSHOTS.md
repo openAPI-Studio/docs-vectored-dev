@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-367 screenshots. Save each one into `planner/assets/` using the
+368 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -595,12 +595,14 @@ realistic but fictional names and figures rather than real people's data.
       An item's Wiki pages section with a readable page, a restricted page and the address field
 - [ ] `planner-wiki-create-page.png`
       The Create a Wiki page dialog
-- [ ] `planner-wiki-docs-tab.png`
-      The Docs tab with a page tree and a page open
 - [ ] `planner-wiki-mapping.png`
       The Wiki spaces mapping
-- [ ] `planner-wiki-items-from-page.png`
-      The Create work items from this page dialog
+- [x] `planner-wiki-docs-tab.png`
+      The Docs tab: the list of Wiki pages and a page drawn as in the Wiki, with its outline and work items beside it
+- [x] `planner-wiki-docs-changes.png`
+      Show changes on a page that was changed in the Wiki: a changed table cell and an added step
+- [x] `planner-wiki-items-from-page.png`
+      The Create items from this page dialog
 - [ ] `planner-wiki-publish.png`
       The Publish a page dialog
 - [ ] `planner-wiki-card-badge.png`

@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Wiki integration", "The **Docs** tab shows Wiki pages the way the Wiki does: covers, pictures, tables, panels, work item lists and more. A page changed in the Wiki updates while you read it, **Show changes** marks what is new, and a dot in the list marks pages changed since you read them. See [Read a page](wiki-integration.html#read-a-page)."),
     ("2026-12-25", "Backups", "Fixed: taking a backup on Amazon S3 or MinIO storage no longer stops the server."),
     ("2026-12-25", "Releases", "The **Components** tab shows who leads each component. Choose or change the lead there, and say who gets the component's new items. See [Components](releases.html#components)."),
     ("2026-12-25", "Work items", "**Components** can be picked in **New work item**, in an item's panel and page, and in tables. The component's lead is filled in as the assignee of a new item. See [Components](releases.html#components)."),
