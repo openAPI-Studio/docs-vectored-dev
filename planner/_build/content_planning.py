@@ -1,5 +1,5 @@
 """Sprints, releases and components, and the Insights tab's reports."""
-from engine import H, P, UL, TABLE, NOTE, STEPS, SHOT
+from engine import CODE, H, P, UL, TABLE, NOTE, STEPS, SHOT
 
 PLANNING = [
     ("sprints", dict(
@@ -77,7 +77,7 @@ PLANNING = [
         label="Releases & components", title="Releases and components", icon="tag",
         desc="Releases with fix and affected versions, the release page with known issues and notes, and components with their leads",
         keywords=["release", "version", "fix version", "affected version", "known issues", "release date", "overdue",
-                  "archive", "merge", "component", "component lead", "default assignee", "releasedVersions", "time passed", "choose a lead"],
+                  "archive", "merge", "component", "component lead", "default assignee", "releasedVersions", "time passed", "choose a lead", "browse items"],
         blocks=[
             P("A release (a version) is what a space ships. Items name it in **Fix versions** (fixed in it) or **Affected versions** (a known problem in it). Every space has **Releases** in its menu, under **Look ahead**, with two tabs: **Releases** (switch between **Upcoming**, **Released** and **Archived**) and [Components](#components)."),
             P("Each release shows its dates, how many days are left or how late it is, and how many of its items are done, in progress and open. The line across the bar is the time that has passed between the start date and the release date: when it is far ahead of the done part, the release is behind. It needs both dates."),
@@ -107,7 +107,7 @@ PLANNING = [
             H("Deleting and merging"),
             P("Deleting a version removes it from items, or replaces it with another version you pick. **Merge others into it…** moves the items of the versions you pick to the one you keep and then removes the others. Both happen in the background: the versions disappear from lists at once, and are removed for good once no item holds them. [Configuration health](configuration-health.html#integrity-checks) lists any version an item still holds, for example when a rule refused the change, and its repair tries again. An archived version can't be merged: restore it first. While items are still moving to a version, it can't be archived, merged away or deleted."),
             H("Components"),
-            P("Components are the parts of a space, such as a service, an app or a team's area. They are listed under **Releases**, on the **Components** tab, each with its lead, who gets its new items, and its open items (choose the number to see them in the search). Changing them needs **Manage components**; everyone else in the space can read them."),
+            P("Components are the parts of a space, such as a service, an app or a team's area. They are listed under **Releases**, on the **Components** tab, each with its lead, who gets its new items, and its open items (choose the number to see only those in the search). Changing them needs **Manage components**; everyone else in the space can read them."),
             SHOT("releases-components.png", "The Components tab, choosing who leads a component"),
             STEPS([
                 "Open Components|Choose **Releases** in the space's menu, then the **Components** tab.",
@@ -118,6 +118,9 @@ PLANNING = [
             P("An item can have several components. Pick them in **New work item**, in the item's panel or on its page, or in a table column that shows them. In **New work item**, the person the first of the components names is filled in as **Assignee**; choose someone else, or **Unassigned**, if you like. Changing the components of an existing item doesn't change its assignee."),
             SHOT("releases-component-new-item.png", "New work item with the component Search picked and its lead filled in as Assignee"),
             P("Deleting a component says how many items have it. Put another component in its place, or take it off those items; both happen in the background."),
+            H("Browsing the items"),
+            P("**Browse** beside a release or a component, or **Browse items** on a release's page, opens [All work items](search-and-filters.html) with the query filled in: every item that has the release in **Fix versions**, or has the component, open and done, the latest changes first. Change the query, export the list or save it as a filter from there. You see only items you may see."),
+            CODE('space = "ABC" AND fix_versions = "2.4" ORDER BY updated DESC\nspace = "ABC" AND components = "Search" ORDER BY updated DESC'),
             H("Finding items by version"),
             P("In the query language, `fix_versions in releasedVersions(ABC)`, `unreleasedVersions(ABC)`, `earliestUnreleasedVersion(ABC)` and `latestReleasedVersion(ABC)` find items by their versions."),
             H("Events"),
