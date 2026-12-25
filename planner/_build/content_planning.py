@@ -85,7 +85,7 @@ PLANNING = [
             H("Creating and releasing"),
             STEPS([
                 "Open Releases|Choose **Releases** in the space's menu.",
-                "Create one|Choose **New release**, enter a name and, if you like, a start date, a release date and a description.",
+                "Create one|Choose **New release** in the page's header, enter a name and, if you like, a start date, a release date and a description.",
                 "Put work in it|See [Putting work in a release](#putting-work-in-a-release).",
                 "Release it|When it ships, choose **Release…**: on its row from 14 days before its date, in its menu, or on its page. The window says how many items are still open, names the first of them, and asks what happens to them: **Move to** the next planned release (or another you pick), **Keep in** this one, or **Take the release off**.",
             ]),
@@ -111,7 +111,7 @@ PLANNING = [
             SHOT("releases-components.png", "The Components tab, choosing who leads a component"),
             STEPS([
                 "Open Components|Choose **Releases** in the space's menu, then the **Components** tab.",
-                "Create one|Choose **New component**, enter a name and what belongs to it, and pick a lead if you know them.",
+                "Create one|Choose **New component** in the page's header, enter a name and what belongs to it, and pick a lead if you know them.",
                 "Choose or change a lead|In the **Lead** column choose **Choose a lead**, or the current lead, and pick a person of the space. **Remove the lead** takes them away. **Undo** in the message takes the change back.",
                 "Say who gets its new items|In **New items go to**, pick its lead, the space lead, or nobody. Giving a component its first lead also sends its new items to them.",
             ]),
