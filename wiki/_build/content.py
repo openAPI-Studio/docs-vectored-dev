@@ -29,6 +29,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 CHANGELOG = [
     ("2026-12-25", "Kee", "Fixed: on a phone, the round **Ask Kee** button opens at the first tap after you move it. It used to need a second tap."),
     ("2026-12-25", "Kee", "Kee finds a person by name when a space admin asks **Why can't Robin see this page?**, also someone whose role comes from a group or who has none. It used to need them on the space's member list. See [Check why someone can see a page](spaces.html#check-why-someone-can-see-a-page)."),
+    ("2026-12-25", "Settings", "**Settings → General** no longer offers settings for package links, which the Wiki doesn't have, and its examples and those on **Email** show a Wiki address."),
+    ("2026-12-25", "Space looks", "Fixed: **Settings → Space looks** lists every space, so super admins can allow custom CSS and widgets for a space that never had them, and **Find a space** finds one by its name or key. See [Settings for super admins](space-looks.html#settings-for-super-admins)."),
     ("2026-12-25", "Kee", "Fixed: **Shorten**, **Improve** and Kee's other writing help no longer stop with **The model reached its length limit** on short text when the model thinks for a long time before it writes."),
     ("2026-12-25", "Editor", "Fixed: opening a page to look at it no longer shows **1 unpublished change**. It happened with pages that end in a list or a table, and with imported pages the first time someone opened them."),
     ("2026-12-25", "Kee studio", "Fixed: every action under **What it may do** now has a clear name and a short description, in English and German, and the arrow on the send button under **Try it** is centred. See [Make an agent](kee-studio.html#make-an-agent)."),
