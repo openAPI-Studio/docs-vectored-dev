@@ -57,6 +57,8 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Clusters", "During an upgrade from a version such as 1.9 to 1.10, the upgraded server now takes the lead. Before, 1.10 counted as older than 1.9."),
+    ("2026-12-25", "Audit log", "The audit log shows a readable name for many more platform actions, such as plugins, backups, policies and applications."),
     ("2026-12-25", "Licensing", "A limit in full use now says **At the limit** instead of **Over limit**."),
     ("2026-12-25", "Setup wizard", "After **Complete setup**, the wizard waits until the server has restarted before it opens the sign-in page, so the first sign-in works at once."),
     ("2026-12-25", "Install", "The Helm chart is published at `oci://ghcr.io/openapi-studio/charts/depotex`, and the server and web app images at `ghcr.io/openapi-studio`, with no sign-in needed: `helm pull` the chart to get `prime-secrets.sh`, and install or upgrade by version. See [Install with Helm](helm-chart.html)."),

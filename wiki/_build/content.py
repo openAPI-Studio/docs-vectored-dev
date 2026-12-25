@@ -27,6 +27,9 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Clusters", "During an upgrade from a version such as 1.9 to 1.10, the upgraded server now takes the lead. Before, 1.10 counted as older than 1.9."),
+    ("2026-12-25", "Audit log", "**Settings → Logging → Audit log** shows a readable name for every action in the wiki and its settings, in English and German, with the code beneath it."),
+    ("2026-12-25", "Settings and setup", "Example values in the directory, storage, email, automation, general and database forms say wiki instead of depotex."),
     ("2026-12-25", "Kee", "In **Write the page with Kee**, the list of agents shows in full. The dialog used to cut it off."),
     ("2026-12-25", "Blocks", "In a spreadsheet table, the cursor stays in the cell after you enter a value or formula in the bar, so you can choose its number format right away."),
     ("2026-12-25", "Automations", "A notification step without a message no longer fails; the alert names the page or the space."),
