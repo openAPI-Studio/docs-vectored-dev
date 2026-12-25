@@ -64,7 +64,7 @@ PRODUCTIVITY = [
         blocks=[
             P("An item template fills in a new work item: its type, summary and fields, and up to 50 child items made with it. A recurring series makes an item on a schedule, from a template or as a copy of an item."),
             H("Creating an item from a template"),
-            P("When a space has templates, **New item** offers **From a template**, which fills in the type and summary, and the [table view](table-view.html) offers **New from template**. Summaries may use `{date}`, `{week}`, `{month}` and `{year}`, filled in on the day the item is made. The item and its children are created as you, with every rule of the space applied, so you need **items:create**; children that can't be created are listed."),
+            P("When a space has templates, the New work item dialog offers **From a template**, which fills in the type and summary, and the [table view](table-view.html) offers **New from template**. Summaries may use `{date}`, `{week}`, `{month}` and `{year}`, filled in on the day the item is made. The item and its children are created as you, with every rule of the space applied, so you need **items:create**; children that can't be created are listed."),
             SHOT("item-templates-menu.png", "New from template in the table view"),
             P("Anyone who can browse the space sees its templates. Creating, changing and deleting them needs **Manage templates** (`templates:manage`) and is done through the [REST API](rest-api.html#table-view-templates-recurring-items-and-undo) for now. A space holds at most 500 templates."),
             H("Recurring items"),
