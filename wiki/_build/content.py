@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Editor", "**Escape** closes the **Add a link** panel in the editor."),
     ("2026-12-25", "Pages", "The **Previous** and **Next** links under a page follow right away when a page is moved, added or deleted in the tree."),
     ("2026-12-25", "Setup wizard", "After **Complete setup**, the wizard waits until the server has restarted before it opens the sign-in page, so the first sign-in works at once."),
     ("2026-12-25", "Dashboard", "Fixed: Kee's summary of what changed since your last visit names each page once under a line. A page that was changed and commented on was there twice."),
