@@ -97,7 +97,7 @@ CEREMONIES = [
                 "A **space calendar** shows the events of the Wiki spaces mapped to the space (on the **Docs** tab).",
             ]),
             P("They are listed under **From the Wiki**, one row per Wiki calendar, and each carries a small Wiki mark. They stay in the Wiki: you can't change or delete them here, and **Open in the Wiki** opens them there. Nothing is copied into Agile Planner, so they show only events you may read in the Wiki, and change as soon as they change there. Team calendars don't show Wiki events."),
-            P("The other way round, the Wiki shows your Agile Planner dates on its calendars in the same way. Releases are the one thing copied: a space that ticks **Show its dates on the calendar** for a Wiki space still puts its releases on that Wiki space's calendar as real events, marked as coming from Agile Planner."),
+            P("The other way round, the Wiki shows your Agile Planner dates on its calendars in the same way. Releases are the one thing copied: a space that ticks **Dates on the calendar** for a Wiki space still puts its releases on that Wiki space's calendar as real events, marked as coming from Agile Planner."),
             SHOT("calendar-wiki-events.png", "My calendar with Wiki events under From the Wiki, each with the Wiki mark"),
             H("Non-working days and time off"),
             UL([

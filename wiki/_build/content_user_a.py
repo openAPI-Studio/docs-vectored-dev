@@ -427,7 +427,7 @@ USER_A = [
             TABLE(["Group", "Pages"], [
                 ["**General**", "**Details**: name, description, visibility, icon, labels and category. **Look & feel**: the cover, **Covers on new pages**, and a link to customise the overview"],
                 ["**People & access**", "**Members**, **Access requests**, **Page locks**"],
-                ["**Content**", "**Blog**, **Templates**, **Mirror** (mirror spaces), **Trash**"],
+                ["**Content**", "**Page hierarchy** (everyone who can edit pages; see [Rearrange many pages at once](pages-and-the-page-tree.html#rearrange-many-pages-at-once)), **Blog**, **Templates**, **Mirror** (mirror spaces), **Trash**"],
                 ["**Kee** (while Kee is on for the Wiki)", "**Assistant**: whether Kee works in this space, the notice for readers, the style guide. **Scheduled help**: the stale page finder, question suggestions, the weekly digest and its findings. See [Kee in a space](kee-data.html#kee-in-a-space)"],
                 ["**Automation**", "**Automations** and their **Runs**"],
                 ["**Data**", "**Analytics**, **Import**"],
@@ -620,8 +620,8 @@ USER_A = [
     # ------------------------------------------------------------------
     ("pages-and-the-page-tree", dict(
         label="Pages and the page tree", title="Pages and the page tree", icon="file",
-        desc="Reading a page, creating pages, page status, moving pages and the trash",
-        keywords=["page", "pages", "tree", "new page", "child page", "move", "reorder", "delete", "trash", "restore", "status", "draft", "published", "archived", "breadcrumbs"],
+        desc="Reading a page, creating pages, page status, rearranging pages in the side panel or in Space settings, and the trash",
+        keywords=["page", "pages", "tree", "new page", "child page", "move", "reorder", "rearrange", "drag", "hierarchy", "page hierarchy", "undo", "delete", "trash", "restore", "status", "draft", "published", "archived", "breadcrumbs"],
         blocks=[
             H("Reading a page"),
             P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, the byline under it, the content, and at the bottom \"Was this page helpful?\", links to the **Previous** and **Next** page and [comments](comments.html)."),
@@ -641,7 +641,7 @@ USER_A = [
             UL([
                 "A page can be at most 100 levels deep.",
                 "Titles are unique within a space: two pages can't share a title (case is ignored).",
-                "Editors can move a page up or down among its neighbours with the buttons next to it in the tree.",
+                "Editors rearrange pages right in the tree. See [Rearrange pages in the side panel](#rearrange-pages-in-the-side-panel).",
             ]),
 
             H("Creating a page"),
@@ -670,6 +670,52 @@ USER_A = [
             ]),
             SHOT("pages-move.png", "Move: choose the page to put it under and where among its neighbours"),
             P("The pages under it move with it. A page can't go under itself or one of its own pages, and a published page can only go under a published page. Its address stays the same."),
+
+            H("Rearrange pages in the side panel"),
+            P("Everyone who can edit pages in a space can rearrange them in its page tree. A move is saved at once, for everyone, and the message that confirms it has **Undo**. People who only read the space don't see the dots or the moves."),
+            STEPS([
+                ("Open the space and rest the pointer on a page in the tree. After a moment six dots show beside it.", "space-rail.pages"),
+                ("Drag the page. A line shows where it lands between two pages; move the pointer left to take it out a level.", "space-rail.pages"),
+                ("To put it under a page, drop it on the middle of that page, which lights up. Hold it over a closed page to open it.", "space-rail.pages"),
+                "Let go to move it, or press **Escape** to leave it where it was. **Undo** in the message puts it back.",
+            ], howto="rearrange-pages-in-the-side-panel", task="Change the order of a space's pages, or put a page under another one, by dragging it in the side panel"),
+            SHOT("pages-hierarchy-drag.png", "Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under"),
+            P("Without dragging, open **⋯** next to the page, also on a phone:"),
+            TABLE(["In the ⋯ menu", "Keys, with the page's link focused", "What it does"], [
+                ["**Move up**, **Move down**", "Alt+Shift+↑, Alt+Shift+↓", "Trades places with the page above or below"],
+                ["**Move under “…”**", "Alt+Shift+→", "Puts it under the page above it"],
+                ["**Move out one level**", "Alt+Shift+←", "Puts it right after the page it was under"],
+                ["**Move to…**", "", "Picks any page of the space, or the top level"],
+            ]),
+            SHOT("pages-hierarchy-menu.png", "A page's ⋯ menu in the side panel with the moves and their keys"),
+            UL([
+                "While you drag, a page that can't take the one you hold turns red and says why: a published page can't go under a draft, nothing goes under a whiteboard, and a page can't go under itself.",
+                "A page moved under a [locked page](page-locks.html) gets that lock, so fewer people may see or edit it. The Wiki asks before it moves the page.",
+                "Pages locked so that you can't edit them stay where they are.",
+                "A [mirror space](mirror-spaces.html) follows its source, so its pages can't be rearranged.",
+            ]),
+
+            H("Rearrange many pages at once"),
+            P("**Space settings → Page hierarchy** shows the space's whole tree on one page, for everyone who can edit its pages. Nothing changes for others until you save, and all moves are saved together or not at all."),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Select **Page hierarchy** under **Content** in the settings list.", "space-tabs.hierarchy"),
+                ("Drag pages by their six dots, or use **⋯** next to a page. Tick several pages to move them together with **Move to…**.", "space-hierarchy.tree"),
+                ("For a page far down the tree, type part of its title in **Find a page** and use its **⋯** menu.", "space-hierarchy.find"),
+                ("Choose **Review** to see each page's old and new place, then **Save hierarchy**. **Discard** throws the moves away.", "space-hierarchy.save"),
+            ], howto="rearrange-many-pages-at-once", task="Rearrange a space's whole page tree in Space settings and save all the moves together"),
+            SHOT("pages-hierarchy-settings.png", "Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy"),
+            SHOT("pages-hierarchy-review.png", "Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock"),
+            UL([
+                "Moved pages are marked **Moved** with where they were.",
+                "One save holds up to 200 moved pages. Save, then go on.",
+                "If someone else moved pages meanwhile, nothing is saved: the page loads the new order and puts your moves on it where they still fit, for you to check and save again.",
+            ]),
+            TABLE(["Method", "Path", "Permission", "What it does"], [
+                ["GET", "`/api/spaces/{key}/hierarchy`", "Edit pages", "The space's live pages you may see, without their text, in pages of up to 1,000 (`limit`, `cursor`)"],
+                ["POST", "`/api/spaces/{key}/hierarchy`", "Edit pages", "Up to 200 `moves` of `{id, parentId, afterId or last, fromParentId}`, applied in order, all or none. A `parentId` of `null` is the top level. An error names the page it is about; `page_changed` when a page is no longer under `fromParentId`"],
+            ]),
+            P("Each page that gets a new parent raises `page.move`, which [policies](policies.html) can refuse; a new order alone raises nothing. See [Events](events.html#pages)."),
 
             H("Deleting and the trash"),
             P("**Delete** on a page moves it, and every page under it, to the space's trash. Deleted blog posts and whiteboards go there too. The **Trash** tab of the space's settings lists them, with how many pages each holds, when they were deleted and when they will be removed for good. Search it by title (a page deleted together with its parent is found too) and show only pages, blog posts or whiteboards."),

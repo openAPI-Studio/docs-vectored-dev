@@ -1255,6 +1255,10 @@ window.VC_NEW = {
    "versions-written-with-kee": "2026-11-22",
    "what-changed-in-words": "2026-11-24"
   },
+  "wiki/docs/pages-and-the-page-tree.html": {
+   "rearrange-many-pages-at-once": "2026-12-25",
+   "rearrange-pages-in-the-side-panel": "2026-12-25"
+  },
   "wiki/docs/qna.html": {
    "answer-your-own-question": "2026-12-22",
    "kee-and-ai-apps-in-q-a": "2026-12-22",

@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-463 screenshots. Save each one into `wiki/assets/` using the
+467 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -122,6 +122,14 @@ realistic but fictional names and figures rather than real people's data.
       The end of a page: Was this page helpful?, the Previous and Next links and a comment
 - [ ] `pages-move.png`
       Move: choose the page to put it under and where among its neighbours
+- [ ] `pages-hierarchy-drag.png`
+      Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under
+- [ ] `pages-hierarchy-menu.png`
+      A page's ⋯ menu in the side panel with the moves and their keys
+- [ ] `pages-hierarchy-settings.png`
+      Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy
+- [ ] `pages-hierarchy-review.png`
+      Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock
 - [ ] `pages-trash.png`
       Trash: deleted pages with Restore and Delete for good
 

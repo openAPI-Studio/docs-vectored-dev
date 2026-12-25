@@ -135,19 +135,31 @@
       </figure>
       <h2 id="the-docs-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. The Docs tab</h2>
       <p class="text-muted mb-4">A space admin maps the Wiki spaces the space keeps its documents in, at most 10. The <strong class="text-text">Docs</strong> tab then lists their pages, searches them, and shows the page you pick the way the Wiki shows it: its cover, pictures, tables, panels, work item lists and the other blocks, read in the Wiki as you. Members see the tab once a Wiki space is mapped; space admins also see it before, to map one. Public readers never see it.</p>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the tab</span> &mdash; Open the space and choose the <strong class="text-text">Docs</strong> tab.</li><li class="pl-2"><span class="text-text font-medium">Map a Wiki space</span> &mdash; Choose <strong class="text-text">⋯ → Choose Wiki spaces…</strong>, then <strong class="text-text">Add Wiki space</strong>, and pick one you can read in the Wiki.</li><li class="pl-2"><span class="text-text font-medium">Releases on its calendar</span> &mdash; Tick <strong class="text-text">Show its dates on the calendar</strong> to put the space's releases on that Wiki space's calendar. Its other dates show there too, read live for each person (see <a href="calendar.html#wiki-events-on-your-calendar" class="text-cta hover:underline">Wiki events on your calendar</a>).</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Save</strong>.</li></ol>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the tab</span> &mdash; Open the space, choose the <strong class="text-text">Docs</strong> tab, then <strong class="text-text">Get started</strong>. If your Wiki account isn't connected yet, connect it first; the Wiki brings you back here.</li><li class="pl-2"><span class="text-text font-medium">Choose Wiki spaces</span> &mdash; Tick the Wiki spaces whose pages belong here. The list has the ones you can read in the Wiki, and you can search it.</li><li class="pl-2"><span class="text-text font-medium">Releases on its calendar</span> &mdash; Tick <strong class="text-text">Dates on the calendar</strong> beside a chosen space to put the space's releases on that Wiki space's calendar. Its other dates show there too, read live for each person (see <a href="calendar.html#wiki-events-on-your-calendar" class="text-cta hover:underline">Wiki events on your calendar</a>).</li><li class="pl-2"><span class="text-text font-medium">Connect them</span> &mdash; Choose <strong class="text-text">Connect spaces</strong>. To change them later, use <strong class="text-text">⋯ → Choose Wiki spaces…</strong>, then <strong class="text-text">Save</strong>.</li></ol>
       <p class="text-muted mb-4">Mapping needs <strong class="text-text">Change space settings</strong> (<span class="font-mono text-sm break-words">space:settings</span>). Whoever saves the mapping becomes its owner: Agile Planner reads the Wiki's events for it as that person. When the owner can no longer change Space setup, Wiki updates pause and the space's admins get an alert; saving the mapping again resumes them.</p>
       <figure class="shot mb-6">
-        <img src="../assets/planner-wiki-mapping.png" alt="The Wiki spaces mapping" loading="lazy"
+        <img src="../assets/planner-wiki-docs-empty.png" alt="The Docs tab before a Wiki space is connected, with Get started" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">planner-wiki-docs-empty.png</p>
+          <p class="text-xs text-muted max-w-md">The Docs tab before a Wiki space is connected, with Get started</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Docs tab before a Wiki space is connected, with Get started</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/planner-wiki-mapping.png" alt="Choose Wiki spaces: two spaces ticked, one with its dates on the calendar" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">planner-wiki-mapping.png</p>
-          <p class="text-xs text-muted max-w-md">The Wiki spaces mapping</p>
+          <p class="text-xs text-muted max-w-md">Choose Wiki spaces: two spaces ticked, one with its dates on the calendar</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The Wiki spaces mapping</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Choose Wiki spaces: two spaces ticked, one with its dates on the calendar</figcaption>
       </figure>
       <h2 id="read-a-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Read a page</h2>
       <p class="text-muted mb-4">The tab opens with the page you read last. Links to other pages of the mapped spaces open here; links to the rest of the Wiki open there. The address names the page, so <strong class="text-text">Copy link</strong> gives a colleague the same view; they see it only if they can open the page in the Wiki.</p>
