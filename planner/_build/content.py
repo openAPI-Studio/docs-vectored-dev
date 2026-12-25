@@ -44,6 +44,11 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Boards", "Fixed: a board with many cards no longer lets the page scroll on into empty space below the footer."),
+    ("2026-12-25", "Work items", "Changed: **New item** shows only where the backlog is: on a space's **Plan** tab and on a board's own backlog page. On the other tabs, use **Create** in the top bar or press C; an item created from the Sprint tab goes to the backlog, not into the sprint shown. See [Creating a work item](work-items.html#creating-a-work-item)."),
+    ("2026-12-25", "Boards", "Fixed: a Kanban board that keeps no backlog no longer shows a **Backlog** link that leads to an error. Opened directly, its backlog page says that the board has none and links to the setting that turns it on. See [The backlog](boards.html#the-backlog)."),
+    ("2026-12-25", "Forms", "Changed: **New form** is in the header of the **Forms** tab, where **New item** was. The form pages no longer show **New item**; use **Create** in the top bar for a work item."),
+    ("2026-12-25", "Forms", "Fixed: the server's log files no longer contain the links of public forms and request portals. See [Public forms and the request portal](forms.html#public-forms-and-the-request-portal-pro)."),
     ("2026-12-25", "Forms", "The form editor, the **Forms** tab and the page people fill are redesigned. The editor shows the form as its senders see it, with a preview, starting questions, and an assignee and field values set for the sender; the tab shows recent requests and says when a form needs taking over. See [Forms and requests](forms.html)."),
     ("2026-12-25", "Forms", "A form can have a banner: one of 12 ready-made patterns in 10 colours, or your own image. See [Give a form a banner](forms.html#give-a-form-a-banner)."),
     ("2026-12-25", "Forms", "Changed: failed CAPTCHAs on a public form no longer use up what others behind the same address may send, and one IPv6 network counts as one address. An item says when the sender's address isn't verified."),

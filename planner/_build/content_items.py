@@ -105,7 +105,7 @@ ITEMS = [
             SHOT("item-page-phone.png", "A work item's page on a phone: the status, the description and the fields in one column"),
             H("Creating a work item"),
             STEPS([
-                "Start|In a space, choose **New item** in its header.",
+                "Start|Choose **Create** in the top bar and then **Work item**, or press C. A space's **Plan** tab and a board's backlog page also have **New item**.",
                 "Pick the type and write the summary|The space, type and template sit in the top row. If the space has [item templates](item-templates.html), **From a template** fills them in.",
                 "Fill in the fields|The fields are those the work type's [field layout](fields.html#field-layouts-and-layout-schemes) in that space puts on the create screen, arranged the same way as on the item: key fields first, then the layout's sections (each can be closed), with long text, tables and checklists at full width. Required fields are marked with *, and a section holding an empty required field stays open. With more than 12 fields, **Find a field** (or the / key while nothing is being typed) searches them by name. The info button beside a field shows its description.",
                 "Create|Choose **Create**, or press Ctrl+Enter (⌘+Enter on a Mac). The new item opens, and appears on the board or backlog behind it.",

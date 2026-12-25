@@ -78,6 +78,7 @@ INTAKE = [
             H("Public forms and the request portal (Pro)"),
             P("A public form works for anyone with its link, while anonymous access is on for the installation (**System and access → Security**). Each sending is checked with a CAPTCHA and limited to about 10 an hour per address (one IPv6 network counts as one address) and 300 an hour per form, on every server of a cluster. Senders see only their reference and the form's message, never the item."),
             NOTE("The email address on a public form is what the sender typed; nobody has checked that it is theirs. Your public comments on the item are mailed to it, so keep private details in internal notes. The item says when an address isn't verified."),
+            NOTE("Anyone with a public form's link can open it. The server's own logs leave these links out, but a reverse proxy in front of it may write whole addresses into its access log. If a link reached someone it shouldn't have, choose **New public link…** on the **Forms** tab."),
             P("The **request portal** is one page that lists a space's public forms. Turn it on in **Space setup → Request portal**, under **Request portal**, and share its link."),
             SHOT("portal.png", "A space's request portal"),
             H("Email to a space (Pro)"),

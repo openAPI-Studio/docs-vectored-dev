@@ -1,7 +1,7 @@
 """Admin guide: installing and running Depotex with its Helm chart, as a
 runbook. The reference for images, network policies and monitoring stays on the
 Docker & Kubernetes page (content_kubernetes.py). Keep in step with
-deploy/helm in the depotex repo."""
+the published chart."""
 from engine import H, P, UL, TABLE, NOTE, WARN, STEPS, CODE, SHOT
 
 HELM = [
@@ -10,29 +10,30 @@ HELM = [
         desc="Install, license, scale, upgrade and remove Depotex on Kubernetes with its Helm chart, step by step",
         keywords=["helm", "chart", "kubernetes", "k8s", "values", "values.yaml", "prime-secrets", "install", "upgrade", "rollback", "uninstall", "statefulset", "ingress", "tls", "air-gapped", "openshift", "eks", "aks", "gke"],
         blocks=[
-            NOTE("**Where the chart comes from.** The chart isn't in a public chart repository yet. Use the chart (`deploy/helm/depotex`) and the `prime-secrets.sh` script from the Depotex distribution you received, and images built from it and pushed to your own registry. Ask [support](support.html) if you don't have them."),
+            NOTE("**Where the chart comes from.** The chart is published as an OCI chart at `oci://ghcr.io/openapi-studio/charts/depotex`, and the images at `ghcr.io/openapi-studio/depotex-backend` and `ghcr.io/openapi-studio/depotex-frontend`. No sign-in or token is needed to pull them. The chart's version is the Depotex version it installs."),
             P("The chart deploys the Depotex server (a StatefulSet) and web app (a Deployment), with PostgreSQL, Redis and MinIO built in for a quick start, each of which can be switched off for a managed service. It never creates secrets: a script creates them beforehand and writes the installation's keys to a file you keep. This page walks through an installation from an empty namespace to a running, licensed cluster; [Docker & Kubernetes](kubernetes.html) is the reference for the images, network policies and monitoring."),
 
             H("Requirements"),
             TABLE(["", "Needed"], [
                 ["Kubernetes", "1.27 or later, with a default StorageClass (or set `storageClass` per volume)"],
-                ["Tools", "`kubectl` and Helm 3 on your workstation, with rights to create Secrets, StatefulSets, Services, Ingresses and NetworkPolicies in the namespace"],
+                ["Tools", "`kubectl` and Helm 3.8 or later (for OCI charts) on your workstation, with rights to create Secrets, StatefulSets, Services, Ingresses and NetworkPolicies in the namespace"],
                 ["Ingress", "An ingress controller (ingress-nginx, Traefik, a cloud load balancer controller…) and a DNS name for Depotex; TLS from cert-manager or your own certificate"],
-                ["Images", "The server and web app images in a registry your nodes can pull from (`backend.image`, `frontend.image`)"],
-                ["License", "Requested once the installation ID is known (step 4); see [Licensing](licensing.html#get-a-license)"],
+                ["Images", "Nodes that can pull from `ghcr.io`, or a mirror of the images (see **Air-gapped** below)"],
+                ["License", "Requested once the installation ID is known (step 5); see [Licensing](licensing.html#get-a-license)"],
                 ["For a cluster", "A Pro license or higher, Redis, and shared artifact storage (S3, MinIO, Azure or a ReadWriteMany volume)"],
             ]),
             P("Resource requests in the chart are a small starting point (server 250m CPU and 512 MiB, limit 2 GiB; web app 100m and 256 MiB, limit 1 GiB). See [Plan an installation](install-planning.html#sizing) before production."),
 
-            H("1. Prepare values"),
+            H("1. Get the chart"),
+            CODE("""helm pull oci://ghcr.io/openapi-studio/charts/depotex --untar
+cd depotex"""),
+            P("This downloads the newest chart into a `depotex` folder: its `values.yaml` (every option, with comments), `values-external.yaml` (the production example below) and `prime-secrets.sh`, the script that creates the secrets in step 3. Add `--version X.Y.Z` for a given Depotex version; without it Helm takes the newest release. Versions with a suffix, such as `0.1.0-main.20261225150000.gabc1234`, are development builds that Helm picks only with `--devel` or an exact `--version`."),
+
+            H("2. Prepare values"),
             P("Start from one of these. Everything not set keeps the chart's default (the full list is under **Values reference** below)."),
             P("**Evaluation**: built-in PostgreSQL, Redis and MinIO, one server."),
             CODE("""# my-values.yaml
 publicUrl: https://depotex.example.com
-backend:
-  image: { repository: registry.example.com/depotex/depotex-backend, tag: "<version>" }
-frontend:
-  image: { repository: registry.example.com/depotex/depotex-frontend, tag: "<version>" }
 ingress:
   className: nginx
   annotations:
@@ -67,11 +68,12 @@ ingress:
 networkPolicy:
   ingressNamespaceSelector:
     kubernetes.io/metadata.name: ingress-nginx"""),
-            P("**Air-gapped**: set `global.imageRegistry` to your mirror (prepended to every image, the built-in services' too) and `global.imagePullSecrets`. The server needs no internet access for itself; proxy repositories need their upstreams, which can be another Depotex (see [Upstreams](upstreams.html)). Set `networkPolicy.backendInternetEgress: false` and list what it may reach in `networkPolicy.extraEgress`."),
+            P("The images default to the version the chart installs; set `backend.image.tag` and `frontend.image.tag` only to pin another."),
+            P("**Air-gapped**: copy the chart (`helm pull`, then `helm push` to your registry, or install from the `.tgz`) and the images (`ghcr.io/openapi-studio/depotex-backend` and `depotex-frontend` at the chart's `appVersion`, plus the built-in services' images) to your mirror. Set `global.imageRegistry` to your mirror (prepended to every image, the built-in services' too) and `global.imagePullSecrets`. The server needs no internet access for itself; proxy repositories need their upstreams, which can be another Depotex (see [Upstreams](upstreams.html)). Set `networkPolicy.backendInternetEgress: false` and list what it may reach in `networkPolicy.extraEgress`."),
 
-            H("2. Create the secrets"),
+            H("3. Create the secrets"),
             CODE("""kubectl create namespace depotex
-deploy/helm/prime-secrets.sh init -n depotex -r depotex \\
+./prime-secrets.sh init -n depotex -r depotex \\
   --public-url https://depotex.example.com"""),
             P("The script generates every key and password, creates the Secrets `<release>-app` and `<release>-infra` in the namespace (creating the namespace too when it doesn't exist yet), and writes `depotex-<namespace>-<release>-install-keys.txt`, readable only by you. Options:"),
             TABLE(["Option", "Use"], [
@@ -90,15 +92,15 @@ deploy/helm/prime-secrets.sh init -n depotex -r depotex \\
             WARN("Keep the keys file outside the cluster, with your database backups. It holds `CONFIG_ENCRYPTION_KEY`, the setup and recovery keys and the first administrator's password. Without the encryption key the installation can't start and its backups can't be restored."),
             P("To keep these values in AWS Secrets Manager or Azure Key Vault instead of a Secret you created by hand, run `init` with `--manifest` and let the External Secrets Operator create the app secret: see [Encryption key → Kubernetes](encryption-key.html#kubernetes-external-secrets)."),
 
-            H("3. Install"),
-            CODE("""helm install depotex deploy/helm/depotex -n depotex -f my-values.yaml
+            H("4. Install"),
+            CODE("""helm install depotex oci://ghcr.io/openapi-studio/charts/depotex -n depotex -f my-values.yaml
 kubectl -n depotex get pods -w"""),
             P("Pods wait in `CreateContainerConfigError` until the secrets exist. The server's init step waits for the built-in database. Without a license yet, the server starts in setup mode. `helm status depotex -n depotex` prints the next steps."),
 
-            H("4. License it"),
-            CODE("""deploy/helm/prime-secrets.sh installation-id -n depotex -r depotex
+            H("5. License it"),
+            CODE("""./prime-secrets.sh installation-id -n depotex -r depotex
 # request a license for that ID, then:
-deploy/helm/prime-secrets.sh license license.json -n depotex -r depotex"""),
+./prime-secrets.sh license license.json -n depotex -r depotex"""),
             P("The installation ID is printed and recorded in the keys file. Send it to Vectored through [vectored.dev/#contact](https://vectored.dev/#contact) or support@vectored.dev (see [Get a license](licensing.html#get-a-license)); the second command stores the license you receive in the app secret."),
             NOTE("The installation ID comes from the server pod's identity, which comes from the release name. Don't rename the release of an installed instance, and keep `fullnameOverride` unchanged once set."),
 
@@ -110,11 +112,11 @@ deploy/helm/prime-secrets.sh license license.json -n depotex -r depotex"""),
                 ["`none`", "Already set up: no setup file, and the server no longer receives the setup key"],
             ]),
             P("Unattended setup builds the [setup file](headless-setup.html) from the chart: the administrator from `setup.admin.email` and `setup.admin.name` with `ADMIN_PASSWORD` from the secret, the database, Redis and storage from the values and secrets."),
-            CODE("""helm upgrade depotex deploy/helm/depotex -n depotex -f my-values.yaml
+            CODE("""helm upgrade depotex oci://ghcr.io/openapi-studio/charts/depotex -n depotex -f my-values.yaml
 kubectl -n depotex logs -f depotex-backend-0"""),
             P("When the log shows the server running in normal mode, sign in at `publicUrl` as the administrator with the password from the keys file. Then set `setup.mode: none` in your values and upgrade once more, so the server stops receiving the setup key and the setup file. The log tells you the same once setup completes."),
 
-            H("5. Check the installation"),
+            H("6. Check the installation"),
             UL([
                 "`kubectl -n depotex get pods,pvc,ingress`: every pod `Running` and `Ready`, every claim `Bound`.",
                 "Open **Settings → Advanced → System check** (Pro): database, Redis, storage, email, live updates and each server's health. A **Live updates** warning means the ingress isn't sending `/api/ws` to the server (the chart's ingress sends all of `/api` there by default). A **Forwarded headers** warning means the ingress controller's address isn't in `backend.trustedProxies`.",
@@ -190,7 +192,7 @@ kubectl -n depotex logs -f depotex-backend-0"""),
             STEPS([
                 "Read the release notes|The [changelog](changelog.html) and [security advisories](security-advisories.html).",
                 "Back up|Run a backup in **Settings → Backups** and check it finished.",
-                "Upgrade|Push the new images, set their tags, and `helm upgrade depotex deploy/helm/depotex -n depotex -f my-values.yaml`.",
+                "Upgrade|`helm upgrade depotex oci://ghcr.io/openapi-studio/charts/depotex --version X.Y.Z -n depotex -f my-values.yaml`. The new chart brings the matching images; remove any `backend.image.tag` / `frontend.image.tag` you pinned.",
                 "Watch|`kubectl -n depotex rollout status statefulset/depotex-backend`. Server pods restart one at a time; database migrations run once, on the first new server, while the others keep serving.",
                 "Check|System check, the About dialog's version, and a test download.",
             ]),
