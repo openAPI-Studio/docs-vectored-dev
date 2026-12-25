@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Kee studio", "Fixed: every action under **What it may do** now has a clear name and a short description, in English and German, and the arrow on the send button under **Try it** is centred. See [Make an agent](kee-studio.html#make-an-agent)."),
     ("2026-12-25", "Pages", "**Rearrange pages by dragging them in the side panel**: people who can edit a space's pages change their order or put them under another page, with **Undo**; the **⋯** menu and Alt+Shift with the arrow keys do the same. See [Rearrange pages in the side panel](pages-and-the-page-tree.html#rearrange-pages-in-the-side-panel)."),
     ("2026-12-25", "Spaces", "New **Space settings → Page hierarchy**: the whole page tree on one page. Move many pages, review the changes and save them together. See [Rearrange many pages at once](pages-and-the-page-tree.html#rearrange-many-pages-at-once)."),
     ("2026-12-25", "Agile Planner", "Pages opened in the **Docs** tab of a linked Agile Planner look the way they do here, and published changes show there within about a minute. See [Your pages in Agile Planner](agile-planner.html#your-pages-in-agile-planner)."),
