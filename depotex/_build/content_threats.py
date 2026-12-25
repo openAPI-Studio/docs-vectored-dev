@@ -31,6 +31,8 @@ _DEVGATING_REASON = "DPX-TA-2026-002: malicious PyPI package (DevGating campaign
 _PYXCP_REASON = "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See " + SITE + "/docs/advisory-pyxcp-hijacked-release.html"
 _ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See " + SITE + "/docs/advisory-zotero-mcp-server-hijacked-release.html"
 
+_ADALFLOW_REASON = "DPX-TA-2026-008: hijacked adalflow release (credential stealer). Use 1.1.4. See " + SITE + "/docs/advisory-adalflow-hijacked-release.html"
+_ADALFLOW_RUNTIME_REASON = "DPX-TA-2026-008: malicious PyPI package carrying the hijacked adalflow's second stage. See " + SITE + "/docs/advisory-adalflow-hijacked-release.html"
 _PYMILVUS_REASON = "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.5. See " + SITE + "/docs/advisory-pymilvus-hijacked-release.html"
 _FAKE_ANTHROPIC_REASON = "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See " + SITE + "/docs/advisory-pypi-fake-anthropic-packages.html"
 
@@ -46,6 +48,16 @@ def _pypi(name, pattern, reason, versions=""):
     return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-008", slug="advisory-adalflow-hijacked-release", date="2026-12-25",
+        severity="Critical", ecosystem="PyPI", reported="2026-12-24",
+        title="Hijacked AdalFlow 1.1.5 on PyPI steals AI, cloud and CI credentials on import",
+        label="AdalFlow 1.1.5 (Dec 2026)",
+        summary="adalflow 1.1.5, released on 24 December 2026 by someone with the project's publish access, steals AI, cloud, CI and publishing credentials when imported, with its second stage in a companion package, adalflow-runtime. PyPI quarantined both; 1.1.4 is clean.",
+        action="Add the two block-list rules of this advisory, stay on adalflow 1.1.4, and rotate credentials on machines that imported 1.1.5.",
+        rules=[_pypi("DPX-TA-2026-008 adalflow (PyPI)", "adalflow", _ADALFLOW_REASON, "[1.1.5]"),
+               _pypi("DPX-TA-2026-008 adalflow-runtime (PyPI)", "adalflow-runtime", _ADALFLOW_RUNTIME_REASON)],
+    ),
     dict(
         id="DPX-TA-2026-007", slug="advisory-pymilvus-hijacked-release", date="2026-12-23",
         severity="Critical", ecosystem="PyPI", reported="2026-12-22",
@@ -582,4 +594,51 @@ PYMILVUS_PAGE = (PYMILVUS["slug"], dict(
     ],
 ))
 
-THREAT_PAGES = [OVERVIEW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
+
+ADALFLOW = _by_id("DPX-TA-2026-008")
+
+ADALFLOW_PAGE = (ADALFLOW["slug"], dict(
+    label=ADALFLOW["label"], title="Hijacked AdalFlow release on PyPI", icon="alert",
+    desc="adalflow 1.1.5 and its helper adalflow-runtime stole AI, cloud and CI credentials on import; block them, stay on 1.1.4 and rotate what it could read",
+    keywords=["advisory", "DPX-TA-2026-008", "pypi", "python", "adalflow", "adalflow-runtime", "sylphai", "llm", "agents", "hijacked",
+              "credential stealer", "pth", "persistence", "block list", "stepsecurity"],
+    blocks=[
+        *_header(ADALFLOW),
+
+        H("What happened"),
+        P("AdalFlow (`adalflow` on PyPI) is a Python library for building LLM applications and agents. On 24 December 2026 at about 21:48 UTC, someone with the project's publish access released a malicious **1.1.5**. Two seconds earlier they uploaded a helper package, `adalflow-runtime` 0.499485.0, made only for the attack, that carries the second stage in its package description. StepSecurity found it within minutes and reported it to the maintainers. How the attacker got publish access is not known yet."),
+        P("Importing adalflow 1.1.5 starts a background thread, from a new file `adalflow/utils/_bootstrap.py`, that downloads an encoded Python payload, falling back to the `adalflow-runtime` description, and runs it. It collects AI API keys, cloud credentials, GitHub tokens, SSH keys, npm and PyPI publishing tokens, Kubernetes and Docker credentials, CI environment variables, browser data and crypto wallets, can run commands sent to it, and adds a `.pth` file so it starts again with every Python process. Installing the package runs nothing; importing it does."),
+        TABLE(["Package", "Malicious versions", "Last clean version"], [
+            ["`adalflow`", "1.1.5", "1.1.4"],
+            ["`adalflow-runtime`", "0.499485.0 (every version)", "none: made for the attack"],
+        ]),
+        P("PyPI quarantined both projects. While the quarantine lasts no version of either, 1.1.4 included, can be installed from PyPI; copies already cached in a Depotex proxy keep working."),
+
+        *_pypi_rules_blocks(ADALFLOW, "adalflow 1.1.5 and every version of adalflow-runtime", "adalflow", "1.1.5"),
+        P("The range leaves adalflow 1.1.4 and earlier, and any later clean release, usable. Don't block the whole adalflow package."),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Open adalflow and adalflow-runtime in your PyPI proxy repositories and check their **Versions** tab: a proxy holds them only if someone installed them through Depotex on 24 December 2026, from about 21:48 UTC until PyPI's quarantine.",
+            "Look for `adalflow==1.1.5` or any `adalflow-runtime` in lock files, SBOMs and container images.",
+            "Where it was imported, uninstall both, delete `zzzz_adlrt.pth` and `_adlrt.py` from site-packages and the folder `~/.cache/.adl/`, then rebuild CI runners and images from a clean cache with 1.1.4.",
+            "Rotate every credential such a machine could read: AI API keys, cloud keys, GitHub, npm and PyPI tokens, SSH keys, kubeconfig and Docker credentials.",
+            "In DNS, proxy or firewall logs, look for `holy-band-7e3d.absolutelynotmalwaresite[.]workers[.]dev` and `actlynotmalwaresite[.]ddns[.]net`.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "Installs that don't go through Depotex are not affected by the rules.",
+            "A future malicious release under a new version number isn't blocked by this range. Depotex's [quarantine](quarantine.html) and inspection, and a minimum release age before builds use new versions, are the defence against the next one.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[AdalFlow PyPI package compromised in supply chain attack targeting developer credentials](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (StepSecurity)",
+            "[AdalFlow issue #532](https://github.com/SylphAI-Inc/AdalFlow/issues/532) (the report to the project)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+THREAT_PAGES = [OVERVIEW_PAGE, ADALFLOW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
