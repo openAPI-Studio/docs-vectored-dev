@@ -38,6 +38,7 @@ PLANNER = [
                 ["`planner.data.call {action, input}`", "Runs one declared action (at most 12 a screen; 128 KB in, 240 KB out). `write: true` lets it change something, `editor: true` needs the right to manage the place"],
                 ["`planner.data.wait`", "Answers `{changed: true}` when an action answered `changed`, or after 25 seconds, for screens with `live: true`"],
                 ["`planner.item.open {item}`", "Opens a work item beside the screen"],
+                ["`planner.people.pictures {people}` (API 7)", "Profile pictures of up to 50 people, by id, as small `data:` images for an `<img>`. Only people whom an answer of `planner.data.call` named to this screen, and only pictures the viewer may see: draw the `initials` for anyone who is missing from `{pictures}`"],
                 ["`planner.pick.date {value, title}`", "Opens the Planner's calendar and answers the day"],
                 ["`planner.screen.open {screen, args?}` (API 4)", "Opens another of your `planner.space.tab` screens, after a click. `args` are up to 10 short texts; they stay in the address and reach the screen as context. A screen that names itself only changes the address, so a reload or a copied link opens the same place"],
                 ["`planner.window.open {screen, args?}` (API 4)", "Opens your `planner.space.window` page in a new browser tab, after a click"],

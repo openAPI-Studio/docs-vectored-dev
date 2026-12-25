@@ -44,10 +44,11 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
-    ("2026-12-24", "Releases", "The **Components** tab shows who leads each component. Choose or change the lead there, and say who gets the component's new items. See [Components](releases.html#components)."),
-    ("2026-12-24", "Work items", "**Components** can be picked in **New work item**, in an item's panel and page, and in tables. The component's lead is filled in as the assignee of a new item. See [Components](releases.html#components)."),
-    ("2026-12-24", "Releases", "A release shows how much of its time has passed beside its progress, its page shows the open work by component and helps you write the release notes, and **Release…** says how many items are still open before you decide where they go. See [Releases](releases.html)."),
-    ("2026-12-24", "REST API", "Fixed: an item created with `assignee: null` stays unassigned, also when its component has a default assignee."),
+    ("2026-12-25", "Releases", "The **Components** tab shows who leads each component. Choose or change the lead there, and say who gets the component's new items. See [Components](releases.html#components)."),
+    ("2026-12-25", "Work items", "**Components** can be picked in **New work item**, in an item's panel and page, and in tables. The component's lead is filled in as the assignee of a new item. See [Components](releases.html#components)."),
+    ("2026-12-25", "Releases", "A release shows how much of its time has passed beside its progress, its page shows the open work by component and helps you write the release notes, and **Release…** says how many items are still open before you decide where they go. See [Releases](releases.html)."),
+    ("2026-12-25", "REST API", "Fixed: an item created with `assignee: null` stays unassigned, also when its component has a default assignee."),
+    ("2026-12-25", "Tests", "**Planner Tests 1.5.0**: people on the pages of the tests plugin show with their profile picture, also in the tester filter and where you pick testers. An administrator updates the plugin in its settings."),
     ("2026-12-24", "Plugins", "Fixed: in **Space setup → Plugins**, the switch for the REST API operations a plugin adds showed a long technical text instead of its name."),
     ("2026-12-24", "Work items", "A work item's page shows every parent above it with its type's icon, and **Tree** opens the parents, the items beside it and the items under it. See [Where the item is](work-items.html#where-the-item-is)."),
     ("2026-12-24", "Work items", "**Activity** shows each changed field with its old and new value, and **Show changes** compares a changed description word by word. See [What changed](work-items.html#what-changed)."),
