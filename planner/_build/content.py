@@ -44,6 +44,9 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Forms", "The form editor, the **Forms** tab and the page people fill are redesigned. The editor shows the form as its senders see it, with a preview, starting questions, and an assignee and field values set for the sender; the tab shows recent requests and says when a form needs taking over. See [Forms and requests](forms.html)."),
+    ("2026-12-25", "Forms", "A form can have a banner: one of 12 ready-made patterns in 10 colours, or your own image. See [Give a form a banner](forms.html#give-a-form-a-banner)."),
+    ("2026-12-25", "Forms", "Changed: failed CAPTCHAs on a public form no longer use up what others behind the same address may send, and one IPv6 network counts as one address. An item says when the sender's address isn't verified."),
     ("2026-12-25", "Wiki integration", "A space's **Docs** tab with nothing connected yet has a **Get started** button, and you choose its Wiki spaces from a list you can search and tick. See [The Docs tab](wiki-integration.html#the-docs-tab)."),
     ("2026-12-25", "Wiki integration", "Fixed: the pages list of the **Docs** tab shows all pages at once instead of one at a time with **Load more**."),
     ("2026-12-25", "Wiki integration", "Fixed: pages in the **Docs** tab showed as plain text, without their blocks, for up to a day after the linked Wiki was updated."),
