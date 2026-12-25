@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Dialogs", "A list that opens near the bottom of a dialog shows all its choices. Before, the edge of the dialog cut it off."),
     ("2026-12-25", "Clusters", "During an upgrade from a version such as 1.9 to 1.10, the upgraded server now takes the lead. Before, 1.10 counted as older than 1.9."),
     ("2026-12-25", "Audit log", "The audit log shows a readable name for many more platform actions, such as plugins, backups, policies and applications."),
     ("2026-12-25", "Licensing", "A limit in full use now says **At the limit** instead of **Over limit**."),
