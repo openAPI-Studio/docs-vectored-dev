@@ -1027,7 +1027,9 @@ window.VC_NEW = {
    "dependencies-on-wiki-pages": "2026-12-23",
    "forms-on-wiki-pages": "2026-12-23",
    "goals-on-wiki-pages": "2026-12-23",
-   "teams-on-wiki-pages": "2026-12-23"
+   "read-a-page": "2026-12-25",
+   "teams-on-wiki-pages": "2026-12-23",
+   "when-a-page-changes-in-the-wiki": "2026-12-25"
   },
   "planner/docs/work-items.html": {
    "changing-the-status-on-the-page": "2026-12-24",
@@ -1167,7 +1169,8 @@ window.VC_NEW = {
    "show-a-dashboard": "2026-12-23",
    "show-dependencies": "2026-12-23",
    "show-goals": "2026-12-23",
-   "use-a-saved-filter": "2026-12-23"
+   "use-a-saved-filter": "2026-12-23",
+   "your-pages-in-agile-planner": "2026-12-25"
   },
   "wiki/docs/analytics.html": {
    "tidy-a-space": "2026-12-03"
