@@ -590,7 +590,7 @@ REFERENCE = [
                 ["`GET`, `POST /api/planner/boards/{uid}/estimation-rounds`", "Board viewers to list; `estimation:run` to start", "Open estimation rounds; start one (`item`, `kind`: `people` or `tokens`)"],
                 ["`PUT …/estimation-rounds/{round}/vote`; `POST …/estimation-rounds/{round}/reveal`, `…/close`", "`estimation:run`", "Vote (`value`), reveal, close; closing with `result` and the item's `version` saves the estimate on the item"],
             ]),
-            P("Board reasons: `board_invalid`, `board_changed`, `query_invalid`, `search_unavailable`, `wip_limit_reached`, `wip_busy` (other moves held the same WIP limit too long: try again), `column_checklist_required`, `item_not_on_board`, `column_unknown`, `rank_target_not_found`, `estimation_round_open`, `estimation_round_closed`, `estimation_vote_invalid`, `live_streams_full`, plus the item API's transition reasons."),
+            P("Board reasons: `board_invalid`, `board_changed`, `board_no_backlog` (a Kanban board whose backlog is off), `query_invalid`, `search_unavailable`, `wip_limit_reached`, `wip_busy` (other moves held the same WIP limit too long: try again), `column_checklist_required`, `item_not_on_board`, `column_unknown`, `rank_target_not_found`, `estimation_round_open`, `estimation_round_closed`, `estimation_vote_invalid`, `live_streams_full`, plus the item API's transition reasons."),
             H("Collaboration"),
             P("Item routes are under `/api/planner/items/{key}` and answer 404 when you can't see the item."),
             TABLE(["Method and path", "Permission", "What it does"], [
