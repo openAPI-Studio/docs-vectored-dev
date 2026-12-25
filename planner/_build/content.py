@@ -44,6 +44,10 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Releases", "The **Components** tab shows who leads each component. Choose or change the lead there, and say who gets the component's new items. See [Components](releases.html#components)."),
+    ("2026-12-25", "Work items", "**Components** can be picked in **New work item**, in an item's panel and page, and in tables. The component's lead is filled in as the assignee of a new item. See [Components](releases.html#components)."),
+    ("2026-12-25", "Releases", "A release shows how much of its time has passed beside its progress, its page shows the open work by component and helps you write the release notes, and **Release…** says how many items are still open before you decide where they go. See [Releases](releases.html)."),
+    ("2026-12-25", "REST API", "Fixed: an item created with `assignee: null` stays unassigned, also when its component has a default assignee."),
     ("2026-12-25", "Tests", "**Planner Tests 1.5.0**: people on the pages of the tests plugin show with their profile picture, also in the tester filter and where you pick testers. An administrator updates the plugin in its settings."),
     ("2026-12-24", "Fields", "**A colour and an icon for each priority**: choose them in Priority's default context, and boards, lists, menus and work items use them. See [A priority's colour and icon](fields.html#a-priority-s-colour-and-icon)."),
     ("2026-12-24", "Fields", "Options of a field, priorities included, can be translated: choose the pencil beside an option and open **Translations**. See [Contexts and options](fields.html#contexts-and-options)."),
