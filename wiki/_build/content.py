@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Space looks", "Fixed: **Settings → Space looks** lists every space, so super admins can allow custom CSS and widgets for a space that never had them, and **Find a space** finds one by its name or key. See [Settings for super admins](space-looks.html#settings-for-super-admins)."),
     ("2026-12-25", "Kee", "Fixed: **Shorten**, **Improve** and Kee's other writing help no longer stop with **The model reached its length limit** on short text when the model thinks for a long time before it writes."),
     ("2026-12-25", "Kee studio", "Fixed: every action under **What it may do** now has a clear name and a short description, in English and German, and the arrow on the send button under **Try it** is centred. See [Make an agent](kee-studio.html#make-an-agent)."),
     ("2026-12-25", "Pages", "**Rearrange pages by dragging them in the side panel**: people who can edit a space's pages change their order or put them under another page, with **Undo**; the **⋯** menu and Alt+Shift with the arrow keys do the same. See [Rearrange pages in the side panel](pages-and-the-page-tree.html#rearrange-pages-in-the-side-panel)."),
