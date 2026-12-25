@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Forms", "Changed: **New form** is in the header of the **Forms** tab, where **New item** was. The form pages no longer show **New item**; use **Create** in the top bar for a work item."),
     ("2026-12-25", "Forms", "Fixed: the server's log files no longer contain the links of public forms and request portals. See [Public forms and the request portal](forms.html#public-forms-and-the-request-portal-pro)."),
     ("2026-12-25", "Forms", "The form editor, the **Forms** tab and the page people fill are redesigned. The editor shows the form as its senders see it, with a preview, starting questions, and an assignee and field values set for the sender; the tab shows recent requests and says when a form needs taking over. See [Forms and requests](forms.html)."),
     ("2026-12-25", "Forms", "A form can have a banner: one of 12 ready-made patterns in 10 colours, or your own image. See [Give a form a banner](forms.html#give-a-form-a-banner)."),
