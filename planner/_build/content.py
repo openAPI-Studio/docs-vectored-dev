@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Boards", "Fixed: a board with many cards no longer lets the page scroll on into empty space below the footer."),
     ("2026-12-25", "Boards", "Fixed: a Kanban board that keeps no backlog no longer shows a **Backlog** link that leads to an error. Opened directly, its backlog page says that the board has none and links to the setting that turns it on. See [The backlog](boards.html#the-backlog)."),
     ("2026-12-25", "Forms", "Changed: **New form** is in the header of the **Forms** tab, where **New item** was. The form pages no longer show **New item**; use **Create** in the top bar for a work item."),
     ("2026-12-25", "Forms", "Fixed: the server's log files no longer contain the links of public forms and request portals. See [Public forms and the request portal](forms.html#public-forms-and-the-request-portal-pro)."),
