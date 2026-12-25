@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Kee", "In **Write the page with Kee**, the list of agents shows in full. The dialog used to cut it off."),
     ("2026-12-25", "Blocks", "In a spreadsheet table, the cursor stays in the cell after you enter a value or formula in the bar, so you can choose its number format right away."),
     ("2026-12-25", "Automations", "A notification step without a message no longer fails; the alert names the page or the space."),
     ("2026-12-25", "Outside AI apps", "The list of registered apps no longer shows an error right after you switch apps on."),
