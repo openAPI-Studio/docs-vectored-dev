@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workbench admin console — Wiki Admin Guide</title>
+  <meta name="description" content="The super admins' console: higher limits, admin-only calls, background jobs, CSV downloads, outside services with http.fetch, publishing functions and everyone's runs">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="admin">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+      <h1 class="vc-h1">Workbench admin console</h1>
+      <p class="vc-lede">The super admins' console: higher limits, admin-only calls, background jobs, CSV downloads, outside services with http.fetch, publishing functions and everyone's runs</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4"><strong class="text-text">Settings → Workbench</strong> is the admin console, for super admins. It works like the <a href="../docs/workbench.html" class="text-cta hover:underline">console</a>, whether or not scripts are switched on for others, with five tabs: <strong class="text-text">Console</strong>, <strong class="text-text">Saved scripts</strong>, <strong class="text-text">Function library</strong>, <strong class="text-text">Run history</strong> and <strong class="text-text">Settings</strong>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Higher limits: 1,000 wiki calls and 500 changes per run by default (see <a href="workbench-setup.html#limits" class="text-cta hover:underline">Limits</a>).</li><li>The admin-only calls: <span class="font-mono text-sm break-words">admin.people</span>, <span class="font-mono text-sm break-words">admin.spaces</span>, <span class="font-mono text-sm break-words">admin.audit</span>, <span class="font-mono text-sm break-words">admin.batch</span> and <span class="font-mono text-sm break-words">http.fetch</span> (see <a href="../docs/workbench-api.html#admin-only" class="text-cta hover:underline">Admin only</a>), and the wiki's administrator tools through <span class="font-mono text-sm break-words">wiki.call</span>.</li><li><strong class="text-text">Run in background</strong> for long work.</li><li>Two runs at once per super admin. Admin runs aren't paused by <strong class="text-text">Stop all scripts</strong>.</li></ul>
+      <p class="text-muted mb-4">Admin scripts still act <strong class="text-text">as you</strong>: a call that needs a permission you hold works, every change is yours in the audit log, and the wiki's budgets apply. Saved scripts in the admin console are kept apart from your console's.</p>
+      <h2 id="background-jobs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Background jobs</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Run in background</strong> starts the script as a job of up to <strong class="text-text">29 minutes 30 seconds</strong>, with 50,000 wiki calls, 5,000 changes and a 256 MiB sandbox by default. A dry run in the background lists what it would change, like any dry run.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/workbench-admin-console-job.png" alt="A background job in the admin console that went through every page of every space with admin.batch, with its result and a CSV file to download" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">workbench-admin-console-job.png</p>
+          <p class="text-xs text-muted max-w-md">A background job in the admin console that went through every page of every space with admin.batch, with its result and a CSV file to download</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A background job in the admin console that went through every page of every space with admin.batch, with its result and a CSV file to download</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The page shows *Running in the background. You can leave this page; the job keeps running.* with the job's progress (<span class="font-mono text-sm break-words">progress(done, total, message)</span>).</li><li>Come back to it in <strong class="text-text">Run history</strong>; its output waits up to 15 minutes after it ends, and its files an hour.</li><li>One background job per super admin at a time: *You already have a background job running; wait for it to end or stop it.*</li><li><span class="font-mono text-sm break-words">admin.batch(items, f)</span> is made for jobs: it reports progress and records items that fail instead of stopping.</li></ul>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">// Background job: label every page of every space that has a &quot;Runbook&quot; heading.
+const spaces = admin.spaces.all();
+const flat = (list) =&gt; list.flatMap((p) =&gt; [p].concat(flat(p.children || [])));
+const pages = spaces.flatMap((s) =&gt; flat(wiki.pages.tree(s.key, 10)));
+const r = admin.batch(pages, (p) =&gt; {
+  const page = wiki.pages.get(p.id);
+  const headings = (page.outline || []).map((s) =&gt; s.heading).concat(util.markdown.headings(page.text || &#x27;&#x27;).map((h) =&gt; h.text));
+  if (headings.some((h) =&gt; /runbook/i.test(h))) wiki.labels.add(p.id, &#x27;runbook&#x27;);
+}, { label: &#x27;Checking pages&#x27; });
+return { checked: r.done, failed: r.failed.length };</code></pre>
+      <h2 id="csv-downloads" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. CSV downloads</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">csv(name, rows, columns)</span> offers a file under the output: <strong class="text-text">File: name.csv</strong> with <strong class="text-text">Save file</strong>. Files are at most 16 MiB, can be downloaded by the person who ran the script for an hour, and are never kept with the run record. Cells that start with <span class="font-mono text-sm break-words">=</span>, <span class="font-mono text-sm break-words">+</span>, <span class="font-mono text-sm break-words">-</span> or <span class="font-mono text-sm break-words">@</span> get a leading <span class="font-mono text-sm break-words">'</span>, so a spreadsheet doesn't run them as formulas.</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">const rows = admin.people.list().map((p) =&gt; ({ name: p.name, role: p.role, status: p.status, last_sign_in: p.last_sign_in || &#x27;&#x27; }));
+csv(&#x27;people&#x27;, rows);</code></pre>
+      <h2 id="outside-services" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Outside services</h2>
+      <p class="text-muted mb-4">Admin scripts can call outside https services with <span class="font-mono text-sm break-words">http.fetch(url, { method, headers, body })</span>, only to the hosts in <strong class="text-text">Outside hosts for http.fetch</strong> on Workbench's plugin page (empty by default: none).</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Write hosts as <span class="font-mono text-sm break-words">https://api.github.com</span>, or <span class="font-mono text-sm break-words">https://*.atlassian.net</span> for any subdomain, separated by spaces or commas, at most 50. Only port 443.</li><li>Refused when you save: IP addresses, names with one part, public suffixes (<span class="font-mono text-sm break-words">*.com</span>), and private names such as <span class="font-mono text-sm break-words">localhost</span> or names under <span class="font-mono text-sm break-words">.local</span>, <span class="font-mono text-sm break-words">.internal</span>, <span class="font-mono text-sm break-words">.lan</span>, <span class="font-mono text-sm break-words">.corp</span>, <span class="font-mono text-sm break-words">.home</span> or <span class="font-mono text-sm break-words">.test</span>.</li><li>Each request is checked again when it is made: a host that resolves to a private address is refused (*the host resolves to a private address*), and so is a redirect to one. With <span class="font-mono text-sm break-words">PLUGIN_EGRESS_PROXY</span> set, requests go through your proxy, which must refuse private addresses too.</li><li>10 seconds per request (<span class="font-mono text-sm break-words">PLUGIN_HTTP_TIMEOUT</span>); responses over 2 MiB are cut and marked <span class="font-mono text-sm break-words">truncated</span>. Each request counts as a wiki call.</li><li>In a dry run only <span class="font-mono text-sm break-words">GET</span> and <span class="font-mono text-sm break-words">HEAD</span> requests are made; others are listed as an <strong class="text-text">Outside request</strong> change. Outside requests can't be put back.</li><li><span class="font-mono text-sm break-words">PLUGIN_EGRESS=false</span> blocks all of them: *outbound requests from plugins are turned off on this installation*.</li></ul>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">const r = http.fetch(&#x27;https://api.github.com/repos/octocat/hello-world/issues?state=open&#x27;, {
+  headers: { Accept: &#x27;application/vnd.github+json&#x27; },
+});
+if (!r.ok) throw new Error(&#x27;GitHub answered &#x27; + r.status);
+table(r.json().map((i) =&gt; ({ number: i.number, title: i.title })));</code></pre>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Don't paste tokens into scripts: saved scripts and run records keep the script's text. Use a service that needs no secret, or a read-only token you can rotate.</p></div>
+      <h2 id="publish-functions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Publish functions</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Function library</strong> lists your functions, the published ones and the built-in calls. <strong class="text-text">Publish</strong> makes one of your functions available to everyone with Run scripts as <span class="font-mono text-sm break-words">fn.&lt;name&gt;</span>, at its current version (*Published, version N*); <strong class="text-text">Unpublish</strong> takes it back. Saving a published function publishes the new version.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Published names are unique: *A published function already has that name.* You can publish only your own functions.</li><li>In someone's scripts, their own function of the same name wins over the published one.</li><li>A function that uses <span class="font-mono text-sm break-words">admin</span> or <span class="font-mono text-sm break-words">http</span> is always <strong class="text-text">Admin only</strong>: it is offered only in the admin console. You can also mark any function <strong class="text-text">Admin console only</strong>.</li><li>A published function runs as the person calling it, never as you.</li></ul>
+      <h2 id="run-history" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Run history</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Run history</strong> lists your own runs; tick <strong class="text-text">Everyone's runs</strong> to list all: console runs, admin runs, background jobs and automation steps, with when each started, the script, where, the status and the changes. The record that <strong class="text-text">Open</strong> shows says who ran it, by their user id. <strong class="text-text">Open</strong> shows the record and the change list, and <strong class="text-text">Put back changes</strong> works for anyone's run (as you). Opening someone else's run is recorded in the audit log (<span class="font-mono text-sm break-words">run.viewed</span>). Records are kept for <strong class="text-text">Keep run records</strong> days, 30 by default.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/workbench-runs.png" alt="Run history with Everyone&#x27;s runs ticked: each run with when it started, the script, where it ran, its status and changes" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">workbench-runs.png</p>
+          <p class="text-xs text-muted max-w-md">Run history with Everyone's runs ticked: each run with when it started, the script, where it ran, its status and changes</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Run history with Everyone's runs ticked: each run with when it started, the script, where it ran, its status and changes</figcaption>
+      </figure>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
