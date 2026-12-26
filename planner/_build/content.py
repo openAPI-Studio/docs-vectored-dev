@@ -44,6 +44,10 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Kee studio", "Fixed: **Try it** stays below the top bar while you scroll the settings of an agent."),
+    ("2026-12-26", "Calendar", "Fixed: when you draw over several days and then start typing, the entry keeps those days."),
+    ("2026-12-26", "Dialogs", "Fixed: a list that opens near the bottom of a dialog shows all its choices. The edge of the dialog used to cut it off."),
+    ("2026-12-26", "Kee", "Fixed: the usage report in the Kee settings shows the whole name of each feature, and numbers the rows by person while names are hidden."),
     ("2026-12-25", "Kee", "Fixed: on a phone, the round **Ask Kee** button opens at the first tap after you move it. It used to need a second tap."),
     ("2026-12-25", "Spaces", "Changed: **New release**, **New component** and **Create dashboard** are in the page's header on a space's **Releases** and **Dashboards** tabs, where **New item** was. See [Creating and releasing](releases.html#creating-and-releasing)."),
     ("2026-12-25", "Boards", "Fixed: a board with many cards no longer lets the page scroll on into empty space below the footer."),

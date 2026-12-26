@@ -27,6 +27,18 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Access requests", "The message about an approved request names the new role correctly, such as \"is now Editor\"."),
+    ("2026-12-26", "Calendars", "When you draw over several days and then start typing, the event keeps those days."),
+    ("2026-12-26", "Whiteboards", "After you write on a note, Escape gives the board its keys back right away. On a phone, the zoom controls no longer cover the options of a note."),
+    ("2026-12-26", "Blocks", "The search field of the Calendar block is empty again after you choose a calendar."),
+    ("2026-12-26", "Ask Kee", "Answers no longer stop early on models that think for a long time."),
+    ("2026-12-26", "Page analytics", "Up to 30 views in a row are counted. Before, it was 10."),
+    ("2026-12-26", "Settings", "Find a setting scrolls to the setting and marks it on Look & feel too."),
+    ("2026-12-26", "Show me", "Show me points at the switches under Selected text."),
+    ("2026-12-26", "Space looks", "A space banner can't be saved without its title."),
+    ("2026-12-26", "Space overview", "Customising the overview no longer shifts the Featured section."),
+    ("2026-12-26", "Outside AI apps", "Connect AI apps keeps the number of calls after you choose the tools."),
+    ("2026-12-26", "Editor", "The / menu keeps the line you chose while somebody else types on the page."),
     ("2026-12-25", "Dialogs", "A list that opens near the bottom of a dialog, such as Check it again in Still right, shows all its choices. Before, the edge of the dialog cut it off."),
     ("2026-12-25", "Reviews", "Open the review in an email, and the links in review alerts, take you straight to the reviews of the page. Before, they opened the details of the page or the published page."),
     ("2026-12-25", "Editor", "When you scroll the side panel of the editor, such as the list of versions under History, the content no longer shows through the row of tabs."),
