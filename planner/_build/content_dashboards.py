@@ -61,6 +61,7 @@ DASHBOARDS = [
                 ["Calendar", "The coming days of your [calendar](calendar.html) or of chosen spaces", "Standard"],
                 ["Wiki pages updated", "Pages of a space's mapped Wiki spaces that changed last (only while a [Wiki is linked](wiki-integration.html#dashboards))", "Standard"],
                 ["Work items without Wiki pages", "Items a query finds that have no Wiki page yet (only while a Wiki is linked)", "Standard"],
+                ["Insights report", "A report of the [Insights](insights.html) tab as it looks there, with its answer, chart and figures, or the whole overview of a board", "Standard; its Pro reports: Pro"],
                 ["Control chart", "How long finished items took, with the median", "Pro"],
                 ["Workload", "Open items and estimates per person", "Pro"],
                 ["Sprint capacity", "Who is in the running sprint, the days they have and the open work they hold", "Standard"],
