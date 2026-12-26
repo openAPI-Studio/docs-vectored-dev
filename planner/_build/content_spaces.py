@@ -121,7 +121,7 @@ SPACES = [
                 ["Security levels", "Restrict who can see a work item by its [level](security-levels.html)", "On"],
                 ["Voting", "People vote for the work items they want", "Off"],
                 ["Internal notes", "[Comments only some roles or groups can read](collaboration.html#internal-notes)", "Off"],
-                ["Flow metrics", "Throughput, cycle time, aging work in progress, sprint health, active time and forecasts in Insights and dashboards, and the figures on Kanban boards; with multi-team planning on, the multi-team flow metrics too. See [Flow metrics and forecasts](flow-metrics.html#turn-flow-metrics-on)", "Off"],
+                ["Flow metrics", "Throughput, cycle time, aging and blocked work, work mix, returned work, size check, active time and forecasts in Insights and dashboards, and the figures on Kanban boards; with multi-team planning on, the multi-team flow metrics too. See [Flow metrics and forecasts](flow-metrics.html#turn-flow-metrics-on)", "Off"],
                 ["Multi-team planning (Enterprise)", "A multi-team configuration: **Program**, **Program group**, **Portfolio** or **All levels**, with the Program tab, the multi-team work types and fields. See [multi-team planning and the Program tab](multi-team-planning.html#turn-multi-team-planning-on-in-a-space)", "Off, unless made from a multi-team template"],
             ]),
             SHOT("space-settings-features.png", "Space setup → Features in a plain space"),

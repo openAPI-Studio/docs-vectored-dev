@@ -598,7 +598,7 @@ license:
 admin:
   email: admin@example.com
   name: Administrator
-  password: ${ADMIN_PASSWORD}    # at least 8 characters"""),
+  password: ${ADMIN_PASSWORD}    # at least 12 characters"""),
             TABLE(["Key", "Required", "Meaning"], [
                 ["`database.url`", "When `DATABASE_URL` isn't set", "PostgreSQL URL; query options such as `sslmode` and `pool_max_conns` are kept"],
                 ["`cache.redis_url`", "For a cluster", "Redis URL: one server, Sentinel or Redis Cluster"],

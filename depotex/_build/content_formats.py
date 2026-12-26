@@ -188,7 +188,7 @@ FORMATS = [
         blocks=[
             P("npm repositories work with npm, pnpm, Yarn and Bun, and answer every npm command that talks to a registry. Hosted repositories take `npm publish`; proxy repositories cache the npm public registry or a mirror."),
             H("Sign in"),
-            P("Sign in once per computer with `npm login --registry <the repository's address>`: it opens Depotex in your browser, you approve it, and npm saves an API token. Or put an API token in `.npmrc` yourself:"),
+            P("Sign in once per computer with `npm login --registry <the repository's address>`: it opens Depotex in your browser, you approve it, and npm saves an API token that works for 90 days (sign in again after that). Or put an API token in `.npmrc` yourself:"),
             CODE('registry=https://' + HOST + '/repository/my-space/npmjs/\n@acme:registry=https://' + HOST + '/repository/my-space/js/\n//' + HOST + '/repository/my-space/js/:_authToken=${DEPOTEX_TOKEN}\n//' + HOST + '/repository/my-space/npmjs/:_authToken=${DEPOTEX_TOKEN}'),
             P("This uses a proxy repository of the public registry by default and a hosted repository for your `@acme` scope, so private packages are never looked up publicly. pnpm, Yarn (`npmRegistryServer` and `npmScopes` in `.yarnrc.yml`) and Bun (`bunfig.toml`) read the same addresses."),
             P("Or use one address for everything: with an npm [group](repository-groups.html) as the space's default, `registry=https://" + HOST + "/repository/my-space/npm/` installs from your hosted repositories and the public registry, and `npm publish` goes to the repository the group's write rules choose. One `_authToken` line for that address covers every package."),

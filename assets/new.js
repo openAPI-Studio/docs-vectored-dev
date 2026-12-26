@@ -925,8 +925,16 @@ window.VC_NEW = {
    "the-jira-dry-run": "2026-12-22"
   },
   "planner/docs/insights.html": {
-   "below-the-board-s-reports": "2026-12-14",
-   "on-the-plan-tab": "2026-12-23"
+   "aging-work-and-blocked-time": "2026-12-26",
+   "cycle-time": "2026-12-26",
+   "on-the-plan-tab": "2026-12-23",
+   "people-and-ai-agents": "2026-12-26",
+   "reading-a-report": "2026-12-26",
+   "size-check": "2026-12-26",
+   "the-overview": "2026-12-26",
+   "where-work-waits": "2026-12-26",
+   "will-it-ship-on-time": "2026-12-26",
+   "work-mix-and-returned-work": "2026-12-26"
   },
   "planner/docs/kee.html": {
    "ask-with-a-kee-agent": "2026-12-20",
@@ -960,6 +968,7 @@ window.VC_NEW = {
    "the-program-s-setting": "2026-12-22"
   },
   "planner/docs/releases.html": {
+   "browsing-the-items": "2026-12-25",
    "putting-work-in-a-release": "2026-12-23"
   },
   "planner/docs/rest-api.html": {
@@ -1053,6 +1062,19 @@ window.VC_NEW = {
   "planner/docs/work-types.html": {
    "edit-a-work-type-and-its-fields": "2026-12-23",
    "work-types-kept-off-planning": "2026-12-24"
+  },
+  "planner/docs/workflows.html": {
+   "asks-for": "2026-12-26",
+   "checked-first": "2026-12-26",
+   "formulas": "2026-12-26",
+   "moves": "2026-12-26",
+   "only-shown-when": "2026-12-26",
+   "publish": "2026-12-26",
+   "start-a-new-workflow": "2026-12-26",
+   "statuses-in-a-workflow": "2026-12-26",
+   "the-map": "2026-12-26",
+   "then-by-itself": "2026-12-26",
+   "try-it": "2026-12-26"
   },
   "planner/index.html": {
    "3-trademarks": "2026-12-22"

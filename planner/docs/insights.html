@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Insights and reports — Agile Planner Docs</title>
-  <meta name="description" content="Burndown, burnup, sprint report, velocity, cumulative flow, control chart, created vs resolved and workload">
+  <meta name="description" content="How a board's work is going, in answers: sprint progress, aging and blocked work, cycle time, throughput, forecasts, team load, and people and AI agents">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -34,85 +34,176 @@
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></div>
       <h1 class="vc-h1">Insights and reports</h1>
-      <p class="vc-lede">Burndown, burnup, sprint report, velocity, cumulative flow, control chart, created vs resolved and workload</p>
+      <p class="vc-lede">How a board's work is going, in answers: sprint progress, aging and blocked work, cycle time, throughput, forecasts, team load, and people and AI agents</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">The <strong class="text-text">Insights</strong> tab of a space shows reports on one of the space's boards. Each report reads the board's work items and their history, so it is exact after the fact: a sprint closed last month shows what really happened during it. Pick a report in the list. Above the chart, pick the board, the sprint, the unit (<strong class="text-text">Measure in</strong>) and the <strong class="text-text">Period</strong> the report needs, and show it as a <strong class="text-text">Chart</strong> or a <strong class="text-text">Table</strong>.</p>
+      <p class="text-muted mb-4">The <strong class="text-text">Insights</strong> tab of a space answers questions about the work on one of its boards: is the sprint on track, how long does work take, what slows it down, will the release be ready. Every report opens with its answer in a sentence, then shows the chart, the main figures and the items behind them. Reports read the items' history, so they are exact after the fact: a sprint closed last month shows what really happened during it.</p>
       <figure class="shot mb-6">
-        <img src="../assets/insights-tab.png" alt="The Insights tab with the burndown of the active sprint" loading="lazy"
+        <img src="../assets/insights-tab.png" alt="The Insights tab: the overview, with one answer for each question" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">insights-tab.png</p>
-          <p class="text-xs text-muted max-w-md">The Insights tab with the burndown of the active sprint</p>
+          <p class="text-xs text-muted max-w-md">The Insights tab: the overview, with one answer for each question</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The Insights tab with the burndown of the active sprint</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The Insights tab: the overview, with one answer for each question</figcaption>
       </figure>
       <p class="text-muted mb-4">You need <strong class="text-text">View reports</strong> in the space; the tab is left out for people who don't hold it. Reports count only the work items you can see: items of a security level you're not in, and items in spaces where you can't view reports, are left out. Two people can see different numbers on the same board.</p>
-      <h2 id="which-reports-there-are" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Which reports there are</h2>
-      <div class="tbl-wrap"><table><thead><tr><th>Report</th><th>What it shows</th><th>Boards</th><th>Licence</th></tr></thead><tbody><tr><td>Burndown</td><td>What remains in the sprint each day, against an ideal line from the committed total at the start to zero at the planned end</td><td>Scrum</td><td>Standard</td></tr><tr><td>Burnup</td><td>The sprint's total and the part done each day. A rising total means work was added after the start</td><td>Scrum</td><td>Standard</td></tr><tr><td>Sprint report</td><td>What the sprint completed, didn't complete and had removed, with items added after the start marked</td><td>Scrum</td><td>Standard</td></tr><tr><td>Velocity</td><td>Committed at the start and done at the end of each of the last closed sprints, and the average done</td><td>Scrum</td><td>Standard</td></tr><tr><td>Cumulative flow</td><td>Items in each of the board's columns at the end of each day</td><td>Scrum and Kanban</td><td>Standard</td></tr><tr><td>Created vs resolved</td><td>Items created and resolved each day, or running totals</td><td>Scrum and Kanban</td><td>Standard</td></tr><tr><td>Control chart</td><td>How long each finished item took: cycle time (from first in progress) or lead time (from creation), with the median and the 85th percentile</td><td>Scrum and Kanban</td><td>Pro</td></tr><tr><td>Workload</td><td>Open work on the board per assignee, most first</td><td>Scrum and Kanban</td><td>Pro</td></tr></tbody></table></div>
-      <p class="text-muted mb-4">Reports your licence doesn't include aren't listed, and Kanban boards don't list the sprint reports. In a space that <a href="flow-metrics.html#turn-flow-metrics-on" class="text-cta hover:underline">turned flow metrics on</a>, the <strong class="text-text">Flow</strong> group also lists throughput, the cycle time scatter, aging work in progress, forecasts and active time, <strong class="text-text">Sprints</strong> lists sprint health, and <strong class="text-text">Delivery</strong> lists multi-team flow metrics; <strong class="text-text">Delivery</strong> lists DORA metrics once the space has a repository: see <a href="flow-metrics.html" class="text-cta hover:underline">Flow metrics and forecasts</a>.</p>
-      <h2 id="units" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Units</h2>
-      <p class="text-muted mb-4">The sprint reports and workload measure in the board's estimate by default: items, story points or hours (the remaining estimate, else the original estimate). Pick another unit under <strong class="text-text">Measure in</strong>; only the units the board estimates in are offered. <strong class="text-text">Hours</strong> are offered only while every space of the board where you view reports tracks time, and <strong class="text-text">Tokens</strong> only while every such space has <a href="spaces.html#features" class="text-cta hover:underline">AI token tracking</a> on (which needs the installation to <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">track AI agent tokens</a>). Sprint loads and totals leave out the estimates of switched-off features too.</p>
-      <h2 id="burndown-and-burnup" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Burndown and burnup</h2>
-      <p class="text-muted mb-4">Each day is measured at its end (UTC), and today up to now. Days still to come show only the ideal line, which falls evenly over calendar days (weekends included). Under the chart, <strong class="text-text">Changes after the start</strong> lists the items added, removed, re-estimated, done and reopened, with their effect on the total.</p>
+      <h2 id="the-overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The overview</h2>
+      <p class="text-muted mb-4">Insights opens on the <strong class="text-text">Overview</strong>: one card per question, with the answer and a small chart. Select a card to open its report. A board that hasn't finished 10 items yet gets the few questions that can already be answered, and says how many finished items are still needed for the rest.</p>
+      <h2 id="reading-a-report" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Reading a report</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Pick a report</span> &mdash; The list groups the reports: <strong class="text-text">Now</strong>, <strong class="text-text">Flow</strong>, <strong class="text-text">Output</strong>, <strong class="text-text">Ahead</strong> and <strong class="text-text">Delivery</strong>. On a phone it is a menu above the report.</li><li class="pl-2"><span class="text-text font-medium">Choose what it covers</span> &mdash; Above the report, pick the board, the period (2 weeks, 4 weeks, 3 months or 6 months, ending today) and a <strong class="text-text">Kind of work</strong>, such as only defects. The sprint reports have a sprint and a unit instead.</li><li class="pl-2"><span class="text-text font-medium">Compare</span> &mdash; <strong class="text-text">Compare with the period before</strong> adds how the figures changed from the same number of days before.</li><li class="pl-2"><span class="text-text font-medium">Look behind the figures</span> &mdash; The items a figure is about are listed under the chart. <strong class="text-text">Open in All work items</strong> opens them in <a href="search-and-filters.html" class="text-cta hover:underline">All work items</a>. <strong class="text-text">How this is worked out</strong> explains the rules of that report.</li></ol>
+      <p class="text-muted mb-4">The address keeps every choice, so a copied link opens the same report. The menu of a report has <strong class="text-text">Copy link</strong> and <strong class="text-text">Export as CSV</strong>.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Figures such as “85% finish within 9 days” wait until 10 items are finished. Below that, one unusual item would decide the answer.</p></div>
+      <h2 id="which-reports-there-are" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Which reports there are</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Group</th><th>Report</th><th>What it answers</th><th>Needs</th><th>Licence</th></tr></thead><tbody><tr><td>Now</td><td>Sprint progress</td><td>What is left and what is done in a sprint, day by day, against an even pace; what was added and removed; what is completed and not done yet</td><td>A Scrum board</td><td>Standard</td></tr><tr><td>Now</td><td>Aging work</td><td>Which items in progress are taking longer than usual</td><td>Flow metrics</td><td>Standard</td></tr><tr><td>Now</td><td>Blocked time</td><td>How many days were lost to blocks, and what was waited for</td><td>Flow metrics</td><td>Standard</td></tr><tr><td>Flow</td><td>Cumulative flow</td><td>Where work is piling up: items in each status, day by day</td><td></td><td>Standard</td></tr><tr><td>Flow</td><td>Cycle time</td><td>How long items take, from started or from created, with the lines 50% and 85% of them stay under</td><td>Flow metrics (without them: Pro)</td><td>Standard</td></tr><tr><td>Flow</td><td>Where work waits</td><td>Which status takes the most time, and how much of it is waiting</td><td></td><td>Standard</td></tr><tr><td>Output</td><td>Throughput</td><td>How many items are finished a week</td><td>Flow metrics</td><td>Standard</td></tr><tr><td>Output</td><td>Delivered vs planned</td><td>What the last sprints planned at the start and had done at the end</td><td>A Scrum board</td><td>Standard</td></tr><tr><td>Output</td><td>Created vs resolved</td><td>Whether the backlog is growing</td><td></td><td>Standard</td></tr><tr><td>Output</td><td>Work mix</td><td>How finished work splits into features, defects, technical work, risks and debt</td><td>Flow metrics</td><td>Standard</td></tr><tr><td>Output</td><td>Returned work</td><td>How much finished work came back</td><td>Flow metrics</td><td>Standard</td></tr><tr><td>Ahead</td><td>Will it ship on time</td><td>When a release, an epic, a goal or all open work will be done, and how likely its date is</td><td>Flow metrics</td><td>Pro</td></tr><tr><td>Ahead</td><td>Team load</td><td>Whether people's open work fits the time they have</td><td></td><td>Pro</td></tr><tr><td>Ahead</td><td>Size check</td><td>Whether bigger estimates really take longer</td><td>Flow metrics</td><td>Standard</td></tr><tr><td>Delivery</td><td>People and AI agents</td><td>How much finished work was done by people, by AI agents and by both together, with hours, tokens and cost</td><td>An AI agent in the space</td><td>Pro</td></tr><tr><td>Delivery</td><td>Deployments</td><td><a href="flow-metrics.html#how-the-figures-are-counted" class="text-cta hover:underline">DORA metrics</a>: how often you deploy, how fast and how safely</td><td>A repository, <strong class="text-text">View development</strong></td><td>Pro</td></tr><tr><td>Delivery</td><td>Work across teams</td><td><a href="flow-metrics.html" class="text-cta hover:underline">Multi-team flow metrics</a></td><td>Multi-team planning and flow metrics</td><td>Enterprise</td></tr><tr><td>Delivery</td><td>Service levels</td><td><a href="service-levels.html" class="text-cta hover:underline">Time in status and the SLA report</a></td><td></td><td>SLAs: Pro</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Reports that your licence or the space doesn't have aren't listed, and Kanban boards don't list the sprint reports. <strong class="text-text">Flow metrics</strong> are turned on per space: see <a href="flow-metrics.html#turn-flow-metrics-on" class="text-cta hover:underline">Flow metrics and forecasts</a>. <a href="plugins.html" class="text-cta hover:underline">Plugins</a> that add reports have a <strong class="text-text">Plugin reports</strong> page at the end.</p>
+      <h2 id="units" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Units</h2>
+      <p class="text-muted mb-4">The sprint reports measure in the board's estimate by default: items, story points or hours. Pick another unit under <strong class="text-text">Measure in</strong>; only the units the board estimates in are offered. <strong class="text-text">Hours</strong> are offered only while every space of the board where you view reports tracks time, and <strong class="text-text">Tokens</strong> only while every such space has <a href="spaces.html#features" class="text-cta hover:underline">AI token tracking</a> on (which needs the installation to <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">track AI agent tokens</a>).</p>
+      <p class="text-muted mb-4">Hours and tokens count the original estimate, so logging time doesn't make a finished item smaller. An item with only a remaining estimate counts that.</p>
+      <h2 id="burndown-and-burnup" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Burndown and burnup</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Sprint progress</strong> shows <strong class="text-text">What is left</strong> (a burndown) or <strong class="text-text">What is done</strong> (a burnup). Each day is measured at its end (UTC), and today up to now. The dashed even pace falls only on the team's working days, from the total at the start to zero at the planned end. Below are the items not done yet, those completed and those removed, and what changed after the start: items added, removed, estimated anew, done and reopened.</p>
       <figure class="shot mb-6">
-        <img src="../assets/insights-burnup.png" alt="A sprint&#x27;s burnup, with its total rising after two items were added" loading="lazy"
+        <img src="../assets/insights-sprint.png" alt="Sprint progress: what is left against an even pace, with the figures and the open items" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">insights-burnup.png</p>
-          <p class="text-xs text-muted max-w-md">A sprint's burnup, with its total rising after two items were added</p>
+          <p class="font-mono text-xs text-cta break-all">insights-sprint.png</p>
+          <p class="text-xs text-muted max-w-md">Sprint progress: what is left against an even pace, with the figures and the open items</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">A sprint's burnup, with its total rising after two items were added</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Sprint progress: what is left against an even pace, with the figures and the open items</figcaption>
       </figure>
-      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">When a sprint is completed, its unfinished items move on a few moments later. Reports read a closed sprint as it was when it was completed, so those items still count as not done in that sprint.</p></div>
-      <h2 id="cumulative-flow" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Cumulative flow</h2>
-      <p class="text-muted mb-4">Each band is one of the board's columns. A widening band means work is piling up there. Under the chart: the average number of items in progress, how many were finished and how many per day. A board with more than five columns shows one band each for To do, In progress and Done.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">A closed sprint stays as it was when it was completed. An item that was carried over counts as not done in that sprint, and finishing it later doesn't change that.</p></div>
+      <h2 id="aging-work-and-blocked-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Aging work and blocked time</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Aging work</strong> places each item in progress by its status and its age. The line is what 85% of the items finished in the last 90 days needed: what is above it takes longer than usual. <strong class="text-text">Blocked time</strong> adds up the days items carried the <a href="blocking-work.html" class="text-cta hover:underline">Blocked</a> mark, week by week, and groups them by what they waited for.</p>
       <figure class="shot mb-6">
-        <img src="../assets/insights-cumulative-flow.png" alt="Cumulative flow over 90 days" loading="lazy"
+        <img src="../assets/insights-blocked-time.png" alt="Blocked time: days lost each week, what was waited for, and the longest blocks" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-blocked-time.png</p>
+          <p class="text-xs text-muted max-w-md">Blocked time: days lost each week, what was waited for, and the longest blocks</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Blocked time: days lost each week, what was waited for, and the longest blocks</figcaption>
+      </figure>
+      <h2 id="cumulative-flow" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Cumulative flow</h2>
+      <p class="text-muted mb-4">Each band is one of the board's columns. A widening band means work is piling up there. <strong class="text-text">Open work</strong> leaves out what is done, so that growth is easy to see; <strong class="text-text">With done</strong> adds it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-cumulative-flow.png" alt="Cumulative flow over 3 months" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">insights-cumulative-flow.png</p>
-          <p class="text-xs text-muted max-w-md">Cumulative flow over 90 days</p>
+          <p class="text-xs text-muted max-w-md">Cumulative flow over 3 months</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Cumulative flow over 90 days</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Cumulative flow over 3 months</figcaption>
       </figure>
-      <p class="text-muted mb-4">The first time anyone opens a board's cumulative flow, Agile Planner starts preparing its daily figures in the background. Until they are ready (within half an hour), and always for boards whose query depends on who reads it (such as <span class="font-mono text-sm break-words">assignee = currentUser()</span> or <span class="font-mono text-sm break-words">created &gt; -7d</span>), boards that show a saved filter and boards of more than 20,000 items, the report is computed when you open it, over the board's first 5,000 items, and says so.</p>
-      <h2 id="control-chart" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Control chart</h2>
-      <p class="text-muted mb-4">Pro. Each dot is an item finished in the period, at the day it was done and the days it took. Switch between <strong class="text-text">Cycle time</strong> and <strong class="text-text">Lead time</strong>. The dashed lines are the 85th percentile and the median. Select a dot to open the item. Items that went straight to done without being in progress have no cycle time; the chart says how many.</p>
+      <p class="text-muted mb-4">The first time anyone opens a board's cumulative flow, Agile Planner starts preparing its daily figures in the background. Until they are ready (within half an hour), and always for a kind of work, for boards whose query depends on who reads it (such as <span class="font-mono text-sm break-words">assignee = currentUser()</span> or <span class="font-mono text-sm break-words">created &gt; -7d</span>), boards that show a saved filter and boards of more than 20,000 items, the report is computed when you open it, over the board's first 5,000 items, and says so.</p>
+      <h2 id="cycle-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Cycle time</h2>
+      <p class="text-muted mb-4">Each dot is an item finished in the period, at the day it was done and the days it took. <strong class="text-text">From started</strong> counts from the first move into progress; <strong class="text-text">From created</strong> also counts the time in the backlog. Select a dot to open the item. An item that is reopened starts a new clock. Items set straight to done were never started, so they count only from created; the report says how many there are.</p>
       <figure class="shot mb-6">
-        <img src="../assets/insights-control-chart.png" alt="The control chart with the median and 85th percentile lines" loading="lazy"
+        <img src="../assets/insights-cycle-time.png" alt="Cycle time: each finished item as a dot, with the 50% and 85% lines" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">insights-control-chart.png</p>
-          <p class="text-xs text-muted max-w-md">The control chart with the median and 85th percentile lines</p>
+          <p class="font-mono text-xs text-cta break-all">insights-cycle-time.png</p>
+          <p class="text-xs text-muted max-w-md">Cycle time: each finished item as a dot, with the 50% and 85% lines</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The control chart with the median and 85th percentile lines</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Cycle time: each finished item as a dot, with the 50% and 85% lines</figcaption>
       </figure>
-      <h2 id="workload" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Workload</h2>
-      <p class="text-muted mb-4">Pro. One row per assignee, with their open items' estimate in the chosen unit, and a row for unassigned work. People are shown as your access to their space allows.</p>
-      <h2 id="periods" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Periods</h2>
-      <p class="text-muted mb-4">Cumulative flow, the control chart and created vs resolved cover the last 14 days, 30 days, 90 days or 6 months, ending today. Days are UTC days.</p>
-      <h2 id="below-the-board-s-reports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Below the board's reports</h2>
-      <p class="text-muted mb-4">Under the reports of the board, the Insights tab also shows, where they apply: <strong class="text-text">Time in status</strong> and the <strong class="text-text">SLA report</strong> (<a href="service-levels.html" class="text-cta hover:underline">SLAs and approvals</a>), <strong class="text-text">Agent performance</strong> and <strong class="text-text">Agent spend</strong> in spaces with <a href="agents.html#insights-and-dashboards" class="text-cta hover:underline">AI agents</a>, and <strong class="text-text">Plugin reports</strong> of <a href="plugins.html" class="text-cta hover:underline">plugins</a> the space turned on.</p>
-      <h2 id="adding-a-report-to-a-dashboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Adding a report to a dashboard</h2>
-      <p class="text-muted mb-4">Burndown, burnup, velocity, cumulative flow and the control chart have <strong class="text-text">Add to dashboard</strong> for people who are signed in: pick one of your own dashboards or the space's that you may edit, and the report's <a href="dashboards.html#gadgets" class="text-cta hover:underline">gadget</a>, set to this board, is placed in its first free spot.</p>
-      <h2 id="reading-a-chart-without-colour" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Reading a chart without colour</h2>
-      <p class="text-muted mb-4">Every chart has a <strong class="text-text">Table</strong> view with the same numbers, and screen readers read the table and a summary of the chart. Lines are told apart by their legend as well as their colour, and the ideal line is dashed. Use the Left and Right arrow keys on a line or flow chart to step through the days.</p>
-      <h2 id="on-the-plan-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. On the Plan tab</h2>
+      <h2 id="where-work-waits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Where work waits</h2>
+      <p class="text-muted mb-4">The time from start to done of the items finished in the period, by status, with the share of it that was waiting: the Done half of a split column, time back in To do, and blocked time. <strong class="text-text">There now</strong> lists how many items are in each status today. With Pro and flow metrics on, active time by class of service is below it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-where-work-waits.png" alt="Where work waits: the days in each status, waiting marked apart from work" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-where-work-waits.png</p>
+          <p class="text-xs text-muted max-w-md">Where work waits: the days in each status, waiting marked apart from work</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Where work waits: the days in each status, waiting marked apart from work</figcaption>
+      </figure>
+      <h2 id="work-mix-and-returned-work" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Work mix and returned work</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Work mix</strong> counts finished items each week by kind of work. <strong class="text-text">Returned work</strong> shows, for each 30 days, the share of finished items that left Done again, and which kind of work comes back most. Work finished recently had less time to come back, so its share can still rise.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-work-mix.png" alt="Work mix: finished items each week, by kind of work" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-work-mix.png</p>
+          <p class="text-xs text-muted max-w-md">Work mix: finished items each week, by kind of work</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Work mix: finished items each week, by kind of work</figcaption>
+      </figure>
+      <h2 id="will-it-ship-on-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Will it ship on time</h2>
+      <p class="text-muted mb-4">Pro. Pick a release, an epic, a goal or all open work of the board under <strong class="text-text">For</strong>. The report gives the date by which half, 85% and 95% of 10,000 simulated runs are done, and, when it has a date, how likely that date is. Each simulated working day repeats a past working day of the last 12 weeks. The figures also show the dates if new work keeps arriving as it did. It needs 10 finished items.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-will-it-ship.png" alt="Will it ship on time: a release&#x27;s progress, and the dates it is likely to be done by" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-will-it-ship.png</p>
+          <p class="text-xs text-muted max-w-md">Will it ship on time: a release's progress, and the dates it is likely to be done by</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Will it ship on time: a release's progress, and the dates it is likely to be done by</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Below it, you can ask <a href="flow-metrics.html#forecasts" class="text-cta hover:underline">when a number of items will be done, or how many by a date</a>.</p>
+      <h2 id="workload" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Workload</h2>
+      <p class="text-muted mb-4">Pro. <strong class="text-text">Team load</strong> compares what is left of the time estimates of each person's open work with the hours they have: their working days, less days off. In a running sprint it covers the sprint's work and its remaining days; otherwise the started work and the next 7 days. People are listed by name, never ranked, and finished work is never counted per person. Pick a unit instead of <strong class="text-text">Against the time people have</strong> to see only the open work; a board with a space that doesn't track time always shows that.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-team-load.png" alt="Team load: each person&#x27;s open work, with a mark at the time they have" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-team-load.png</p>
+          <p class="text-xs text-muted max-w-md">Team load: each person's open work, with a mark at the time they have</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Team load: each person's open work, with a mark at the time they have</figcaption>
+      </figure>
+      <h2 id="size-check" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Size check</h2>
+      <p class="text-muted mb-4">Compares estimates with the time the work took, over the items finished in the last 6 months: if a 5 takes no longer than a 2, the estimates say little. Estimates with fewer than five finished items are left out.</p>
+      <h2 id="people-and-ai-agents" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. People and AI agents</h2>
+      <p class="text-muted mb-4">Pro, in a space where an <a href="agents.html" class="text-cta hover:underline">AI agent</a> works. An item counts under <strong class="text-text">AI agents</strong> when an agent delivered it and people only reviewed it, under <strong class="text-text">People and agents</strong> when a person also worked on it, and otherwise under <strong class="text-text">People</strong>. For each, the report shows the items, the hours people logged, the tokens used and what they cost, and how many came back. Narrow it to a sprint, a release or a goal under <strong class="text-text">Only the work of</strong>. Agents are named; people never are.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/insights-people-agents.png" alt="People and AI agents: finished items each week by who did them, with hours, tokens and cost" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">insights-people-agents.png</p>
+          <p class="text-xs text-muted max-w-md">People and AI agents: finished items each week by who did them, with hours, tokens and cost</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">People and AI agents: finished items each week by who did them, with hours, tokens and cost</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The cost uses the <a href="time-tracking.html#track-ai-agent-tokens" class="text-cta hover:underline">AI prices</a> your administrator set. Tokens of a model without a price are listed as unpriced, not as free. <strong class="text-text">Agent performance</strong> and <strong class="text-text">Agent spend</strong> for the last 30 days are below the report.</p>
+      <h2 id="periods" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Periods</h2>
+      <p class="text-muted mb-4">Periods are whole weeks ending today: 2 weeks, 4 weeks, 3 months (13 weeks) and 6 months (26 weeks). Days are UTC days. Averages start at the board's first item, so a new board isn't averaged over weeks it didn't exist. <strong class="text-text">Returned work</strong> and <strong class="text-text">Size check</strong> always cover the last 6 months.</p>
+      <h2 id="adding-a-report-to-a-dashboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Adding a report to a dashboard</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Add to dashboard</strong> puts a report, or the overview, on one of your own dashboards or a dashboard of the space that you may edit, in its first free spot, set to this board. A page narrowed to a kind of work, another sprint or another unit doesn't offer it, because a <a href="dashboards.html#gadgets" class="text-cta hover:underline">gadget</a> doesn't keep that choice.</p>
+      <h2 id="reading-a-chart-without-colour" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Reading a chart without colour</h2>
+      <p class="text-muted mb-4">Every report has a table with the same numbers, under the chart or behind the <strong class="text-text">Table</strong> switch, and screen readers read a summary of the chart. Series are told apart by their legend as well as their colour, and guide lines are dashed. Use the Left and Right arrow keys on a chart to step through the days.</p>
+      <h2 id="on-the-plan-tab" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. On the Plan tab</h2>
       <p class="text-muted mb-4">The running sprint's card on the <a href="sprints.html#the-plan-tab" class="text-cta hover:underline">Plan tab</a> shows a small burndown of the running sprint and says whether the sprint is above or below the ideal line. Open Insights for the full chart.</p>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">People who aren't signed in can't open reports, even in public spaces, because boards need a signed-in reader. Reports raise no events: they only read.</p></div>
       </article>

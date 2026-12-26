@@ -55,18 +55,18 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">An item's time in status, with the current status marked Now</figcaption>
       </figure>
-      <p class="text-muted mb-4">The space's <strong class="text-text">Insights</strong> tab shows the average time items spent in each status and how many are there now. Narrow it with a query under <strong class="text-text">Narrow with a query (PQL)</strong>, such as <span class="font-mono text-sm break-words">work_type = Bug</span>: a condition only, without ORDER BY, always within the space. The <strong class="text-text">Time in status</strong> gadget shows the same on a <a href="dashboards.html" class="text-cta hover:underline">dashboard</a>. Both count only the items you can see.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Service levels</strong> on the space's <strong class="text-text">Insights</strong> tab shows the average time items spent in each status and how many are there now. For one board and a period, with waiting told apart from work, open <a href="insights.html#where-work-waits" class="text-cta hover:underline">Where work waits</a>. Narrow it with a query under <strong class="text-text">Narrow with a query (PQL)</strong>, such as <span class="font-mono text-sm break-words">work_type = Bug</span>: a condition only, without ORDER BY, always within the space. The <strong class="text-text">Time in status</strong> gadget shows the same on a <a href="dashboards.html" class="text-cta hover:underline">dashboard</a>. Both count only the items you can see.</p>
       <figure class="shot mb-6">
-        <img src="../assets/service-levels-report.png" alt="The time in status and SLA reports on the Insights tab" loading="lazy"
+        <img src="../assets/service-levels-report.png" alt="Service levels on the Insights tab: time in status and the SLA report" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">service-levels-report.png</p>
-          <p class="text-xs text-muted max-w-md">The time in status and SLA reports on the Insights tab</p>
+          <p class="text-xs text-muted max-w-md">Service levels on the Insights tab: time in status and the SLA report</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The time in status and SLA reports on the Insights tab</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Service levels on the Insights tab: time in status and the SLA report</figcaption>
       </figure>
       <p class="text-muted mb-4">In a search, <span class="font-mono text-sm break-words">timeInStatus("In Review") &gt; 3d</span> finds items that spent more than three days in a status. It works whichever search engine the installation uses: with OpenSearch, a query that uses it is answered from the database. It isn't offered to people who read only public spaces, or who aren't signed in (<span class="font-mono text-sm break-words">pql_function_not_public</span>); a person who also reads public spaces they aren't a member of gets results from their own spaces only.</p>
       <h2 id="slas" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. SLAs</h2>
@@ -99,7 +99,7 @@
       </figure>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">An SLA applies to items that start after it was added. Items brought in by an <a href="import.html" class="text-cta hover:underline">import</a> never start an SLA, but their time in status is kept, and an import that moves an item to Done stops its SLA.</p></div>
       <p class="text-muted mb-4">Switching an SLA off keeps its timers as they are and sends no alerts; switching it on again doesn't repeat alerts for breaches already reported. When a changed SLA (a lower goal, for example) shows that a closed item breached in the past, the item is counted as breached in the report, without an alert. Below a Pro licence no SLA alerts are sent.</p>
-      <p class="text-muted mb-4">The <strong class="text-text">SLA report</strong> on the Insights tab, and the <strong class="text-text">SLAs</strong> gadget, show for each SLA how many items met it, how many breached it, and how many open items are on track or already over, for the dates you choose (up to a year).</p>
+      <p class="text-muted mb-4">The <strong class="text-text">SLA report</strong> under <strong class="text-text">Service levels</strong> on the Insights tab, and the <strong class="text-text">SLAs</strong> gadget, show for each SLA how many items met it, how many breached it, and how many open items are on track or already over, for the dates you choose (up to a year).</p>
       <h2 id="approvals" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Approvals</h2>
       <p class="text-muted mb-4">Space admins add approval rules in <strong class="text-text">Space setup</strong>, on <strong class="text-text">How work runs → Service levels</strong>, under <strong class="text-text">Approvals</strong>, with <strong class="text-text">Add approval rule</strong>. A rule names one transition of a workflow the space uses (for example <strong class="text-text">Done</strong> in the default workflow) and who approves:</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">People</strong> you pick.</li><li><strong class="text-text">Roles in the space</strong>: everyone with that role (space admins, managers, contributors).</li><li>Through the <a href="rest-api.html#slas-and-approvals" class="text-cta hover:underline">REST API</a>, also the members of a group or a <a href="teams.html" class="text-cta hover:underline">team</a>, or the people in one of the item's people fields.</li></ul>
