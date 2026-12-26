@@ -1063,6 +1063,19 @@ window.VC_NEW = {
    "edit-a-work-type-and-its-fields": "2026-12-23",
    "work-types-kept-off-planning": "2026-12-24"
   },
+  "planner/docs/workflows.html": {
+   "asks-for": "2026-12-26",
+   "checked-first": "2026-12-26",
+   "formulas": "2026-12-26",
+   "moves": "2026-12-26",
+   "only-shown-when": "2026-12-26",
+   "publish": "2026-12-26",
+   "start-a-new-workflow": "2026-12-26",
+   "statuses-in-a-workflow": "2026-12-26",
+   "the-map": "2026-12-26",
+   "then-by-itself": "2026-12-26",
+   "try-it": "2026-12-26"
+  },
   "planner/index.html": {
    "3-trademarks": "2026-12-22"
   },
