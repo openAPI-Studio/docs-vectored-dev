@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Agile Planner", "An item that you make from the text of a page is listed right away among the work items in the details of the page."),
     ("2026-12-26", "Access requests", "The message about an approved request names the new role correctly, such as \"is now Editor\"."),
     ("2026-12-26", "Calendars", "When you draw over several days and then start typing, the event keeps those days."),
     ("2026-12-26", "Whiteboards", "After you write on a note, Escape gives the board its keys back right away. On a phone, the zoom controls no longer cover the options of a note."),
