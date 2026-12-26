@@ -24,7 +24,7 @@ ADMIN = [
     "setup-wizard", "headless-setup", "licensing", "recovery",
     "settings-reference", "access-overview", "users-and-directories", "single-sign-on", "rate-limits",
     "storage", "database-credentials", "email", "branding-and-banners",
-    "analytics-settings", "calendar-feeds", "confluence-import", "qna-moderation", "template-library", "space-automations",
+    "analytics-settings", "calendar-emails", "calendar-feeds", "confluence-import", "space-exports", "qna-moderation", "template-library", "space-automations",
     "security-hardening", "anonymous-access", "search-engines-and-robots", "policies", "logging-and-audit",
     "personal-data",
     "system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin",
@@ -34,20 +34,20 @@ ADMIN = [
 ]
 
 # In docs/, listed in both sidebars.
-SHARED = ["changelog", "api-tokens", "oauth-applications", "spaces", "access-requests", "automate-a-space", "covers", "events", "kee-tools", "kee-scheduled-help", "kee-space-digest"]
+SHARED = ["changelog", "api-tokens", "two-step-verification", "oauth-applications", "spaces", "access-requests", "automate-a-space", "covers", "space-sidebar", "space-looks", "events", "kee-tools", "kee-scheduled-help", "kee-space-digest"]
 
 USER_GROUPS = [
-    ("Start here", ["getting-started", "home-and-navigation", "search", "profile-and-notifications", "alerts",
+    ("Start here", ["getting-started", "home-and-navigation", "dashboard", "search", "profile-and-notifications", "two-step-verification", "alerts",
                     "api-tokens", "@admin"]),
-    ("Spaces & pages", ["spaces", "covers", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
-                        "page-history-and-versions", "comments", "editing-together", "copies-and-templates",
-                        "attachments-and-media", "files-and-attachments", "slides", "lists-of-pages", "tasks", "link-cards",
-                        "labels-and-feedback", "import-and-export", "mirror-spaces", "blogs", "whiteboards"]),
+    ("Spaces & pages", ["spaces", "covers", "space-sidebar", "space-looks", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
+                        "page-history-and-versions", "selected-text", "comments", "editing-together", "copies-and-templates",
+                        "attachments-and-media", "files-and-attachments", "slides", "lists-of-pages", "links-and-dates", "tasks", "link-cards",
+                        "labels-and-feedback", "import-and-export", "space-export", "mirror-spaces", "blogs", "whiteboards"]),
     ("Kee (AI)", ["kee", "kee-editor", "kee-writing-helpers", "kee-suggestions", "kee-images", "kee-summaries", "ask-kee", "kee-studio", "connect-ai-apps", "kee-scheduled-help", "kee-space-digest", "kee-import-cleanup", "kee-tools"]),
     ("Q&A", ["qna"]),
-    ("Calendar & analytics", ["calendar", "space-calendars", "calendar-events", "my-calendar", "calendar-blocks", "analytics"]),
+    ("Calendar & analytics", ["calendar", "space-calendars", "calendar-events", "calendar-invitations", "my-calendar", "calendar-blocks", "analytics"]),
     ("Mobile", ["mobile"]),
-    ("Integrations & what's new", ["events", "oauth-applications", "changelog"]),
+    ("Integrations & what's new", ["agile-planner", "events", "oauth-applications", "changelog"]),
 ]
 
 ADMIN_GROUPS = [
@@ -56,9 +56,9 @@ ADMIN_GROUPS = [
     ("Set up", ["setup-wizard", "headless-setup", "licensing", "recovery"]),
     ("Configure", ["settings-reference", "access-overview", "users-and-directories", "single-sign-on",
                    "oauth-applications", "api-tokens", "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),
-    ("Spaces & content", ["spaces", "access-requests", "covers", "analytics-settings", "calendar-feeds", "confluence-import", "template-library", "space-automations", "automate-a-space", "qna-moderation"]),
+    ("Spaces & content", ["spaces", "access-requests", "covers", "space-sidebar", "space-looks", "analytics-settings", "calendar-emails", "calendar-feeds", "confluence-import", "space-exports", "template-library", "space-automations", "automate-a-space", "qna-moderation"]),
     ("Kee (AI)", ["kee-setup", "kee-providers", "kee-access", "kee-limits", "kee-data", "kee-search", "kee-outside-apps", "kee-scheduled-help", "kee-space-digest", "kee-tools"]),
-    ("Security", ["security-hardening", "anonymous-access", "search-engines-and-robots", "policies",
+    ("Security", ["security-hardening", "two-step-verification", "anonymous-access", "search-engines-and-robots", "policies",
                   "logging-and-audit", "personal-data"]),
     ("Operate", ["system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin",
                  "events", "automation", "plugins"]),

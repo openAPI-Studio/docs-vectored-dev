@@ -1,6 +1,6 @@
 {
-  "pluginApi": 2,
-  "sdkVersion": "1.2.0",
+  "pluginApi": 7,
+  "sdkVersion": "1.7.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
@@ -78,6 +78,14 @@
     },
     {
       "name": "files:items",
+      "doc": ""
+    },
+    {
+      "name": "",
+      "doc": ""
+    },
+    {
+      "name": "",
       "doc": ""
     }
   ],
@@ -207,6 +215,11 @@
           "key": "rbac",
           "type": "*RBAC",
           "doc": "RBAC are the permissions the plugin adds to roles (rbac.go): checked like any permission, held through roles an administrator grants. Needs requires.pluginApi: 2 or later."
+        },
+        {
+          "key": "personalData",
+          "type": "bool",
+          "doc": "PersonalData: the plugin keeps something about people in its own database and answers personal data requests (personaldata.go). Needs requires.pluginApi: 3 or later."
         }
       ]
     },
@@ -228,6 +241,11 @@
           "key": "priority",
           "type": "int",
           "doc": "before-hooks: lower runs first (0–1000)"
+        },
+        {
+          "key": "fallback",
+          "type": "string",
+          "doc": "Fallback is what the plugin suggests when a before-hook of its own can't answer, on events a product scopes to its places: \"open\" (the action goes on: the hook only helps) or empty (the event's default). Someone who manages the place can choose otherwise; a security event always refuses. Needs requires.pluginApi: 3."
         }
       ]
     },
@@ -569,6 +587,11 @@
           "key": "maxDuration",
           "type": "string",
           "doc": "MaxDuration is the longest one run may take (\"10m\"; default 5m, at most the installation's maximum). A run still going then is stopped and counts as timed out."
+        },
+        {
+          "key": "onDemand",
+          "type": "bool",
+          "doc": "OnDemand lets the plugin start the task itself (host call tasks.run), on top of its schedule: work a person asked for that takes longer than a screen waits. Needs requires.pluginApi: 4."
         }
       ]
     },
@@ -805,6 +828,16 @@
           "key": "pluginApi",
           "type": "int",
           "doc": "PluginAPI is the lowest plugin API version (pkgfile.PluginAPI) the plugin needs; a server with an older one refuses the package."
+        },
+        {
+          "key": "license",
+          "type": "string",
+          "doc": "License is the licence tier the plugin needs, pro (every plugin's) or enterprise: below it the plugin doesn't activate, and an active one stops (license.go). Needs pluginApi 4 or later."
+        },
+        {
+          "key": "licenseEnded",
+          "type": "string",
+          "doc": "LicenseEnded is what an active plugin does while the licence lacks its tier: stop (the default) or read, which keeps its screens and other extension points answering calls that change nothing (license.go)."
         }
       ]
     },
@@ -888,6 +921,11 @@
           "key": "data",
           "type": "*module.UISlotData",
           "doc": "Data are the data actions of a screen in a product's slot: what its frame may ask the plugin's backend to read or change, through the product (module.UISlotData)."
+        },
+        {
+          "key": "loading",
+          "type": "*module.UISlotLoading",
+          "doc": "Loading is the screen's outline, which the host draws while the frame loads (module.UISlotLoading); without one it draws a plain page."
         }
       ]
     },
@@ -935,6 +973,11 @@
           "key": "write",
           "type": "bool",
           "doc": "Write: the permission allows a change, not only a read."
+        },
+        {
+          "key": "agents",
+          "type": "bool",
+          "doc": "Agents: an agent account whose role holds it may use it, in products that let credentials hold plugins' permissions. Without it an agent never holds it, whatever its roles."
         }
       ]
     }
@@ -982,6 +1025,12 @@
         "name": "LinkFile",
         "decl": "func LinkFile(id string) (*FileLink, error)",
         "doc": "LinkFile returns a FileLink to a file for the person the call is for (a screen's, an extension's or a tool's call; refused in tasks).",
+        "file": "files.go"
+      },
+      {
+        "name": "LinkUpload",
+        "decl": "func LinkUpload(item Item, name string) (*UploadLink, error)",
+        "doc": "LinkUpload makes a one-time address for a file on an item, for a caller that can't send it through the call itself (an AI agent's screenshot, a script's log). It is a credential of the person the call is for, who must be able to change the item then and when the file comes: give it to them only, never store or log it. Works only in calls made for a change. Needs requires.pluginApi: 5. Errors: unavailable, not_found, permission_denied, invalid.",
         "file": "files.go"
       },
       {
@@ -1328,9 +1377,27 @@
         "file": "inbound.go"
       },
       {
+        "name": "OnPersonalData",
+        "decl": "func OnPersonalData(fn func(PersonalDataCall) PersonalDataResult)",
+        "doc": "OnPersonalData registers the handler of personal data requests.",
+        "file": "personaldata.go"
+      },
+      {
+        "name": "CallProduct",
+        "decl": "func CallProduct(name string, args, out any) error",
+        "doc": "CallProduct asks the product the plugin extends to do one of its calls (its documentation lists them and their arguments), such as reading work items' facts, and decodes the answer into out (nil: ignored). It acts for the person the plugin's call is for, with their access; in an after-event or a scheduled task there is no person, and the product answers only for places where the plugin is switched on.\n\nReading needs the permission items:read, changing something items:write (telling people something alerts:create), each with requires.pluginApi: 3. A call that changes something works only where the plugin was called for a change: a screen's action declared write (ExtensionCall.Write), an after-event, a task, an automation action. Never in a tool call of an AI application. A refused call returns a *HostError: not_found (missing, or not visible to the person), permission_denied, invalid (the message starts with the product's reason).",
+        "file": "product.go"
+      },
+      {
         "name": "RunTask",
         "decl": "func RunTask(name string, fn func(TaskCall) TaskResult)",
         "doc": "RunTask registers the handler of one of the manifest's tasks, by name.",
+        "file": "tasks.go"
+      },
+      {
+        "name": "StartTask",
+        "decl": "func StartTask(name string) error",
+        "doc": "StartTask makes one of the plugin's own tasks declared onDemand run now (usually within a second, once per cluster), for work a person asked for that takes longer than a call may. Keep what was asked in the plugin's database first, and let the screen read the progress the task writes there. Works only in calls made for a change; asked twice before it runs, it runs once. Needs requires.pluginApi: 4.",
         "file": "tasks.go"
       },
       {
@@ -1421,13 +1488,13 @@
       },
       {
         "name": "Event",
-        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\tSettings   Settings       `json:\"settings\"`\n}",
+        "decl": "type Event struct {\n\tPhase      string         `json:\"phase\"` // \"before\" or \"after\"\n\tEvent      string         `json:\"event\"`\n\tPayload    map[string]any `json:\"payload\"`\n\tActor      string         `json:\"actor,omitempty\"`\n\tOrgID      *int64         `json:\"orgId,omitempty\"`\n\tDeliveryID int64          `json:\"deliveryId,omitempty\"` // after: stable across retries\n\tAttempt    int            `json:\"attempt,omitempty\"`\n\t// Locale is the language of the person a before-event waits for (\"de\"),\n\t// where the product tells it; \"\" otherwise. Write Deny's message in it.\n\tLocale   string   `json:\"locale,omitempty\"`\n\tSettings Settings `json:\"settings\"`\n}",
         "doc": "Event is what the host sends for each subscribed event.",
         "file": "guest.go"
       },
       {
         "name": "ExtensionCall",
-        "decl": "type ExtensionCall struct {\n\tPoint            string          `json:\"point\"`\n\tKey              string          `json:\"key\"`\n\tScope            *Scope          `json:\"scope,omitempty\"`\n\tViewer           int64           `json:\"viewer,omitempty\"`\n\tAccessGeneration string          `json:\"accessGeneration,omitempty\"`\n\tConfig           json.RawMessage `json:\"config,omitempty\"`\n\tInput            json.RawMessage `json:\"input\"`\n\tSettings         Settings        `json:\"settings\"`\n}",
+        "decl": "type ExtensionCall struct {\n\tPoint            string `json:\"point\"`\n\tKey              string `json:\"key\"`\n\tScope            *Scope `json:\"scope,omitempty\"`\n\tViewer           int64  `json:\"viewer,omitempty\"`\n\tAccessGeneration string `json:\"accessGeneration,omitempty\"`\n\t// Write: the call is made for a change, so product calls that change\n\t// something work in it (CallProduct); in others they are refused.\n\tWrite bool `json:\"write,omitempty\"`\n\t// ReadOnly: the licence no longer includes the plugin and it declared\n\t// requires.licenseEnded: read. Its database answers reads only; screens\n\t// say that nothing new can be done.\n\tReadOnly bool            `json:\"readOnly,omitempty\"`\n\tConfig   json.RawMessage `json:\"config,omitempty\"`\n\tInput    json.RawMessage `json:\"input\"`\n\tSettings Settings        `json:\"settings\"`\n}",
         "doc": "ExtensionCall is a call of one of the manifest's extends declarations (permission extends:points): a product asks the plugin about a point it extends, such as a field type's validation or a card badge. Input is what the product's point carries, Config the declaration's config from the manifest. Viewer is the person the call is for (0: none, such as a background check) and AccessGeneration changes whenever that person's access changes: key any cache of your own by it, so it never shows something they can't see any more. The call has the point's time budget.",
         "file": "extend.go"
       },
@@ -1466,6 +1533,18 @@
         "decl": "type Item struct {\n\tKind string `json:\"kind\"`\n\tID   string `json:\"id\"`\n}",
         "doc": "Item is an item of the product's a file is bound to: Kind is one of the kinds the product offers (such as planner_item), ID its id or key.",
         "file": "files.go"
+      },
+      {
+        "name": "PersonalDataCall",
+        "decl": "type PersonalDataCall struct {\n\tExport   bool     `json:\"-\"`\n\tUser     int64    `json:\"user\"`\n\tSettings Settings `json:\"settings\"`\n}",
+        "doc": "PersonalDataCall asks the plugin about what it keeps about a person (manifest personalData: true, requires.pluginApi: 3). Export: answer it. Otherwise the person was erased: delete it or make it nameless.",
+        "file": "personaldata.go"
+      },
+      {
+        "name": "PersonalDataResult",
+        "decl": "type PersonalDataResult struct {\n\tData  any    `json:\"data,omitempty\"`\n\tAgain bool   `json:\"again,omitempty\"`\n\tError string `json:\"error,omitempty\"`\n}",
+        "doc": "PersonalDataResult is the answer: Data (an export; nil when there is nothing), Again when a batch is erased and more is left (at most 20 times in a row), or Error (an erasure is asked again later).",
+        "file": "personaldata.go"
       },
       {
         "name": "Request",
@@ -1562,6 +1641,12 @@
         "decl": "type ToolResult struct {\n\tContent           []Content `json:\"content,omitempty\"`\n\tStructuredContent any       `json:\"structuredContent,omitempty\"`\n\tIsError           bool      `json:\"isError,omitempty\"`\n\tError             string    `json:\"error,omitempty\"`\n}",
         "doc": "ToolResult is a tool's answer. IsError reports a failure the AI application should see (bad arguments, nothing found); Error reports a plugin failure, which the host logs and counts against the plugin.",
         "file": "guest.go"
+      },
+      {
+        "name": "UploadLink",
+        "decl": "type UploadLink struct {\n\tFileID    string    `json:\"fileId\"`\n\tURL       string    `json:\"url\"`\n\tToken     string    `json:\"token\"`\n\tExpiresAt time.Time `json:\"expiresAt\"`\n\tMaxBytes  int64     `json:\"maxBytes\"`\n}",
+        "doc": "UploadLink is an address one file may be sent to, once, within 15 minutes: POST the file as the request's body to URL with the header \"Authorization: Bearer \u003cToken\u003e\". The file then has the id FileID.",
+        "file": "files.go"
       },
       {
         "name": "VersionFile",
@@ -1886,12 +1971,14 @@
     "kv.incr",
     "kv.list",
     "kv.set",
+    "tasks.run",
     "viewer.can"
   ],
   "hostCallErrorCodes": [
     "failed",
     "invalid",
     "kv_full",
+    "license_required",
     "not_allowed",
     "not_found",
     "permission_denied",

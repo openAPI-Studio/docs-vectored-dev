@@ -62,7 +62,7 @@ SETUP = [
             SHOT("setup-wizard-admin.png", "Setup wizard, Administrator: the first super admin, or restore from a backup"),
             P("Choose how this installation starts:"),
             UL([
-                "**Create an administrator**: full name, email and password of the first **super admin**. Choose a long password (the wizard takes 8 characters or more; people's passwords later need `AUTH_PASSWORD_MIN_LENGTH`, 12 by default).",
+                "**Create an administrator**: full name, email and password of the first **super admin**. Choose a long password (at least `AUTH_PASSWORD_MIN_LENGTH` characters, 12 by default, as for everyone's password later).",
                 "**Restore from a backup**: bring back an installation from a `.dxbak` file, uploaded here (sent in pieces, resumed after a dropped connection) or copied beforehand into `backups/import/` of the storage from step 3. The backup must have been made with the same `CONFIG_ENCRYPTION_KEY`; people sign in with the backup's accounts afterwards; artifacts themselves aren't in backups and must already be in that storage. See [Backups → Disaster recovery](backups.html#disaster-recovery).",
             ]),
             P("**Complete setup** saves everything, runs the database migrations and restarts the server in normal mode. The page waits and then takes you to sign-in."),
@@ -150,7 +150,7 @@ license:
 admin:
   email: admin@example.com
   name: Administrator
-  password: ${ADMIN_PASSWORD}    # at least 8 characters"""),
+  password: ${ADMIN_PASSWORD}    # at least 12 characters"""),
             TABLE(["Key", "Required", "Meaning"], [
                 ["`database.url`", "When `DATABASE_URL` isn't set", "PostgreSQL URL. Query options such as `sslmode` and `pool_max_conns` are kept."],
                 ["`cache.redis_url`", "For a cluster", "Redis URL: one server, Sentinel (`redis+sentinel://`) or Redis Cluster (`redis+cluster://`); `rediss` variants for TLS"],

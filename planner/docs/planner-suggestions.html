@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner suggestions — Agile Planner Docs</title>
+  <meta name="description" content="A board suggests one move with a plain reason when a limit, a person's capacity or a dependency is at risk; nothing changes until someone accepts">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <h1 class="vc-h1">Planner suggestions</h1>
+      <p class="vc-lede">A board suggests one move with a plain reason when a limit, a person's capacity or a dependency is at risk; nothing changes until someone accepts</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A board can suggest a move when something is at risk. Each suggestion proposes one change to one item, with the reason in plain words. "Made by the board's rules, not by a model. Nothing changes until someone accepts one." Suggestions need no AI settings and no licence beyond the board's.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/board-suggestions.png" alt="Planner suggestions in a board&#x27;s Details panel, each with its reason, its proposal, Accept and Dismiss" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">board-suggestions.png</p>
+          <p class="text-xs text-muted max-w-md">Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss</figcaption>
+      </figure>
+      <h2 id="switch-them-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Switch them on</h2>
+      <p class="text-muted mb-4">In the board's settings, under <a href="board-settings.html#ageing-scope-and-suggestions" class="text-cta hover:underline">Ageing, scope and suggestions</a>, switch on <strong class="text-text">Planner suggestions</strong>. They are off to start with. A board makes no suggestions while Kee is turned off in any of its spaces.</p>
+      <h2 id="what-a-board-suggests" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What a board suggests</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>When</th><th>The reason reads</th><th>It proposes</th></tr></thead><tbody><tr><td>A column other than Done holds more cards than its limit</td><td>"In Review holds 5 cards and its limit is 4. PAY-42 entered it last."</td><td>"Move PAY-42 back to In Progress." Never out of the first column, never into a full column, and never a card whose class may break column limits</td></tr><tr><td>A person has more work in the running sprint than their capacity</td><td>"Asha has 16 points in Sprint 12 against a capacity of 13. PAY-51 is their lowest-ranked item that isn't started."</td><td>"Give PAY-51 to Ben, who has room.", or "Move PAY-51 to the backlog." when nobody has room for it</td></tr><tr><td>A card of the running sprint waits for an item planned in a later sprint of the board</td><td>"PAY-60 waits for PAY-58, which is planned for Sprint 13, after Sprint 12."</td><td>"Move PAY-60 to Sprint 13."</td></tr><tr><td>A card of the running sprint waits for work, in any space, that its dates say arrives too late</td><td>"PAY-60 waits for NET-4, which is ready on 2027-03-14: too late for PAY-60 in Sprint 12."</td><td>"Move PAY-60 to Sprint 13.", or to the backlog when there is no later sprint. NET-4 is named only to people who can see it</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">An item gets one suggestion at a time and a board at most 10. Kanban boards get the first kind only. The capacity rule reads the people estimate, not tokens.</p>
+      <h2 id="accept-or-dismiss" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Accept or dismiss</h2>
+      <p class="text-muted mb-4">The summary line shows a chip with the count ("2 planner suggestions"). The list is at the top of <strong class="text-text">Details</strong> on the <a href="sprint-board.html" class="text-cta hover:underline">Sprint board</a> and the <a href="kanban-board.html" class="text-cta hover:underline">Kanban board</a>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Accept</strong> makes the change as you, with your permissions and the workflow's rules, exactly as if you had made it by hand. A move back needs <span class="font-mono text-sm break-words">items:transition</span>; giving the item to someone needs <span class="font-mono text-sm break-words">items:edit</span> and <span class="font-mono text-sm break-words">items:assign</span>; a move to the backlog or the next sprint needs <span class="font-mono text-sm break-words">backlog:rank</span> and <span class="font-mono text-sm break-words">items:edit</span>. Without them the button is disabled: "You don't have the permission this change needs."</li><li><strong class="text-text">Dismiss</strong> puts the suggestion away for everyone on the board. It needs <span class="font-mono text-sm break-words">items:edit</span> for the item. A dismissed suggestion isn't made again for 30 days.</li><li>A suggestion whose situation is gone disappears. Accepting one that someone just decided, or whose card changed, says "That suggestion is gone: someone decided it, or what it was about changed."</li><li>When a move back could run several transitions, make the move on the board, where the <strong class="text-text">Move</strong> dialog asks which one.</li></ul>
+      <h2 id="who-sees-a-suggestion" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Who sees a suggestion</h2>
+      <p class="text-muted mb-4">Everyone on the board is offered the same suggestions, each person only those about items they can see; an item you can't see is never named or counted. People who read a public space without a role there, and AI agent accounts, get none.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Suggestions are worked out when someone looks at the board, at most once a minute, and read the first 200 cards of each column. The <a href="program-board.html" class="text-cta hover:underline">program board</a> makes none yet.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

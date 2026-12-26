@@ -18,6 +18,12 @@
   a.src = root + 'assets/analytics.js';
   document.head.appendChild(a);
 
+  // Google Analytics, loaded only after the visitor accepts (see consent.js).
+  var c = document.createElement('script');
+  c.defer = true;
+  c.src = root + 'assets/consent.js';
+  document.head.appendChild(c);
+
   var mount = document.getElementById('vc-footer');
   if (!mount) return;
   function u(p) { return root + p; }
@@ -94,6 +100,7 @@
             '<a href="' + u('security.html') + '">Security</a>' +
             '<a href="' + u('support.html') + '">Support</a>' +
             '<a href="' + u('feedback.html') + '">Feedback</a>' +
+            '<a href="#" data-cookie-settings>Cookie settings</a>' +
           '</nav>' +
         '</div>' +
       '</div>' +

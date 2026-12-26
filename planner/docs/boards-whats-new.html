@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What changed on boards — Agile Planner Docs</title>
+  <meta name="description" content="For people who knew the boards from before December 2026: one screen for every board, and what behaves differently">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 15"/></svg></div>
+      <h1 class="vc-h1">What changed on boards</h1>
+      <p class="vc-lede">For people who knew the boards from before December 2026: one screen for every board, and what behaves differently</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Every board now opens on one screen: the <a href="sprint-board.html" class="text-cta hover:underline">Sprint board</a>, the <a href="kanban-board.html" class="text-cta hover:underline">Kanban board</a> or the <a href="program-board.html" class="text-cta hover:underline">Program board</a>, with one <a href="board-settings.html" class="text-cta hover:underline">settings page</a> and one <a href="standup.html" class="text-cta hover:underline">standup</a>. The classic boards are gone, and so are <strong class="text-text">Try the new board</strong>, <strong class="text-text">Back to the classic board</strong> and the <strong class="text-text">Board screen</strong> setting.</p>
+      <p class="text-muted mb-4">There is nothing to do. Boards keep their columns, limits, lanes, filters, sharing and cards, and boards that were still on the classic screen open on the new one by themselves.</p>
+      <h2 id="where-things-went" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Where things went</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>On the classic board</th><th>Now</th></tr></thead><tbody><tr><td>All the work the board's query matches</td><td>One sprint at a time. Pick <strong class="text-text">All work on this board</strong> in the Sprint picker for everything</td></tr><tr><td>The sprint strip above a Scrum board</td><td>The summary line, with the rest under <strong class="text-text">Details</strong>. The running sprint's card on the <a href="sprints.html#the-plan-tab" class="text-cta hover:underline">Plan tab</a> keeps the watch list and the small burndown</td></tr><tr><td>The ceremonies bar</td><td><strong class="text-text">Standup view</strong> and the <strong class="text-text">Ceremonies</strong> menu in the board's header</td></tr><tr><td>The flow strip above a Kanban board</td><td>The summary line and <strong class="text-text">Details</strong> (<a href="flow-metrics.html#flow-figures-on-kanban-boards" class="text-cta hover:underline">Flow figures on Kanban boards</a>)</td></tr><tr><td><strong class="text-text">Releases</strong> above the board</td><td><strong class="text-text">Releases</strong> in the space's menu (<a href="releases.html" class="text-cta hover:underline">Releases</a>)</td></tr><tr><td>The backlog above the board</td><td>The <strong class="text-text">Plan</strong> tab. A board opened outside its space has <strong class="text-text">Backlog</strong> in its header</td></tr><tr><td>Dependency lines on the program board</td><td>Dependencies in words on both cards, with <strong class="text-text">Confirm</strong>; <a href="program-board-strings.html" class="text-cta hover:underline">strings</a> draw the lines when you want them</td></tr></tbody></table></div>
+      <h2 id="what-behaves-differently" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What behaves differently</h2>
+      <p class="text-muted mb-4">These are the changes in behaviour, not only in looks. </p>
+      <div class="tbl-wrap"><table><thead><tr><th>What</th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>What the Sprint board shows</td><td>Every card the board's query matches, in any sprint or none</td><td>The running sprint. Pick <strong class="text-text">All work on this board</strong> in the Sprint picker for the old view; with no sprint running the board shows all its work and says so. See <a href="sprint-board.html#which-sprint-the-board-shows" class="text-cta hover:underline">Which sprint the board shows</a></td></tr><tr><td>A card's age on Kanban boards</td><td>Days since the item was created</td><td>Days since the card was committed: the day it first entered an in-progress status. Cards that waited long before they were started are younger than before, so fewer may be past their target. Needs flow metrics on in the space. See <a href="kanban-board.html#age-on-cards" class="text-cta hover:underline">Age on cards</a></td></tr><tr><td>Dependencies on the program board</td><td>A dependency was fine when the two Features were planned in the right order</td><td>A dependency reads <strong class="text-text">Not confirmed.</strong> and is amber until the giving team chooses <strong class="text-text">Confirm</strong>. Dependencies that existed before start as not confirmed. See <a href="program-board.html#dependencies" class="text-cta hover:underline">Dependencies</a></td></tr><tr><td>Expedite and column limits</td><td>Every card counted against a column's limit</td><td>On the board of a new Kanban or Scrumban space, <strong class="text-text">Expedite</strong> may break column limits: its cards don't put a column over its limit and aren't refused where the board blocks moves. Existing boards keep their classes; the setting is <strong class="text-text">May break column limits</strong> per class. See <a href="kanban-board.html#classes-of-service" class="text-cta hover:underline">Classes of service</a></td></tr><tr><td>Lanes and quick filters you pick</td><td>The board's lanes for everyone; quick filters reset on every visit</td><td>Stay in your browser. With <strong class="text-text">Remember each person's filters</strong> on, they are kept with your account and follow you to any browser. See <a href="board-settings.html#filters" class="text-cta hover:underline">Filters</a></td></tr></tbody></table></div>
+      <h2 id="what-is-new" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. What is new</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="sprint-board.html#a-card-s-menu" class="text-cta hover:underline">A menu on every card and row</a>: right-click to move it to the top, to a sprint or to the backlog, and to set its release, person or priority.</li><li><a href="blocking-work.html" class="text-cta hover:underline">Blocking work</a> with a reason, who it waits on and a promised date, from any card.</li><li><a href="planner-suggestions.html" class="text-cta hover:underline">Planner suggestions</a>: off until a board admin switches them on.</li><li>Ready-made quick filters such as <strong class="text-text">Blocked</strong>, <strong class="text-text">Moved since yesterday</strong> and <strong class="text-text">Past target</strong>, and a filter builder (<a href="board-settings.html#filters" class="text-cta hover:underline">Filters</a>).</li><li>The fields on a card, in your order and with your labels (<a href="board-settings.html#cards" class="text-cta hover:underline">Cards</a>).</li><li>Clearing the Done column every Monday on Kanban boards (<a href="board-settings.html#general" class="text-cta hover:underline">General</a>).</li></ul>
+      <h2 id="what-existing-boards-keep" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. What existing boards keep</h2>
+      <p class="text-muted mb-4">A board made before December 2026 shows on its cards what it showed before: checklist progress and priority are there to switch on, not switched on for you. New boards start with the estimate, days in column, checklist progress, priority (Scrum) and the parent feature shown, done work as one-line rows, cards flagged as slow after twice their usual stay, and on Scrum boards work added after the start marked.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

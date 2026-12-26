@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-340 screenshots. Save each one into `wiki/assets/` using the
+458 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -40,7 +40,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `profile-and-notifications-theme.png`
       Profile settings → Preferences: the three themes and the language
 - [ ] `profile-and-notifications-watch.png`
-      The Stop watching button on a page you watch
+      The eye in the bar above a page, shaded because you watch it
 - [ ] `profile-and-notifications-preferences.png`
       Profile settings → Notifications: opt-out, muted and forced categories
 
@@ -84,17 +84,52 @@ realistic but fictional names and figures rather than real people's data.
       A page cover in the editor, above the title
 - [ ] `covers-reposition.png`
       Repositioning a page cover: drag the image, then Save position
+- [ ] `covers-width-menu.png`
+      The Width menu on a page cover: Narrow, Medium, Full width, Edge to edge and Match page width
+- [ ] `covers-edge-to-edge.png`
+      A published page with an edge-to-edge cover above a narrow column of text
 - [ ] `covers-customise.png`
       Customising the overview: Featured cards with move and remove buttons, and the Overview layout panel
 - [ ] `covers-settings.png`
       Settings → Cover images: brand images and what people can use
 
+## The space sidebar
+
+- [ ] `space-sidebar.png`
+      A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree
+- [ ] `space-sidebar-hide.png`
+      The « button next to the space's name, shown while pointing at the sidebar
+- [ ] `space-sidebar-hidden.png`
+      A page with the sidebar hidden, and » Pages at the start of the bar to bring it back
+- [ ] `space-sidebar-customise.png`
+      The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches
+- [ ] `space-sidebar-pin.png`
+      Pin to the sidebar: a page found by its title, or a link with its name, address and icon
+- [ ] `space-sidebar-agent.png`
+      A Kee agent pinned in a space's sidebar, and Ask Kee opened with it picked
+
 ## Pages and the page tree
 
 - [ ] `pages-reading-view.png`
-      A published page as a reader sees it
+      A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels
+- [ ] `pages-reading-bar.png`
+      The bar above a page: the path, the eye shaded while watching, ⋯ and Edit
+- [ ] `pages-reading-outline.png`
+      A published page on a large screen: the centred column, the cover above it and On this page in the right margin
+- [ ] `pages-reading-outline-menu.png`
+      On this page as a menu in the bar above the page, on a laptop screen
+- [ ] `pages-reading-end.png`
+      The end of a page: Was this page helpful?, the Previous and Next links and a comment
 - [ ] `pages-move.png`
       Move: choose the page to put it under and where among its neighbours
+- [ ] `pages-hierarchy-drag.png`
+      Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under
+- [ ] `pages-hierarchy-menu.png`
+      A page's ⋯ menu in the side panel with the moves and their keys
+- [ ] `pages-hierarchy-settings.png`
+      Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy
+- [ ] `pages-hierarchy-review.png`
+      Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock
 - [ ] `pages-trash.png`
       Trash: deleted pages with Restore and Delete for good
 
@@ -201,10 +236,29 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `editor-block-settings.png`
       A Poll block selected in the editor, with its settings in the side panel's Block tab
 
+## Your dashboard
+
+- [ ] `dashboard-overview.png`
+      The dashboard: pages to pick up, the activity, reviews and tasks waiting, coming events and the most read pages
+- [ ] `dashboard-news.png`
+      Kee's summary of what changed since the last visit, with links to the pages
+- [ ] `dashboard-customise.png`
+      Customising: the cards with a dashed frame, and the list of cards to add beside them
+- [ ] `dashboard-reviews.png`
+      The Reviews page: overdue, this week and later, with Still right, Edit and Review changes
+- [ ] `dashboard-phone.png`
+      The dashboard on a phone, with the counts at the top
+- [ ] `dashboard-first-day.png`
+      The dashboard of an empty wiki: make a space, import one, invite people
+- [ ] `dashboard-announcement.png`
+      An announcement at the top of the dashboard
+
 ## Drafts &amp; publishing
 
 - [ ] `drafts-and-publishing-editor.png`
       A page in the editor: the save state and Publish at the top, and the page's status in Page details
+- [ ] `drafts-and-publishing-unpublished.png`
+      The unpublished changes label beside Publish, opened: Content edited, Cover changed and a replaced slide deck
 - [ ] `drafts-and-publishing-publish.png`
       The publish dialog: a note about what changed and the minor change box
 - [ ] `drafts-and-publishing-plans.png`
@@ -216,11 +270,21 @@ realistic but fictional names and figures rather than real people's data.
       Reviews in Page details: one reviewer approved, one was asked and the request is due on a date
 - [ ] `reviews-request.png`
       The Ask for a review dialog with a reviewer picked, a note and a date
+- [ ] `reviews-still-right.png`
+      The Still right window, with when to check the page again
+- [ ] `reviews-hand-over.png`
+      Handing a page over: who looks after it, and until when
+- [ ] `reviews-morning-email.png`
+      The morning email: two reviews asked of you, one overdue and one due today, and a page you keep up to date
 
 ## Page history &amp; versions
 
+- [ ] `page-history-changes.png`
+      The History tab of the editor: the draft with Cover changed, and version 2 with Content edited, Cover changed and 1 file replaced
 - [ ] `page-history-and-versions-compare.png`
       Page history comparing two versions side by side, with an added and a changed block
+- [ ] `page-history-files.png`
+      Page history: the older and newer cover side by side with Width changed, and a replaced slide deck shown before and after
 - [ ] `page-history-change-summary.png`
       Page history comparing version 3 with version 4, with What changed from version 3 to 4 written by Kee above the marked changes
 - [ ] `kee-history-mark.png`
@@ -229,7 +293,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Comments
 
 - [ ] `comments-threads.png`
-      Comments under a page: a thread with a reply, and a resolved thread
+      Comments under a page: a thread with a reply, the filter and the comment box
 - [ ] `comments-rich-editor.png`
       A comment opened in the formatting editor: bold text, a list, a link and a screenshot
 - [ ] `comments-kee-rewrite.png`
@@ -272,7 +336,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Import &amp; export
 
 - [ ] `import-and-export-download.png`
-      The Download menu above a page: Word document or PDF
+      A page's ⋯ menu with Download Word document and Download PDF
 - [ ] `export-blog-post-pdf.png`
       The first page of a blog post downloaded as PDF: title, date and authors, cover image
 - [ ] `import-and-export-report.png`
@@ -326,8 +390,18 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `qna-list.png`
       The Q&A list: questions with their votes, answers and tags, and the tabs and order
+- [ ] `search-answer-match.png`
+      Search results for a word that is only in an answer: the question, marked From the accepted answer, with the passage
+- [ ] `qna-answer-own-question.png`
+      The ask form with Answer my own question ticked: the details, your answer and Mark it as the accepted answer
 - [ ] `qna-kee-suggests.png`
       Kee suggests under a new question: a page that may answer it and a person who could answer, seen only by the asker
+- [ ] `ask-kee-qna-answer.png`
+      Ask Kee answering from Q&A, with the question under Sources marked Accepted answer
+- [ ] `ask-kee-qna-proposal.png`
+      A proposed question with its answer in the Ask Kee panel, with Apply, Ask for changes and Discard
+- [ ] `qna-added-with-app.png`
+      A question and its accepted answer, each with the label Added with Claude Desktop
 - [ ] `qna-question.png`
       A question with its votes, an accepted answer and comments
 
@@ -358,7 +432,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `calendar-events-type-picker.png`
       Quick add with the Type picker open: Meeting, Release, Deadline, Milestone, Holiday, Leave, Training, Maintenance, On call, Travel, Birthday and Other, each with its icon
 - [ ] `calendar-new-event.png`
-      New event: the title, What it is (the type: Release) and the calendar, then the days with All day and a weekly repeat on Mon, Wed and Fri that never ends, and the description
+      New event: the title, What it is and the calendar, the days with All day and the repeat, Where, Invite people and the description
 - [ ] `calendar-events-range-menu.png`
       Three days selected in the month view with the right-click menu: New event on these days, New event in, Add time off, the events on these days, and Move these events to other days…, Move to another calendar and Delete these events…
 - [ ] `calendar-events-shift.png`
@@ -369,6 +443,23 @@ realistic but fictional names and figures rather than real people's data.
       The full form with a monthly repeat: Monthly, every 1 month, On the 2nd Wednesday, and After a number of times, 10
 - [ ] `calendar-events-scope.png`
       Delete this repeating event?: Only Wed, Dec 9, This one and all later ones, Every one, and Delete
+
+## Invitations and reminders
+
+- [ ] `calendar-invitations-form.png`
+      The event form: where it is, the people invited, the search offering someone who can't open the space, the reminders and Save
+- [ ] `calendar-invitations-waiting.png`
+      My calendar with an invitation under Waiting for your answer, and the event's details with who is coming and Yes, Maybe and No
+- [ ] `calendar-invitations-email.png`
+      An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No
+- [ ] `calendar-invitations-answer-page.png`
+      The page an email's button opens: the event, the answer marked, Every time or only one day, a note and Send answer
+- [ ] `calendar-invitations-answers.png`
+      An event's details: 9 invited, the count of yes, maybe, no and waiting, and each person's answer
+- [ ] `calendar-invitations-tell.png`
+      Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people
+- [ ] `calendar-invitations-my-notifications.png`
+      Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice
 
 ## My calendar
 
@@ -457,12 +548,39 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Tasks &amp; task reports
 
-- [ ] `editor-date-picker.png`
-      Typing // in a task: the date field with Today and Tomorrow
+- [ ] `links-date-picker.png`
+      The date and time picker, with Today, Tomorrow and Next week
 - [ ] `page-tasks.png`
       A checklist of tasks, each with its assignee and due date, one of them overdue
 - [ ] `page-task-report.png`
       A task report of open tasks in two spaces, by due date: text, due date, assignee and page
+
+## Live links &amp; dates
+
+- [ ] `links-search.png`
+      Typing [[pay in a page: matching pages with their space, and work items with their status
+- [ ] `links-menu.png`
+      The menu of a link in the editor: Show as Live title, Plain link or Card, then Open, Change link and Remove link
+- [ ] `links-page-preview.png`
+      Pointing at a page link shows the page's space, title and last change
+- [ ] `links-planner-popup.png`
+      Clicking a work item: its details, Open in Planner and Copy link
+- [ ] `links-comment.png`
+      A comment written in the plain box, with a page link and a work item
+- [ ] `links-qna.png`
+      An answer in Q&A with a work item and a date
+- [ ] `links-calendar-event.png`
+      A calendar event whose description links to a page and a work item
+- [ ] `links-whiteboard.png`
+      A whiteboard with a page card and a work item card; the selected item's details are open
+- [ ] `links-date-picker.png`
+      The picker with Date and time chosen: December 2026, a time of day, and Today, Tomorrow and Next week
+- [ ] `links-written-date.png`
+      A reader clicking a date that was written as text: its day in the calendar
+- [ ] `links-date-reader.png`
+      A reader clicking a date and time: the day in the calendar and the reader's own time
+- [ ] `links-phone.png`
+      On a phone: a work item's details, and the date and time picker
 
 ## Link cards
 
@@ -491,6 +609,112 @@ realistic but fictional names and figures rather than real people's data.
       A deck on a phone: full width, with dots, the counter and the full-screen button
 - [ ] `slides-settings.png`
       Settings → Security → Slides: page editors add decks, 20 MB, the five default library hosts
+
+## Work items from Agile Planner
+
+- [ ] `planner-menu-entry.png`
+      The sidebar with Agile Planner above Org settings
+- [ ] `planner-work-item-chip.png`
+      A work item chip in a paragraph, with its status
+- [ ] `planner-create-item.png`
+      The Add a work item dialog with A new item selected
+- [ ] `planner-list-settings.png`
+      The settings of a work item list: the query, the items it matches, and the columns
+- [ ] `planner-list-block.png`
+      A work item list as a table on a page
+- [ ] `planner-list-filter.png`
+      Saved filters in a work item list's settings, with the warning for one that isn't shared
+- [ ] `planner-status-block.png`
+      A progress report for a sprint
+- [ ] `planner-team-mention.png`
+      The @ menu with people and Agile Planner teams
+- [ ] `planner-team-picker.png`
+      The Add a team window with a team chosen
+- [ ] `planner-team-window.png`
+      The window of an official team, opened from its name in a sentence
+- [ ] `planner-team-card.png`
+      A team as a card on a page
+- [ ] `planner-form-picker.png`
+      The Add a form window with a form chosen
+- [ ] `planner-form-block.png`
+      A form filled in on a page, with a file
+- [ ] `planner-form-sent.png`
+      The confirmation after a form was sent
+- [ ] `planner-goals-picker.png`
+      The Add goals window with two goals chosen
+- [ ] `planner-goals-block.png`
+      The goals of a space on a page, with the key results of one open
+- [ ] `planner-dependencies-picker.png`
+      The Add dependencies window with a space chosen
+- [ ] `planner-dependencies-block.png`
+      The dependencies of a space on a page: teams beside weeks, with lines between the items
+- [ ] `planner-dashboards-picker.png`
+      The Planner dashboard window, warning that only the author can open the chosen dashboard
+- [ ] `planner-dashboards-block.png`
+      A dashboard on a page: the filter bar, figures, charts and a list of items
+- [ ] `planner-connected-items.png`
+      The Work items section of a page's details panel
+- [ ] `calendar-planner-dates.png`
+      My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark
+
+## Selected text
+
+- [ ] `selected-text-menu.png`
+      The menu on selected text: comment, suggest an edit, create from this text, Kee, copy and send
+- [ ] `selected-text-comment.png`
+      A comment on a few words of a page
+- [ ] `selected-text-suggestion.png`
+      A suggested edit, with Accept and Decline for the page's editors
+- [ ] `selected-text-work-item.png`
+      New work item from the selected text
+- [ ] `selected-text-mark.png`
+      PAY-1001 beside the text it was made from
+- [ ] `selected-text-new-page.png`
+      New page from the selected text
+- [ ] `selected-text-editor-menu.png`
+      The editor's menu on selected text
+- [ ] `selected-text-link.png`
+      Add a link: find a page, a heading or paste an address
+- [ ] `selected-text-phone.png`
+      On a phone: the actions on a page, everything under More, and the editor's strip
+- [ ] `selected-text-space-settings.png`
+      Space settings, Selected text: one switch for each action
+
+## Space looks and themes
+
+- [ ] `space-looks-themed-page.png`
+      A page in a space with the Handbook theme: the tinted side navigation with the space's logo, serif headings, a Warning banner and the Questions about this page widget
+- [ ] `space-looks-editor-theme.png`
+      Space settings → Look & feel, Theme tab, with the ready-made themes first and Save draft, Preview and Publish below
+- [ ] `space-looks-ready-made-themes.png`
+      The five ready-made themes, with Use this theme, In use and Copy code to edit, and the settings of the theme's widgets
+- [ ] `space-looks-background.png`
+      Background: the Paper pattern in the accent colour, with Size, Strength, Where, Fade and When scrolling, and a preview in light and dark mode
+- [ ] `space-looks-side-nav.png`
+      Side navigation: Style, Current page, Width, Header with logo and its Logo, Pattern in the navigation and Accent line
+- [ ] `space-looks-banner.png`
+      A Warning banner above a space's page, with its close button
+- [ ] `space-looks-banner-edit.png`
+      The Banner tab: a banner being added for members of the space, with its preview
+- [ ] `space-looks-custom-code.png`
+      The Custom code tab: the CSS editor with its size, Images and files, and a widget being added
+- [ ] `space-looks-history.png`
+      History: published versions with Compare with current and Restore
+- [ ] `space-looks-marker.png`
+      The Custom look mark with View without custom style
+- [ ] `space-looks-settings.png`
+      Settings → Space looks: the switches, and a space with CSS and Widgets allowed
+- [ ] `space-looks-kee-proposal.png`
+      Ask Kee proposing a new space look: the look now and after, with Apply
+
+## Export a space
+
+- [ ] `export-import-tab.png`
+      Space settings → Export & import: the space's exports with their status, size and expiry, and Export space…
+- [ ] `export-space-dialog.png`
+      The Export space dialog: the whole space or one page tree, and what to include
+- [ ] `export-page-tree-menu.png`
+      A page's ⋯ menu with Export this page tree…
 
 ## Macro toolkit
 
@@ -691,6 +915,11 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `analytics-settings-health.png`
       Analytics → Content health: stale pages, open drafts, broken links, least helpful pages, searches with no results and Q&A
 
+## Calendar emails
+
+- [ ] `calendar-emails-settings.png`
+      Settings, Calendar emails: sending on, the answer address with its status and test, inviting people without an account at two domains, and the daily limit
+
 ## Calendar feeds
 
 - [ ] `calendar-feeds-subscribe.png`
@@ -708,7 +937,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Q&amp;A moderation
 
 - [ ] `qna-moderation-settings.png`
-      Q&A → Settings: Allow public questions
+      Q&A → Settings: Allow public questions, and Let Kee and AI apps use Q&A
 
 ## Template library
 
@@ -735,6 +964,23 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `search-engines-and-robots-settings.png`
       Settings → Security → Search engines: the three choices and what robots.txt serves now
+
+## Space exports and restore
+
+- [ ] `space-exports-settings.png`
+      Settings → Space exports: storage used and the export settings
+- [ ] `space-exports-list.png`
+      All exports: Download, Keep or Stop keeping, and Delete, with the Kept and Full badges
+- [ ] `import-space-upload.png`
+      A checked archive: the space, what it holds, the people found here, and "Made by this wiki and unchanged since"
+- [ ] `import-space-key-taken.png`
+      The archive's key is taken: free keys suggested, the new space's name and visibility
+- [ ] `import-space-update.png`
+      Into an existing space with Update the pages an earlier import made ticked
+- [ ] `import-space-update-report.png`
+      The report of an update: pages unchanged, nothing written twice, the whiteboard kept
+- [ ] `import-space-report.png`
+      The report of an import as a new space
 
 ## Set up Kee
 
@@ -780,7 +1026,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-outside-apps-tab.png`
       Settings → Kee → Outside AI apps: the switch, and for each group of tools what apps may do
 - [ ] `kee-outside-apps-toolsets.png`
-      What apps may do: Core set to Read and change, Tool search always on, Product docs and Versions set to Read
+      What apps may do: Core and Questions and answers set to Read and change, Tool search always on, Product docs and Search set to Read
 - [ ] `kee-outside-apps-admin-level.png`
       What apps may do: Space members set to Read, and Wiki administration with its Administration tools badge set to Read, change and administer, with the note on what an app needs
 - [ ] `kee-outside-apps-admin-confirm.png`
@@ -875,6 +1121,14 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Service accounts
 - [ ] `oauth-workload-identity-exchange.png`
       The Workload identity dialog's pipeline examples: with the client ID, and the token exchange without it
+- [ ] `settings-applications-links-standard.png`
+      Settings → Applications on a Standard licence: Linked instances and Link an instance
+- [ ] `settings-applications-links-not-proven.png`
+      A linked instance marked Not proven, with Prove again
+- [ ] `settings-applications-links-credentials.png`
+      New credentials for a linked installation
+- [ ] `settings-applications-links-access.png`
+      Update access: the permissions a linked installation gets
 
 ## API tokens
 
@@ -952,6 +1206,21 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Database: the connection, two stored logins with Rotate now, the rotation schedule and the servers
 - [ ] `database-rotate.png`
       The Rotate now dialog names the login that gets a new password
+
+## Two-step verification
+
+- [ ] `two-step-setup.png`
+      Setting up an authenticator app: the QR code, the key to type by hand, and the first code
+- [ ] `login-two-step.png`
+      The second step of signing in: the 6-digit code, or a recovery code instead
+- [ ] `two-step-recovery-codes.png`
+      The ten recovery codes, shown once, with Copy, Download and Print
+- [ ] `profile-two-step-card.png`
+      Two-step verification in the profile settings once it is on
+- [ ] `settings-security-two-step.png`
+      Settings → Security → Two-step verification, with the number of people the change reaches
+- [ ] `users-two-step.png`
+      Settings → Users with the Two-step badge
 
 ## Overview
 

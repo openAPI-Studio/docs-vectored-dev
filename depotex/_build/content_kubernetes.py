@@ -1,5 +1,5 @@
 """Docker & Kubernetes page: the container images and the Helm chart. Keep in
-step with deploy/docker and deploy/helm in the depotex repo."""
+step with the published images and chart."""
 from engine import H, P, UL, OL, TABLE, NOTE, WARN, STEPS, CODE
 
 KUBERNETES = [
@@ -17,17 +17,16 @@ KUBERNETES = [
                 "**Web app:** the Next.js server on the same kind of base image.",
                 "Neither image contains a key, licence or configuration: they come from the environment at run time. Running the server image yourself (plain Docker, Compose), give it `CONFIG_ENCRYPTION_KEY`, `DATABASE_URL` on first start and `FRONTEND_URL`, the address people open: the setup and recovery links in its log start with it. The Helm chart sets `FRONTEND_URL` from `publicUrl`.",
             ]),
-            NOTE("Images aren't published to a public registry yet. Build them from the source and push them to your own registry, then set `backend.image` and `frontend.image` in the chart's values."),
-            CODE("""docker build -f deploy/docker/backend.Dockerfile  -t registry.example.com/depotex-backend:1.0.0 --build-arg VERSION=1.0.0 .
-docker build -f deploy/docker/frontend.Dockerfile -t registry.example.com/depotex-frontend:1.0.0 .
-docker push registry.example.com/depotex-backend:1.0.0
-docker push registry.example.com/depotex-frontend:1.0.0"""),
+            P("The images are published on GitHub Packages, one tag per Depotex version (`X.Y.Z`, and `X.Y` for the newest patch of a release). No sign-in is needed to pull them:"),
+            CODE("""docker pull ghcr.io/openapi-studio/depotex-backend:1.0.0
+docker pull ghcr.io/openapi-studio/depotex-frontend:1.0.0"""),
+            P("To use your own registry (air-gapped, or to scan images before use), copy them there and set `global.imageRegistry` in the chart's values. Pin a version tag, never `latest`."),
 
             H("Install on Kubernetes"),
             P("You need `kubectl` and Helm 3, a namespace, an ingress controller for the Depotex address, and a licence (the licence is bound to the installation ID, which you read after the first start)."),
             STEPS([
-                "Create the namespace and the secrets|`kubectl create namespace depotex`, then `deploy/helm/prime-secrets.sh init -n depotex -r depotex --public-url https://depotex.example.com` (`init` also creates the namespace when it's missing; `--no-create-namespace` turns that off). It generates every password and key, creates the Secrets in the namespace, and writes `depotex-<namespace>-<release>-install-keys.txt` (readable only by you). Add `--database-url`, `--redis-url` (or `--no-redis`) and the `--storage-*-key` options to use managed services instead of the built-in ones.",
-                "Install the chart|`helm install depotex deploy/helm/depotex -n depotex -f my-values.yaml`, with at least `publicUrl` and the images. Without a licence yet, Depotex starts the setup wizard.",
+                "Create the namespace and the secrets|`helm pull oci://ghcr.io/openapi-studio/charts/depotex --untar` downloads the chart with its `prime-secrets.sh` script. `kubectl create namespace depotex`, then `./prime-secrets.sh init -n depotex -r depotex --public-url https://depotex.example.com` (`init` also creates the namespace when it's missing; `--no-create-namespace` turns that off). It generates every password and key, creates the Secrets in the namespace, and writes `depotex-<namespace>-<release>-install-keys.txt` (readable only by you). Add `--database-url`, `--redis-url` (or `--no-redis`) and the `--storage-*-key` options to use managed services instead of the built-in ones.",
+                "Install the chart|`helm install depotex oci://ghcr.io/openapi-studio/charts/depotex -n depotex -f my-values.yaml`, with at least `publicUrl`. Without a licence yet, Depotex starts the setup wizard.",
                 "Get the licence|`prime-secrets.sh installation-id -n depotex -r depotex` prints the installation ID (and records it in the keys file). Request a licence for it, then store it: `prime-secrets.sh license license.json -n depotex -r depotex`.",
                 "Finish setup|`helm upgrade` with the same values. With the licence in the secret, Depotex sets itself up unattended from the values (administrator, database, Redis, storage). Or open the setup link from the keys file and use the wizard.",
                 "After setup|Set `setup.mode: none` and upgrade once more: the server then no longer gets the setup key.",
@@ -49,7 +48,7 @@ docker push registry.example.com/depotex-frontend:1.0.0"""),
                 ["Redis", "`redis.enabled: true`: password set, admin commands disabled", "`redis.enabled: false` and `init --redis-url …`, or `--no-redis` for a single node"],
                 ["Artifact storage", "`minio.enabled: true`: MinIO with the bucket and a user that can only use that bucket", "`storage.backend`: `s3`, `minio` (an external endpoint), `azure`, or `local` with a ReadWriteMany claim (`storage.local.existingClaim`) mounted on every server pod"],
             ]),
-            P("The built-in services are single instances. For high availability use managed ones; `deploy/helm/depotex/values-external.yaml` is an example with managed PostgreSQL, Redis and S3, three server replicas and TLS."),
+            P("The built-in services are single instances. For high availability use managed ones; the chart's `values-external.yaml` is an example with managed PostgreSQL, Redis and S3, three server replicas and TLS."),
 
             H("Clustering"),
             UL([
@@ -80,7 +79,7 @@ docker push registry.example.com/depotex-frontend:1.0.0"""),
             P("Rate limits and download quotas are shared by the server pods through Redis; tune them in **Settings → Security → Rate limits** or with `backend.env` (see [Rate limits](rate-limits.html#environment-variables)). Keep `backend.trustedProxies` covering the web app's and the ingress controller's pod addresses, or every visitor shares one address and one budget."),
 
             H("Test environment"),
-            P("`values-dev.yaml` (with `init --dev`) adds MailHog to catch email, Keycloak with an OIDC and a SAML client, OpenLDAP with test users and groups, and a mock Okta, and `deploy/helm/scripts/dev-port-forward.sh` opens them on localhost."),
+            P("`values-dev.yaml` (with `init --dev`) adds MailHog to catch email, Keycloak with an OIDC and a SAML client, OpenLDAP with test users and groups, and a mock Okta, and the chart's `scripts/dev-port-forward.sh` opens them on localhost."),
             WARN("Never use the test environment in production: it has test users, plain HTTP and relaxed security settings."),
 
             H("Backups"),
@@ -90,7 +89,7 @@ docker push registry.example.com/depotex-frontend:1.0.0"""),
   tmpSize: 40Gi"""),
 
             H("Upgrades"),
-            P("Build and push the new images, then `helm upgrade` with the new tags. Server pods restart one at a time; database changes run once, on the first server to start."),
+            P("`helm upgrade` to the new chart version, which installs the matching images. Server pods restart one at a time; database changes run once, on the first server to start."),
         ],
     )),
 ]

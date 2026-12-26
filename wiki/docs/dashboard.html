@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Dashboard — Wiki Docs</title>
+  <meta name="description" content="What waits for you, what people did, and the cards you can add, move and remove">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Your Dashboard</h1>
+      <p class="vc-lede">What waits for you, what people did, and the cards you can add, move and remove</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Dashboard</strong> in the sidebar gathers what waits for you and what happened in the spaces you can read. You start with a set of cards and can change it. Everyone sees only what they are allowed to open, so two people with the same cards see different things.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-overview.png" alt="The dashboard: pages to pick up, the activity, reviews and tasks waiting, coming events and the most read pages" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-overview.png</p>
+          <p class="text-xs text-muted max-w-md">The dashboard: pages to pick up, the activity, reviews and tasks waiting, coming events and the most read pages</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dashboard: pages to pick up, the activity, reviews and tasks waiting, coming events and the most read pages</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The line under your name says how many reviews are overdue and how many things changed since you were last here. A visit ends when you have been away for 30 minutes.</p>
+      <h2 id="what-waits-for-you" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What waits for you</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Waiting for my review</strong>: drafts people asked you to review and pages you check again by a date, the most overdue first. <strong class="text-text">See all reviews</strong> opens <a href="#all-your-reviews" class="text-cta hover:underline">the full list</a>.</li><li><strong class="text-text">My tasks</strong>: open <a href="tasks.html" class="text-cta hover:underline">tasks</a> with your name, from every page, soonest due first. Tick one and it is ticked on its page: the page gets a new version. If the page has other changes that aren't published, your tick waits in its draft with them, and a message says so.</li><li><strong class="text-text">Pick up where you left off</strong>: your drafts, pages with changes you haven't published, whiteboards you edited and pages you read, from the last 30 days.</li></ul>
+      <h2 id="activity" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Activity</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Activity</strong> lists what people did in the last 90 days, newest first: pages published and changed, comments, questions, blog posts, files and new spaces. A blue line marks when you were last here.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Dashboard</strong> in the left menu.</span></li><li class="pl-2"><span class="text-text font-medium">Choose whose activity to see: <strong class="text-text">Following</strong>, <strong class="text-text">My spaces</strong> or <strong class="text-text">Everyone</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Pages</strong>, <strong class="text-text">Comments</strong>, <strong class="text-text">Questions</strong>, <strong class="text-text">Blogs</strong>, <strong class="text-text">Files</strong> or <strong class="text-text">Spaces</strong> to see one kind only.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">See what changed</strong> on a changed page to compare it with the version before.</span></li></ol>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Following</strong></td><td>Pages you watch, blogs and questions you follow, comment threads you took part in and spaces you starred. Your own changes are left out.</td></tr><tr><td><strong class="text-text">My spaces</strong></td><td>Spaces you are a member of or starred</td></tr><tr><td><strong class="text-text">Everyone</strong></td><td>Every space you can read</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Reply to a comment, or mark it as resolved, without leaving the dashboard. When three or more pages of a space change one after the other on a day, they are one line that names the pages. Versions marked as minor, imported pages and mirrored repositories are left out.</p>
+      <h2 id="what-changed-summed-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. What changed, summed up</h2>
+      <p class="text-muted mb-4">After you have been away for at least 12 hours and five or more things changed, <a href="kee.html" class="text-cta hover:underline">Kee</a> offers to sum it up. Choose <strong class="text-text">Sum it up</strong> and Kee writes a few lines, each with links to the pages it is about. Only changes you can read are used, and nothing from spaces that turned Kee off. Close it and it stays away until your next visit.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-news.png" alt="Kee&#x27;s summary of what changed since the last visit, with links to the pages" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-news.png</p>
+          <p class="text-xs text-muted max-w-md">Kee's summary of what changed since the last visit, with links to the pages</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Kee's summary of what changed since the last visit, with links to the pages</figcaption>
+      </figure>
+      <h2 id="choose-your-cards" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Choose your cards</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">On your dashboard, choose <strong class="text-text">Customise</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Drag a card by its handle to where you want it, or use its menu to move, change or remove it.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Add to your dashboard</strong>, choose <strong class="text-text">Add</strong> beside a card. On a small screen, choose <strong class="text-text">Add cards</strong> first.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Done</strong> to save. <strong class="text-text">Cancel</strong> leaves everything as it was.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-customise.png" alt="Customising: the cards with a dashed frame, and the list of cards to add beside them" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-customise.png</p>
+          <p class="text-xs text-muted max-w-md">Customising: the cards with a dashed frame, and the list of cards to add beside them</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Customising: the cards with a dashed frame, and the list of cards to add beside them</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Nobody else sees your layout. <strong class="text-text">Reset</strong> goes back to the dashboard everyone starts with.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Card</th><th>What it shows</th><th>Needs</th></tr></thead><tbody><tr><td><strong class="text-text">Waiting for my review</strong></td><td>Drafts to review and pages to check</td><td>—</td></tr><tr><td><strong class="text-text">Pick up where you left off</strong></td><td>Your drafts and recent pages</td><td>—</td></tr><tr><td><strong class="text-text">My tasks</strong></td><td>Open tasks with your name</td><td>—</td></tr><tr><td><strong class="text-text">Starred spaces</strong></td><td>The spaces you starred</td><td>—</td></tr><tr><td><strong class="text-text">Your pages this week</strong></td><td>How many people read the pages you made, day by day</td><td>Pro</td></tr><tr><td><strong class="text-text">Access requests</strong></td><td>People waiting for you to let them into a space. See <a href="access-requests.html" class="text-cta hover:underline">Access requests</a></td><td>—</td></tr><tr><td><strong class="text-text">Activity</strong></td><td>What people did</td><td>—</td></tr><tr><td><strong class="text-text">Since you were last here</strong></td><td>Kee's summary of what changed</td><td>Kee</td></tr><tr><td><strong class="text-text">Coming up</strong></td><td>The next events in <a href="my-calendar.html" class="text-cta hover:underline">your calendar</a>, two weeks ahead</td><td>—</td></tr><tr><td><strong class="text-text">Latest blog posts</strong></td><td>Posts from the <a href="blogs.html" class="text-cta hover:underline">blogs</a> you follow</td><td>—</td></tr><tr><td><strong class="text-text">Popular this week</strong></td><td>The pages most people read</td><td>Pro</td></tr><tr><td><strong class="text-text">Announcement</strong></td><td>A message from your administrators</td><td>—</td></tr><tr><td><strong class="text-text">Questions without an answer</strong></td><td>Open questions in <a href="qna.html" class="text-cta hover:underline">Q&amp;A</a></td><td>Read Q&amp;A</td></tr><tr><td><strong class="text-text">Searches that found nothing</strong></td><td>What people looked for in the last 30 days without a result, with <strong class="text-text">Write it</strong> to start the page</td><td>Manage settings</td></tr><tr><td><strong class="text-text">Pages that need care</strong></td><td>Your pages with broken links or no change in six months, and drafts left lying</td><td>—</td></tr><tr><td><strong class="text-text">Worth another look</strong></td><td>A good older page you haven't read lately. The arrows show another.</td><td>—</td></tr><tr><td><strong class="text-text">Agile Planner</strong></td><td>Your open work items, or a search of your own. See <a href="agile-planner.html" class="text-cta hover:underline">Work items from Agile Planner</a></td><td>A linked Agile Planner</td></tr><tr><td><strong class="text-text">Any page</strong></td><td>A page of your choice, such as a notice for your team</td><td>—</td></tr><tr><td><strong class="text-text">Plugins</strong></td><td>What your installed <a href="../admin/plugins.html" class="text-cta hover:underline">plugins</a> offer for the dashboard</td><td>—</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Cards you can't use, because of the licence, a permission or a switch, aren't in the list. <strong class="text-text">Any page</strong> and <strong class="text-text">Agile Planner</strong> can be there up to six times, each showing something else. A dashboard holds up to 40 cards.</p>
+      <h2 id="all-your-reviews" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. All your reviews</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Reviews</strong> page lists every draft waiting for your answer and every page you check again by a date, from all spaces, grouped into <strong class="text-text">Overdue</strong>, <strong class="text-text">This week</strong>, <strong class="text-text">Later</strong> and <strong class="text-text">No date</strong>. <strong class="text-text">I asked for</strong> has the reviews you wait for, and <strong class="text-text">Done</strong> what you finished.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">On your dashboard, choose <strong class="text-text">See all reviews</strong> under <strong class="text-text">Waiting for my review</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose a kind or a space to narrow the list.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Review changes</strong> on a draft to read it and answer. See <a href="reviews.html#answer-a-request" class="text-cta hover:underline">Answer a request</a>.</span></li><li class="pl-2"><span class="text-text font-medium">On a page to check, choose <strong class="text-text">Still right</strong> if nothing needs to change, or <strong class="text-text">Edit</strong> if something does.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-reviews.png" alt="The Reviews page: overdue, this week and later, with Still right, Edit and Review changes" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-reviews.png</p>
+          <p class="text-xs text-muted max-w-md">The Reviews page: overdue, this week and later, with Still right, Edit and Review changes</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Reviews page: overdue, this week and later, with Still right, Edit and Review changes</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><a href="reviews.html#still-right" class="text-cta hover:underline">Pages to check</a> also explains how to hand a page over to someone else.</p>
+      <h2 id="on-a-phone" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. On a phone</h2>
+      <p class="text-muted mb-4">Cards are one below the other, with three counts at the top: reviews, tasks and what is new. <strong class="text-text">Customise</strong> is the button beside your name; use a card's menu to move it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-phone.png" alt="The dashboard on a phone, with the counts at the top" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-phone.png</p>
+          <p class="text-xs text-muted max-w-md">The dashboard on a phone, with the counts at the top</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dashboard on a phone, with the counts at the top</figcaption>
+      </figure>
+      <h2 id="in-a-new-wiki" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. In a new wiki</h2>
+      <p class="text-muted mb-4">While there is no space you can open, the dashboard shows how to begin: make a space, import one and invite people, as far as you may do each.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-first-day.png" alt="The dashboard of an empty wiki: make a space, import one, invite people" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-first-day.png</p>
+          <p class="text-xs text-muted max-w-md">The dashboard of an empty wiki: make a space, import one, invite people</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The dashboard of an empty wiki: make a space, import one, invite people</figcaption>
+      </figure>
+      <h2 id="for-administrators" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. For administrators</h2>
+      <p class="text-muted mb-4">With the permission to manage settings (<span class="font-mono text-sm break-words">settings:write</span>) you can do two more things while customising:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Make it the default for everyone</strong> gives your layout to everyone who hasn't arranged their own, and to new people. Cards a person can't use are left out for them.</li><li>The settings of the <strong class="text-text">Announcement</strong> card hold a message for everyone: a title, a text, a link and the last day it shows. <strong class="text-text">Take it down</strong> removes it.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboard-announcement.png" alt="An announcement at the top of the dashboard" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboard-announcement.png</p>
+          <p class="text-xs text-muted max-w-md">An announcement at the top of the dashboard</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An announcement at the top of the dashboard</figcaption>
+      </figure>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Both raise <a href="events.html" class="text-cta hover:underline">events</a> your policies can check: <span class="font-mono text-sm break-words">dashboard.default.update</span> and <span class="font-mono text-sm break-words">dashboard.announcement.update</span>.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -96,7 +96,7 @@ HELP = [
                 "**Can it run without internet access?** Yes. Mirror the images, use Depotex or internal mirrors as upstreams, and upload vulnerability data offline (Settings → Vulnerability data).",
                 "**Can I run it under a path such as /depotex?** No, it needs its own host name.",
                 "**Can I set it up with no browser?** Yes, from a YAML file: [Set up without the UI](headless-setup.html).",
-                "**Where is the Helm chart?** It comes with the Depotex distribution you received, in `deploy/helm/depotex`, with the `prime-secrets.sh` script; it isn't in a public chart repository yet. See [Install with Helm](helm-chart.html), or ask [support](support.html) if you don't have it.",
+                "**Where is the Helm chart?** On GitHub Packages, as an OCI chart: `helm pull oci://ghcr.io/openapi-studio/charts/depotex --untar` downloads it with its `prime-secrets.sh` script, and the images it installs come from `ghcr.io/openapi-studio`, with no sign-in. See [Install with Helm](helm-chart.html).",
                 "**How do I move from Nexus or Artifactory?** From Nexus Repository 3, use the nx2dx tool: [Move from Nexus](migrate-from-nexus.html). From Artifactory, create proxy repositories with your old server as the upstream to switch builds without downtime, then publish your hosted packages to Depotex with each format's client. Ask [support](support.html) for help planning a migration.",
             ]),
             H("Access"),

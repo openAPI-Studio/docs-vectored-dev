@@ -1,0 +1,1006 @@
+# Agile Planner docs — screenshots needed
+
+380 screenshots. Save each one into `planner/assets/` using the
+exact filename below. The docs pick them up automatically on the next build —
+until then each slot renders a dashed placeholder naming the file it wants.
+
+Guidance: capture the app at a comfortable browser width (about 1440px), use
+the light theme unless the shot is specifically about dark mode, and use
+realistic but fictional names and figures rather than real people's data.
+
+## Getting around
+
+- [x] `main-menu.png`
+      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside a dashboard
+- [x] `pins-add.png`
+      Pin to your menu: finding something to pin, with the ones already pinned marked
+- [x] `pins-arrange.png`
+      Arranging pins: handles, names to change, a group, and Done
+- [x] `my-work-overview.png`
+      My work: the Needs you cards, the items assigned to you grouped by status, and the side panels
+- [ ] `shell-spaces-panel.png`
+      The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space setup
+- [x] `space-shell-kanban.png`
+      A space's menu beside the main navigation, with Space setup at the bottom, and the board
+- [x] `administration-planner-configuration.png`
+      Administration: the Planner configuration menu with its groups, Find a page, and System and access at the bottom
+- [x] `administration-system-access.png`
+      System and access open beside Planner configuration, which is a strip of icons
+
+## Spaces
+
+- [ ] `spaces-list.png`
+      All spaces with images, the Category column, the Category and Starred filters, a star per row and the Create space button
+- [ ] `spaces-create-dialog.png`
+      The Create a space dialog with the image and Change, name, key, description, category, template and visibility
+- [ ] `create-space-templates.png`
+      The Create space dialog with the template picker
+- [ ] `space-setting-up.png`
+      The Sprint tab while the space is set up
+- [x] `space-settings-details.png`
+      Space setup: its menu in groups (General, People, How work runs, Intake, Connections, Danger zone) beside the Details page, and the space's menu as icons
+- [ ] `space-image-picker.png`
+      The Space icon dialog: Gallery, Initials and Upload, with the preview
+- [ ] `settings-space-categories.png`
+      Planner configuration → Space categories with a count of spaces per category
+- [x] `space-settings-features.png`
+      Space setup → Features in a plain space
+- [x] `space-settings-schemes.png`
+      Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
+- [ ] `space-members.png`
+      The members list with role pickers and the find box
+- [ ] `space-who-can.png`
+      Who can do this? for space:browse
+
+## Space roles & permission schemes
+
+- [ ] `settings-space-roles.png`
+      Planner configuration → Space roles
+- [ ] `settings-permission-schemes.png`
+      The list of permission schemes with how many spaces use each
+- [ ] `settings-permission-scheme-grid.png`
+      The permission grid with the copy role controls
+
+## Fields
+
+- [ ] `fields-list.png`
+      Planner configuration → Fields, Fields tab: built-in, locked and custom fields with their type and search option
+- [ ] `fields-create.png`
+      The Add a field dialog for a dropdown field
+- [x] `fields-team-types.png`
+      Adding a Team from a list field and choosing the teams on its list
+- [x] `fields-team-item.png`
+      A work item with its Team and a Teams field called Supporting teams
+- [x] `fields-priority-context.png`
+      Adding a context to Priority for bugs in one space, offering three of the five priorities with High as the default
+- [x] `fields-option-translations.png`
+      Renaming a priority, with its name in German under Translations
+- [x] `fields-priority-look.png`
+      Choosing a colour and an icon for a priority in Priority's default context
+- [ ] `fields-contexts.png`
+      The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
+- [ ] `fields-layout-rules.png`
+      A field's rules in the layout editor: require Root cause when Resolution is Fixed
+- [ ] `fields-rollup-settings.png`
+      The settings of a roll-up field: sum of Story points over everything below
+- [ ] `fields-layout-default.png`
+      The Default field layout: everyday fields, no token fields, Security level not on Create
+- [ ] `fields-layout.png`
+      Field layouts tab, editing a layout: sections, fields and their Create, View, Edit, Required and Public readers ticks
+- [ ] `fields-schemes.png`
+      Layout schemes tab: a scheme with a layout for bugs and one for other work types
+- [ ] `fields-trash.png`
+      Trash tab: a field with the days left and Restore
+
+## Work types & hierarchy
+
+- [ ] `work-types-hierarchy.png`
+      The Hierarchy tab with the five built-in levels and the work types on each
+- [x] `work-types-fields.png`
+      The Story work type's page: its fields, with one added and the choice of which types to change
+- [x] `work-types-list.png`
+      The Work types tab: each type with its level, its number of fields and Edit
+- [ ] `work-types-dialog.png`
+      Adding a work type: name, level and icon
+- [ ] `work-types-schemes.png`
+      The Schemes tab with the Default scheme and a copy
+
+## Statuses
+
+- [ ] `settings-statuses.png`
+      Planner configuration → Statuses: the list with each status's category and purpose
+
+## Workflows
+
+- [x] `settings-workflows.png`
+      Planner configuration → Workflows: each workflow's statuses, how many schemes use it, its version, and status migrations
+- [x] `settings-workflow-new.png`
+      The New workflow dialog: ready-made starts, each shown with its statuses
+- [x] `settings-workflow-editor.png`
+      The workflow map with a move selected: its name, where it starts and leads, and its rules in the panel at the side
+- [x] `settings-workflow-table.png`
+      The Table view: the moves from each status to each other status
+- [x] `settings-workflow-status.png`
+      A status selected on the map: the moves out and in, and the fields required while an item is there
+- [x] `settings-workflow-try.png`
+      Try it: a pretend item in To do, the moves a member is offered, and what happened so far
+- [x] `settings-workflow-mapping.png`
+      Publishing a version without a status: what changes, and where its items go
+
+## Workflow schemes
+
+- [ ] `settings-workflow-schemes.png`
+      Planner configuration → Workflow schemes: each scheme's default workflow and its work types
+
+## Security levels
+
+- [ ] `security-levels-scheme.png`
+      Planner configuration → Security levels with a scheme, its default level and two levels with their members
+
+## Work items
+
+- [x] `item-sheet.png`
+      A work item open in a panel over a Kanban board
+- [x] `work-items-date-picker.png`
+      The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
+- [x] `item-page.png`
+      A work item on its own page: the description, child items and links in the wide column, the fields and time at the side
+- [x] `item-page-tree.png`
+      The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
+- [x] `item-page-status.png`
+      The status menu on a work item's page: each move with the status it leads to, and a box to find one
+- [x] `item-page-changes.png`
+      Activity on a work item's page: a changed description compared word by word, and a priority changed from Medium to High
+- [x] `item-page-phone.png`
+      A work item's page on a phone: the status, the description and the fields in one column
+- [x] `item-create.png`
+      The New work item dialog with its Fields menu
+
+## Link types
+
+- [ ] `settings-link-types.png`
+      The link types list with a built-in dependency type and the edit dialog
+- [ ] `deps-link-type-default-timing.png`
+      The edit dialog of a dependency link type with Default timing
+- [ ] `link-types-wiki.png`
+      The Wiki address on the Link types page
+
+## Configuration health
+
+- [ ] `settings-configuration-health.png`
+      Integrity checks with recent runs, and the largest spaces and layouts against their limits
+
+## Boards & backlog
+
+- [x] `boards-list.png`
+      The boards list with a Scrum and a Kanban board
+- [ ] `space-default-board.png`
+      A Scrum space's Sprint tab showing its default board
+- [ ] `space-settings-default-board.png`
+      Space setup, Default board
+- [x] `boards-menu.png`
+      The board menu, with a search across spaces, Create board and All boards
+- [ ] `boards-board.png`
+      A Kanban board with WIP limits, a quick filter and swimlanes
+- [ ] `boards-move-dialog.png`
+      The Move dialog
+- [ ] `boards-backlog.png`
+      A Scrum backlog with a team estimation round
+
+## Sprint board
+
+- [x] `sprint-board.png`
+      The Sprint board: the header with the sprint picker, the summary line, the filter bar and cards in lanes by feature
+- [ ] `sprint-board-picker.png`
+      The Sprint picker open, with the running sprint, a sprint not started and All work on this board
+- [x] `sprint-board-details.png`
+      Board details: load per person, scope changes since the start, and limits, idle work and burndown
+- [ ] `sprint-board-lanes.png`
+      The Lanes switch open, and lanes by feature with the No feature lane at the bottom
+- [x] `sprint-board-move-undo.png`
+      A card just moved, with the message that says where it went and Undo
+- [x] `board-card-menu.png`
+      A card's menu on the Sprint board, open on Move to sprint
+
+## Kanban board
+
+- [x] `kanban-board.png`
+      The Kanban board in lanes by class of service, with the Expedite lane and its policy on top
+- [ ] `kanban-board-details.png`
+      Board details of a Kanban board: cycle time by class of service, oldest work in progress, and limits and flow
+- [ ] `kanban-board-card-age.png`
+      Three cards: one within its target, one near it in amber and one past it in red
+- [ ] `kanban-board-split-column.png`
+      A split column with its Doing and Finished, ready to pull halves, its limit and its policies
+
+## Program board
+
+- [x] `program-board.png`
+      The program board: iterations as columns, a row per team with planned points, and cards with their dependencies
+- [ ] `program-board-objectives.png`
+      The program board with rows by objective
+- [ ] `program-board-confirm-dependency.png`
+      The Confirm the dependency dialog, with Promised for (optional)
+- [ ] `program-board-plan-dialog.png`
+      The Plan dialog with the iteration picker and Where its stories put it
+- [ ] `program-board-settings.png`
+      Board settings of a program board: Rows and iterations, Dependencies, Cards and Suggestions
+
+## Board settings
+
+- [x] `board-settings-general.png`
+      Board settings, General
+- [ ] `board-settings-columns.png`
+      Board settings, Columns and limits: a row per column with its statuses and limit, and one column's More settings open
+- [ ] `board-settings-swimlanes.png`
+      Board settings, Swimlanes: Group rows by, query lanes and classes of service
+- [ ] `board-settings-cards.png`
+      Board settings, Cards: always on cards, the optional fields with Show and Label, shown only when true, density and done work
+- [ ] `board-settings-filters.png`
+      Board settings, Filters: the preset quick filters as switches, your own filters and Build a filter
+- [ ] `board-settings-ageing.png`
+      Board settings, Ageing, scope and suggestions
+- [ ] `board-settings-estimation.png`
+      Board settings, Estimation
+- [ ] `board-settings-permissions.png`
+      Board settings, Permissions: the owner, Private or Shared, the share list and what each permission allows
+
+## Blocking work
+
+- [ ] `board-card-blocked.png`
+      A blocked card on a board with its reason, who it waits on, the promised date and the days it has been blocked
+- [ ] `board-block-dialog.png`
+      The Block dialog with Reason, Waiting on and Promised by
+
+## Planner suggestions
+
+- [ ] `board-suggestions.png`
+      Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss
+
+## Standup
+
+- [ ] `standup-turn.png`
+      A standup turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-wrap-up.png`
+      The standup's wrap-up step with the sprint goal, what is done and the pace
+
+## Sprints
+
+- [x] `sprints-plan.png`
+      The Plan tab with the running sprint, its load per person and its items, and the next sprint
+- [x] `plan-row-menu.png`
+      A row's menu on the Plan tab
+- [x] `sprints-plan-view-options.png`
+      The Plan tab's View options with swimlanes by assignee
+- [x] `sprints-plan-scrumban.png`
+      The Plan tab of a Scrumban space with its running planning sprint, the next one and the backlog
+- [ ] `sprints-start.png`
+      The Start sprint dialog
+- [ ] `sprints-complete.png`
+      The Complete sprint dialog
+
+## Releases & components
+
+- [x] `releases-list.png`
+      A space's Releases page with its upcoming releases, their dates and progress
+- [x] `releases-release-dialog.png`
+      Releasing a version with open items
+- [x] `releases-page.png`
+      A release's page with its progress, its items, the components they belong to and its notes
+- [x] `releases-components.png`
+      The Components tab, choosing who leads a component
+- [x] `releases-component-new-item.png`
+      New work item with the component Search picked and its lead filled in as Assignee
+
+## Insights & reports
+
+- [x] `insights-tab.png`
+      The Insights tab: the overview, with one answer for each question
+- [x] `insights-sprint.png`
+      Sprint progress: what is left against an even pace, with the figures and the open items
+- [x] `insights-blocked-time.png`
+      Blocked time: days lost each week, what was waited for, and the longest blocks
+- [x] `insights-cumulative-flow.png`
+      Cumulative flow over 3 months
+- [x] `insights-cycle-time.png`
+      Cycle time: each finished item as a dot, with the 50% and 85% lines
+- [x] `insights-where-work-waits.png`
+      Where work waits: the days in each status, waiting marked apart from work
+- [x] `insights-work-mix.png`
+      Work mix: finished items each week, by kind of work
+- [x] `insights-will-it-ship.png`
+      Will it ship on time: a release's progress, and the dates it is likely to be done by
+- [x] `insights-team-load.png`
+      Team load: each person's open work, with a mark at the time they have
+- [x] `insights-people-agents.png`
+      People and AI agents: finished items each week by who did them, with hours, tokens and cost
+
+## Dashboards
+
+- [x] `dashboards-view.png`
+      A team dashboard: figures of the sprint, a burndown, work by status and by person, capacity, velocity and what was finished each week
+- [x] `dashboards-my-overview.png`
+      My overview: figures and lists of your own work, then the work in your spaces
+- [x] `dashboards-new.png`
+      Create dashboard, with an empty dashboard and five templates
+- [x] `dashboards-edit.png`
+      Editing a dashboard, with the list of gadgets to add
+- [x] `dashboards-gadget-settings.png`
+      A chart's settings: its shape, items, fields and measure
+- [x] `dashboards-sharing.png`
+      Sharing a dashboard with two spaces
+- [x] `dashboards-send.png`
+      Sending a dashboard by email every Monday at 8:00
+- [x] `dashboards-wallboard.png`
+      A wallboard showing the first of two dashboards on a large screen
+
+## Charts and filters
+
+- [x] `dashboards-filtered.png`
+      One person picked in Work by person: the other gadgets show their items only
+- [x] `dashboards-items.png`
+      The items behind the part that was clicked
+- [x] `dashboards-three-fields.png`
+      Three fields in one chart: assignee by stage with priority in each cell, and points by component as bubbles
+- [x] `dashboards-filter-setup.png`
+      Setting up a dashboard's filter menus and quick filters
+
+## Dashboard limits
+
+- [ ] `settings-planner-dashboards.png`
+      Planner configuration → Dashboard limits
+
+## Search & saved filters
+
+- [x] `all-work-items.png`
+      All work items in Query mode: results with work type icons and two custom fields as columns, Columns, Export and Save search
+- [ ] `search-query-problem.png`
+      A query with an unknown field, the problem shown under the editor
+- [x] `search-columns.png`
+      The Columns panel with the shown columns in order, two custom fields among them, and the fields to add
+- [x] `search-export.png`
+      The Export dialog for more than 10,000 rows: every result or the selected rows, the columns in order, and Prepare ZIP
+- [x] `search-my-exports.png`
+      My exports with two ZIP files ready to download and until when
+- [x] `search-save-dialog.png`
+      The Save search dialog with sharing
+- [x] `search-saved-filters.png`
+      The Saved filters tab: filters with their star, name, owner, who can open them and when they changed
+- [ ] `search-filter-details.png`
+      Used by, Filter needs attention and the earlier versions
+- [ ] `search-subscribe.png`
+      The Subscribe dialog
+- [x] `search-selection-bar.png`
+      Five ticked results and the bar with Status, Assignee, Priority, Sprint, Edit fields and More
+- [x] `search-bulk-status.png`
+      Change status for five items: the statuses of their workflow, each with how many items can move there
+- [x] `search-bulk-edit.png`
+      Edit fields for five items: a severity set, an environment added and the due date moved by five days
+- [x] `search-bulk-check.png`
+      Check the change: how many items change, each field with its count, and what stays as it is
+- [x] `search-bulk-change.png`
+      The report of a finished bulk change, with Undo and until when
+
+## Table view
+
+- [x] `table-view-board.png`
+      The Plan tab as a table: rows grouped by person, each group with its count, how much is done and its points
+- [x] `table-view-options.png`
+      View options: the columns to show, the parent switch, Save as a view and Export CSV
+- [x] `table-view-edit.png`
+      The Status cell of an item open, with the step its workflow allows
+- [x] `table-view-bulk.png`
+      Three ticked rows and the bar with what can be changed for all of them
+
+## Item templates & recurring items
+
+- [ ] `item-templates-menu.png`
+      New from template in the table view
+
+## Planning board
+
+- [ ] `planning-board-overview.png`
+      The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
+- [x] `boards-create-planning.png`
+      The Create board dialog with Planning selected
+- [ ] `planning-board-dates-dialog.png`
+      The dates dialog of a row
+- [ ] `planning-board-dependency.png`
+      Dragging a dependency from one bar to another, and the type picker
+- [ ] `planning-board-settings.png`
+      The planning board settings dialog
+
+## Dependencies
+
+- [ ] `deps-line-legend.png`
+      The legend of dependency lines: each state with its colour, dash and mark
+
+## Links tab
+
+- [ ] `deps-links-tab.png`
+      The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links
+- [ ] `deps-dependency-dialog.png`
+      The dependency dialog: the relation, the item picker, the four timing sentences, lead or lag, Warn only or Push dates, and the note
+- [ ] `deps-create-waits-for.png`
+      New work item with the Waits for row
+
+## Timeline lines
+
+- [ ] `deps-timeline-lines.png`
+      A planning board with dependency lines: a red line in conflict, an amber dashed one at risk, faint healthy lines and a stub to another space
+- [ ] `deps-timeline-popover.png`
+      The line popover: the dependency in words, its health and reasons, Go to, Edit, Confirm and Remove
+- [ ] `deps-timeline-drag-link.png`
+      Dragging from a bar's end dot onto the first half of another bar, with Drop here: … under the board
+- [ ] `deps-timeline-push.png`
+      Move what waits for PAY-12 too?, with the items that would move and one that stays
+- [ ] `deps-timeline-focus.png`
+      Focus mode: only the rows of one chain, with the strip and Show all rows
+- [ ] `deps-timeline-line-settings.png`
+      Planning board settings: the Dependency lines section
+
+## Dependency board
+
+- [ ] `deps-board-list.png`
+      A space's Dependencies tab: the summary line, the views and the List
+- [ ] `deps-board-matrix.png`
+      The Matrix by team, with a cell off track
+- [ ] `deps-board-grid.png`
+      The Grid: teams by sprint with strings between the cards and one chain lit
+- [ ] `deps-board-graph.png`
+      The Graph with the longest chain marked and a loop warning
+- [ ] `deps-board-analytics.png`
+      Analytics: open dependencies by health, the four figures and the team heatmap
+
+## Program board strings
+
+- [ ] `deps-program-strings.png`
+      The new program board with strings between cards, one chain lit and the legend
+- [ ] `deps-program-strings-setting.png`
+      Board settings of a program board: Dependency strings the board opens with
+
+## Agreement between teams
+
+- [ ] `deps-needs-answer.png`
+      The List filtered on Needs your answer, with Confirm and Decline in What you can do
+- [ ] `deps-agreement-setting.png`
+      Planner configuration → Link types: Agreement between teams
+
+## Outside parties
+
+- [ ] `deps-outside-section.png`
+      Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered
+- [ ] `deps-outside-dialog.png`
+      The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked
+
+## Sync mode and impediments
+
+- [ ] `deps-sync-mode.png`
+      Sync mode: the preset, the timer, Since, the agenda with counts and the Broken now group
+- [ ] `deps-impediments.png`
+      The Impediments view with the escalation filter and an escalation select on a row
+- [ ] `deps-raise-risk.png`
+      Raise a risk: What could go wrong, tied to the dependency
+
+## Dependencies in automation
+
+- [ ] `deps-automation-trigger.png`
+      The automation builder with Dependency health changed and its filters
+
+## Kee and dependencies
+
+- [ ] `deps-kee-explain.png`
+      Ask Kee explaining why a dependency is in conflict, with the smallest move that clears it
+
+## Ceremonies
+
+- [x] `ceremonies-menu.png`
+      The Ceremonies menu in a Sprint board's header
+- [ ] `ceremonies-standup.png`
+      Standup mode: one person's items with the goals, idle and flagged badges and the timer
+- [ ] `ceremonies-review.png`
+      The sprint review page with feedback
+- [ ] `ceremonies-refinement.png`
+      Refinement: backlog items with their readiness checks and the Split dialog
+- [ ] `ceremonies-story-map.png`
+      A story map with activities, steps and stories sliced by release
+- [ ] `ceremonies-retro.png`
+      A retrospective with columns, grouped cards, votes and action items
+
+## Calendar
+
+- [x] `calendar-month.png`
+      My calendar in month view: the layers under Plan, Team and Dates, Wiki calendars under From the Wiki, and sprints, a planning cycle, a release, a standup and a due date on the grid
+- [ ] `calendar-event.png`
+      The event dialog with the kind picker open
+- [ ] `calendar-wiki-events.png`
+      My calendar with Wiki events under From the Wiki, each with the Wiki mark
+- [ ] `calendar-feeds.png`
+      Calendar settings → Subscribe: feed addresses with New address and Revoke
+
+## Automation
+
+- [x] `automation-space-settings.png`
+      A space's Automations page, with the list of automations
+- [ ] `automation-list.png`
+      The Automations list: the On switch, name, last run and who each automation acts as, with New automation, Import and Export all
+- [ ] `kee-automation-draft.png`
+      A card in Ask Kee with a drafted automation: its trigger and steps, saved switched off, and Open the automation
+- [ ] `automation-builder.png`
+      The builder canvas: the trigger card, steps, a condition with two branches and a loop, with the side panel open on a step
+- [ ] `automation-history.png`
+      The builder's History tab: saved versions with who saved them, and Restore
+- [ ] `automation-templates.png`
+      The template gallery, grouped, with a description of each template
+- [ ] `automation-run-log.png`
+      Automation runs with the Automation, Result, Dates and Item filters and Download CSV
+- [ ] `automation-run.png`
+      One run on the canvas: steps marked done, failed and didn't run, with a failed step's details and Retry from the failed step
+- [ ] `automation-settings.png`
+      Planner configuration → Global automations
+- [ ] `automation-global-list.png`
+      Planner configuration → Global automations: the settings, then the Global automations list
+
+## Kee in Planner
+
+- [ ] `kee-panel-answer.png`
+      The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page
+- [ ] `kee-earlier-chats.png`
+      The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
+- [ ] `kee-proposal.png`
+      A proposal card: a comment Kee proposes, with Apply and Discard
+- [ ] `kee-two-step-proposal.png`
+      A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped
+- [ ] `kee-connect-card.png`
+      The connect card for a linked Wiki in the Ask Kee panel
+- [ ] `kee-words-to-pql.png`
+      All work items with a sentence and the query Kee wrote from it
+- [x] `kee-how-to-show-me.png`
+      Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
+- [ ] `space-settings-kee.png`
+      Space setup: the Kee section with its switch
+
+## AI apps
+
+- [ ] `settings-planner-ai-apps.png`
+      Planner configuration → AI apps: the switch, the address and what apps may do with each toolset
+
+## Kee studio
+
+- [ ] `kee-studio-nav.png`
+      The left navigation with Kee studio under Spaces, marked New
+- [ ] `kee-studio-list.png`
+      Kee studio: Kee agents as cards, a draft and a published one shared with a team, with New Kee agent, Import and the search box
+- [ ] `kee-studio-empty.png`
+      Kee studio with no Kee agents yet: the short explanation and New Kee agent
+- [ ] `settings-ai-kee-studio.png`
+      System and access → Kee → Features and access: the Kee studio feature switched on, and the three Kee agent permissions in the grid
+
+## Build a Kee agent
+
+- [ ] `kee-studio-builder.png`
+      The builder: icon, name, what it is for, instructions, model, knowledge and what it may do on the left, and a test conversation under Try it on the right
+- [ ] `kee-studio-knowledge.png`
+      The knowledge search with one result of each kind: a space, a work item, a saved filter and a board
+- [ ] `kee-studio-tools.png`
+      What it may do: the Find and read actions ticked, and Propose changes with Comment on items and Move items between statuses marked Asks first
+- [ ] `kee-studio-try.png`
+      The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit
+- [ ] `kee-studio-versions.png`
+      Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore
+
+## Share and manage Kee agents
+
+- [ ] `kee-studio-share.png`
+      Share a Kee agent: a team found by its name, the owner, a person who can edit, a space, Everyone in Agile Planner, and the note that sharing gives the agent, not your access
+
+## Use a Kee agent
+
+- [ ] `kee-agent-picker.png`
+      The Ask Kee panel with the picker open: Kee with no Kee agent, a recently used Kee agent, and the Kee agents you can use
+- [ ] `kee-agent-answer.png`
+      An answer in Ask Kee marked Answered by Sprint helper, with two work items as its sources
+
+## Wiki integration
+
+- [ ] `settings-applications-links-standard.png`
+      System and access → Applications on a Standard licence: Linked instances and Link an instance
+- [ ] `settings-applications-links-not-proven.png`
+      A linked instance marked Not proven, with Prove again
+- [x] `settings-applications-links-credentials.png`
+      New credentials for a linked installation
+- [x] `settings-applications-links-access.png`
+      Update access: the permissions a linked installation gets
+- [ ] `planner-wiki-pages-panel.png`
+      An item's Wiki pages section with a readable page, a restricted page and the address field
+- [ ] `planner-wiki-create-page.png`
+      The Create a Wiki page dialog
+- [x] `planner-wiki-docs-empty.png`
+      The Docs tab before a Wiki space is connected, with Get started
+- [x] `planner-wiki-mapping.png`
+      Choose Wiki spaces: two spaces ticked, one with its dates on the calendar
+- [x] `planner-wiki-docs-tab.png`
+      The Docs tab: the list of Wiki pages and a page drawn as in the Wiki, with its outline and work items beside it
+- [x] `planner-wiki-docs-changes.png`
+      Show changes on a page that was changed in the Wiki: a changed table cell and an added step
+- [x] `planner-wiki-items-from-page.png`
+      The Create items from this page dialog
+- [ ] `planner-wiki-publish.png`
+      The Publish a page dialog
+- [ ] `planner-wiki-card-badge.png`
+      A board card with its Wiki page count
+
+## Import work
+
+- [x] `import-new.png`
+      Planner configuration → CSV and Jira import: Import from, Into space, and the file or Jira fields
+- [ ] `import-report.png`
+      The dry run report with mappings, people without an account and items not imported
+- [ ] `import-hosts.png`
+      Jira on your own network: the allowed hosts list
+- [ ] `import-progress.png`
+      An import running, with its progress and Cancel import
+- [ ] `import-create-space.png`
+      The create-space dialog with Import work into it
+
+## Import from a CSV file
+
+- [x] `import-choose-file.png`
+      Space setup → Import a file: Into this space, the drop zone with its limits, Download a sample CSV for this space and Recent imports here
+- [x] `import-review-table.png`
+      The review table: the banner with Revalidate, the filters, Find in rows, Change values and Add a field, columns with their fields, and cells marked red and amber
+- [x] `import-row-preview.png`
+      Preview of a row in the item panel: its fields with a message on one, Not imported from this row, and Cancel and Update CSV
+- [x] `import-change-values.png`
+      Change values before creating: Replace values for Priority, each value in the file with its rows and what it becomes
+- [x] `import-result.png`
+      The result: items created, rows failed and created with a warning, and Rows that failed with Download failed rows as CSV and Fix them and try again
+
+## SLAs and approvals
+
+- [ ] `service-levels-time-in-status.png`
+      An item's time in status, with the current status marked Now
+- [ ] `service-levels-report.png`
+      Service levels on the Insights tab: time in status and the SLA report
+- [ ] `service-levels-sla-dialog.png`
+      Adding an SLA: start, pause, stop, goal, warning and working hours
+- [ ] `service-levels-item-sla.png`
+      An item's SLA: breached, with the time over the goal
+- [ ] `service-levels-rule-dialog.png`
+      Adding an approval rule: transition, approvers, how many and what happens meanwhile
+- [ ] `service-levels-approval.png`
+      An approval request on an item, with the approvers' decisions and Approve and Decline
+
+## Forms and requests
+
+- [x] `forms-new.png`
+      Choosing what a new form starts with
+- [x] `forms-builder.png`
+      The form editor: a question open in place, and the form's settings beside it
+- [x] `forms-banner.png`
+      The banner picker with the ready-made patterns
+- [x] `forms-tab.png`
+      A space's Forms tab: a public form, one that needs taking over and one that is off
+- [x] `forms-fill-public.png`
+      A public form with its banner
+- [x] `portal.png`
+      A space's request portal
+- [ ] `settings-email-intake.png`
+      Planner configuration → Email intake
+
+## Goals and status updates
+
+- [x] `goals-page.png`
+      The Goals page: goals by time frame, with status, progress and the time that has passed
+- [x] `goals-new.png`
+      A new goal with its time frame and a key result
+- [x] `goals-key-results.png`
+      A goal: progress against the calendar, key results with a value being updated, updates and details
+- [x] `goals-status-panel.png`
+      Posting an update on a goal, with the earlier ones under it
+- [x] `goals-status-settings.png`
+      Status settings with the schedule (Pro)
+- [ ] `dashboards-goal-gadgets.png`
+      The Goal progress and Status updates gadgets
+
+## Development tools
+
+- [ ] `development-connections.png`
+      Planner configuration → Git providers with two connections and their health
+- [ ] `development-wizard.png`
+      The Connect a provider dialog for GitHub
+- [ ] `development-secret.png`
+      The webhook address and secret, shown once
+- [ ] `development-repositories.png`
+      A connection's repositories, three chosen
+- [ ] `space-settings-repositories.png`
+      Space setup → Repositories with two repositories
+- [ ] `item-development.png`
+      A work item's Development tab with a pull request, a branch and a failed build
+- [ ] `item-development-create-branch.png`
+      The Create a branch dialog with the proposed name, the repository and the git command
+- [ ] `item-development-create-pr.png`
+      The Open a pull request dialog with the branch, title and description
+- [ ] `space-settings-development-workflow.png`
+      Space setup → Repositories: Development workflow with three rules on, smart commits, the branch template and status checks
+- [ ] `space-settings-development-base-branches.png`
+      Space setup → Repositories: Development workflow with the Other base branches field
+- [ ] `item-development-rules-log.png`
+      An item's Development tab with the Workflow rules log: a rule done and one skipped with its reason
+- [ ] `automation-development-group.png`
+      The automation builder with the Development group's triggers open
+
+## AI agents
+
+- [ ] `agents-settings.png`
+      Planner configuration → Agent policies: the agents, how to connect one, and the wake hosts
+- [ ] `agents-space-tab.png`
+      A space's Agents tab: its agents and the items they hold, with the time left on each lease
+- [ ] `agents-policy.png`
+      An agent's policy, with the wake address below it
+- [ ] `dashboards-agent-gadgets.png`
+      A dashboard with the Agent spend and Review queue gadgets
+
+## Plugins in a space
+
+- [ ] `planner-space-plugins.png`
+      Space setup → Space plugins with a plugin's points and their switches, and a configuration pack
+- [ ] `planner-space-plugins-pack.png`
+      The review of a configuration pack before it is applied
+
+## Checklists
+
+- [x] `checklists-item.png`
+      A work item with its checklist below the fields: sections, people, due dates and required lines
+- [x] `checklists-line-options.png`
+      The options of a line: text, details, status, priority, person and due date
+- [x] `checklists-markdown.png`
+      The checklist as Markdown, with its preview
+- [x] `checklists-plan.png`
+      Plan with the checklist's progress on each work item
+- [x] `checklists-my-work.png`
+      My work → Checklists with overdue, today's and later lines
+- [x] `checklists-default-templates.png`
+      Planner configuration → Checklists with the default templates
+- [x] `checklists-template.png`
+      A template with its lines, work types and when it is added
+- [x] `checklists-space-templates.png`
+      Space setup → Checklists with the space's own templates and the ones from administration
+- [x] `checklists-statuses.png`
+      Statuses with one the space added
+- [x] `checklists-rules.png`
+      A rule that holds work items back from Done, and the other rules of the space
+
+## Tests
+
+- [x] `tests-library.png`
+      The Tests tab with the library: folders on the left, tests with their version and last result
+- [x] `tests-settings.png`
+      Space setup → Tests with environments, results, causes and rules
+
+## Writing tests
+
+- [x] `tests-steps.png`
+      A test with its steps, what it checks and its versions
+- [x] `tests-versions.png`
+      Two versions of a test side by side with what changed
+- [x] `tests-import.png`
+      Importing tests: what each column of the file holds
+
+## Running tests
+
+- [x] `tests-plan.png`
+      A plan with its suites and rounds
+- [x] `tests-round.png`
+      A round's board: testers in rows, results in columns
+- [x] `tests-order.png`
+      The tests of a round in their order, two of them waiting for another
+- [x] `tests-run.png`
+      The run window: the list of tests, the steps with their marks, and what the test is about
+- [x] `tests-bug.png`
+      A new bug from a failed step, filled in from the test
+
+## Results from build pipelines
+
+- [x] `tests-automated.png`
+      Builds with what passed and failed, and the round their results went to
+- [x] `tests-unlinked.png`
+      Tests of the code that aren't linked to a test yet
+- [x] `tests-build.png`
+      A build with what failed, and every test in it
+- [x] `tests-code.png`
+      A test of the code beside its build: why it failed, its last output and its last builds
+- [x] `tests-automated-test.png`
+      The page of an automated test: its code, what it checks and its last results
+
+## Tests: API and AI agents
+
+- [x] `tests-agents.png`
+      A round an AI agent works on: its cards say so, and two of its results wait for a person
+- [x] `tests-agents-confirm.png`
+      What an AI agent found, waiting for a person to confirm it or send it back
+
+## Coverage and test reports
+
+- [x] `tests-coverage.png`
+      Coverage of stories on each environment, with one opened to its tests, results and bugs
+- [x] `tests-overview.png`
+      The Reports tab with its figures, charts and the list of all reports
+- [x] `tests-report.png`
+      A round report with its results, failures and bugs
+- [x] `tests-release.png`
+      The checks of a release with what is still open
+- [x] `tests-pack.png`
+      Making an audit pack of a round
+- [x] `tests-templates.png`
+      Report templates and the list of fields
+
+## Flow metrics & forecasts
+
+- [ ] `space-settings-features-flow-metrics.png`
+      Space setup → Features with the Flow metrics switch on
+- [x] `flow-throughput.png`
+      Throughput: items finished each week, with the average
+- [x] `flow-aging.png`
+      Aging work: items in progress by status and age, with the line of what is usual
+- [ ] `flow-forecast.png`
+      A forecast of when the board's open items will be done, with 50%, 85% and 95% dates
+- [ ] `portfolio-epic-forecast-off.png`
+      An epic's panel whose forecast needs flow metrics turned on
+- [ ] `flow-gadgets.png`
+      A dashboard with the Throughput, Forecast and DORA metrics gadgets
+
+## Multi-team planning
+
+- [ ] `space-settings-multi-team.png`
+      Space setup → Features with the multi-team planning list set to Program
+- [ ] `multi-team-program-setup.png`
+      The Program tab's Set up the program form
+- [ ] `multi-team-program-tab.png`
+      The Program tab: the program, the cycle picker, the cycle banner and the views, on the Program board
+- [ ] `multi-team-program-kanban.png`
+      The Program Kanban with Features and Technical work items by program stage, one stage over its WIP limit
+- [ ] `multi-team-settings.png`
+      The program's settings: planning cycles, cadence, teams and roles
+- [ ] `multi-team-cycle-banner.png`
+      The cycle banner with the confidence vote open and a vote of 2 asking for a reason
+- [ ] `multi-team-program-board.png`
+      The program board with two teams, a milestone and a late dependency
+- [ ] `multi-team-objectives.png`
+      Cycle objectives with planned and actual business value and the program's delivered vs planned
+- [ ] `multi-team-insights.png`
+      Cycle review with the delivered vs planned history and a problem-solving workshop
+
+## Program groups
+
+- [ ] `program-group-setup.png`
+      The program group set-up form
+- [ ] `program-group-backlog.png`
+      The program group backlog: large features with how many of their features are done
+- [ ] `program-group-board.png`
+      The program group board with two programs, a supplier and a dependency planned too late
+- [ ] `program-group-requirements.png`
+      Requirements: a fixed compliance requirement with two linked items and its evidence count
+- [ ] `item-compliance-evidence.png`
+      An item's Requirements block: one requirement with evidence given, one needing evidence
+- [ ] `program-group-traceability.png`
+      Traceability from a requirement to features and stories, with stories passed
+- [ ] `program-group-planning.png`
+      Cycle planning with the program group objectives, the programs' plans and the agenda for before cycle planning
+- [ ] `program-group-settings.png`
+      Program group settings: people and roles, programs and suppliers
+
+## Portfolios
+
+- [ ] `portfolio-kanban.png`
+      The portfolio Kanban with value stream budgets above six columns, and an epic's panel open
+- [ ] `portfolio-epic-panel.png`
+      An epic's panel with its expected outcome, priority score, decision, cost approval and forecast
+- [ ] `portfolio-budgets.png`
+      Budgets and limits: two value streams with spend, hours, AI cost and investment mix
+- [ ] `portfolio-themes.png`
+      Priorities and OKRs: a strategic priority with its goal's key results and aligned epics
+- [ ] `portfolio-participatory-budgeting.png`
+      A participatory budgeting session with a participant's allocation and what is left
+- [ ] `portfolio-health-check.png`
+      A health check with its radar of statements and the trend
+- [ ] `portfolios-enterprise.png`
+      The enterprise view with two portfolios and the enterprise strategic priorities
+
+## Chat apps
+
+- [ ] `chat-settings.png`
+      Planner configuration → Chat apps with a Slack app, its request URL and health, and the channel subscriptions
+- [ ] `chat-install.png`
+      The Install a chat app dialog for Slack
+- [ ] `chat-link.png`
+      The Link your chat account page naming the Slack account, its member ID and the workspace with its ID before Link account
+- [ ] `notifications-prefs-chat.png`
+      Notification preferences with the Chat column and the Chat accounts list
+
+## Two-step verification
+
+- [x] `two-step-setup.png`
+      Setting up an authenticator app: the QR code, the key to type by hand, and the first code
+- [x] `login-two-step.png`
+      The second step of signing in: the 6-digit code, or a recovery code instead
+- [x] `two-step-recovery-codes.png`
+      The ten recovery codes, shown once, with Copy, Download and Print
+- [x] `profile-two-step-card.png`
+      Two-step verification in the profile settings once it is on
+- [x] `settings-security-two-step.png`
+      Settings → Security → Two-step verification, with the number of people the change reaches
+- [x] `users-two-step.png`
+      Settings → Users with the Two-step badge
+
+## Comments, files & watching
+
+- [ ] `items-comments.png`
+      An item's comments: a thread with a reply, reactions, an internal note badge and the comment box
+- [x] `items-link-search.png`
+      Typing [[ in a description: matching work items and Wiki pages
+- [x] `items-link-details.png`
+      Clicking a Wiki page in a description: its space, title and first words, and Open in Wiki
+- [ ] `items-comment-audience.png`
+      The Who can see it picker on a new comment, with a role and a group of the writer
+- [ ] `items-attachments.png`
+      An item's attachments with size, who added them, version and actions
+- [x] `item-page-watchers.png`
+      The watchers panel on a work item's page: your own switch, three watchers and a box to add someone
+- [ ] `items-watch-vote.png`
+      The Watch and vote buttons in an item's header
+
+## Notifications
+
+- [ ] `notifications-preferences.png`
+      Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest
+
+## Notification schemes
+
+- [ ] `settings-notification-schemes.png`
+      Planner configuration → Notification schemes with the change-by-recipient grid
+
+## Attachment settings
+
+- [ ] `settings-attachments.png`
+      Planner configuration → Attachments: largest file and blocked extensions
+
+## Time tracking
+
+- [ ] `time-log-work.png`
+      The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice
+- [ ] `time-tab.png`
+      A story's Time tab: time spent against the estimate, the sums below it and the worklog list
+- [ ] `time-spend-tab.png`
+      The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs
+- [ ] `timesheet.png`
+      The Timesheet page: a week of work items and days with totals
+- [ ] `settings-time-tracking.png`
+      Planner configuration → Time tracking with the time settings, the token scale and the price table
+- [ ] `settings-time-tracking-tokens.png`
+      Time tracking settings with the Track AI agent tokens switch
+
+## Teams
+
+- [x] `teams-directory.png`
+      Teams → My teams: each team with its icon, leads, member count and your role; Checkout is an official team
+- [x] `teams-create.png`
+      The Create a team dialog with the icon gallery open
+- [x] `teams-team-page.png`
+      A team's page: its icon with the check mark, Edit team, goals, status and the official team conditions
+- [x] `teams-goals.png`
+      Attaching goals on a team's page
+- [x] `official-teams.png`
+      Planner configuration → Official teams: the conditions, their numbers and the days a team keeps the mark
+
+## Search engine
+
+- [ ] `space-settings-search-index.png`
+      A space's search index status with the Rebuild button
+
+## Orphaned content
+
+- [ ] `settings-orphaned-content.png`
+      The rules per kind, the content steward, and the dry run
+- [ ] `settings-orphaned-content-report.png`
+      The orphaned content report

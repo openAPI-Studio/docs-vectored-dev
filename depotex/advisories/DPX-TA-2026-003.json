@@ -1,0 +1,25 @@
+{
+  "kind": "depotex.blocklist.rules/v1",
+  "advisories": [
+    {
+      "id": "DPX-TA-2026-003",
+      "title": "Hijacked pyxcp release on PyPI steals credentials when imported",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pyxcp-hijacked-release.html"
+    }
+  ],
+  "rules": [
+    {
+      "name": "DPX-TA-2026-003 pyxcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "pyxcp",
+      "versionPattern": "",
+      "versionRange": "[0.31.1,0.31.2]",
+      "reason": "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See https://docs.vectored.dev/depotex/docs/advisory-pyxcp-hijacked-release.html",
+      "exact": false
+    }
+  ]
+}

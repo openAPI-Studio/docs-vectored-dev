@@ -207,6 +207,7 @@ ADMIN = [
             H("Browser security"),
             UL([
                 "Leave the web app's Content-Security-Policy enforced (the default): don't set `CSP_ENFORCE=false` in production, and look into any `[csp]` line in its log.",
+                "Require [two-step verification](two-step-verification.html) for administrators at least (**Settings → Security → Two-step verification**), and give `users:reset_mfa` only to the people who may remove it for others.",
                 "Give `users:security` (other people's sign-in history and addresses) only to the people who investigate sign-ins; organization admins hold it by default.",
                 "Package links use only known addresses: list them under **Settings → General** and turn on **Package links use only these addresses**.",
             ]),

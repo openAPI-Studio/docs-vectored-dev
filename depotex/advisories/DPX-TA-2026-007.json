@@ -1,0 +1,25 @@
+{
+  "kind": "depotex.blocklist.rules/v1",
+  "advisories": [
+    {
+      "id": "DPX-TA-2026-007",
+      "title": "Hijacked pymilvus 3.0.6 on PyPI steals cloud, CI and AI tool credentials on import",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pymilvus-hijacked-release.html"
+    }
+  ],
+  "rules": [
+    {
+      "name": "DPX-TA-2026-007 pymilvus (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "pymilvus",
+      "versionPattern": "",
+      "versionRange": "[3.0.6]",
+      "reason": "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.5. See https://docs.vectored.dev/depotex/docs/advisory-pymilvus-hijacked-release.html",
+      "exact": false
+    }
+  ]
+}

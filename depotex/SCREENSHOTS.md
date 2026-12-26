@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-241 screenshots. Save each one into `depotex/assets/` using the
+249 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -293,6 +293,21 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `database-rotate.png`
       The Rotate now dialog names the login that gets a new password
 
+## Two-step verification
+
+- [ ] `two-step-setup.png`
+      Setting up an authenticator app: the QR code, the key to type by hand, and the first code
+- [ ] `login-two-step.png`
+      The second step of signing in: the 6-digit code, or a recovery code instead
+- [ ] `two-step-recovery-codes.png`
+      The ten recovery codes, shown once, with Copy, Download and Print
+- [ ] `profile-two-step-card.png`
+      Two-step verification in the profile settings once it is on
+- [ ] `settings-security-two-step.png`
+      Settings → Security → Two-step verification, with the number of people the change reaches
+- [ ] `users-two-step.png`
+      Settings → Users with the Two-step badge
+
 ## Backups
 
 - [ ] `backups-list.png`
@@ -573,15 +588,19 @@ realistic but fictional names and figures rather than real people's data.
 ## Plugins
 
 - [ ] `plugins-list.png`
-      Settings → Plugins: a built-in plugin waiting for approval, the list by status, the upload area and the side column
+      Settings → Plugins: Update to and Reinstall on the rows of built-in plugins, the Updates tab and Update all, and Manage under the list
 - [ ] `plugins-install-new.png`
       Settings → Plugins → Install new: Upload a package, or Browse built-in plugins
 - [ ] `plugins-builtin.png`
-      Settings → Plugins → Browse built-in plugins: a card for each plugin with what it brings, the permissions it asks for and Install
+      Settings → Plugins → Browse built-in plugins: a card for each plugin with its state and its one action: Install, Update to, Reinstall or Manage
 - [ ] `plugins-builtin-installed.png`
       A built-in plugin just installed: Installed, waiting for setup, with Set up
 - [ ] `plugins-activate-role-permissions.png`
       Activating a plugin that adds permissions to roles: each with where it applies, the roles it suggests and Allows changes
+- [ ] `plugins-details-overview.png`
+      A plugin's page: the tabs with their counts, health at the top, what it may do, About and Resources
+- [ ] `plugins-details-extends.png`
+      Places it extends: 86 places grouped by kind, with a search, a filter per kind and one group open
 - [ ] `plugins-mcp-ai-tools.png`
       A plugin's AI tools tab: tools by permission with switches, the server address and the mode
 - [ ] `plugins-connect-ai-app-form.png`

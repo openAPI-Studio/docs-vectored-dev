@@ -6,8 +6,9 @@
    Cloudflare Web Analytics is cookieless: it sets no cookies, writes nothing
    to localStorage, and builds no cross-site profile. That is why this needs no
    consent banner and why it does not contradict the no-tracking promises the
-   apps make in privacy.html. If this is ever swapped for something that does
-   set cookies, privacy.html section 5 has to change with it.
+   apps make in privacy.html. Google Analytics, which does set cookies, is
+   loaded separately by consent.js and only after the visitor accepts; if
+   either changes, privacy.html section 5 has to change with it.
 
    TOKEN is the site tag from the Cloudflare dashboard (Web Analytics > your
    site > Manage site). It is a public identifier, not a secret — it ships in

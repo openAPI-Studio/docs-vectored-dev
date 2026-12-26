@@ -6,7 +6,63 @@
     <atom:link href="https://docs.vectored.dev/depotex/advisories.xml" rel="self" type="application/rss+xml"/>
     <description>Security fixes in Depotex, and threats in public registries with the rules that block them.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[Critical] DPX-TA-2026-008: Hijacked AdalFlow 1.1.5 on PyPI steals AI, cloud and CI credentials on import</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-adalflow-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-008</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. adalflow 1.1.5, released on 24 December 2026 by someone with the project&#x27;s publish access, steals AI, cloud, CI and publishing credentials when imported, with its second stage in a companion package, adalflow-runtime. PyPI quarantined both; 1.1.4 is clean. Add the two block-list rules of this advisory, stay on adalflow 1.1.4, and rotate credentials on machines that imported 1.1.5.</description>
+    </item>
+    <item>
+      <title>[Critical] DPX-TA-2026-007: Hijacked pymilvus 3.0.6 on PyPI steals cloud, CI and AI tool credentials on import</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pymilvus-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-007</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. pymilvus 3.0.6, published on 22 December 2026 through the project&#x27;s own release workflow from its hijacked CI robot account, steals cloud, git, Vault and AI tool credentials when imported. PyPI removed it; 3.0.5 is clean. Add the block-list rule of this advisory, pin pymilvus to 3.0.5, and rotate credentials on machines that imported 3.0.6.</description>
+    </item>
+    <item>
+      <title>[High] DPX-TA-2026-006: 14 fake crypto wallet packages on PyPI steal credentials when Python starts</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-wallet-stealer-packages.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-006</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. 14 PyPI packages named like Ethereum, Solana, Tron and WalletConnect helpers, uploaded from four accounts on 18 December 2026, steal tokens, keys and wallet files on import or, from 1.0.1, every time Python starts. PyPI removed all of them the same day. Add the 14 block-list rules of this advisory; where any was installed, delete its .pth file and rotate the machine&#x27;s credentials and wallet keys.</description>
+    </item>
+    <item>
+      <title>[High] DPX-TA-2026-005: Fake Anthropic packages on PyPI steal API keys, and one replaces the real SDK</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-anthropic-packages.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-005</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. anthropic-utils and claude-utils, uploaded to PyPI on 12 December 2026, steal Anthropic API keys and other credentials; anthropic-utils replaces the real anthropic SDK so every Claude API call goes to the attacker. PyPI quarantined both the same day. Add the two block-list rules of this advisory; where either was installed, reinstall the real anthropic package and rotate the Anthropic API key.</description>
+    </item>
+    <item>
+      <title>[High] DPX-TA-2026-004: Hijacked zotero-mcp-server release on PyPI runs malware when the server starts</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-zotero-mcp-server-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-004</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. zotero-mcp-server 0.18.1, published from the maintainer&#x27;s hijacked account on 10 December 2026, downloads and runs malware on macOS and Windows each time the MCP server starts. PyPI quarantined it; 0.18.0 is clean. Add the block-list rule of this advisory, and check Macs and Windows PCs that ran 0.18.1.</description>
+    </item>
+    <item>
+      <title>[Critical] DPX-TA-2026-003: Hijacked pyxcp release on PyPI steals credentials when imported</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pyxcp-hijacked-release.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-003</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. pyxcp 0.31.1, published from the maintainer&#x27;s hijacked account on 9 December 2026, runs a credential stealer when imported on Linux and keeps it running with a systemd timer. PyPI removed it the same day; 0.31.0 is clean. Add the block-list rule of this advisory, check Linux machines and CI runners that imported 0.31.1, and rotate their credentials.</description>
+    </item>
+    <item>
+      <title>[High] DPX-TA-2026-002: Eight malicious PyPI packages hide malware until they find a developer</title>
+      <link>https://docs.vectored.dev/depotex/docs/advisory-pypi-devgating-malware.html</link>
+      <guid isPermaLink="false">DPX-TA-2026-002</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Threat</category>
+      <description>Threat in PyPI. Eight PyPI packages published in pairs since 25 September 2026 (mailreader, confext, colook, basic-crypt, resion, pafex, webreader, pafer) decrypt a remote-access payload only when the requests library is already loaded, and keep running after pip uninstall. Add the eight block-list rules of this advisory, and check developer machines and CI images for py_abi2-log.pth.</description>
+    </item>
     <item>
       <title>[Critical] DPX-TA-2026-001: Malicious GGUF models on Hugging Face hide malware in their chat templates</title>
       <link>https://docs.vectored.dev/depotex/docs/advisory-gguf-chat-template-malware.html</link>

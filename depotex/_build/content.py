@@ -24,6 +24,7 @@ from content_groups import GROUPS
 from content_upstreams import UPSTREAMS
 from content_storage import STORAGE
 from content_database import DATABASE
+from content_twostep import TWO_STEP
 from content_encryptionkey import ENCRYPTION_KEY
 from content_backups import BACKUPS
 from content_integrity import INTEGRITY
@@ -56,6 +57,38 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-25", "Security", "Fixed: an API token or a connected application can no longer act for its owner where only the person should: approving an application or a device sign-in, rotating or changing other API tokens, changing the password, making recovery codes or turning two-step verification off, exporting personal data, ending sessions, and making an agent account's key. These need a browser sign-in now. A token can still list and revoke itself, and make narrower tokens that end when it does."),
+    ("2026-12-25", "Sign-in", "Fixed: a sign-in link could send people to another site after they signed in. Also: a wrong current password in **Profile → Security** now counts towards the account lockout, an invitation or reset link stops working when the address or password it was sent for changes, and the sign-in field takes an email address or a username."),
+    ("2026-12-25", "Directories", "Fixed: Microsoft Entra ID and Google Workspace directories never synchronized (**Sync now** did nothing). Also: a person whose directory entry has a problem (a missing or duplicate email) is no longer turned off as if they had left, the last super admin who can sign in is never turned off by a sync or by SCIM, and a preview no longer starts the regular schedule. Members no longer see a directory's connection settings and sync history."),
+    ("2026-12-25", "Single sign-on", "Fixed: SAML sign-in failed for identity providers that put the browser's address in the answer (Shibboleth does). Also: when a provider's issuer, client or directory changes, its links to people are reset and they are matched by email again, and an account that is already linked can't be taken over by a second identity with the same email. See [Single sign-on](single-sign-on.html)."),
+    ("2026-12-25", "API tokens", "Fixed: the token lists under **Profile → API tokens** and **Settings → API tokens** stopped after the first page. `expires_in_days` must now be between 1 and 3650 (0 or a negative number used to mean no expiry)."),
+    ("2026-12-25", "Setup", "The first administrator's password needs 12 characters like everyone's (it was 8). The web app no longer adds the setup or recovery key by itself when `SETUP_TOKEN` or `RECOVERY_TOKEN` is in its environment: open the link from the server's log or type the key."),
+    ("2026-12-25", "Repositories", "Fixed: Cargo owner lists and crate pages showed owners' email addresses to every reader; they show the username or name now, and the email only to people who manage owners. `npm login` tokens end after 90 days, and one that was approved but never collected is revoked. A proxy repository no longer passes an upstream's custom credential header on to another host it is redirected to, and doesn't follow a redirect to an internal address."),
+    ("2026-12-25", "Docker", "Fixed: `/v2/_catalog` and image search now ask for a sign-in when anonymous access is off, as the rest of the registry does."),
+    ("2026-12-25", "Install", "The Helm chart is published at `oci://ghcr.io/openapi-studio/charts/depotex`, and the server and web app images at `ghcr.io/openapi-studio`, with no sign-in needed: `helm pull` the chart to get `prime-secrets.sh`, and install or upgrade by version. See [Install with Helm](helm-chart.html)."),
+    ("2026-12-25", "SBOM", "Fixed: the server's log files no longer contain the full address of a shared SBOM. Links opened before this update can still be in older log files; revoke them if people who shouldn't open them can read those."),
+    ("2026-12-25", "Backups", "Fixed: taking a backup on Amazon S3 or MinIO storage no longer stops the server."),
+    ("2026-12-24", "Plugins", "Updates to built-in plugins are offered on their rows in Settings → Plugins, with an Updates tab and Update all; another build of the installed version is offered as Reinstall, no longer as an update to the same version. See [Plugins](plugins.html)."),
+    ("2026-12-24", "Plugins", "A plugin's page is split into Overview, Permissions, Places it extends, Screens and events, and Settings, and a plugin that extends many places lists them grouped by kind with a search. See [Plugins](plugins.html)."),
+    ("2026-12-24", "Plugins", "While a plugin's page opens, its loading state fills the page, and a plugin can give it the shape of the screen that is coming."),
+    ("2026-12-24", "Plugins", "A plugin can ask for an Enterprise licence; its page says when the licence doesn't include it. See [Plugins](plugins.html)."),
+    ("2026-12-23", "Mobile", "Fixed: menus stay on the screen on a phone and scroll when they are long, and date and time boxes fit their form on an iPhone."),
+    ("2026-12-23", "SBOMs", "**SPDX 3.0** documents (JSON-LD) and SPDX 2 documents written as YAML are read. Fixed: an SPDX tag-value document that lists files lost its described package and its dependency links; the package named by `documentDescribes` was not shown as the subject; CycloneDX components nested under the described component were missed; and files named `.cyclonedx.json` were not taken for SBOMs."),
+    ("2026-12-23", "SBOMs", "SBOMs made from lockfiles now read `bun.lock`, `deno.lock`, `pylock.toml`, NuGet's `packages.lock.json` and `gradle.lockfile` too. Fixed: development-only packages of a lockfile shipped inside a package were listed as if installed with it, pnpm lockfiles of version 5 gave wrong versions for packages with peers, and a Poetry, uv or PDM package installed from a git repository or a folder was checked as the PyPI package of the same name."),
+    ("2026-12-23", "SBOMs", "An SBOM file that comes with a package can no longer hide its own vulnerabilities: its \"not affected\" and \"fixed\" statements are shown as under investigation with what it said. Statements in SBOMs you upload and in build attestations work as before."),
+    ("2026-12-23", "Security", "Hardening against hostile uploads: lockfiles and model cards are read within the same size and memory limits as other content, and a container image layer is measured by what it holds, not by the type it declares, before it is scanned. The scanner and the libraries that read archives and sign-in tokens are updated to their current releases, built with Go 1.27.5."),
+    ("2026-12-23", "Storage", "Fixed: on Amazon S3 and MinIO a file larger than 5 GB could not be stored (the upload ended with an error after its last byte), and one larger than about 48 GB ran out of upload parts. Both sizes now work without changing the part size. Parts of uploads that never finished are removed from the bucket after a day."),
+    ("2026-12-23", "Storage", "With local disk storage, an upload that says its size is refused at once when the disk has no room for it (`507`, reason `storage_full`), before anything is received."),
+    ("2026-12-23", "Docker", "A layer pushed in several chunks is stored chunk by chunk and put together once at the end; before, every chunk rewrote all the chunks before it. A space whose quota is full now refuses a layer before receiving it."),
+    ("2026-12-23", "Hugging Face", "Files of 256 MiB and more are uploaded in pieces of 64 MiB when the client offers it (huggingface_hub does): a piece that fails is sent again on its own, not the whole file. Quotas and upload rules are checked with the first piece."),
+    ("2026-12-23", "Image scans", "A scan now has a memory limit (`IMAGE_SCAN_MAX_MEMORY`, half of the server's memory by default) and runs at a lower priority than the server, so scanning a large image on a small server no longer slows requests or takes the server down. An image over the limit, or one whose scan stopped the server three times, is not tried again, and the new **Images and packages not scanned** line of the system check counts them."),
+    ("2026-12-23", "Install", "The Caddy and nginx examples and the Helm chart's ingress now send package-manager paths (`/v2`, `/v1`, `/repository`, `/terraform`) straight to the server, so image layers and model files of many gigabytes no longer pass through the web app, and the nginx example no longer caps them at 64 MB. The Helm chart scans images up to 3 GiB compressed (was 1 GiB). Existing proxies keep working unchanged."),
+    ("2026-12-23", "Uploads", "A server stores at most 64 client uploads at the same time (`ARTIFACT_MAX_CONCURRENT_UPLOADS`). One more waits up to 30 seconds for a free slot, then gets `503` (reason `uploads_busy`) so the client retries, which keeps a burst of uploads from exhausting a small server's memory."),
+    ("2026-12-23", "Sign-in", "**Two-step verification**: sign in with your password and a 6-digit code from an authenticator app, with ten recovery codes. Turn it on under your profile's **Security**; administrators can require it for administrators or everyone, with a grace period, under **Settings → Security → Two-step verification**, and remove it for someone who lost their phone (new permission `users:reset_mfa`, or `--reset-mfa` on the server). On every license tier. See [Two-step verification](two-step-verification.html)."),
+    ("2026-12-23", "Integrations", "**Test** on a linked installation now notices when the other side no longer accepts the credentials, also on links that act only as each person, and **Change credentials** replaces them without removing the link."),
+    ("2026-12-21", "Sign-in", "Fixed: password boxes in Microsoft Edge showed two eye buttons, ours and Edge's own; only ours is shown now."),
+    ("2026-12-21", "Phones", "Fixed on phones: **Create** and the help menu no longer run off the left of the screen, and **API tokens** in the menu opens your tokens instead of showing as coming soon."),
+    ("2026-12-14", "Reliability", "When the server is stopped or not answering, Depotex now shows **Cannot reach the server** and keeps trying, instead of the setup wizard; this happened behind Caddy or a Kubernetes ingress, which answer for a stopped server themselves. A server whose database is briefly unavailable as it starts no longer starts in setup mode either."),
     ("2026-12-04", "Security", "Hugging Face models whose chat template holds shell, download or code-execution commands are quarantined with the reason **Unsafe chat template**, whether the template is in a GGUF file or the tokenizer configuration ([Chat templates](huggingface.html#chat-templates))."),
     ("2026-12-04", "Block list", "**Import** and **Export** on a block list move rules between installations and spaces as a rule file, with a preview of what each rule becomes before any is added ([Import and export](blocklist.html#import-and-export))."),
     ("2026-12-04", "Security", "New **Security advisories** section for threats in public registries, starting with the malicious GGUF models of November 2026; tick advisories to download their block-list rules as one file ([Security advisories](advisories.html))."),
@@ -285,13 +318,16 @@ PAGES = [
             P("**Route the API to the server.** Everything under `/api` is answered by the server: the API the pages call, and the WebSocket at `/api/ws` that delivers alerts at once. Have the proxy in front of Depotex send `/api` (and paths under it) straight to the backend with WebSocket upgrades allowed, and everything else to the frontend:"),
             TABLE(["Path", "Goes to", "Notes"], [
                 ["`/api`, `/api/…`", "Backend (port 8080 by default)", "Allow the WebSocket upgrade; keep idle connections open for at least an hour; no body limit of the proxy's own"],
-                ["Everything else", "Frontend (port 3000 by default)", "Pages, scripts and styles, and package-manager traffic, which the frontend passes on"],
+                ["`/v2`, `/v2/…`, `/v1/…`, `/repository/…`, `/terraform/…`, `/.well-known/terraform.json`", "Backend", "Package-manager traffic. No body limit and no buffering of the proxy's own; allow an hour for a request. Recommended: the frontend passes these on too when they reach it, but every byte then goes through the web app"],
+                ["Everything else", "Frontend (port 3000 by default)", "Pages, scripts and styles"],
             ]),
             CODE("""# Caddy
 depotex.example.com {
     encode zstd gzip
     @api path /api /api/*
     reverse_proxy @api 127.0.0.1:8080
+    @packages path /v2 /v2/* /v1/* /repository/* /terraform/* /.well-known/terraform.json
+    reverse_proxy @packages 127.0.0.1:8080
     reverse_proxy 127.0.0.1:3000
 }
 
@@ -312,6 +348,21 @@ location /api/ {
     client_max_body_size 0;       # the server applies its own limits
     proxy_request_buffering off;
 }
+location ~ ^/(v2|v1|repository|terraform)/ {   # package managers: image layers, model files
+    proxy_pass http://127.0.0.1:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 0;       # each repository has its own size limit
+    proxy_request_buffering off;  # nothing is written to the proxy's disk on the way in…
+    proxy_buffering off;          # …or on the way out
+    proxy_max_temp_file_size 0;
+    proxy_read_timeout 1h;        # a large upload is checked and stored after its last byte
+    proxy_send_timeout 1h;
+}
 location / {
     proxy_pass http://127.0.0.1:3000;
     proxy_set_header Host $host;
@@ -320,6 +371,7 @@ location / {
     proxy_set_header X-Forwarded-Proto $scheme;
 }"""),
             P("The server sets the security headers of API responses itself and refuses requests that are too large, so it is safe to reach this way. It doesn't compress: turn compression on at the proxy, as in the examples. Cloud load balancers (AWS ALB, Azure Application Gateway, Google Cloud Load Balancing) pass WebSockets through; add a path rule for `/api/*` to the backend and raise the idle timeout. The [Helm chart](kubernetes.html)'s ingress routes `/api` this way by default."),
+            P("**Large uploads and downloads.** A Docker layer of a few gigabytes or a model file of tens of gigabytes is one request to `/v2` or `/repository`. Send those paths to the backend as above: the server reads and stores them as a stream, so its memory doesn't grow with the file's size. A proxy that buffers request bodies, caps their size (nginx's default is 1 MB) or times out while the server checks and stores the file after its last byte is the usual reason a large push fails. A request can last as long as the upload takes, plus the time to move the file into place: allow an hour."),
             P("The web frontend can pass API calls on too, and does when a request for `/api` reaches it, so an installation without this route keeps working. Two things differ then: WebSockets can't pass, so alerts refresh every 30 seconds and the system check shows a **Live updates** warning unless at least `/api/ws` is routed to the backend; and every call uses the frontend's CPU as well as the server's."),
             P("A proxy on another host than the server must be in the server's `TRUSTED_PROXIES`: the server removes `X-Forwarded-For`, `X-Forwarded-Host`, `X-Forwarded-Proto` and `X-Real-IP` from any sender that isn't listed. The system check's **Forwarded headers** line on each server says when that happened and from which address."),
             P("**Request size.** The server refuses API requests (`/api`) larger than 32 MiB with `413 payload_too_large`, the largest it takes there: an SBOM upload (`BROWSE_GUARD_MAX_SBOM`). Uploads to repositories, from the browser or a package manager, and vulnerability data bundles aren't limited this way. API requests that go through the web frontend are checked there first, against `FRONTEND_API_BODY_LIMIT` bytes (default `33554432`, 32 MiB); raise it with `BROWSE_GUARD_MAX_SBOM`, or when `PLUGIN_MAX_PACKAGE_SIZE` goes above 31 MiB. Under `/api`, let the proxy take bodies of any size (nginx: `client_max_body_size 0` in that location) and leave the limits to the server; elsewhere it must allow your largest package upload."),
@@ -451,6 +503,7 @@ location / {
     *REPO_SETTINGS,
     *STORAGE,
     *DATABASE,
+    *TWO_STEP,
     *ENCRYPTION_KEY,
     *MIGRATE,
     *BACKUPS,

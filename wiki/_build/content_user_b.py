@@ -44,7 +44,12 @@ USER_B = [
               "See [Editing together](editing-together.html) for working on a page with other people."),
 
             H("Preview"),
-            P("**Preview** at the top shows the draft as readers will see it once you publish, with heading and figure numbers. **Edit** goes back to the editor."),
+            P("**Preview** at the top shows the draft as readers will see it once you publish, with its cover, heading and figure numbers. **Edit** goes back to the editor."),
+
+            H("Unpublished changes"),
+            P("Once a page is published, a label beside **Publish** counts what readers don't see yet, such as **3 unpublished changes**. Select it for the list: the title, the content, the cover, and each picture, slide deck or file you replaced, by name. The label goes when you publish."),
+            SHOT("drafts-and-publishing-unpublished.png", "The unpublished changes label beside Publish, opened: Content edited, Cover changed and a replaced slide deck"),
+            P("Any one of them is enough to publish a new version. The published page shows you the same as every reader, so a file you replaced shows its old version there until you publish. An [attachments list](files-and-attachments.html) always shows the latest files."),
 
             H("Publish a version"),
             STEPS([
@@ -85,7 +90,7 @@ USER_B = [
         label="Reviews", title="Reviews and Review-by Dates", icon="check",
         desc="Ask people to review a draft, approve or ask for changes, and keep pages from going stale",
         keywords=["review", "review request", "approve", "approval", "ask for changes", "reviewer", "due date", "overdue",
-                  "review by", "stale", "reminder"],
+                  "review by", "stale", "reminder", "email", "morning email"],
         blocks=[
             H("Overview"),
             P("A review request asks people who edit the space to read a page's draft and approve it or ask for changes. "
@@ -97,7 +102,7 @@ USER_B = [
                 "Open the page and find **Reviews**|In Page details, beside the page.",
                 "Select **Ask for review**|Search people who edit this space and pick up to 10. You can't ask yourself.",
                 "Add a note and a date (both optional)|What the reviewer should look at, and **Review by**: a day up to a year ahead.",
-                "Select **Send request**|Each reviewer gets an alert now, and another if the date passes before they answer. Reviewers whose account is suspended aren't alerted.",
+                "Select **Send request**|Each reviewer gets an alert and an email now, and is reminded when the date comes (see [Reminders](#reminders)). Reviewers whose account is suspended aren't told.",
             ]),
             SHOT("reviews-request.png", "The Ask for a review dialog with a reviewer picked, a note and a date"),
             P("Asking for a review needs permission to see people in the space, because it names them. You can't ask the same person twice while their request is open; "
@@ -114,12 +119,37 @@ USER_B = [
             NOTE("Your administrators can require an approval before a page is published, with a [policy](policies.html). Each reviewer counts once, by their latest answer since the last publish."),
 
             H("On the calendar"),
-            P("Open requests show on the [calendar](calendar.html) on the day they are due, as **Review due**."),
+            P("Open requests show on the [calendar](calendar.html) on the day they are due, as **Review due**. In [My calendar](my-calendar.html), **Only reviews asked of me** leaves out the ones asked of other people."),
 
             H("Review-by dates"),
             P("A review-by date is a reminder that a page should be checked again by a certain day, so it doesn't go stale. "
               "Under **Plans** in Page details, **Set a review-by date** picks a day up to five years ahead; **Change the date** and **Remove the date** change it. "
-              "When the day comes, the person who set it gets an alert. Review-by dates show on the calendar too, and readers see a published page's date there."),
+              "Under **Who looks after it** you can name someone else who edits the space. The person who looks after it (whoever set the date, if nobody is named) is reminded a week before and on the day, and alerted once it has passed. When they left or can no longer edit the page, the space's admins are told instead. Review-by dates show on the calendar too, and readers see a published page's date there."),
+            P("The page is on [the list of reviews](dashboard.html#all-your-reviews) of whoever looks after it."),
+
+            H("Still right"),
+            P("When you checked a page and nothing needs to change, say so instead of publishing it again. Nothing on the page changes and its readers don't see it."),
+            STEPS([
+                "Open **Reviews** from your [dashboard](dashboard.html#all-your-reviews) and find the page.",
+                ("Choose **Still right**. It is also beside the date under **Plans** in Page details.", "reviews.still-right"),
+                "Under **Check it again**, choose when to be reminded next, or **Don't check it again**.",
+                "Choose **Still right** to save.",
+            ], howto="say-a-page-is-still-right", task="Say a page is still right and set the next date to check it"),
+            SHOT("reviews-still-right.png", "The Still right window, with when to check the page again"),
+
+            H("Hand a page to someone else"),
+            P("Someone else can look after a page's date: they find it on their review list and get the reminders. They need to be able to edit the space, and you need to see its people."),
+            STEPS([
+                "Open **Reviews** from your dashboard and find the page.",
+                ("Open its **⋯** menu and choose **Hand over to someone**.", "reviews.more"),
+                "Find the person, and change the date if you like.",
+                "Choose **Hand over**. They get an alert.",
+            ], howto="hand-a-page-to-someone-else", task="Let someone else check a page by its review-by date"),
+            SHOT("reviews-hand-over.png", "Handing a page over: who looks after it, and until when"),
+            H("Reminders"),
+            P("Reviews asked of you and pages you keep up to date come in one email in the morning, only on days when something is due: a review two days before its date, on the day and the day after, a review-by date a week before and on the day. On the day itself there is an alert too."),
+            SHOT("reviews-morning-email.png", "The morning email: two reviews asked of you, one overdue and one due today, and a page you keep up to date"),
+            P("Choose the hour, or turn these emails or alerts off, under **Calendar and reviews** in your profile settings. See [What you are told](calendar-invitations.html#what-you-are-told)."),
             P("Pages nobody has published in 180 days also show in [content health](analytics.html#content-health)."),
         ])),
 
@@ -130,17 +160,20 @@ USER_B = [
                   "changes"],
         blocks=[
             H("Overview"),
-            P("Each time a page is published, the Wiki keeps that version for good: its title and content, who published it and when, the note about what changed, and whether it was minor. "
+            P("Each time a page is published, the Wiki keeps that version for good: its title and content, its cover, the files it shows, who published it and when, the note about what changed, and whether it was minor. "
               "Versions are numbered 1, 2, 3 and so on. Readers always see the latest one."),
 
             H("Versions in the editor"),
-            P("**Versions** in Page details lists the newest versions, with **Older versions** for the rest. Each one has:"),
+            P("The **History** tab beside the page lists the newest versions, with **Older versions** for the rest. Under each one you see what it changed: the title, the content, the cover, and how many files were replaced. **Draft** at the top lists what isn't published yet."),
+            SHOT("page-history-changes.png", "The History tab of the editor: the draft with Cover changed, and version 2 with Content edited, Cover changed and 1 file replaced"),
+            P("Each version has:"),
             TABLE(["Button", "What it does"], [
                 ["**Open**", "Shows that version as readers saw it."],
                 ["**Compare**", "Compares it with the version before."],
-                ["**Restore**", "Replaces the draft with that version, for everyone editing the page, and opens the publish dialog. Readers see it once you publish."],
+                ["**Restore**", "Replaces the draft with that version, for everyone editing the page: its text, its cover and the files it showed. Then the publish dialog opens. Readers see it once you publish."],
             ]),
             P("Restoring changes only the draft: you can still edit before you publish, or undo it. A version published from a restore says which version it restores, as long as the draft wasn't changed in between."),
+            NOTE("A file comes back as a new version of itself, so the newer one stays in the file's **Versions**. Versions published before 23 December 2026 don't show a cover, and restoring one leaves the page's cover as it is."),
             STEPS([
                 ("Open the page and select **Edit**.", "page.edit"),
                 ("Open **Page details**, the side panel of the editor, if it is hidden.", "page-edit.details"),
@@ -161,8 +194,10 @@ USER_B = [
                 "Pick the two versions in **Compare** and **With**: by default the newest against the one before.",
                 "**Inline** shows the changes in one column, **Side by side** in two (on wider screens).",
                 "Added and removed words are marked inside each block, and a change the text doesn't show (an image's caption, a table cell, a box's settings) is named under it.",
+                "A changed cover, picture, slide deck or other replaced file is shown at the top, the older one beside the newer one, even when the words are the same.",
                 "Unchanged parts are folded; select **Show … unchanged blocks** to see them.",
             ]),
+            SHOT("page-history-files.png", "Page history: the older and newer cover side by side with Width changed, and a replaced slide deck shown before and after"),
             P("People who edit the page can switch **Show** to **Draft history** to compare snapshots of the draft the same way. See [Drafts & publishing](drafts-and-publishing.html#draft-history)."),
 
             H("What changed, in words"),
@@ -200,26 +235,27 @@ USER_B = [
         blocks=[
             H("Overview"),
             P("People signed in who can read a page see its comments under it. Anyone with the space's Commenter, Editor or Admin role can comment and reply; Viewers read them."),
-            SHOT("comments-threads.png", "Comments under a page: a thread with a reply, and a resolved thread"),
+            SHOT("comments-threads.png", "Comments under a page: a thread with a reply, the filter and the comment box"),
+            P("The list starts with the open threads; the menu at its right switches to **Resolved** or **All**. When every thread is resolved, choose **Show resolved comments** to see them."),
 
             H("Comment and reply"),
             STEPS([
-                "Open the page and go to **Comments**, under its text.",
-                ("Write in **Add a comment…**. Type **@** to mention someone.", "page.comment"),
+                "Open the page and go to the end of its text.",
+                ("Click **Add a comment…** and write. Type **@** to mention someone.", "page.comment"),
                 "Select **Comment**. The people watching the page are told.",
             ], howto="comment-on-a-page", task="Comment on a page"),
             UL([
                 "Write in **Add a comment…** under the page and select **Comment**.",
                 "**Reply** answers a thread. Replies go one level deep, up to 50 per thread.",
                 "Type **@** to mention someone (when you may see people in the space): they get an alert. Mentions reach only people the space allows.",
-                "A comment is plain text, up to 5,000 characters, unless you open the formatting editor (below).",
+                "A comment is plain text, up to 5,000 characters, unless you open the formatting editor (below). The address of a page or an Agile Planner item shows its [current title](links-and-dates.html).",
             ]),
 
             H("Formatting, links and images"),
             P("The comment box stays a simple text box. When a comment needs more, open the full editor: **Formatting** under the box takes what you wrote into it."),
             SHOT("comments-rich-editor.png", "A comment opened in the formatting editor: bold text, a list, a link and a screenshot"),
             UL([
-                "The editor's toolbar has bold, italic, underline, strikethrough, code, link, bulleted and numbered lists, quote and code block. **@** mentions people as in the box.",
+                "The editor's toolbar has bold, italic, underline, strikethrough, code, link, bulleted and numbered lists, quote, code block and date. **@** mentions people as in the box, and **[[** finds a page or work item to link to.",
                 "**Add an image** (beside **Formatting**), the image button in the editor, pasting a screenshot or dropping an image adds it: PNG, JPEG, GIF or WebP, up to 20 MB and 10 images per comment.",
                 "**Plain text** folds the editor back into the box while the comment has no formatting or images.",
                 "On a phone the editor opens full screen. Close it to see the page; your comment is kept until you post it.",
@@ -233,7 +269,8 @@ USER_B = [
             SHOT("comments-kee-rewrite.png", "Kee rewriting a comment: the changes marked, Use this, Keep mine and Try again"),
 
             H("Comment on part of a page"),
-            P("People who edit the page can comment on text in the editor: select the text, then use the comment button in the toolbar. "
+            P("On a published page, everyone who can comment selects the text and chooses **Comment**. They can also [suggest an edit](selected-text.html#suggest-an-edit), which the page's editors accept or decline. See [Selected text](selected-text.html). "
+              "In the editor, select the text, then use the comment button in the toolbar or right-click it. "
               "The thread shows the text it is about (**On part of the page**), and **Show in the page** finds it. If that text is later removed, the thread says so and stays."),
 
             H("Resolve, edit and delete"),
@@ -448,10 +485,11 @@ USER_B = [
         desc="Bring Markdown or a Confluence space into a space, and download a page as Word or PDF",
         keywords=["import", "export", "markdown", "md", "zip", "confluence", "word", "docx", "pdf", "download", "print"],
         blocks=[
+            NOTE("To take a whole space, or one page with everything under it, to another wiki or keep it as a backup, export it as a space archive instead: see [Export a space](space-export.html)."),
             H("Download a page as Word or PDF"),
-            P("**Download** above a published page offers **Word document (.docx)** or **PDF**. In the editor it is in Page details once the page has a version. "
+            P("Open a published page's **⋯** menu and choose **Download Word document (.docx)** or **Download PDF**. In the editor the same menu has them once the page has a version. "
               "Anyone who can read the page can download it, readers who aren't signed in too."),
-            SHOT("import-and-export-download.png", "The Download menu above a page: Word document or PDF"),
+            SHOT("import-and-export-download.png", "A page's ⋯ menu with Download Word document and Download PDF"),
             UL([
                 "The file holds the published version you are looking at, never the draft: heading and figure numbers, tables of contents, lists, tables, code, boxes, images with captions, and the content of blocks that show other pages you may read.",
                 "PNG, JPEG and GIF images are included; other images and videos become a note or a link.",
@@ -553,7 +591,7 @@ USER_B = [
             P("A space's posts appear here only while its admins keep **Show posts in the company Blogs page** on. While [anonymous access](anonymous-access.html) is on, visitors who aren't signed in see the posts of public spaces, without the tabs or a feed address."),
 
             H("Latest posts on your dashboard"),
-            P("Your **Dashboard** shows **Latest posts**: the five newest posts from the blogs you follow and from the spaces you are a member of, with **All blogs** to open the Blogs page."),
+            P("The **Latest blog posts** card of [your dashboard](dashboard.html) shows the five newest posts from the blogs you follow and from the spaces you are a member of, with **All blogs** to open the Blogs page. Add the card with **Customise** if you don't have it."),
             STEPS([
                 "Choose **Dashboard** in the left menu.",
                 "Find the **Latest posts** card and choose a post to read it.",
@@ -677,7 +715,7 @@ USER_B = [
                 ["**Frame**", "F", "A named area that groups what is in it; moving the frame moves its items"],
                 ["**Comment**", "C", "Pin a comment to a place or an item (see [Comments](#comments))"],
                 ["**Laser pointer**", "K", "A trail everyone sees for a second, to point at something; nothing is kept"],
-                ["**Image** and **Page link**", "", "Add an image (PNG, JPEG, GIF or WebP; or drop images on the board) or a card linking a page of the space"],
+                ["**Image** and **Link card**", "", "Add an image (PNG, JPEG, GIF or WebP; or drop images on the board), or a card linking a page or an Agile Planner item. Pasting an address makes a card too; see [Live links](links-and-dates.html)"],
             ]),
             P("Select items to get the bar above them: colour, fill and border, text size and alignment, line style and arrows, order (front, back), **Lock**, **Duplicate**, and under **More**: group, align, distribute, copy and delete. Copy and paste work between whiteboards. Undo and redo take back only your own changes, never someone else's."),
             P("The ⋯ menu holds **Canvas** (background, size and snap to grid, for everyone), **Save as template**, **Duplicate** and the downloads."),
@@ -781,7 +819,7 @@ USER_B = [
         label="Q&amp;A", title="Q&amp;A", icon="help",
         desc="Ask your organization a question, answer, vote, accept the answer that worked, and follow topics",
         keywords=["q&a", "qna", "questions", "answers", "ask", "vote", "upvote", "accept", "accepted answer", "tags", "follow",
-                  "reputation", "duplicate", "public question", "stack overflow"],
+                  "reputation", "duplicate", "public question", "stack overflow", "answer my own question", "self-answer", "kee", "ai apps", "mcp", "added with"],
         blocks=[
             H("Overview"),
             P("**Q&A** in the left menu is a place for questions and answers across your organization, separate from spaces. "
@@ -792,7 +830,9 @@ USER_B = [
             UL([
                 "The tabs show **All**, **Unanswered**, **Mine** and **Following**; **Order** sorts by **Active**, **Newest** or **Most votes**.",
                 "Select a tag to see its questions. Questions also come up in the Wiki's [search](search.html).",
+                "Search looks at a question's title, its details and its **answers**. A question found by an answer shows the passage that matched, marked **From the accepted answer** or **From an answer**, and opens at that answer.",
             ]),
+            SHOT("search-answer-match.png", "Search results for a word that is only in an answer: the question, marked From the accepted answer, with the passage"),
 
             H("Ask a question"),
             STEPS([
@@ -802,6 +842,18 @@ USER_B = [
                 "Add up to 5 tags|Lower-case words such as `backups`; suggestions show as you type.",
                 "Select **Post question**|You follow it from now on.",
             ], howto="ask-a-question-in-qna", task="Ask your organization a question in Q&A"),
+            H("Answer your own question"),
+            P("When you solved something other people will run into, post the question and its answer together, so nobody has to ask it again."),
+            STEPS([
+                "Select **Ask a question** in Q&A and write the title and the details, as someone with the problem would ask it.",
+                "Tick **Answer my own question** and write in **Your answer**.",
+                "Leave **Mark it as the accepted answer** ticked when the answer is known to work. You can accept another one later.",
+                "Select **Post question and answer**. Both are posted at the same time.",
+            ], howto="answer-your-own-question", task="Post a question in Q&A together with its answer"),
+            SHOT("qna-answer-own-question.png", "The ask form with Answer my own question ticked: the details, your answer and Mark it as the accepted answer"),
+            P("Others can still answer, vote and comment. Accepting your own answer gives no reputation points; votes on it do."),
+
+            H("Questions about a page"),
             P("Under a published page, **Questions about this page** lists questions that link to it, and **Ask about this page** starts a question with a link to it. "
               "A question lists the **Wiki pages** it links to that you can read."),
 
@@ -813,6 +865,31 @@ USER_B = [
                 "Pages come only from spaces whose admins allowed it, never from pages under a page lock.",
                 "Kee matches words in titles, so the suggestions are a hint, not an answer. Kee can be wrong.",
                 "**Hide these suggestions** (the cross) removes them for good.",
+            ]),
+
+            H("Kee and AI apps in Q&A"),
+            P("[Ask Kee](ask-kee.html) reads the questions and answers you can read. When an answer comes from Q&A, the question is listed under **Sources**, marked **Accepted answer** when the fact came from the accepted one, and opens at that answer."),
+            SHOT("ask-kee-qna-answer.png", "Ask Kee answering from Q&A, with the question under Sources marked Accepted answer"),
+            P("Ask Kee can also write for you: ask a question (with its answer too), answer one, comment, edit your own posts, or accept an answer to your own question. It shows a card with the full text first. **Apply** posts it as you; until then nothing is posted."),
+            SHOT("ask-kee-qna-proposal.png", "A proposed question with its answer in the Ask Kee panel, with Apply, Ask for changes and Discard"),
+            P("An AI app you [connected](connect-ai-apps.html), such as Claude, Cursor or VS Code, does the same through these tools. Reading works in every connection; posting needs a connection that may change things and an administrator who set **Questions and answers** to **Read and change**."),
+            TABLE(["Tool", "What it does"], [
+                ["`search_questions`", "Finds questions by words (in answers too), tag or the page they link to, or lists the unanswered ones"],
+                ["`get_question`", "Reads one question with its answers, the accepted one first, and their comments"],
+                ["`list_question_tags`", "Lists the tags in use, or the ones you follow"],
+                ["`ask_question`", "Asks a question, with its answer in the same step when there is one"],
+                ["`answer_question`", "Answers a question"],
+                ["`comment_on_question`", "Comments on a question or an answer"],
+                ["`update_question`", "Edits your own question: title, details or tags"],
+                ["`update_answer`", "Edits your own answer, or accepts an answer to your own question"],
+            ]),
+            P("What an AI app posts is posted as you and shows **Added with** and the app's name (**Added with an AI app** when it connects with a key), to everyone signed in. What you applied in Ask Kee has no label: you read it first."),
+            SHOT("qna-added-with-app.png", "A question and its accepted answer, each with the label Added with Claude Desktop"),
+            UL([
+                "Kee and AI apps never vote, delete, close a question, mark duplicates or make a question public.",
+                "AI apps can't post to a public question.",
+                "Links to pages you can't read are left out of what they are given.",
+                "Your moderators can keep Kee and AI apps out of Q&A altogether. See [Q&A settings](qna-moderation.html#q-a-settings).",
             ]),
 
             H("Answer, vote and accept"),
@@ -912,6 +989,7 @@ USER_B = [
                 ["Calendars in a space", "20, archived ones included"],
                 ["Events in a space", "5,000, across all its calendars"],
                 ["Addresses for other calendar apps", "20 per person"],
+                ["People invited to an event", "200. See [Invitations and reminders](calendar-invitations.html#limits)"],
                 ["Title and description of an event", "200 and 2,000 characters"],
                 ["Name and description of a calendar", "100 and 500 characters"],
                 ["One event", "Up to a year when all day, up to 31 days with times"],
@@ -921,20 +999,21 @@ USER_B = [
             ]),
 
             H("Licence"),
-            P("Calendars are part of the **Standard** licence: several calendars per space, My calendar, the calendar finder and the addresses for other calendar apps. Kee and outside AI apps need the licence those features need (see [Licensing](licensing.html))."),
+            P("Calendars are part of the **Standard** licence: several calendars per space, My calendar, the calendar finder, invitations and reminders, and the addresses for other calendar apps. Kee and outside AI apps need the licence those features need (see [Licensing](licensing.html))."),
 
             H("Kee and outside AI apps"),
-            P("[Ask Kee](ask-kee.html) and [outside AI apps](connect-ai-apps.html) can read and change calendars for you, with your access, through six tools in the **Calendar** group:"),
+            P("[Ask Kee](ask-kee.html) and [outside AI apps](connect-ai-apps.html) can read and change calendars for you, with your access, through seven tools in the **Calendar** group:"),
             TABLE(["Tool", "What it does"], [
                 ["`list_calendars`", "Lists the calendars you can see, with their space, colour, who may add events and whether they are in your calendar"],
-                ["`list_events`", "Lists events, leave and page dates between two days (up to 100 days), by space, by calendar or from your own calendar, or as a short summary by day; or reads one event"],
-                ["`save_event`", "Adds an event, or changes one: the whole series, one day of a repeating event, or that day and the later ones; sets its type"],
+                ["`list_events`", "Lists events, leave and page dates between two days (up to 100 days), by space, by calendar or from your own calendar, or as a short summary by day; or the invitations you haven't answered; or reads one event"],
+                ["`save_event`", "Adds an event, or changes one: the whole series, one day of a repeating event, or that day and the later ones; sets its type and place, invites people and sets their reminders"],
                 ["`delete_event`", "Deletes an event, one day of a repeating event, or that day and the later ones"],
+                ["`answer_invitation`", "Answers an invitation of yours with yes, maybe or no, for every time or one day"],
                 ["`save_calendar`", "Creates a calendar or changes its settings, including archiving it, for people who can change the space's settings"],
                 ["`delete_calendar`", "Deletes a calendar with all its events; never a space's first calendar"],
             ]),
             UL([
-                "In Ask Kee, the four tools that change something only propose: nothing is added, changed or deleted until you select **Apply**. Kee knows when you ask from a calendar screen.",
+                "In Ask Kee, the five tools that change something only propose: nothing is added, changed or deleted until you select **Apply**. Kee knows when you ask from a calendar screen.",
                 "A proposed event is a card under Kee's answer, **Proposed event**, with the title, when it is, the calendar and the space. **Apply** adds it as you, **Ask for changes** lets you tell Kee what to change, and **Discard** drops it. Kee reads the calendars first, so it can also answer questions such as what is planned before a freeze.",
                 "An outside AI app changes calendars at once, as you, only when it may change the Wiki (registered for it, and you agreed when signing in) and an administrator set the **Calendar** group to **Read and change**. Its sign-in screen says it may \"create and change pages, comments, labels and calendar events where you can, as you\".",
                 "Every change goes through the same checks as in the calendar screens: the space, the calendar's **Who can add events**, the limits, the audit log and the events. Nothing of a space whose admins turned Kee off is ever read or changed.",
@@ -945,7 +1024,7 @@ USER_B = [
             P("Kee isn't told your browser's time zone, so a time you give it may be read in another zone: check the time on the card before you apply it. See [What Kee can do](kee-tools.html#the-tools)."),
 
             H("Events, audit and API"),
-            P("Creating, changing and deleting a calendar raises `calendar.create`, `calendar.update` and `calendar.delete`; events raise `calendar.event.create`, `calendar.event.update` and `calendar.event.delete`, which name the calendar and the event's type, and for one day of a repeating event the scope and the day. All of them are blocking, so [policies](policies.html) can refuse them. Each change is in the [audit log](logging-and-audit.html). Your own choices (in my calendar, favourite, show or hide) and the order of calendars raise no event. See [Events](events.html#calendar)."),
+            P("Creating, changing and deleting a calendar raises `calendar.create`, `calendar.update` and `calendar.delete`; events raise `calendar.event.create`, `calendar.event.update` and `calendar.event.delete`, which name the calendar and the event's type, and for one day of a repeating event the scope and the day. Inviting people raises `calendar.event.invite`. All of these are blocking, so [policies](policies.html) can refuse them. Answers raise `calendar.event.answer` and reminders `calendar.event.remind`. Each change is in the [audit log](logging-and-audit.html). Your own choices (in my calendar, favourite, show or hide) and the order of calendars raise no event. See [Events](events.html#calendar)."),
             TABLE(["Method", "Path", "Permission", "What it does"], [
                 ["GET", "`/api/calendar`", "Signed in; read each space", "Entries between `from` and `to` (at most 100 days), for `space=`, `calendar=` (an id, or `pagedates:<space key>`) or `mine=1`; `tz` for the time zone; `type=` (repeatable, or `none`) for events of those types. Each entry has its `type`"],
                 ["GET", "`/api/calendars`", "Signed in", "The calendar finder: calendars and page dates of the spaces you can read, `q` to search, `filter=starred` or `mine`, paged"],
@@ -956,8 +1035,12 @@ USER_B = [
                 ["GET, PATCH", "`/api/spaces/{key}/calendars/{id}`", "Read the space; to change, change its settings", "One calendar; change it, or archive it (`archived`)"],
                 ["DELETE", "`/api/spaces/{key}/calendars/{id}?events=n`", "Change the space's settings", "Delete the calendar and its events; `events` must be the number it holds now"],
                 ["GET", "`/api/spaces/{key}/calendar/events/{id}`", "Read the space", "One event, with its repeat and its changed days"],
-                ["POST", "`/api/spaces/{key}/calendar/events`", "The calendar's **Who can add events**", "Add an event or leave (`calendar` picks the calendar, `type` what it is: `meeting`, `release`, `deadline`, `milestone`, `holiday`, `training`, `maintenance`, `on_call`, `travel`, `birthday`, or none; `kind: leave` for leave, which takes no type)"],
-                ["PUT, DELETE", "`/api/spaces/{key}/calendar/events/{id}`", "Edit pages, or the reader who added it", "Change or delete; for a repeating event `scope=this`, `following` or `all` with `occurrence=YYYY-MM-DD`. Leaving `type` out keeps it, `\"\"` clears it; an unknown type is refused (`invalid_type`)"],
+                ["POST", "`/api/spaces/{key}/calendar/events`", "The calendar's **Who can add events**", "Add an event or leave (`place`, `invitees` with `people`, `groups` and `emails`, `reminders`; `calendar` picks the calendar, `type` what it is: `meeting`, `release`, `deadline`, `milestone`, `holiday`, `training`, `maintenance`, `on_call`, `travel`, `birthday`, or none; `kind: leave` for leave, which takes no type)"],
+                ["PUT, DELETE", "`/api/spaces/{key}/calendar/events/{id}`", "Edit pages, or the reader who added it", "Change or delete; for a repeating event `scope=this`, `following` or `all` with `occurrence=YYYY-MM-DD`. Leaving `type` out keeps it, `\"\"` clears it; an unknown type is refused (`invalid_type`). `invitees` replaces the list; `tell` holds the `message` for people invited, and `quiet` to not tell them of a new title or description. DELETE takes `message` in its body"],
+                ["GET", "`/api/calendar/events/{id}`", "Read the space, or be invited", "One event with its place, the answers, who is invited (for those who may see people), your own answer and your reminders; `occurrence=` for one day"],
+                ["PUT", "`/api/calendar/events/{id}/answer`", "Be invited", "Your answer: `answer` (`yes`, `maybe`, `no`), a `note`, and `occurrence` for one day only"],
+                ["PUT", "`/api/calendar/events/{id}/reminders`", "See the event", "Your own reminders: up to 3, each `by` (`email`, `wiki`) and `minutes` before"],
+                ["GET", "`/api/calendar/invitations`", "Signed in", "The invitations you haven't answered"],
                 ["POST", "`/api/calendar/events/bulk`", "Signed in; each event as its own route", "Move up to 200 events by a number of days, to another calendar, or delete them"],
                 ["GET", "`/api/calendar/events/{id}/ics`", "Read the space", "One event as an `.ics` file"],
                 ["GET, POST", "`/api/calendar/feeds`", "A browser session", "Your addresses for other calendar apps; make one (the address is in the answer once)"],
@@ -1084,7 +1167,7 @@ USER_B = [
             ], howto="add-an-event-in-my-calendar", task="Add an event from My calendar to one of your calendars"),
 
             H("The full form"),
-            SHOT("calendar-new-event.png", "New event: the title, What it is (the type: Release) and the calendar, then the days with All day and a weekly repeat on Mon, Wed and Fri that never ends, and the description"),
+            SHOT("calendar-new-event.png", "New event: the title, What it is and the calendar, the days with All day and the repeat, Where, Invite people and the description"),
             TABLE(["Field", "What it does"], [
                 ["**Title**", "What the calendar shows for the event (for leave, what to show, such as Holiday)"],
                 ["**What it is**", "The event's type (see [Event types](#event-types)); **Leave** is your own time off, always whole days. The types open in a grid over the form"],
@@ -1092,6 +1175,9 @@ USER_B = [
                 ["**Starts**, **Ends** / **Last day**", "When it begins and ends. Times are in your browser's time zone, and the event repeats on that clock"],
                 ["**All day**", "A switch beside the dates: whole days, up to a year; off, a start and an end time, up to 31 days"],
                 ["**Repeat**", "See [Repeating events](#repeating-events)"],
+                ["**Where**", "A room, a meeting link or both; a link shows as **Join**. Up to 500 characters"],
+                ["**Invite people**", "People and groups who get an invitation. See [Invitations and reminders](calendar-invitations.html)"],
+                ["**Remind invited people**", "Up to three reminders, by email or in the Wiki"],
                 ["**Description**", "Up to 2,000 characters"],
             ]),
 
@@ -1158,6 +1244,100 @@ USER_B = [
             ]),
             SHOT("calendar-events-scope.png", "Delete this repeating event?: Only Wed, Dec 9, This one and all later ones, Every one, and Delete"),
             P("A cancelled day disappears from the calendar and from other calendar apps; a changed day shows its own title and time there too. One repeating event can have up to 500 changed or cancelled days."),
+        ])),
+
+    ("calendar-invitations", dict(
+        label="Invitations and reminders", title="Invitations and reminders", icon="send",
+        desc="Invite people to an event, see who is coming, answer from the wiki, an email or your own calendar app, and get reminded",
+        keywords=["invite", "invitation", "attendees", "guests", "answer", "accept", "decline", "maybe", "rsvp", "remind", "reminder", "email",
+                  "outlook", "google calendar", "apple calendar", "meeting link", "join", "room", "place", "waiting for your answer", "cancel", "without an account"],
+        blocks=[
+            H("Overview"),
+            P("Invite people to an event of a [space calendar](space-calendars.html) and each of them gets an email they can add to Outlook, Google Calendar or Apple Calendar. They answer yes, maybe or no; everyone invited sees who is coming, and everyone is reminded before it starts. When the event moves or is cancelled, their own calendar follows."),
+            P("The emails need [email](email.html) set up on the server. Without it, invitations and reminders still show in the Wiki."),
+
+            H("Invite people"),
+            STEPS([
+                "Select **Calendar** in the left menu, or **Calendars** in a space's sidebar.",
+                ("Select **New event** and then **More options**, or open an event and select **Edit**.", "calendar.new-event"),
+                ("Under **Where**, type a room, a meeting link, or both.", "event-form.place"),
+                ("Under **Invite people**, type a name and pick the person or the group.", "event-form.invite"),
+                ("Check **Remind invited people**: a day before by email and 15 minutes before in the Wiki, unless you change it.", "event-form.reminders"),
+                ("Select **Save and invite**.", "event-form.save"),
+            ], howto="invite-people-to-an-event", task="Invite people to a calendar event"),
+            SHOT("calendar-invitations-form.png", "The event form: where it is, the people invited, the search offering someone who can't open the space, the reminders and Save"),
+            UL([
+                "You can invite up to 200 people. A group is invited as the people in it now: someone who joins the group later isn't invited.",
+                "Whoever may change the event may invite people. You also need to be allowed to see people's profiles.",
+                "Someone marked **Can't open this space** can still be invited. They see that event and nothing else of the space, not even who else is invited.",
+                "Time off can't have invited people.",
+                "**Duplicate** copies the event without the people invited.",
+                "The emails go out about a minute after you save, so a quick correction is part of the same email.",
+            ]),
+
+            H("People without an account"),
+            P("When your administrators allow it, type an email address under **Invite people** to invite someone who has no account in the Wiki. They get the same email and answer from it. Only addresses at the domains your administrators listed can be invited. See [Calendar emails](calendar-emails.html#invite-people-without-an-account)."),
+
+            H("Answer an invitation"),
+            P("Invitations you haven't answered are listed under **Waiting for your answer** beside [My calendar](my-calendar.html), and the event is drawn with a dashed outline until you do. Your invitations are in your calendar even when you don't follow the calendar they are in; untick **Invitations** to hide them."),
+            STEPS([
+                "Select **Calendar** in the left menu.",
+                ("Under **Waiting for your answer**, select **Yes**, **Maybe** or **No**. Select the event's title to read it first.", "calendar.waiting"),
+                "For an event that repeats, open it and choose **Every time** or only that day. **Add a note** sends a few words with your answer.",
+            ], howto="answer-an-invitation", task="Answer an invitation to a calendar event"),
+            SHOT("calendar-invitations-waiting.png", "My calendar with an invitation under Waiting for your answer, and the event's details with who is coming and Yes, Maybe and No"),
+            TABLE(["Where you answer", "How it works"], [
+                ["In the Wiki", "Beside My calendar, in the event's details or from the alert. You can change your answer until the event is over"],
+                ["In the email", "**Yes**, **Maybe** and **No** open a page with your answer marked. It counts when you select **Send answer**. You don't need to sign in"],
+                ["In your calendar app", "Press Accept, Tentative or Decline in Outlook, Google Calendar or Apple Calendar, as for any invitation. The Wiki reads that answer when your administrators [gave it an address for answers](calendar-emails.html#answers-from-calendar-apps); if not, answer from the email"],
+            ]),
+            SHOT("calendar-invitations-email.png", "An invitation email: when, where, who is invited, the notes, and Yes, Maybe and No"),
+            SHOT("calendar-invitations-answer-page.png", "The page an email's button opens: the event, the answer marked, Every time or only one day, a note and Send answer"),
+
+            H("See who is coming"),
+            P("Open the event: its details count the answers and list each person with theirs, their note, and whether it was for one day only or came from their calendar app. **Email not delivered** marks someone the email didn't reach. Whoever invited people is alerted of each answer in the Wiki, and can ask for one email a day about them (see [What you are told](#what-you-are-told))."),
+            SHOT("calendar-invitations-answers.png", "An event's details: 9 invited, the count of yes, maybe, no and waiting, and each person's answer"),
+
+            H("Change or cancel an event"),
+            P("When you change an event people are invited to, the Wiki shows what they will be told before it saves. You can add a message."),
+            UL([
+                "A new time, repeat or place is always sent, and moves the event in people's own calendars.",
+                "A new time asks everyone again if they can come.",
+                "When only the title, the type or the description changes, **Save without telling** keeps it quiet.",
+                "Changing or deleting one day of a repeating event tells people about that day only.",
+                "Deleting an event, or taking someone off the list, sends a cancellation that removes it from their calendar. Deleting a whole space sends none.",
+            ]),
+            SHOT("calendar-invitations-tell.png", "Moving an event: the old and the new time, that everyone is asked again, a message and Save and tell 9 people"),
+
+            H("Reminders"),
+            P("The event's own reminders go to everyone invited who hasn't said no: up to three, by email or in the Wiki. For a whole-day event they come on a day before or on the day, at the hour you chose for all-day reminders."),
+            P("Anyone who can see an event can add reminders of their own, invited or not: open it and select **Remind me** (or **Change**)."),
+
+            H("What you are told"),
+            P("Open your profile settings and select **Calendar and reviews** to choose, for each kind, whether it reaches you in the Wiki, by email or not at all."),
+            SHOT("calendar-invitations-my-notifications.png", "Profile settings, Calendar and reviews: a switch in the Wiki and by email for each kind, the time zone, the hours and the calendar address choice"),
+            TABLE(["Kind", "At first"], [
+                ["**Invitations, changes and cancellations**", "In the Wiki and by email"],
+                ["**Reminders before events**", "In the Wiki and by email, as the event says"],
+                ["**Answers to events you made**", "In the Wiki. By email it is one a day, only when something changed"],
+                ["**A review is asked of you**", "In the Wiki and by email, straight away"],
+                ["**Reviews due and pages to keep up to date**", "In the Wiki and by email: one email in the morning, on days when something is due. See [Reviews](reviews.html#reminders)"],
+            ]),
+            UL([
+                "**Your time zone** is taken from your browser until you pick one. Emails show times in it.",
+                "**Morning email at** and **All-day reminders at** are hours of your day, 9:00 at first.",
+                "**Leave events I was emailed out of my calendar address** stops an event from showing twice when Outlook or Google also reads [your calendar's address](my-calendar.html#use-a-calendar-in-another-calendar-app).",
+            ]),
+
+            H("Limits"),
+            TABLE(["What", "Limit"], [
+                ["People invited to an event", "200"],
+                ["Reminders", "3 on an event, and 3 of your own"],
+                ["Where", "500 characters"],
+                ["A message about a change, a note with an answer", "1,000 and 500 characters"],
+                ["Emails one person may cause in a day", "1,000, unless your administrators changed it"],
+            ]),
+            P("Invitations and reminders are part of the **Standard** licence."),
         ])),
 
     ("my-calendar", dict(

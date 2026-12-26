@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running tests — Agile Planner Docs</title>
+  <meta name="description" content="Plans, suites and rounds, the round's board, the run window with evidence and bugs, retests and corrections">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Running tests</h1>
+      <p class="vc-lede">Plans, suites and rounds, the round's board, the run window with evidence and bugs, retests and corrections</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="plan-what-to-test" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Plan what to test</h2>
+      <p class="text-muted mb-4">A <strong class="text-text">plan</strong> says what to test for a release and on which environments. Its <strong class="text-text">suites</strong> group tests: ones you pick, every test that checks certain work items, or whatever a search finds. The last two follow by themselves when tests are added. A plan is optional: a round can be made from the library too.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-plan.png" alt="A plan with its suites and rounds" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-plan.png</p>
+          <p class="text-xs text-muted max-w-md">A plan with its suites and rounds</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A plan with its suites and rounds</figcaption>
+      </figure>
+      <h2 id="make-a-round" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Make a round</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Create it</span> &mdash; On <strong class="text-text">Rounds</strong> or in a plan choose <strong class="text-text">New round</strong>. Name it, write the build and tick the environments: each test runs once on every one of them.</li><li class="pl-2"><span class="text-text font-medium">Fill it</span> &mdash; Take tests from suites, from a folder, or pick them. Tests without a ready version are left out, and the page says how many.</li><li class="pl-2"><span class="text-text font-medium">Share the work</span> &mdash; Drag tests to a tester on the board, or tick several and choose who runs them.</li><li class="pl-2"><span class="text-text font-medium">Start</span> &mdash; Choose <strong class="text-text">Start the round</strong>. Everyone with tests in it gets one message.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-round.png" alt="A round&#x27;s board: testers in rows, results in columns" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-round.png</p>
+          <p class="text-xs text-muted max-w-md">A round's board: testers in rows, results in columns</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A round's board: testers in rows, results in columns</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The board shows who has what and how it stands, by tester, environment or suite. <strong class="text-text">Table</strong> shows the same as a list with filters, for many tests at once: give them to someone, set results by hand, test again, or take them out of the round. Both follow what others do.</p>
+      <p class="text-muted mb-4">A round keeps the versions it started with. <strong class="text-text">Order and versions</strong> lists tests with a newer one and moves some or all of them over; with <strong class="text-text">Take newer versions</strong> a round does that by itself for tests not started yet. Results keep the version they used.</p>
+      <h2 id="the-order-of-tests" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The order of tests</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Order and versions</strong> shows the tests of a round in their order. Move a test up or down, or tick several and move them together; the run window follows that order. A test can also wait for another one: until that one is <strong class="text-text">finished</strong>, or until it has <strong class="text-text">passed</strong>. <strong class="text-text">Order as in another round</strong> takes over the order and the waits of an earlier round.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-order.png" alt="The tests of a round in their order, two of them waiting for another" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-order.png</p>
+          <p class="text-xs text-muted max-w-md">The tests of a round in their order, two of them waiting for another</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The tests of a round in their order, two of them waiting for another</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Waiting counts for each environment by itself. A tester who opens a waiting test sees what it waits for and can still choose <strong class="text-text">Run it anyway</strong>; the result then says it was run early, as does one set by hand before its turn.</p>
+      <h2 id="finish-a-round" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Finish a round</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Finish the round</strong> locks its results. A test somebody is in the middle of stays as it is and can't be saved until the round is opened again.</p>
+      <h2 id="the-run-window" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. The run window</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Run my tests</strong> opens a window of its own, without Planner's menus, so it fits beside what you test. Your tests are listed on the left and the steps in the middle.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-run.png" alt="The run window: the list of tests, the steps with their marks, and what the test is about" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-run.png</p>
+          <p class="text-xs text-muted max-w-md">The run window: the list of tests, the steps with their marks, and what the test is about</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The run window: the list of tests, the steps with their marks, and what the test is about</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Mark each step <strong class="text-text">Passed</strong>, <strong class="text-text">Failed</strong>, <strong class="text-text">Blocked</strong> or <strong class="text-text">Skip</strong>, or use the keys <span class="font-mono text-sm break-words">P</span>, <span class="font-mono text-sm break-words">F</span>, <span class="font-mono text-sm break-words">B</span> and <span class="font-mono text-sm break-words">S</span>. <strong class="text-text">Pass the rest</strong> marks what is left.</li><li>The result comes from the marks. You can finish with another one; the window asks why and keeps the reason.</li><li>Every click is saved at once. Close the window and go on later.</li><li>Add evidence by pasting a screenshot, dropping files or with <strong class="text-text">Add a file</strong>. Evidence belongs to the step you are at.</li><li><strong class="text-text">Correct this step</strong> fixes a mistake in the test while you run it, as a new version of the test, if the space allows it.</li><li>One person runs a test at a time. Someone else can take it over, and the window tells the first and stops saving there.</li><li><strong class="text-text">Start over</strong> drops the try you are in with its marks, notes and files, and the test stands as it did before. A try with a bug can't be dropped.</li></ul>
+      <h2 id="raise-a-bug" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Raise a bug</h2>
+      <p class="text-muted mb-4">On a failed step choose <strong class="text-text">New bug</strong>. Its title, the steps up to there, what should have happened, what happened, the environment and the build are filled in already. The bug is an ordinary work item of the space, linked to the test, the round and the story the test checks. Already known bugs of the test are offered first, to link instead. Set a priority and an assignee, and under <strong class="text-text">Goes to</strong> choose the backlog or a sprint you may add work to.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-bug.png" alt="A new bug from a failed step, filled in from the test" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-bug.png</p>
+          <p class="text-xs text-muted max-w-md">A new bug from a failed step, filled in from the test</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A new bug from a failed step, filled in from the test</figcaption>
+      </figure>
+      <p class="text-muted mb-4">When the bug is closed, the test that found it waits under <strong class="text-text">To test again</strong> on <strong class="text-text">Bugs</strong>, and its tester is told. <strong class="text-text">Test again</strong> puts it back on their list; the earlier result stays.</p>
+      <h2 id="correct-a-result" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Correct a result</h2>
+      <p class="text-muted mb-4">While a round is open you can correct your own finished result, and people with <strong class="text-text">Change others' results</strong> can correct anyone's. The page of the result shows what it was before, who changed it and why.</p>
+      <h2 id="without-a-round" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Without a round</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Run now</strong> on a test starts a single run on an environment you choose, for a quick check in between. It counts in the test's results and in coverage.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

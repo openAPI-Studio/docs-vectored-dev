@@ -59,12 +59,13 @@ USER_A = [
 
             H("The sidebar"),
             TABLE(["Entry", "What it opens"], [
-                ["**Dashboard**", "Your dashboard: the newest posts of the blogs you follow and of your spaces, and widgets from plugins."],
+                ["**Dashboard**", "What waits for you, what people did and the cards you chose. See [Your dashboard](dashboard.html)."],
                 ["**Spaces**", "Every space you can see. See [Spaces](spaces.html)."],
                 ["**Blogs**", "Posts from every space's blog you can read. See [Space blogs](blogs.html#the-company-blogs-page)."],
                 ["**Q&A**", "Questions and answers for your organization, when you may read them. See [Q&A](qna.html)."],
                 ["**Calendar**", "My calendar: the calendars you chose from every space, with scheduled publishes and review-by dates. Each space has its own under **Calendars** in its sidebar. See [Calendars](calendar.html)."],
                 ["**Analytics**", "Who reads what. Shown only when your licence includes analytics. See [Analytics](analytics.html)."],
+                ["**Agile Planner**", "Your organization's Agile Planner, in a new tab. Near the bottom, shown only while an administrator has linked one. See [Work items from Agile Planner](agile-planner.html#open-agile-planner)."],
                 ["**Org settings** / **Settings**", "At the bottom, for people who manage the installation. See [Settings reference](settings-reference.html)."],
             ]),
             P("Pages that installed [plugins](plugins.html) add are listed under **Plugins** in the sidebar. The button at the top left folds the sidebar. On a phone the sidebar opens from the menu button instead."),
@@ -113,7 +114,7 @@ USER_A = [
                 ["**Whiteboards**", "A whiteboard's title and the text on it (needs a licence with whiteboards)"],
                 ["**Calendar events**", "An event's title and description, in the calendars you can see"],
                 ["**Calendars**", "A calendar's name and description"],
-                ["**Questions**", "Title and text of a question in [Q&A](qna.html), when you may read Q&A. Marked **Answered** when it has an accepted answer"],
+                ["**Questions**", "Title and text of a question in [Q&A](qna.html) and of its answers, when you may read Q&A. Each question is listed once: found by an answer, it shows that answer's passage and opens at it. Marked **Answered** when it has an accepted answer"],
             ]),
             P("Only what you could open yourself is found: nothing of a space you can't see, no page under a lock you aren't on (nor its comments, files or whiteboards), no drafts, and nothing in the trash. Results from a mirror space are marked **Mirror**, and from an archived space **Archived**."),
 
@@ -190,13 +191,14 @@ USER_A = [
         keywords=["profile", "avatar", "theme", "dark mode", "language", "notifications", "watch", "stop watching", "mention", "@", "preferences", "mute", "password", "sessions"],
         blocks=[
             H("Your profile settings"),
-            P("Open your profile settings from the profile menu (your picture or initials, top right) with **Edit Profile**. The sections are in three groups: **Account** (Profile, Preferences, Notifications), **Sign-in** (Security, Active sessions) and **Access** (API tokens, Connected apps, and sections that installed plugins add). On a phone the sections are a row of tabs above the content."),
+            P("Open your profile settings from the profile menu (your picture or initials, top right) with **Edit Profile**. The sections are in three groups: **Account** (Profile, Preferences, Notifications), **Sign-in** (Security, Active sessions) and **Access** (API tokens, Connected apps, **Calendar and reviews**, and sections that installed plugins add). On a phone the sections are a row of tabs above the content."),
             UL([
                 "**Profile**: change your avatar (a preset picture, or upload JPEG, PNG or WebP up to 2 MB) and see your name, email and role. An administrator changes your name and email.",
                 "**Preferences**: the theme and language (below).",
                 "**Notifications**: which alerts you get (below).",
                 "**Security**: change your password, and **Download my data**.",
                 "**Active sessions**: where you are signed in; sign out one session or all the others.",
+                "**Calendar and reviews**: which invitations, reminders and reviews reach you in the Wiki and by email, your time zone and hours. See [What you are told](calendar-invitations.html#what-you-are-told).",
                 "**API tokens**: tokens for scripts and integrations. See [API tokens](api-tokens.html).",
                 "**Connected apps**: applications you allowed to act for you. See [OAuth applications](oauth-applications.html).",
                 "**Kee** (while Kee is on): how many Kee requests you have used today and when the count starts again. See [Kee](kee.html#your-daily-limit).",
@@ -207,8 +209,8 @@ USER_A = [
             SHOT("profile-and-notifications-theme.png", "Profile settings → Preferences: the three themes and the language"),
 
             H("Watching a page"),
-            P("**Watch** on a page sends you an alert each time a new version of it is published. **Stop watching** ends that. You watch a page automatically when you create it or publish a version of it; once you stop watching, the Wiki doesn't sign you up again."),
-            SHOT("profile-and-notifications-watch.png", "The Stop watching button on a page you watch"),
+            P("**Watch** (the eye in the bar above a page) sends you an alert each time a new version of it is published. The eye stays shaded while you watch the page; choose it again to stop watching. You watch a page automatically when you create it or publish a version of it; once you stop watching, the Wiki doesn't sign you up again."),
+            SHOT("profile-and-notifications-watch.png", "The eye in the bar above a page, shaded because you watch it"),
             UL([
                 "A version published as a **Minor change** doesn't alert watchers.",
                 "You aren't alerted about your own publish.",
@@ -235,7 +237,7 @@ USER_A = [
                 "A summary below says what you'll receive. Changes wait in a bar at the bottom until you **Save preferences** or **Discard** them.",
             ]),
             SHOT("profile-and-notifications-preferences.png", "Profile settings → Notifications: opt-out, muted and forced categories"),
-            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Email and digest delivery of page alerts isn't available yet. To stop alerts about one page, use **Stop watching** on it."),
+            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Invitations, reminders and reviews also come by email (choose which under **Calendar and reviews**); email delivery of other page alerts isn't available yet. To stop alerts about one page, choose the eye above it (**Stop watching**)."),
         ])),
 
     # ------------------------------------------------------------------
@@ -264,7 +266,9 @@ USER_A = [
                 ["**Review requested: <page>**", "Someone asked you to review a page. See [Reviews](reviews.html)"],
                 ["**<page> was approved** / **Changes requested on <page>**", "A reviewer answered your request"],
                 ["**A review of <page> is overdue**", "The date for a review you were asked for has passed"],
-                ["**<page> is due for review**", "A page's review-by date has passed. See [Calendar](calendar.html)"],
+                ["**<page> is due for review**", "The review-by date of a page you keep up to date is today, or has passed. See [Reviews](reviews.html#review-by-dates)"],
+                ["Invitations to events", "You are invited, an event you are invited to changes or is cancelled, or someone answers yours. See [Invitations and reminders](calendar-invitations.html)"],
+                ["Event reminders", "Before an event, as the event or your own reminder says"],
                 ["**A scheduled publish of <page> didn't happen**", "A publish you scheduled couldn't be made, or the draft changed after you scheduled it"],
                 ["**New feedback on <page>**", "A reader answered \"Was this page helpful?\" with No and left a note. See [Labels and feedback](labels-and-feedback.html)"],
                 ["Q&A alerts", "Answers, comments, accepted answers, mentions and new questions with a tag you follow. See [Q&A](qna.html)"],
@@ -281,7 +285,7 @@ USER_A = [
                 "Clearing only hides the alert for you. A cleared alert shows **Undo** for a moment.",
                 "**Preferences** opens your notification preferences; **Load more** shows older alerts.",
             ]),
-            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, use **Stop watching** on the page."),
+            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, choose the eye above the page (**Stop watching**)."),
         ])),
 
     # ------------------------------------------------------------------
@@ -423,7 +427,7 @@ USER_A = [
             TABLE(["Group", "Pages"], [
                 ["**General**", "**Details**: name, description, visibility, icon, labels and category. **Look & feel**: the cover, **Covers on new pages**, and a link to customise the overview"],
                 ["**People & access**", "**Members**, **Access requests**, **Page locks**"],
-                ["**Content**", "**Blog**, **Templates**, **Mirror** (mirror spaces), **Trash**"],
+                ["**Content**", "**Page hierarchy** (everyone who can edit pages; see [Rearrange many pages at once](pages-and-the-page-tree.html#rearrange-many-pages-at-once)), **Blog**, **Templates**, **Mirror** (mirror spaces), **Trash**"],
                 ["**Kee** (while Kee is on for the Wiki)", "**Assistant**: whether Kee works in this space, the notice for readers, the style guide. **Scheduled help**: the stale page finder, question suggestions, the weekly digest and its findings. See [Kee in a space](kee-data.html#kee-in-a-space)"],
                 ["**Automation**", "**Automations** and their **Runs**"],
                 ["**Data**", "**Analytics**, **Import**"],
@@ -445,7 +449,7 @@ USER_A = [
                 ("Select **Save**. **Discard** puts back what is saved. The key is fixed.", "space-settings.save"),
             ], howto="change-space-settings", task="Change a space's name, description, visibility or other settings"),
             H("Look & feel"),
-            P("**Look & feel** shows the overview's cover, with a link to change it on the overview, and **Covers on new pages**: while it is on, new pages and blog posts get a pattern that stands apart from the space icon. It is saved at once. **Customise overview** opens the overview ready to arrange."),
+            P("**Look & feel** shows the overview's cover, with a link to change it on the overview, and **Covers on new pages**: while it is on, new pages and blog posts get a pattern that stands apart from the space icon. It is saved at once. **Customise overview** opens the overview ready to arrange, and **Customise sidebar** opens the space's sidebar ready to arrange (see [Customise a space's sidebar](space-sidebar.html))."),
             SHOT("spaces-settings-appearance.png", "Space settings → Look & feel: the cover, Covers on new pages, and Customise overview"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
@@ -491,7 +495,7 @@ USER_A = [
             SHOT("covers-space-overview.png", "A space overview with a pattern cover, the space icon overlapping it and Featured pages as cards"),
 
             H("Change a space's cover"),
-            P("Space admins see the cover's buttons when they point at it (on a phone they are always shown). Every change applies at once; there is nothing to save."),
+            P("Space admins see the cover's buttons when they point at it (on a phone they are always shown). Every change to a space's cover applies at once; there is nothing to save."),
             STEPS([
                 "Open the space's **Overview** and point at the cover.",
                 "Choose **Change cover**. **Patterns** offers a colour, **Soft** or **Vivid**, and a pattern; **Brand images** offers your organization's images; **Upload** takes a PNG, JPEG or WebP of up to 10 MB.",
@@ -500,17 +504,33 @@ USER_A = [
             ]),
             SHOT("covers-picker.png", "The cover picker: colours, Soft or Vivid, and the patterns"),
             P("The pencil on the space icon opens the icon's settings. A space without a cover shows **Add cover** to its admins."),
-            P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
+            P("You can also ask Kee: \"give this page a teal waves banner\" or \"shuffle the space's cover\". Kee proposes the cover and nothing changes until you apply it; on a published page, readers then see it at the next publish. Outside AI apps can set covers too. See [Tools](kee-tools.html). Uploading your own image is done in the wiki, not through Kee."),
 
             H("Page covers"),
-            P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover. A cover change is saved at once, without waiting for **Publish**. The cover spans the page's width (Narrow, Medium or Full width). Readers of the page see its cover; a draft's cover is seen only by those who can see the draft until it is published."),
+            P("Anyone who may edit a page can give it a cover in the editor: **Add cover** above the title, then **Change cover**, **Width**, **Reposition**, **Shuffle** or the bin to remove it. The published page only shows the cover."),
+            P("A cover is part of the page's draft: readers keep seeing the published one until you select **Publish**. Changing nothing but the cover is enough to publish a new version, and every version keeps the cover it was published with. See [Page history & versions](page-history-and-versions.html)."),
             STEPS([
                 ("Open the page or blog post and choose **Edit**. The cover can't be changed on the published page.", "page.edit"),
                 ("Above the title, choose **Add cover**, or point at the cover and choose **Change cover** for another pattern, a brand image or an upload.", "page-edit.cover"),
-                ("Choose **Reposition** to drag the picture into place and **Save position**, **Shuffle** for another pattern, or the bin to remove the cover. Each change is saved at once.", "page-edit.cover"),
+                ("Choose **Reposition** to drag the picture into place and **Save position**, **Shuffle** for another pattern, or the bin to remove the cover.", "page-edit.cover"),
+                ("Choose **Width** to make the cover narrower, wider or edge to edge.", "page-edit.cover-width"),
+                ("Select **Publish**. Readers see the new cover from then on.", "page-edit.publish"),
             ], howto="change-a-page-cover", task="Add or change the cover of a page or blog post"),
             SHOT("covers-page.png", "A page cover in the editor, above the title"),
             SHOT("covers-reposition.png", "Repositioning a page cover: drag the image, then Save position"),
+
+            H("Cover width"),
+            P("A cover is as wide as its page until you choose a width of its own: point at the cover in the editor and choose **Width**."),
+            TABLE(["Width", "What it looks like"], [
+                ["**Narrow**", "As wide as the text of a narrow page, with rounded corners."],
+                ["**Medium**", "As wide as a medium page, with rounded corners."],
+                ["**Full width**", "The whole page area inside its margins, with rounded corners."],
+                ["**Edge to edge**", "From the side menu to the edge of the window, touching the bar above, with square corners."],
+                ["**Match page width**", "Follows the page: when the page's width changes, so does the cover. This is how every cover starts."],
+            ]),
+            SHOT("covers-width-menu.png", "The Width menu on a page cover: Narrow, Medium, Full width, Edge to edge and Match page width"),
+            SHOT("covers-edge-to-edge.png", "A published page with an edge-to-edge cover above a narrow column of text"),
+            P("The editor and **Preview** show the cover as readers will see it. On a phone every cover runs edge to edge. Blog posts have the same widths. A space overview's cover always fills the overview."),
             P("Blog posts have covers the same way: in the post editor, above the title. The cover shows at the top of the post and on its card in the blog, the company Blogs page and the dashboard."),
             P("New pages and new blog posts get a pattern automatically, in a colour picked to stand apart from the space icon. Existing pages keep what they have. A space admin can turn this off for the space in **Space settings → Look & feel → Covers on new pages**."),
 
@@ -538,22 +558,90 @@ USER_A = [
         ],
     )),
     # ------------------------------------------------------------------
+    ("space-sidebar", dict(
+        label="The space sidebar", title="Customise a space's sidebar", icon="list",
+        desc="Choose the shortcuts a space's sidebar shows, pin pages, outside links and Kee agents for everyone, keep your own pins, and turn subpage counts and lock marks on or off",
+        keywords=["sidebar", "left nav", "navigation", "rail", "shortcuts", "pin", "pinned", "my pins", "links", "external link", "subpage count", "lock mark", "customise sidebar", "kee agent", "agent", "pin agent"],
+        blocks=[
+            H("What the sidebar shows"),
+            P("Every space has a sidebar beside its pages. From the top: the space's name and icon, the space's **shortcuts** (Overview first), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. **Space settings** is at the bottom, for the people who can open it. A space that never changed it shows Overview, Blog and Calendars, with subpage counts and lock marks in the tree."),
+            P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
+            SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
+
+            P("To find a page in a long tree, choose the search button next to **Pages** (or press **F**) and type part of its title: the matches replace the tree, each with where it is. **Esc** clears what you typed, and once more closes the field."),
+
+            H("Hide and show the sidebar"),
+            P("Point at the sidebar and choose **«** next to the space's name to hide it, so the page takes the whole width. While it is hidden, **» Pages** at the start of the bar above the page brings it back. **[** hides and shows it from the keyboard, and **F** opens it with the cursor in **Filter pages**. On a phone the sidebar isn't beside the page: **»** opens it over the page, and the button in its corner closes it. The Wiki remembers in this browser whether you hid it."),
+            SHOT("space-sidebar-hide.png", "The « button next to the space's name, shown while pointing at the sidebar"),
+            SHOT("space-sidebar-hidden.png", "A page with the sidebar hidden, and » Pages at the start of the bar to bring it back"),
+
+            H("Customise the sidebar"),
+            P("Space admins arrange the sidebar for everyone in the sidebar itself. Nothing changes for others until you choose **Save**; **Cancel** throws your changes away."),
+            STEPS([
+                ("In the space's sidebar, choose the **Customise sidebar** button at the bottom, next to Space settings (or **Space settings → Look & feel → Sidebar**).", "space-rail.customise"),
+                ("Under **Shortcuts**, move a shortcut with the arrows, hide it with the eye, or remove it with **✕**. Overview and Space settings always show.", "space-rail.customising"),
+                ("Choose **Add shortcut** for Members, Automations, Run log, Analytics, Templates, Locked pages, Access requests, Trash or Import. Each says who can open it.", "space-rail.add-shortcut"),
+                ("Under **Page tree**, turn **Subpage counts** and **Lock marks** on or off. The tree below shows the change at once.", "space-rail.customising"),
+                ("Choose **Save**.", "space-rail.save"),
+            ], howto="customise-the-space-sidebar", task="Choose which shortcuts a space's sidebar shows and turn subpage counts and lock marks on or off"),
+            SHOT("space-sidebar-customise.png", "The sidebar in Customise mode: shortcuts with move, hide and remove buttons, Pinned items and the page tree switches"),
+            P("**Reset to default** puts back the sidebar every space starts with. Saving or resetting raises `space_sidebar.update`; see [Events](events.html)."),
+
+            H("Pin pages and links for everyone"),
+            P("Space admins can pin up to 12 pages of the space and outside links. Pinned pages show under their title or a shorter name you give them; links show their name and icon, and open in a new tab unless you turn **Open in a new tab** off. A link must be a full web address (`https://…`) or an email link (`mailto:…`)."),
+            STEPS([
+                ("Choose **Customise sidebar**, then **Pin a page or link** (**Pin a page, link or agent** while Kee is on in the space).", "space-rail.add-pin"),
+                "Choose **Page** and find the page by its title, or choose **Link** and give it a name, an address and an icon.",
+                "Choose **Add**, move the item with the arrows if you like, then choose **Save**.",
+            ], howto="pin-to-the-space-sidebar", task="Pin a page or an outside link to a space's sidebar for everyone"),
+            P("You can also pin the page you are reading: open the page's **⋯** menu and choose **Pin to space sidebar** (space admins). It is saved at once."),
+            SHOT("space-sidebar-pin.png", "Pin to the sidebar: a page found by its title, or a link with its name, address and icon"),
+
+            H("Pin a Kee agent"),
+            P("While [Kee](kee.html) and its studio are on, and Kee is on in the space, space admins can also pin a Kee agent from [Kee studio](kee-studio.html). Choosing it opens **Ask Kee** with that agent picked, ready for a question."),
+            P("A pinned agent shows only to signed-in people the agent is shared with (its owner, the people and groups it is shared with, readers of a space it is shared with, or everyone, if it is shared with everyone). Everyone else doesn't see it at all. It also hides while the agent is paused, and for everyone while Kee is off in the space. The agent runs with each person's own access, as it does from Ask Kee."),
+            STEPS([
+                ("Choose **Customise sidebar**, then **Pin a page, link or agent**.", "space-rail.add-pin"),
+                "Choose **Kee agent** and pick the agent. Only agents you can use yourself are listed. Give it a shorter name if you like.",
+                "Choose **Add**, move it with the arrows if you like, then choose **Save**.",
+            ], howto="pin-a-kee-agent-to-the-space-sidebar", task="Pin a Kee agent to a space's sidebar so the people it is shared with can open it in Ask Kee"),
+            SHOT("space-sidebar-agent.png", "A Kee agent pinned in a space's sidebar, and Ask Kee opened with it picked"),
+            NOTE("A space admin who can't use a pinned agent (it isn't shared with them, or it is paused) sees it in Customise mode as **An agent you can't use here**, so saving keeps it. To change who sees it, change who the agent is shared with in Kee studio."),
+
+            H("My pins"),
+            P("Anyone signed in can keep up to 10 pages of a space in **My pins**, which only they see. Open a page's **⋯** menu and choose **Pin to my sidebar**; point at a pin and choose **✕**, or choose **Unpin from my sidebar** in the menu, to take it away."),
+            STEPS([
+                ("Open the page and its **⋯** menu.", "page.more"),
+                "Choose **Pin to my sidebar**. The page shows under **My pins** in the space's sidebar.",
+            ], howto="pin-a-page-for-yourself", task="Pin a page to your own sidebar in a space"),
+            NOTE("Pins are kept by the server, so they follow you to every browser. A page that is deleted or that you can no longer open drops out of your pins."),
+        ])),
+
+    # ------------------------------------------------------------------
     ("pages-and-the-page-tree", dict(
         label="Pages and the page tree", title="Pages and the page tree", icon="file",
-        desc="Reading a page, creating pages, page status, moving pages and the trash",
-        keywords=["page", "pages", "tree", "new page", "child page", "move", "reorder", "delete", "trash", "restore", "status", "draft", "published", "archived", "breadcrumbs"],
+        desc="Reading a page, creating pages, page status, rearranging pages in the side panel or in Space settings, and the trash",
+        keywords=["page", "pages", "tree", "new page", "child page", "move", "reorder", "rearrange", "drag", "hierarchy", "page hierarchy", "undo", "delete", "trash", "restore", "status", "draft", "published", "archived", "breadcrumbs"],
         blocks=[
             H("Reading a page"),
-            P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, when it last changed, the content, and at the bottom the pages under it, \"Was this page helpful?\", [labels](labels-and-feedback.html) and [comments](comments.html)."),
-            SHOT("pages-reading-view.png", "A published page as a reader sees it"),
-            P("At the top of the page, **Download** saves it as a Word document or PDF ([Import and export](import-and-export.html)), **Copy** makes a copy ([Copies and templates](copies-and-templates.html)) and **Watch** sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **Page history** shows its published versions ([Page history and versions](page-history-and-versions.html))."),
+            P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, the byline under it, the content, and at the bottom \"Was this page helpful?\", links to the **Previous** and **Next** page and [comments](comments.html)."),
+            P("The byline shows the picture and name of the person who changed the page last, and under them when it last changed, how long it takes to read and its version (a link to [Page history](page-history-and-versions.html) once it has more than one). Its [labels](labels-and-feedback.html) follow as chips; choose one to see every page with it. **Summarise with Kee** sits at the right of the byline while [Kee](kee.html) is on for you, and on its own row on a phone. A page that isn't published shows editors its status (Draft, In review…)."),
+            SHOT("pages-reading-view.png", "A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels"),
+            P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status when it isn't published, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it stays shaded while you watch the page and sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **⋯** holds the rest (**Download** as a Word document or PDF, see [Import and export](import-and-export.html), **Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
+            SHOT("pages-reading-bar.png", "The bar above a page: the path, the eye shaded while watching, ⋯ and Edit"),
+            P("The page's text sits in a column centred on the screen. **On this page** lists the page's sections once it has two or more headings and marks the one you are reading. Where the screen has room beside the column, it stays in view in the right margin, with **Comments** and **Back to top** under it. On a smaller screen, or a page set to Medium or Full width, it is a menu in the bar above the page. On a phone it folds under the byline. Jumping to a section stops just below the bar, so the heading is never hidden."),
+            SHOT("pages-reading-outline.png", "A published page on a large screen: the centred column, the cover above it and On this page in the right margin"),
+            SHOT("pages-reading-outline-menu.png", "On this page as a menu in the bar above the page, on a laptop screen"),
+
+            P("**Previous** and **Next** under the page go through the space's pages in the order of the page tree, from top to bottom, so you can read a guide from start to end. Only pages you may open are offered; a page at the start or end of the tree has one link."),
+            SHOT("pages-reading-end.png", "The end of a page: Was this page helpful?, the Previous and Next links and a comment"),
 
             H("The page tree"),
             P("The left side of a space lists its pages as a tree. The arrow next to a page shows or hides the pages under it. Readers see published pages only; editors see every page, with a badge for drafts and pages in review."),
             UL([
                 "A page can be at most 100 levels deep.",
                 "Titles are unique within a space: two pages can't share a title (case is ignored).",
-                "Editors can move a page up or down among its neighbours with the buttons next to it in the tree.",
+                "Editors rearrange pages right in the tree. See [Rearrange pages in the side panel](#rearrange-pages-in-the-side-panel).",
             ]),
 
             H("Creating a page"),
@@ -582,6 +670,52 @@ USER_A = [
             ]),
             SHOT("pages-move.png", "Move: choose the page to put it under and where among its neighbours"),
             P("The pages under it move with it. A page can't go under itself or one of its own pages, and a published page can only go under a published page. Its address stays the same."),
+
+            H("Rearrange pages in the side panel"),
+            P("Everyone who can edit pages in a space can rearrange them in its page tree. A move is saved at once, for everyone, and the message that confirms it has **Undo**. People who only read the space don't see the dots or the moves."),
+            STEPS([
+                ("Open the space and rest the pointer on a page in the tree. After a moment six dots show beside it.", "space-rail.pages"),
+                ("Drag the page. A line shows where it lands between two pages; move the pointer left to take it out a level.", "space-rail.pages"),
+                ("To put it under a page, drop it on the middle of that page, which lights up. Hold it over a closed page to open it.", "space-rail.pages"),
+                "Let go to move it, or press **Escape** to leave it where it was. **Undo** in the message puts it back.",
+            ], howto="rearrange-pages-in-the-side-panel", task="Change the order of a space's pages, or put a page under another one, by dragging it in the side panel"),
+            SHOT("pages-hierarchy-drag.png", "Dragging a page in the side panel: a line shows where it lands, and a label names the page it goes under"),
+            P("Without dragging, open **⋯** next to the page, also on a phone:"),
+            TABLE(["In the ⋯ menu", "Keys, with the page's link focused", "What it does"], [
+                ["**Move up**, **Move down**", "Alt+Shift+↑, Alt+Shift+↓", "Trades places with the page above or below"],
+                ["**Move under “…”**", "Alt+Shift+→", "Puts it under the page above it"],
+                ["**Move out one level**", "Alt+Shift+←", "Puts it right after the page it was under"],
+                ["**Move to…**", "", "Picks any page of the space, or the top level"],
+            ]),
+            SHOT("pages-hierarchy-menu.png", "A page's ⋯ menu in the side panel with the moves and their keys"),
+            UL([
+                "While you drag, a page that can't take the one you hold turns red and says why: a published page can't go under a draft, nothing goes under a whiteboard, and a page can't go under itself.",
+                "A page moved under a [locked page](page-locks.html) gets that lock, so fewer people may see or edit it. The Wiki asks before it moves the page.",
+                "Pages locked so that you can't edit them stay where they are.",
+                "A [mirror space](mirror-spaces.html) follows its source, so its pages can't be rearranged.",
+            ]),
+
+            H("Rearrange many pages at once"),
+            P("**Space settings → Page hierarchy** shows the space's whole tree on one page, for everyone who can edit its pages. Nothing changes for others until you save, and all moves are saved together or not at all."),
+            STEPS([
+                ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
+                ("Select **Page hierarchy** under **Content** in the settings list.", "space-tabs.hierarchy"),
+                ("Drag pages by their six dots, or use **⋯** next to a page. Tick several pages to move them together with **Move to…**.", "space-hierarchy.tree"),
+                ("For a page far down the tree, type part of its title in **Find a page** and use its **⋯** menu.", "space-hierarchy.find"),
+                ("Choose **Review** to see each page's old and new place, then **Save hierarchy**. **Discard** throws the moves away.", "space-hierarchy.save"),
+            ], howto="rearrange-many-pages-at-once", task="Rearrange a space's whole page tree in Space settings and save all the moves together"),
+            SHOT("pages-hierarchy-settings.png", "Space settings → Page hierarchy with two moved pages, marked Moved, and the bar with Review, Discard and Save hierarchy"),
+            SHOT("pages-hierarchy-review.png", "Review the new hierarchy: each moved page with its old and new place, and a note where it gets a lock"),
+            UL([
+                "Moved pages are marked **Moved** with where they were.",
+                "One save holds up to 200 moved pages. Save, then go on.",
+                "If someone else moved pages meanwhile, nothing is saved: the page loads the new order and puts your moves on it where they still fit, for you to check and save again.",
+            ]),
+            TABLE(["Method", "Path", "Permission", "What it does"], [
+                ["GET", "`/api/spaces/{key}/hierarchy`", "Edit pages", "The space's live pages you may see, without their text, in pages of up to 1,000 (`limit`, `cursor`)"],
+                ["POST", "`/api/spaces/{key}/hierarchy`", "Edit pages", "Up to 200 `moves` of `{id, parentId, afterId or last, fromParentId}`, applied in order, all or none. A `parentId` of `null` is the top level. An error names the page it is about; `page_changed` when a page is no longer under `fromParentId`"],
+            ]),
+            P("Each page that gets a new parent raises `page.move`, which [policies](policies.html) can refuse; a new order alone raises nothing. See [Events](events.html#pages)."),
 
             H("Deleting and the trash"),
             P("**Delete** on a page moves it, and every page under it, to the space's trash. Deleted blog posts and whiteboards go there too. The **Trash** tab of the space's settings lists them, with how many pages each holds, when they were deleted and when they will be removed for good. Search it by title (a page deleted together with its parent is found too) and show only pages, blog posts or whiteboards."),
@@ -1125,8 +1259,9 @@ USER_A = [
             UL([
                 "The editor changes at once, so you write at the width people read.",
                 "The width belongs to the page, like heading numbers: readers see the new width as soon as you pick it, without publishing, and they have no control of their own. Everyone who edits the page can change it.",
+                "Narrow is a 680 px column and Medium up to 960 px; Full width uses the whole screen. The column is always centred.",
+                "At Medium and Full width, running text, headings, lists and callouts stay about 760 px wide in the middle of the column so lines stay easy to read. Tables, pictures, code, expand panels and slides use the whole width.",
                 "On a phone, and on any screen narrower than the chosen width, the page fills the screen whatever is chosen.",
-                "Lines of text get long at full width on a big screen. A row of [columns](#columns) keeps them short.",
                 "A copy of a page starts narrow. Word and PDF exports use the paper's width.",
             ]),
             SHOT("page-width-full.png", "A published page at full width on a large screen"),
@@ -1141,10 +1276,10 @@ USER_A = [
             P("**Bulleted list**, **Numbered list** and **Checklist** start a list; **Indent** and **Outdent** (or **Tab** and **Shift+Tab**) nest an item. Readers see checklist boxes as you left them. A checklist item is a task: **@** someone to assign it and **//** to give it a due date; see [Tasks and task reports](tasks.html)."),
 
             H("Dates"),
-            P("Type **//** at the start of a line or after a space, or choose **/date** or **Insert → Date**, to put a date in the text: pick a day, **Today** or **Tomorrow**. Each reader sees it in their own language and date format. Select a date to change it. In an open task, a date that has passed is shown as overdue."),
+            P("Type **//** at the start of a line or after a space, or choose **/date**, **/time** or **Insert → Date and time**, to pick a date, a time or both from a calendar. Each reader sees it in their own language and time zone. Click a date to change it. In an open task, a date that has passed is shown as overdue. See [Dates and times](links-and-dates.html#dates-and-times)."),
 
             H("Links and mentions"),
-            P("Select text and choose **Link** to link it to a web address (`https://…`), an email (`mailto:…`) or a path in the Wiki (`/spaces/…`). Type **@** and part of a name to mention someone; see [Profile and notifications](profile-and-notifications.html#mentions)."),
+            P("Paste the address of a page or an Agile Planner item, or type **[[** and part of its title: the link shows the current title. See [Live links](links-and-dates.html). To link words of your own, select them and choose **Link**, then search for a page or give a web address (`https://…`), an email (`mailto:…`) or a path in the Wiki (`/spaces/…`). Type **@** and part of a name to mention someone; see [Profile and notifications](profile-and-notifications.html#mentions)."),
 
             H("Tables"),
             P("**Insert table** adds a table with a header row. With the cursor in it, the **Table** tools add a row below or a column after, delete rows, columns or the table, turn the header row on or off, and merge or split cells. For sums and other calculations use a **Spreadsheet table**; see [Blocks and macros](macros.html#spreadsheet-tables)."),
@@ -1162,6 +1297,7 @@ USER_A = [
                 ["Ctrl+B / Ctrl+I / Ctrl+U", "Bold / italic / underline"],
                 ["Ctrl+Shift+S", "Strikethrough"],
                 ["Ctrl+E", "Code"],
+                ["Ctrl+K, with text selected", "Add or change a [link](selected-text.html#add-or-change-a-link)"],
                 ["Ctrl+Alt+1, 2, 3", "Heading 1, 2, 3"],
                 ["Ctrl+Alt+0", "Text"],
                 ["Ctrl+Shift+8 / Ctrl+Shift+7 / Ctrl+Shift+9", "Bulleted list / numbered list / checklist"],
@@ -1170,9 +1306,10 @@ USER_A = [
                 ["Alt+↑ / Alt+↓", "Move the section the cursor is in up / down"],
                 ["Shift+Enter", "Line break inside a paragraph"],
                 ["/", "The \"/\" menu"],
-                ["//", "Insert a date"],
+                ["//", "Insert a date or time"],
+                ["[[", "Find a page or work item to link to"],
                 ["@", "Mention someone"],
-                ["Ctrl+K", "Search"],
+                ["Ctrl+K, with nothing selected", "Search"],
                 ["Esc", "Close a menu, let go of a selected section, leave full screen"],
             ]),
             P("Markdown-style typing works too: `# ` to `### ` at the start of a line make headings, `- ` or `* ` a bulleted list, `1. ` a numbered list, `[ ] ` a checklist item, `> ` a quote, three backticks a code block (three backticks and a language, such as ```` ```js ````, a code block in that language) and `---` a divider. `**bold**`, `*italic*` and `` `code` `` format the text as you type."),

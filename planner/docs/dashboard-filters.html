@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charts and filters on dashboards — Agile Planner Docs</title>
+  <meta name="description" content="Charts by one, two or three fields, clicking a chart to filter the page, quick filters, colour groups, measures, views and shared filters">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Charts and filters on dashboards</h1>
+      <p class="vc-lede">Charts by one, two or three fields, clicking a chart to filter the page, quick filters, colour groups, measures, views and shared filters</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A dashboard's filters narrow every gadget at once, for you only: others looking at the same dashboard keep their own choice. What you choose is in the page's address, so you can send it as a link and go back with the browser's back button.</p>
+      <h2 id="the-filter-bar" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The filter bar</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Period</strong>: the days the gadgets cover. <strong class="text-text">Each gadget's own period</strong> leaves them as they were set up.</li><li><strong class="text-text">Fields</strong>, such as Assignee or Priority: pick one or more values. The number beside a value is how many items it would leave under your other filters. <strong class="text-text">Field</strong> adds one the dashboard doesn't offer.</li><li><strong class="text-text">Quick filters</strong>: queries with a name, on or off with one click.</li><li><strong class="text-text">Open items</strong> lists what is left, <strong class="text-text">Copy link</strong> copies the address with your choice, and <strong class="text-text">Clear</strong> takes the filters away.</li></ul>
+      <p class="text-muted mb-4">A gadget the filters don't reach, such as a burndown of the whole sprint, shows a crossed-out filter in its header.</p>
+      <h2 id="clicking-a-chart" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Clicking a chart</h2>
+      <p class="text-muted mb-4">Click a bar, a slice, a cell or a name in a legend to filter the whole page by it. The chart you clicked keeps all its figures and dims the rest, so you can pick another part; click the same part again to let go. <strong class="text-text">Open items</strong> then lists the items behind it. In a chart's settings, <strong class="text-text">A click</strong> can list the items straight away instead.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-filtered.png" alt="One person picked in Work by person: the other gadgets show their items only" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-filtered.png</p>
+          <p class="text-xs text-muted max-w-md">One person picked in Work by person: the other gadgets show their items only</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">One person picked in Work by person: the other gadgets show their items only</figcaption>
+      </figure>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-items.png" alt="The items behind the part that was clicked" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-items.png</p>
+          <p class="text-xs text-muted max-w-md">The items behind the part that was clicked</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The items behind the part that was clicked</figcaption>
+      </figure>
+      <h2 id="charts" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Charts</h2>
+      <p class="text-muted mb-4">The <strong class="text-text">Chart</strong> gadget counts items <strong class="text-text">by</strong> one field, <strong class="text-text">splits</strong> them by a second, and with Pro by a <strong class="text-text">third field</strong>. Its shape decides how they are drawn:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Shape</th><th>Best for</th><th>Third field</th></tr></thead><tbody><tr><td>Columns, Bars</td><td>Comparing values, stacked, side by side or as shares of 100%</td><td>A small chart for each value of the first field, side by side on one scale</td></tr><tr><td>Line, Area</td><td>Dates by day, week or month</td><td>Side by side</td></tr><tr><td>Donut</td><td>Shares of a whole</td><td></td></tr><tr><td>Tiles</td><td>Many values at once, by size</td><td></td></tr><tr><td>Table</td><td>Exact numbers with totals, darker for more</td><td>A small bar in each cell</td></tr><tr><td>Levels</td><td>Two fields under each other</td><td>Rows that open to show the second field, with the third as columns</td></tr><tr><td>Bubbles</td><td>Where the large values are</td><td></td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-three-fields.png" alt="Three fields in one chart: assignee by stage with priority in each cell, and points by component as bubbles" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-three-fields.png</p>
+          <p class="text-xs text-muted max-w-md">Three fields in one chart: assignee by stage with priority in each cell, and points by component as bubbles</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Three fields in one chart: assignee by stage with priority in each cell, and points by component as bubbles</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The largest values are shown and the rest is <strong class="text-text">Other</strong>. An item with several labels or components counts in each of them, so totals can be smaller than the sum of the rows. Every chart can be read as a table from its menu, and with the keyboard.</p>
+      <h2 id="setting-up-filters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Setting up filters</h2>
+      <p class="text-muted mb-4">While editing, open <strong class="text-text">Filters</strong> in the panel. People who may edit the dashboard set up what everyone gets:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Items</strong>: a query or saved filter the whole dashboard is about. Gadgets without items of their own show these.</li><li><strong class="text-text">Filter menus</strong>: the fields offered in the bar, up to 10.</li><li><strong class="text-text">Quick filters</strong>: up to 20, each a name and a query.</li><li><strong class="text-text">Colour groups</strong>: named, coloured rules, such as Late, Due soon and On track. An item belongs to the first rule it matches. Use a group as a filter, as a chart's field, and as a label in item lists.</li><li><strong class="text-text">Measures</strong>: what charts can show beside the number of items. A total of a number field, or with Pro an average, or the share of items a query matches.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/dashboards-filter-setup.png" alt="Setting up a dashboard&#x27;s filter menus and quick filters" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">dashboards-filter-setup.png</p>
+          <p class="text-xs text-muted max-w-md">Setting up a dashboard's filter menus and quick filters</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Setting up a dashboard's filter menus and quick filters</figcaption>
+      </figure>
+      <h2 id="views" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Views</h2>
+      <p class="text-muted mb-4">A view keeps a choice of filters under a name, as a tab above the bar. Choose filters, then <strong class="text-text">Save as view</strong>, and pick who sees it: <strong class="text-text">Only me</strong>, or <strong class="text-text">Everyone here</strong> if you may edit the dashboard. A dashboard has at most 15 views.</p>
+      <h2 id="shared-filters" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Shared filters</h2>
+      <p class="text-muted mb-4">With Pro, <strong class="text-text">Share these filters</strong> turns a dashboard's filter menus, quick filters, colour groups and measures into shared filters that other dashboards can use. A change reaches every dashboard that uses them. Their owner changes them and picks who else may. Shared filters in use can't be deleted.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
