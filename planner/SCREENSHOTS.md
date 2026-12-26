@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-380 screenshots. Save each one into `planner/assets/` using the
+384 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -120,8 +120,12 @@ realistic but fictional names and figures rather than real people's data.
       The workflow map with a move selected: its name, where it starts and leads, and its rules in the panel at the side
 - [x] `settings-workflow-table.png`
       The Table view: the moves from each status to each other status
+- [x] `settings-workflow-asks.png`
+      A move that asks for a root cause, a resolution and a comment before items go to Done
 - [x] `settings-workflow-status.png`
       A status selected on the map: the moves out and in, and the fields required while an item is there
+- [x] `settings-workflow-lock.png`
+      The Done status selected: its lock is on, and what can be left open
 - [x] `settings-workflow-try.png`
       Try it: a pretend item in To do, the moves a member is offered, and what happened so far
 - [x] `settings-workflow-mapping.png`
@@ -155,6 +159,10 @@ realistic but fictional names and figures rather than real people's data.
       A work item's page on a phone: the status, the description and the fields in one column
 - [x] `item-create.png`
       The New work item dialog with its Fields menu
+- [x] `item-move-asks.png`
+      Moving an item to Done: a required root cause and resolution, and an optional comment
+- [x] `item-locked.png`
+      A finished item: Locked beside its status, and Reopen to edit it again
 
 ## Link types
 

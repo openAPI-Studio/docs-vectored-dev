@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Workflows", "A move between statuses can ask for fields before the item moves, custom fields, a resolution and a comment included, and you choose which ones are required. The question comes up everywhere an item is moved: its page, the table, the boards and bulk changes. See [Asks for](workflows.html#asks-for)."),
+    ("2026-12-26", "Workflows", "Lock the items in a status, such as Done: nobody can change them until they are moved to another status. You choose the status, and whether comments, logged time, files or links stay open. See [Lock items in a status](workflows.html#lock-items-in-a-status)."),
     ("2026-12-26", "Kee studio", "Fixed: **Try it** stays below the top bar while you scroll the settings of an agent."),
     ("2026-12-26", "Calendar", "Fixed: when you draw over several days and then start typing, the entry keeps those days."),
     ("2026-12-26", "Dialogs", "Fixed: a list that opens near the bottom of a dialog shows all its choices. The edge of the dialog used to cut it off."),
