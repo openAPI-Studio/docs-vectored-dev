@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Spaces", "Fixed: people who read a public space without being members, signed in or not, no longer see the assignee, reporter and creator of its items unless the field layout shows them to **Public readers**. See [Who can see a space](spaces.html#who-can-see-a-space)."),
+    ("2026-12-26", "Spaces", "Changed: reading a public space's items, releases, components and calendar through the API without signing in now counts towards the hourly limit for anonymous readers."),
     ("2026-12-26", "Kee studio", "Fixed: **Try it** stays below the top bar while you scroll the settings of an agent."),
     ("2026-12-26", "Calendar", "Fixed: when you draw over several days and then start typing, the entry keeps those days."),
     ("2026-12-26", "Dialogs", "Fixed: a list that opens near the bottom of a dialog shows all its choices. The edge of the dialog used to cut it off."),

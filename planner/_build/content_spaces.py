@@ -54,6 +54,7 @@ SPACES = [
             ]),
             NOTE("Making a space public is refused while anonymous access is off. A policy can forbid public spaces: the event `planner.space.visibility` runs before every visibility change, and when a space is created internal or public."),
             P("For a public space, choose how people who aren't signed in see people: first name and initial (the default), full name, or just \"Team member\". They never see email addresses or account IDs."),
+            P("An item's assignee, reporter and creator are shown to people who aren't members only where the space's [field layout](fields.html#field-layouts-and-layout-schemes) ticks **Public readers** for that field. The default layout doesn't."),
             H("Space setup"),
             P("Open the space and choose **Space setup** at the bottom of its menu. Its own menu opens beside the page, in groups, with **Find a page** at the top; the space's menu folds to its icons, and its image at the top leads back. You see only the pages you may use."),
             TABLE(["Group", "Pages", "Who sees them"], [
