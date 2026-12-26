@@ -18,6 +18,7 @@ from content_platform_operate import PLATFORM_OPERATE
 from content_database import DATABASE
 from content_twostep import TWO_STEP
 from content_encryptionkey import ENCRYPTION_KEY
+from content_helm import HELM
 from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
 from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
@@ -27,6 +28,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Install", "The Wiki installs on Kubernetes with a Helm chart, at `oci://ghcr.io/openapi-studio/charts/wiki`, and its server and web app come as container images. No sign-in is needed to download them. See [Install with Helm](helm-chart.html)."),
     ("2026-12-26", "Blocks", "In the Video dialog, the file you chose stays in view after a look at the link tab."),
     ("2026-12-26", "Agile Planner", "An item that you make from the text of a page is listed right away among the work items in the details of the page."),
     ("2026-12-26", "Access requests", "The message about an approved request names the new role correctly, such as \"is now Editor\"."),
@@ -353,4 +355,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + HELM + CHANGELOG_PAGE

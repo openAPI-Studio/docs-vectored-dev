@@ -24,7 +24,7 @@ ENCRYPTION_KEY = [
             H("Where to keep it"),
             TABLE(["You run the Wiki on", "Keep the key in", "How the server gets it"], [
                 ["EC2, Azure virtual machines or your own hosts", "AWS Secrets Manager or Azure Key Vault", "[A start script reads it](#virtual-machines-and-docker) with the machine's own identity"],
-                ["Containers on Kubernetes", "AWS Secrets Manager or Azure Key Vault", "[The External Secrets Operator](#kubernetes-external-secrets) copies it into a Secret your manifests read"],
+                ["Kubernetes", "AWS Secrets Manager or Azure Key Vault", "[The External Secrets Operator](#kubernetes-external-secrets) copies it into the Secret the [Helm chart](helm-chart.html) reads"],
                 ["Anywhere, without a cloud store", "Your password manager, or a file only the service can read", "The environment, as in [Install the Wiki](install.html)"],
             ]),
             P("Wherever it lives, keep a copy with your database backups: a backup restores only with its key."),
@@ -55,12 +55,12 @@ exec /opt/wiki/wiki-server
             P("Key Vault secret names can't contain underscores: name the secret `wiki-encryption-key` and map it to `CONFIG_ENCRYPTION_KEY` as above."),
 
             H("Kubernetes: External Secrets"),
-            P("There's no Helm chart for the Wiki yet. When you run its containers on Kubernetes with your own manifests, let the [External Secrets Operator](https://external-secrets.io) create the Secret the server reads from AWS Secrets Manager or Azure Key Vault, so the key never lives in your manifests or in Git. The [Secrets Store CSI Driver](https://secrets-store-csi-driver.sigs.k8s.io) with secret sync works the same way."),
+            P("The [Helm chart](helm-chart.html) reads `CONFIG_ENCRYPTION_KEY` and the server's other secrets from one Kubernetes Secret, the app secret (`<release>-app`, or the name in `secrets.app`). `prime-secrets.sh init` creates it for you. To keep the values in AWS Secrets Manager or Azure Key Vault instead, let the [External Secrets Operator](https://external-secrets.io) create that Secret, so the key never lives in your values files or in Git. The [Secrets Store CSI Driver](https://secrets-store-csi-driver.sigs.k8s.io) with secret sync works the same way."),
             STEPS([
-                "Store the values|Create one secret in the store whose value is a JSON object with a field per variable: `CONFIG_ENCRYPTION_KEY`, `DATABASE_URL`, and `RECOVERY_TOKEN`, `PAGINATION_CURSOR_SECRET` or `SETUP_TOKEN` when you set them. Restrict who can read it to the cluster's identity and the people who administer the Wiki.",
+                "Store the values|Create one secret in the store whose value is a JSON object with a field per variable: for the chart, every field of the app secret that `bash prime-secrets.sh init … --manifest` prints; with your own manifests, `CONFIG_ENCRYPTION_KEY`, `DATABASE_URL`, and `RECOVERY_TOKEN`, `PAGINATION_CURSOR_SECRET` or `SETUP_TOKEN` when you set them. Restrict who can read it to the cluster's identity and the people who administer the Wiki.",
                 "Let the cluster read the store|Install the External Secrets Operator and create a `SecretStore` in the Wiki's namespace that signs in with the cluster's own identity: an IAM role for the service account on EKS, workload identity on AKS.",
                 "Create the Secret from the store|Apply an `ExternalSecret` (below) and check it with `kubectl get externalsecret`: **SecretSynced** means the Secret exists.",
-                "Read it in the server's pod|`envFrom: [{ secretRef: { name: wiki-server } }]` on the server container, or one `secretKeyRef` per variable.",
+                "Read it in the server's pod|With the chart, name the Secret `<release>-app` or set `secrets.app: wiki-server`. With your own manifests, `envFrom: [{ secretRef: { name: wiki-server } }]` on the server container, or one `secretKeyRef` per variable.",
             ]),
             CODE("""apiVersion: external-secrets.io/v1
 kind: SecretStore
