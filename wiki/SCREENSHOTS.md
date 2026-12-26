@@ -703,7 +703,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-looks-marker.png`
       The Custom look mark with View without custom style
 - [ ] `space-looks-settings.png`
-      Settings → Space looks: the switches, and a space with CSS and Widgets allowed
+      Settings → Space looks: the switches, and every space, with CSS and Widgets allowed for one
 - [ ] `space-looks-kee-proposal.png`
       Ask Kee proposing a new space look: the look now and after, with Apply
 

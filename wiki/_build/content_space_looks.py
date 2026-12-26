@@ -156,13 +156,13 @@ SPACE_LOOKS = [
                 "**Public spaces reach no other sites**: widgets in spaces anyone can read can't reach any outside site, whatever is allowed for the space.",
                 "**Approve code before it shows** (Enterprise): a version that adds or changes widgets, published by someone who isn't a super admin, waits for a super admin's approval; the space keeps its current version until then.",
             ]),
-            P("Under **Spaces**, each space has its switches: **CSS**, **Widgets** and **Admins may write code** (otherwise only super admins write the space's code). **Sites and approvals** opens the sites its widgets may reach and the versions waiting for approval, and **Turn look off** switches the space's CSS and widgets off for everyone at once; its admins keep their draft and versions."),
+            P("**Spaces** lists every space, and **Find a space** finds one by its name or key. Each space has its switches: **CSS**, **Widgets** and **Admins may write code** (otherwise only super admins write the space's code). **Sites and approvals** opens the sites its widgets may reach and the versions waiting for approval, and **Turn look off** switches the space's CSS and widgets off for everyone at once; its admins keep their draft and versions."),
             STEPS([
                 ("Open **Settings → Space looks**.", "space-looks.settings"),
                 ("Under **Spaces**, find the space and turn on **CSS**, **Widgets** or both. Turn on **Admins may write code** if the space's admins should write it, not only super admins.", "space-looks.spaces"),
                 ("To let its widgets reach an outside site, open **Sites and approvals**, enter the site's host name (such as api.example.com), choose **Call** (widgets may fetch from it) or **Code** (widgets may load scripts from it) and **Allow**.", "space-looks.spaces"),
             ], howto="allow-custom-code-in-a-space", task="Let a space use its own CSS and widgets, and choose the outside sites its widgets may reach"),
-            SHOT("space-looks-settings.png", "Settings → Space looks: the switches, and a space with CSS and Widgets allowed"),
+            SHOT("space-looks-settings.png", "Settings → Space looks: the switches, and every space, with CSS and Widgets allowed for one"),
             UL([
                 "Name one site: wildcards aren't allowed. A site where anyone can publish (a CDN, GitHub Pages) is marked **Anyone can publish** and needs **Allow anyway**, since a widget could load anyone's code from it.",
                 "A space can be allowed up to 30 sites.",
