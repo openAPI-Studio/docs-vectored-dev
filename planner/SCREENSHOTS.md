@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-375 screenshots. Save each one into `planner/assets/` using the
+380 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -294,14 +294,26 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Insights & reports
 
-- [ ] `insights-tab.png`
-      The Insights tab with the burndown of the active sprint
-- [ ] `insights-burnup.png`
-      A sprint's burnup, with its total rising after two items were added
-- [ ] `insights-cumulative-flow.png`
-      Cumulative flow over 90 days
-- [ ] `insights-control-chart.png`
-      The control chart with the median and 85th percentile lines
+- [x] `insights-tab.png`
+      The Insights tab: the overview, with one answer for each question
+- [x] `insights-sprint.png`
+      Sprint progress: what is left against an even pace, with the figures and the open items
+- [x] `insights-blocked-time.png`
+      Blocked time: days lost each week, what was waited for, and the longest blocks
+- [x] `insights-cumulative-flow.png`
+      Cumulative flow over 3 months
+- [x] `insights-cycle-time.png`
+      Cycle time: each finished item as a dot, with the 50% and 85% lines
+- [x] `insights-where-work-waits.png`
+      Where work waits: the days in each status, waiting marked apart from work
+- [x] `insights-work-mix.png`
+      Work mix: finished items each week, by kind of work
+- [x] `insights-will-it-ship.png`
+      Will it ship on time: a release's progress, and the dates it is likely to be done by
+- [x] `insights-team-load.png`
+      Team load: each person's open work, with a mark at the time they have
+- [x] `insights-people-agents.png`
+      People and AI agents: finished items each week by who did them, with hours, tokens and cost
 
 ## Dashboards
 
@@ -649,7 +661,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `service-levels-time-in-status.png`
       An item's time in status, with the current status marked Now
 - [ ] `service-levels-report.png`
-      The time in status and SLA reports on the Insights tab
+      Service levels on the Insights tab: time in status and the SLA report
 - [ ] `service-levels-sla-dialog.png`
       Adding an SLA: start, pause, stop, goal, warning and working hours
 - [ ] `service-levels-item-sla.png`
@@ -827,12 +839,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `space-settings-features-flow-metrics.png`
       Space setup → Features with the Flow metrics switch on
-- [ ] `flow-throughput.png`
-      The Insights tab with the Flow group open on Throughput, per week
-- [ ] `flow-cycle-time.png`
-      The cycle time scatter with the 85th and 95th percentile lines and the SLEs per class of service
-- [ ] `flow-aging.png`
-      Aging work in progress: the oldest items first, one past its SLE
+- [x] `flow-throughput.png`
+      Throughput: items finished each week, with the average
+- [x] `flow-aging.png`
+      Aging work: items in progress by status and age, with the line of what is usual
 - [ ] `flow-forecast.png`
       A forecast of when the board's open items will be done, with 50%, 85% and 95% dates
 - [ ] `portfolio-epic-forecast-off.png`

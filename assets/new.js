@@ -925,8 +925,16 @@ window.VC_NEW = {
    "the-jira-dry-run": "2026-12-22"
   },
   "planner/docs/insights.html": {
-   "below-the-board-s-reports": "2026-12-14",
-   "on-the-plan-tab": "2026-12-23"
+   "aging-work-and-blocked-time": "2026-12-26",
+   "cycle-time": "2026-12-26",
+   "on-the-plan-tab": "2026-12-23",
+   "people-and-ai-agents": "2026-12-26",
+   "reading-a-report": "2026-12-26",
+   "size-check": "2026-12-26",
+   "the-overview": "2026-12-26",
+   "where-work-waits": "2026-12-26",
+   "will-it-ship-on-time": "2026-12-26",
+   "work-mix-and-returned-work": "2026-12-26"
   },
   "planner/docs/kee.html": {
    "ask-with-a-kee-agent": "2026-12-20",
