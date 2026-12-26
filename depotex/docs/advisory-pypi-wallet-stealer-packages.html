@@ -56,11 +56,14 @@
       <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">export DEPOTEX=https://depotex.example.com   # your Depotex
 export DEPOTEX_TOKEN=...                         # a super admin&#x27;s API token
 curl -fsSL https://docs.vectored.dev/depotex/advisories/DPX-TA-2026-006.json -o rules.json
-jq -c &#x27;.rules[]&#x27; rules.json | while read -r rule; do
-  code=$(curl -s -o /dev/null -w &#x27;%{http_code}&#x27; -X POST &quot;$DEPOTEX/api/blocklist/rules&quot; \
-    -H &quot;Authorization: Bearer $DEPOTEX_TOKEN&quot; -H &quot;Content-Type: application/json&quot; -d &quot;$rule&quot;)
-  echo &quot;$code $(echo &quot;$rule&quot; | jq -r .name)&quot;   # 201 added, 409 already there
-done</code></pre>
+# Check first: what each rule would become (add, exists, invalid)
+curl -s -X POST &quot;$DEPOTEX/api/blocklist/rules/import?dryRun=true&quot; \
+  -H &quot;Authorization: Bearer $DEPOTEX_TOKEN&quot; -H &quot;Content-Type: application/json&quot; --data-binary @rules.json \
+  | jq -r &#x27;.data.items[] | &quot;\(.status) \(.name) \(.reason // &quot;&quot;)&quot;&#x27;
+# Then add them (rules already there are left as they are)
+curl -s -X POST &quot;$DEPOTEX/api/blocklist/rules/import&quot; \
+  -H &quot;Authorization: Bearer $DEPOTEX_TOKEN&quot; -H &quot;Content-Type: application/json&quot; --data-binary @rules.json \
+  | jq &#x27;.data | {added, existing, invalid}&#x27;</code></pre>
       <p class="text-muted mb-4">To add the rules of every advisory in this section at once, use <a href="../advisories/all.json" class="text-cta hover:underline">all.json</a> instead. For one space's block list, post to <span class="font-mono text-sm break-words">/<wbr>api/<wbr>spaces/<wbr>&lt;space&gt;/<wbr>blocklist/<wbr>rules</span> with a space maintainer's token.</p>
       <h2 id="check-whether-you-were-exposed" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Check whether you were exposed</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Search for the 14 names in <a href="search.html" class="text-cta hover:underline">Search</a>, or browse your PyPI proxy repositories: a copy cached before PyPI removed it is still there. Look for them in requirements files, lock files and CI logs too.</li><li>Where any was installed, uninstall it and delete its <span class="font-mono text-sm break-words">.<wbr>pth</span> file from site-packages: uninstalling alone may leave the file behind.</li><li>Rotate SSH keys, npm and PyPI tokens, git credentials, every secret in that machine's environment variables, and any wallet seed or key it held. Rebuild CI runners and containers from a clean image.</li><li>Signs of it: requests to <span class="font-mono text-sm break-words">b1twallet[.<wbr>]org</span>, <span class="font-mono text-sm break-words">b1tcore[.<wbr>]org</span> or <span class="font-mono text-sm break-words">blockbook.<wbr>b1tcore[.<wbr>]org</span>, and Python taking about five seconds longer to start where outbound traffic is blocked.</li></ul>

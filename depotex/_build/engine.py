@@ -34,6 +34,7 @@ def NOTE(text):              return ("note", text)
 def WARN(text):              return ("warn", text)
 def STEPS(items):            return ("steps", items)
 def CODE(text):              return ("code", text)
+def PICKER(kind, advisories): return ("picker", (kind, advisories))
 
 def SHOT(filename, caption):
     """A screenshot slot. `filename` is what the user will save into assets."""
@@ -242,6 +243,49 @@ def render_blocks(blocks, page_label):
                 '      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto">'
                 f'<code class="font-mono text-xs text-muted">{html.escape(val)}</code></pre>'
             )
+        elif kind == "picker":
+            # Tick advisories, download one rule file with all their rules.
+            # Built in the browser from the data below: nothing is sent anywhere.
+            file_kind, advisories = val
+            import json as _json
+            data = _json.dumps(dict(kind=file_kind, advisories=advisories)).replace("</", "<\\/")
+            rows = "".join(
+                '<li><label>'
+                f'<input type="checkbox" class="dx-pick" value="{html.escape(a["id"], quote=True)}" checked>'
+                f'<span><span class="font-mono text-text">{html.escape(a["id"])}</span> &mdash; {html.escape(a["title"])}'
+                f' <span class="text-xs">({len(a["rules"])} rule{"" if len(a["rules"]) == 1 else "s"})</span></span></label></li>'
+                for a in advisories)
+            out.append(f"""      <style>#dx-picker{{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:16px;margin-bottom:24px}}
+#dx-picker ul{{list-style:none;padding:0;margin:0}}#dx-picker label{{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:8px 0}}
+#dx-picker input{{margin-top:4px;accent-color:var(--green);width:16px;height:16px;flex:none}}#dx-picker .all{{border-bottom:1px solid var(--border);color:var(--tx);font-weight:500}}
+#dx-picker .row{{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:12px}}
+#dx-picker button{{background:var(--green);color:var(--bg);font-weight:600;border:0;border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}}
+#dx-picker button:disabled{{opacity:.5;cursor:not-allowed}}</style>
+      <div id="dx-picker">
+        <label class="all"><input type="checkbox" id="dx-pick-all" checked> Select all</label>
+        <ul class="text-muted text-sm">{rows}</ul>
+        <div class="row">
+          <button type="button" id="dx-pick-get">Download rules for selected</button>
+          <span id="dx-pick-count" class="text-sm text-muted" role="status"></span>
+        </div>
+        <script type="application/json" id="dx-pick-data">{data}</script>
+        <script>(function(){{
+var d=JSON.parse(document.getElementById('dx-pick-data').textContent),
+all=document.getElementById('dx-pick-all'),btn=document.getElementById('dx-pick-get'),cnt=document.getElementById('dx-pick-count'),
+boxes=[].slice.call(document.querySelectorAll('#dx-picker .dx-pick'));
+function chosen(){{var ids=boxes.filter(function(b){{return b.checked}}).map(function(b){{return b.value}});return d.advisories.filter(function(a){{return ids.indexOf(a.id)!==-1}})}}
+function sync(){{var c=chosen(),n=c.reduce(function(s,a){{return s+a.rules.length}},0);
+all.checked=c.length===boxes.length;all.indeterminate=c.length>0&&c.length<boxes.length;btn.disabled=!c.length;
+cnt.textContent=c.length?(c.length+(c.length===1?' advisory, ':' advisories, ')+n+(n===1?' rule':' rules')):'Tick at least one advisory'}}
+all.addEventListener('change',function(){{boxes.forEach(function(b){{b.checked=all.checked}});sync()}});
+boxes.forEach(function(b){{b.addEventListener('change',sync)}});
+btn.addEventListener('click',function(){{var c=chosen();if(!c.length)return;
+var f={{kind:d.kind,advisories:c.map(function(a){{return{{id:a.id,title:a.title,url:a.url}}}}),rules:[].concat.apply([],c.map(function(a){{return a.rules}}))}};
+var u=URL.createObjectURL(new Blob([JSON.stringify(f,null,2)+'\\n'],{{type:'application/json'}})),a=document.createElement('a');
+a.href=u;a.download=c.length===1?c[0].id+'.json':'depotex-advisory-rules.json';document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){{URL.revokeObjectURL(u)}},1000)}});
+sync()}})();</script>
+      </div>""")
         elif kind == "shot":
             filename, caption = val
             SHOTS.append((filename, caption, page_label))
