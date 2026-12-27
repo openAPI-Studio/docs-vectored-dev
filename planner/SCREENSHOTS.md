@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-400 screenshots. Save each one into `planner/assets/` using the
+401 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -577,6 +577,11 @@ realistic but fictional names and figures rather than real people's data.
       Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
       Space setup: the Kee section with its switch
+
+## Choose a model for Kee
+
+- [ ] `kee-models-add.png`
+      Add a model: the context window, the maximum output tokens and the Calls tools switch
 
 ## AI apps
 

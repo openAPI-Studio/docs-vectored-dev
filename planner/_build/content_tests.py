@@ -167,7 +167,7 @@ TESTS = [
                 "Read them, change titles, steps and preconditions, and untick what you don't want. Tests close to one the story already has start unticked.",
                 "Nothing is saved until you choose **Create drafts**. The tests are then in the library as drafts, linked to the story, and the version says that Kee drafted it. You mark them ready.",
             ]),
-            P("The button is there where Kee is on for the space and you may write tests."),
+            P("The button is there where Kee is on for the space and you may write tests. How well long stories work depends on the AI model: administrators find what to look for in [Choose a model for Kee](kee-models.html)."),
             H("Change a test"),
             P("Changing a test starts a **draft** of its next version. Rounds go on with the version in use until you mark the draft ready, and results always keep the version they were made with. So a small change needs no new test. **Compare** shows what changed between two versions, and any earlier version can become the new draft."),
             STEPS([
