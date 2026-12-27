@@ -56,7 +56,7 @@ SSO = [
                 ["Client ID", "The application (client) ID from the provider"],
                 ["Client secret", "The client secret. Stored encrypted and never shown again; leave it empty later to keep it"],
                 ["Scopes (Advanced)", "Default `openid email profile`"],
-                ["Email claim (Advanced)", "Which claim holds the email address. If it's empty or missing, `email`, then `preferred_username`, then `upn` are tried"],
+                ["Email claim (Advanced)", "Which claim holds the email address; `email` when empty. A sign-in without an address in that claim is refused. Only the Microsoft Entra ID preset also tries `preferred_username`, then `upn`"],
                 ["Name claim (Advanced)", "Default `name`"],
             ]),
             P("**SAML fields**"),

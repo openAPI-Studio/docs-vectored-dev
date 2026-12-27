@@ -941,6 +941,7 @@ window.VC_NEW = {
    "automations": "2026-12-23",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
+   "how-planner-is-set-up": "2026-12-27",
    "how-tos-and-show-me": "2026-12-22"
   },
   "planner/docs/link-types.html": {
