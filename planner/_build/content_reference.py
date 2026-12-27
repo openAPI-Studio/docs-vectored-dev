@@ -447,6 +447,7 @@ REFERENCE = [
             P("An error answers with an HTTP status, a stable `reason` and a message in the caller's language (send `Accept-Language`). Fields named in `details` say which input was wrong. Common reasons:"),
             TABLE(["Reason", "Means"], [
                 ["`field_required`, `field_read_only`, `field_invalid`", "A field is missing, can't be changed here, or has a wrong value (`details.field` names it)"],
+                ["`item_locked`", "The item's status locks it: move it to another status first (409)"],
                 ["`item_changed`, `field_changed`", "Someone changed the record since you read it (409)"],
                 ["`parent_not_allowed`", "The parent isn't on a level this item's level allows"],
                 ["`transition_not_available`, `transition_validator_failed`", "The transition isn't offered to you now, or a validator refused it"],
@@ -551,7 +552,7 @@ REFERENCE = [
                 ["`POST /api/planner/spaces/{key}/items`", "`items:create`", "Create: `type`, `summary`, `parent` (a key), `fields`, `idempotency_key`"],
                 ["`GET /api/planner/items/{key}`", "`space:browse`", "One item; a moved item's old key works too"],
                 ["`PATCH /api/planner/items/{key}`", "`items:edit` (and the field's own permission)", "`version` (the one you read) and `fields`; `409 item_changed` names a field changed since"],
-                ["`GET`, `POST /api/planner/items/{key}/transitions`", "`space:browse` to list; `items:transition` to take one", "Transitions you may take now; take one with `version`, `transition` and the screen's fields"],
+                ["`GET`, `POST /api/planner/items/{key}/transitions`", "`space:browse` to list; `items:transition` to take one", "Transitions you may take now; each names what it asks for (`asks`: `field`, `required`, `help`), with the fields' definitions in `fields`. Take one with `version`, `transition` and the answers in `fields` (also `resolution` and `comment` when asked for). `409 item_locked` on other changes means the item's status locks it"],
                 ["`POST /api/planner/items/{key}/move`", "`items:move`, and `items:create` in the target", "`space`, `type`, `status` (optional)"],
                 ["`DELETE /api/planner/items/{key}`; `POST …/restore`", "`items:delete` (or `items:delete_own`)", "To and from the trash"],
                 ["`GET /api/planner/spaces/{key}/trash`", "`items:delete`", "The space's trash"],
