@@ -20,7 +20,7 @@ PLANNER = [
                 ["`planner.mywork.tab`, `planner.admin.settings`", "Frame (`ui.slots`)", "No", "A tab in My work for everyone signed in; a page in Planner configuration for its administrators"],
                 ["`planner.screen.action`, key `main`", "Backend", "No", "`{result, refused?, changed?, people?}` for what your own screens ask (below), within 3 seconds"],
                 ["`planner.kee.tools`", "Backend", "Yes", "`{text, data?, refused?}` for a declared `name`, `description` and argument `schema`. A tool with `change: true` is called with `mode: preview` first, where nothing can be written, and with `mode: apply` once the person applied it. AI apps and agents get the same tools under their own names (below)"],
-                ["`planner.api.operation` (API 5)", "Backend", "Yes", "`{result, refused?, people?}` for an operation you add to the Planner's REST API (below). At most 50 in a plugin"],
+                ["`planner.api.operation` (API 5)", "Backend", "Yes", "`{result, refused?, people?}` for an operation you add to the Planner's REST API (below). At most 100 in a plugin"],
                 ["`planner.board.badge`", "Backend", "Yes", "`{\"KEY-1\": badge}` for the keys it is sent (at most 200 at once); drawn on cards and backlog rows of boards over one space"],
                 ["`planner.report`", "Backend", "Yes", "`{chart: {kind, labels, series}, note?}` from the declared `settings` form; listed under the space's Insights"],
                 ["`planner.field.type`", "Backend", "No", "`{ok, message?}` for a new value, within 200 ms (a late or failed answer refuses the value); declares `schema` (`text`, `keyword`, `number`, `date`, `people`, `option`) and `format`"],
