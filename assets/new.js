@@ -663,6 +663,7 @@ window.VC_NEW = {
    "licence-tier": "2026-12-24"
   },
   "developers/docs/planner.html": {
+   "drafts-written-by-kee": "2026-12-27",
    "operations-in-the-rest-api": "2026-12-24",
    "personal-data": "2026-12-23",
    "read-and-change-work-items": "2026-12-23",

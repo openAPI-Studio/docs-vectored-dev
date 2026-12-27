@@ -57,6 +57,18 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Anonymous access", "Changed: SBOMs, component lists and vulnerability findings of a public space now need a sign-in. Anonymous readers can still browse and download its artifacts."),
+    ("2026-12-26", "Anonymous access", "Changed: anonymous readers of a public space's proxy repository are served only what is already cached. Anything not yet cached asks for a sign-in (401), so a client with a token fetches it and a client without one gets nothing new from the upstream."),
+    ("2026-12-26", "npm", "Changed: package documents and search results show maintainers' and publishers' email addresses only to people who may see profiles in the space or change the package. Other readers, including anonymous ones, see names only."),
+    ("2026-12-26", "Cargo", "Fixed: a docs link stops working at once when its repository is taken offline or its version is blocked or quarantined."),
+    ("2026-12-26", "Upstreams", "Fixed: an upstream's connection test no longer follows a redirect to an internal address or sends the upstream's credentials to another host."),
+    ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
+    ("2026-12-26", "Security", "The live-updates connection now accepts only the product's own pages and closes within a minute after its session ends. An application's access token, an endpoint key and token introspection stop working while their owner must change a temporary password, as API tokens already did."),
+    ("2026-12-26", "Users", "An administrator can remove a person's single sign-on link from the user's page (**Single sign-on** card, **Unlink**), so someone whose account at the identity provider was made again can sign in. Raises the new event `sso.identity.unlink`."),
+    ("2026-12-26", "Single sign-on", "Changed: OpenID Connect providers other than Microsoft Entra ID take a person's address only from the provider's email claim (`email` unless you set another). A sign-in without one is refused and shown in the provider's activity. Before, `preferred_username` and `upn` were also tried."),
+    ("2026-12-26", "Directories", "Fixed: Active Directory groups with more than 1,500 members are read in full. A sync stops instead of emptying every group when the directory returns no groups. Microsoft Entra ID and Google Workspace syncs retry when the provider limits requests. A sync can no longer pass the license's user limit when someone is added by hand at the same time."),
+    ("2026-12-26", "API tokens", "The permissions `api_tokens:read` and `api_tokens:write`, which never did anything, are no longer offered for tokens."),
+    ("2026-12-26", "Agents", "Changed: an agent paused by an administrator can only be resumed by an administrator. Its owner sees **Paused by an administrator**."),
     ("2026-12-26", "Dialogs", "A list that opens near the bottom of a dialog shows all its choices. Before, the edge of the dialog cut it off."),
     ("2026-12-26", "Clusters", "During an upgrade from a version such as 1.9 to 1.10, the upgraded server now takes the lead. Before, 1.10 counted as older than 1.9."),
     ("2026-12-26", "Audit log", "The audit log shows a readable name for many more platform actions, such as plugins, backups, policies and applications."),

@@ -146,7 +146,7 @@ ITEMS = [
             P("Administrators can [lock the items in a status](workflows.html#lock-items-in-a-status), usually Done. A locked item shows a small lock and **Locked** next to its status, and its fields can't be changed. To edit it again, move it to another status with the button beside the note, such as **Reopen**."),
             SHOT("item-locked.png", "A finished item: Locked beside its status, and Reopen to edit it again"),
             H("History"),
-            P("The item's history lists every change: who, when, how (web, API, automation, import, Kee or an outside AI app), and each field's old and new value as it read at the time. Public readers see changes of public fields only."),
+            P("The item's history lists every change: who, when, how (web, API, automation, import, Kee or an outside AI app), and each field's old and new value as it read at the time. Public readers see changes of public fields only. They read \"Team member\" instead of the name of the person who made a change."),
             UL([
                 "A change of parent or of a link shows the other item's current key, or **Restricted item** when you can't see that item.",
                 "Saving the same text again records no change.",
