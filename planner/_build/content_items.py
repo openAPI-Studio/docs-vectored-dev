@@ -131,7 +131,12 @@ ITEMS = [
             ]),
             P("Status, resolution, work type, key and creation details can't be edited directly. Fields a [workflow field rule](workflows.html#field-rules) makes read-only in the item's status can't be changed there."),
             H("Transitions"),
-            P("An item moves between statuses only through its workflow's transitions. The transitions offered are the ones whose conditions you meet now; a transition's validators must pass, and its screen asks for the fields it requires. While a new workflow version is being published, a transition already under way is refused with \"The workflow changed while the transition was checked; try again\": repeat it and it uses the new version."),
+            P("An item moves between statuses only through its workflow's transitions. The transitions offered are the ones whose conditions you meet now; a transition's validators must pass. While a new workflow version is being published, a transition already under way is refused with \"The workflow changed while the transition was checked; try again\": repeat it and it uses the new version."),
+            P("Some moves ask for something first, such as a root cause, a resolution or a comment: a dialog opens with the fields, and those marked * must be filled in. Your answers and the new status are saved together; **Cancel** leaves the item as it was. The same dialog opens on the item page, in the table and when you drop a card on a board. Administrators choose [what a move asks for](workflows.html#asks-for)."),
+            SHOT("item-move-asks.png", "Moving an item to Done: a required root cause and resolution, and an optional comment"),
+            H("Locked items"),
+            P("Administrators can [lock the items in a status](workflows.html#lock-items-in-a-status), usually Done. A locked item shows a small lock and **Locked** next to its status, and its fields can't be changed. To edit it again, move it to another status with the button beside the note, such as **Reopen**."),
+            SHOT("item-locked.png", "A finished item: Locked beside its status, and Reopen to edit it again"),
             H("History"),
             P("The item's history lists every change: who, when, how (web, API, automation, import, Kee or an outside AI app), and each field's old and new value as it read at the time. Public readers see changes of public fields only."),
             UL([
