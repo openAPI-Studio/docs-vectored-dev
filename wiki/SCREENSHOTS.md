@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-458 screenshots. Save each one into `wiki/assets/` using the
+459 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -788,6 +788,8 @@ realistic but fictional names and figures rather than real people's data.
       The Ask Kee panel pinned beside a page: a question, the steps Kee took opened under one line, an answer with numbered sources, and the question box with the agent, where to look, the model and requests left today
 - [ ] `kee-ask-empty.png`
       A new conversation in Ask Kee: three suggested questions above the question box
+- [ ] `kee-moods.png`
+      Kee at rest, pointed at, shy, confused, reading a book while it finds an answer, and turned into a spark for a published page
 - [ ] `kee-ask-pinned.png`
       The Ask Kee panel pinned beside a page: the page text reflowed to its left, the pin selected at the top of the panel
 - [ ] `kee-ask-proposal.png`

@@ -444,7 +444,7 @@ USER_C = [
             ]),
             H("Change a deck with Kee"),
             STEPS([
-                ("Select the deck in the editor, then the **Edit with Kee** button (the sparkle) in its bar.", "page-edit.slides-kee"),
+                ("Select the deck in the editor, then the **Edit with Kee** button (Kee's face) in its bar.", "page-edit.slides-kee"),
                 ("Say what to change, for example \"add a slide on costs, make it green and shorten the rest\", and pick a look and colour or keep the deck's, then **Change**. Choose **Free design** to give a deck a design of its own.", "page-edit.ai-slides-form"),
                 ("Each slide shows how it changed: **Changed**, **New** or **Removed**; unchanged slides have no mark.", "page-edit.ai-slides-result"),
                 ("Select **Replace** to put the new deck in place of the old one, or **Keep original**.", "page-edit.ai-slides-apply"),
