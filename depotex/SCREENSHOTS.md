@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-247 screenshots. Save each one into `depotex/assets/` using the
+249 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -318,6 +318,8 @@ realistic but fictional names and figures rather than real people's data.
       The maintenance screen every server shows while a restore runs, with the current step
 - [ ] `backups-encryption.png`
       The Encryption section: Encrypt new backups, public keys or passphrase, and Generate a key pair
+- [ ] `backups-encryption-old-key.png`
+      An older public key marked Replace, with what to do
 - [ ] `backups-add-upload.png`
       The Add a backup dialog, Upload tab: choose a .dxbak file and, optionally, its expected SHA-256
 - [ ] `backups-add-import.png`
@@ -595,6 +597,8 @@ realistic but fictional names and figures rather than real people's data.
       A built-in plugin just installed: Installed, waiting for setup, with Set up
 - [ ] `plugins-activate-role-permissions.png`
       Activating a plugin that adds permissions to roles: each with where it applies, the roles it suggests and Allows changes
+- [ ] `plugins-trusted-keys.png`
+      Trusted signing keys: an older key is refused with what to do instead
 - [ ] `plugins-details-overview.png`
       A plugin's page: the tabs with their counts, health at the top, what it may do, About and Resources
 - [ ] `plugins-details-extends.png`

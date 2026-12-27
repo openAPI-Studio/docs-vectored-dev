@@ -69,6 +69,7 @@ PLUGINS = [
             SHOT("plugins-activate-role-permissions.png", "Activating a plugin that adds permissions to roles: each with where it applies, the roles it suggests and Allows changes"),
             H("Signing and trust"),
             P("Every package is signed with two signatures together, a classic one (Ed25519) and a post-quantum one (ML-DSA-65); both must be valid. Depotex checks the signature when you upload a plugin and every time a server loads it; removing a key under **Trusted signing keys** stops the plugins it signed on all servers. A key or package made with an older version of the plugin SDK is refused with a message that says so: ask the plugin's author for a newly signed package and its public key."),
+            SHOT("plugins-trusted-keys.png", "Trusted signing keys: an older key is refused with what to do instead"),
             WARN("With `PLUGIN_SIGNING_REQUIRED=false`, unsigned or untrusted packages can still be installed. They are marked **Untrusted** everywhere they appear. Only turn this off for development."),
             P("A plugin that keeps data has a permanent **id** (for example `com.example.scanner`). The first install ties the id to the key that signed it, so a package signed by someone else can never take over that plugin's data."),
             H("What people see"),

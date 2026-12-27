@@ -88,6 +88,7 @@ curl -H "Authorization: Bearer $DEPOTEX_TOKEN" https://depotex.example.com/api/b
             ]),
             P("**Generate a key pair** makes a new age key pair and shows it once: copy or download the private key and keep it safe, then tick that you stored it to add the public key. The private key is stored nowhere. You can also add a public key made with `age-keygen` (age 1.4 or later). Public keys are about 2,000 characters, so the page shows them shortened, with a button to copy the whole key."),
             NOTE("Older age keys (`age1…`, 62 characters) can't be used any more. While one is saved, encrypted backups fail and say so: generate a new key pair, add its public key and remove the older one. Backups are never taken unencrypted instead."),
+            SHOT("backups-encryption-old-key.png", "An older public key marked Replace, with what to do"),
             WARN("Without the private key (or the passphrase), an encrypted backup can't be restored by anyone, including Depotex support."),
 
             H("Add a backup from elsewhere"),
