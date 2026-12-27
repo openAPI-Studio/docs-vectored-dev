@@ -75,7 +75,7 @@ DIRECTORIES = [
             P("Select a user in **Settings → Users** to open their page. The header shows their name, email, username, status, role and directory. Below it, a banner explains any state that keeps them from signing in normally (locked, disabled, invitation not accepted, shadowed, must choose a new password), with the fix beside it: **Unlock**, **Enable** or **Resend invitation**."),
             SHOT("users-user.png", "A user's page: profile, sign-in and security, and groups"),
             UL([
-                "**Overview**: their profile and groups, and a **Sign-in & security** card with their last sign-in, failed attempts, password state, [two-step verification](two-step-verification.html) and latest sign-ins (`users:security`, or your own page). **⋯ → Remove two-step verification** (`users:reset_mfa`) is for someone who lost their phone and recovery codes.",
+                "**Overview**: their profile and groups, and a **Sign-in & security** card with their last sign-in, failed attempts, password state, [two-step verification](two-step-verification.html) and latest sign-ins (`users:security`, or your own page). **⋯ → Remove two-step verification** (`users:reset_mfa`) is for someone who lost their phone and recovery codes. A **Single sign-on** card lists the identity providers the person is linked to; **Unlink** (`users:write`) removes one link, for someone whose account at the provider was made again and whose sign-in is refused. Their account, role and open sessions stay, and their next sign-in through that provider links them again by email.",
                 "**Sign-in history**: every sign-in, newest first, with the address and browser. Filter it to **Signed in** or **Refused**; refused ones say why. Shown with `users:security`, or on your own page.",
                 "**Privacy**: download their personal data or anonymize them (see below). Shown to people with `users:export` or `users:anonymize`.",
             ]),
@@ -420,6 +420,11 @@ DIRECTORIES = [
 
             H("Anonymous access"),
             P("**Settings → Security → Anonymous access** (`settings:write`, every license tier) lets people who aren't signed in read and download from **public** spaces. It is off by default, and space owners can only make a space public while it's on. Turning it on asks you to confirm. Private and internal spaces always need a sign-in. See [Spaces](spaces.html#visibility)."),
+            UL([
+                "**SBOMs and findings stay behind a sign-in.** Anonymous readers can browse and download a public space's artifacts, but its SBOMs, component lists and vulnerability findings need a sign-in. Package tools' own audit calls (`npm audit`, the PyPI and NuGet vulnerability fields, Composer's advisories) answer whoever may read the repository.",
+                "**Proxy repositories serve anonymous readers from the cache only.** Something not cached yet answers 401, so a client with a token signs in and fetches it, and a client without one never makes Depotex ask the upstream. A cached copy past its age is served as it is.",
+                "**Email addresses are not shown.** npm package documents and owner lists give anonymous readers names only.",
+            ]),
             WARN("With anonymous access on, anyone who can reach the server can download everything in public spaces, and their downloads aren't tied to a person in the audit log. Keep secrets and internal builds in private or internal spaces."),
             P("Turning it off leaves public spaces public, but only signed-in people can read them until you turn it back on. The change applies on every server at once and raises the `security.anonymous_access.update` event."),
 
