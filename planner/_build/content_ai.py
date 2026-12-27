@@ -9,7 +9,7 @@ AI = [
                   "natural language", "wiki", "sources", "turn kee off", "space settings", "kee:use", "show me", "how-to", "walkthrough"],
         blocks=[
             P("Kee is the assistant built into Agile Planner. Ask it about your work in your own words: what's open in a sprint, what changed on an item, what a linked Wiki page says. Kee reads only what you can see, answers with the items and pages it used, and proposes changes that you apply yourself."),
-            P("Kee needs a **Pro** licence and AI set up by an administrator in **System and access → Kee**: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need **Use Kee** (`kee:use`, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee."),
+            P("Kee needs a **Pro** licence and AI set up by an administrator in **System and access → Kee**: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need **Use Kee** (`kee:use`, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee. Administrators find help with the model in [Choose a model for Kee](kee-models.html)."),
             SHOT("kee-panel-answer.png", "The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page"),
             H("Asking Kee"),
             STEPS([
@@ -81,6 +81,76 @@ AI = [
                 "`kee.space.update`: a space turns Kee on or off (before, which a policy can refuse; after).",
             ]),
             P("See [Events](events.html#kee-and-ai-apps). Kee steps in [automations](automation.html#kee-and-the-wiki) need Enterprise."),
+        ])),
+
+    ("kee-models", dict(
+        label="Choose a model for Kee", title="Choose a model for Kee", icon="server",
+        desc="Which AI model to give Kee in Agile Planner: what it needs, how Kee adapts to small and large models, and what to do when drafts fail",
+        keywords=["kee", "ai", "model", "small model", "large model", "recommended model", "context window", "maximum output tokens", "thinking", "reasoning",
+                  "calls tools", "default model", "fallback model", "kee found no tests", "cost", "muse", "provider"],
+        blocks=[
+            P("Kee works with small and large models. It gives every model the same instructions and checks what comes back, so there is nothing to tune for each one. What matters is that the model can do what Kee asks of it. This page is for administrators who set up models in **System and access → Kee → Providers and models**."),
+            H("In short"),
+            UL([
+                "Make a model that **calls tools** the default. Ask Kee, Kee agents and **Create tests with Kee** don't work without that.",
+                "For **Create tests with Kee**, choose a model that can write at least **32,768 output tokens**, above all if it thinks before it answers.",
+                "Choose a context window of at least **128,000 tokens**. Take a larger one if people ask about many items at once or about long Wiki pages.",
+                "Enter the limits from the provider's documentation. Kee relies on what you type.",
+                "Start with the smaller model if cost matters, and try it on your own largest stories before you offer Kee to everyone.",
+            ]),
+            H("What to look for in a model"),
+            TABLE(["In **Add a model**", "Recommended", "Why"], [
+                ["**Calls tools**", "On, for a model that can", "Kee reads items and hands in drafts through tools. A model without them is refused before anything is sent"],
+                ["**Maximum output tokens**", "32,768 or more; 8,192 is too little for long stories", "The most a model may write in one go. With many models, what they think before they answer counts too"],
+                ["**Context window**", "128,000 or more", "Everything Kee reads for one answer has to fit: the question, the chat so far, items, comments and pages"],
+                ["**Price per million tokens**", "Fill it in", "Only then can Kee estimate the cost and keep to a monthly budget"],
+            ]),
+            SHOT("kee-models-add.png", "Add a model: the context window, the maximum output tokens and the Calls tools switch"),
+            H("Small or large"),
+            TABLE(["What people do with Kee", "What to choose"], [
+                ["Short questions, one item at a time, **Write the query**", "A small, fast model, best one that answers without long thinking"],
+                ["**Create tests with Kee** for ordinary stories", "A small model is fine if it has room to write (see above)"],
+                ["**Create tests with Kee** for stories with many conditions, questions across many items or spaces, long Wiki pages", "A large model"],
+                ["A Kee agent with a demanding job", "Give that agent a large model of its own in [Kee studio](kee-agents-build.html) and keep the smaller one as the default"],
+            ]),
+            P("Kee doesn't switch to a larger model when a story is long. Ask Kee, **Write the query** and **Create tests with Kee** use the default model, and a Kee agent uses its own. If your teams write long stories, choose the default with those in mind."),
+            H("What Kee adapts by itself"),
+            UL([
+                "**Length.** Kee allows up to 32,768 tokens for each try at a draft of tests, or less if the model's **Maximum output tokens** is lower. It is a limit, not a target: a model that needs less writes less, and costs less.",
+                "**Mistakes.** Planner checks each draft of tests before you see it. If something is missing or wrong, Kee tells the model what, and the model corrects it, with at most three tries in all.",
+                "**An outage.** If you set a **fallback model**, Kee uses it when the default's provider can't be reached. Choose one that calls tools too, or it can't step in for Ask Kee and drafts.",
+            ]),
+            P("Whichever model you choose, Kee saves nothing by itself: a person looks through a draft or a proposal and decides."),
+            H("Models that think first"),
+            P("Some models work a question through before they answer, and providers often count that as output. Kee leaves room for that. The limits are the same for every model, and lower only when the model's **Maximum output tokens** is:"),
+            TABLE(["Task", "Most output for each call to the model"], [
+                ["**Create tests with Kee**", "32,768 tokens"],
+                ["Ask Kee, Kee agents and Kee steps of automations", "16,384 tokens"],
+                ["**Write the query**", "8,192 tokens"],
+            ]),
+            P("A model that thinks at length can still reach a limit before it has answered. If answers stop part way or queries come back empty, check the model's **Maximum output tokens** first, then make a model that thinks less the default."),
+            H("Models we tried"),
+            P("In December 2026 we ran Kee on two models with the limits above. The drafts of tests were for short and long stories, a story in German, a story that tried to mislead Kee, and a description without a story."),
+            TABLE(["Model", "Create tests with Kee", "Write the query", "Ask Kee"], [
+                ["Muse Spark 1.3 (large)", "37 of 37 drafts worked", "15 of 15 queries were valid", "13 of 13 answers were complete"],
+                ["Muse Ember 1.1 (small)", "37 of 37 drafts worked. With only 8,192 output tokens, 5 of 15 failed, most of them for a story with ten conditions", "15 of 15 queries were valid", "13 of 13 answers were complete"],
+            ]),
+            P("This says that the results were complete and could be used, not how good each one was. Both models think first: the most a single call wrote was about 14,000 tokens for a draft, 6,000 in Ask Kee and 4,400 for a query. So a model whose **Maximum output tokens** is below that can fail. Other models work through the same settings, but we haven't measured them: try yours as below."),
+            H("Try a model before you offer it"),
+            STEPS([
+                "Add it|In **Providers and models**, add the model with its limits, and make it the default on a test installation or at a quiet time.",
+                "Draft from a long story|Open one of your longest stories and choose **Create tests with Kee**. Do it three times: a model that is short of room fails now and then, not always.",
+                "Read the tests|Is there a test for each condition? Are your preconditions used again, and are tests you already have left alone?",
+                "Ask Kee|Ask a question that needs several items, and have it write a query.",
+                "Compare the cost|Look at the usage report in **System and access → Kee** and decide.",
+            ]),
+            H("When something doesn't work"),
+            TABLE(["What you see", "What to do"], [
+                ["**Kee found no tests to draft from this**", "Try again, and add a sentence on what to test. If it happens mostly with long stories, check **Maximum output tokens**: with 8,192 or less, choose a model that can write more"],
+                ["**This model can't use tools**", "Make a model that calls tools the default. If yours does, switch on **Calls tools** for it"],
+                ["**That's too much text for the model**", "The context window is too small for what was asked. Ask about less at once, or choose a model with a larger one"],
+                ["An answer stops part way", "Ask for a shorter answer, or see [Models that think first](#models-that-think-first)"],
+            ]),
         ])),
 
     ("ai-apps", dict(
