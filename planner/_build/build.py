@@ -27,7 +27,7 @@ GROUPS = [
                     "program-groups", "portfolios", "agents", "plugins", "checklists", "tests", "test-library", "test-rounds", "test-automation", "test-api", "test-reports"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
                    "security-levels", "link-types", "notification-schemes", "attachment-settings", "dashboard-limits",
-                   "orphaned-content", "search", "ai-apps", "chat-apps", "development", "import", "csv-import", "configuration-health", "post-quantum-security"]),
+                   "orphaned-content", "search", "kee-models", "ai-apps", "chat-apps", "development", "import", "csv-import", "configuration-health", "post-quantum-security"]),
     ("Reference", ["permissions", "events", "rest-api", "licence-tiers", "changelog"]),
 ]
 

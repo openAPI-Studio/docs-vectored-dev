@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose a model for Kee — Agile Planner Docs</title>
+  <meta name="description" content="Which AI model to give Kee in Agile Planner: what it needs, how Kee adapts to small and large models, and what to do when drafts fail">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+      <h1 class="vc-h1">Choose a model for Kee</h1>
+      <p class="vc-lede">Which AI model to give Kee in Agile Planner: what it needs, how Kee adapts to small and large models, and what to do when drafts fail</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Kee works with small and large models. It gives every model the same instructions and checks what comes back, so there is nothing to tune for each one. What matters is that the model can do what Kee asks of it. This page is for administrators who set up models in <strong class="text-text">System and access → Kee → Providers and models</strong>.</p>
+      <h2 id="in-short" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. In short</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Make a model that <strong class="text-text">calls tools</strong> the default. Ask Kee, Kee agents and <strong class="text-text">Create tests with Kee</strong> don't work without that.</li><li>For <strong class="text-text">Create tests with Kee</strong>, choose a model that can write at least <strong class="text-text">32,768 output tokens</strong>, above all if it thinks before it answers.</li><li>Choose a context window of at least <strong class="text-text">128,000 tokens</strong>. Take a larger one if people ask about many items at once or about long Wiki pages.</li><li>Enter the limits from the provider's documentation. Kee relies on what you type.</li><li>Start with the smaller model if cost matters, and try it on your own largest stories before you offer Kee to everyone.</li></ul>
+      <h2 id="what-to-look-for-in-a-model" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What to look for in a model</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>In <strong class="text-text">Add a model</strong></th><th>Recommended</th><th>Why</th></tr></thead><tbody><tr><td><strong class="text-text">Calls tools</strong></td><td>On, for a model that can</td><td>Kee reads items and hands in drafts through tools. A model without them is refused before anything is sent</td></tr><tr><td><strong class="text-text">Maximum output tokens</strong></td><td>32,768 or more; 8,192 is too little for long stories</td><td>The most a model may write in one go. With many models, what they think before they answer counts too</td></tr><tr><td><strong class="text-text">Context window</strong></td><td>128,000 or more</td><td>Everything Kee reads for one answer has to fit: the question, the chat so far, items, comments and pages</td></tr><tr><td><strong class="text-text">Price per million tokens</strong></td><td>Fill it in</td><td>Only then can Kee estimate the cost and keep to a monthly budget</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/kee-models-add.png" alt="Add a model: the context window, the maximum output tokens and the Calls tools switch" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">kee-models-add.png</p>
+          <p class="text-xs text-muted max-w-md">Add a model: the context window, the maximum output tokens and the Calls tools switch</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Add a model: the context window, the maximum output tokens and the Calls tools switch</figcaption>
+      </figure>
+      <h2 id="small-or-large" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Small or large</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What people do with Kee</th><th>What to choose</th></tr></thead><tbody><tr><td>Short questions, one item at a time, <strong class="text-text">Write the query</strong></td><td>A small, fast model, best one that answers without long thinking</td></tr><tr><td><strong class="text-text">Create tests with Kee</strong> for ordinary stories</td><td>A small model is fine if it has room to write (see above)</td></tr><tr><td><strong class="text-text">Create tests with Kee</strong> for stories with many conditions, questions across many items or spaces, long Wiki pages</td><td>A large model</td></tr><tr><td>A Kee agent with a demanding job</td><td>Give that agent a large model of its own in <a href="kee-agents-build.html" class="text-cta hover:underline">Kee studio</a> and keep the smaller one as the default</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Kee doesn't switch to a larger model when a story is long. Ask Kee, <strong class="text-text">Write the query</strong> and <strong class="text-text">Create tests with Kee</strong> use the default model, and a Kee agent uses its own. If your teams write long stories, choose the default with those in mind.</p>
+      <h2 id="what-kee-adapts-by-itself" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. What Kee adapts by itself</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Length.</strong> Kee allows up to 32,768 tokens for each try at a draft of tests, or less if the model's <strong class="text-text">Maximum output tokens</strong> is lower. It is a limit, not a target: a model that needs less writes less, and costs less.</li><li><strong class="text-text">Mistakes.</strong> Planner checks each draft of tests before you see it. If something is missing or wrong, Kee tells the model what, and the model corrects it, with at most three tries in all.</li><li><strong class="text-text">An outage.</strong> If you set a <strong class="text-text">fallback model</strong>, Kee uses it when the default's provider can't be reached. Choose one that calls tools too, or it can't step in for Ask Kee and drafts.</li></ul>
+      <p class="text-muted mb-4">Whichever model you choose, Kee saves nothing by itself: a person looks through a draft or a proposal and decides.</p>
+      <h2 id="models-that-think-first" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Models that think first</h2>
+      <p class="text-muted mb-4">Some models work a question through before they answer, and providers often count that as output. Kee leaves room for that. The limits are the same for every model, and lower only when the model's <strong class="text-text">Maximum output tokens</strong> is:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Task</th><th>Most output for each call to the model</th></tr></thead><tbody><tr><td><strong class="text-text">Create tests with Kee</strong></td><td>32,768 tokens</td></tr><tr><td>Ask Kee, Kee agents and Kee steps of automations</td><td>16,384 tokens</td></tr><tr><td><strong class="text-text">Write the query</strong></td><td>8,192 tokens</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A model that thinks at length can still reach a limit before it has answered. If answers stop part way or queries come back empty, check the model's <strong class="text-text">Maximum output tokens</strong> first, then make a model that thinks less the default.</p>
+      <h2 id="models-we-tried" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Models we tried</h2>
+      <p class="text-muted mb-4">In December 2026 we ran Kee on two models with the limits above. The drafts of tests were for short and long stories, a story in German, a story that tried to mislead Kee, and a description without a story.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Model</th><th>Create tests with Kee</th><th>Write the query</th><th>Ask Kee</th></tr></thead><tbody><tr><td>Muse Spark 1.3 (large)</td><td>37 of 37 drafts worked</td><td>15 of 15 queries were valid</td><td>13 of 13 answers were complete</td></tr><tr><td>Muse Ember 1.1 (small)</td><td>37 of 37 drafts worked. With only 8,192 output tokens, 5 of 15 failed, most of them for a story with ten conditions</td><td>15 of 15 queries were valid</td><td>13 of 13 answers were complete</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">This says that the results were complete and could be used, not how good each one was. Both models think first: the most a single call wrote was about 14,000 tokens for a draft, 6,000 in Ask Kee and 4,400 for a query. So a model whose <strong class="text-text">Maximum output tokens</strong> is below that can fail. Other models work through the same settings, but we haven't measured them: try yours as below.</p>
+      <h2 id="try-a-model-before-you-offer-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Try a model before you offer it</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Add it</span> &mdash; In <strong class="text-text">Providers and models</strong>, add the model with its limits, and make it the default on a test installation or at a quiet time.</li><li class="pl-2"><span class="text-text font-medium">Draft from a long story</span> &mdash; Open one of your longest stories and choose <strong class="text-text">Create tests with Kee</strong>. Do it three times: a model that is short of room fails now and then, not always.</li><li class="pl-2"><span class="text-text font-medium">Read the tests</span> &mdash; Is there a test for each condition? Are your preconditions used again, and are tests you already have left alone?</li><li class="pl-2"><span class="text-text font-medium">Ask Kee</span> &mdash; Ask a question that needs several items, and have it write a query.</li><li class="pl-2"><span class="text-text font-medium">Compare the cost</span> &mdash; Look at the usage report in <strong class="text-text">System and access → Kee</strong> and decide.</li></ol>
+      <h2 id="when-something-doesn-t-work" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. When something doesn't work</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td><strong class="text-text">Kee found no tests to draft from this</strong></td><td>Try again, and add a sentence on what to test. If it happens mostly with long stories, check <strong class="text-text">Maximum output tokens</strong>: with 8,192 or less, choose a model that can write more</td></tr><tr><td><strong class="text-text">This model can't use tools</strong></td><td>Make a model that calls tools the default. If yours does, switch on <strong class="text-text">Calls tools</strong> for it</td></tr><tr><td><strong class="text-text">That's too much text for the model</strong></td><td>The context window is too small for what was asked. Ask about less at once, or choose a model with a larger one</td></tr><tr><td>An answer stops part way</td><td>Ask for a shorter answer, or see <a href="#models-that-think-first" class="text-cta hover:underline">Models that think first</a></td></tr></tbody></table></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
