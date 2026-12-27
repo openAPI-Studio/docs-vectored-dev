@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-392 screenshots. Save each one into `planner/assets/` using the
+394 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -265,12 +265,18 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `board-suggestions.png`
       Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss
 
-## Standup
+## Stand-ups
 
-- [ ] `standup-turn.png`
-      A standup turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-home.png`
+      The stand-up page: start for everyone, today's written check-in and what is still open from before
+- [ ] `standup-live.png`
+      A live stand-up: today's order on the left, one person's cards with problems first, and the notes of this turn
 - [ ] `standup-wrap-up.png`
-      The standup's wrap-up step with the sprint goal, what is done and the pace
+      The wrap-up: changes to items with a switch each, follow-ups and the summary
+- [ ] `standup-turn.png`
+      A turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-check-in.png`
+      A written check-in: your three answers, started from your items, and who answered so far
 
 ## Sprints
 
@@ -504,8 +510,6 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `ceremonies-menu.png`
       The Ceremonies menu in a Sprint board's header
-- [ ] `ceremonies-standup.png`
-      Standup mode: one person's items with the goals, idle and flagged badges and the timer
 - [ ] `ceremonies-review.png`
       The sprint review page with feedback
 - [ ] `ceremonies-refinement.png`

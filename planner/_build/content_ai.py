@@ -92,6 +92,7 @@ AI = [
             UL([
                 "A person gets at most one reminder a day, however many people send one, in the app and by email as they chose in their notification settings.",
                 "Emails go to people who can see the space. An address outside it must be one you typed yourself. You can send 20 a day.",
+                "An [automation](automation.html) can remind people every week by itself. Rules find who owes what, so it uses no AI at all.",
                 "An email that names a work item is refused when one of its readers can't see that item.",
             ]),
             H("Changes in both products"),
@@ -145,7 +146,7 @@ AI = [
             H("Toolsets"),
             TABLE(["Toolset", "What it covers", "Until you change it"], [
                 ["**Core**", "Search items with PQL, read items, their history and comments, and a work type's fields with their options; create, change, transition and comment on items", "Read"],
-                ["**Boards and sprints**", "Find spaces and boards; read boards, sprints and releases; move items into a sprint and rank the backlog", "Read"],
+                ["**Boards and sprints**", "Find spaces and boards; read boards, sprints and releases; move items into a sprint and rank the backlog; read stand-ups, add a note and end one you host", "Read"],
                 ["**Planner setup**", "[How Agile Planner is set up](kee.html#how-planner-is-set-up): workflows, fields, field layouts, work types, roles, who can do what, and which spaces share what. It only reads, and only what the person may see; AI agents get none of it", "Read"],
                 ["**Work**", "Log work, link items to each other and to Wiki pages; read an item's time in status, SLAs and approval requests", "Read"],
                 ["**Calendars**", "Calendars of people, teams and spaces: sprints, releases, ceremonies, events, due dates and who is away", "Read"],
@@ -153,6 +154,8 @@ AI = [
                 ["**Automations**", "A space's automations and the global ones: what they do, what they can be built from, their run log; start one that is run by hand. Writing an automation isn't offered to apps", "Read"],
                 ["**Goals and status updates**", "[Goals](goals.html#kee-and-ai-apps): browse and read goals and statuses; post status updates", "Read"],
                 ["**Development**", "An item's [development](development.html): branches, commits, pull requests, builds, deployments and tags", "Read"],
+                ["**Email and reminders**", "Find out who a space's items wait for. Reminders and emails aren't sent through apps", "Read"],
+                ["**Bulk changes, import and export**", "Look at an import that is being reviewed. Bulk changes, exports and matching columns stay with Kee inside Agile Planner", "Read"],
                 ["**Plugins**", "The tools of the [plugins](plugins.html) turned on in a space, each under its own name", "Read"],
                 ["**Product docs**", "Search and read these docs, so an app can say how something is done in Agile Planner", "Read"],
             ]),
