@@ -63,6 +63,14 @@ SLAS = [
             P("[Kee](kee.html) and people's [AI apps](ai-apps.html) can read an item's time in status, SLAs and approval requests (`get_item_service_levels`, in the **Work** toolset). Approving and declining are left to people."),
             H("Automation"),
             P("[Automations](automation.html) can start when an SLA is about to breach or breached, and when an approval is requested, approved, declined or withdrawn. The builder lists these triggers only in spaces with an SLA or an approval rule."),
+            H("Step by step"),
+            STEPS([
+                ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu.", "space-tabs.settings"),
+                ("Open Service levels|Choose **How work runs → Service levels** in the menu.", "space-settings-menu.service-levels"),
+                ("Select Add SLA|Needs **Manage service levels** in the space.", "setup-service-levels.add"),
+                "Describe it|Enter the goal, when its clock starts, the statuses that pause it and when it stops.",
+                ("Save|Items get it from now on; items that exist already have none.", "setup-service-levels.save"),
+            ], howto="add-a-service-level", task="Add an SLA (a goal for how long items may take) to a space"),
             H("Events"),
             UL([
                 "`planner.sla.create`, `.update` and `.delete`, and `planner.approval_rule.create`, `.update` and `.delete`: a policy can refuse each.",

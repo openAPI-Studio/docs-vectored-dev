@@ -144,5 +144,13 @@ CLEANUP = [
             P("The report lists every record with its stage and next step (**Open only** hides the finished ones). **Restore** brings back trashed content; **Leave alone** keeps a record out of cleanup. **Download CSV** exports the report."),
             SHOT("settings-orphaned-content-report.png", "The orphaned content report"),
             P("Cleanup runs once a day, at 03:30 by default (`planner-cleanup` in **System and access → Advanced → Scheduled jobs**). Each step raises an event: `planner.cleanup.reassigned`, `.trashed`, `.restored` or `.purged`; saving the rules raises `planner.cleanup.rules_changed`. See [Events](events.html#search-tab-and-saved-filters)."),
+            H("Step by step"),
+            STEPS([
+                ("Open Orphaned content|Open **Administration**, then **Planner configuration → Orphaned content**.", "admin-settings-nav.cleanup"),
+                "Set the rules|For saved filters, dashboards, boards and automations: whether to clean up, the grace period, and what happens to unused ones.",
+                ("Save|The rules are kept. Nothing moves yet.", "admin-cleanup.save"),
+                ("Select Run a dry run|It lists what the rules would reach now. Nothing is changed.", "admin-cleanup.preview"),
+                "Select Start cleanup|Cleanup starts with the next daily run. Rules that move or remove more need a new look first.",
+            ], howto="tidy-up-orphaned-content", task="Choose what happens to content whose owner has left"),
         ])),
 ]

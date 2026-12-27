@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-384 screenshots. Save each one into `planner/assets/` using the
+387 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -557,6 +557,12 @@ realistic but fictional names and figures rather than real people's data.
       The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
+- [ ] `kee-setup-card.png`
+      A card for a workflow change: before and after, what it does, and Apply
+- [ ] `kee-setup-settings.png`
+      Planner configuration → Kee as administrator: four kinds of change with a box each, and what Kee never changes
+- [ ] `settings-what-changes.png`
+      What does this change? in the dialog of a status: the workflows, boards, filters and automations it reaches
 - [ ] `kee-two-step-proposal.png`
       A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped
 - [ ] `kee-connect-card.png`

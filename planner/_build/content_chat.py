@@ -17,9 +17,10 @@ CHAT = [
             STEPS([
                 "Set the public address|Slack and Teams need to reach Agile Planner, so the installation needs its public address in **System and access → General** first.",
                 "Prepare the app|For Slack, create a Slack app with a bot token (scopes `chat:write`, `commands`, `links:read`, `links:write`, `users:read`) and note its signing secret. For Teams, register an Azure Bot and note its app ID and password.",
-                "Install it|Choose **Install an app**, pick the **Provider**, give it a **Name**, and enter the **Bot token** and **Signing secret** (Slack) or the **App ID**, **App password** and, for a single-tenant bot, the **Tenant ID** (Teams). Choose **Install**: the credential is checked with the provider first.",
+                ("Open Chat apps|Open **Administration**, then **Planner configuration → Chat apps**.", "admin-settings-nav.chat"),
+                ("Install it|Choose **Install an app**, pick the **Provider**, give it a **Name**, and enter the **Bot token** and **Signing secret** (Slack) or the **App ID**, **App password** and, for a single-tenant bot, the **Tenant ID** (Teams). Choose **Install**: the credential is checked with the provider first.", "admin-chat.install"),
                 "Copy the address|Copy the app's **Request URL** into your Slack app's slash commands, interactivity and event subscriptions, or the **Messaging endpoint** into the Azure Bot's settings.",
-            ]),
+            ], howto="install-a-chat-app", task="Install the Slack or Microsoft Teams app"),
             SHOT("chat-settings.png", "Planner configuration → Chat apps with a Slack app, its request URL and health, and the channel subscriptions"),
             SHOT("chat-install.png", "The Install a chat app dialog for Slack"),
             P("The credential is stored encrypted and never shown again; **Replace credential** changes it (it must belong to the same workspace or bot). Each app shows its refused requests, messages that failed and the provider's last error. **Pause** stops it until **Resume**. **Remove** removes the app with its linked chat accounts and channel subscriptions, and drops the messages waiting to be sent."),
