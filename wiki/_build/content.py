@@ -29,6 +29,13 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
     ("2026-12-26", "Install", "The Wiki installs on Kubernetes with a Helm chart, at `oci://ghcr.io/openapi-studio/charts/wiki`, and its server and web app come as container images. No sign-in is needed to download them. See [Install with Helm](helm-chart.html)."),
+    ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
+    ("2026-12-26", "Security", "The live-updates connection now accepts only the product's own pages and closes within a minute after its session ends. An application's access token, an endpoint key and token introspection stop working while their owner must change a temporary password, as API tokens already did."),
+    ("2026-12-26", "Users", "An administrator can remove a person's single sign-on link from the user's page (**Single sign-on** card, **Unlink**), so someone whose account at the identity provider was made again can sign in. Raises the new event `sso.identity.unlink`."),
+    ("2026-12-26", "Single sign-on", "Changed: OpenID Connect providers other than Microsoft Entra ID take a person's address only from the provider's email claim (`email` unless you set another). A sign-in without one is refused and shown in the provider's activity. Before, `preferred_username` and `upn` were also tried."),
+    ("2026-12-26", "Directories", "Fixed: Active Directory groups with more than 1,500 members are read in full. A sync stops instead of emptying every group when the directory returns no groups. Microsoft Entra ID and Google Workspace syncs retry when the provider limits requests. A sync can no longer pass the license's user limit when someone is added by hand at the same time."),
+    ("2026-12-26", "API tokens", "The permissions `api_tokens:read` and `api_tokens:write`, which never did anything, are no longer offered for tokens."),
+    ("2026-12-26", "Agents", "Changed: an agent paused by an administrator can only be resumed by an administrator. Its owner sees **Paused by an administrator**."),
     ("2026-12-26", "Blocks", "In the Video dialog, the file you chose stays in view after a look at the link tab."),
     ("2026-12-26", "Agile Planner", "An item that you make from the text of a page is listed right away among the work items in the details of the page."),
     ("2026-12-26", "Access requests", "The message about an approved request names the new role correctly, such as \"is now Editor\"."),
