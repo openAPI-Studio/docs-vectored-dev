@@ -122,13 +122,13 @@ AI = [
             ]),
             P("Whichever model you choose, Kee saves nothing by itself: a person looks through a draft or a proposal and decides."),
             H("Models that think first"),
-            P("Some models work a question through before they answer, and providers often count that as output. Drafts of tests leave room for it. Other tasks have shorter limits, which are the same for every model:"),
+            P("Some models work a question through before they answer, and providers often count that as output. Kee leaves room for that. The limits are the same for every model, and lower only when the model's **Maximum output tokens** is:"),
             TABLE(["Task", "Most output for each call to the model"], [
                 ["**Create tests with Kee**", "32,768 tokens"],
-                ["Ask Kee and Kee agents", "2,048 tokens"],
-                ["**Write the query**", "400 tokens"],
+                ["Ask Kee, Kee agents and Kee steps of automations", "16,384 tokens"],
+                ["**Write the query**", "8,192 tokens"],
             ]),
-            P("A model that thinks at length can reach the shorter limits before it has answered. If answers stop part way or queries come back empty, make a model that thinks less the default."),
+            P("A model that thinks at length can still reach a limit before it has answered. If answers stop part way or queries come back empty, check the model's **Maximum output tokens** first, then make a model that thinks less the default."),
             H("Models we tried"),
             P("In December 2026 we ran **Create tests with Kee** on two models with the settings above: short and long stories, a story in German, a story that tried to mislead Kee, and a description without a story."),
             TABLE(["Model", "Result"], [
