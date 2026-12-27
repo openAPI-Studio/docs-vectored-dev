@@ -1234,6 +1234,12 @@
         "file": "host.go"
       },
       {
+        "name": "DBUsage",
+        "decl": "func DBUsage() (*DBSize, error)",
+        "doc": "DBUsage returns the size of the plugin's database, as it is now. Needs requires.pluginApi: 10.",
+        "file": "host.go"
+      },
+      {
         "name": "DocSources",
         "decl": "func DocSources(space string) (json.RawMessage, error)",
         "doc": "DocSources says what documentation is indexed where the person can look (space \"\" for every space).",
@@ -1455,6 +1461,12 @@
         "decl": "type Content struct {\n\tType string `json:\"type\"` // \"text\"\n\tText string `json:\"text,omitempty\"`\n}",
         "doc": "Content is one block of a tool result.",
         "file": "guest.go"
+      },
+      {
+        "name": "DBSize",
+        "decl": "type DBSize struct {\n\tBytes      int64 `json:\"bytes\"`\n\tQuotaBytes int64 `json:\"quotaBytes\"`\n}",
+        "doc": "DBSize is how much the plugin's database holds, tables with their indexes, and its quota: past it only reads and deletes run.",
+        "file": "host.go"
       },
       {
         "name": "Delivery",
@@ -1954,6 +1966,7 @@
     "automation.trigger",
     "db.query",
     "db.tx",
+    "db.usage",
     "docs.get",
     "docs.search",
     "docs.sources",
