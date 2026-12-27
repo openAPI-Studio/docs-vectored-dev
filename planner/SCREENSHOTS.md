@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-394 screenshots. Save each one into `planner/assets/` using the
+400 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -862,6 +862,21 @@ realistic but fictional names and figures rather than real people's data.
       Making an audit pack of a round
 - [x] `tests-templates.png`
       Report templates and the list of fields
+
+## Tests settings for every space
+
+- [x] `tests-admin-overview.png`
+      The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes
+- [x] `tests-admin-rules.png`
+      The rules with who decides, and what a new space starts with
+- [x] `tests-admin-limits.png`
+      Limits with the most you can set, the highest use today and the exceptions
+- [x] `tests-left-out.png`
+      The run window: two files were left out, each with its reason
+- [x] `tests-admin-storage.png`
+      Storage: passed tests' evidence is to be kept for less long, and the page says what that deletes
+- [x] `tests-admin-access.png`
+      What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out
 
 ## Flow metrics & forecasts
 

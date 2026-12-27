@@ -1,5 +1,5 @@
 """Planner Tests, the built-in plugin: test cases, rounds, the run window, coverage, reports."""
-from engine import CODE, H, NOTE, P, SHOT, STEPS, TABLE, UL
+from engine import CODE, H, NOTE, P, SHOT, STEPS, TABLE, UL, WARN
 
 # The first step of every guide on the space's Tests page.
 OPEN = ("Open Tests|Open the space and choose **Tests** in its menu.", "plugin-entry.planner-tests-tests")
@@ -7,6 +7,10 @@ SETUP = [
     ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu. This needs **Set up testing**.", "space-tabs.settings"),
     ("Open Tests|Choose **Tests** under **Connections**.", "plugin-entry.planner-tests-space-settings"),
 ]
+
+
+# The first step of every guide on the administrators' page.
+ADMIN = "Open Tests in the configuration|An administrator opens **Administration**, then **Planner configuration → Tests**."
 
 
 def on(name):
@@ -70,6 +74,7 @@ TESTS = [
                 ["**Before a release goes out**", "The checks a release has to pass, and whether it is [held back](test-reports.html) until it does"],
                 ["**Rules for running tests**", "Whether a failed test needs a bug, a failed or blocked one a note, a result a build; whether testers may correct steps and set results by hand; whether a new version needs its review too; whether a fixed bug asks for a retest; whether testers are told about tests given to them; whether time is measured; whether a person [confirms the results of AI agents](test-api.html#ai-agents-as-testers) and whether agents may make tests ready"],
             ]),
+            P("A setting with a lock and **Set for every space** was decided by an administrator and can't be changed in the space. See [Tests settings for every space](test-administration.html)."),
             P("Results of tests are separate from the status of the work item. The status says how far the writing is (Draft, In review, Ready, Retired) and follows Planner's own workflow, which you can change like any other."),
             H("Permissions"),
             TABLE(["Permission", "Lets people", "Given to, in the default permission scheme"], [
@@ -111,8 +116,8 @@ TESTS = [
             P("Cards on boards and on Plan show how a story's tests stand, so a failing one is seen before the story is moved to done. A test shows its last result and a round how far it is."),
             H("Limits and data"),
             UL([
-                "200 steps and 100 data rows in a test; 10 reusable preconditions in a test and 1,000 in a space; 2,000 folders, 8 deep; 50 environments and 20 results of your own in a space; 10,000 tests times environments in a round; 20 rounds in one report; 50 files on a result, 100 MB each.",
-                "Versions, results and evidence live in the plugin's own part of the database, apart from work items. It may grow to 1,000 MB; an administrator can raise that on the plugin's page. Uninstalling the plugin asks whether to keep the data.",
+                "200 steps and 100 data rows in a test; 10 reusable preconditions in a test and 1,000 in a space; 2,000 folders, 8 deep; 50 environments and 20 results of your own in a space; 10,000 tests times environments in a round; 20 rounds in one report; 50 files on a result, 100 MB each. Administrators can [change most of these](test-administration.html#limits).",
+                "Versions, results and evidence live in the plugin's own part of the database, apart from work items. It may grow to 1,000 MB; an administrator can raise that on the plugin's page, and sees [how full it is](test-administration.html#storage). Uninstalling the plugin asks whether to keep the data.",
                 "Many people testing at once: an operator can let each server answer more of them at a time with the environment variables `PLUGIN_INSTANCES` (2) and `PLUGIN_MAX_CONCURRENT`.",
             ]),
         ])),
@@ -354,6 +359,7 @@ TESTS = [
             UL([
                 "The newest 500 builds of a space, for up to 90 days; tests of the code for 180 days after they were last sent. Results recorded in rounds stay.",
                 "Which tests passed, and how long they took. Of failed and skipped tests also the first 2,000 characters of their message, and of failed ones the last 4,000 characters of what they wrote (`system-out` and `system-err` in JUnit files), up to 1 MB in a build.", "Builds sent before the plugin was updated to 1.4.0 list only what failed or was skipped.",
+                "Administrators can [keep builds for longer](test-administration.html#storage), up to a year, or switch pipelines off.",
                 "One token may send 60 files a minute. What was sent and what became of it is listed under the tokens for 7 days.",
             ]),
         ])),
@@ -540,8 +546,93 @@ TESTS = [
                 "Make the report|Choose **Make the report** beside the template.",
             ], howto="use-your-own-report-template", task="Use your own Word or Excel template for reports"),
             CODE("Results of [[round.name]], build [[round.build]]\nPassed: [[total.passed]] of [[total.runs]] ([[total.passrate]])\n\n[[for each failed result]]\n[[test.key]] [[test.name]] on [[environment]]: [[result.name]]\n[[end]]"),
-            P("Each upload of a changed template becomes its next version. Templates for every space are managed in **Administration → Planner configuration → Test report templates**."),
+            P("Each upload of a changed template becomes its next version. Templates for every space are managed in **Administration → Planner configuration → Tests**, on the tab **Report templates**."),
             H("The Bugs page"),
             P("**Bugs** lists what testing found, open, waiting for a retest and closed, with the test and round each came from. They are ordinary bugs: they are on your boards and in every other report too."),
+        ])),
+    ("test-administration", dict(
+        label="Tests settings for every space", title="Tests settings for every space", icon="check",
+        desc="What administrators set for Planner Tests: rules for every space, limits, storage and how long evidence is kept, AI agents, pipelines and files",
+        keywords=["administrator", "limits", "quota", "storage", "retention", "evidence", "keep", "delete", "exception", "lock", "same everywhere", "ai agents", "pipelines", "file types", "weekly summary", "unsteady"],
+        blocks=[
+            P("Administrators decide once for every space how tests are run, how much may be stored and for how long. The page is under **Administration → Planner configuration → Tests** and needs **Manage Planner configuration**. Until you change something, everything works as it did before."),
+            SHOT("tests-admin-overview.png", "The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes"),
+            H("Overview"),
+            P("The overview counts the tests, rounds and evidence of each space and says when it last had a result. The counts are taken once an hour at most, and again when you open the page and they are old. **Last changes** shows who changed what on this page, from which value to which; **All changes** has the older ones, up to 2,000."),
+            P("Under **Which spaces may use Tests** choose **Only spaces I choose** to leave out the others: people there don't see Tests at all. A space you take out keeps its tests and results, and they are back as soon as you choose it again."),
+            H("Rules"),
+            SHOT("tests-admin-rules.png", "The rules with who decides, and what a new space starts with"),
+            TABLE(["Who decides", "What it means"], [
+                ["**Same everywhere**", "The rule holds in every space at once. Space admins see it with a lock and can't change it"],
+                ["**Spaces decide**", "A new space starts with it, and its admins can change it. Spaces that use Tests already keep what they have"],
+            ]),
+            STEPS([
+                ADMIN,
+                tab("rules", "Rules"),
+                "Set the rule|Switch the rule on or off under **Set to**, and choose **Same everywhere** or **Spaces decide**. **In your spaces** says in how many spaces it is on today.",
+                ("Save|Choose **Save**. It holds from then on; tests that are being run finish under the new rule.", on("admin-save")),
+            ], howto="set-test-rules-everywhere", task="Set the rules for running tests once for every space"),
+            P("**What a space starts with** holds four lists in the same way: environments, results of your own, causes of failures and the checks before a release goes out. With **Same everywhere** every space has the entries of your list. Environments and results a space already had stay on its old results but can't be chosen any more. When you rename an entry of such a list, it is renamed in every space."),
+            H("Limits"),
+            SHOT("tests-admin-limits.png", "Limits with the most you can set, the highest use today and the exceptions"),
+            TABLE(["Limit", "At first", "Most you can set"], [
+                ["Steps in one test", "200", "200"],
+                ["Rows of test data in one test", "100", "100"],
+                ["Environments in a space", "50", "100"],
+                ["Runs in one round (tests times environments)", "10,000", "20,000"],
+                ["Evidence files for one result", "50", "200"],
+                ["Size of one evidence file", "100 MB", "100 MB"],
+                ["Evidence in one space", "No limit of its own", "10,000 GB"],
+                ["Tests in one results file", "20,000", "20,000"],
+                ["Results files a minute, for each pipeline token", "60", "60"],
+            ]),
+            P("**A lower limit never removes anything.** A test that is longer already stays as it is and can be changed as long as it doesn't grow. Only new things over the limit are refused, and the message names the limit. **Highest today** warns when a space is close."),
+            STEPS([
+                ADMIN,
+                tab("limits", "Limits"),
+                "Change the value|Write the new value beside the limit. It can't be more than **Most you can set**.",
+                ("Save|Choose **Save**.", on("admin-save")),
+                ("Or make an exception|For one space only, choose **Add an exception**, then the space, the limit and its value.", on("admin-except")),
+            ], howto="set-test-limits", task="Change a limit of Tests for every space or for one"),
+            P("A tester who adds a file that is too large or of a kind that isn't allowed reads the reason beside the file. The other files and the result are saved."),
+            SHOT("tests-left-out.png", "The run window: two files were left out, each with its reason"),
+            H("Storage"),
+            P("**Storage** shows how full the two places are and which spaces hold the most evidence. Switch on **Tell administrators when space runs out** to get a notification once a share you choose is used. The two sizes themselves are changed on the plugin's own page under **Administration → System and access → Plugins**."),
+            SHOT("tests-admin-storage.png", "Storage: passed tests' evidence is to be kept for less long, and the page says what that deletes"),
+            TABLE(["What", "At first", "You can choose"], [
+                ["Evidence of tests that passed or were skipped, in finished rounds", "Always", "30 days to 5 years"],
+                ["Evidence of tests that failed or were blocked, in finished rounds", "Always", "30 days to 5 years"],
+                ["Results from pipelines", "90 days", "30 days to a year"],
+                ["Coverage day by day", "2 years", "90 days to 5 years, or always"],
+                ["Results, versions and who did what", "Always", "Nothing: they are never removed"],
+            ]),
+            STEPS([
+                ADMIN,
+                tab("storage", "Storage"),
+                "Choose how long|Under **How long things are kept** choose a time. The page says how many files it deletes, how much that frees and from when.",
+                "Look at them first|Choose **See the rounds**, or **Download the list** for a CSV file with every file, its round and its test.",
+                "Delete from tonight|Choose **Delete from tonight**. Until the night you can still set the time back.",
+            ], howto="free-test-storage", task="Remove old evidence of tests to free storage"),
+            WARN("Evidence that was removed can't be brought back. The result stays, and says that its evidence was removed and when."),
+            UL([
+                "The time counts from the day the round was finished. Rounds that are open are never touched.",
+                "A round whose evidence must stay, for an audit for example, is marked with **Keep the evidence** in the menu of the round. This needs **Plan tests**.",
+                "Evidence of tests run outside a round, of tests in the trash and of tests with a security level stays.",
+            ]),
+            H("AI and pipelines"),
+            SHOT("tests-admin-access.png", "What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out"),
+            TABLE(["Setting", "What it does"], [
+                ["**AI agents may run tests**", "Off: agents can still read tests, but take no runs and record no results"],
+                ["**A person confirms the results of AI agents**, **AI agents may make tests ready**", "The two rules of a space, here for all of them"],
+                ["**An agent keeps a test for**", "After so many minutes without a sign of the agent, somebody else can take the run. 30 at first"],
+                ["**Create tests with Kee**", "Off: the button is gone in every space. **Tests in one draft** is how many Kee writes at once, at most 10"],
+                ["**Pipelines may send results**", "Off: every results file is refused, and the pipeline is told why"],
+                ["**Programs may change tests through the API**", "Off: the [REST API](test-api.html) only reads tests"],
+                ["**Files as evidence**", "Every kind Planner allows as an attachment, or only the kinds you tick"],
+                ["**Tests that need attention**", "How many changes between passed and failed in the last 20 results make a test **Unsteady** (3 at first), and after how many days without a result it is listed as not run (90 at first)"],
+                ["**Weekly summary**", "The day and hour (UTC) it goes to the people who asked for it. Monday at 06:00 at first"],
+            ]),
+            H("Report templates"),
+            P("The last tab holds the Word and Excel templates every space can use. See [Your own Word or Excel file](test-reports.html#your-own-word-or-excel-file)."),
         ])),
 ]

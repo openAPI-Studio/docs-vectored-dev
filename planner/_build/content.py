@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-27", "Tests", "Planner Tests 1.8.0: administrators set rules, limits, storage and what AI agents and pipelines may do once for every space, choose which spaces use Tests and how long evidence is kept. Nothing changes until they do. An administrator updates the plugin under **Plugins**. See [Tests settings for every space](test-administration.html)."),
     ("2026-12-27", "Stand-ups", "**Live stand-ups**: start one for everyone, and all see the same person's turn, the timer and the notes at the same time. Notes become comments, blockers, follow-ups or a new assignee when the host saves, and the summary is kept and posted to Slack or Teams. Kanban boards have stand-ups too. See [Stand-ups](standup.html)."),
     ("2026-12-27", "Stand-ups", "**Written check-ins**: on the days you choose, the team is asked what moved, what is next and what is in the way, in Agile Planner, Slack or Teams. See [Written check-ins](standup.html#written-check-ins)."),
     ("2026-12-27", "Kee", "**Kee as administrator**: Kee can prepare changes to workflows, fields, work types, roles, members, schemes and space settings as cards you check and apply. It is off until an administrator switches it on. See [Kee as administrator](kee.html#kee-as-administrator)."),
