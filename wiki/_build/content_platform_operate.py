@@ -208,6 +208,7 @@ _PLATFORM_EVENTS = [
         ['`service_account.create`', 'before, after', 'yes · policies', 'A service account is created: a non-human user OAuth applications can act as (client credentials).'],
         ['`service_account.delete`', 'before, after', 'yes · policies', 'A service account is deleted; applications acting as it stop working.'],
         ['`service_account.update`', 'before, after', 'yes · policies', 'A service account is renamed, gets another role, or is disabled or enabled.'],
+        ['`sso.identity.unlink`', 'before, after', 'yes', "An administrator removes a person's single sign-on link to an identity provider"],
         ['`sso.enforcement.update`', 'before, after', 'yes', 'Requiring single sign-on is turned on or off, or the super-admin password exception changes.'],
         ['`sso.provider.create`', 'before, after', 'yes', 'An identity provider for single sign-on is added.'],
         ['`sso.provider.delete`', 'before, after', 'yes', 'An identity provider is removed; its users can no longer sign in through it.'],

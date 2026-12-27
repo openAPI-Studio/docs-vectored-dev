@@ -80,7 +80,7 @@ SEARCH_TAB = [
             P("Needs a Pro or Enterprise licence; row selection is left out otherwise. Tick results, or choose **Select all** in the bar that appears to take every result of the search, up to 10,000 items. You need **Change many items at once** (`items:bulk_change`) in every space of the selected items."),
             SHOT("search-selection-bar.png", "Five ticked results and the bar with Status, Assignee, Priority, Sprint, Edit fields and More"),
             TABLE(["In the bar", "What it does"], [
-                ["**Status**", "Moves the items to a status. When the selection uses several workflows, pick one for each; beside a status is how many items can move there now, and the fields the move asks for are shown."],
+                ["**Status**", "Moves the items to a status. When the selection uses several workflows, pick one for each; beside a status is how many items can move there now, and what the move asks for is asked once for all of them. An answer goes on every item; one you leave empty keeps what each item has."],
                 ["**Assignee**, **Priority**, **Sprint**", "Opens **Edit fields** with that field."],
                 ["**Edit fields**", "Changes any number of fields at once, built-in and custom, and can add the same comment to every item. What you can do depends on the field, see below."],
                 ["**More**", "Change work type, move to another space, copy, link to an item, add a comment, watch or stop watching, run an automation, create [Wiki](wiki-integration.html) pages, delete (to the space's trash)."],

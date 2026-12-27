@@ -941,6 +941,7 @@ window.VC_NEW = {
    "automations": "2026-12-23",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
+   "how-planner-is-set-up": "2026-12-27",
    "how-tos-and-show-me": "2026-12-22"
   },
   "planner/docs/link-types.html": {
@@ -1052,6 +1053,7 @@ window.VC_NEW = {
    "child-items-on-the-page": "2026-12-24",
    "creating-a-work-item": "2026-12-06",
    "fields-on-the-page": "2026-12-24",
+   "locked-items": "2026-12-27",
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
    "the-item-page": "2026-12-06",
@@ -1067,6 +1069,7 @@ window.VC_NEW = {
    "asks-for": "2026-12-26",
    "checked-first": "2026-12-26",
    "formulas": "2026-12-26",
+   "lock-items-in-a-status": "2026-12-27",
    "moves": "2026-12-26",
    "only-shown-when": "2026-12-26",
    "publish": "2026-12-26",
