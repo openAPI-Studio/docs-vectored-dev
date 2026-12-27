@@ -18,6 +18,7 @@ from content_time import TIME
 from content_shell import SHELL
 from content_planning import PLANNING
 from content_dashboards import DASHBOARDS
+from content_postquantum import POST_QUANTUM
 from content_search import SEARCH_TAB, CLEANUP
 from content_productivity import PRODUCTIVITY
 from content_ai import AI
@@ -44,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-27", "Security", "New guide: [Post-quantum security](post-quantum-security.html) explains which connections are protected against future quantum computers, and how to have your reverse proxy accept only those."),
     ("2026-12-27", "Kee", "Kee knows how Agile Planner is set up: workflows and their rules, fields, layouts, work types, roles, who can do what, and which spaces share a scheme. Ask why an item can't move or what a change would affect. See [How Planner is set up](kee.html#how-planner-is-set-up)."),
     ("2026-12-27", "Automations", "Fixed: the **Item** filter of the automation run log finds the runs of an item. It used to show none."),
     ("2026-12-26", "Spaces", "Fixed: people who read a public space without being members, signed in or not, no longer see the assignee, reporter and creator of its items unless the field layout shows them to **Public readers**. An item's history tells them \"Team member\" instead of who made a change, and boards, sprints and workload reports no longer tell them who has how much work. See [Who can see a space](spaces.html#who-can-see-a-space)."),
@@ -414,4 +416,4 @@ CHANGELOG_PAGE = [
 PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
          + AGENTS + PLUGINS + CHECKLISTS + TESTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
-         + CHANGELOG_PAGE)
+         + POST_QUANTUM + CHANGELOG_PAGE)

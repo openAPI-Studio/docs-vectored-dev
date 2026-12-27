@@ -30,7 +30,7 @@ MOVED = [
 ADMIN_NEW = [
     "index", "install-planning", "install", "helm-chart", "environment-variables", "setup-wizard", "headless-setup",
     "settings-reference", "access-overview", "security-hardening", "upgrades", "known-issues", "faq", "support",
-    "alert-tuning", "database-credentials", "encryption-key", "migrate-from-nexus",
+    "alert-tuning", "database-credentials", "encryption-key", "post-quantum-security", "migrate-from-nexus",
 ]
 
 # In docs/, listed in both sidebars.
@@ -60,7 +60,7 @@ ADMIN_GROUPS = [
     ("Configure", ["settings-reference", "access-overview", "users-and-directories", "single-sign-on", "oauth-applications", "api-tokens",
                    "rate-limits", "storage", "database-credentials", "email", "branding-and-banners"]),
     ("Repositories", ["spaces", "repositories", "upstreams", "repository-settings"]),
-    ("Security", ["security-hardening", "two-step-verification", "quarantine", "blocklist", "integrity", "sbom", "vibe-artifacts",
+    ("Security", ["security-hardening", "post-quantum-security", "two-step-verification", "quarantine", "blocklist", "integrity", "sbom", "vibe-artifacts",
                   "policies", "logging-and-audit"]),
     ("Security advisories", ["advisories", "advisory-adalflow-hijacked-release", "advisory-pymilvus-hijacked-release", "advisory-pypi-wallet-stealer-packages", "advisory-pypi-fake-anthropic-packages", "advisory-zotero-mcp-server-hijacked-release", "advisory-pyxcp-hijacked-release", "advisory-pypi-devgating-malware", "advisory-gguf-chat-template-malware", "security-advisories"]),
     ("Operate", ["system-check", "alert-tuning", "monitoring", "backups", "upgrades", "scheduler", "alerts-admin", "events",

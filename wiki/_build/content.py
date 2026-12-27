@@ -17,6 +17,7 @@ from content_platform_config import PLATFORM_CONFIG
 from content_platform_operate import PLATFORM_OPERATE
 from content_database import DATABASE
 from content_twostep import TWO_STEP
+from content_postquantum import POST_QUANTUM
 from content_encryptionkey import ENCRYPTION_KEY
 from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
@@ -27,6 +28,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-27", "Security", "New guide: [Post-quantum security](post-quantum-security.html) explains which connections are protected against future quantum computers, and how to have your reverse proxy accept only those."),
     ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
     ("2026-12-26", "Security", "The live-updates connection now accepts only the product's own pages and closes within a minute after its session ends. An application's access token, an endpoint key and token introspection stop working while their owner must change a temporary password, as API tokens already did."),
     ("2026-12-26", "Users", "An administrator can remove a person's single sign-on link from the user's page (**Single sign-on** card, **Unlink**), so someone whose account at the identity provider was made again can sign in. Raises the new event `sso.identity.unlink`."),
@@ -360,4 +362,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + POST_QUANTUM + CHANGELOG_PAGE

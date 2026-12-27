@@ -275,6 +275,7 @@
   <url><loc>https://docs.vectored.dev/depotex/admin/single-sign-on.html</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/depotex/admin/database-credentials.html</loc><lastmod>2026-11-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/depotex/admin/encryption-key.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/depotex/admin/post-quantum-security.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/depotex/admin/migrate-from-nexus.html</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/depotex/admin/storage.html</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/depotex/admin/support.html</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
@@ -398,6 +399,7 @@
   <url><loc>https://docs.vectored.dev/wiki/admin/single-sign-on.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/database-credentials.html</loc><lastmod>2026-11-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/encryption-key.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/admin/post-quantum-security.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/storage.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/support.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/admin/system-check.html</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
@@ -492,6 +494,7 @@
   <url><loc>https://docs.vectored.dev/planner/docs/program-groups.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/portfolios.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/chat-apps.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/post-quantum-security.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/ai-tools.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/developers/docs/extend-a-product.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
