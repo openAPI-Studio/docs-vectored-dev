@@ -107,6 +107,13 @@ COLLAB = [
                 "The built-in scheme can't be deleted. A scheme spaces use can't be deleted until they pick another.",
             ]),
             SHOT("settings-notification-schemes.png", "Planner configuration → Notification schemes with the change-by-recipient grid"),
+            H("Step by step"),
+            STEPS([
+                ("Open Notification schemes|Open **Administration**, then **Planner configuration → Notification schemes**.", "admin-settings-nav.notification-schemes"),
+                "Pick a scheme|Choose the scheme your spaces use. **New scheme** starts a new one.",
+                "Tick who is told|For each kind of change, tick the people: the assignee, the reporter, the people watching and so on. Each person can still turn a kind off for themselves.",
+                ("Save|Every space on the scheme follows it from now on.", "admin-notification-schemes.save"),
+            ], howto="choose-who-is-notified", task="Choose who gets notified when an item changes"),
             H("Events"),
             P("`notification_scheme.create`, `notification_scheme.update` and `notification_scheme.delete`, before (a policy can refuse) and after. See [Events](events.html#configuration)."),
         ])),
@@ -121,5 +128,11 @@ COLLAB = [
             P("A change raises `planner.attachment_settings.update`, before (a policy can refuse) and after."),
             H("Missing files"),
             P("[Configuration health](configuration-health.html#integrity-checks) checks for attachments whose file is gone from storage. **Repair** removes those attachments, and only while the server can verify it is reading your installation's storage."),
+            H("Step by step"),
+            STEPS([
+                ("Open Attachments|Open **Administration**, then **Planner configuration → Attachments**.", "admin-settings-nav.attachments"),
+                "Set the limits|Enter the **Largest file (MB)**, from 1 to 200, and the **Blocked extensions**, such as exe or bat.",
+                ("Save|Files already attached stay.", "admin-attachments.save"),
+            ], howto="limit-attachments", task="Set how large attachments may be and which files are refused"),
         ])),
 ]

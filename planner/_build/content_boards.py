@@ -77,5 +77,12 @@ BOARDS = [
                 ["Run estimation (`estimation:run`)", "Contributor", "Start and vote in team estimation"],
                 ["Transition items (`items:transition`)", "Contributor", "Move cards between columns"],
             ]),
+            H("Step by step"),
+            STEPS([
+                ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu.", "space-tabs.settings"),
+                ("Open Default board|Choose **How work runs → Default board** in the menu.", "space-settings-menu.default-board"),
+                ("Pick the board|It is one of the space's boards.", "setup-default-board.board"),
+                ("Save|Everyone in the space sees that board on the tab.", "setup-default-board.save"),
+            ], howto="choose-a-spaces-main-board", task="Choose which board opens on a space’s Sprint or Flow tab"),
         ])),
 ]

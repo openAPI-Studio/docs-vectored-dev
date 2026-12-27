@@ -405,6 +405,15 @@ BASICS = [
                 "The product draws the shapes in the person's theme; none of your code runs for them. Without `loading` it draws a title and lines.",
                 "If the page reads data before it can draw, connect with `connect({ hold: true })` and call `dx.drawn()` after the first drawing. People then see one loading state, not two. After 10 seconds the page is shown in any case.",
             ]),
+            H("Guides that point at your controls"),
+            P("Kee, the assistant, can walk a person through a task and point at each control on the way (**Show me**). To let it point at a control on your screen, give the control a name:"),
+            CODE("<button data-guide=\"new-report\">New report</button>"),
+            UL([
+                "Names are lower-case words with hyphens, up to 64 characters. The first element with the name that is drawn is the one; while a dialog is open, only what is in it counts.",
+                "There is nothing to call. With `requires.pluginApi: 9`, the SDK (1.11.0) finds the control, brings it into view, tells the product where it is and says when the person used it. The product draws the ring around it.",
+                "The product learns only the control's place and that it was used, never what is in your page.",
+                "A guide's steps name your controls as `plugin-page.new-report`. Today guides come from the product's own documentation, so this is for plugins that ship with a product.",
+            ]),
             H("Looking like the product"),
             UL([
                 "Style only with the product's `--dx-*` variables (`--dx-color-text`, `--dx-color-primary`, `--dx-space-4`…). `connect()` sets them on the page and updates them when the person switches between light, dark and high contrast. `kit.css` styles common elements with them.",

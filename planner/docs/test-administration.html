@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests settings for every space — Agile Planner Docs</title>
+  <meta name="description" content="What administrators set for Planner Tests: rules for every space, limits, storage and how long evidence is kept, AI agents, pipelines and files">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Tests settings for every space</h1>
+      <p class="vc-lede">What administrators set for Planner Tests: rules for every space, limits, storage and how long evidence is kept, AI agents, pipelines and files</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Administrators decide once for every space how tests are run, how much may be stored and for how long. The page is under <strong class="text-text">Administration → Planner configuration → Tests</strong> and needs <strong class="text-text">Manage Planner configuration</strong>. Until you change something, everything works as it did before.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-admin-overview.png" alt="The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-admin-overview.png</p>
+          <p class="text-xs text-muted max-w-md">The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes</figcaption>
+      </figure>
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">The overview counts the tests, rounds and evidence of each space and says when it last had a result. The counts are taken once an hour at most, and again when you open the page and they are old. <strong class="text-text">Last changes</strong> shows who changed what on this page, from which value to which; <strong class="text-text">All changes</strong> has the older ones, up to 2,000.</p>
+      <p class="text-muted mb-4">Under <strong class="text-text">Which spaces may use Tests</strong> choose <strong class="text-text">Only spaces I choose</strong> to leave out the others: people there don't see Tests at all. A space you take out keeps its tests and results, and they are back as soon as you choose it again.</p>
+      <h2 id="rules" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Rules</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-admin-rules.png" alt="The rules with who decides, and what a new space starts with" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-admin-rules.png</p>
+          <p class="text-xs text-muted max-w-md">The rules with who decides, and what a new space starts with</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The rules with who decides, and what a new space starts with</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Who decides</th><th>What it means</th></tr></thead><tbody><tr><td><strong class="text-text">Same everywhere</strong></td><td>The rule holds in every space at once. Space admins see it with a lock and can't change it</td></tr><tr><td><strong class="text-text">Spaces decide</strong></td><td>A new space starts with it, and its admins can change it. Spaces that use Tests already keep what they have</td></tr></tbody></table></div>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests in the configuration</span> &mdash; An administrator opens <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Tests</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Rules</span> &mdash; Choose the tab <strong class="text-text">Rules</strong>.</li><li class="pl-2"><span class="text-text font-medium">Set the rule</span> &mdash; Switch the rule on or off under <strong class="text-text">Set to</strong>, and choose <strong class="text-text">Same everywhere</strong> or <strong class="text-text">Spaces decide</strong>. <strong class="text-text">In your spaces</strong> says in how many spaces it is on today.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Save</strong>. It holds from then on; tests that are being run finish under the new rule.</li></ol>
+      <p class="text-muted mb-4"><strong class="text-text">What a space starts with</strong> holds four lists in the same way: environments, results of your own, causes of failures and the checks before a release goes out. With <strong class="text-text">Same everywhere</strong> every space has the entries of your list. Environments and results a space already had stay on its old results but can't be chosen any more. When you rename an entry of such a list, it is renamed in every space.</p>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Limits</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-admin-limits.png" alt="Limits with the most you can set, the highest use today and the exceptions" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-admin-limits.png</p>
+          <p class="text-xs text-muted max-w-md">Limits with the most you can set, the highest use today and the exceptions</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Limits with the most you can set, the highest use today and the exceptions</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Limit</th><th>At first</th><th>Most you can set</th></tr></thead><tbody><tr><td>Steps in one test</td><td>200</td><td>200</td></tr><tr><td>Rows of test data in one test</td><td>100</td><td>100</td></tr><tr><td>Environments in a space</td><td>50</td><td>100</td></tr><tr><td>Runs in one round (tests times environments)</td><td>10,000</td><td>20,000</td></tr><tr><td>Evidence files for one result</td><td>50</td><td>200</td></tr><tr><td>Size of one evidence file</td><td>100 MB</td><td>100 MB</td></tr><tr><td>Evidence in one space</td><td>No limit of its own</td><td>10,000 GB</td></tr><tr><td>Tests in one results file</td><td>20,000</td><td>20,000</td></tr><tr><td>Results files a minute, for each pipeline token</td><td>60</td><td>60</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">A lower limit never removes anything.</strong> A test that is longer already stays as it is and can be changed as long as it doesn't grow. Only new things over the limit are refused, and the message names the limit. <strong class="text-text">Highest today</strong> warns when a space is close.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests in the configuration</span> &mdash; An administrator opens <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Tests</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Limits</span> &mdash; Choose the tab <strong class="text-text">Limits</strong>.</li><li class="pl-2"><span class="text-text font-medium">Change the value</span> &mdash; Write the new value beside the limit. It can't be more than <strong class="text-text">Most you can set</strong>.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Choose <strong class="text-text">Save</strong>.</li><li class="pl-2"><span class="text-text font-medium">Or make an exception</span> &mdash; For one space only, choose <strong class="text-text">Add an exception</strong>, then the space, the limit and its value.</li></ol>
+      <p class="text-muted mb-4">A tester who adds a file that is too large or of a kind that isn't allowed reads the reason beside the file. The other files and the result are saved.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-left-out.png" alt="The run window: two files were left out, each with its reason" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-left-out.png</p>
+          <p class="text-xs text-muted max-w-md">The run window: two files were left out, each with its reason</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The run window: two files were left out, each with its reason</figcaption>
+      </figure>
+      <h2 id="storage" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Storage</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Storage</strong> shows how full the two places are and which spaces hold the most evidence. Switch on <strong class="text-text">Tell administrators when space runs out</strong> to get a notification once a share you choose is used. The two sizes themselves are changed on the plugin's own page under <strong class="text-text">Administration → System and access → Plugins</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-admin-storage.png" alt="Storage: passed tests&#x27; evidence is to be kept for less long, and the page says what that deletes" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-admin-storage.png</p>
+          <p class="text-xs text-muted max-w-md">Storage: passed tests' evidence is to be kept for less long, and the page says what that deletes</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Storage: passed tests' evidence is to be kept for less long, and the page says what that deletes</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>What</th><th>At first</th><th>You can choose</th></tr></thead><tbody><tr><td>Evidence of tests that passed or were skipped, in finished rounds</td><td>Always</td><td>30 days to 5 years</td></tr><tr><td>Evidence of tests that failed or were blocked, in finished rounds</td><td>Always</td><td>30 days to 5 years</td></tr><tr><td>Results from pipelines</td><td>90 days</td><td>30 days to a year</td></tr><tr><td>Coverage day by day</td><td>2 years</td><td>90 days to 5 years, or always</td></tr><tr><td>Results, versions and who did what</td><td>Always</td><td>Nothing: they are never removed</td></tr></tbody></table></div>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests in the configuration</span> &mdash; An administrator opens <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Tests</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Storage</span> &mdash; Choose the tab <strong class="text-text">Storage</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose how long</span> &mdash; Under <strong class="text-text">How long things are kept</strong> choose a time. The page says how many files it deletes, how much that frees and from when.</li><li class="pl-2"><span class="text-text font-medium">Look at them first</span> &mdash; Choose <strong class="text-text">See the rounds</strong>, or <strong class="text-text">Download the list</strong> for a CSV file with every file, its round and its test.</li><li class="pl-2"><span class="text-text font-medium">Delete from tonight</span> &mdash; Choose <strong class="text-text">Delete from tonight</strong>. Until the night you can still set the time back.</li></ol>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">Evidence that was removed can't be brought back. The result stays, and says that its evidence was removed and when.</p></div>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The time counts from the day the round was finished. Rounds that are open are never touched.</li><li>A round whose evidence must stay, for an audit for example, is marked with <strong class="text-text">Keep the evidence</strong> in the menu of the round. This needs <strong class="text-text">Plan tests</strong>.</li><li>Evidence of tests run outside a round, of tests in the trash and of tests with a security level stays.</li></ul>
+      <h2 id="ai-and-pipelines" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. AI and pipelines</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-admin-access.png" alt="What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-admin-access.png</p>
+          <p class="text-xs text-muted max-w-md">What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">AI agents may run tests</strong></td><td>Off: agents can still read tests, but take no runs and record no results</td></tr><tr><td><strong class="text-text">A person confirms the results of AI agents</strong>, <strong class="text-text">AI agents may make tests ready</strong></td><td>The two rules of a space, here for all of them</td></tr><tr><td><strong class="text-text">An agent keeps a test for</strong></td><td>After so many minutes without a sign of the agent, somebody else can take the run. 30 at first</td></tr><tr><td><strong class="text-text">Create tests with Kee</strong></td><td>Off: the button is gone in every space. <strong class="text-text">Tests in one draft</strong> is how many Kee writes at once, at most 10</td></tr><tr><td><strong class="text-text">Pipelines may send results</strong></td><td>Off: every results file is refused, and the pipeline is told why</td></tr><tr><td><strong class="text-text">Programs may change tests through the API</strong></td><td>Off: the <a href="test-api.html" class="text-cta hover:underline">REST API</a> only reads tests</td></tr><tr><td><strong class="text-text">Files as evidence</strong></td><td>Every kind Planner allows as an attachment, or only the kinds you tick</td></tr><tr><td><strong class="text-text">Tests that need attention</strong></td><td>How many changes between passed and failed in the last 20 results make a test <strong class="text-text">Unsteady</strong> (3 at first), and after how many days without a result it is listed as not run (90 at first)</td></tr><tr><td><strong class="text-text">Weekly summary</strong></td><td>The day and hour (UTC) it goes to the people who asked for it. Monday at 06:00 at first</td></tr></tbody></table></div>
+      <h2 id="report-templates" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Report templates</h2>
+      <p class="text-muted mb-4">The last tab holds the Word and Excel templates every space can use. See <a href="test-reports.html#your-own-word-or-excel-file" class="text-cta hover:underline">Your own Word or Excel file</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,5 +1,26 @@
 """Planner Tests, the built-in plugin: test cases, rounds, the run window, coverage, reports."""
-from engine import CODE, H, NOTE, P, SHOT, STEPS, TABLE, UL
+from engine import CODE, H, NOTE, P, SHOT, STEPS, TABLE, UL, WARN
+
+# The first step of every guide on the space's Tests page.
+OPEN = ("Open Tests|Open the space and choose **Tests** in its menu.", "plugin-entry.planner-tests-tests")
+SETUP = [
+    ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu. This needs **Set up testing**.", "space-tabs.settings"),
+    ("Open Tests|Choose **Tests** under **Connections**.", "plugin-entry.planner-tests-space-settings"),
+]
+
+
+# The first step of every guide on the administrators' page.
+ADMIN = "Open Tests in the configuration|An administrator opens **Administration**, then **Planner configuration → Tests**."
+
+
+def on(name):
+    """A control of the plugin's own page (data-guide in its source)."""
+    return f"plugin-page.{name}"
+
+
+def tab(name, label):
+    return (f"Open {label}|Choose the tab **{label}**.", on(f"tab-{name}"))
+
 
 TESTS = [
     ("tests", dict(
@@ -27,13 +48,24 @@ TESTS = [
             H("Turn it on"),
             STEPS([
                 "Install the plugin|An administrator opens **Administration → System and access → Plugins**, chooses **Browse built-in plugins**, installs **Planner Tests** and approves its permissions.",
-                "Turn it on in a space|A space admin opens **Space setup → Space plugins** and turns on what Planner Tests offers.",
-                "Add the work types|On the same page, under **Configuration packs**, choose **Review** next to **Testing work types** and apply it. It adds the types **Test case**, **Shared steps** and **Test round**, a review workflow for them, and links from a test to what it checks and to the bugs it finds. This needs **Manage Planner configuration** too.",
-                "Name your environments|Open **Space setup → Tests** and add the browsers, devices or servers you test on.",
-            ]),
+                ("Turn it on in a space|A space admin opens **Space setup**, chooses **Space plugins** and turns on what Planner Tests offers.", "space-settings-menu.plugins"),
+                ("Add the work types|On the same page, under **Configuration packs**, choose **Review** next to **Testing work types** and apply it. It adds the types **Test case**, **Shared steps** and **Test round**, a review workflow for them, and links from a test to what it checks and to the bugs it finds. This needs **Manage Planner configuration** too.", "setup-plugins.packs"),
+                ("Name your environments|Open **Space setup → Tests** and add the browsers, devices or servers you test on.", "plugin-entry.planner-tests-space-settings"),
+            ], howto="turn-on-tests", task="Turn on Tests in a space"),
             P("The space's roles get the plugin's permissions within about a minute. Test cases, shared steps and rounds stay off Plan and boards and don't count in velocity, burndown or flow figures. Bugs are ordinary work items and count like any other."),
             H("Settings of a space"),
+            STEPS([
+                *SETUP,
+                ("Add one|Under **Environments** choose **Add an environment**, name it and pick its icon.", on("envs-add")),
+                ("Save|Choose **Save** in that box. One you take out later stays on old results.", on("envs-save")),
+            ], howto="set-up-test-environments", task="Set up what tests run on: browsers, devices, servers"),
             SHOT("tests-settings.png", "Space setup → Tests with environments, results, causes and rules"),
+            STEPS([
+                *SETUP,
+                ("Add a result of your own|Under **Results** choose **Add a result**, name it and say which of the four it counts as. Choose **Save**.", on("results-add")),
+                ("Set the rules|Tick the **Rules for running tests** that should hold, such as a bug for every failed test. Each tick is saved at once.", on("rules")),
+                ("Choose the release checks|Tick what must be true under **Before a release goes out**, and **Hold a release back until these checks are fulfilled** if a release may not go out before.", on("release-checks")),
+            ], howto="set-test-rules", task="Change the results, rules and release checks of testing in a space"),
             TABLE(["Setting", "What it does"], [
                 ["**Environments**", "What a round can run on. One you take out stays on old results"],
                 ["**Results**", "Passed, Failed, Blocked and Skipped are always there. Add your own, such as **Passed with remarks**, and choose which of the four each counts as in totals and reports. With **Also for steps** testers can give it to a single step too"],
@@ -42,6 +74,7 @@ TESTS = [
                 ["**Before a release goes out**", "The checks a release has to pass, and whether it is [held back](test-reports.html) until it does"],
                 ["**Rules for running tests**", "Whether a failed test needs a bug, a failed or blocked one a note, a result a build; whether testers may correct steps and set results by hand; whether a new version needs its review too; whether a fixed bug asks for a retest; whether testers are told about tests given to them; whether time is measured; whether a person [confirms the results of AI agents](test-api.html#ai-agents-as-testers) and whether agents may make tests ready"],
             ]),
+            P("A setting with a lock and **Set for every space** was decided by an administrator and can't be changed in the space. See [Tests settings for every space](test-administration.html)."),
             P("Results of tests are separate from the status of the work item. The status says how far the writing is (Draft, In review, Ready, Retired) and follows Planner's own workflow, which you can change like any other."),
             H("Permissions"),
             TABLE(["Permission", "Lets people", "Given to, in the default permission scheme"], [
@@ -71,14 +104,20 @@ TESTS = [
             H("Automation"),
             P("[Automation rules](automation.html) can start when a test failed, when a work item's tests fail or it is covered now, when every test of a round is done, when a round is finished or when a build was read. They can add a work item's tests to a round, start a round from a plan or ask for tests to be run again, and check whether a work item is covered or a release is ready. The rule acts with the permissions of the account it runs as."),
             H("Kee and AI agents"),
-            P("[Kee](kee.html) can find and read tests, say what is tested and what a release still misses, and tell you what you have left to run. It can also draft tests from a story's **Done when** list, rewrite the steps of a draft, start a round from a plan or copy one and record a result you describe. You see each change first and apply it. Drafted tests wait for a person to mark them ready, and a result recorded this way says so."),
+            P("[Kee](kee.html) can find and read tests, say what is tested and what a release still misses, and tell you what you have left to run. It can also draft tests from a story's **Done when** list, rewrite the steps of a draft, start a round from a plan or copy one and record a result you describe. Ask it to tidy up: it finds tests in no folder, without steps, without a work item they check, never run or named twice, and moves, links or retires them and makes folders. It answers every report of the **Reports** tab in plain words (\"what is in the way of 4.2?\"), and for an import it matches the columns of your file and opens the page where you start it. You see each change first and apply it. Drafted tests wait for a person to mark them ready, and a result recorded this way says so."),
             P("[AI agents](agents.html) with an account of their own can also be testers: they take the runs you give them, go through the steps, attach what they saw and raise bugs. See [Tests through the API and AI agents](test-api.html)."),
             H("On cards"),
+            STEPS([
+                "Open the story|Open the work item. Its **Tests** section shows the tests that check it.",
+                ("Link one that is there|Choose **Link a test** and find it.", on("section-link")),
+                ("Or write one|Choose **New test**, name it and choose **Create**. It opens for its steps.", on("section-new")),
+                ("Or have Kee draft them|Choose **Create tests with Kee** and keep the drafts you want.", on("section-kee")),
+            ], howto="add-a-test-to-a-story", task="Add tests to a story, from the story"),
             P("Cards on boards and on Plan show how a story's tests stand, so a failing one is seen before the story is moved to done. A test shows its last result and a round how far it is."),
             H("Limits and data"),
             UL([
-                "200 steps and 100 data rows in a test; 10 reusable preconditions in a test and 1,000 in a space; 2,000 folders, 8 deep; 50 environments and 20 results of your own in a space; 10,000 tests times environments in a round; 20 rounds in one report; 50 files on a result, 100 MB each.",
-                "Versions, results and evidence live in the plugin's own part of the database, apart from work items. It may grow to 1,000 MB; an administrator can raise that on the plugin's page. Uninstalling the plugin asks whether to keep the data.",
+                "200 steps and 100 data rows in a test; 10 reusable preconditions in a test and 1,000 in a space; 2,000 folders, 8 deep; 50 environments and 20 results of your own in a space; 10,000 tests times environments in a round; 20 rounds in one report; 50 files on a result, 100 MB each. Administrators can [change most of these](test-administration.html#limits).",
+                "Versions, results and evidence live in the plugin's own part of the database, apart from work items. It may grow to 1,000 MB; an administrator can raise that on the plugin's page, and sees [how full it is](test-administration.html#storage). Uninstalling the plugin asks whether to keep the data.",
                 "Many people testing at once: an operator can let each server answer more of them at a time with the environment variables `PLUGIN_INSTANCES` (2) and `PLUGIN_MAX_CONCURRENT`.",
             ]),
         ])),
@@ -90,11 +129,14 @@ TESTS = [
             P("Tests live in the **Library** on the space's **Tests** tab, in folders. The lists below the folders find what needs attention: shared steps, preconditions, tests that check nothing, tests not run in 90 days and retired ones."),
             H("Write a test"),
             STEPS([
-                "Create it|Choose **New test → Write a test**, name what it checks and choose its kind.",
-                "Write the steps|Say what to do and what should happen, one step at a time. Press Ctrl+Enter (Cmd+Enter on a Mac) for the next step, or paste cells from a spreadsheet with **Paste from a table**. A step can have pictures.",
-                "Link what it checks|Under **Checks**, add the stories or requirements it covers. Coverage counts from here.",
-                "Mark it ready|Choose **Mark version 1 ready**. From then on it can go into rounds.",
-            ]),
+                OPEN,
+                tab("library", "Library"),
+                ("Create it|Choose **New test**.", on("test-new")),
+                ("Choose how|Choose **Write a test**.", on("test-write")),
+                ("Name it|Name what it checks, choose its kind and link the stories or requirements it covers under **Checks**. Coverage counts from here. Choose **Create**.", on("dialog-ok")),
+                ("Write the steps|Say what to do and what should happen, one step at a time. Press Ctrl+Enter (Cmd+Enter on a Mac) or **Add a step** for the next one, or paste cells from a spreadsheet with **Paste from a table**. A step can have pictures.", on("step-add")),
+                ("Mark it ready|Choose **Mark version 1 ready**. From then on it can go into rounds.", on("ready")),
+            ], howto="write-a-test", task="Write a test and mark it ready"),
             SHOT("tests-steps.png", "A test with its steps, what it checks and its versions"),
             TABLE(["Kind", "For"], [
                 ["**Step by step**", "What to do and what should happen, one step at a time"],
@@ -111,6 +153,14 @@ TESTS = [
             P("A precondition that was used can be archived: it isn't offered any more, and the tests that have it keep it. One that was never used can be deleted. Names of data columns in curly brackets work in preconditions too."),
             H("Create tests with Kee"),
             P("[Kee](kee.html) can draft tests for you. Open a story and choose **Create tests with Kee** in its **Tests** section, or choose **New test → Create tests with Kee** in the library and pick a work item or describe what to test. Add what Kee should know and choose **Draft tests**."),
+            STEPS([
+                OPEN,
+                tab("library", "Library"),
+                ("Open the menu|Choose **New test**.", on("test-new")),
+                ("Choose Kee|Choose **Create tests with Kee**, and pick a work item or describe what to test. It is there where Kee is on for the space.", on("test-kee")),
+                "Draft|Choose **Draft tests**. Read what Kee wrote, change it and untick what you don't want.",
+                ("Keep them|Choose **Create drafts**. The tests are in the library as drafts, and you mark them ready.", on("dialog-ok")),
+            ], howto="draft-tests-with-kee", task="Have Kee draft tests"),
             SHOT("tests-kee.png", "Four tests Kee drafted for a story. One is close to a test that is there and isn't ticked"),
             UL([
                 "Kee writes up to 10 tests from the story and its **Done when** list, and says which condition each is for.",
@@ -120,6 +170,13 @@ TESTS = [
             P("The button is there where Kee is on for the space and you may write tests. How well long stories work depends on the AI model: administrators find what to look for in [Choose a model for Kee](kee-models.html)."),
             H("Change a test"),
             P("Changing a test starts a **draft** of its next version. Rounds go on with the version in use until you mark the draft ready, and results always keep the version they were made with. So a small change needs no new test. **Compare** shows what changed between two versions, and any earlier version can become the new draft."),
+            STEPS([
+                OPEN,
+                tab("library", "Library"),
+                "Open the test|Choose its title in the list.",
+                ("Start a new version|Choose **New version**. Rounds go on with the version in use.", on("steps-edit")),
+                ("Mark it ready|Change the steps and choose **Mark version … ready**. New rounds take it from then on.", on("ready")),
+            ], howto="change-a-ready-test", task="Change a test that is ready"),
             SHOT("tests-versions.png", "Two versions of a test side by side with what changed"),
             P("If the workflow of test cases asks for a review, marking a version ready takes the same way. With the rule **A new version needs its review too** in **Space setup → Tests**, the work item goes back to Draft when you change a ready test, and its next version is reviewed like the first. Without the rule, only the first version is."),
             H("Shared steps"),
@@ -130,10 +187,13 @@ TESTS = [
             P("Tick tests in the list to move them, set their priority, owner or minutes, add them to a round, or retire them. A retired test keeps its results and is left out of new rounds. A test in Planner's trash is gone from the library, counts and coverage until it is restored. A test moved to another space goes to the top of that space's library; the results of its rounds stay with the rounds."),
             H("Import and export"),
             STEPS([
-                "Choose the file|Choose **New test → Import tests** and drop a file: Excel (.xlsx) or CSV with one row for each step, the XML file another test tool exports, or a `.feature` file (several in a .zip). Up to 5,000 tests in a file.",
+                OPEN,
+                tab("library", "Library"),
+                ("Open the menu|Choose **New test**.", on("test-new")),
+                ("Choose the file|Choose **Import tests** and drop a file: Excel (.xlsx) or CSV with one row for each step, the XML file another test tool exports, or a `.feature` file (several in a .zip). Up to 5,000 tests in a file.", on("test-import")),
                 "Check it|In Excel and CSV files Planner guesses what each column holds from its heading. Correct what is wrong; columns can have any name and any order. XML and `.feature` files need no columns. The first tests are shown as they will be.",
-                "Import|Choose **Mark them ready** if they can go into rounds at once. Keep the page open until it is done. If the connection breaks, **Go on** continues where it stopped, without making a test twice. What could not be imported is listed with the reason, and the rest is in the library.",
-            ]),
+                ("Import|Choose **Mark them ready** if they can go into rounds at once, then start. Keep the page open until it is done. If the connection breaks, **Go on** continues where it stopped, without making a test twice. What could not be imported is listed with the reason, and the rest is in the library.", on("dialog-ok")),
+            ], howto="import-tests", task="Import tests from Excel, CSV or another test tool"),
             SHOT("tests-import.png", "Importing tests: what each column of the file holds"),
             UL([
                 "Sections, suites and folders of the file become folders. Formatted text becomes plain text; pictures in it are not taken along.",
@@ -145,6 +205,13 @@ TESTS = [
             ]),
             P("Every test in an Excel, CSV or XML file becomes a new test; existing ones are never changed. **Download an example** shows a file that fits."),
             P("**Export** saves the tests of a list as Excel or CSV in the same form, or as **feature files**: one `.feature` file for each folder, in a .zip when there are several. Only tests of the kind **Scenario** fit; the dialog names the ones left out."),
+            STEPS([
+                OPEN,
+                tab("library", "Library"),
+                "Choose what to export|Open a folder or a list, or filter the tests. The export takes what the list shows.",
+                ("Export|Choose **Export**.", on("export")),
+                ("Pick the format|Choose Excel, CSV or feature files and save the file.", on("dialog-ok")),
+            ], howto="export-tests", task="Export tests as Excel, CSV or feature files"),
             SHOT("tests-export.png", "Exporting the scenarios of the library as feature files, with a look at the first one"),
             P("Each scenario carries its test's key as a tag. When a pipeline runs the files and [sends the results](test-automation.html), they go to the right test. When you import such a file again, Planner knows its tests by the key: one that says the same stays as it is, and for one that was changed you can put the new text into a draft. A new title in the file is not taken over: change it on the test."),
         ])),
@@ -156,29 +223,62 @@ TESTS = [
             H("Plan what to test"),
             P("A **plan** says what to test for a release and on which environments. Its **suites** group tests: ones you pick, every test that checks certain work items, or whatever a search finds. The last two follow by themselves when tests are added. A plan is optional: a round can be made from the library too."),
             SHOT("tests-plan.png", "A plan with its suites and rounds"),
+            STEPS([
+                OPEN,
+                tab("plans", "Plans"),
+                ("Make the plan|Choose **New plan**, name it, choose the release and tick the environments. This needs **Plan tests**.", on("plan-new")),
+                ("Save|Choose **Save**. The plan opens.", on("dialog-ok")),
+                ("Add suites|Choose **New suite** and pick tests by hand, by the work items they check, or with a search.", on("suite-new")),
+                ("Start testing|Choose **New round** to test the plan's suites on a build.", on("round-new")),
+            ], howto="plan-tests-for-a-release", task="Plan the tests of a release"),
             H("Make a round"),
             STEPS([
-                "Create it|On **Rounds** or in a plan choose **New round**. Name it, write the build and tick the environments: each test runs once on every one of them.",
-                "Fill it|Take tests from suites, from a folder, or pick them. Tests without a ready version are left out, and the page says how many.",
+                OPEN,
+                tab("rounds", "Rounds"),
+                ("Create it|Choose **New round**. Name it, write the build and tick the environments: each test runs once on every one of them.", on("round-new")),
+                ("Fill it|Take tests from suites, from a folder, or pick them. Tests without a ready version are left out, and the page says how many. Choose **Save**.", on("dialog-ok")),
                 "Share the work|Drag tests to a tester on the board, or tick several and choose who runs them.",
-                "Start|Choose **Start the round**. Everyone with tests in it gets one message.",
-            ]),
+                ("Start|Choose **Start the round**. Everyone with tests in it gets one message.", on("round-start")),
+            ], howto="make-a-round", task="Make a round and give out its tests"),
             SHOT("tests-round.png", "A round's board: testers in rows, results in columns"),
             P("The board shows who has what and how it stands, by tester, environment or suite. **Table** shows the same as a list with filters, for many tests at once: give them to someone, set results by hand, test again, or take them out of the round. Both follow what others do."),
             P("A round keeps the versions it started with. **Order and versions** lists tests with a newer one and moves some or all of them over; with **Take newer versions** a round does that by itself for tests not started yet. Results keep the version they used."),
             H("Copy a round"),
             P("To test the next build, choose **Copy** in the round's menu. Take all its tests, those that failed or were blocked, or all that haven't passed; choose the environments, and whether tests come in their newest ready version or the one of this round. Who runs what, the order and the waits can come along."),
             SHOT("tests-copy.png", "Copying a round with only the tests that failed or were blocked"),
+            STEPS([
+                OPEN,
+                tab("rounds", "Rounds"),
+                "Open the round|Choose its title.",
+                ("Open its menu|Choose **More**.", on("more")),
+                ("Copy|Choose **Copy**.", on("round-copy")),
+                ("Choose what to take|Take all tests, those that failed or were blocked, or all that haven't passed, and write the new build. Then confirm.", on("dialog-ok")),
+            ], howto="test-the-next-build", task="Copy a round to test the next build"),
             P("The new round starts with nothing run and links back to the first one. Results, evidence and bugs stay in the first round, which doesn't change."),
             H("The order of tests"),
             P("**Order and versions** shows the tests of a round in their order. Move a test up or down, or tick several and move them together; the run window follows that order. A test can also wait for another one: until that one is **finished**, or until it has **passed**. **Order as in another round** takes over the order and the waits of an earlier round."),
             SHOT("tests-order.png", "The tests of a round in their order, two of them waiting for another"),
             P("Waiting counts for each environment by itself. A tester who opens a waiting test sees what it waits for and can still choose **Run it anyway**; the result then says it was run early, as does one set by hand before its turn."),
             H("Finish a round"),
+            STEPS([
+                OPEN,
+                tab("rounds", "Rounds"),
+                "Open the round|Choose its title.",
+                ("Finish|Choose **Finish the round**. The page says how many tests are still open. This needs **Plan tests**.", on("round-finish")),
+            ], howto="finish-a-round", task="Finish a round and lock its results"),
             P("**Finish the round** locks its results. A test somebody is in the middle of stays as it is and can't be saved until the round is opened again."),
             H("The run window"),
             P("**Run my tests** opens a window of its own, without Planner's menus, so it fits beside what you test. Your tests are listed on the left and the steps in the middle."),
             SHOT("tests-run.png", "The run window: the list of tests, the steps with their marks, and what the test is about"),
+            STEPS([
+                OPEN,
+                tab("rounds", "Rounds"),
+                "Open the round|Choose its title.",
+                ("Open the run window|Choose **Run my tests**. A window of its own opens with your tests.", on("run-mine")),
+                "Mark the steps|Do each step and mark it **Passed**, **Failed**, **Blocked** or **Skip**. Paste a screenshot to add it as evidence.",
+                "Raise a bug|On a failed step choose **New bug**. It is filled in from the test.",
+                "Finish|Choose **Finish and next**. The result follows from the marks, and the next test opens.",
+            ], howto="run-my-tests", task="Run the tests given to you"),
             UL([
                 "The test's **preconditions** stand above the steps, with a tick for each. Ticking is up to you: it is kept with the result, and a test can be finished without. **Can't be met** ends the test as **Blocked** with your reason.",
                 "Mark each step **Passed**, **Failed**, **Blocked** or **Skip**, or use the keys `P`, `F`, `B` and `S`. **Pass the rest** marks what is left.",
@@ -194,6 +294,12 @@ TESTS = [
             P("On a failed step choose **New bug**. Its title, the steps up to there, what should have happened, what happened, the environment and the build are filled in already. The bug is an ordinary work item of the space, linked to the test, the round and the story the test checks. Already known bugs of the test are offered first, to link instead. Set a priority and an assignee, and under **Goes to** choose the backlog or a sprint you may add work to."),
             SHOT("tests-bug.png", "A new bug from a failed step, filled in from the test"),
             P("When the bug is closed, the test that found it waits under **To test again** on **Bugs**, and its tester is told. **Test again** puts it back on their list; the earlier result stays."),
+            STEPS([
+                OPEN,
+                tab("bugs", "Bugs"),
+                ("See what waits|Choose **To test again**. It lists closed bugs whose test hasn't been run since.", on("show-waiting")),
+                ("Test it|Choose **Test again**. The run window opens on the test.", on("bug-again")),
+            ], howto="test-a-fixed-bug-again", task="Test a fixed bug again"),
             H("Correct a result"),
             P("While a round is open you can correct your own finished result, and people with **Change others' results** can correct anyone's. The page of the result shows what it was before, who changed it and why."),
             H("Without a round"),
@@ -208,10 +314,12 @@ TESTS = [
             SHOT("tests-automated.png", "Builds with what passed and failed, and the round their results went to"),
             H("Connect a pipeline"),
             STEPS([
-                "Create a token|A space admin opens **Space setup → Space plugins → Tokens for outside systems**, chooses **Test results from a pipeline** and copies the token. It is shown once. To let pipelines make rounds from a plan, also choose a service account that belongs to this space only and may plan tests there.",
+                ("Create a token|A space admin opens **Space setup → Space plugins → Tokens for outside systems**, chooses **Test results from a pipeline** and copies the token. It is shown once. To let pipelines make rounds from a plan, also choose a service account that belongs to this space only and may plan tests there.", "space-settings-menu.plugins"),
                 "Keep it as a secret|Store the token in your pipeline's secrets, never in the repository.",
                 "Send the file|After the tests ran, send their result file as below, also when tests failed.",
-            ]),
+                OPEN,
+                ("See the builds|Choose the tab **Automated**. Each build is listed with what passed and failed.", on("tab-automated")),
+            ], howto="connect-a-test-pipeline", task="Send a pipeline's test results to Tests"),
             CODE("curl -sf -X POST \"$PLANNER_URL/api/inbound/planner-tests/results\" \\\n  -H \"Authorization: Bearer $PLANNER_TOKEN\" \\\n  -H \"X-Test-Round: Nightly\" \\\n  -H \"X-Test-Build: $BUILD_NUMBER\" \\\n  -H \"X-Test-Branch: $BRANCH\" \\\n  -H \"X-Test-Link: $BUILD_URL\" \\\n  --data-binary @results.xml"),
             P("Files of **JUnit**, **TestNG**, **NUnit** 2 and 3, **xUnit**, **TRX** (Visual Studio) and **Cucumber** JSON are read, up to 20 MB and 20,000 tests each. Most other test tools can write JUnit's format. Send several files of one build one after the other with the same headers. A file is read in the background, usually within seconds."),
             TABLE(["Header", "What it does"], [
@@ -226,6 +334,13 @@ TESTS = [
             H("Link the tests of your code"),
             P("A result counts for a test in the library once the two are linked. Put the test's key, such as `SHOP-214`, in the name or a tag of the test in your code, and it is linked by itself. Or open **Automated → Not linked**, tick tests and choose **Link to a test**, **Make tests** to get a new test for each, or **Ignore**. When several tests of your code are linked to one test, it fails as soon as one of them fails; skipped ones don't count unless all are skipped. The same goes for several files of one build, so send them with the same **X-Test-Build**."),
             SHOT("tests-unlinked.png", "Tests of the code that aren't linked to a test yet"),
+            STEPS([
+                OPEN,
+                tab("automated", "Automated"),
+                ("See what isn't linked|Choose **Not linked**.", on("show-unlinked")),
+                "Pick tests|Tick the tests that belong to one test of the library.",
+                ("Link them|Choose **Link to a test** and find the test.", on("code-link")),
+            ], howto="link-tests-of-the-code", task="Link tests of your code to tests in the library"),
             H("A build and its bugs"),
             P("Open a build to see every test in it: its result, the test it is linked to, how long it took, its last 20 builds as bars (a tall red bar is a failure, a low grey one was skipped) and what to know about it, such as **New in this build** or **Passed until now**. Show only failed, skipped, passed, not linked or new ones, or find one by class or name. **Link a test** links one right there."),
             SHOT("tests-build.png", "A build with what failed, and every test in it"),
@@ -244,6 +359,7 @@ TESTS = [
             UL([
                 "The newest 500 builds of a space, for up to 90 days; tests of the code for 180 days after they were last sent. Results recorded in rounds stay.",
                 "Which tests passed, and how long they took. Of failed and skipped tests also the first 2,000 characters of their message, and of failed ones the last 4,000 characters of what they wrote (`system-out` and `system-err` in JUnit files), up to 1 MB in a build.", "Builds sent before the plugin was updated to 1.4.0 list only what failed or was skipped.",
+                "Administrators can [keep builds for longer](test-administration.html#storage), up to a year, or switch pipelines off.",
                 "One token may send 60 files a minute. What was sent and what became of it is listed under the tokens for 7 days.",
             ]),
         ])),
@@ -290,6 +406,8 @@ TESTS = [
                 ["`tests_make_round`", "Opens a round of some tests or a plan and shares it out among testers"],
                 ["`tests_copy_round`", "Copies a round into a new one: all its tests, or those that failed or haven't passed"],
                 ["`tests_make_ready`", "Marks a draft ready, where the space allows it"],
+                ["`tests_untidy`, `tests_report`", "What needs tidying in the library; one report in numbers"],
+                ["`tests_organize`, `tests_folder`", "Move, retire, link or set the minutes of up to 100 tests; make, rename, move or remove a folder"],
             ]),
             P("An AI app a person connects acts as that person, and its results are marked too."),
             H("The REST API"),
@@ -337,6 +455,12 @@ TESTS = [
             H("Coverage"),
             P("**Coverage** lists the space's stories and requirements with the tests that check them and how the newest results stand. Each environment has a column of its own, next to the bugs still open. Choose a state at the top, a work type or a search to see fewer. The arrow before a work item opens the whole way under it: the tests, their results on each environment, who ran them and the bugs they found. **CSV** downloads the list and **Print or save as PDF** prints it. The same is on the work item's own page, under **Tests**."),
             SHOT("tests-coverage.png", "Coverage of stories on each environment, with one opened to its tests, results and bugs"),
+            STEPS([
+                OPEN,
+                tab("coverage", "Coverage"),
+                ("Look closer|Choose the arrow beside a work item to see its tests, their results and the bugs.", on("cover-trail")),
+                ("Add a missing test|Choose **New test** beside the work item. The test is linked to it from the start.", on("cover-test")),
+            ], howto="find-what-is-not-tested", task="See what is tested, and add a test where one is missing"),
             TABLE(["State", "When"], [
                 ["Passed", "Every test passed on every environment it ran on"],
                 ["Failing", "At least one newest result failed"],
@@ -350,6 +474,13 @@ TESTS = [
             SHOT("tests-overview.png", "The Reports tab with its figures, charts and the list of all reports"),
             P("Choose what a report is about: up to 20 rounds, or the newest 20 of a plan or a release. Print it, save it as PDF from the print window, or download its rows as CSV. **Save this report** keeps the choice for everyone in the space."),
             SHOT("tests-report.png", "A round report with its results, failures and bugs"),
+            STEPS([
+                OPEN,
+                tab("reports", "Reports"),
+                ("Open a report|Choose one under **All reports**. Choose what it is about at the top: rounds, a plan or a release.", on("report-list")),
+                ("Keep the choice|Choose **Save this report** to find it again under **Reports**, for everyone in the space.", on("report-save")),
+                ("Get a file|Choose **Make a Word or Excel file**, or **Print** or **CSV** beside it.", on("report-make")),
+            ], howto="make-a-test-report", task="Make a test report to print, save or send"),
             TABLE(["Report", "Answers"], [
                 ["Round report", "One round on a page or two, to print or send"],
                 ["Day by day", "How many tests were finished each day, and how many are left"],
@@ -374,10 +505,22 @@ TESTS = [
             H("Is the release tested?"),
             P("A release that a test plan is about shows its checks on the release's own page: every round is finished, every test was run, nothing failed, nothing is blocked, no bug is open, no fixed bug waits for its test, and every work item of the release is covered. All rounds of the release count. A test that is in several of them counts as in the newest, so a new build's round takes the place of the one before. A check that couldn't look at everything, for example because of work items you can't see, is never shown as done. The report **Release readiness** and the gadget show the same. A space admin chooses the checks that count under **Space setup → Tests → Before a release goes out**."),
             SHOT("tests-release.png", "The checks of a release with what is still open"),
+            STEPS([
+                OPEN,
+                tab("reports", "Reports"),
+                ("Open the check|Choose **Release readiness** under **All reports**, and the release at the top.", on("report-list")),
+                "Read what is open|Each check says whether it is fulfilled and how much is missing. The release's own page shows the same.",
+            ], howto="check-a-release-is-tested", task="See whether a release is ready, as far as tests go"),
             P("With **Hold a release back until these checks are fulfilled**, in the same settings, a release that a plan is about can't be released while a check is open. Whoever tries reads what is missing. If the plugin is stopped or doesn't answer in time, the release goes ahead."),
             H("An audit pack"),
             P("**Audit pack**, on **Reports** or in a round's menu, puts everything about the finished runs of the rounds you choose into one .zip file for an auditor or a customer. It opens without Planner."),
             SHOT("tests-pack.png", "Making an audit pack of a round"),
+            STEPS([
+                OPEN,
+                tab("reports", "Reports"),
+                ("Open it|Choose **Audit pack**.", on("pack")),
+                ("Choose the rounds|Choose the rounds and whether evidence files go in, then make the pack and save it.", on("dialog-ok")),
+            ], howto="make-an-audit-pack", task="Make an audit pack of finished rounds"),
             UL([
                 "Pages to read: an overview and one page for each round, with every step, note, correction and bug.",
                 "Tables for a spreadsheet: results, steps, corrections, bugs, and each result next to the work items its test checks today.",
@@ -395,9 +538,101 @@ TESTS = [
                 "Make the report|Choose the rounds and **Make the report**. It is made in your browser and saved as a file.",
             ]),
             SHOT("tests-templates.png", "Report templates and the list of fields"),
+            STEPS([
+                OPEN,
+                tab("reports", "Reports"),
+                ("Open the templates|Choose **Templates**.", on("templates")),
+                "Add yours|Upload your Word or Excel file. The page checks its fields and says what it doesn't know.",
+                "Make the report|Choose **Make the report** beside the template.",
+            ], howto="use-your-own-report-template", task="Use your own Word or Excel template for reports"),
             CODE("Results of [[round.name]], build [[round.build]]\nPassed: [[total.passed]] of [[total.runs]] ([[total.passrate]])\n\n[[for each failed result]]\n[[test.key]] [[test.name]] on [[environment]]: [[result.name]]\n[[end]]"),
-            P("Each upload of a changed template becomes its next version. Templates for every space are managed in **Administration → Planner configuration → Test report templates**."),
+            P("Each upload of a changed template becomes its next version. Templates for every space are managed in **Administration → Planner configuration → Tests**, on the tab **Report templates**."),
             H("The Bugs page"),
             P("**Bugs** lists what testing found, open, waiting for a retest and closed, with the test and round each came from. They are ordinary bugs: they are on your boards and in every other report too."),
+        ])),
+    ("test-administration", dict(
+        label="Tests settings for every space", title="Tests settings for every space", icon="check",
+        desc="What administrators set for Planner Tests: rules for every space, limits, storage and how long evidence is kept, AI agents, pipelines and files",
+        keywords=["administrator", "limits", "quota", "storage", "retention", "evidence", "keep", "delete", "exception", "lock", "same everywhere", "ai agents", "pipelines", "file types", "weekly summary", "unsteady"],
+        blocks=[
+            P("Administrators decide once for every space how tests are run, how much may be stored and for how long. The page is under **Administration → Planner configuration → Tests** and needs **Manage Planner configuration**. Until you change something, everything works as it did before."),
+            SHOT("tests-admin-overview.png", "The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes"),
+            H("Overview"),
+            P("The overview counts the tests, rounds and evidence of each space and says when it last had a result. The counts are taken once an hour at most, and again when you open the page and they are old. **Last changes** shows who changed what on this page, from which value to which; **All changes** has the older ones, up to 2,000."),
+            P("Under **Which spaces may use Tests** choose **Only spaces I choose** to leave out the others: people there don't see Tests at all. A space you take out keeps its tests and results, and they are back as soon as you choose it again."),
+            H("Rules"),
+            SHOT("tests-admin-rules.png", "The rules with who decides, and what a new space starts with"),
+            TABLE(["Who decides", "What it means"], [
+                ["**Same everywhere**", "The rule holds in every space at once. Space admins see it with a lock and can't change it"],
+                ["**Spaces decide**", "A new space starts with it, and its admins can change it. Spaces that use Tests already keep what they have"],
+            ]),
+            STEPS([
+                ADMIN,
+                tab("rules", "Rules"),
+                "Set the rule|Switch the rule on or off under **Set to**, and choose **Same everywhere** or **Spaces decide**. **In your spaces** says in how many spaces it is on today.",
+                ("Save|Choose **Save**. It holds from then on; tests that are being run finish under the new rule.", on("admin-save")),
+            ], howto="set-test-rules-everywhere", task="Set the rules for running tests once for every space"),
+            P("**What a space starts with** holds four lists in the same way: environments, results of your own, causes of failures and the checks before a release goes out. With **Same everywhere** every space has the entries of your list. Environments and results a space already had stay on its old results but can't be chosen any more. When you rename an entry of such a list, it is renamed in every space."),
+            H("Limits"),
+            SHOT("tests-admin-limits.png", "Limits with the most you can set, the highest use today and the exceptions"),
+            TABLE(["Limit", "At first", "Most you can set"], [
+                ["Steps in one test", "200", "200"],
+                ["Rows of test data in one test", "100", "100"],
+                ["Environments in a space", "50", "100"],
+                ["Runs in one round (tests times environments)", "10,000", "20,000"],
+                ["Evidence files for one result", "50", "200"],
+                ["Size of one evidence file", "100 MB", "100 MB"],
+                ["Evidence in one space", "No limit of its own", "10,000 GB"],
+                ["Tests in one results file", "20,000", "20,000"],
+                ["Results files a minute, for each pipeline token", "60", "60"],
+            ]),
+            P("**A lower limit never removes anything.** A test that is longer already stays as it is and can be changed as long as it doesn't grow. Only new things over the limit are refused, and the message names the limit. **Highest today** warns when a space is close."),
+            STEPS([
+                ADMIN,
+                tab("limits", "Limits"),
+                "Change the value|Write the new value beside the limit. It can't be more than **Most you can set**.",
+                ("Save|Choose **Save**.", on("admin-save")),
+                ("Or make an exception|For one space only, choose **Add an exception**, then the space, the limit and its value.", on("admin-except")),
+            ], howto="set-test-limits", task="Change a limit of Tests for every space or for one"),
+            P("A tester who adds a file that is too large or of a kind that isn't allowed reads the reason beside the file. The other files and the result are saved."),
+            SHOT("tests-left-out.png", "The run window: two files were left out, each with its reason"),
+            H("Storage"),
+            P("**Storage** shows how full the two places are and which spaces hold the most evidence. Switch on **Tell administrators when space runs out** to get a notification once a share you choose is used. The two sizes themselves are changed on the plugin's own page under **Administration → System and access → Plugins**."),
+            SHOT("tests-admin-storage.png", "Storage: passed tests' evidence is to be kept for less long, and the page says what that deletes"),
+            TABLE(["What", "At first", "You can choose"], [
+                ["Evidence of tests that passed or were skipped, in finished rounds", "Always", "30 days to 5 years"],
+                ["Evidence of tests that failed or were blocked, in finished rounds", "Always", "30 days to 5 years"],
+                ["Results from pipelines", "90 days", "30 days to a year"],
+                ["Coverage day by day", "2 years", "90 days to 5 years, or always"],
+                ["Results, versions and who did what", "Always", "Nothing: they are never removed"],
+            ]),
+            STEPS([
+                ADMIN,
+                tab("storage", "Storage"),
+                "Choose how long|Under **How long things are kept** choose a time. The page says how many files it deletes, how much that frees and from when.",
+                "Look at them first|Choose **See the rounds**, or **Download the list** for a CSV file with every file, its round and its test.",
+                "Delete from tonight|Choose **Delete from tonight**. Until the night you can still set the time back.",
+            ], howto="free-test-storage", task="Remove old evidence of tests to free storage"),
+            WARN("Evidence that was removed can't be brought back. The result stays, and says that its evidence was removed and when."),
+            UL([
+                "The time counts from the day the round was finished. Rounds that are open are never touched.",
+                "A round whose evidence must stay, for an audit for example, is marked with **Keep the evidence** in the menu of the round. This needs **Plan tests**.",
+                "Evidence of tests run outside a round, of tests in the trash and of tests with a security level stays.",
+            ]),
+            H("AI and pipelines"),
+            SHOT("tests-admin-access.png", "What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out"),
+            TABLE(["Setting", "What it does"], [
+                ["**AI agents may run tests**", "Off: agents can still read tests, but take no runs and record no results"],
+                ["**A person confirms the results of AI agents**, **AI agents may make tests ready**", "The two rules of a space, here for all of them"],
+                ["**An agent keeps a test for**", "After so many minutes without a sign of the agent, somebody else can take the run. 30 at first"],
+                ["**Create tests with Kee**", "Off: the button is gone in every space. **Tests in one draft** is how many Kee writes at once, at most 10"],
+                ["**Pipelines may send results**", "Off: every results file is refused, and the pipeline is told why"],
+                ["**Programs may change tests through the API**", "Off: the [REST API](test-api.html) only reads tests"],
+                ["**Files as evidence**", "Every kind Planner allows as an attachment, or only the kinds you tick"],
+                ["**Tests that need attention**", "How many changes between passed and failed in the last 20 results make a test **Unsteady** (3 at first), and after how many days without a result it is listed as not run (90 at first)"],
+                ["**Weekly summary**", "The day and hour (UTC) it goes to the people who asked for it. Monday at 06:00 at first"],
+            ]),
+            H("Report templates"),
+            P("The last tab holds the Word and Excel templates every space can use. See [Your own Word or Excel file](test-reports.html#your-own-word-or-excel-file)."),
         ])),
 ]
