@@ -789,7 +789,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `kee-ask-empty.png`
       A new conversation in Ask Kee: three suggested questions above the question box
 - [ ] `kee-moods.png`
-      Kee at rest, pointed at, shy, confused, reading a book while it finds an answer, and turned into a spark for a published page
+      Kee at rest, pointed at, shy, confused, reading a book while it finds an answer, turned into a spark for a published page, and asleep
 - [ ] `kee-ask-pinned.png`
       The Ask Kee panel pinned beside a page: the page text reflowed to its left, the pin selected at the top of the panel
 - [ ] `kee-ask-proposal.png`
