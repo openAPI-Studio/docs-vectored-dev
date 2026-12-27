@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-384 screenshots. Save each one into `planner/assets/` using the
+389 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -790,10 +790,18 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `tests-steps.png`
       A test with its steps, what it checks and its versions
+- [x] `tests-preconditions.png`
+      A test with two reusable preconditions, one with a newer version, and one for this test only
+- [x] `tests-precondition-list.png`
+      The list of preconditions with one opened: its text, its version and the tests that use it
+- [x] `tests-kee.png`
+      Four tests Kee drafted for a story. One is close to a test that is there and isn't ticked
 - [x] `tests-versions.png`
       Two versions of a test side by side with what changed
 - [x] `tests-import.png`
       Importing tests: what each column of the file holds
+- [x] `tests-export.png`
+      Exporting the scenarios of the library as feature files, with a look at the first one
 
 ## Running tests
 
@@ -801,6 +809,8 @@ realistic but fictional names and figures rather than real people's data.
       A plan with its suites and rounds
 - [x] `tests-round.png`
       A round's board: testers in rows, results in columns
+- [x] `tests-copy.png`
+      Copying a round with only the tests that failed or were blocked
 - [x] `tests-order.png`
       The tests of a round in their order, two of them waiting for another
 - [x] `tests-run.png`
