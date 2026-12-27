@@ -45,6 +45,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-27", "Backups", "Changed: backups are signed with a classic and a post-quantum signature together, and encryption to public keys uses post-quantum age keys (`age1pq1…`). Backups made before this change can't be restored, and older public keys must be replaced: until then encrypted backups fail and say why."),
+    ("2026-12-27", "Plugins", "Changed: plugin packages are now signed with a classic and a post-quantum signature together, and both must be valid. Keys and packages made with an older plugin SDK are refused: add the author's new public key and install the newly signed package."),
     ("2026-12-27", "Security", "New guide: [Post-quantum security](post-quantum-security.html) explains which connections are protected against future quantum computers, and how to have your reverse proxy accept only those."),
     ("2026-12-27", "Kee", "Kee knows how Agile Planner is set up: workflows and their rules, fields, layouts, work types, roles, who can do what, and which spaces share a scheme. Ask why an item can't move or what a change would affect. See [How Planner is set up](kee.html#how-planner-is-set-up)."),
     ("2026-12-27", "Automations", "Fixed: the **Item** filter of the automation run log finds the runs of an item. It used to show none."),

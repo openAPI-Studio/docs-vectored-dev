@@ -23,6 +23,7 @@ SYSTEM_CHECK = [
                 ["File storage (each server)", "Slow", "Can't write or read back a test file"],
                 ["Artifact storage integrity", "Broken files, or the last integrity check failed, was skipped or is over a week old", "—"],
                 ["ConanCenter address", "A [Conan proxy](conan.html) still uses ConanCenter's frozen address `center.conan.io` (the first ten are named, as space/repository): switch its upstream to `https://center2.conan.io`", ""],
+                ["Backup encryption", "—", "A saved public key is an older key type, so encrypted backups fail: replace it (see [Backups](backups.html#encryption))"],
                 ["Backup target (each server)", "Backups are kept in the installation's own storage (see [Backups](backups.html#backup-target))", "The backup target can't be reached, its marker is wrong, or a test file can't be written and read back"],
                 ["Test restores", "The last test restore failed, or none passed in 15 days (Enterprise)", ""],
                 ["Database credentials (each server)", "A credential the server holds is refused or points at another installation's database, or its environment holds an out-of-date password (see [Database password](database-credentials.html))", ""],

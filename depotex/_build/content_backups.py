@@ -83,10 +83,11 @@ curl -H "Authorization: Bearer $DEPOTEX_TOKEN" https://depotex.example.com/api/b
             P("Under **Encryption** on the **Settings** tab of Settings → Backups, switch on **Encrypt new backups** (off by default) to encrypt the database dump and platform files of every new backup. The manifest stays readable, so the list still shows what each backup is. Existing backups aren't changed."),
             SHOT("backups-encryption.png", "The Encryption section: Encrypt new backups, public keys or passphrase, and Generate a key pair"),
             TABLE(["Mode", "How it works", "Restore needs"], [
-                ["**Public keys** (recommended)", "Backups are encrypted to up to 20 [age](https://age-encryption.org) public keys (`age1…`). Depotex never holds a private key, so someone who takes the server can't open the backups.", "One of the private keys"],
+                ["**Public keys** (recommended)", "Backups are encrypted to up to 20 [age](https://age-encryption.org) post-quantum public keys (`age1pq1…`). Depotex never holds a private key, so someone who takes the server can't open the backups.", "One of the private keys"],
                 ["**Passphrase**", "A passphrase of at least 12 characters, stored encrypted with `CONFIG_ENCRYPTION_KEY`, so backups are checked fully and test-restored on schedule.", "Nothing while Depotex holds the passphrase; the passphrase on a new server"],
             ]),
-            P("**Generate a key pair** makes a new age key pair in the browser's session: copy or download the private key and keep it safe, then tick that you stored it to add the public key. The private key is shown once and stored nowhere. You can also add a public key made with the `age-keygen` tool."),
+            P("**Generate a key pair** makes a new age key pair and shows it once: copy or download the private key and keep it safe, then tick that you stored it to add the public key. The private key is stored nowhere. You can also add a public key made with `age-keygen` (age 1.4 or later). Public keys are about 2,000 characters, so the page shows them shortened, with a button to copy the whole key."),
+            NOTE("Older age keys (`age1…`, 62 characters) can't be used any more. While one is saved, encrypted backups fail and say so: generate a new key pair, add its public key and remove the older one. Backups are never taken unencrypted instead."),
             WARN("Without the private key (or the passphrase), an encrypted backup can't be restored by anyone, including Depotex support."),
 
             H("Add a backup from elsewhere"),

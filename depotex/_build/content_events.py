@@ -61,7 +61,7 @@ EVENTS = [
                 ["`backup.download`", "before, after", "yes", "A backup is downloaded (it holds the whole database)"],
                 ["`backup.restore`", "before, after", "yes", "A backup is restored over the installation; after (raised in the database that is live afterwards) carries `state` (`done`, `failed`), `step`, `reason`, `rolled_back` and the safety backup"],
                 ["`backup.upload`", "before, after", "yes", "A backup is brought in: `source` (`upload`, `import`, `cli`), file name and size; after carries the backup it became"],
-                ["`backup.settings.update`", "before, after", "yes", "Backup encryption or row counting changes: `encrypt`, `mode`, `recipients` (public keys), `passphrase_changed`, `row_counts`; never the passphrase"],
+                ["`backup.settings.update`", "before, after", "yes", "Backup encryption or row counting changes: `encrypt`, `mode`, `recipients` (each public key as `{key, label}`, the key shortened), `passphrase_changed`, `row_counts`; never the passphrase"],
                 ["`backup.target.update`", "before, after", "yes", "The backup target changes: `separate`, backend, location, whether it was adopted; never credentials"],
                 ["`backup.test_restore`", "before, after", "yes", "A test restore starts (`trigger`: `person` or `schedule`) and finishes: `status`, `reason`, tables, rows and mismatches"],
                 ["`repository_settings.update`", "before, after", "yes", "The repository settings change (largest artifact, timeouts, retries, outbound proxy)"],

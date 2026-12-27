@@ -60,7 +60,7 @@ BASICS = [
         "keywords": ["quickstart", "first plugin", "hello", "tutorial", "getting started", "pluginpack"],
         "blocks": [
             P("This builds the smallest useful plugin: in Depotex it refuses repositories whose name starts with `tmp-`, and logs each repository created. A wiki plugin is built the same way; only the events differ (the [first block tutorial](wiki-first-block.html) does it for the Wiki)."),
-            P("You need Go 1.26 or later, and a Depotex server where you are a super admin, with a Pro licence or higher (plugins need Pro). Nothing else: the SDK uses the standard library only."),
+            P("You need Go 1.27 or later, and a Depotex server where you are a super admin, with a Pro licence or higher (plugins need Pro). Nothing else: the SDK uses the standard library only."),
             H("Get the SDK"),
             STEPS([
                 f"Download the Go SDK|[plugin-sdk-go-{SDK_VERSION}.zip]({GO_ZIP}) and unzip it into a work folder, so you have `work/plugin-sdk-go/`.",
@@ -71,14 +71,14 @@ BASICS = [
             P("Start from the example in the SDK: `cp -r plugin-sdk-go/examples/hello hello`, then fix the path in its `go.mod` (`replace vectored.dev/plugin-sdk/go => ../plugin-sdk-go`). It holds three files."),
             FILE("hello/plugin.yaml", "name: hello\nid: com.example.hello\nversion: 1.0.0\ntype: embedded\ndescription: Refuses repository names that start with tmp- and logs every repository created.\nauthor: Example Ltd\nrequires: {pluginApi: 1}\npermissions: [events:intercept, events:subscribe]\nhooks:\n  - {event: depot.repository.create, phase: before, priority: 10}\n  - {event: depot.repository.create, phase: after}\n"),
             FILE("hello/main.go", "//go:build wasip1\n\n// The smallest plugin (Depotex): it refuses repository names that start\n// with \"tmp-\", and logs every repository created.\npackage main\n\nimport (\n\t\"strings\"\n\n\t\"vectored.dev/plugin-sdk/go/guest\"\n)\n\nfunc init() {\n\tguest.Handle(func(e guest.Event) guest.Result {\n\t\tname, _ := e.Payload[\"name\"].(string)\n\t\tif e.Phase == \"before\" {\n\t\t\tif strings.HasPrefix(name, \"tmp-\") {\n\t\t\t\treturn guest.Deny(\"Names starting with tmp- aren't allowed here.\")\n\t\t\t}\n\t\t\treturn guest.Allow()\n\t\t}\n\t\tguest.Log(\"info\", \"created \"+name)\n\t\treturn guest.Allow()\n\t})\n}\n\nfunc main() {}\n"),
-            FILE("hello/go.mod", f"module example.com/hello\n\ngo 1.26\n\nrequire {SDK_MODULE} v{SDK_VERSION}\n\nreplace {SDK_MODULE} => ../plugin-sdk-go\n"),
+            FILE("hello/go.mod", f"module example.com/hello\n\ngo 1.27\n\nrequire {SDK_MODULE} v{SDK_VERSION}\n\nreplace {SDK_MODULE} => ../plugin-sdk-go\n"),
             P("What it says: the manifest asks for two permissions, `events:intercept` (check operations before they happen) and `events:subscribe` (hear about them after), and subscribes to `depot.repository.create` in both phases. The code registers one handler with `guest.Handle`: before, it refuses names starting with `tmp-`; after, it logs."),
             H("Build and sign"),
             CODE("cd hello\npluginpack pack -dir . -key ../keys/signing.key -out hello.zip\npluginpack verify -pkg hello.zip -pub ../keys/signing.pub"),
             P("`pack` builds `plugin.wasm` for `GOOS=wasip1 GOARCH=wasm`, zips it with the manifest, and signs the lot. `verify` checks the package the way a server will."),
             H("Install it"),
             STEPS([
-                "Trust your key|In Depotex, go to **Settings → Plugins → Trusted signing keys** and paste the contents of `keys/signing.pub`.",
+                "Trust your key|In Depotex, go to **Settings → Plugins → Trusted signing keys** and paste the whole contents of `keys/signing.pub` (two blocks).",
                 "Upload|**Settings → Plugins → Install new → Upload a package**, and choose `hello.zip`.",
                 "Approve and activate|Read the two permissions it asks for, approve them and choose **Activate**.",
             ]),
@@ -112,7 +112,7 @@ BASICS = [
             NOTE("The SDK isn't on the Go module proxy or npm yet. Until it is, use it from the downloads as below: a `replace` line for Go, and the tarball's address for npm."),
             H("Go"),
             UL([
-                "Go 1.26 or later. Nothing else is needed: Go builds WebAssembly for WASI on its own.",
+                "Go 1.27 or later. Nothing else is needed: Go builds WebAssembly for WASI on its own.",
                 "Unzip the SDK beside your plugins and point each plugin's module at it:",
             ]),
             CODE(f"go mod init example.com/my-plugin\ngo mod edit -require={SDK_MODULE}@v{SDK_VERSION} -replace={SDK_MODULE}=../plugin-sdk-go"),
@@ -131,7 +131,7 @@ BASICS = [
                 "Keep the server's log in view: everything a plugin logs appears there with `component` set to `plugin:<name>`, and administrators can raise a plugin's log level in **Settings → Logging**.",
             ]),
             H("Signing keys"),
-            P("`pluginpack keygen -out keys` makes an Ed25519 key pair. The private key signs your packages; the public key is what administrators trust. Treat the private key like a password:"),
+            P("`pluginpack keygen -out keys` makes a key pair. It is two keys in one, Ed25519 and the post-quantum ML-DSA-65, so a signature can't be forged unless both are broken. The private key signs your packages; the public key is what administrators trust. Treat the private key like a password:"),
             UL([
                 "Never commit it. Keep it in your CI's secrets and sign there.",
                 "Use one key per publisher, not per plugin: administrators trust it once.",
@@ -553,13 +553,14 @@ BASICS = [
             SHOT("diagram-package-and-ship.png", "From your folder to a signed package, installed, approved and loaded on every server"),
             H("pluginpack"),
             TABLE(["Command", "What it does"], [
-                ["`pluginpack keygen -out DIR`", "Makes an Ed25519 key pair: `signing.key` and `signing.pub`."],
+                ["`pluginpack keygen -out DIR`", "Makes a key pair (Ed25519 and ML-DSA-65 together): `signing.key` and `signing.pub`. Each file holds two PEM blocks."],
                 ["`pluginpack pack -dir DIR -key KEY -out FILE.zip`", "Builds `plugin.wasm` from the Go code in `DIR`, adds `plugin.yaml`, `ui/` (with the UI SDK copied in) and everything else the manifest names, zips and signs."],
                 ["`pluginpack verify -pkg FILE.zip -pub KEY.pub`", "Checks the files and the signature as a server does."],
             ]),
             P("A package holds at most 500 files of 32 MiB each, and 20 MiB in all by default. Leave out anything a server doesn't need: source maps, tests, notes."),
             H("What is signed"),
-            P("The signature covers every file in the package: the SHA-256 of each file and its path, sorted, signed with Ed25519. Change one byte of any file and the package no longer verifies. Servers check it on install and every time they load the plugin."),
+            P("The signature covers every file in the package: the SHA-256 of each file and its path, sorted, signed with Ed25519 and ML-DSA-65 together. Both signatures must be valid. Change one byte of any file and the package no longer verifies. Servers check it on install and every time they load the plugin."),
+            NOTE("Keys and packages made with SDK 1.8.0 or earlier have an Ed25519 signature only, which servers with plugin API 9 or later refuse. Make a new key pair with the current `pluginpack`, sign your package again, and give administrators the new `signing.pub`. Data that an installed plugin keeps moves to the new key with the first install."),
             H("Keys"),
             UL([
                 "Administrators trust your public key once (**Settings → Plugins → Trusted signing keys**). Publish it where they can check it: your website, your README.",

@@ -173,7 +173,7 @@ ENV_VARS = [
             H("Plugins and AI agents"),
             TABLE(T, [
                 ["`PLUGIN_SIGNING_REQUIRED`", "`true`", "Refuse plugins not signed by a trusted key (`false`: install them flagged untrusted)"],
-                ["`PLUGIN_TRUST_STORE_PATH`", "`/etc/app/certs/plugins/`", "Directory of Ed25519 public keys trusted for plugin signatures, besides those added in Settings"],
+                ["`PLUGIN_TRUST_STORE_PATH`", "`/etc/app/certs/plugins/`", "Directory of public keys (`signing.pub` files) trusted for plugin signatures, besides those added in Settings"],
                 ["`PLUGIN_MAX_PACKAGE_SIZE`", "`20971520` (20 MiB)", "Largest plugin package"],
                 ["`PLUGIN_MAX_MEMORY`, `PLUGIN_INSTANCES`", "64 MiB, `2`", "Memory per plugin instance; instances per plugin per server"],
                 ["`PLUGIN_MAX_CONCURRENT`, `PLUGIN_TOOL_CONCURRENCY`", "half the CPUs, half of that", "Plugin calls and MCP tool calls at once per server"],

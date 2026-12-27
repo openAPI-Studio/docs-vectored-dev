@@ -15,6 +15,8 @@ POST_QUANTUM = [
             TABLE(["Connection", "Post-quantum"], [
                 ["Browsers and other clients to your public address", "Yes, when your reverse proxy and the client both support it (below)"],
                 ["The Wiki server to Redis over TLS, S3 storage, AI providers, webhooks, email and identity providers", "Yes, whenever the other side supports it"],
+                ["Plugin packages", "Yes: signed with Ed25519 and ML-DSA-65 together, and both must be valid"],
+                ["Backups", "Yes: every backup is signed with both kinds of signature, and backups encrypted to public keys use post-quantum age keys. Passphrases are not affected"],
                 ["Stored credentials, passwords and tokens", "Not affected: the encryption and hashing they use are not what quantum computers break"],
             ]),
             P("SSL certificates and sign-in through outside identity providers still use classic signatures, as everywhere: they change when certificate authorities and providers do. A recording made today doesn't help anyone against those."),

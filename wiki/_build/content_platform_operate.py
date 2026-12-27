@@ -294,7 +294,7 @@ _PLATFORM_EVENTS = [
         ['`backup.download`', 'before, after', 'yes', 'A backup archive is downloaded. It holds the whole database, so a policy or plugin may refuse it.'],
         ['`backup.fail`', 'after', 'no', "A backup failed: it couldn't be written, or it failed its integrity check."],
         ['`backup.restore`', 'before, after', 'yes', 'A backup is restored over the whole installation: the database and platform files are replaced (a safety backup is taken first). The after-event says whether it worked or failed and was rolled back.'],
-        ['`backup.settings.update`', 'before, after', 'yes', 'The backup settings change: whether new backups are encrypted, to which public keys, that the passphrase changed (never the passphrase itself), or whether backups count rows for test restores.'],
+        ['`backup.settings.update`', 'before, after', 'yes', 'The backup settings change: whether new backups are encrypted, to which public keys (shortened, with their labels), that the passphrase changed (never the passphrase itself), or whether backups count rows for test restores.'],
         ['`backup.target.update`', 'before, after', 'yes', "The backup target changes: archives go to the installation's storage or to a storage location of their own (where, and whether its credentials changed; never the credentials)."],
         ['`backup.test_restore`', 'before, after', 'yes', "A backup is test-restored into a scratch database and its row counts compared with the backup's; the after-event says whether it passed."],
         ['`backup.update`', 'before, after', 'yes', 'A backup is marked to keep permanently (the cleanup job skips it) or no longer, or its note changes.'],
@@ -352,6 +352,7 @@ PLATFORM_OPERATE = [
                 ["Servers", "A server stopped or stopped reporting, or servers run different versions", ""],
                 ["Redis (each server)", "Slow", "Unreachable from that server"],
                 ["File storage (each server)", "Slow", "Can't write or read back a test file"],
+                ["Backup encryption", "—", "A saved public key is an older key type, so encrypted backups fail: replace it (see [Backups](backups.html#encryption))"],
                 ["Backup target (each server)", "Backups are kept in the installation's own storage (see [Backups](backups.html))", "The backup target can't be reached, its marker is wrong, or a test file can't be written and read back"],
                 ["Test restores", "The last test restore failed, or none passed in 15 days (Enterprise)", ""],
                 ["Database credentials (each server)", "A credential the server holds is refused or points at another installation's database, or its environment holds an out-of-date password (see [Database password](database-credentials.html))", ""],
@@ -636,10 +637,11 @@ curl -H "Authorization: Bearer $WIKI_TOKEN" https://wiki.example.com/api/backups
             P("Under **Encryption** on the **Settings** tab of Settings → Backups, switch on **Encrypt new backups** (off by default) to encrypt the database dump and files of every new backup. The manifest stays readable, so the list still shows what each backup is. Existing backups aren't changed."),
             SHOT("backups-encryption.png", "The Encryption section: Encrypt new backups, public keys or passphrase, and Generate a key pair"),
             TABLE(["Mode", "How it works", "Restore needs"], [
-                ["**Public keys** (recommended)", "Backups are encrypted to up to 20 [age](https://age-encryption.org) public keys (`age1…`). The Wiki never holds a private key, so someone who takes the server can't open the backups.", "One of the private keys"],
+                ["**Public keys** (recommended)", "Backups are encrypted to up to 20 [age](https://age-encryption.org) post-quantum public keys (`age1pq1…`). The Wiki never holds a private key, so someone who takes the server can't open the backups.", "One of the private keys"],
                 ["**Passphrase**", "A passphrase of at least 12 characters, stored encrypted with `CONFIG_ENCRYPTION_KEY`, so backups are checked fully and test-restored on schedule.", "Nothing while the Wiki holds the passphrase; the passphrase on a new server"],
             ]),
-            P("**Generate a key pair** makes a new age key pair in the browser's session: copy or download the private key and keep it safe, then tick that you stored it to add the public key. The private key is shown once and stored nowhere. You can also add a public key made with the `age-keygen` tool."),
+            P("**Generate a key pair** makes a new age key pair and shows it once: copy or download the private key and keep it safe, then tick that you stored it to add the public key. The private key is stored nowhere. You can also add a public key made with `age-keygen` (age 1.4 or later). Public keys are about 2,000 characters, so the page shows them shortened, with a button to copy the whole key."),
+            NOTE("Older age keys (`age1…`, 62 characters) can't be used any more. While one is saved, encrypted backups fail and say so: generate a new key pair, add its public key and remove the older one. Backups are never taken unencrypted instead."),
             WARN("Without the private key (or the passphrase), an encrypted backup can't be restored by anyone, including support."),
 
             H("Add a backup from elsewhere"),
@@ -1312,7 +1314,7 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             P("While a plugin is deactivated or uninstalled, automations that use its steps don't run: the Automations list says **Plugin … is off**, and they start again when it is back. They can still be opened and changed, but not saved with a step of a plugin that is off."),
 
             H("Signing and trust"),
-            P("Every package is signed. The Wiki checks the signature when you upload a plugin and every time a server loads it; removing a key under **Trusted signing keys** stops the plugins it signed on all servers."),
+            P("Every package is signed with two signatures together, a classic one (Ed25519) and a post-quantum one (ML-DSA-65); both must be valid. The Wiki checks the signature when you upload a plugin and every time a server loads it; removing a key under **Trusted signing keys** stops the plugins it signed on all servers. A key or package made with an older version of the plugin SDK is refused with a message that says so: ask the plugin's author for a newly signed package and its public key."),
             WARN("With `PLUGIN_SIGNING_REQUIRED=false`, unsigned or untrusted packages can still be installed. They are marked **Untrusted** everywhere they appear. Only turn this off for development."),
             P("A plugin that keeps data has a permanent **id** (for example `com.example.charts`). The first install ties the id to the key that signed it, so a package signed by someone else can never take over that plugin's data."),
 

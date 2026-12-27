@@ -6,6 +6,7 @@ from content_reference import PLUGIN_API, SDK_VERSION
 # the plugin contract; raise pkgfile.PluginAPI (depotex repo) when something
 # is added, never for a fix.
 API_CHANGELOG = [
+    ("2026-12-27", 9, "Plugin API 9 (SDK 1.9.0), in every product: packages are signed with Ed25519 and the post-quantum ML-DSA-65 together. **Older keys and signatures are refused**: make a new pair with `pluginpack keygen`, sign your packages again and give administrators the new public key. See [Package, sign and ship](package-sign-ship.html#what-is-signed). The SDK needs Go 1.27 or later. Nothing else changes for plugins."),
     ("2026-12-27", 8, "Plugin API 8 (SDK 1.8.0): the Agile Planner lets a screen [have Kee draft](planner.html#drafts-written-by-kee) the input of one of your own tools (`planner.kee.available`, `planner.kee.draft`), and save a `.zip` or `.feature` file. No change for plugins of Depotex and the Wiki."),
     ("2026-12-24", 7, "Plugin API 7 (SDK 1.7.0): the Agile Planner hands a screen [profile pictures](planner.html#screens-that-read-and-save) of the people its answers name (`planner.people.pictures`). No change for plugins of Depotex and the Wiki."),
     ("2026-12-24", 6, "Plugin API 6 (SDK 1.6.0), in every product: [the outline of a screen while it loads](screens.html#while-a-screen-loads) (`loading` on a slot), and `connect({ hold: true })` with `drawn()` to keep it until your page has its data. Without one, a full page's loading state now fills the page."),

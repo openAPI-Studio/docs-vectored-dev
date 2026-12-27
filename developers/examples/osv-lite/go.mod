@@ -1,6 +1,6 @@
 module example.com/osv-lite
 
-go 1.26
+go 1.27
 
 require vectored.dev/plugin-sdk/go v1.4.0
 

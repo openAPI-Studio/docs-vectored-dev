@@ -58,6 +58,8 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-27", "Backups", "Changed: backups are signed with a classic and a post-quantum signature together, and encryption to public keys uses post-quantum age keys (`age1pq1…`). Backups made before this change can't be restored, and older public keys must be replaced: until then encrypted backups fail and say why."),
+    ("2026-12-27", "Plugins", "Changed: plugin packages are now signed with a classic and a post-quantum signature together, and both must be valid. Keys and packages made with an older plugin SDK are refused: add the author's new public key and install the newly signed package."),
     ("2026-12-27", "Security", "New guide: [Post-quantum security](post-quantum-security.html) explains which connections are protected against future quantum computers, and how to have your reverse proxy accept only those."),
     ("2026-12-26", "Anonymous access", "Changed: SBOMs, component lists and vulnerability findings of a public space now need a sign-in. Anonymous readers can still browse and download its artifacts."),
     ("2026-12-26", "Anonymous access", "Changed: anonymous readers of a public space's proxy repository are served only what is already cached. Anything not yet cached asks for a sign-in (401), so a client with a token fetches it and a client without one gets nothing new from the upstream."),
