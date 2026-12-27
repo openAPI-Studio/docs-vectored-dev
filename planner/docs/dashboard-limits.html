@@ -58,6 +58,8 @@
       <h2 id="server-settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Server settings</h2>
       <p class="text-muted mb-4">How many gadgets a server computes at once is set per server with environment variables, not in Settings: each server of a cluster can have its own. Whole numbers from 1 to 256; any other value stops the server at startup.</p>
       <div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>Default</th><th>What it sets</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">PLANNER_GADGET_WORKERS</span></td><td><span class="font-mono text-sm break-words">8</span></td><td>Light and medium gadgets this server computes at once</td></tr><tr><td><span class="font-mono text-sm break-words">PLANNER_GADGET_HEAVY_WORKERS</span></td><td><span class="font-mono text-sm break-words">2</span></td><td>Heavy gadgets (charts over more than 90 days) this server computes at once</td></tr></tbody></table></div>
+      <h2 id="step-by-step" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Step by step</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Dashboard limits</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Dashboard limits</strong>.</li><li class="pl-2"><span class="text-text font-medium">Set the limits</span> &mdash; Change the numbers you want to change.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Open dashboards follow at their next refresh.</li></ol>
       </article>
 
       <div data-vc="pagefoot"></div>

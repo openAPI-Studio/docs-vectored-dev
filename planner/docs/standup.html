@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Standup — Agile Planner Docs</title>
-  <meta name="description" content="Standup view: go through the sprint one person or one status lane at a time, problems first, and end on the sprint goal">
+  <title>Stand-ups — Agile Planner Docs</title>
+  <meta name="description" content="Hold a live stand-up together, one person at a time, with notes that become changes, or ask the team for written check-ins">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -33,49 +33,101 @@
       <div data-vc="printhead"></div>
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <h1 class="vc-h1">Standup</h1>
-      <p class="vc-lede">Standup view: go through the sprint one person or one status lane at a time, problems first, and end on the sprint goal</p>
+      <h1 class="vc-h1">Stand-ups</h1>
+      <p class="vc-lede">Hold a live stand-up together, one person at a time, with notes that become changes, or ask the team for written check-ins</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4">The standup goes through the running sprint one turn at a time: a person, or a status lane. Each turn shows that person's work as the cards of the board, problems first, and the standup ends on the sprint goal.</p>
+      <p class="text-muted mb-4">A stand-up goes through the running sprint, or a Kanban board, one turn at a time: a person, or a status lane. Hold it live, so that everyone sees the same turn, look through it on your own, or have the team answer in writing.</p>
       <figure class="shot mb-6">
-        <img src="../assets/standup-turn.png" alt="A standup turn: one person&#x27;s cards under Problems first and Other work, with the counts and the timer" loading="lazy"
+        <img src="../assets/standup-home.png" alt="The stand-up page: start for everyone, today&#x27;s written check-in and what is still open from before" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">standup-turn.png</p>
-          <p class="text-xs text-muted max-w-md">A standup turn: one person's cards under Problems first and Other work, with the counts and the timer</p>
+          <p class="font-mono text-xs text-cta break-all">standup-home.png</p>
+          <p class="text-xs text-muted max-w-md">The stand-up page: start for everyone, today's written check-in and what is still open from before</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">A standup turn: one person's cards under Problems first and Other work, with the counts and the timer</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The stand-up page: start for everyone, today's written check-in and what is still open from before</figcaption>
       </figure>
-      <h2 id="open-the-standup" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Open the standup</h2>
-      <p class="text-muted mb-4">On the <a href="sprint-board.html" class="text-cta hover:underline">Sprint board</a>, choose <strong class="text-text">Standup view</strong>. The page is titled "Standup:" with the sprint's name. When no sprint is running it says "No sprint is running on this board."</p>
-      <h2 id="what-a-turn-shows" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What a turn shows</h2>
-      <p class="text-muted mb-4">The top of the page has the product goal and the sprint goal, and counts for the sprint: "12 of 30 items left", "4 moved since yesterday", "2 idle" and "1 flagged". Below, the cards of the person whose turn it is, in the board's own card layout:</p>
-      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Problems first</strong>: blocked cards with their reason and days, a card waiting for a dependency past the day it was promised ("PAY-12 was promised for 14 Jan"), cards past their target, cards that are <strong class="text-text">Slower than usual</strong>, and idle cards.</li><li><strong class="text-text">Other work</strong>: the rest of the person's open cards. A card that changed status since the last working day carries <strong class="text-text">Moved since yesterday</strong>.</li><li><strong class="text-text">Done</strong>: what the person finished, as one-line rows.</li></ul>
-      <p class="text-muted mb-4">"Yesterday" is the working day before today in your time zone, on the team's working days: on Monday it looks back to Friday, and after a holiday to the day before it. The <strong class="text-text">Moved since yesterday</strong> quick filter on the board uses the same day.</p>
-      <h2 id="going-through-the-turns" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Going through the turns</h2>
-      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Next person</strong> and <strong class="text-text">Previous person</strong> (or <strong class="text-text">Next lane</strong> and <strong class="text-text">Previous lane</strong>), or the Left and Right arrow keys. The page says where you are: "3 of 7".</li><li><strong class="text-text">Start timer</strong> counts down the seconds per person; <strong class="text-text">Pause timer</strong> stops it. The timer starts full on every turn.</li><li><strong class="text-text">End on the goal</strong> goes to the last step.</li><li><strong class="text-text">Standup settings</strong> opens the <a href="ceremonies.html#ceremony-settings" class="text-cta hover:underline">ceremony settings</a>: whether the standup goes through people or status lanes, the order of people, the seconds per person and the days before an item is idle.</li></ul>
-      <h2 id="the-wrap-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. The wrap-up</h2>
-      <p class="text-muted mb-4">After the last turn comes <strong class="text-text">Wrap-up</strong>: the <strong class="text-text">Sprint goal</strong> (or "This sprint has no goal yet."), the product goal, how much is done ("13 of 20 points done"), "Day 6 of 10", and the pace: <strong class="text-text">On pace</strong>, <strong class="text-text">Ahead of pace</strong> or how far behind.</p>
+      <h2 id="open-the-stand-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Open the stand-up</h2>
+      <p class="text-muted mb-4">On the <a href="sprint-board.html" class="text-cta hover:underline">Sprint board</a> or the Kanban board, choose <strong class="text-text">Stand-up view</strong>. When no sprint is running it says "No sprint is running on this board."</p>
+      <h2 id="hold-it-live" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Hold it live</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Start it</span> &mdash; Choose <strong class="text-text">Start for everyone</strong>. You host it. This needs <strong class="text-text">Run ceremonies</strong>.</li><li class="pl-2"><span class="text-text font-medium">Others join</span> &mdash; Everyone who opens the page gets the same turn at the same time, on any device. The page shows who is here.</li><li class="pl-2"><span class="text-text font-medium">Take notes</span> &mdash; Write under <strong class="text-text">Notes from this turn</strong>, such as "PAY-12 is blocked, waiting for the bank". Planner recognises the item and the person and offers what to make of the note.</li><li class="pl-2"><span class="text-text font-medium">Go on</span> &mdash; Choose <strong class="text-text">Next</strong>. People who are away today are left out.</li><li class="pl-2"><span class="text-text font-medium">End it</span> &mdash; At the <strong class="text-text">Wrap-up</strong>, look through the changes and follow-ups, switch off what shouldn't happen, write the summary and choose <strong class="text-text">Save and apply</strong>.</li></ol>
       <figure class="shot mb-6">
-        <img src="../assets/standup-wrap-up.png" alt="The standup&#x27;s wrap-up step with the sprint goal, what is done and the pace" loading="lazy"
+        <img src="../assets/standup-live.png" alt="A live stand-up: today&#x27;s order on the left, one person&#x27;s cards with problems first, and the notes of this turn" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">standup-live.png</p>
+          <p class="text-xs text-muted max-w-md">A live stand-up: today's order on the left, one person's cards with problems first, and the notes of this turn</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A live stand-up: today's order on the left, one person's cards with problems first, and the notes of this turn</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>The host moves the turns and can <strong class="text-text">Skip</strong> someone, <strong class="text-text">Pause</strong> the timer, <strong class="text-text">Shuffle who comes next</strong>, <strong class="text-text">Hand over to</strong> someone else or <strong class="text-text">Call it off</strong>. If the host's connection is gone, somebody else can <strong class="text-text">Take over</strong>.</li><li><strong class="text-text">To ask</strong> offers a question for each problem, such as "What does PAY-12 need to go on?". Planner makes these itself, without Kee.</li><li>Where <a href="kee.html" class="text-cta hover:underline">Kee</a> is on in every space of the board, the host can show <strong class="text-text">Kee's brief</strong>: a few sentences on what to talk about, written once for everyone (Pro).</li><li>No audio or video is recorded.</li></ul>
+      <h2 id="what-becomes-of-a-note" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. What becomes of a note</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>A note can be</th><th>What happens when the stand-up is saved</th></tr></thead><tbody><tr><td><strong class="text-text">Note</strong></td><td>It is kept with the stand-up</td></tr><tr><td><strong class="text-text">Comment on the item</strong></td><td>The item gets the comment</td></tr><tr><td><strong class="text-text">In the way</strong></td><td>The item is marked blocked, with the note as its reason</td></tr><tr><td><strong class="text-text">Hand over the item</strong></td><td>The item is assigned to the person</td></tr><tr><td><strong class="text-text">Follow-up</strong></td><td>It is listed for its person until someone marks it done, and shown at the next stand-up under <strong class="text-text">Still open from before</strong></td></tr><tr><td><strong class="text-text">Talk about later</strong></td><td>It is listed in the wrap-up for the talk after the stand-up</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Only accepted notes count; the rest is deleted when you save. The changes are made as the person who saves, with that person's permissions. What Planner refuses is listed with the reason, and the rest is done. <strong class="text-text">Have Kee sort the notes and sum up</strong> suggests what each note is and writes the summary; you still accept and save.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/standup-wrap-up.png" alt="The wrap-up: changes to items with a switch each, follow-ups and the summary" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">standup-wrap-up.png</p>
-          <p class="text-xs text-muted max-w-md">The standup's wrap-up step with the sprint goal, what is done and the pace</p>
+          <p class="text-xs text-muted max-w-md">The wrap-up: changes to items with a switch each, follow-ups and the summary</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The standup's wrap-up step with the sprint goal, what is done and the pace</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The wrap-up: changes to items with a switch each, follow-ups and the summary</figcaption>
       </figure>
-      <h2 id="who-sees-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who sees what</h2>
-      <p class="text-muted mb-4">The standup is for the members of the board's spaces and shows only items in spaces where you are a member, and only the items you can see.</p>
+      <p class="text-muted mb-4">The summary goes to the <a href="chat.html" class="text-cta hover:underline">chat channels</a> that follow the board with <strong class="text-text">standups</strong>, unless you tick <strong class="text-text">Don't post the summary to Slack or Teams</strong>. A stand-up nobody ended is closed by itself, and what was accepted is kept.</p>
+      <h2 id="what-a-turn-shows" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. What a turn shows</h2>
+      <p class="text-muted mb-4">The top of the page has the product goal and the sprint goal, and counts for the sprint: "12 of 30 items left", "4 moved since yesterday", "2 idle" and "1 flagged". Below, the cards of the person whose turn it is, in the board's own card layout:</p>
+      <figure class="shot mb-6">
+        <img src="../assets/standup-turn.png" alt="A turn: one person&#x27;s cards under Problems first and Other work, with the counts and the timer" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">standup-turn.png</p>
+          <p class="text-xs text-muted max-w-md">A turn: one person's cards under Problems first and Other work, with the counts and the timer</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A turn: one person's cards under Problems first and Other work, with the counts and the timer</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Problems first</strong>: blocked cards with their reason and days, a card waiting for a dependency past the day it was promised ("PAY-12 was promised for 14 Jan"), cards past their target, cards that are <strong class="text-text">Slower than usual</strong>, and idle cards.</li><li><strong class="text-text">Other work</strong>: the rest of the person's open cards. A card that changed status since the last working day carries <strong class="text-text">Moved since yesterday</strong>.</li><li><strong class="text-text">Done</strong>: what the person finished, as one-line rows.</li></ul>
+      <p class="text-muted mb-4">"Yesterday" is the working day before today in your time zone, on the team's working days: on Monday it looks back to Friday, and after a holiday to the day before it. The <strong class="text-text">Moved since yesterday</strong> quick filter on the board uses the same day.</p>
+      <h2 id="look-through-on-your-own" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Look through on your own</h2>
+      <p class="text-muted mb-4">Without a live stand-up, <strong class="text-text">Look through on your own</strong> shows the same turns only to you: <strong class="text-text">Next person</strong> and <strong class="text-text">Previous person</strong> (or <strong class="text-text">Next lane</strong> and <strong class="text-text">Previous lane</strong>), or the Left and Right arrow keys, and <strong class="text-text">Start timer</strong> for the seconds per person. <strong class="text-text">End on the goal</strong> goes to the last step, with the sprint goal, how much is done, "Day 6 of 10" and the pace: <strong class="text-text">On pace</strong>, <strong class="text-text">Ahead of pace</strong> or how far behind.</p>
+      <h2 id="written-check-ins" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Written check-ins</h2>
+      <p class="text-muted mb-4">On the days you choose, everyone with work on the board is asked three things: what moved, what is next and whether anything is in the way. People answer in Planner or, where they linked their account, in <a href="chat.html" class="text-cta hover:underline">Slack or Teams</a>. Days off, holidays and people who are away are left out.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the settings</span> &mdash; On the stand-up page choose <strong class="text-text">Settings</strong>. This needs <strong class="text-text">Manage sprints</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose the days</span> &mdash; Under <strong class="text-text">Written check-in</strong> tick the days, and set when it asks and when it closes.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; The first check-in opens on the next of those days.</li></ol>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open it</span> &mdash; Choose <strong class="text-text">Answer</strong> on the stand-up page, under <strong class="text-text">Check-ins</strong> on My work, or in the notification.</li><li class="pl-2"><span class="text-text font-medium">Write</span> &mdash; <strong class="text-text">What moved?</strong> and <strong class="text-text">What is next?</strong> start from your own items. Nobody sees them before you send.</li><li class="pl-2"><span class="text-text font-medium">Send</span> &mdash; Choose <strong class="text-text">Send check-in</strong>, or <strong class="text-text">Nothing to add today</strong>. You can change it until the check-in closes.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/standup-check-in.png" alt="A written check-in: your three answers, started from your items, and who answered so far" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">standup-check-in.png</p>
+          <p class="text-xs text-muted max-w-md">A written check-in: your three answers, started from your items, and who answered so far</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A written check-in: your three answers, started from your items, and who answered so far</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Naming an item ("PAY-12 waits for the bank") links it. When the check-in closes, its summary is made and posted like that of a live stand-up. An answer changes no item by itself.</p>
+      <h2 id="past-stand-ups" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Past stand-ups</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the list</span> &mdash; Choose <strong class="text-text">Past stand-ups</strong>. Each has its day, its summary, what was in the way and its follow-ups.</li><li class="pl-2"><span class="text-text font-medium">Read one</span> &mdash; Choose its day.</li></ol>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Find them</span> &mdash; <strong class="text-text">Still open from before</strong> on the stand-up page lists the follow-ups nobody finished.</li><li class="pl-2"><span class="text-text font-medium">Tick what is done</span> &mdash; Your own are on My work too.</li></ol>
+      <p class="text-muted mb-4">A finished stand-up is kept for the days set in the <a href="ceremonies.html#ceremony-settings" class="text-cta hover:underline">ceremony settings</a>, then deleted with its notes. Items keep their changes.</p>
+      <h2 id="who-sees-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Who sees what</h2>
+      <p class="text-muted mb-4">Stand-ups are for the members of the board's spaces. Everyone sees only the items they may see, also in a live stand-up: a note that names an item you can't see is left out for you. Kee's brief and the summary are made only from items without a security level.</p>
+      <h2 id="ask-kee" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Ask Kee</h2>
+      <p class="text-muted mb-4">Kee can tell what was said ("what was in the way this week?"), who hasn't answered a check-in, and which follow-ups are open. Kee can also add a note or end the stand-up you host, each as a card you apply.</p>
       </article>
 
       <div data-vc="pagefoot"></div>
