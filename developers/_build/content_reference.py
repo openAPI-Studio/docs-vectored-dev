@@ -230,6 +230,7 @@ def declarative_blocks():
 OPS = {
     "db.query": ("db:own", "One SQL statement in the plugin's own schema (`DBQuery`, `DBExec`)."),
     "db.tx": ("db:own", "Several statements in one transaction (`DBTx`)."),
+    "db.usage": ("db:own", "The size of the plugin's database now and its quota (`DBUsage`, plugin API 10)."),
     "kv.get": ("kv:own", "Read a key (`KVGet`)."),
     "kv.set": ("kv:own", "Write a key with an expiry (`KVSet`)."),
     "kv.delete": ("kv:own", "Remove a key (`KVDelete`)."),

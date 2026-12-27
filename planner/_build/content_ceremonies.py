@@ -1,35 +1,30 @@
-"""Ceremonies (standup, review, refinement, story map, retrospectives) and calendars."""
+"""Ceremonies (stand-up, review, refinement, story map, retrospectives) and calendars."""
 from engine import H, P, UL, TABLE, NOTE, WARN, STEPS, SHOT
 
 CEREMONIES = [
     ("ceremonies", dict(
         label="Ceremonies", title="Ceremonies", icon="users",
-        desc="Standup mode, sprint review, refinement and story splitting, the user story map, and retrospectives with anonymous cards",
+        desc="Stand-ups, sprint review, refinement and story splitting, the user story map, and retrospectives with anonymous cards",
         keywords=["ceremonies", "standup", "daily", "sprint review", "review feedback", "refinement", "definition of ready",
                   "split", "story splitting", "story map", "user story map", "retrospective", "retro", "anonymous",
                   "dot voting", "action items", "sailboat", "4 ls", "start stop continue", "ceremonies:run"],
         blocks=[
-            P("A Scrum board's header has **Standup view** and a **Ceremonies** menu with the team's other ceremonies: **Review**, **Refinement**, **Story map**, **Retrospectives** and **Calendar**. People who may manage sprints also see **Ceremony settings** there. Ceremonies are for the members of the board's spaces. Taking part (adding retro cards and votes, ticking readiness checks, placing stories on the map, making items from feedback) needs **Run ceremonies** (`ceremonies:run`, Contributors and up by default)."),
+            P("A Scrum board's header has **Stand-up view** and a **Ceremonies** menu with the team's other ceremonies: **Review**, **Refinement**, **Story map**, **Retrospectives** and **Calendar**. People who may manage sprints also see **Ceremony settings** there. Ceremonies are for the members of the board's spaces. Taking part (adding retro cards and votes, ticking readiness checks, placing stories on the map, making items from feedback) needs **Run ceremonies** (`ceremonies:run`, Contributors and up by default)."),
             SHOT("ceremonies-menu.png", "The Ceremonies menu in a Sprint board's header"),
             H("Ceremony settings"),
             P("**Ceremony settings** needs **Manage sprints** (`sprints:manage`):"),
             UL([
-                "**Product goal**: shown at the top of standup and review.",
-                "**Standup goes through**: **People** (one person at a time) or **Status lanes**.",
+                "**Product goal**: shown at the top of stand-up and review.",
+                "**Stand-up goes through**: **People** (one person at a time) or **Status lanes**.",
                 "**Order of people**: **New random order each day** (the same order for everyone looking that day) or **Fixed order**.",
                 "**Seconds per person**: a timer for each person; 0 for no timer.",
                 "**Idle after days without a status change**: an item with no status change for this many days is marked idle.",
                 "**Definition of ready**: one check per line, ticked in refinement.",
+                "**Keep finished stand-ups for (days)**: 7 to 730, 90 to start with.",
+                "**Written check-in**: the days, when it asks, when it closes and in which time zone. See [Written check-ins](standup.html#written-check-ins).",
             ]),
-            H("Run a standup"),
-            STEPS([
-                "Open it|On the board's Sprint tab, choose **Standup view**.",
-                "Look at the sprint|The page shows the product goal, the sprint goal and how many items are left, idle or flagged.",
-                "Go through people|Each person's items are shown in turn. Choose **Next person** or **Previous person**.",
-                "Keep time|With a timer set, choose **Start timer** to count down for the current person. Moving to the next person resets it.",
-            ]),
-            SHOT("ceremonies-standup.png", "Standup mode: one person's items with the goals, idle and flagged badges and the timer"),
-            P("The standup shows each person's work as the board's cards, problems first, and ends on the sprint goal. See [Standup](standup.html)."),
+            H("Run a stand-up"),
+            P("Choose **Stand-up view** on the board. Hold it live with the whole team, look through it on your own, or have the team answer in writing. See [Stand-ups](standup.html)."),
             H("Sprint review"),
             P("**Review** shows the sprint's done and not done work (the items you can see), the committed scope, the release notes of the releases its done items are in, and feedback. Members can add feedback; **Make a backlog item** turns feedback into a work item in the space (with **Run ceremonies**)."),
             SHOT("ceremonies-review.png", "The sprint review page with feedback"),
