@@ -560,7 +560,7 @@ BASICS = [
             P("A package holds at most 500 files of 32 MiB each, and 20 MiB in all by default. Leave out anything a server doesn't need: source maps, tests, notes."),
             H("What is signed"),
             P("The signature covers every file in the package: the SHA-256 of each file and its path, sorted, signed with Ed25519 and ML-DSA-65 together. Both signatures must be valid. Change one byte of any file and the package no longer verifies. Servers check it on install and every time they load the plugin."),
-            NOTE("Keys and packages made with SDK 1.8.0 or earlier have an Ed25519 signature only, which servers with plugin API 9 or later refuse. Make a new key pair with the current `pluginpack`, sign your package again, and give administrators the new `signing.pub`. Data that an installed plugin keeps moves to the new key with the first install."),
+            NOTE("Keys and packages made with SDK 1.10.0 or earlier have an Ed25519 signature only, which servers with plugin API 11 or later refuse. Make a new key pair with the current `pluginpack`, sign your package again, and give administrators the new `signing.pub`. Data that an installed plugin keeps moves to the new key with the first install."),
             H("Keys"),
             UL([
                 "Administrators trust your public key once (**Settings → Plugins → Trusted signing keys**). Publish it where they can check it: your website, your README.",
