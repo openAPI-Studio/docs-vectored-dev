@@ -10,7 +10,7 @@ wiki-outside-apps, wiki-attachment-text). Keep in step with them. Release 2
 (proposals, agents, outside AI apps, scheduled help) adds the pages in
 content_kee_r2.py and the sections below that mention them. Only what is
 built is described."""
-from engine import H, P, UL, OL, TABLE, NOTE, WARN, STEPS, SHOT
+from engine import H, P, UL, OL, TABLE, NOTE, WARN, STEPS, SHOT, LIVE
 
 KEE_USER = [
     # ------------------------------------------------------------------ kee
@@ -183,12 +183,24 @@ KEE_USER = [
             P("A summary someone else already made doesn't count against your daily limit. Making a new one counts as one request (a very long page read in parts is still one request)."),
         ])),
 
+    # ---------------------------------------------------------------- meet-kee
+    ("meet-kee", dict(
+        label="Meet Kee", title="Meet Kee", icon="help",
+        desc="Kee is alive. Go on, see what it does",
+        keywords=["kee", "alien", "character", "animation", "icon", "live"],
+        blocks=[
+            LIVE("kee-live", "kee-still.png"),
+            P("How many can you find? Then look for Kee in the Wiki: it is on the **Ask Kee** button. See [Ask Kee](ask-kee.html)."),
+            P("Kee moves in your browser only. Nothing you type here is kept or sent."),
+        ])),
+
     # ----------------------------------------------------------------- ask-kee
     ("ask-kee", dict(
         label="Ask Kee", title="Ask Kee", icon="help",
         desc="Ask a question and get an answer from the pages you can read, with its sources, earlier conversations and feedback",
         keywords=["kee", "ai", "ask", "question", "answer", "chat", "pin", "dock", "side panel", "assistant", "sources", "citations", "conversation", "history", "feedback", "search", "page text", "excel", "xlsx", "spreadsheet", "image", "images"],
         blocks=[
+            P("New here? [Meet Kee](meet-kee.html) first."),
             P("**Ask Kee**, in the top bar of every screen, opens a panel where you ask a question in your own words. Kee looks through the pages you can read, opens the ones that fit, and answers with numbered links to its sources."),
             SHOT("kee-ask-answer.png", "The Ask Kee panel pinned beside a page: a question, the steps Kee took opened under one line, an answer with numbered sources, and the question box with the agent, where to look, the model and requests left today"),
             P("A new conversation suggests a few questions to start with, such as **Summarise this page** on a page or **What changed in this space this week?** in a space. Select one to ask it. With an agent picked, its own starters show instead."),
@@ -208,17 +220,6 @@ KEE_USER = [
                 "The row at the bottom of the question box holds the picture button (where pictures are on), the agent, where to look and, with more than one model, which model answers.",
                 "While Kee answers, the send button turns into **Stop**. **Stop** (or **Esc**) ends an answer at once; what was written so far stays in the conversation.",
             ]),
-            H("Meet Kee"),
-            P("Kee is the small violet alien on the **Ask Kee** button and in the Ask Kee panel. It shows what is going on without getting in your way:"),
-            SHOT("kee-moods.png", "Kee at rest, pointed at, shy, confused, reading a book while it finds an answer, flying a small saucer for a published page, and asleep"),
-            UL([
-                "It looks at your pointer and at the words you type. Point at it and it waves a feeler and winks; stay there and it gets shy.",
-                "It reads a book while an answer is written, and looks happy when the answer is there or confused when it failed.",
-                "It takes off in a small flying saucer when you publish a page or a blog post.",
-                "It looks away with its eyes shut while you type a password.",
-                "It falls asleep when nobody has used the page for a minute and a half, and wakes when you are back.",
-            ]),
-            P("All of this happens in your browser. It uses no AI requests, and nothing you type is kept or sent for it. If your device is set to reduce motion, or your browser can't draw it, a still picture of Kee is shown instead."),
             H("Keep the panel beside the page"),
             P("The Ask Kee panel opens over the right side of the screen. To read the page and Kee's answer side by side, select **Pin beside the page** (the pin at the top of the panel). The panel then sits beside the page under the top bar, and the page moves over to make room, so nothing is covered."),
             SHOT("kee-ask-pinned.png", "The Ask Kee panel pinned beside a page: the page text reflowed to its left, the pin selected at the top of the panel"),

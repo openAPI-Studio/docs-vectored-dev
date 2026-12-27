@@ -78,6 +78,11 @@ def SHOT(filename, caption):
     """A screenshot slot. `filename` is what the user will save into assets."""
     return ("shot", (filename, caption))
 
+def LIVE(script, still):
+    """Something that runs in the page: `assets/<script>.js` draws into the
+    block and shows the picture `assets/<still>` where it can't."""
+    return ("live", (script, still))
+
 
 # --- guides ------------------------------------------------------------------
 # Pages live in one of two folders: docs/ (the user guide, and pages both
@@ -270,6 +275,10 @@ def render_blocks(blocks, page_label):
                 '      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto">'
                 f'<code class="font-mono text-xs text-muted">{html.escape(val)}</code></pre>'
             )
+        elif kind == "live":
+            script, still = val
+            out.append(f'      <div data-{script} data-still="../assets/{still}"></div>\n'
+                       f'      <script src="../assets/{script}.js" defer></script>')
         elif kind == "shot":
             filename, caption = val
             SHOTS.append((filename, caption, page_label))
