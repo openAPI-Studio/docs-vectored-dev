@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-26", "Workflows", "A move between statuses can ask for fields before the item moves, custom fields, a resolution and a comment included, and you choose which ones are required. The question comes up everywhere an item is moved: its page, the table, the boards and bulk changes. See [Asks for](workflows.html#asks-for)."),
+    ("2026-12-26", "Workflows", "Lock the items in a status, such as Done: nobody can change them until they are moved to another status. You choose the status, and whether comments, logged time, files or links stay open. See [Lock items in a status](workflows.html#lock-items-in-a-status)."),
     ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
     ("2026-12-26", "Security", "The live-updates connection now accepts only the product's own pages and closes within a minute after its session ends. An application's access token, an endpoint key and token introspection stop working while their owner must change a temporary password, as API tokens already did."),
     ("2026-12-26", "Users", "An administrator can remove a person's single sign-on link from the user's page (**Single sign-on** card, **Unlink**), so someone whose account at the identity provider was made again can sign in. Raises the new event `sso.identity.unlink`."),
