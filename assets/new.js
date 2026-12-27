@@ -290,6 +290,7 @@ window.VC_NEW = {
   "planner/docs/kee-agents-build.html": "2026-12-20",
   "planner/docs/kee-agents-share.html": "2026-12-20",
   "planner/docs/kee-agents-use.html": "2026-12-20",
+  "planner/docs/kee-models.html": "2026-12-27",
   "planner/docs/kee-studio.html": "2026-12-20",
   "planner/docs/kee.html": "2026-12-14",
   "planner/docs/licence-tiers.html": "2026-12-04",
@@ -1039,6 +1040,13 @@ window.VC_NEW = {
    "official-teams": "2026-12-23",
    "team-goals": "2026-12-23",
    "team-icons": "2026-12-23"
+  },
+  "planner/docs/test-library.html": {
+   "create-tests-with-kee": "2026-12-27",
+   "preconditions": "2026-12-27"
+  },
+  "planner/docs/test-rounds.html": {
+   "copy-a-round": "2026-12-27"
   },
   "planner/docs/wiki-integration.html": {
    "dashboards-on-wiki-pages": "2026-12-23",
