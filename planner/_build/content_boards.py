@@ -83,6 +83,6 @@ BOARDS = [
                 ("Open Default board|Choose **How work runs → Default board** in the menu.", "space-settings-menu.default-board"),
                 ("Pick the board|It is one of the space's boards.", "setup-default-board.board"),
                 ("Save|Everyone in the space sees that board on the tab.", "setup-default-board.save"),
-            ], howto="choose-a-spaces-main-board", task="Choose the board behind a space’s Sprint or Flow tab"),
+            ], howto="choose-a-spaces-main-board", task="Choose which board opens on a space’s Sprint or Flow tab"),
         ])),
 ]

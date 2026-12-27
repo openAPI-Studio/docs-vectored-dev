@@ -113,7 +113,7 @@ COLLAB = [
                 "Pick a scheme|Choose the scheme your spaces use. **New scheme** starts a new one.",
                 "Tick who is told|For each kind of change, tick the people: the assignee, the reporter, the people watching and so on. Each person can still turn a kind off for themselves.",
                 ("Save|Every space on the scheme follows it from now on.", "admin-notification-schemes.save"),
-            ], howto="choose-who-is-notified", task="Choose who is told about which change"),
+            ], howto="choose-who-is-notified", task="Choose who gets notified when an item changes"),
             H("Events"),
             P("`notification_scheme.create`, `notification_scheme.update` and `notification_scheme.delete`, before (a policy can refuse) and after. See [Events](events.html#configuration)."),
         ])),

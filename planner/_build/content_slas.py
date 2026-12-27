@@ -70,7 +70,7 @@ SLAS = [
                 ("Select Add SLA|Needs **Manage service levels** in the space.", "setup-service-levels.add"),
                 "Describe it|Enter the goal, when its clock starts, the statuses that pause it and when it stops.",
                 ("Save|Items get it from now on; items that exist already have none.", "setup-service-levels.save"),
-            ], howto="add-a-service-level", task="Add an SLA (a goal for how long items may take) to a space"),
+            ], howto="add-a-service-level", task="Set an SLA (a goal for how long items may take) to a space"),
             H("Events"),
             UL([
                 "`planner.sla.create`, `.update` and `.delete`, and `planner.approval_rule.create`, `.update` and `.delete`: a policy can refuse each.",

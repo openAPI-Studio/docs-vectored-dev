@@ -91,7 +91,7 @@ SPACES = [
                 ("Open Details|Choose **General → Details** in the menu.", "space-settings-menu.details"),
                 "Change it|Edit the name, the description, the category, the time zone and language, or **Who can see the space**. Making a space private takes it from everyone who isn't a member.",
                 ("Save|Choose **Save**.", "setup-details.save"),
-            ], howto="change-a-spaces-details", task="Change a space’s name, category or who can see it"),
+            ], howto="change-a-spaces-details", task="Rename a space, or change its category or who can see it"),
             H("Space image"),
             P("Every space has an image, shown in All spaces, the Spaces panel, the space's header and the browser tab while the space is open. It is one of three kinds:"),
             TABLE(["Kind", "What it is"], [
@@ -226,7 +226,7 @@ SPACES = [
                 ("Tick it for each role|**Anyone signed in** and **Anonymous** apply to public spaces only, and offer read permissions only. To start a role from another one, pick **From** and **To**, then select **Copy**.", "admin-permission-schemes.grid"),
                 "Check what it does|**What does this change?** says which spaces and how many people gain or lose what.",
                 "Save|Select **Save changes**. If someone else saved the scheme meanwhile, reload it and try again. While spaces use the scheme, some role must keep **space:members**.",
-            ], howto="change-what-a-role-may-do", task="Change what a space role may do"),
+            ], howto="change-what-a-role-may-do", task="Change what a space role may do (its permissions)"),
             SHOT("settings-permission-scheme-grid.png", "The permission grid with the copy role controls"),
             NOTE("When an Agile Planner update adds a permission, every scheme gets it for the permission's default roles, once. Your later changes stay."),
             H("Events"),
