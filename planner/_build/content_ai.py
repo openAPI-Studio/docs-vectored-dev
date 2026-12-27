@@ -130,12 +130,12 @@ AI = [
             ]),
             P("A model that thinks at length can still reach a limit before it has answered. If answers stop part way or queries come back empty, check the model's **Maximum output tokens** first, then make a model that thinks less the default."),
             H("Models we tried"),
-            P("In December 2026 we ran **Create tests with Kee** on two models with the settings above: short and long stories, a story in German, a story that tried to mislead Kee, and a description without a story."),
-            TABLE(["Model", "Result"], [
-                ["Muse Spark 1.3 (large)", "37 of 37 drafts worked"],
-                ["Muse Ember 1.1 (small)", "37 of 37 drafts worked. With only 8,192 output tokens, 5 of 15 failed, most of them for a story with ten conditions"],
+            P("In December 2026 we ran Kee on two models with the limits above. The drafts of tests were for short and long stories, a story in German, a story that tried to mislead Kee, and a description without a story."),
+            TABLE(["Model", "Create tests with Kee", "Write the query", "Ask Kee"], [
+                ["Muse Spark 1.3 (large)", "37 of 37 drafts worked", "15 of 15 queries were valid", "13 of 13 answers were complete"],
+                ["Muse Ember 1.1 (small)", "37 of 37 drafts worked. With only 8,192 output tokens, 5 of 15 failed, most of them for a story with ten conditions", "15 of 15 queries were valid", "13 of 13 answers were complete"],
             ]),
-            P("This says that the drafts were complete and could be used, not how good each test was. It covers this feature only. Other models work through the same settings, but we haven't measured them: try yours as below."),
+            P("This says that the results were complete and could be used, not how good each one was. Both models think first: the most a single call wrote was about 14,000 tokens for a draft, 6,000 in Ask Kee and 4,400 for a query. So a model whose **Maximum output tokens** is below that can fail. Other models work through the same settings, but we haven't measured them: try yours as below."),
             H("Try a model before you offer it"),
             STEPS([
                 "Add it|In **Providers and models**, add the model with its limits, and make it the default on a test installation or at a quiet time.",
