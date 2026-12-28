@@ -305,7 +305,7 @@ AI = [
                 ["`get_insights`", "Throughput, cycle time, ageing work, waiting, blocked and returned work, work mix, sprint health, a forecast, and when a release, epic or goal will be done. Needs flow metrics turned on in the space"],
                 ["`get_delivery_report`", "The four DORA metrics of a space"],
                 ["`get_multi_team_report`", "How several spaces or teams deliver together"],
-                ["`get_time_in_status_report`, `get_sla_report`", "How long items stay in each status; how a space keeps its [SLAs](slas.html)"],
+                ["`get_time_in_status_report`, `get_sla_report`", "How long items stay in each status; how a space keeps its [SLAs](service-levels.html)"],
                 ["`get_timesheet`", "Time logged per person, item and day: yours, or other people's where you may see it"],
             ]),
             P("Long lists and daily series are shortened for the model, which is told what was left out. The figures are the same as on the page."),
