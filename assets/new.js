@@ -250,6 +250,7 @@ window.VC_NEW = {
   "macrotoolkit/docs/typewriter.html": "2026-06-05",
   "planner/docs/agents.html": "2026-12-14",
   "planner/docs/ai-apps.html": "2026-12-14",
+  "planner/docs/ai-tools.html": "2026-12-28",
   "planner/docs/attachment-settings.html": "2026-12-06",
   "planner/docs/automation.html": "2026-12-14",
   "planner/docs/blocking-work.html": "2026-12-20",
