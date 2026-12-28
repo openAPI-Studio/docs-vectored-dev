@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-408 screenshots. Save each one into `planner/assets/` using the
+409 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -145,6 +145,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `item-sheet.png`
       A work item open in a panel over a Kanban board
+- [x] `item-panel-activity.png`
+      The Activity tab of the panel: comments as cards, status moves in their colours, and a new assignee and priority
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
