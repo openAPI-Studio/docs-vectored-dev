@@ -42,7 +42,7 @@ USER_GROUPS = [
     ("Spaces & pages", ["spaces", "covers", "space-sidebar", "space-looks", "pages-and-the-page-tree", "page-locks", "access-requests", "automate-a-space", "editor", "macros", "macro-toolkit", "drafts-and-publishing", "reviews",
                         "page-history-and-versions", "selected-text", "comments", "editing-together", "copies-and-templates",
                         "attachments-and-media", "files-and-attachments", "slides", "lists-of-pages", "links-and-dates", "tasks", "link-cards",
-                        "labels-and-feedback", "import-and-export", "space-export", "mirror-spaces", "blogs", "whiteboards"]),
+                        "labels-and-feedback", "import-and-export", "space-export", "mirror-spaces", "blogs", "databases", "database-fields", "whiteboards"]),
     ("Kee (AI)", ["kee", "kee-editor", "kee-writing-helpers", "kee-suggestions", "kee-images", "kee-summaries", "meet-kee", "ask-kee", "kee-studio", "connect-ai-apps", "kee-scheduled-help", "kee-space-digest", "kee-import-cleanup", "kee-tools"]),
     ("Q&A", ["qna"]),
     ("Calendar & analytics", ["calendar", "space-calendars", "calendar-events", "calendar-invitations", "my-calendar", "calendar-blocks", "analytics"]),
