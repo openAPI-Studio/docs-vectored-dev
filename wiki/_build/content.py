@@ -27,6 +27,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-27", "Kee", "Kee has a new look: a small violet alien in place of the sparkles. It is alive, and it is only drawn in your browser and uses none of your Kee requests; with reduced motion set on your device it stays still. See [Meet Kee](meet-kee.html)."),
     ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
     ("2026-12-26", "Security", "The live-updates connection now accepts only the product's own pages and closes within a minute after its session ends. An application's access token, an endpoint key and token introspection stop working while their owner must change a temporary password, as API tokens already did."),
     ("2026-12-26", "Users", "An administrator can remove a person's single sign-on link from the user's page (**Single sign-on** card, **Unlink**), so someone whose account at the identity provider was made again can sign in. Raises the new event `sso.identity.unlink`."),
