@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kee and AI app tools — Agile Planner Docs</title>
+  <meta name="description" content="What Kee, connected AI apps and AI agents can read and change for boards, sprints, releases, reports, saved filters and views">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+      <h1 class="vc-h1">Kee and AI app tools</h1>
+      <p class="vc-lede">What Kee, connected AI apps and AI agents can read and change for boards, sprints, releases, reports, saved filters and views</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">Ask <a href="kee.html" class="text-cta hover:underline">Kee</a>, a connected <a href="ai-apps.html" class="text-cta hover:underline">AI app</a> or an <a href="agents.html" class="text-cta hover:underline">AI agent</a> in your own words, for example "complete the sprint and move what's left to the next one" or "how has our velocity changed". This page lists the tools they do it with, by toolset. The tools for <a href="dashboards.html#kee-and-ai-apps" class="text-cta hover:underline">dashboards</a>, <a href="goals.html#kee-and-ai-apps" class="text-cta hover:underline">goals</a> and <a href="dependency-kee.html" class="text-cta hover:underline">dependencies</a> are on those pages.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">As you.</strong> A tool sees and changes only what you may see and change yourself, with the same licence.</li><li><strong class="text-text">In Kee</strong> a change is a proposal: you see what it does and apply it. <strong class="text-text">AI apps and agents</strong> write at once, and only where an administrator set the toolset to <strong class="text-text">Read and change</strong> under <a href="ai-apps.html#toolsets" class="text-cta hover:underline">AI apps</a>.</li><li>What a change leaves out stays as it is. If someone else changed the same thing in the meantime, a proposal is refused instead of overwriting it.</li><li>A space with Kee turned off is left out of lists and refused everywhere else, and so is a board that covers one.</li></ul>
+      <h2 id="boards-and-sprints" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Boards and sprints</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">get_board_data</span></td><td>A board as you see it: columns, cards, counts and limits; one column page by page; or where certain items sit</td></tr><tr><td><span class="font-mono text-sm break-words">get_backlog</span></td><td>A board's backlog in order, with its open sprints</td></tr><tr><td><span class="font-mono text-sm break-words">get_board_summary</span>, <span class="font-mono text-sm break-words">get_sprint</span></td><td>How a board is doing, with <span class="font-mono text-sm break-words">details</span> also what needs a look; one sprint with people's capacity</td></tr><tr><td><span class="font-mono text-sm break-words">get_refinement</span></td><td>Which backlog items are ready to work on, and what the others miss</td></tr><tr><td><span class="font-mono text-sm break-words">get_sprint_plan</span>, <span class="font-mono text-sm break-words">get_sprint_availability</span></td><td>Each open sprint's load against capacity; the days people are there and away</td></tr><tr><td><span class="font-mono text-sm break-words">create_board</span></td><td>A Scrum, Kanban or planning board over the spaces you name. Only you see it until you share it</td></tr><tr><td><span class="font-mono text-sm break-words">delete_board</span></td><td>Deletes a board for good. Work items stay; its ceremonies and stand-up notes go</td></tr><tr><td><span class="font-mono text-sm break-words">create_sprint</span>, <span class="font-mono text-sm break-words">update_sprint</span></td><td>A new sprint, or its name, goal, dates, teams or token budget</td></tr><tr><td><span class="font-mono text-sm break-words">set_sprint_capacity</span></td><td>What people can take in a sprint; people left out keep theirs</td></tr><tr><td><span class="font-mono text-sm break-words">start_sprint</span>, <span class="font-mono text-sm break-words">complete_sprint</span></td><td>Starts a planned sprint; ends a running one and moves unfinished items to the backlog, a new sprint or one you name. Neither can be taken back</td></tr><tr><td><span class="font-mono text-sm break-words">delete_sprint</span></td><td>Deletes a sprint that hasn't started</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><a href="agents.html" class="text-cta hover:underline">AI agents</a> can't create or delete boards.</p>
+      <h2 id="releases" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Releases</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">list_releases</span>, <span class="font-mono text-sm break-words">get_release</span></td><td>A space's releases with their progress; one release with its items, known issues and components</td></tr><tr><td><span class="font-mono text-sm break-words">create_release</span>, <span class="font-mono text-sm break-words">update_release</span></td><td>A new release, or its name, description, dates or notes</td></tr><tr><td><span class="font-mono text-sm break-words">set_release_items</span></td><td>Puts items in a release or takes them out, up to 50 at a time</td></tr><tr><td><span class="font-mono text-sm break-words">set_release_status</span></td><td>Releases it, takes that back, archives or restores it; open items stay, leave or move to another release</td></tr><tr><td><span class="font-mono text-sm break-words">merge_releases</span>, <span class="font-mono text-sm break-words">delete_release</span></td><td>Joins duplicates into one; deletes a release for good</td></tr></tbody></table></div>
+      <h2 id="reports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Reports</h2>
+      <p class="text-muted mb-4">These need <span class="font-mono text-sm break-words">reports:view</span> in the space, and the licence each report needs on its page.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">list_reports</span></td><td>The boards, sprints and reports a space has</td></tr><tr><td><span class="font-mono text-sm break-words">get_report</span></td><td>Burndown, sprint report, velocity, cumulative flow, control chart, created against resolved, workload and team load of a board</td></tr><tr><td><span class="font-mono text-sm break-words">get_insights</span></td><td>Throughput, cycle time, ageing work, waiting, blocked and returned work, work mix, sprint health, a forecast, and when a release, epic or goal will be done. Needs flow metrics turned on in the space</td></tr><tr><td><span class="font-mono text-sm break-words">get_delivery_report</span></td><td>The four DORA metrics of a space</td></tr><tr><td><span class="font-mono text-sm break-words">get_multi_team_report</span></td><td>How several spaces or teams deliver together</td></tr><tr><td><span class="font-mono text-sm break-words">get_time_in_status_report</span>, <span class="font-mono text-sm break-words">get_sla_report</span></td><td>How long items stay in each status; how a space keeps its <a href="service-levels.html" class="text-cta hover:underline">SLAs</a></td></tr><tr><td><span class="font-mono text-sm break-words">get_timesheet</span></td><td>Time logged per person, item and day: yours, or other people's where you may see it</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Long lists and daily series are shortened for the model, which is told what was left out. The figures are the same as on the page.</p>
+      <h2 id="saved-filters-and-views" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Saved filters and views</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">list_filters</span>, <span class="font-mono text-sm break-words">get_filter</span></td><td>Filters you can open, or those in the trash; one with its query, versions and where it is used</td></tr><tr><td><span class="font-mono text-sm break-words">save_filter</span></td><td>Saves a query as a private filter, or changes one you own. You are told when others rely on it</td></tr><tr><td><span class="font-mono text-sm break-words">restore_filter</span></td><td>Brings a filter back from the trash, or an earlier version of it</td></tr><tr><td><span class="font-mono text-sm break-words">replace_filter</span>, <span class="font-mono text-sm break-words">delete_filter</span></td><td>Points everything that uses one filter at another; moves a filter nothing uses to the trash</td></tr><tr><td><span class="font-mono text-sm break-words">list_views</span>, <span class="font-mono text-sm break-words">save_view</span>, <span class="font-mono text-sm break-words">delete_view</span></td><td>Table views of a space, filter, board or team. A new one is personal</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Sharing a filter or a view, giving a filter to someone else and making a view a space's default stay with people. A filter an AI agent saves belongs to the agent.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
