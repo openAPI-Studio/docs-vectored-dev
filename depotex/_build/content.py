@@ -58,6 +58,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
     ("2026-12-28", "Applications", "Fixed: an application used only by machines (with machine access) or by device sign-in no longer needs a redirect address. Before, you had to enter a made-up one to save it."),
+    ("2026-12-28", "Docker", "Fixed: a Docker repository holding only images pushed or pulled by digest no longer says \"This repository is empty\" in Browse. Untagged images show in the tree and on their image's page with their digest, platforms, size and, in hosted repositories, when clean-up removes them. See [Docker](docker.html#in-the-artifact-browser)."),
     ("2026-12-26", "Anonymous access", "Changed: SBOMs, component lists and vulnerability findings of a public space now need a sign-in. Anonymous readers can still browse and download its artifacts."),
     ("2026-12-26", "Anonymous access", "Changed: anonymous readers of a public space's proxy repository are served only what is already cached. Anything not yet cached asks for a sign-in (401), so a client with a token fetches it and a client without one gets nothing new from the upstream."),
     ("2026-12-26", "npm", "Changed: package documents and search results show maintainers' and publishers' email addresses only to people who may see profiles in the space or change the package. Other readers, including anonymous ones, see names only."),
