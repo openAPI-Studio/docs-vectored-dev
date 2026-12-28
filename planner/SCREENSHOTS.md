@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-408 screenshots. Save each one into `planner/assets/` using the
+410 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -145,6 +145,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `item-sheet.png`
       A work item open in a panel over a Kanban board
+- [x] `item-panel-activity.png`
+      The Activity tab of the panel: comments as cards, status moves in their colours, and a new assignee and priority
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
@@ -156,7 +158,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page-workflow.png`
       The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
 - [x] `item-page-changes.png`
-      Activity on a work item's page: a changed description compared word by word, and a priority changed from Medium to High
+      Activity on a work item's page: a comment as a card, status moves in their colours, a new assignee, a changed priority and a description compared word by word
 - [x] `item-page-phone.png`
       A work item's page on a phone: the status, the description and the fields in one column
 - [x] `item-create.png`
@@ -595,6 +597,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-planner-ai-apps.png`
       Planner configuration → AI apps: the switch, the address and what apps may do with each toolset
+- [ ] `settings-planner-ai-apps-administer.png`
+      The dialog that asks before AI apps may administer: how many tools, and what it means
 
 ## Kee studio
 
@@ -649,7 +653,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `planner-wiki-docs-empty.png`
       The Docs tab before a Wiki space is connected, with Get started
 - [x] `planner-wiki-mapping.png`
-      Choose Wiki spaces: two spaces ticked, one with its dates on the calendar
+      Choose Wiki spaces: the Wiki's spaces by category with their icons, the search, the Filter button and the chosen spaces below
 - [x] `planner-wiki-docs-tab.png`
       The Docs tab: the list of Wiki pages and a page drawn as in the Wiki, with its outline and work items beside it
 - [x] `planner-wiki-docs-changes.png`

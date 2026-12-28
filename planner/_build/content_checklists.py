@@ -109,6 +109,7 @@ CHECKLISTS = [
             H("Automations and Kee"),
             P("[Automations](automation.html) can start when a checklist is completed, a line changes status or is assigned, or a template is added. They can add a template and set the status of lines."),
             P("[Kee](kee.html) can read a checklist, list the templates, add lines, set a line's status and add a template. It proposes changes, and you apply them."),
+            P("An [AI agent](agents.html) with a role in the space that may edit checklists, such as Contributor, does the same under its own name and writes at once. An administrator first sets the **Plugins** toolset to **Read and change** in **Planner configuration → AI apps**. Agents never change templates."),
             H("Limits and data"),
             UL([
                 "200 lines on a work item, sections included (a linked template that grows may take a list past that); 100 lines in a template; 50 templates in a space and 200 default ones; 20 statuses of your own.",

@@ -250,6 +250,7 @@ window.VC_NEW = {
   "macrotoolkit/docs/typewriter.html": "2026-06-05",
   "planner/docs/agents.html": "2026-12-14",
   "planner/docs/ai-apps.html": "2026-12-14",
+  "planner/docs/ai-tools.html": "2026-12-28",
   "planner/docs/attachment-settings.html": "2026-12-06",
   "planner/docs/automation.html": "2026-12-14",
   "planner/docs/blocking-work.html": "2026-12-20",
@@ -849,6 +850,9 @@ window.VC_NEW = {
    "new-work-without-an-item": "2026-12-28",
    "suggested-work": "2026-12-28",
    "what-agents-may-do-in-a-space": "2026-12-28"
+  },
+  "planner/docs/ai-apps.html": {
+   "let-apps-administer": "2026-12-28"
   },
   "planner/docs/attachment-settings.html": {
    "step-by-step": "2026-12-27"
