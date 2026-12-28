@@ -111,6 +111,7 @@ USER_A = [
                 ["**Blog posts**", "Title and text of published posts, in spaces whose blog is on"],
                 ["**Comments**", "The text of page comments; opens the page at the comment. A resolved thread is marked **Resolved**"],
                 ["**Attachments**", "Files attached to pages, by their file name (not the text inside them)"],
+                ["**Databases** and **Database entries**", "A [database's](databases.html) title and description; an entry's title, text and notes, without the fields you can't see"],
                 ["**Whiteboards**", "A whiteboard's title and the text on it (needs a licence with whiteboards)"],
                 ["**Calendar events**", "An event's title and description, in the calendars you can see"],
                 ["**Calendars**", "A calendar's name and description"],
@@ -646,7 +647,7 @@ USER_A = [
 
             H("Creating a page"),
             STEPS([
-                ("In the space, choose **New page** above the tree (a top-level page), or **Add a page** on a page (a page under it).", "space-rail.new-page"),
+                ("In the space, choose **+** above the tree and **New page** (a top-level page), or **Add a page** on a page (a page under it).", "space-rail.new-page"),
                 ("Enter the **Title**. Under **Start from**, keep **Empty page** or pick a template: one of the space's or one from the library. A template can create a whole tree of pages. See [Copies and templates](copies-and-templates.html).", "new-page.fields"),
                 ("**Create page** (or **Create 6 pages** for a template with pages). The page opens in the [editor](editor.html).", "new-page.create"),
                 ("Write the page, then select **Publish** so readers can see it.", "page-edit.publish"),
@@ -1332,6 +1333,7 @@ USER_A = [
                 ["**Task report**, and dates in tasks", "[Tasks and task reports](tasks.html)"],
                 ["**Link card**", "[Link cards and link previews](link-cards.html)"],
                 ["**Calendar**", "[Calendars on a page](calendar-blocks.html)"],
+                ["**Database**, **Value from a database**", "[A database on a page](databases.html#show-a-database-on-a-page)"],
             ]),
 
             H("Boxes: panels, expand, decision"),
