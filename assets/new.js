@@ -842,6 +842,11 @@ window.VC_NEW = {
   "lens/security.html": {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
+  "planner/docs/agents.html": {
+   "new-work-without-an-item": "2026-12-28",
+   "suggested-work": "2026-12-28",
+   "what-agents-may-do-in-a-space": "2026-12-28"
+  },
   "planner/docs/attachment-settings.html": {
    "step-by-step": "2026-12-27"
   },
@@ -1112,6 +1117,7 @@ window.VC_NEW = {
    "locked-items": "2026-12-27",
    "opening-a-work-item": "2026-12-06",
    "picking-a-date": "2026-12-22",
+   "see-the-whole-workflow": "2026-12-28",
    "the-item-page": "2026-12-06",
    "the-page-on-other-screens": "2026-12-24",
    "what-changed": "2026-12-24",
