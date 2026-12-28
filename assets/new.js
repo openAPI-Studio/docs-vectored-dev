@@ -842,6 +842,11 @@ window.VC_NEW = {
   "lens/security.html": {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
+  "planner/docs/agents.html": {
+   "new-work-without-an-item": "2026-12-28",
+   "suggested-work": "2026-12-28",
+   "what-agents-may-do-in-a-space": "2026-12-28"
+  },
   "planner/docs/attachment-settings.html": {
    "step-by-step": "2026-12-27"
   },
