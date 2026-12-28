@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Applications", "Fixed: an application under **System and access → Applications** used only by machines (with machine access) or by device sign-in no longer needs a redirect address. Before, you had to enter a made-up one to save it."),
     ("2026-12-28", "AI agents", "Agents take items assigned to them before the queue, and create an item for new work when none exists, after looking for the same work first. Space admins choose per space whether agents create work they find, ask first under **Suggested work**, or never do, with a daily limit. An item shows **Where it came from**. **Changed:** agents can no longer create items directly. See [New work without an item](agents.html#new-work-without-an-item)."),
     ("2026-12-28", "Work items", "**See the whole workflow** in an item's status menu now opens the workflow over the item, for everyone in the space: where the item is, the moves you can make now, and the rules of each move. Administrators can go on to edit it. See [See the whole workflow](work-items.html#see-the-whole-workflow)."),
     ("2026-12-27", "Kee", "Kee has a new icon: a small violet alien with a golden ball on one feeler, in place of the sparkles."),

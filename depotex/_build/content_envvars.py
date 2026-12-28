@@ -201,6 +201,7 @@ ENV_VARS = [
                 ["`PROXY_STRICT_CHECKSUMS`", "`true`", "Default of Settings → Security → Proxy checksums"],
                 ["`ARTIFACT_BLOB_GC_GRACE`, `ARTIFACT_UPLOAD_TEMP_TTL`, `ARTIFACT_DOWNLOAD_FLUSH_INTERVAL`", "`1h`, `24h`, `5s`", "Unused content clean-up, abandoned uploads, download counters"],
                 ["`ARTIFACT_MAX_CONCURRENT_UPLOADS`", "`64`", "Client uploads one server stores at the same time (0 = no limit, at most 10000). One more waits up to 30 seconds, then gets `503` with reason `uploads_busy` and the client retries. Lower it on a server with little memory. Set per server"],
+                ["`ARTIFACT_BLOB_CACHE_MB`, `ARTIFACT_BLOB_CACHE_MAX_FILE_KB`", "`256`, `256`", "Small files each server keeps in memory, so a file it served before is answered without reading storage again: megabytes in total (`0` turns it off) and the largest file kept, in kilobytes. Speeds up small downloads most on S3, MinIO and Azure storage. Adds up to that much memory per server; lower it on a server with little memory. Set per server"],
                 ["`BLOCKLIST_REFRESH_INTERVAL`, `BLOCKLIST_EVENT_INTERVAL`", "`5s`, `10m`", "Block list refresh on other servers; how often repeated refusals raise an event"],
                 ["`GROUP_MERGE_CONCURRENCY`, `GROUP_MERGE_MAX_BYTES`, `GROUP_MERGE_CACHE_BYTES`", "`16`, 256 MiB, 64 MiB", "Repository groups merging members' answers"],
                 ["`WEB_UPLOAD_MAX_FILES`, `WEB_UPLOAD_TEMP_DIR`", "`100`, system temp", "Uploads from the browser"],
