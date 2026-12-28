@@ -967,9 +967,15 @@ window.VC_NEW = {
    "will-it-ship-on-time": "2026-12-26",
    "work-mix-and-returned-work": "2026-12-26"
   },
+  "planner/docs/kee-models.html": {
+   "let-people-choose-and-add-images": "2026-12-28"
+  },
   "planner/docs/kee.html": {
+   "ask-about-an-image": "2026-12-28",
    "ask-with-a-kee-agent": "2026-12-20",
    "automations": "2026-12-23",
+   "choose-the-ai-model": "2026-12-28",
+   "choose-where-kee-looks": "2026-12-28",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
    "emails-and-reminders": "2026-12-27",
