@@ -80,7 +80,7 @@ def block_md(kind, val, locations):
         return "> Warning: " + il(val)
     if kind == "code":
         return "```\n" + val.strip("\n") + "\n```"
-    if kind == "shot":
+    if kind in ("shot", "live"):
         return ""           # a picture: nothing to read
     raise SystemExit(f"index: unknown block {kind}")
 
