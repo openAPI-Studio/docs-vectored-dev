@@ -894,6 +894,7 @@ window.VC_NEW = {
   },
   "planner/docs/dashboards.html": {
    "adding-and-arranging-gadgets": "2026-12-23",
+   "kee-and-ai-apps": "2026-12-28",
    "my-overview": "2026-12-23",
    "sending-a-dashboard-by-email": "2026-12-23",
    "using-a-dashboard": "2026-12-23"
