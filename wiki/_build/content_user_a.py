@@ -647,7 +647,7 @@ USER_A = [
 
             H("Creating a page"),
             STEPS([
-                ("In the space, choose **New page** above the tree (a top-level page), or **Add a page** on a page (a page under it).", "space-rail.new-page"),
+                ("In the space, choose **+** above the tree and **New page** (a top-level page), or **Add a page** on a page (a page under it).", "space-rail.new-page"),
                 ("Enter the **Title**. Under **Start from**, keep **Empty page** or pick a template: one of the space's or one from the library. A template can create a whole tree of pages. See [Copies and templates](copies-and-templates.html).", "new-page.fields"),
                 ("**Create page** (or **Create 6 pages** for a template with pages). The page opens in the [editor](editor.html).", "new-page.create"),
                 ("Write the page, then select **Publish** so readers can see it.", "page-edit.publish"),
