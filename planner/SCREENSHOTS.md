@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-408 screenshots. Save each one into `planner/assets/` using the
+409 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -595,6 +595,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-planner-ai-apps.png`
       Planner configuration → AI apps: the switch, the address and what apps may do with each toolset
+- [ ] `settings-planner-ai-apps-administer.png`
+      The dialog that asks before AI apps may administer: how many tools, and what it means
 
 ## Kee studio
 

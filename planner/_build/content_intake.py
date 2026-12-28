@@ -49,6 +49,7 @@ INTAKE = [
             ]),
             P("When the work type needs a field the form lacks, a note above the questions says so. Choose **Ask for it** to add it as a required question, or **Set it** to give it a value for the sender. Fields that show people, other items or teams can't be asked, so a form never shows the space's people or work to the person filling it."),
             NOTE("A form creates items as the person who last saved it, within what that person may do in the space. If they lose access, the form stops taking requests. The **Forms** tab says so, and anyone who manages the space's forms can choose **Take over**."),
+            P("An [AI app](ai-apps.html#let-apps-administer) that may administer can write a form for you, always switched off. Open it on the **Forms** tab, check it, choose **Take over**, and switch it on. Until then nobody can send it. An app can't switch a form on, change one that is on, or make one public."),
             H("Give a form a banner"),
             P("A banner is a picture across the top of the form. Senders also see it on the form's card, and visitors on the request portal. It is optional."),
             STEPS([
