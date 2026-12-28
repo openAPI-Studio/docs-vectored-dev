@@ -127,6 +127,13 @@ AUTOMATION = [
             P("In a space with a repository of [development tools](development.html), the **Development** group adds triggers for branches, commits, pull requests, builds, deployments and tags, and actions that create branches and pull requests, comment, request reviewers, add labels and run pipelines. See [Automation's Development group](development.html#automation-s-development-group)."),
             H("Dependencies"),
             P("The **Dependencies** group adds triggers for a dependency's health and its agreement (asked for, confirmed, declined, promised date changed), steps that tell a dependency's owners or raise a risk, the condition **Has a dependency in state**, and timing settings on **Add a link**. See [Dependencies in automation and workflows](dependency-automation.html)."),
+            H("Step by step"),
+            STEPS([
+                ("Open Global automations|Open **Administration**, then **Planner configuration → Global automations**.", "admin-settings-nav.automations"),
+                ("Switch them on or off|**Automations run** covers every space. Off stops every run; automations can still be paused or deleted.", "admin-automations.switch"),
+                "Set the limits|How many runs an hour per automation and per space, and the sites web requests may call.",
+                ("Save|Choose **Save**.", "admin-automations.save"),
+            ], howto="limit-automations", task="Switch automations on or off everywhere, and set their limits"),
             H("Events"),
             UL([
                 "`planner.automation.create`, `.update` and `.delete`: an automation is created, changed (paused, resumed, given a new owner) or deleted. A policy can refuse each, for example to forbid web requests to some sites or Kee steps.",

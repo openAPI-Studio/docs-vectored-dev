@@ -290,6 +290,7 @@ window.VC_NEW = {
   "planner/docs/kee-agents-build.html": "2026-12-20",
   "planner/docs/kee-agents-share.html": "2026-12-20",
   "planner/docs/kee-agents-use.html": "2026-12-20",
+  "planner/docs/kee-models.html": "2026-12-27",
   "planner/docs/kee-studio.html": "2026-12-20",
   "planner/docs/kee.html": "2026-12-14",
   "planner/docs/licence-tiers.html": "2026-12-04",
@@ -321,6 +322,7 @@ window.VC_NEW = {
   "planner/docs/statuses.html": "2026-12-04",
   "planner/docs/table-view.html": "2026-12-06",
   "planner/docs/teams.html": "2026-12-06",
+  "planner/docs/test-administration.html": "2026-12-27",
   "planner/docs/test-api.html": "2026-12-24",
   "planner/docs/test-automation.html": "2026-12-24",
   "planner/docs/test-library.html": "2026-12-24",
@@ -484,6 +486,7 @@ window.VC_NEW = {
   "wiki/docs/lists-of-pages.html": "2026-11-21",
   "wiki/docs/macro-toolkit.html": "2026-12-03",
   "wiki/docs/macros.html": "2026-11-19",
+  "wiki/docs/meet-kee.html": "2026-12-28",
   "wiki/docs/mirror-spaces.html": "2026-11-19",
   "wiki/docs/mobile.html": "2026-11-19",
   "wiki/docs/my-calendar.html": "2026-11-30",
@@ -663,6 +666,8 @@ window.VC_NEW = {
    "licence-tier": "2026-12-24"
   },
   "developers/docs/planner.html": {
+   "choose-the-spaces-that-may-use-your-plugin": "2026-12-27",
+   "drafts-written-by-kee": "2026-12-27",
    "operations-in-the-rest-api": "2026-12-24",
    "personal-data": "2026-12-23",
    "read-and-change-work-items": "2026-12-23",
@@ -691,6 +696,7 @@ window.VC_NEW = {
    "start-a-task-yourself": "2026-12-24"
   },
   "developers/docs/screens.html": {
+   "guides-that-point-at-your-controls": "2026-12-27",
    "permissions-of-your-own": "2026-12-04",
    "while-a-screen-loads": "2026-12-24"
   },
@@ -836,11 +842,15 @@ window.VC_NEW = {
   "lens/security.html": {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
+  "planner/docs/attachment-settings.html": {
+   "step-by-step": "2026-12-27"
+  },
   "planner/docs/automation.html": {
    "dependencies": "2026-12-21",
    "export-and-import": "2026-12-19",
    "history": "2026-12-19",
    "let-kee-draft-an-automation": "2026-12-23",
+   "step-by-step": "2026-12-27",
    "the-builder": "2026-12-19",
    "the-list": "2026-12-19",
    "where-automations-are": "2026-12-19"
@@ -850,17 +860,30 @@ window.VC_NEW = {
    "where-things-went": "2026-12-23"
   },
   "planner/docs/boards.html": {
+   "step-by-step": "2026-12-27",
    "switching-boards": "2026-12-24",
    "team-estimation": "2026-12-22"
   },
   "planner/docs/calendar.html": {
    "wiki-events-on-your-calendar": "2026-12-19"
   },
+  "planner/docs/ceremonies.html": {
+   "run-a-stand-up": "2026-12-27"
+  },
+  "planner/docs/chat-apps.html": {
+   "written-check-ins": "2026-12-27"
+  },
   "planner/docs/checklists.html": {
    "statuses": "2026-12-24"
   },
   "planner/docs/collaboration.html": {
    "links-and-dates-in-text": "2026-12-22"
+  },
+  "planner/docs/configuration-health.html": {
+   "step-by-step": "2026-12-27"
+  },
+  "planner/docs/dashboard-limits.html": {
+   "step-by-step": "2026-12-27"
   },
   "planner/docs/dashboards.html": {
    "adding-and-arranging-gadgets": "2026-12-23",
@@ -941,12 +964,23 @@ window.VC_NEW = {
    "automations": "2026-12-23",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
+   "emails-and-reminders": "2026-12-27",
    "how-planner-is-set-up": "2026-12-27",
-   "how-tos-and-show-me": "2026-12-22"
+   "how-tos-and-show-me": "2026-12-22",
+   "kee-as-administrator": "2026-12-27",
+   "many-items-imports-and-exports": "2026-12-27",
+   "what-does-this-change": "2026-12-27"
   },
   "planner/docs/link-types.html": {
    "agreement-between-teams": "2026-12-21",
-   "default-timing": "2026-12-21"
+   "default-timing": "2026-12-21",
+   "step-by-step": "2026-12-27"
+  },
+  "planner/docs/notification-schemes.html": {
+   "step-by-step": "2026-12-27"
+  },
+  "planner/docs/orphaned-content.html": {
+   "step-by-step": "2026-12-27"
   },
   "planner/docs/permissions.html": {
    "api-token-scopes": "2026-12-14",
@@ -1008,6 +1042,12 @@ window.VC_NEW = {
    "find-your-saved-filters": "2026-12-24",
    "more-you-can-ask-in-a-query": "2026-12-20"
   },
+  "planner/docs/security-levels.html": {
+   "step-by-step": "2026-12-27"
+  },
+  "planner/docs/service-levels.html": {
+   "step-by-step": "2026-12-27"
+  },
   "planner/docs/spaces.html": {
    "all-spaces": "2026-12-15",
    "archive-and-delete": "2026-12-15",
@@ -1029,6 +1069,15 @@ window.VC_NEW = {
    "planning-in-a-scrumban-space": "2026-12-23",
    "the-plan-tab": "2026-12-19"
   },
+  "planner/docs/standup.html": {
+   "ask-kee": "2026-12-27",
+   "hold-it-live": "2026-12-27",
+   "look-through-on-your-own": "2026-12-27",
+   "open-the-stand-up": "2026-12-27",
+   "past-stand-ups": "2026-12-27",
+   "what-becomes-of-a-note": "2026-12-27",
+   "written-check-ins": "2026-12-27"
+  },
   "planner/docs/table-view.html": {
    "change-several-items-at-once": "2026-12-24",
    "rows-and-groups": "2026-12-24",
@@ -1038,6 +1087,13 @@ window.VC_NEW = {
    "official-teams": "2026-12-23",
    "team-goals": "2026-12-23",
    "team-icons": "2026-12-23"
+  },
+  "planner/docs/test-library.html": {
+   "create-tests-with-kee": "2026-12-27",
+   "preconditions": "2026-12-27"
+  },
+  "planner/docs/test-rounds.html": {
+   "copy-a-round": "2026-12-27"
   },
   "planner/docs/wiki-integration.html": {
    "dashboards-on-wiki-pages": "2026-12-23",
