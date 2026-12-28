@@ -1288,6 +1288,9 @@ window.VC_NEW = {
    "keep-the-panel-beside-the-page": "2026-11-29",
    "proposed-changes": "2026-11-24"
   },
+  "wiki/docs/attachments-and-media.html": {
+   "how-readers-see-images": "2026-12-28"
+  },
   "wiki/docs/blogs.html": {
    "blog-posts-on-a-page": "2026-11-21"
   },
