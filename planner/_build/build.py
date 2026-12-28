@@ -22,7 +22,7 @@ GROUPS = [
                     "program-board-strings", "dependency-agreement", "outside-dependencies", "dependency-sync",
                     "dependency-search", "dependency-automation", "dependency-kee", "ceremonies", "calendar", "insights", "dashboards", "dashboard-filters", "search-and-filters", "table-view",
                     "item-templates", "collaboration", "time-tracking", "teams", "notifications", "kee", "kee-studio",
-                    "kee-agents-build", "kee-agents-share", "kee-agents-use",
+                    "kee-agents-build", "kee-agents-share", "kee-agents-use", "ai-tools",
                     "wiki-integration", "automation", "service-levels", "forms", "goals", "flow-metrics", "multi-team-planning",
                     "program-groups", "portfolios", "agents", "plugins", "checklists", "tests", "test-library", "test-rounds", "test-automation", "test-api", "test-reports", "test-administration"]),
     ("Configure", ["permission-schemes", "fields", "work-types", "statuses", "workflows", "workflow-schemes",
