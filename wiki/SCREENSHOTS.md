@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-476 screenshots. Save each one into `wiki/assets/` using the
+477 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -858,6 +858,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `connect-ai-apps.png`
       Connect AI apps in the profile settings: the server address, how to connect each app, the registered apps with their client IDs, and your connections
+- [ ] `connect-ai-apps-files.png`
+      A page an app filled from a Markdown file: a picture shown in the text, and the other files in the attachments list at the end
 - [ ] `connect-ai-apps-toolsets.png`
       A connection marked Read and change, with the groups of tools it is shown and how many tools that makes
 - [ ] `connect-ai-apps-keys.png`
