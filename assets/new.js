@@ -851,6 +851,9 @@ window.VC_NEW = {
    "suggested-work": "2026-12-28",
    "what-agents-may-do-in-a-space": "2026-12-28"
   },
+  "planner/docs/ai-apps.html": {
+   "let-apps-administer": "2026-12-28"
+  },
   "planner/docs/attachment-settings.html": {
    "step-by-step": "2026-12-27"
   },
