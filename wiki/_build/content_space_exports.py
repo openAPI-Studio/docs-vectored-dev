@@ -86,6 +86,7 @@ SPACE_EXPORTS_USER = [
             UL([
                 "The pages' tree, titles, published versions (all or the latest), labels, width, heading numbering and covers.",
                 "Comments, attachments, whiteboards and page locks, as chosen. Locks name people by email and groups by name.",
+                "[Databases](databases.html), if chosen, with their fields, views and entries as they are now. Entry history and comments on entries stay behind.",
                 "The HTML a page's [HTML blocks](macros.html) show, and which files are slide decks.",
                 "For a whole space: the blog with its posts and settings, the space's icon, category, cover, overview layout, featured pages and page templates.",
                 "A seal made with a key only this wiki holds. When the archive is imported here, the import screen says whether this wiki made it and whether it is unchanged since.",
