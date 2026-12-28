@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-468 screenshots. Save each one into `wiki/assets/` using the
+472 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -640,6 +640,14 @@ realistic but fictional names and figures rather than real people's data.
       The sidebar with Agile Planner above Org settings
 - [ ] `planner-work-item-chip.png`
       A work item chip in a paragraph, with its status
+- [ ] `planner-typed-keys.png`
+      A published page where typed keys show their items
+- [ ] `planner-typed-menu.png`
+      The menu of a typed key in the editor
+- [ ] `planner-space-settings.png`
+      Space settings, Planner: two Planner spaces, a suggestion and the two switches
+- [ ] `planner-space-work.png`
+      A space's Work page: the current sprint and the open items
 - [ ] `planner-create-item.png`
       The Add a work item dialog with A new item selected
 - [ ] `planner-list-settings.png`
@@ -677,7 +685,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planner-dashboards-block.png`
       A dashboard on a page: the filter bar, figures, charts and a list of items
 - [ ] `planner-connected-items.png`
-      The Work items section of a page's details panel
+      A page's details panel: the items connected to the page, and those written on it
 - [ ] `calendar-planner-dates.png`
       My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark
 

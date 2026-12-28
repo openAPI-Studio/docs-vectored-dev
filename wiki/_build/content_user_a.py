@@ -479,6 +479,7 @@ USER_A = [
             UL([
                 "**Locked pages**: the space's page locks, with who locked each page and **Unlock**, for the space's admins. See [Page locks](page-locks.html#locked-pages-in-space-settings).",
                 "**Access requests**: people asking to join the space or to edit its pages, with **Approve** and **Deny**, and the switch **Let people ask for access**, for the space's admins. See [Access requests](access-requests.html#the-access-requests-tab).",
+                "**Planner**: the Planner spaces this space works with, live ticket keys and the Work page, while a Planner is linked. See [Choose a space's Planner spaces](agile-planner.html#choose-a-space-s-planner-spaces).",
                 "**Trash**: pages deleted in the space, for people who can edit pages. See [Pages and the page tree](pages-and-the-page-tree.html#deleting-and-the-trash).",
                 "**Import**: bring in a Confluence space export or Markdown files (space admins, when imports are allowed). See [Import and export](import-and-export.html).",
                 "**Analytics**: how the space's pages are read, when your licence includes analytics. See [Analytics](analytics.html).",
@@ -567,6 +568,7 @@ USER_A = [
             H("What the sidebar shows"),
             P("Every space has a sidebar beside its pages. From the top: the space's name and icon, the space's **shortcuts** (Overview first), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. **Space settings** is at the bottom, for the people who can open it. A space that never changed it shows Overview, Blog and Calendars, with subpage counts and lock marks in the tree."),
             P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
+            P("**Work** joins the shortcuts by itself once the space has a [Planner space](agile-planner.html#a-space-s-work-page). Space admins can move or hide it."),
             SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
 
             P("To find a page in a long tree, choose the search button next to **Pages** (or press **F**) and type part of its title: the matches replace the tree, each with where it is. **Esc** clears what you typed, and once more closes the field."),
