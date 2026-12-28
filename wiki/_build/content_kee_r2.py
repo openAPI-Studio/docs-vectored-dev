@@ -247,7 +247,7 @@ KEE_R2_ADMIN = [
                 ["**Space members**", "Who holds a role in a space", "**Off** or **Read**"],
                 ["**Databases**", "[Databases](databases.html) of a space: 5 tools that read, 5 that change (add, change, delete and restore entries; make a database; add and change fields)", "**Off**, **Read** (default) or **Read and change**"],
                 ["**Calendar**", "Space calendars and their events: 2 tools that read, 5 that change (add, change and delete events; answer invitations; create, change and delete calendars)", "**Off**, **Read** (default) or **Read and change**"],
-                ["**Linked planner**", "Work items of a linked [Agile Planner](agile-planner.html): read by key or query, the items connected to a page, and Agile Planner's own read-only tools. 4 tools that read. Listed only while Agile Planner is linked", "**Off** (default) or **Read**"],
+                ["**Linked planner**", "Work items of a linked [Planner](agile-planner.html): read by key or query, the items connected to a page, and Planner's own read-only tools. 4 tools that read. Listed only while Planner is linked", "**Off** (default) or **Read**"],
                 ["**Wiki administration**", "14 tools that administer: space access and categories, labels everywhere, page locks, the template library, Q&A and blog settings, mirror syncs, imports and analytics", "**Off** (default) or **Read, change and administer** (Enterprise). See [Administration tools](#administration-tools)"],
             ]),
             SHOT("kee-outside-apps-toolsets.png", "What apps may do: Core and Questions and answers set to Read and change, Tool search always on, Product docs and Search set to Read"),

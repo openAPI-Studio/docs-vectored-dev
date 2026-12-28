@@ -634,10 +634,10 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `slides-settings.png`
       Settings → Security → Slides: page editors add decks, 20 MB, the five default library hosts
 
-## Work items from Agile Planner
+## Work items from Planner
 
 - [ ] `planner-menu-entry.png`
-      The sidebar with Agile Planner above Org settings
+      The sidebar with Planner above Org settings
 - [ ] `planner-work-item-chip.png`
       A work item chip in a paragraph, with its status
 - [ ] `planner-typed-keys.png`
@@ -659,7 +659,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planner-status-block.png`
       A progress report for a sprint
 - [ ] `planner-team-mention.png`
-      The @ menu with people and Agile Planner teams
+      The @ menu with people and Planner teams
 - [ ] `planner-team-picker.png`
       The Add a team window with a team chosen
 - [ ] `planner-team-window.png`
@@ -687,7 +687,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planner-connected-items.png`
       A page's details panel: the items connected to the page, and those written on it
 - [ ] `calendar-planner-dates.png`
-      My calendar with Agile Planner dates under From the planner, each with the Agile Planner mark
+      My calendar with Planner dates under From the planner, each with the Planner mark
 
 ## Selected text
 
