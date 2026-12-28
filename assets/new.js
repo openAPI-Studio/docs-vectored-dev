@@ -461,6 +461,8 @@ window.VC_NEW = {
   "wiki/docs/copies-and-templates.html": "2026-11-19",
   "wiki/docs/covers.html": "2026-11-29",
   "wiki/docs/dashboard.html": "2026-12-24",
+  "wiki/docs/database-fields.html": "2026-12-28",
+  "wiki/docs/databases.html": "2026-12-28",
   "wiki/docs/drafts-and-publishing.html": "2026-11-19",
   "wiki/docs/editing-together.html": "2026-11-19",
   "wiki/docs/editor.html": "2026-11-19",
@@ -1312,6 +1314,7 @@ window.VC_NEW = {
   "wiki/docs/events.html": {
    "access-requests": "2026-11-30",
    "agents-and-outside-ai-apps": "2026-11-24",
+   "databases": "2026-12-28",
    "kee": "2026-11-22"
   },
   "wiki/docs/files-and-attachments.html": {
