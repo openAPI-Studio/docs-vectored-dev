@@ -728,7 +728,7 @@ REFERENCE = [
                 ["`GET`, `POST /api/planner/wallboards`; `GET`, `PUT`, `DELETE …/{uid}`", "Owner", "Wallboards"],
                 ["`GET /api/planner/public/dashboards/{uid}`; `POST …/{uid}/data`, `…/bar`", "Anyone (rate limited per address)", "A public dashboard, its data and its filter bar, without signing in"],
             ]),
-            P("Writes by an API token need the `dashboards:share` scope; AI agent accounts can't write. Reasons: `query_unbounded` (a gadget's query must name spaces or be otherwise bounded), `gadget_overlap`, `gadget_invalid`, `dashboard_limit`, `dashboard_changed`, `anonymous_access_off`."),
+            P("Writes by an API token need the `dashboards:share` scope; AI agent accounts only create private dashboards, for the person they belong to (`agent_barred` otherwise). Reasons: `query_unbounded` (a gadget's query must name spaces or be otherwise bounded), `gadget_overlap`, `gadget_invalid`, `dashboard_limit`, `dashboard_changed`, `anonymous_access_off`."),
             H("Table view, templates, recurring items and undo"),
             TABLE(["Method and path", "Permission", "What it does"], [
                 ["`POST /api/planner/table/rows`, `…/totals`, `…/export`", "`space:browse` (export: `search:export`)", "A page of rows (at most 200) with the sprint and parent by name and which cells you may edit; the exact count and how many are done, both per group too, sums and averages over the first 10,000; CSV (at most 10,000 rows)"],

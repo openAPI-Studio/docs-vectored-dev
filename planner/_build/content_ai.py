@@ -223,6 +223,7 @@ AI = [
                 ["**Wiki**", "The linked Wiki, through the same connection and as the same person: search and read pages, a space's page tree and comments; propose pages, edits, comments and labels", "Off"],
                 ["**Automations**", "A space's automations and the global ones: what they do, what they can be built from, their run log; start one that is run by hand. Writing an automation isn't offered to apps", "Read"],
                 ["**Goals and status updates**", "[Goals](goals.html#kee-and-ai-apps): browse and read goals and statuses; post status updates", "Read"],
+                ["**Dashboards**", "[Dashboards](dashboards.html#kee-and-ai-apps): find and read them and the gadgets there are; create private ones and change those the person may edit", "Read"],
                 ["**Development**", "An item's [development](development.html): branches, commits, pull requests, builds, deployments and tags", "Read"],
                 ["**Email and reminders**", "Find out who a space's items wait for. Reminders and emails aren't sent through apps", "Read"],
                 ["**Bulk changes, import and export**", "Look at an import that is being reviewed. Bulk changes, exports and matching columns stay with Kee inside Agile Planner", "Read"],

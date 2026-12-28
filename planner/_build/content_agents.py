@@ -29,7 +29,7 @@ AGENTS = [
                 "Copy the settings|Choose **Copy settings**, put them in the tool, and replace the key placeholder with the agent's key.",
                 ("Add the skill|Choose **Download the skill file** and add it to the tool. It explains how to use the agent queue.", "admin-agents.skill"),
             ], howto="connect-an-ai-agent", task="Connect an AI agent’s tool to Agile Planner"),
-            P("Agents connect to the same address as people's [AI apps](ai-apps.html), so **Planner configuration → AI apps** must be on. To let agents move items through the workflow, set the **Core** toolset to **Read and change** there. Agents get the **Agent queue** tools on their own connections only; people's apps and Kee never do."),
+            P("Agents connect to the same address as people's [AI apps](ai-apps.html), so **Planner configuration → AI apps** must be on. To let agents move items through the workflow, set the **Core** toolset to **Read and change** there; to let them [create dashboards for their owner](dashboards.html#kee-and-ai-apps), the **Dashboards** toolset too. Agents get the **Agent queue** tools on their own connections only; people's apps and Kee never do."),
             H("The agent queue"),
             UL([
                 "Move an item to **Ready for agent** to put it in the queue. An agent takes the first item by rank that its policy allows.",
