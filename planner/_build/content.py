@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
     ("2026-12-27", "Kee", "Kee has a new icon: a small violet alien with a golden ball on one feeler, in place of the sparkles."),
+    ("2026-12-27", "Work items", "Fixed: the page of an Epic or a Feature repeated its Status section again and again, most visibly on a phone."),
     ("2026-12-27", "Tests", "Planner Tests 1.8.0: administrators set rules, limits, storage and what AI agents and pipelines may do once for every space, choose which spaces use Tests and how long evidence is kept. Nothing changes until they do. An administrator updates the plugin under **Plugins**. See [Tests settings for every space](test-administration.html)."),
     ("2026-12-27", "Stand-ups", "**Live stand-ups**: start one for everyone, and all see the same person's turn, the timer and the notes at the same time. Notes become comments, blockers, follow-ups or a new assignee when the host saves, and the summary is kept and posted to Slack or Teams. Kanban boards have stand-ups too. See [Stand-ups](standup.html)."),
     ("2026-12-27", "Stand-ups", "**Written check-ins**: on the days you choose, the team is asked what moved, what is next and what is in the way, in Agile Planner, Slack or Teams. See [Written check-ins](standup.html#written-check-ins)."),
