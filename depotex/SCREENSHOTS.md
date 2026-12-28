@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-249 screenshots. Save each one into `depotex/assets/` using the
+250 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -127,6 +127,11 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `repository-settings-publishing-npm.png`
       An npm repository's Settings tab: Publishing set to never overwrite, with the note that npm never replaces a published version
+
+## Docker
+
+- [ ] `browse-docker-untagged.png`
+      A Docker image with no tag: marked untagged in the tree, with its digests, platforms, stored and removal times and sizes under Untagged images
 
 ## Go
 
