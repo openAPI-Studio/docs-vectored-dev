@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Dashboards", "Fixed: a dashboard whose filter bar offers a colour group said that its filters aren't valid, and its filter bar didn't load."),
     ("2026-12-28", "Work items", "The **Activity** tab of a work item's panel shows the same timeline as the item's own page. Web addresses in comments written by apps and AI agents are now links, and their long comments are cut short with **Show the whole comment**. See [What changed](work-items.html#what-changed)."),
     ("2026-12-28", "Work items", "The Activity of a work item's page is easier to read: changes and comments stand by day on one line, each kind of change has its own icon and colour and says what happened in a sentence, and comments are cards. See [What changed](work-items.html#what-changed). Fixed: a changed assignee, reporter or other people field showed account numbers instead of names, also in the side panel's history."),
     ("2026-12-28", "Kee", "Ask Kee is tidier on a phone: the buttons under the question sit in one row, and a new chat fits the screen without scrolling. Kee greets you as the same living character as in the Wiki."),
