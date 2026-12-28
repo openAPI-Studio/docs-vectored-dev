@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Work items", "**See the whole workflow** in an item's status menu now opens the workflow over the item, for everyone in the space: where the item is, the moves you can make now, and the rules of each move. Administrators can go on to edit it. See [See the whole workflow](work-items.html#see-the-whole-workflow)."),
     ("2026-12-27", "Kee", "Kee has a new icon: a small violet alien with a golden ball on one feeler, in place of the sparkles."),
     ("2026-12-27", "Work items", "Fixed: the page of an Epic or a Feature repeated its Status section again and again, most visibly on a phone."),
     ("2026-12-27", "Tests", "Planner Tests 1.8.0: administrators set rules, limits, storage and what AI agents and pipelines may do once for every space, choose which spaces use Tests and how long evidence is kept. Nothing changes until they do. An administrator updates the plugin under **Plugins**. See [Tests settings for every space](test-administration.html)."),
