@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Applications", "Fixed: an application used only by machines (with machine access) or by device sign-in no longer needs a redirect address. Before, you had to enter a made-up one to save it."),
     ("2026-12-26", "Anonymous access", "Changed: SBOMs, component lists and vulnerability findings of a public space now need a sign-in. Anonymous readers can still browse and download its artifacts."),
     ("2026-12-26", "Anonymous access", "Changed: anonymous readers of a public space's proxy repository are served only what is already cached. Anything not yet cached asks for a sign-in (401), so a client with a token fetches it and a client without one gets nothing new from the upstream."),
     ("2026-12-26", "npm", "Changed: package documents and search results show maintainers' and publishers' email addresses only to people who may see profiles in the space or change the package. Other readers, including anonymous ones, see names only."),
