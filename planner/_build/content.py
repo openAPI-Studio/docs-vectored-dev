@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Kee", "Ask Kee is tidier on a phone: the buttons under the question sit in one row, and a new chat fits the screen without scrolling. Kee greets you as the same living character as in the Wiki."),
     ("2026-12-28", "Kee", "Ask Kee's question box lets you choose where Kee looks (all spaces or one), choose the AI model when there are several, and add images from the item or your device. A new chat suggests questions that suit the page. Images are off until an administrator turns them on. See [Choose where Kee looks](kee.html#choose-where-kee-looks)."),
     ("2026-12-28", "Dashboards", "Kee, connected AI apps and AI agents can find, read and create dashboards, and Kee and AI apps can change those you may edit. An AI agent's dashboard is private and belongs to the agent's owner. Administrators allow it for apps and agents with the new **Dashboards** toolset under **AI apps**. See [Dashboards](dashboards.html#kee-and-ai-apps)."),
     ("2026-12-28", "Development tools", "Fixed: with email turned off, Git providers, Slack and Teams said the installation has no public address although one was saved in **System and access → General**. For a connection made before this fix, open its **Details** and choose **Rotate secret** to see the webhook address with a new secret."),
