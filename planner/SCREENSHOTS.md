@@ -653,7 +653,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `planner-wiki-docs-empty.png`
       The Docs tab before a Wiki space is connected, with Get started
 - [x] `planner-wiki-mapping.png`
-      Choose Wiki spaces: two spaces ticked, one with its dates on the calendar
+      Choose Wiki spaces: the Wiki's spaces by category with their icons, the search, the Filter button and the chosen spaces below
 - [x] `planner-wiki-docs-tab.png`
       The Docs tab: the list of Wiki pages and a page drawn as in the Wiki, with its outline and work items beside it
 - [x] `planner-wiki-docs-changes.png`
