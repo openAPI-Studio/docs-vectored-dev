@@ -407,6 +407,7 @@ window.VC_NEW = {
   "wiki/admin/environment-variables.html": "2026-11-19",
   "wiki/admin/faq.html": "2026-11-19",
   "wiki/admin/headless-setup.html": "2026-11-19",
+  "wiki/admin/helm-chart.html": "2026-12-28",
   "wiki/admin/index.html": "2026-11-19",
   "wiki/admin/install-planning.html": "2026-11-19",
   "wiki/admin/install.html": "2026-11-19",
@@ -1262,6 +1263,7 @@ window.VC_NEW = {
    "rules-for-production": "2026-12-25"
   },
   "wiki/admin/upgrades.html": {
+   "kubernetes": "2026-12-28",
    "new-blocks-during-an-upgrade": "2026-11-21"
   },
   "wiki/docs/agile-planner.html": {

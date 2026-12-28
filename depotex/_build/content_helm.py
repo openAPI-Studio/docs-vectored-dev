@@ -73,7 +73,7 @@ networkPolicy:
 
             H("3. Create the secrets"),
             CODE("""kubectl create namespace depotex
-./prime-secrets.sh init -n depotex -r depotex \\
+bash prime-secrets.sh init -n depotex -r depotex \\
   --public-url https://depotex.example.com"""),
             P("The script generates every key and password, creates the Secrets `<release>-app` and `<release>-infra` in the namespace (creating the namespace too when it doesn't exist yet), and writes `depotex-<namespace>-<release>-install-keys.txt`, readable only by you. Options:"),
             TABLE(["Option", "Use"], [
@@ -98,9 +98,9 @@ kubectl -n depotex get pods -w"""),
             P("Pods wait in `CreateContainerConfigError` until the secrets exist. The server's init step waits for the built-in database. Without a license yet, the server starts in setup mode. `helm status depotex -n depotex` prints the next steps."),
 
             H("5. License it"),
-            CODE("""./prime-secrets.sh installation-id -n depotex -r depotex
+            CODE("""bash prime-secrets.sh installation-id -n depotex -r depotex
 # request a license for that ID, then:
-./prime-secrets.sh license license.json -n depotex -r depotex"""),
+bash prime-secrets.sh license license.json -n depotex -r depotex"""),
             P("The installation ID is printed and recorded in the keys file. Send it to Vectored through [vectored.dev/#contact](https://vectored.dev/#contact) or support@vectored.dev (see [Get a license](licensing.html#get-a-license)); the second command stores the license you receive in the app secret."),
             NOTE("The installation ID comes from the server pod's identity, which comes from the release name. Don't rename the release of an installed instance, and keep `fullnameOverride` unchanged once set."),
 

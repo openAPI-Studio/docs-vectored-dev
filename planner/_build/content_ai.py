@@ -20,7 +20,7 @@ AI = [
             ]),
             P("Kee knows where you opened it: on an item it starts from that item (**About PAY-42**), in a space it asks about that space, and elsewhere it looks across the spaces you can see. Within a chat Kee remembers the earlier questions and answers, so a follow-up such as \"and which of those are late?\" works. Kee knows today's date and time in your own time zone, so \"due this week\" or \"what changed today\" mean your week and your day."),
             NOTE("Kee never reads an item you can't see, an item behind a security level you're not in, or anything in a space that turned Kee off. Two people asking the same question can get different answers."),
-            P("A new chat starts with a few **suggested questions** that suit the page you are on: the item, the sprint, the stand-up, the settings page, the space, or your own work. Choose one to ask it."),
+            P("A new chat starts with a few **suggested questions** that suit the page you are on: the item, the sprint, the stand-up, the settings page, the space, or your own work. A phone shows two of them. Choose one to ask it."),
             SHOT("kee-question-box.png", "The Ask Kee panel on an item: three suggested questions, and the question box with the picture button, where Kee looks and the AI model"),
             H("Choose where Kee looks"),
             P("Kee looks in every space you can see, and starts with the page you are on. To keep it to one space, choose **All spaces** under the question box and pick the space; the space of the page comes first, and you can search for the others. Kee then reads nothing outside it and says so when the answer may be elsewhere. The choice stays for the next questions until you change it or close the panel."),
