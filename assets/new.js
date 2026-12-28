@@ -894,6 +894,7 @@ window.VC_NEW = {
   },
   "planner/docs/dashboards.html": {
    "adding-and-arranging-gadgets": "2026-12-23",
+   "kee-and-ai-apps": "2026-12-28",
    "my-overview": "2026-12-23",
    "sending-a-dashboard-by-email": "2026-12-23",
    "using-a-dashboard": "2026-12-23"
@@ -966,9 +967,15 @@ window.VC_NEW = {
    "will-it-ship-on-time": "2026-12-26",
    "work-mix-and-returned-work": "2026-12-26"
   },
+  "planner/docs/kee-models.html": {
+   "let-people-choose-and-add-images": "2026-12-28"
+  },
   "planner/docs/kee.html": {
+   "ask-about-an-image": "2026-12-28",
    "ask-with-a-kee-agent": "2026-12-20",
    "automations": "2026-12-23",
+   "choose-the-ai-model": "2026-12-28",
+   "choose-where-kee-looks": "2026-12-28",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
    "emails-and-reminders": "2026-12-27",
@@ -1296,6 +1303,9 @@ window.VC_NEW = {
   "wiki/docs/comments.html": {
    "formatting-links-and-images": "2026-12-01",
    "rewrite-a-comment-with-kee": "2026-12-01"
+  },
+  "wiki/docs/connect-ai-apps.html": {
+   "send-files-to-a-page": "2026-12-28"
   },
   "wiki/docs/covers.html": {
    "cover-width": "2026-12-23"
