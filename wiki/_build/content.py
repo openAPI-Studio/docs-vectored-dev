@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Container images", "Changed: the wiki images are built on Debian 13. Distroless stopped patching its Debian 12 images, which left Node.js and OpenSSL behind their security releases."),
     ("2026-12-28", "Images", "Pages with many or large pictures open much faster on slow connections. Readers get a smaller copy of each picture, loaded as they scroll near it, and the text no longer jumps while pictures load. Click a picture to [open the original](attachments-and-media.html#how-readers-see-images)."),
     ("2026-12-28", "Outside AI apps", "New: an AI app that you connected can [send files of any kind to a page](connect-ai-apps.html#send-files-to-a-page), such as pictures, PDF files and ZIP archives, and fill a page from a Markdown file. What the page can't show in place goes in an attachments list. An administrator sets the **Attachments** group to **Read and change** to allow it."),
     ("2026-12-28", "Applications", "Fixed: an application used only by machines (with machine access) or by device sign-in no longer needs a redirect address. Before, you had to enter a made-up one to save it."),
