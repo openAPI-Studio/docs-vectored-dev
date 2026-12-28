@@ -66,10 +66,11 @@ DASHBOARD = [
                 ["**Pages that need care**", "Your pages with broken links or no change in six months, and drafts left lying", "—"],
                 ["**Worth another look**", "A good older page you haven't read lately. The arrows show another.", "—"],
                 ["**Agile Planner**", "Your open work items, or a search of your own. See [Work items from Agile Planner](agile-planner.html)", "A linked Agile Planner"],
+                ["**A database**", "A view of a [database](databases.html), such as a board of your team's work, to read and change", "—"],
                 ["**Any page**", "A page of your choice, such as a notice for your team", "—"],
                 ["**Plugins**", "What your installed [plugins](plugins.html) offer for the dashboard", "—"],
             ]),
-            P("Cards you can't use, because of the licence, a permission or a switch, aren't in the list. **Any page** and **Agile Planner** can be there up to six times, each showing something else. A dashboard holds up to 40 cards."),
+            P("Cards you can't use, because of the licence, a permission or a switch, aren't in the list. **Any page**, **A database** and **Agile Planner** can be there up to six times, each showing something else. A dashboard holds up to 40 cards."),
 
             H("All your reviews"),
             P("The **Reviews** page lists every draft waiting for your answer and every page you check again by a date, from all spaces, grouped into **Overdue**, **This week**, **Later** and **No date**. **I asked for** has the reviews you wait for, and **Done** what you finished."),

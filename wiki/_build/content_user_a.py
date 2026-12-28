@@ -111,6 +111,7 @@ USER_A = [
                 ["**Blog posts**", "Title and text of published posts, in spaces whose blog is on"],
                 ["**Comments**", "The text of page comments; opens the page at the comment. A resolved thread is marked **Resolved**"],
                 ["**Attachments**", "Files attached to pages, by their file name (not the text inside them)"],
+                ["**Databases** and **Database entries**", "A [database's](databases.html) title and description; an entry's title, text and notes, without the fields you can't see"],
                 ["**Whiteboards**", "A whiteboard's title and the text on it (needs a licence with whiteboards)"],
                 ["**Calendar events**", "An event's title and description, in the calendars you can see"],
                 ["**Calendars**", "A calendar's name and description"],
@@ -1331,6 +1332,7 @@ USER_A = [
                 ["**Task report**, and dates in tasks", "[Tasks and task reports](tasks.html)"],
                 ["**Link card**", "[Link cards and link previews](link-cards.html)"],
                 ["**Calendar**", "[Calendars on a page](calendar-blocks.html)"],
+                ["**Database**, **Value from a database**", "[A database on a page](databases.html#show-a-database-on-a-page)"],
             ]),
 
             H("Boxes: panels, expand, decision"),

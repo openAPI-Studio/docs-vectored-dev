@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Databases — Wiki Docs</title>
+  <meta name="description" content="Lists with typed fields in a space: tables, boards, calendars, charts and forms over the same entries, live on your pages">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. The Wiki is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=wiki&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h1 class="vc-h1">Databases</h1>
+      <p class="vc-lede">Lists with typed fields in a space: tables, boards, calendars, charts and forms over the same entries, live on your pages</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <h2 id="overview" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Overview</h2>
+      <p class="text-muted mb-4">A <strong class="text-text">database</strong> is a list that knows what is in it. Each line is an <strong class="text-text">entry</strong>, such as a customer, a decision or a laptop. Each column is a <strong class="text-text">field</strong> with a type, such as a date, a person or a choice with a colour. A <strong class="text-text">view</strong> is one way to look at the same entries: a table, a board, cards, a calendar, a timeline, a chart or a form.</p>
+      <p class="text-muted mb-4">Databases live in a space's page tree, beside its pages, and follow the space's access. What people change shows at once for everyone; there is no draft to publish. They are part of every licence.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-table.png" alt="A database as a table: entries with a status, an owner, a date and tags, and the views above it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-table.png</p>
+          <p class="text-xs text-muted max-w-md">A database as a table: entries with a status, an owner, a date and tags, and the views above it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A database as a table: entries with a status, an owner, a date and tags, and the views above it</figcaption>
+      </figure>
+      <h2 id="make-a-database" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Make a database</h2>
+      <p class="text-muted mb-4">You need to be able to edit pages in the space.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Create → Database</strong> in the header, or <strong class="text-text">New database</strong> in the <strong class="text-text">+</strong> menu of the space's page tree.</span></li><li class="pl-2"><span class="text-text font-medium">Give it a name, and choose where it goes in the page tree.</span></li><li class="pl-2"><span class="text-text font-medium">Under <strong class="text-text">Start with</strong>, choose <strong class="text-text">Empty</strong>, <strong class="text-text">A template</strong> or <strong class="text-text">A CSV file</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Create database</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-new.png" alt="A new database that starts from a template" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-new.png</p>
+          <p class="text-xs text-muted max-w-md">A new database that starts from a template</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A new database that starts from a template</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The templates are <strong class="text-text">Task list</strong>, <strong class="text-text">Decision log</strong>, <strong class="text-text">Risk register</strong>, <strong class="text-text">Asset list</strong>, <strong class="text-text">Supplier list</strong>, <strong class="text-text">Content plan</strong> and <strong class="text-text">Meeting notes index</strong>. Each brings fields and views you can change afterwards.</p>
+      <p class="text-muted mb-4">A table that is already on a page can become a database too: put the cursor in it, and choose <strong class="text-text">Turn into a database</strong> in the table's menu. Each row becomes an entry, and the page shows the database in the table's place.</p>
+      <h2 id="add-and-change-entries" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Add and change entries</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the database and choose <strong class="text-text">New entry</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Fill in the fields in the panel that opens. Each one is saved when you leave it.</span></li><li class="pl-2"><span class="text-text font-medium">Add <strong class="text-text">Notes</strong> for anything longer: text with headings, lists, links and mentions.</span></li><li class="pl-2"><span class="text-text font-medium">Close the panel. The entry is in the view.</span></li></ol>
+      <p class="text-muted mb-4">In a table you can also type straight into a cell, as in a spreadsheet:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Move with the arrow keys, press <strong class="text-text">Enter</strong> to change a cell and <strong class="text-text">Esc</strong> to leave it as it was.</li><li>Copy and paste cells to and from a spreadsheet. What doesn't fit its field is left out, and a message says how many cells.</li><li><strong class="text-text">Ctrl+Z</strong> (⌘Z on a Mac) takes back your last changes to cells.</li><li>Tick entries at the start of their lines to set a field, duplicate or delete them all at once, up to 500 at a time. A deletion can be undone from the message that follows it.</li><li>Drag an entry by its handle to change the order, while the view isn't sorted.</li></ul>
+      <h2 id="an-entry-s-comments-and-history" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. An entry's comments and history</h2>
+      <p class="text-muted mb-4">Open an entry to comment on it, mention people and see its <strong class="text-text">History</strong>: who changed what, when, and whether it came from a form, an automation, Kee or an app. Choose <strong class="text-text">Undo</strong> beside a change to put the earlier values back.</p>
+      <p class="text-muted mb-4">The eye at the top of an entry watches it, and the one at the top of the database watches all of it. You are told in your <a href="alerts.html" class="text-cta hover:underline">alerts</a> when it changes. A <strong class="text-text">Person</strong> field can also tell people when they are added to it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-entry.png" alt="An open entry: its fields, notes, comments and history beside the table" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-entry.png</p>
+          <p class="text-xs text-muted max-w-md">An open entry: its fields, notes, comments and history beside the table</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">An open entry: its fields, notes, comments and history beside the table</figcaption>
+      </figure>
+      <h2 id="views" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Views</h2>
+      <p class="text-muted mb-4">Every view shows the same entries. Change one in the board and it is changed in the table.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>View</th><th>Good for</th></tr></thead><tbody><tr><td><strong class="text-text">Table</strong></td><td>Everything at a glance, with sums, averages or counts under the columns (<strong class="text-text">Calculate</strong>)</td></tr><tr><td><strong class="text-text">Board</strong></td><td>Cards in columns by a field, such as the status. Drag a card to another column to change it. Add <strong class="text-text">Rows</strong> to split the board by a second field</td></tr><tr><td><strong class="text-text">Cards</strong></td><td>A gallery, with a picture from a <strong class="text-text">Files</strong> field if you like</td></tr><tr><td><strong class="text-text">Calendar</strong></td><td>Entries on their dates. Drag one to another day to move its date</td></tr><tr><td><strong class="text-text">Timeline</strong></td><td>Bars from one date to another, by weeks, months or a year</td></tr><tr><td><strong class="text-text">Chart</strong></td><td>Columns, a line, a ring or one number: how many entries, or the sum, average, lowest or highest of a number, for each status, person, month and so on</td></tr><tr><td><strong class="text-text">Form</strong></td><td>Questions for other people. Each answer becomes an entry. See <a href="#forms" class="text-cta hover:underline">Forms</a></td></tr></tbody></table></div>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">+</strong> after the views.</span></li><li class="pl-2"><span class="text-text font-medium">Choose the kind of view and give it a name. Tick <strong class="text-text">Only for me</strong> to keep it to yourself.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Fields</strong> for what it shows and in which order.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Filter</strong> to show only some entries.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Save for everyone</strong>, or <strong class="text-text">Save as new view</strong> to leave the first one as it was.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-board.png" alt="The same entries as a board by status" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-board.png</p>
+          <p class="text-xs text-muted max-w-md">The same entries as a board by status</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The same entries as a board by status</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Filters, sorting and grouping you change are only yours until you save them, so you can look around without disturbing anyone. <strong class="text-text">Reset</strong> goes back to the saved view.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Filter</strong> takes conditions joined by <strong class="text-text">and</strong> or <strong class="text-text">or</strong>, and groups of conditions. Dates can move with the calendar: <strong class="text-text">This week</strong>, <strong class="text-text">The next … days</strong>. A person can be <strong class="text-text">Me</strong>, which is each reader.</li><li><strong class="text-text">Sort</strong> takes up to five fields. <strong class="text-text">Group</strong> splits a table or cards by a field; dates can be grouped by day, week, month, quarter or year.</li><li><strong class="text-text">Colour entries</strong>, under <strong class="text-text">Fields</strong>, marks entries that match a condition, such as red for overdue.</li><li>The search box looks through the entries' titles, text and notes.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-chart.png" alt="A chart of a database: the sum of a number for each status" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-chart.png</p>
+          <p class="text-xs text-muted max-w-md">A chart of a database: the sum of a number for each status</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A chart of a database: the sum of a number for each status</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The dates of a calendar or timeline view can also appear in the <a href="space-calendars.html" class="text-cta hover:underline">space's calendar</a>: switch on <strong class="text-text">Show in the space's calendar</strong> under <strong class="text-text">Layout</strong>. Each person sees only the entries they may see.</p>
+      <h2 id="forms" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Forms</h2>
+      <p class="text-muted mb-4">A form view asks people for what you need, and files each answer as an entry. Choose which fields to ask for, word the questions, and say what is shown after sending.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the form from its link, or on the page it is on.</span></li><li class="pl-2"><span class="text-text font-medium">Answer the questions. The ones with a star need an answer.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Send</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-form.png" alt="A form that makes an entry of each answer" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-form.png</p>
+          <p class="text-xs text-muted max-w-md">A form that makes an entry of each answer</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A form that makes an entry of each answer</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Who can fill it in</strong> is everyone who can read the space, or only people who edit it. Someone who can only read can send answers this way without being able to change entries.</li><li>People sign in to answer. Each answer carries their name.</li><li><strong class="text-text">Copy the form's link</strong> gives an address that opens only the form. Switch off <strong class="text-text">Accept answers</strong> to close it.</li></ul>
+      <h2 id="show-a-database-on-a-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Show a database on a page</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">In the <a href="editor.html" class="text-cta hover:underline">editor</a>, type <strong class="text-text">/database</strong> and press <strong class="text-text">Enter</strong>.</span></li><li class="pl-2"><span class="text-text font-medium">Choose the database and the view.</span></li><li class="pl-2"><span class="text-text font-medium">Choose how tall it is, whether its title shows, and whether readers can filter and sort. Choose <strong class="text-text">Insert</strong>.</span></li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-on-a-page.png" alt="A page with a board of a database, and a value from an entry in the sentence above it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-on-a-page.png</p>
+          <p class="text-xs text-muted max-w-md">A page with a board of a database, and a value from an entry in the sentence above it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A page with a board of a database, and a value from an entry in the sentence above it</figcaption>
+      </figure>
+      <p class="text-muted mb-4">The page always shows the entries as they are now, and people who may change them can do so right there. What readers see depends on their own access to the database, not on the page's.</p>
+      <p class="text-muted mb-4"><strong class="text-text">/value</strong> puts a single field of one entry in a sentence, such as a renewal date. It changes by itself when the entry does. Pages exported as Word or PDF hold the entries as they were at that moment, as a table.</p>
+      <p class="text-muted mb-4">You can also add a database to <a href="dashboard.html#choose-your-cards" class="text-cta hover:underline">your dashboard</a> with the card <strong class="text-text">A database</strong>.</p>
+      <h2 id="who-may-do-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Who may do what</h2>
+      <p class="text-muted mb-4">People who can read the space can read its databases, and people who can edit the space can change entries, fields and views. You can narrow this in the database's <strong class="text-text">⋯</strong> menu; you can never give someone more than the space does.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>To</th><th>Do this</th><th>Who</th></tr></thead><tbody><tr><td>Keep fields and views as they are</td><td><strong class="text-text">Lock fields and views</strong>, or <strong class="text-text">Lock view</strong> on one view</td><td>Space admins</td></tr><tr><td>Let people see, change or delete only their own entries</td><td><strong class="text-text">Who may do what with entries</strong>. An entry is its maker's, and also belongs to the people in a <strong class="text-text">Person</strong> field you choose. Space admins see and change every entry</td><td>Space admins</td></tr><tr><td>Hide a field, or stop editors changing it</td><td><strong class="text-text">Edit field → Description and access → Who sees it</strong>, <strong class="text-text">Who changes it</strong></td><td>Space admins</td></tr><tr><td>Limit the whole database to some people</td><td><strong class="text-text">Who can open it</strong>, as for a page. See <a href="page-locks.html" class="text-cta hover:underline">Page locks</a></td><td>People who may lock pages</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Someone who can't see a field sees nothing worked out from it either: not in totals, charts, formulas, filters, exports, search or answers from Kee.</p>
+      <h2 id="import-and-export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Import and export</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">⋯ → Import from CSV</strong> adds the lines of a file as entries, up to 10 MB. You see the columns first and choose for each a field that is there, a new field, or to leave it out.</li><li><strong class="text-text">⋯ → Export as CSV</strong> downloads the entries of the view you are looking at, with its filter and only the fields you may see.</li><li>A <a href="space-export.html" class="text-cta hover:underline">space export</a> can include the space's databases with their fields, views and entries. Comments on entries and their history stay behind.</li></ul>
+      <figure class="shot mb-6">
+        <img src="../assets/databases-import.png" alt="Importing a CSV file: what each column becomes" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">databases-import.png</p>
+          <p class="text-xs text-muted max-w-md">Importing a CSV file: what each column becomes</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Importing a CSV file: what each column becomes</figcaption>
+      </figure>
+      <h2 id="delete-and-restore" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Delete and restore</h2>
+      <p class="text-muted mb-4">A deleted entry stays in the database for 30 days: <strong class="text-text">⋯ → Deleted entries → Restore</strong>. A deleted database goes to the <a href="pages-and-the-page-tree.html#deleting-and-the-trash" class="text-cta hover:underline">space's trash</a> with everything in it. Deleting a <strong class="text-text">field</strong> also deletes what entries hold in it, and that can't be undone.</p>
+      <h2 id="search-automations-and-kee" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Search, automations and Kee</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><a href="search.html" class="text-cta hover:underline">Search</a> finds databases and their entries.</li><li><a href="automate-a-space.html" class="text-cta hover:underline">Space automations</a> (Pro) can start when an entry is added, changed or deleted, when a date comes near, when someone sends a form or presses a <strong class="text-text">Button</strong> field, and can add, find, change and delete entries.</li><li><a href="ask-kee.html" class="text-cta hover:underline">Ask Kee</a> finds, counts and reads entries, and proposes new entries, changes, fields or a whole database for you to apply. Outside AI apps can do the same where your administrators allow it. See <a href="kee-tools.html#the-tools" class="text-cta hover:underline">What Kee can do</a>.</li></ul>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Limits</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>What</th><th>At most</th></tr></thead><tbody><tr><td>Entries in a database</td><td>10,000</td></tr><tr><td>Fields, and shared views, in a database</td><td>100 each</td></tr><tr><td>Your own views in a database</td><td>50</td></tr><tr><td>Text in a field</td><td>10,000 characters</td></tr><tr><td>Choices of a field</td><td>200</td></tr><tr><td>People, tags, pages or files in one field of an entry</td><td>50</td></tr><tr><td>Linked entries in one field of an entry</td><td>1,000</td></tr></tbody></table></div>
+      <h2 id="api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. API</h2>
+      <p class="text-muted mb-4">Everything here is in the REST API under <span class="font-mono text-sm break-words">/api/spaces/{key}/databases</span>: databases, fields, views, entries, queries, history, forms, import and export. Field ids don't change when a field is renamed. <span class="font-mono text-sm break-words">GET /api/openapi.json</span> describes each route.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
