@@ -156,7 +156,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page-workflow.png`
       The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
 - [x] `item-page-changes.png`
-      Activity on a work item's page: a changed description compared word by word, and a priority changed from Medium to High
+      Activity on a work item's page: a comment as a card, status moves in their colours, a new assignee, a changed priority and a description compared word by word
 - [x] `item-page-phone.png`
       A work item's page on a phone: the status, the description and the fields in one column
 - [x] `item-create.png`
