@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "AI agents", "Agents take items assigned to them before the queue, and create an item for new work when none exists, after looking for the same work first. Space admins choose per space whether agents create work they find, ask first under **Suggested work**, or never do, with a daily limit. An item shows **Where it came from**. **Changed:** agents can no longer create items directly. See [New work without an item](agents.html#new-work-without-an-item)."),
     ("2026-12-27", "Work items", "Fixed: the page of an Epic or a Feature repeated its Status section again and again, most visibly on a phone."),
     ("2026-12-27", "Tests", "Planner Tests 1.8.0: administrators set rules, limits, storage and what AI agents and pipelines may do once for every space, choose which spaces use Tests and how long evidence is kept. Nothing changes until they do. An administrator updates the plugin under **Plugins**. See [Tests settings for every space](test-administration.html)."),
     ("2026-12-27", "Stand-ups", "**Live stand-ups**: start one for everyone, and all see the same person's turn, the timer and the notes at the same time. Notes become comments, blockers, follow-ups or a new assignee when the host saves, and the summary is kept and posted to Slack or Teams. Kanban boards have stand-ups too. See [Stand-ups](standup.html)."),
