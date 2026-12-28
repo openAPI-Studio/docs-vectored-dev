@@ -10,7 +10,7 @@ wiki-outside-apps, wiki-attachment-text). Keep in step with them. Release 2
 (proposals, agents, outside AI apps, scheduled help) adds the pages in
 content_kee_r2.py and the sections below that mention them. Only what is
 built is described."""
-from engine import H, P, UL, OL, TABLE, NOTE, WARN, STEPS, SHOT
+from engine import H, P, UL, OL, TABLE, NOTE, WARN, STEPS, SHOT, LIVE
 
 KEE_USER = [
     # ------------------------------------------------------------------ kee
@@ -183,12 +183,24 @@ KEE_USER = [
             P("A summary someone else already made doesn't count against your daily limit. Making a new one counts as one request (a very long page read in parts is still one request)."),
         ])),
 
+    # ---------------------------------------------------------------- meet-kee
+    ("meet-kee", dict(
+        label="Meet Kee", title="Meet Kee", icon="help",
+        desc="Kee is alive. Go on, see what it does",
+        keywords=["kee", "alien", "character", "animation", "icon", "live"],
+        blocks=[
+            LIVE("kee-live", "kee-still.png"),
+            P("How many can you find? Then look for Kee in the Wiki: it is on the **Ask Kee** button. See [Ask Kee](ask-kee.html)."),
+            P("Kee moves in your browser only. Nothing you type here is kept or sent."),
+        ])),
+
     # ----------------------------------------------------------------- ask-kee
     ("ask-kee", dict(
         label="Ask Kee", title="Ask Kee", icon="help",
         desc="Ask a question and get an answer from the pages you can read, with its sources, earlier conversations and feedback",
         keywords=["kee", "ai", "ask", "question", "answer", "chat", "pin", "dock", "side panel", "assistant", "sources", "citations", "conversation", "history", "feedback", "search", "page text", "excel", "xlsx", "spreadsheet", "image", "images"],
         blocks=[
+            P("New here? [Meet Kee](meet-kee.html) first."),
             P("**Ask Kee**, in the top bar of every screen, opens a panel where you ask a question in your own words. Kee looks through the pages you can read, opens the ones that fit, and answers with numbered links to its sources."),
             SHOT("kee-ask-answer.png", "The Ask Kee panel pinned beside a page: a question, the steps Kee took opened under one line, an answer with numbered sources, and the question box with the agent, where to look, the model and requests left today"),
             P("A new conversation suggests a few questions to start with, such as **Summarise this page** on a page or **What changed in this space this week?** in a space. Select one to ask it. With an agent picked, its own starters show instead."),

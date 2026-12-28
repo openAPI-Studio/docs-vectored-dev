@@ -180,5 +180,11 @@ DASHBOARDS = [
                 ["`PLANNER_GADGET_WORKERS`", "`8`", "Light and medium gadgets this server computes at once"],
                 ["`PLANNER_GADGET_HEAVY_WORKERS`", "`2`", "Heavy gadgets (charts over more than 90 days) this server computes at once"],
             ]),
+            H("Step by step"),
+            STEPS([
+                ("Open Dashboard limits|Open **Administration**, then **Planner configuration → Dashboard limits**.", "admin-settings-nav.dashboards"),
+                "Set the limits|Change the numbers you want to change.",
+                ("Save|Open dashboards follow at their next refresh.", "admin-dashboards.save"),
+            ], howto="set-dashboard-limits", task="Set how often dashboards refresh and how much they may read"),
         ])),
 ]

@@ -37,6 +37,12 @@ TIME = [
             H("Settings"),
             P("**Planner configuration → Time tracking** (global permission **Manage Planner configuration**, `planner_config:manage`): hours per working day and working days per week (what `1d` and `1w` mean, also in searches), how durations are shown (weeks, days, hours and minutes; hours; or days), what a number without a unit means, the currency, the token scale and the AI price table (the price of a million input, output and cached input tokens per model). Time already logged keeps its length when the settings change; token logs already written keep the cost they were given. AI agent accounts can't change these settings."),
             SHOT("settings-time-tracking.png", "Planner configuration → Time tracking with the time settings, the token scale and the price table"),
+            STEPS([
+                ("Open Time tracking|Open **Administration**, then **Planner configuration → Time tracking**.", "admin-settings-nav.time-tracking"),
+                "Set the day and week|Enter **Hours per working day** and **Working days per week**: *1d* and *1w* are worked out from them.",
+                ("Save|New entries follow at once. What was logged stays as it was.", "admin-time-tracking.save"),
+                ("Add prices for AI models|Only when you track tokens and want their cost: choose **Add model** under **AI prices**.", "admin-time-tracking.add-price"),
+            ], howto="change-time-tracking", task="Change the working day, rounding and token settings"),
             H("Track AI agent tokens"),
             P("**Planner configuration → Time tracking** has a **Track AI agent tokens** switch, off by default, for the whole installation. While it is off, Agile Planner's screens show nothing about tokens: no token scale or AI price table, no Tokens field type and no token fields in field layout pickers, no token log permissions in the permission grid, no AI spend on the item page and no token estimation on boards. Turning it off hides those screens only: token logs and estimates already saved are kept, and the REST API still accepts them."),
             NOTE("A space that estimates in tokens needs the token fields in its field layout: add **Original token estimate** and **Remaining token estimate** (Planner configuration → Fields → Field layouts). The [Default layout](fields.html#the-default-layout) doesn't have them."),
@@ -121,6 +127,12 @@ TIME = [
             P("Change the conditions in **Planner configuration → Official teams**, and approve a team with **Approve team** on its page. Both need **Manage every Planner team** (`planner_teams:manage`). With every condition off, no team has a check mark."),
             SHOT("official-teams.png", "Planner configuration → Official teams: the conditions, their numbers and the days a team keeps the mark"),
             P("When a team stops meeting a condition, its leads are told and it keeps the check mark for 14 days (0 to 90, set on the same page). If it meets the conditions again in that time nothing changes. Taking the approval away removes the mark at once. Conditions that depend on time are checked every 10 minutes."),
+            STEPS([
+                ("Open Official teams|Open **Administration**, then **Planner configuration → Official teams**.", "admin-settings-nav.official-teams"),
+                ("Switch conditions on|For each, enter the number it asks for, such as members or days.", "admin-official-teams.conditions"),
+                "Set the grace period|How many days a team keeps the mark after it stops meeting a condition.",
+                "Save|Choose **Save** in the bar that appears.",
+            ], howto="set-the-official-check-mark", task="Choose when a team gets the official check mark"),
             H("Team settings"),
             P("Leads change these with **Edit team** on the team's page."),
             UL([

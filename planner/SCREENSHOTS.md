@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-384 screenshots. Save each one into `planner/assets/` using the
+401 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -265,12 +265,18 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `board-suggestions.png`
       Planner suggestions in a board's Details panel, each with its reason, its proposal, Accept and Dismiss
 
-## Standup
+## Stand-ups
 
-- [ ] `standup-turn.png`
-      A standup turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-home.png`
+      The stand-up page: start for everyone, today's written check-in and what is still open from before
+- [ ] `standup-live.png`
+      A live stand-up: today's order on the left, one person's cards with problems first, and the notes of this turn
 - [ ] `standup-wrap-up.png`
-      The standup's wrap-up step with the sprint goal, what is done and the pace
+      The wrap-up: changes to items with a switch each, follow-ups and the summary
+- [ ] `standup-turn.png`
+      A turn: one person's cards under Problems first and Other work, with the counts and the timer
+- [ ] `standup-check-in.png`
+      A written check-in: your three answers, started from your items, and who answered so far
 
 ## Sprints
 
@@ -504,8 +510,6 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `ceremonies-menu.png`
       The Ceremonies menu in a Sprint board's header
-- [ ] `ceremonies-standup.png`
-      Standup mode: one person's items with the goals, idle and flagged badges and the timer
 - [ ] `ceremonies-review.png`
       The sprint review page with feedback
 - [ ] `ceremonies-refinement.png`
@@ -557,6 +561,12 @@ realistic but fictional names and figures rather than real people's data.
       The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
+- [ ] `kee-setup-card.png`
+      A card for a workflow change: before and after, what it does, and Apply
+- [ ] `kee-setup-settings.png`
+      Planner configuration → Kee as administrator: four kinds of change with a box each, and what Kee never changes
+- [ ] `settings-what-changes.png`
+      What does this change? in the dialog of a status: the workflows, boards, filters and automations it reaches
 - [ ] `kee-two-step-proposal.png`
       A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped
 - [ ] `kee-connect-card.png`
@@ -567,6 +577,11 @@ realistic but fictional names and figures rather than real people's data.
       Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
 - [ ] `space-settings-kee.png`
       Space setup: the Kee section with its switch
+
+## Choose a model for Kee
+
+- [ ] `kee-models-add.png`
+      Add a model: the context window, the maximum output tokens and the Calls tools switch
 
 ## AI apps
 
@@ -790,10 +805,18 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `tests-steps.png`
       A test with its steps, what it checks and its versions
+- [x] `tests-preconditions.png`
+      A test with two reusable preconditions, one with a newer version, and one for this test only
+- [x] `tests-precondition-list.png`
+      The list of preconditions with one opened: its text, its version and the tests that use it
+- [x] `tests-kee.png`
+      Four tests Kee drafted for a story. One is close to a test that is there and isn't ticked
 - [x] `tests-versions.png`
       Two versions of a test side by side with what changed
 - [x] `tests-import.png`
       Importing tests: what each column of the file holds
+- [x] `tests-export.png`
+      Exporting the scenarios of the library as feature files, with a look at the first one
 
 ## Running tests
 
@@ -801,6 +824,8 @@ realistic but fictional names and figures rather than real people's data.
       A plan with its suites and rounds
 - [x] `tests-round.png`
       A round's board: testers in rows, results in columns
+- [x] `tests-copy.png`
+      Copying a round with only the tests that failed or were blocked
 - [x] `tests-order.png`
       The tests of a round in their order, two of them waiting for another
 - [x] `tests-run.png`
@@ -842,6 +867,21 @@ realistic but fictional names and figures rather than real people's data.
       Making an audit pack of a round
 - [x] `tests-templates.png`
       Report templates and the list of fields
+
+## Tests settings for every space
+
+- [x] `tests-admin-overview.png`
+      The overview: tests, rounds and evidence of every space, which spaces may use Tests, and the last changes
+- [x] `tests-admin-rules.png`
+      The rules with who decides, and what a new space starts with
+- [x] `tests-admin-limits.png`
+      Limits with the most you can set, the highest use today and the exceptions
+- [x] `tests-left-out.png`
+      The run window: two files were left out, each with its reason
+- [x] `tests-admin-storage.png`
+      Storage: passed tests' evidence is to be kept for less long, and the page says what that deletes
+- [x] `tests-admin-access.png`
+      What AI agents, Kee and pipelines may do, which files count as evidence and when the weekly summary goes out
 
 ## Flow metrics & forecasts
 

@@ -309,6 +309,7 @@
   <url><loc>https://docs.vectored.dev/wiki/docs/kee-editor.html</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/kee-summaries.html</loc><lastmod>2026-11-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/ask-kee.html</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/wiki/docs/meet-kee.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/kee-studio.html</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/connect-ai-apps.html</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/wiki/docs/kee-scheduled-help.html</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
@@ -410,6 +411,7 @@
   <url><loc>https://docs.vectored.dev/planner/docs/configuration-health.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/events.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/fields.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/kee-models.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/getting-started.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/licence-tiers.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/link-types.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
@@ -488,6 +490,7 @@
   <url><loc>https://docs.vectored.dev/planner/docs/test-automation.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/test-api.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/test-reports.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.vectored.dev/planner/docs/test-administration.html</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/flow-metrics.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/multi-team-planning.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.vectored.dev/planner/docs/program-groups.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
