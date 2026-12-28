@@ -23,7 +23,7 @@ ADMIN_WIKI = [
             H("From nothing to production"),
             STEPS([
                 "Plan|Choose a single server or a cluster, and size PostgreSQL, Redis and file storage. [Plan an installation](install-planning.html), [Sizing & performance](sizing.html)",
-                "Install|Start the server and the web app, and put a reverse proxy in front that sends `/api` to the server. [Install the Wiki](install.html)",
+                "Install|Start the server and the web app, and put a reverse proxy in front that sends `/api` to the server. [Install the Wiki](install.html). On Kubernetes, the Helm chart does this for you: [Install with Helm](helm-chart.html)",
                 "License|Read the installation ID and request a licence. [Licensing](licensing.html)",
                 "Set up|In the [setup wizard](setup-wizard.html), or [without the UI](headless-setup.html) from a YAML file.",
                 "Configure|The Wiki's address, email, directories and single sign-on, storage. [Settings reference](settings-reference.html)",
@@ -41,7 +41,7 @@ ADMIN_WIKI = [
             P("[How access fits together](access-overview.html) shows how system roles, groups and space roles combine."),
             H("In this guide"),
             TABLE(["Section", "Pages"], [
-                ["Install", "[Plan an installation](install-planning.html) · [Sizing & performance](sizing.html) · [Install the Wiki](install.html) · [Single server & cluster](deployment-modes.html) · [Environment variables](environment-variables.html)"],
+                ["Install", "[Plan an installation](install-planning.html) · [Sizing & performance](sizing.html) · [Install the Wiki](install.html) · [Install with Helm](helm-chart.html) · [Single server & cluster](deployment-modes.html) · [Environment variables](environment-variables.html)"],
                 ["Set up", "[Setup wizard](setup-wizard.html) · [Set up without the UI](headless-setup.html) · [Licensing](licensing.html) · [Recovery mode](recovery.html)"],
                 ["Configure", "[Settings reference](settings-reference.html) · [How access fits together](access-overview.html) · [Users & directories](users-and-directories.html) · [Single sign-on](single-sign-on.html) · [OAuth applications](oauth-applications.html) · [API tokens](api-tokens.html) · [Rate limits](rate-limits.html) · [Storage](storage.html) · [Email](email.html) · [Branding](branding-and-banners.html)"],
                 ["Spaces & content", "[Spaces](spaces.html) · [Analytics](analytics-settings.html) · [Calendar feeds](calendar-feeds.html) · [Imports](confluence-import.html) · [Q&A moderation](qna-moderation.html)"],
@@ -248,7 +248,7 @@ ADMIN_WIKI = [
         keywords=["install", "setup", "first run", "bootstrap", "proxy", "nginx", "caddy", "websocket", "live editing", "request size", "413", "help menu", "early access"],
         blocks=[
             ACCESS_NOTE,
-            P("The Wiki is self-hosted: a server program and a web app, in front of PostgreSQL, optional Redis and file storage. Before you start, [plan the installation](install-planning.html). There are no container images or Helm chart for the Wiki yet: run the two programs as services on your own hosts or in your own containers."),
+            P("The Wiki is self-hosted: a server program and a web app, in front of PostgreSQL, optional Redis and file storage. Before you start, [plan the installation](install-planning.html). On Kubernetes, use the [Helm chart](helm-chart.html), which runs both, the ingress and, if you like, the services behind them. This page is for running the two programs yourself, as services on your own hosts or in containers."),
             H("The two programs"),
             TABLE(["Program", "Listens on", "Needs"], [
                 ["Server (`wiki-server`)", "`PORT` (8080) on `BIND_ADDR` (127.0.0.1)", "`CONFIG_ENCRYPTION_KEY` on every start; `DATABASE_URL` on its first start"],
@@ -1397,6 +1397,8 @@ admin:
                 "Continue|One server at a time.",
                 "Upgrade the web apps|They're stateless. Roll them before the servers when the release brings new blocks (see [above](#new-blocks-during-an-upgrade)); otherwise after.",
             ]),
+            H("Kubernetes"),
+            P("`helm upgrade` with the new chart version replaces the servers one at a time and the web apps next to them: see [Install with Helm](helm-chart.html#upgrade)."),
             H("Rolling back"),
             UL([
                 "Within one release, the previous version can run against the upgraded database: put the previous programs back the same way.",
@@ -1427,8 +1429,7 @@ admin:
             NOTE("Last reviewed: 21 November 2026."),
             H("Installation"),
             TABLE(["Issue", "Workaround"], [
-                ["No container images or Helm chart yet", "Run the server and web app as services, or in containers you build"],
-                ["Live editing needs `/api/ws` routed to the server; without it the editor can't connect", "Route it (see [Install the Wiki](install.html))"],
+                ["Live editing needs `/api/ws` routed to the server; without it the editor can't connect", "Route it (see [Install the Wiki](install.html); the Helm chart does)"],
                 ["The Wiki can't be served under a path", "Give it its own host name"],
                 ["Some platform screens still name Depotex (for example **Settings → General**'s address field, and the anonymous access text about downloads)", "—"],
             ]),
