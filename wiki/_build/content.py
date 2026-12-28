@@ -10,6 +10,7 @@ from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
 from content_dashboard import DASHBOARD
+from content_databases import DATABASES
 from content_selected_text import SELECTED_TEXT
 from content_macro_toolkit import MACRO_TOOLKIT
 from content_admin_wiki import ADMIN_WIKI
@@ -28,8 +29,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Databases", "New: [databases](databases.html) in every space. Lists with [typed fields](database-fields.html) (dates, people, choices, files, pages, Agile Planner items, links to other databases, look ups and formulas), shown as a table, a board, cards, a calendar, a timeline, a chart or a form, and live on your pages and your dashboard. With templates, CSV import and export, history with undo, comments, access for each field and entry, [automations](automate-a-space.html) (Pro) and [Kee](kee-tools.html#the-tools). For every licence."),
     ("2026-12-27", "Kee", "Kee has a new look: a small violet alien in place of the sparkles. It is alive, and it is only drawn in your browser and uses none of your Kee requests; with reduced motion set on your device it stays still. See [Meet Kee](meet-kee.html)."),
-    ("2026-12-26", "Install", "The Wiki installs on Kubernetes with a Helm chart, at `oci://ghcr.io/openapi-studio/charts/wiki`, and its server and web app come as container images. No sign-in is needed to download them. See [Install with Helm](helm-chart.html)."),
     ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
     ("2026-12-26", "Security", "The live-updates connection now accepts only the product's own pages and closes within a minute after its session ends. An application's access token, an endpoint key and token introspection stop working while their owner must change a temporary password, as API tokens already did."),
     ("2026-12-26", "Users", "An administrator can remove a person's single sign-on link from the user's page (**Single sign-on** card, **Unlink**), so someone whose account at the identity provider was made again can sign in. Raises the new event `sso.identity.unlink`."),
@@ -323,6 +324,7 @@ INTRO = [
     TABLE(["Capability", "What the Wiki does"], [
         ["**Spaces for every team**", "[Spaces](docs/spaces.html) hold pages and decide who reads and writes them: private, internal or public, with roles for people and groups."],
         ["**Pages written together**", "A Word-like [editor](docs/editor.html) with headings, tables, images, videos and [macros](docs/macros.html); [live editing](docs/editing-together.html) with everyone's cursors; autosave, [drafts, reviews and publishing](docs/drafts-and-publishing.html), [versions](docs/page-history-and-versions.html) you can compare and restore, and [comments](docs/comments.html)."],
+        ["**Databases**", "[Lists with typed fields](docs/databases.html) for registers, trackers and plans, as tables, boards, calendars, charts and forms, live on your pages."],
         ["**Whiteboards**", "[Live whiteboards](docs/whiteboards.html) to sketch, plan and run retrospectives together, with timers, dot voting and notes hidden until revealed (Enterprise)."],
         ["**Questions and answers**", "Company-wide [Q&A](docs/qna.html): ask, answer, vote and accept, with mentions and links to pages."],
         ["**Kee, AI in the Wiki**", "[Writing help](docs/kee-editor.html) and [writing helpers](docs/kee-writing-helpers.html) in the editor, title, label and [duplicate page](docs/kee-suggestions.html) suggestions, [page summaries](docs/kee-summaries.html), [Ask Kee](docs/ask-kee.html) with changes you apply, [agents](docs/kee-studio.html) you build and share, a [weekly space digest](docs/kee-space-digest.html), and [your own AI apps](docs/connect-ai-apps.html) connected to the Wiki, on your organisation's own model provider account, with switches, limits and a switch per space (Pro). See [Kee](docs/kee.html)."],
@@ -363,4 +365,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + HELM + CHANGELOG_PAGE
+PAGES = USER_A + DASHBOARD + DATABASES + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + HELM + CHANGELOG_PAGE

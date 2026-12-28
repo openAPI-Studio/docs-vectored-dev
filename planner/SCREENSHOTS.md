@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-401 screenshots. Save each one into `planner/assets/` using the
+405 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -153,6 +153,8 @@ realistic but fictional names and figures rather than real people's data.
       The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
 - [x] `item-page-status.png`
       The status menu on a work item's page: each move with the status it leads to, and a box to find one
+- [x] `item-page-workflow.png`
+      The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
 - [x] `item-page-changes.png`
       Activity on a work item's page: a changed description compared word by word, and a priority changed from Medium to High
 - [x] `item-page-phone.png`
@@ -759,6 +761,12 @@ realistic but fictional names and figures rather than real people's data.
       Planner configuration → Agent policies: the agents, how to connect one, and the wake hosts
 - [ ] `agents-space-tab.png`
       A space's Agents tab: its agents and the items they hold, with the time left on each lease
+- [x] `agents-item-origin.png`
+      Where it came from, on an item an agent created on its own
+- [x] `agents-suggested-work.png`
+      Suggested work on a space's Agents page, with Create item and Dismiss
+- [x] `agents-space-setup.png`
+      Space setup → AI agents: what agents may take and create in the space
 - [ ] `agents-policy.png`
       An agent's policy, with the wake address below it
 - [ ] `dashboards-agent-gadgets.png`
