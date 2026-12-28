@@ -32,7 +32,7 @@ BROWSE = [
                 ["Maven", "Group folders (`com` → `acme`), then each artifact with its versions"],
                 ["npm", "Scopes (`@acme`), then each package with its versions"],
                 ["PyPI", "Each project with its releases"],
-                ["Docker", "Image paths (`team` → `app`), then each image with its tags"],
+                ["Docker", "Image paths (`team` → `app`), then each image with its tags; images with no tag are marked **untagged** ([Docker](docker.html#in-the-artifact-browser))"],
                 ["raw", "Folders, then files"],
             ]),
             SHOT("browse-tree.png", "The tree of a repository, with its address and setup instructions"),
