@@ -1304,6 +1304,9 @@ window.VC_NEW = {
    "formatting-links-and-images": "2026-12-01",
    "rewrite-a-comment-with-kee": "2026-12-01"
   },
+  "wiki/docs/connect-ai-apps.html": {
+   "send-files-to-a-page": "2026-12-28"
+  },
   "wiki/docs/covers.html": {
    "cover-width": "2026-12-23"
   },
