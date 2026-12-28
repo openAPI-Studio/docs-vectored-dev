@@ -20,7 +20,7 @@ DASHBOARDS = [
                 "Change it|The dashboard opens. Choose **Edit** to add, move and set up gadgets, then **Save**.",
             ]),
             SHOT("dashboards-new.png", "Create dashboard, with an empty dashboard and five templates"),
-            P("A person has at most 100 dashboards, and a space at most 50. A space's dashboards need **Share dashboards** in that space. AI agent accounts can read dashboards but can't change them."),
+            P("A person has at most 100 dashboards, and a space at most 50. A space's dashboards need **Share dashboards** in that space. [AI agents](agents.html) can read dashboards and [create a private one for their owner](#kee-and-ai-apps), but can't change or share one."),
             H("Adding and arranging gadgets"),
             P("**Edit** opens a panel beside the dashboard. Choose a gadget in it, or drag the gadget to where you want it. Drag a gadget by the grip in its header to move it, also into another section, and drag its corner to resize it. Edges snap to a 24-column grid, and gadgets below move down to make room. **Undo** takes back a step, and nothing changes for others until you choose **Save**."),
             SHOT("dashboards-edit.png", "Editing a dashboard, with the list of gadgets to add"),
@@ -108,6 +108,20 @@ DASHBOARDS = [
             P("A saved filter a gadget uses can't be deleted until it is replaced in the gadget. Dashboards whose owner left the organization are handled by [orphaned content](orphaned-content.html) cleanup like saved filters."),
             H("Events"),
             P("Dashboard changes raise `dashboard.create`, `dashboard.update`, `dashboard.delete` and `dashboard.share`, wallboards `dashboard.wallboard.create`, `.update` and `.delete`, shared filters `dashboard.filter_set.create`, `.update` and `.delete`, and emails `dashboard.schedule.changed`, so policies can restrict them (for example, no public dashboards). `dashboard.gadget.suspend` tells automation when a gadget paused. See [Events](events.html#dashboards)."),
+            H("Kee and AI apps"),
+            P("Ask [Kee](kee.html), a connected [AI app](ai-apps.html) or an [AI agent](agents.html) for a dashboard in your own words, for example \"one dashboard with the progress of these three epics\"."),
+            TABLE(["Tool", "What it does"], [
+                ["`list_dashboards`", "Finds dashboards you can open, by name or space"],
+                ["`get_dashboard`", "One dashboard: its gadgets, filters and who sees it, without the figures"],
+                ["`list_gadgets`", "The gadgets a dashboard can hold, with their sizes and settings"],
+                ["`create_dashboard`", "Creates a dashboard: a proposal you apply in Kee; made at once by AI apps and agents"],
+                ["`update_dashboard`", "Changes the name, gadgets, filters or refresh of a dashboard you may edit; who sees it stays as it is"],
+            ]),
+            UL([
+                "**AI apps** create private dashboards of your own, never a space's, and never share one. The **Dashboards** toolset must be on **Read and change** under [AI apps](ai-apps.html#toolsets).",
+                "**AI agents** create private dashboards for the person the agent belongs to. Only that person can open, change and share it afterwards, and it counts towards their 100. Agents can't change a dashboard.",
+                "The dashboards of a space with Kee turned off are left out.",
+            ]),
         ])),
 
     ("dashboard-filters", dict(
