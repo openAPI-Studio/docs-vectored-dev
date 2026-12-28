@@ -71,8 +71,8 @@ float gold(vec3 p){ // strands of liquid gold that run into each other
   if(uDent.z>.005)d=-smin(-d,length(vec2(length(p.xy-uDent.xy),(p.z-.34)*.6))-uDent.z,.05);
   return d;
 }
-float moon(vec3 p){ // a crescent as round as a horn, hanging from the feeler's end by its upper tip
-  p.xy=rot(uMark.w)*p.xy;p.xy=rot(.42)*(p.xy-vec2(.02,-.61));
+float moon(vec3 p){ // a crescent as round as a horn, hanging a little below the feeler's end
+  p.xy=rot(uMark.w)*p.xy;p.xy=rot(.42)*(p.xy-vec2(.28,-.80));
   float a=atan(p.y,-p.x),e=1.95,c=clamp(a,-e,e),k=cos(c/e*1.5708);
   vec2 q=p.xy-vec2(-cos(c),sin(c))*.44;
   return (length(vec3(q,p.z))-.035-.235*k)*.72;
