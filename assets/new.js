@@ -486,6 +486,7 @@ window.VC_NEW = {
   "wiki/docs/lists-of-pages.html": "2026-11-21",
   "wiki/docs/macro-toolkit.html": "2026-12-03",
   "wiki/docs/macros.html": "2026-11-19",
+  "wiki/docs/meet-kee.html": "2026-12-28",
   "wiki/docs/mirror-spaces.html": "2026-11-19",
   "wiki/docs/mobile.html": "2026-11-19",
   "wiki/docs/my-calendar.html": "2026-11-30",
