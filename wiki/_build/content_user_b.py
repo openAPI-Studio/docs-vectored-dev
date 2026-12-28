@@ -405,6 +405,14 @@ USER_B = [
             SHOT("attachments-and-media-image.png", "The image settings dialog: alternative text, caption, width, position and frame"),
             P("**Remove image** takes it out of the draft; readers keep seeing it in the versions that have it. Images pasted from other websites aren't taken: download and add the file."),
 
+            H("How readers see images"),
+            P("A page shows a smaller, compressed copy of each picture, so it opens quickly on a slow connection too. A picture loads when the reader scrolls near it. Pictures added before this was introduced get their copies the first time someone opens the page."),
+            UL([
+                "**Click a picture** to open the original over the page, as sharp as it was uploaded, with a button to download it. A picture that is a link opens its link instead.",
+                "Animated images, small images and images a copy wouldn't make much smaller are shown as they were uploaded.",
+                "The copies are only for people who may see the picture: access is checked each time it is shown, as for the original. They don't count towards the page's 1 GB.",
+            ]),
+
             H("Videos"),
             P("Add a video from the toolbar or the **/** menu. **Where the video comes from** is either:"),
             UL([

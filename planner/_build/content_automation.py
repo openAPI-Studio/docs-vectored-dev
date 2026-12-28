@@ -38,6 +38,7 @@ AUTOMATION = [
             UL([
                 "Kee only makes new automations. It never switches one on, and never changes, pauses or deletes one.",
                 "A web request's headers are left out, since they often hold a secret: add them in the builder. An automation started by an incoming web request gets its secret in the builder, with **New secret**; Kee never sees it.",
+                "A connected [AI app](ai-apps.html#let-apps-administer) can write an automation the same way when you granted it the **Administer** scope: it is saved at once, also switched off. It doesn't run until you open it in the builder, check it and save it switched **On**.",
                 "Kee can also say what the space's automations do, explain from the run log why one failed or was skipped, and start one that is run by hand, after you apply it.",
             ]),
             SHOT("kee-automation-draft.png", "A card in Ask Kee with a drafted automation: its trigger and steps, saved switched off, and Open the automation"),

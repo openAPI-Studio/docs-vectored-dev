@@ -250,6 +250,7 @@ window.VC_NEW = {
   "macrotoolkit/docs/typewriter.html": "2026-06-05",
   "planner/docs/agents.html": "2026-12-14",
   "planner/docs/ai-apps.html": "2026-12-14",
+  "planner/docs/ai-tools.html": "2026-12-28",
   "planner/docs/attachment-settings.html": "2026-12-06",
   "planner/docs/automation.html": "2026-12-14",
   "planner/docs/blocking-work.html": "2026-12-20",
@@ -407,6 +408,7 @@ window.VC_NEW = {
   "wiki/admin/environment-variables.html": "2026-11-19",
   "wiki/admin/faq.html": "2026-11-19",
   "wiki/admin/headless-setup.html": "2026-11-19",
+  "wiki/admin/helm-chart.html": "2026-12-28",
   "wiki/admin/index.html": "2026-11-19",
   "wiki/admin/install-planning.html": "2026-11-19",
   "wiki/admin/install.html": "2026-11-19",
@@ -461,6 +463,8 @@ window.VC_NEW = {
   "wiki/docs/copies-and-templates.html": "2026-11-19",
   "wiki/docs/covers.html": "2026-11-29",
   "wiki/docs/dashboard.html": "2026-12-24",
+  "wiki/docs/database-fields.html": "2026-12-28",
+  "wiki/docs/databases.html": "2026-12-28",
   "wiki/docs/drafts-and-publishing.html": "2026-11-19",
   "wiki/docs/editing-together.html": "2026-11-19",
   "wiki/docs/editor.html": "2026-11-19",
@@ -847,6 +851,9 @@ window.VC_NEW = {
    "suggested-work": "2026-12-28",
    "what-agents-may-do-in-a-space": "2026-12-28"
   },
+  "planner/docs/ai-apps.html": {
+   "let-apps-administer": "2026-12-28"
+  },
   "planner/docs/attachment-settings.html": {
    "step-by-step": "2026-12-27"
   },
@@ -892,6 +899,7 @@ window.VC_NEW = {
   },
   "planner/docs/dashboards.html": {
    "adding-and-arranging-gadgets": "2026-12-23",
+   "kee-and-ai-apps": "2026-12-28",
    "my-overview": "2026-12-23",
    "sending-a-dashboard-by-email": "2026-12-23",
    "using-a-dashboard": "2026-12-23"
@@ -964,9 +972,15 @@ window.VC_NEW = {
    "will-it-ship-on-time": "2026-12-26",
    "work-mix-and-returned-work": "2026-12-26"
   },
+  "planner/docs/kee-models.html": {
+   "let-people-choose-and-add-images": "2026-12-28"
+  },
   "planner/docs/kee.html": {
+   "ask-about-an-image": "2026-12-28",
    "ask-with-a-kee-agent": "2026-12-20",
    "automations": "2026-12-23",
+   "choose-the-ai-model": "2026-12-28",
+   "choose-where-kee-looks": "2026-12-28",
    "dependencies": "2026-12-21",
    "earlier-chats-and-new-chats": "2026-12-20",
    "emails-and-reminders": "2026-12-27",
@@ -1253,6 +1267,7 @@ window.VC_NEW = {
    "rules-for-production": "2026-12-25"
   },
   "wiki/admin/upgrades.html": {
+   "kubernetes": "2026-12-28",
    "new-blocks-during-an-upgrade": "2026-11-21"
   },
   "wiki/docs/agile-planner.html": {
@@ -1277,6 +1292,9 @@ window.VC_NEW = {
    "keep-the-panel-beside-the-page": "2026-11-29",
    "proposed-changes": "2026-11-24"
   },
+  "wiki/docs/attachments-and-media.html": {
+   "how-readers-see-images": "2026-12-28"
+  },
   "wiki/docs/blogs.html": {
    "blog-posts-on-a-page": "2026-11-21"
   },
@@ -1295,6 +1313,9 @@ window.VC_NEW = {
    "formatting-links-and-images": "2026-12-01",
    "rewrite-a-comment-with-kee": "2026-12-01"
   },
+  "wiki/docs/connect-ai-apps.html": {
+   "send-files-to-a-page": "2026-12-28"
+  },
   "wiki/docs/covers.html": {
    "cover-width": "2026-12-23"
   },
@@ -1312,6 +1333,7 @@ window.VC_NEW = {
   "wiki/docs/events.html": {
    "access-requests": "2026-11-30",
    "agents-and-outside-ai-apps": "2026-11-24",
+   "databases": "2026-12-28",
    "kee": "2026-11-22"
   },
   "wiki/docs/files-and-attachments.html": {

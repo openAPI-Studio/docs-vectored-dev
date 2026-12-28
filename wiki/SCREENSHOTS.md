@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-458 screenshots. Save each one into `wiki/assets/` using the
+468 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -252,6 +252,30 @@ realistic but fictional names and figures rather than real people's data.
       The dashboard of an empty wiki: make a space, import one, invite people
 - [ ] `dashboard-announcement.png`
       An announcement at the top of the dashboard
+
+## Databases
+
+- [ ] `databases-table.png`
+      A database as a table: entries with a status, an owner, a date and tags, and the views above it
+- [ ] `databases-new.png`
+      A new database that starts from a template
+- [ ] `databases-entry.png`
+      An open entry: its fields, notes, comments and history beside the table
+- [ ] `databases-board.png`
+      The same entries as a board by status
+- [ ] `databases-chart.png`
+      A chart of a database: the sum of a number for each status
+- [ ] `databases-form.png`
+      A form that makes an entry of each answer
+- [ ] `databases-on-a-page.png`
+      A page with a board of a database, and a value from an entry in the sentence above it
+- [ ] `databases-import.png`
+      Importing a CSV file: what each column becomes
+
+## Database fields
+
+- [ ] `databases-field-types.png`
+      The kinds of field to choose from
 
 ## Drafts &amp; publishing
 
@@ -818,6 +842,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `connect-ai-apps.png`
       Connect AI apps in the profile settings: the server address, how to connect each app, the registered apps with their client IDs, and your connections
+- [ ] `connect-ai-apps-files.png`
+      A page an app filled from a Markdown file: a picture shown in the text, and the other files in the attachments list at the end
 - [ ] `connect-ai-apps-toolsets.png`
       A connection marked Read and change, with the groups of tools it is shown and how many tools that makes
 - [ ] `connect-ai-apps-keys.png`

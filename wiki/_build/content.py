@@ -10,6 +10,7 @@ from content_user_a import USER_A
 from content_user_b import USER_B
 from content_user_c import USER_C
 from content_dashboard import DASHBOARD
+from content_databases import DATABASES
 from content_selected_text import SELECTED_TEXT
 from content_macro_toolkit import MACRO_TOOLKIT
 from content_admin_wiki import ADMIN_WIKI
@@ -18,6 +19,7 @@ from content_platform_operate import PLATFORM_OPERATE
 from content_database import DATABASE
 from content_twostep import TWO_STEP
 from content_encryptionkey import ENCRYPTION_KEY
+from content_helm import HELM
 from content_kee import KEE_USER, KEE_ADMIN
 from content_kee_r2 import KEE_R2_USER, KEE_R2_ADMIN, KEE_R2_SHARED
 from content_kee_r3 import KEE_R3_USER, KEE_R3_ADMIN, KEE_R3_SHARED
@@ -27,6 +29,10 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-28", "Images", "Pages with many or large pictures open much faster on slow connections. Readers get a smaller copy of each picture, loaded as they scroll near it, and the text no longer jumps while pictures load. Click a picture to [open the original](attachments-and-media.html#how-readers-see-images)."),
+    ("2026-12-28", "Outside AI apps", "New: an AI app that you connected can [send files of any kind to a page](connect-ai-apps.html#send-files-to-a-page), such as pictures, PDF files and ZIP archives, and fill a page from a Markdown file. What the page can't show in place goes in an attachments list. An administrator sets the **Attachments** group to **Read and change** to allow it."),
+    ("2026-12-28", "Applications", "Fixed: an application used only by machines (with machine access) or by device sign-in no longer needs a redirect address. Before, you had to enter a made-up one to save it."),
+    ("2026-12-28", "Databases", "New: [databases](databases.html) in every space. Lists with [typed fields](database-fields.html) (dates, people, choices, files, pages, Agile Planner items, links to other databases, look ups and formulas), shown as a table, a board, cards, a calendar, a timeline, a chart or a form, and live on your pages and your dashboard. With templates, CSV import and export, history with undo, comments, access for each field and entry, [automations](automate-a-space.html) (Pro) and [Kee](kee-tools.html#the-tools). For every licence."),
     ("2026-12-28", "Look", "Changed: the product name in the top bar, the sign-in page, the setup wizard and page titles now use the same typeface as the rest of the app, in semibold, instead of a decorative serif. The **Serif** font a space owner can pick for a space's look is unchanged."),
     ("2026-12-27", "Kee", "Kee has a new look: a small violet alien in place of the sparkles. It is alive, and it is only drawn in your browser and uses none of your Kee requests; with reduced motion set on your device it stays still. See [Meet Kee](meet-kee.html)."),
     ("2026-12-26", "Sign-in", "Fixed: many wrong passwords sent at the same moment could get more guesses checked than the account lockout and the per-address limit allow. Each attempt now counts before its password is checked."),
@@ -322,6 +328,7 @@ INTRO = [
     TABLE(["Capability", "What the Wiki does"], [
         ["**Spaces for every team**", "[Spaces](docs/spaces.html) hold pages and decide who reads and writes them: private, internal or public, with roles for people and groups."],
         ["**Pages written together**", "A Word-like [editor](docs/editor.html) with headings, tables, images, videos and [macros](docs/macros.html); [live editing](docs/editing-together.html) with everyone's cursors; autosave, [drafts, reviews and publishing](docs/drafts-and-publishing.html), [versions](docs/page-history-and-versions.html) you can compare and restore, and [comments](docs/comments.html)."],
+        ["**Databases**", "[Lists with typed fields](docs/databases.html) for registers, trackers and plans, as tables, boards, calendars, charts and forms, live on your pages."],
         ["**Whiteboards**", "[Live whiteboards](docs/whiteboards.html) to sketch, plan and run retrospectives together, with timers, dot voting and notes hidden until revealed (Enterprise)."],
         ["**Questions and answers**", "Company-wide [Q&A](docs/qna.html): ask, answer, vote and accept, with mentions and links to pages."],
         ["**Kee, AI in the Wiki**", "[Writing help](docs/kee-editor.html) and [writing helpers](docs/kee-writing-helpers.html) in the editor, title, label and [duplicate page](docs/kee-suggestions.html) suggestions, [page summaries](docs/kee-summaries.html), [Ask Kee](docs/ask-kee.html) with changes you apply, [agents](docs/kee-studio.html) you build and share, a [weekly space digest](docs/kee-space-digest.html), and [your own AI apps](docs/connect-ai-apps.html) connected to the Wiki, on your organisation's own model provider account, with switches, limits and a switch per space (Pro). See [Kee](docs/kee.html)."],
@@ -362,4 +369,4 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = USER_A + DASHBOARD + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + CHANGELOG_PAGE
+PAGES = USER_A + DASHBOARD + DATABASES + USER_B + USER_C + SELECTED_TEXT + SPACE_LOOKS + SPACE_EXPORTS_USER + MACRO_TOOLKIT + KEE_USER + KEE_R2_USER + KEE_R2_SHARED + KEE_R3_USER + KEE_R3_SHARED + ADMIN_WIKI + SPACE_EXPORTS_ADMIN + KEE_ADMIN + KEE_R2_ADMIN + KEE_R3_ADMIN + PLATFORM_CONFIG + PLATFORM_OPERATE + DATABASE + TWO_STEP + ENCRYPTION_KEY + HELM + CHANGELOG_PAGE
