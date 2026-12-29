@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, one clear button, and a line saying why you get it. An event's email shows its day as a calendar leaf. Emails now also follow dark mode and fit phones. The subjects of the system health and log alert emails changed, so check mail rules that look for the old ones. See [What the emails look like](email.html#what-the-emails-look-like)."),
     ("2026-12-29", "Notifications", "The **Notifications** page has new filters: **What happened** lists each kind of notification by name with how many you have, and **Warnings only** keeps what needs attention. The counts cover every notification, and the filters stay in place while the list scrolls."),
     ("2026-12-29", "Email", "Fixed: **Settings → Email** no longer shows an old **Last problem**, such as a refused password, after email works again. The problem goes as soon as a message is sent after it."),
     ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),
