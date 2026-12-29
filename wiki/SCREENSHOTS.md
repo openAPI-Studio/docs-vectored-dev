@@ -40,7 +40,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `profile-and-notifications-theme.png`
       Profile settings → Preferences: the three themes and the language
 - [ ] `profile-and-notifications-watch.png`
-      The eye in the bar above a page, shaded because you watch it
+      The panel behind the eye: your own switch, who watches the page, and adding someone
 - [ ] `profile-and-notifications-preferences.png`
       Profile settings → Notifications: opt-out, muted and forced categories
 
@@ -113,7 +113,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `pages-reading-view.png`
       A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels
 - [ ] `pages-reading-bar.png`
-      The bar above a page: the path, the eye shaded while watching, ⋯ and Edit
+      The bar above a page: the path, the eye with the number of watchers, ⋯ and Edit
 - [ ] `pages-reading-outline.png`
       A published page on a large screen: the centred column, the cover above it and On this page in the right margin
 - [ ] `pages-reading-outline-menu.png`

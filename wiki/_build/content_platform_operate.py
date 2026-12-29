@@ -106,6 +106,7 @@ _WIKI_EVENTS = [
         ['`page.suggestion.decide`', 'before, after', 'yes · policies', "An editor accepts or declines an edit someone suggested to a wiki page (state). An accepted one is in the page's draft, to be published."],
         ['`page.update`', 'before, after', 'yes · policies', "A wiki page's title, status, heading or figure numbers, width or cover changes (a published page's new cover waits for its next publish). Publishing also raises page.publish."],
         ['`page.version.restore`', 'after', 'no', "An older version of a wiki page is published again, as the page's newest version (after page.publish)."],
+        ['`page.watcher.update`', 'before, after', 'yes · policies', "Someone adds another person to a wiki page's watchers, or removes them (watching). A person starting or stopping their own watching raises nothing."],
         ['`wiki.label.delete`', 'before, after', 'yes', 'A site admin removes a wiki label from every page.'],
         ['`wiki.label.update`', 'before, after', 'yes', 'A site admin renames a wiki label, or merges it into another label.'],
         ['`page.work_item.connect`', 'before, after', 'yes · policies', "A work item of a linked [Agile Planner](agile-planner.html) is connected to a wiki page: from the page's connected items, by making the item from the page, or because Agile Planner connected them."],
