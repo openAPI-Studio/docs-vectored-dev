@@ -528,6 +528,9 @@ window.VC_NEW = {
   "depotex/admin/deployment-modes.html": {
    "add-redis-to-a-running-installation": "2026-11-21"
   },
+  "depotex/admin/email.html": {
+   "what-the-emails-look-like": "2026-12-29"
+  },
   "depotex/admin/helm-chart.html": {
    "1-get-the-chart": "2026-12-25"
   },
@@ -1242,6 +1245,9 @@ window.VC_NEW = {
   },
   "wiki/admin/deployment-modes.html": {
    "add-redis-to-a-running-installation": "2026-11-21"
+  },
+  "wiki/admin/email.html": {
+   "what-the-emails-look-like": "2026-12-29"
   },
   "wiki/admin/install.html": {
    "kee-answers-through-the-proxy": "2026-11-22",

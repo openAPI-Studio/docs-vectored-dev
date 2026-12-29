@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-248 screenshots. Save each one into `depotex/assets/` using the
+249 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -530,6 +530,8 @@ realistic but fictional names and figures rather than real people's data.
       Settings → Application → Email: delivery status, provider, server and security, with the test email and recipient preview beside them
 - [ ] `email-ses-api.png`
       Settings → Application → Email: Amazon SES signing in with AWS credentials, with a region and a role to assume
+- [ ] `email-invitation.png`
+      An invitation email: who invited you, a button to choose a password, and the address to copy when the button does not work
 
 ## Scheduled Jobs
 
