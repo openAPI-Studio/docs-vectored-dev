@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, clear buttons, and a line saying why you get it. Notification emails show who did what beside each item, and emails now also follow dark mode and fit phones. The subjects of approval, system health and log alert emails changed, so check mail rules that look for the old ones. See [Notifications](notifications.html#your-preferences)."),
     ("2026-12-28", "Checklists", "AI agents can add checklist lines and tick them, as far as their role in the space goes. They had been refused whatever their role. Update the Planner Checklists plugin to 1.1.1."),
     ("2026-12-28", "Wiki integration", "**Choose Wiki spaces** shows each Wiki space with its own icon, description and who can read it, grouped by the Wiki's categories. Search also looks in descriptions, **Filter** narrows the list to public, internal or private spaces and your starred ones, and **Show only these** lists the ones you chose. The linked Wiki needs this update too. See [The Docs tab](wiki-integration.html#the-docs-tab)."),
     ("2026-12-28", "Dashboards", "Fixed: a dashboard whose filter bar offers a colour group said that its filters aren't valid, and its filter bar didn't load."),

@@ -62,6 +62,11 @@ EMAIL = [
             P("**Security:** use **STARTTLS** (port 587) or **TLS** (port 465). **None** sends passwords and messages unencrypted and is meant only for a relay on the same machine or a trusted network. **Don't check the server certificate** is for test labs only."),
             NOTE("For good deliverability, set up SPF, DKIM and DMARC for your sending domain at your provider; otherwise resets and invitations may land in spam."),
 
+            H("What the emails look like"),
+            P("Every email has the same look: a dark band with the Depotex icon and name and a title that says what it is about, then the details, then a line saying why the person gets it. Emails follow the reader's light or dark mode where their mail app does, fit a phone, and come in English or German, the person's own language."),
+            P("With your own **Application name** set under [Appearance](branding.html#appearance), emails show that name, without the Depotex icon."),
+            SHOT("email-invitation.png", "An invitation email: who invited you, a button to choose a password, and the address to copy when the button does not work"),
+
             H("Fields"),
             TABLE(["Field", "What to enter"], [
                 ["Send email", "On to send; off pauses everything (queued messages wait)"],
