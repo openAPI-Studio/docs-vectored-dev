@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-411 screenshots. Save each one into `planner/assets/` using the
+412 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -752,8 +752,10 @@ realistic but fictional names and figures rather than real people's data.
       A connection's repositories, three chosen
 - [ ] `space-settings-repositories.png`
       Space setup → Repositories with two repositories
-- [ ] `item-development.png`
-      A work item's Development tab with a pull request, a branch and a failed build
+- [x] `item-development.png`
+      The Development section of a work item: merged and live, with two pull requests and where each is live
+- [x] `item-development-details.png`
+      The Development details of a work item: a card for each pull request with its deployments, checks, review and commits
 - [ ] `item-development-create-branch.png`
       The Create a branch dialog with the proposed name, the repository and the git command
 - [ ] `item-development-create-pr.png`
@@ -762,8 +764,8 @@ realistic but fictional names and figures rather than real people's data.
       Space setup → Repositories: Development workflow with three rules on, smart commits, the branch template and status checks
 - [ ] `space-settings-development-base-branches.png`
       Space setup → Repositories: Development workflow with the Other base branches field
-- [ ] `item-development-rules-log.png`
-      An item's Development tab with the Workflow rules log: a rule done and one skipped with its reason
+- [x] `item-development-rules-log.png`
+      The Workflow rules log of an item: a rule done and one skipped with its reason
 - [ ] `automation-development-group.png`
       The automation builder with the Development group's triggers open
 

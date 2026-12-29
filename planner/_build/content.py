@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Work items", "The **Development** section of a work item is easier to read: it says first where the work is (**Merged and live**, **A check failed**), then what each pull request waits for, what failed and where it is live. **Details** has a card for each pull request. See [An item's development](docs/development.html#an-item-s-development)."),
+    ("2026-12-29", "Development tools", "Fixed: a build that had already finished could stay **Running** on a work item."),
     ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),
     ("2026-12-29", "Phones", "The menu of a space and of **Administration** opens like the Wiki's on a phone: the **»** button at the top left slides it in from the side, and the bar beside it says where you are."),
     ("2026-12-29", "Work items", "Fixed on phones: at the top of a work item's page, its key and its parent's key no longer overlap."),
