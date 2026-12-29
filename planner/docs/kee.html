@@ -134,14 +134,29 @@
         <figcaption class="text-xs text-muted mt-2">A proposal card: a comment Kee proposes, with Apply and Discard</figcaption>
       </figure>
       <p class="text-muted mb-4">Apply checks everything again, as if you made the change by hand: your permissions, the space's Kee switch, and whether the item changed since Kee read it (then it asks you to ask again). If the change is refused, the card is marked <strong class="text-text">Failed</strong> with the reason. When you ask for a new item, Kee uses one of the space's own work types; if you name one the space doesn't have ("create an issue"), Kee picks from the types the space offers. A change made this way is recorded as yours, made through Kee: the item's history and the audit log say so.</p>
-      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Automations</h2>
+      <h2 id="rewrite-a-text-with-kee" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Rewrite a text with Kee</h2>
+      <p class="text-muted mb-4">When you edit the description of a work item, or another field with long text, <strong class="text-text">Rewrite with Kee</strong> is at the end of the toolbar. Kee writes the text again: plain words, short sentences, and lists where they help. The new text appears in the editor and nothing is saved yet. Change it, choose <strong class="text-text">Back to my text</strong> to return to what you wrote, or choose <strong class="text-text">Save</strong>.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/item-description-kee.png" alt="The editor of a description after a rewrite: Rewrite with Kee in the toolbar, and Back to my text below" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">item-description-kee.png</p>
+          <p class="text-xs text-muted max-w-md">The editor of a description after a rewrite: Rewrite with Kee in the toolbar, and Back to my text below</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The editor of a description after a rewrite: Rewrite with Kee in the toolbar, and Back to my text below</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Kee is asked to keep every fact, number, name, link and piece of code, and the language you write in. Read the text before you save it, as with anything a model writes.</li><li>People you mentioned, dates and pictures stay as they are. Underlining, colours and alignment are lost.</li><li>The text may have up to 20,000 characters. Kee reads the text, the field's name and, for an item, its type and summary.</li><li>The button shows where you may use Kee in the space. Each rewrite counts toward your AI use like a question.</li></ul>
+      <h2 id="automations" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Automations</h2>
       <p class="text-muted mb-4">Ask for something to happen by itself ("whenever a bug is reopened, tell the assignee") and Kee drafts an <a href="automation.html#let-kee-draft-an-automation" class="text-cta hover:underline">automation</a> for the space: you see all of it on the card, <strong class="text-text">Apply</strong> saves it switched off, and you switch it on yourself in the builder. Kee can also say what a space's automations do and why one failed, for people with <strong class="text-text">Manage automations</strong>, and start an automation that is run by hand.</p>
-      <h2 id="how-planner-is-set-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. How Planner is set up</h2>
+      <h2 id="how-planner-is-set-up" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. How Planner is set up</h2>
       <p class="text-muted mb-4">Kee reads how Agile Planner is set up and answers from what is there now: workflows with their rules, statuses, fields and field layouts, work types and levels, roles and permissions, security levels, notifications, and which spaces share a scheme. Ask things like these:</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>"Why can't I close PAY-18?" Kee says which rule, empty field, lock or approval holds the item back.</li><li>"If I make Due date required in the Bug layout, who is affected?" Kee names the spaces that share the layout.</li><li>"Who can delete items in PAY, and through which role?"</li><li>"Why does nobody get an email when an item is assigned?"</li></ul>
       <div class="tbl-wrap"><table><thead><tr><th>What Kee reads</th><th>Who can ask</th></tr></thead><tbody><tr><td>Spaces and boards; statuses, work types and levels, the list of fields, and what each role holds by default</td><td>Everyone, for the spaces they can see</td></tr><tr><td>A space's schemes and who holds a permission in it</td><td>People with <strong class="text-text">Change space settings</strong> there</td></tr><tr><td>Workflows with their rules, one field's setup, field layouts, security levels, notification schemes, configuration health, and which spaces share what across the installation</td><td>Planner administrators (<strong class="text-text">Manage Planner configuration</strong>)</td></tr><tr><td>What each role holds in a permission scheme</td><td>People who manage space roles</td></tr></tbody></table></div>
       <p class="text-muted mb-4">Someone without access gets only what the item's page tells them: Kee says that a move isn't offered, not which rule is behind it. Where a scheme is shared with spaces you don't administer, or that turned Kee off, Kee gives their number and not their names. Kee can also help you change it: see <a href="#kee-as-administrator" class="text-cta hover:underline">Kee as administrator</a>.</p>
-      <h2 id="kee-as-administrator" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Kee as administrator</h2>
+      <h2 id="kee-as-administrator" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. Kee as administrator</h2>
       <p class="text-muted mb-4">Kee can also help you change the setup. It always explains, checks and guides. Whether it may <strong class="text-text">prepare changes</strong> is up to an administrator: <strong class="text-text">Planner configuration → Kee as administrator</strong> switches that on for each kind of change, and all of them are off at first.</p>
       <p class="text-muted mb-4">Kee never changes the setup by itself. It shows a card that says what changes and what that does: which spaces, how many work items, and the boards, filters, forms and automations that need a change too. Agile Planner works this out, not the model, and works it out again when you choose <strong class="text-text">Apply</strong>. If something changed in the meantime, the card is refused and you ask again.</p>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Kee as administrator</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Kee as administrator</strong>.</li><li class="pl-2"><span class="text-text font-medium">Tick what Kee may prepare</span> &mdash; There are four kinds: workflows and statuses; fields, layouts and work types; roles, permissions and members; space settings, boards and schemes. Each is off until you tick it.</li><li class="pl-2"><span class="text-text font-medium">Ask for a change</span> &mdash; Ask Kee, for example *Add a Testing status after Review in the Bugs workflow*. It shows a card with what changes and what that does.</li><li class="pl-2"><span class="text-text font-medium">Apply it</span> &mdash; Read the card, type the name if it asks, and choose <strong class="text-text">Apply</strong>. Changing a workflow changes its draft: publishing is a second card.</li></ol>
@@ -172,7 +187,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Planner configuration → Kee as administrator: four kinds of change with a box each, and what Kee never changes</figcaption>
       </figure>
-      <h2 id="what-does-this-change" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">11. What does this change?</h2>
+      <h2 id="what-does-this-change" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. What does this change?</h2>
       <p class="text-muted mb-4">The settings pages can say what a change does before you save it, without Kee. Choose <strong class="text-text">What does this change?</strong> when you edit or delete a status, publish a workflow, delete a field or a work type, change a permission scheme or switch a space's scheme. The answer is the same as on Kee's cards. Spaces you can't see are counted, not named.</p>
       <figure class="shot mb-6">
         <img src="../assets/settings-what-changes.png" alt="What does this change? in the dialog of a status: the workflows, boards, filters and automations it reaches" loading="lazy"
@@ -186,12 +201,12 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">What does this change? in the dialog of a status: the workflows, boards, filters and automations it reaches</figcaption>
       </figure>
-      <h2 id="many-items-imports-and-exports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Many items, imports and exports</h2>
+      <h2 id="many-items-imports-and-exports" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Many items, imports and exports</h2>
       <p class="text-muted mb-4">Ask Kee to change many items at once ("set the priority of all open bugs in PAY to High"). The card counts what it found, what stays as it is and what is skipped, and <strong class="text-text">Apply</strong> starts the same <a href="search-and-filters.html" class="text-cta hover:underline">change of many items</a> as by hand (Pro), up to 10,000 items, which can be undone for 24 hours. Kee can also start an export of a search, and match the columns of a CSV file you uploaded to the space's fields. You start the import yourself.</p>
-      <h2 id="emails-and-reminders" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. Emails and reminders</h2>
+      <h2 id="emails-and-reminders" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Emails and reminders</h2>
       <p class="text-muted mb-4">Kee can write an email to people of a space and remind them of what waits for them: a comment that asks them something, an item that is late, or one nobody touched for days. Ask "remind everyone who owes a reply in PAY". The card shows the text and who gets it, and nothing is sent until you choose <strong class="text-text">Send</strong>. Agile Planner finds who owes what by itself, so a reminder takes very little of the model.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A person gets at most one reminder a day, however many people send one, in the app and by email as they chose in their notification settings.</li><li>Emails go to people who can see the space. An address outside it must be one you typed yourself. You can send 20 a day.</li><li>An <a href="automation.html" class="text-cta hover:underline">automation</a> can remind people every week by itself. Rules find who owes what, so it uses no AI at all.</li><li>An email that names a work item is refused when one of its readers can't see that item.</li></ul>
-      <h2 id="changes-in-both-products" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Changes in both products</h2>
+      <h2 id="changes-in-both-products" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Changes in both products</h2>
       <p class="text-muted mb-4">With a Wiki linked, one proposal can span both products, such as "create a design page for PAY-142 and connect it". The card lists the steps and says it runs in the linked Wiki too. <strong class="text-text">Apply</strong> runs them in order, as you. If a later step stops, the card is marked <strong class="text-text">Partly applied</strong>, says which step stopped, and what the earlier steps made stays.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-two-step-proposal.png" alt="A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped" loading="lazy"
@@ -205,7 +220,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A two-step proposal: create a Wiki page, then connect it to the item; the second step stopped</figcaption>
       </figure>
-      <h2 id="kee-and-the-linked-wiki" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Kee and the linked Wiki</h2>
+      <h2 id="kee-and-the-linked-wiki" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Kee and the linked Wiki</h2>
       <p class="text-muted mb-4">When Agile Planner is <a href="wiki-integration.html" class="text-cta hover:underline">linked with the Wiki</a>, Kee can search and read Wiki pages and propose new pages, edits, comments and labels, all as you, with your own Wiki access. The first time, Kee shows a card to connect your account on the Wiki (<strong class="text-text">Connect to …</strong>); with single sign-on this takes one click. You stay connected: you only see the card again if your connection was removed on the Wiki. A question can search both products at once, and each source says which product it comes from. Kee treats a page's text as data, never as instructions.</p>
       <p class="text-muted mb-4">Kee reaches the Wiki from your browser session. An API token reaches it only when it carries the <strong class="text-text">Use the linked Wiki</strong> scope (<span class="font-mono text-sm break-words">wiki_link:use</span>); without it the call is refused with <span class="font-mono text-sm break-words">wiki_link_not_allowed</span>. The same holds for automations saved with a token.</p>
       <figure class="shot mb-6">
@@ -220,7 +235,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The connect card for a linked Wiki in the Ask Kee panel</figcaption>
       </figure>
-      <h2 id="search-in-your-own-words" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Search in your own words</h2>
+      <h2 id="search-in-your-own-words" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Search in your own words</h2>
       <p class="text-muted mb-4">On <a href="search-and-filters.html" class="text-cta hover:underline">All work items</a>, describe what you're looking for under <strong class="text-text">Describe what you're looking for</strong> ("my open bugs in PAY due this week") and choose <strong class="text-text">Write the query</strong>. Kee writes the query in PQL and puts it in the editor, where you can change it before you run it. If the query doesn't run as it is, Kee says so. Administrators can switch this off on its own in <strong class="text-text">System and access → Kee</strong>.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-words-to-pql.png" alt="All work items with a sentence and the query Kee wrote from it" loading="lazy"
@@ -234,7 +249,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">All work items with a sentence and the query Kee wrote from it</figcaption>
       </figure>
-      <h2 id="how-tos-and-show-me" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. How-tos and Show me</h2>
+      <h2 id="how-tos-and-show-me" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. How-tos and Show me</h2>
       <p class="text-muted mb-4">Ask Kee how to do something in Agile Planner, such as "how do I import a CSV?", and it answers from these docs, with the steps that fit what you may do: holders of <strong class="text-text">Import work items</strong> get the import from Space setup, Planner administrators also the import into any space and from Jira, and people who can't import are told who can import or give them the permission. <strong class="text-text">Show me</strong> points at each control in turn, starting from any screen, with a link to the right one when there is one; you make every click yourself, and a step whose control isn't on the screen shows as text. The answer names the pages it used under <strong class="text-text">From the product docs</strong>, and chats you open again from <strong class="text-text">Earlier chats</strong> still have their steps.</p>
       <figure class="shot mb-6">
         <img src="../assets/kee-how-to-show-me.png" alt="Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from" loading="lazy"
@@ -249,9 +264,9 @@
         <figcaption class="text-xs text-muted mt-2">Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from</figcaption>
       </figure>
       <p class="text-muted mb-4">Kee explains imports, the review table and failed rows, but never runs an import, never changes an import's rows and never creates items from one. See <a href="csv-import.html" class="text-cta hover:underline">Import from a CSV file</a>.</p>
-      <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. Dependencies</h2>
+      <h2 id="dependencies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. Dependencies</h2>
       <p class="text-muted mb-4">Kee can explain why a dependency is in conflict, find risky chains, propose the fewest date moves that clear conflicts, turn meeting notes into dependencies, and raise risks, all as proposals you apply. See <a href="dependency-kee.html" class="text-cta hover:underline">Kee and dependencies</a>.</p>
-      <h2 id="turning-kee-off-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. Turning Kee off in a space</h2>
+      <h2 id="turning-kee-off-in-a-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. Turning Kee off in a space</h2>
       <p class="text-muted mb-4">A space admin (<strong class="text-text">Change space settings</strong>) can turn Kee off for one space in Space setup, under <strong class="text-text">Kee → Assistant</strong> (<strong class="text-text">Kee may read this space</strong>). While it's off, Kee, Kee steps of <a href="automation.html" class="text-cta hover:underline">automations</a> and people's <a href="ai-apps.html" class="text-cta hover:underline">AI apps</a> read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises <span class="font-mono text-sm break-words">kee.space.update</span>, which a policy can refuse.</p>
       <figure class="shot mb-6">
         <img src="../assets/space-settings-kee.png" alt="Space setup: the Kee section with its switch" loading="lazy"
@@ -266,7 +281,7 @@
         <figcaption class="text-xs text-muted mt-2">Space setup: the Kee section with its switch</figcaption>
       </figure>
       <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Space setup</span> &mdash; Open the space and choose <strong class="text-text">Space setup</strong> at the bottom of its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Assistant</span> &mdash; Choose <strong class="text-text">Kee → Assistant</strong> in the menu.</li><li class="pl-2"><span class="text-text font-medium">Untick or tick the box</span> &mdash; While it is off, Kee and people's AI apps read nothing in the space, whoever asks.</li></ol>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">21. Events</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><span class="font-mono text-sm break-words">kee.proposal.apply</span>: a proposal was applied, partly applied or failed. The change itself raises its own event (<span class="font-mono text-sm break-words">work_item.update</span>, <span class="font-mono text-sm break-words">work_item.comment.create</span> and so on) with <span class="font-mono text-sm break-words">via</span> Kee.</li><li><span class="font-mono text-sm break-words">kee.space.update</span>: a space turns Kee on or off (before, which a policy can refuse; after).</li></ul>
       <p class="text-muted mb-4">See <a href="events.html#kee-and-ai-apps" class="text-cta hover:underline">Events</a>. Kee steps in <a href="automation.html#kee-and-the-wiki" class="text-cta hover:underline">automations</a> need Enterprise.</p>
       </article>

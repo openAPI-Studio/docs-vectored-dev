@@ -286,15 +286,16 @@ USER_A = [
 
             H("The notifications page"),
             P("**View all notifications** (or the address `/alerts`) lists every alert you have. It opens on **Unread**."),
-            SHOT("alerts-page.png", "Notifications: filters by state, severity and category, and every alert with its actions"),
+            SHOT("alerts-page.png", "Notifications: the views, what happened and Warnings only on the left, and every notification with its actions"),
             UL([
-                "**Show**: Unread, All or Cleared, with how many each holds.",
-                "**Severity** and **Category** narrow the list. The Wiki's own alerts are **info**.",
+                "**Inbox**: Unread, All or Cleared, with how many each holds.",
+                "**What happened** has one line for each kind of alert you have, with how many; **Everything** shows them all. The filters stay in place while the list scrolls, and are a row above the list on a phone.",
+                "**Warnings only** keeps warnings and critical alerts. The Wiki's own alerts are **info**.",
                 "**Select several** to **Mark read** or **Clear** them together; on Cleared, **Restore** brings them back.",
                 "Clearing only hides the alert for you. A cleared alert shows **Undo** for a moment.",
                 "**Preferences** opens your notification preferences; **Load more** shows older alerts.",
             ]),
-            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, choose the eye above the page and turn **Watch this page** off."),
+            NOTE("**What happened** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, choose the eye above the page and turn **Watch this page** off."),
         ])),
 
     # ------------------------------------------------------------------

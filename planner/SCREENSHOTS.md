@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-414 screenshots. Save each one into `planner/assets/` using the
+416 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -575,6 +575,8 @@ realistic but fictional names and figures rather than real people's data.
       The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
+- [x] `item-description-kee.png`
+      The editor of a description after a rewrite: Rewrite with Kee in the toolbar, and Back to my text below
 - [ ] `kee-setup-card.png`
       A card for a workflow change: before and after, what it does, and Apply
 - [ ] `kee-setup-settings.png`
@@ -1026,6 +1028,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `notifications-preferences.png`
       Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest
+- [x] `notifications-page.png`
+      Notifications: the views, what happened and Warnings only on the left, and every notification with its actions
 
 ## Notification schemes
 

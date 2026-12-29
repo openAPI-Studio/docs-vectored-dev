@@ -49,7 +49,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `alerts-bell.png`
       The bell's panel: unread alerts, newest first
 - [ ] `alerts-page.png`
-      Notifications: filters by state, severity and category, and every alert with its actions
+      Notifications: the views, what happened and Warnings only on the left, and every notification with its actions
 
 ## Spaces
 
