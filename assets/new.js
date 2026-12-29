@@ -991,6 +991,7 @@ window.VC_NEW = {
    "how-tos-and-show-me": "2026-12-22",
    "kee-as-administrator": "2026-12-27",
    "many-items-imports-and-exports": "2026-12-27",
+   "rewrite-a-text-with-kee": "2026-12-29",
    "what-does-this-change": "2026-12-27"
   },
   "planner/docs/link-types.html": {
