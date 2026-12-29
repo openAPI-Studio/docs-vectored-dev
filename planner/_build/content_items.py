@@ -112,7 +112,7 @@ ITEMS = [
             ]),
             P("Everyone with a role in the space can open it. Visitors of a public space can't. If a rule names a user group or a plugin, only administrators see which one. People with **Manage Planner configuration** also see how many spaces follow the workflow, whether a draft is waiting, and **Edit workflow**, which opens the [workflow editor](workflows.html)."),
             H("Fields on the page"),
-            P("**Filled in** shows the layout's key fields, the fields that have a value, and required ones still empty. **All** shows every field, with **Find a field** past 12. Choose a value to change it; a pick is saved at once, and typed values have **Save**. Long text, tables and checklists open in the wide column."),
+            P("**Filled in** shows the layout's key fields, the fields that have a value, and required ones still empty. **All** shows every field, with **Find a field** past 12. Choose a value to change it; a pick is saved at once, and typed values have **Save**. Long text, tables and checklists open in the wide column. Where you may use Kee, [Rewrite with Kee](kee.html#rewrite-a-text-with-kee) is in the toolbar of a long text."),
             H("Child items on the page"),
             P("The table lists the items directly under this one, in their order, with how many are done and, where they have story points, how many points that is. **Add** makes a child item, offering only the work types that may stand under this one. Choose an item's key to open it. It lists up to 50; a link opens the rest in search."),
             SHOT("item-page-children.png", "Child items on a work item's page: each with its key as a link, its summary, status and assignee"),
