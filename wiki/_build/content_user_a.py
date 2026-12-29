@@ -65,7 +65,7 @@ USER_A = [
                 ["**Q&A**", "Questions and answers for your organization, when you may read them. See [Q&A](qna.html)."],
                 ["**Calendar**", "My calendar: the calendars you chose from every space, with scheduled publishes and review-by dates. Each space has its own under **Calendars** in its sidebar. See [Calendars](calendar.html)."],
                 ["**Analytics**", "Who reads what. Shown only when your licence includes analytics. See [Analytics](analytics.html)."],
-                ["**Agile Planner**", "Your organization's Agile Planner, in a new tab. Near the bottom, shown only while an administrator has linked one. See [Work items from Agile Planner](agile-planner.html#open-agile-planner)."],
+                ["**Planner**", "Your organization's Planner, in a new tab. Near the bottom, shown only while an administrator has linked one. See [Work items from Planner](agile-planner.html#open-planner)."],
                 ["**Org settings** / **Settings**", "At the bottom, for people who manage the installation. See [Settings reference](settings-reference.html)."],
             ]),
             P("Pages that installed [plugins](plugins.html) add are listed under **Plugins** in the sidebar. The button at the top left folds the sidebar. On a phone the sidebar opens from the menu button instead."),
@@ -487,6 +487,7 @@ USER_A = [
             UL([
                 "**Locked pages**: the space's page locks, with who locked each page and **Unlock**, for the space's admins. See [Page locks](page-locks.html#locked-pages-in-space-settings).",
                 "**Access requests**: people asking to join the space or to edit its pages, with **Approve** and **Deny**, and the switch **Let people ask for access**, for the space's admins. See [Access requests](access-requests.html#the-access-requests-tab).",
+                "**Planner**: the Planner spaces this space works with, live ticket keys and the Work page, while a Planner is linked. See [Choose a space's Planner spaces](agile-planner.html#choose-a-space-s-planner-spaces).",
                 "**Trash**: pages deleted in the space, for people who can edit pages. See [Pages and the page tree](pages-and-the-page-tree.html#deleting-and-the-trash).",
                 "**Import**: bring in a Confluence space export or Markdown files (space admins, when imports are allowed). See [Import and export](import-and-export.html).",
                 "**Analytics**: how the space's pages are read, when your licence includes analytics. See [Analytics](analytics.html).",
@@ -575,6 +576,7 @@ USER_A = [
             H("What the sidebar shows"),
             P("Every space has a sidebar beside its pages. From the top: the space's name and icon, the space's **shortcuts** (Overview first), pages, links and Kee agents **Pinned** for everyone, **My pins** (pages you pinned for yourself), and the page tree. **Space settings** is at the bottom, for the people who can open it. A space that never changed it shows Overview, Blog and Calendars, with subpage counts and lock marks in the tree."),
             P("Shortcuts never open more than you could reach anyway: a shortcut to a screen you can't use (Automations for someone who isn't a space admin, say) isn't shown to you, and a pinned page you can't open isn't shown either."),
+            P("**Work** joins the shortcuts by itself once the space has a [Planner space](agile-planner.html#a-space-s-work-page). Space admins can move or hide it."),
             SHOT("space-sidebar.png", "A space's sidebar with extra shortcuts, Pinned pages and links, My pins and the page tree"),
 
             P("To find a page in a long tree, choose the search button next to **Pages** (or press **F**) and type part of its title: the matches replace the tree, each with where it is. **Esc** clears what you typed, and once more closes the field."),
@@ -1288,7 +1290,7 @@ USER_A = [
             P("Type **//** at the start of a line or after a space, or choose **/date**, **/time** or **Insert → Date and time**, to pick a date, a time or both from a calendar. Each reader sees it in their own language and time zone. Click a date to change it. In an open task, a date that has passed is shown as overdue. See [Dates and times](links-and-dates.html#dates-and-times)."),
 
             H("Links and mentions"),
-            P("Paste the address of a page or an Agile Planner item, or type **[[** and part of its title: the link shows the current title. See [Live links](links-and-dates.html). To link words of your own, select them and choose **Link**, then search for a page or give a web address (`https://…`), an email (`mailto:…`) or a path in the Wiki (`/spaces/…`). Type **@** and part of a name to mention someone; see [Profile and notifications](profile-and-notifications.html#mentions)."),
+            P("Paste the address of a page or a Planner item, or type **[[** and part of its title: the link shows the current title. See [Live links](links-and-dates.html). To link words of your own, select them and choose **Link**, then search for a page or give a web address (`https://…`), an email (`mailto:…`) or a path in the Wiki (`/spaces/…`). Type **@** and part of a name to mention someone; see [Profile and notifications](profile-and-notifications.html#mentions)."),
 
             H("Tables"),
             P("**Insert table** adds a table with a header row. With the cursor in it, the **Table** tools add a row below or a column after, delete rows, columns or the table, turn the header row on or off, and merge or split cells. For sums and other calculations use a **Spreadsheet table**; see [Blocks and macros](macros.html#spreadsheet-tables)."),
