@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
     ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, clear buttons, and a line saying why you get it. Notification emails show who did what beside each item, and emails now also follow dark mode and fit phones. The subjects of approval, system health and log alert emails changed, so check mail rules that look for the old ones. See [Notifications](notifications.html#your-preferences)."),
+    ("2026-12-29", "Tests", "Fixed: tests stopped counting for the work item they check, so **Coverage** showed items as having no tests while the link was there. Update the Planner Tests plugin to 1.8.1; tests that lost their work item get it back during the following night."),
     ("2026-12-29", "Kee", "**Rewrite with Kee** in the toolbar of a description or another long text writes it again, clear and easy to scan, keeping its facts, names and links. You check it, take it back or save it. See [Rewrite a text with Kee](kee.html#rewrite-a-text-with-kee)."),
     ("2026-12-29", "Work items", "Fixed: a list in a description written by an AI app or an AI agent showed as one line after saving. Lists, headings and code now keep their format, in texts written before too."),
     ("2026-12-29", "Email", "Fixed: **Settings → Email** no longer shows an old **Last problem**, such as a refused password, after email works again. The problem goes as soon as a message is sent after it."),
