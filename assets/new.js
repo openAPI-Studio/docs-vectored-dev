@@ -1003,10 +1003,14 @@ window.VC_NEW = {
    "step-by-step": "2026-12-27"
   },
   "planner/docs/notification-schemes.html": {
-   "step-by-step": "2026-12-27"
+   "change-when-emails-go": "2026-12-29",
+   "choose-who-is-told": "2026-12-29",
+   "email-timing": "2026-12-29",
+   "schemes": "2026-12-29"
   },
   "planner/docs/notifications.html": {
-   "the-notifications-page": "2026-12-29"
+   "the-notifications-page": "2026-12-29",
+   "when-emails-arrive": "2026-12-29"
   },
   "planner/docs/orphaned-content.html": {
    "step-by-step": "2026-12-27"
