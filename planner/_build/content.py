@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "AI agents", "**Where it came from**, on an item an AI agent created, is easier to read: it says first whether a person asked for it or an agent found or suggested it, then shows the request in its own box and who answers for the agent. See [New work without an item](agents.html#new-work-without-an-item)."),
     ("2026-12-29", "Tests", "Fixed: tests stopped counting for the work item they check, so **Coverage** showed items as having no tests while the link was there. Update the Planner Tests plugin to 1.8.1; tests that lost their work item get it back during the following night."),
     ("2026-12-29", "Kee", "**Rewrite with Kee** in the toolbar of a description or another long text writes it again, clear and easy to scan, keeping its facts, names and links. You check it, take it back or save it. See [Rewrite a text with Kee](kee.html#rewrite-a-text-with-kee)."),
     ("2026-12-29", "Work items", "Fixed: a list in a description written by an AI app or an AI agent showed as one line after saving. Lists, headings and code now keep their format, in texts written before too."),
