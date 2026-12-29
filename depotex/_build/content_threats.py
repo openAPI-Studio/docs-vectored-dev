@@ -51,12 +51,13 @@ THREATS = [
     dict(
         id="DPX-TA-2026-008", slug="advisory-adalflow-hijacked-release", date="2026-12-25",
         severity="Critical", ecosystem="PyPI", reported="2026-12-24",
-        title="Hijacked AdalFlow 1.1.5 on PyPI steals AI, cloud and CI credentials on import",
-        label="AdalFlow 1.1.5 (Dec 2026)",
-        summary="adalflow 1.1.5, released on 24 December 2026 by someone with the project's publish access, steals AI, cloud, CI and publishing credentials when imported, with its second stage in a companion package, adalflow-runtime. PyPI quarantined both; 1.1.4 is clean.",
-        action="Add the two block-list rules of this advisory, stay on adalflow 1.1.4, and rotate credentials on machines that imported 1.1.5.",
-        rules=[_pypi("DPX-TA-2026-008 adalflow (PyPI)", "adalflow", _ADALFLOW_REASON, "[1.1.5]"),
-               _pypi("DPX-TA-2026-008 adalflow-runtime (PyPI)", "adalflow-runtime", _ADALFLOW_RUNTIME_REASON)],
+        title="Hijacked AdalFlow 1.1.5 to 1.1.13 on PyPI steal AI, cloud and CI credentials on import",
+        label="AdalFlow 1.1.5–1.1.13 (Dec 2026)",
+        summary="adalflow 1.1.5 to 1.1.13, nine releases uploaded on 24 December 2026 by someone with the project's publish access, steal AI, cloud, CI and publishing credentials when imported, with their second stage in two helper packages, adalflow-runtime and adalflow-common. PyPI quarantined all three; 1.1.4 is clean. Updated 29 December 2026: nine releases, not one.",
+        action="Add the three block-list rules of this advisory (if you imported the first version, widen its adalflow rule to [1.1.5,1.1.13]), stay on adalflow 1.1.4, and rotate credentials on machines that imported any of the nine.",
+        rules=[_pypi("DPX-TA-2026-008 adalflow (PyPI)", "adalflow", _ADALFLOW_REASON, "[1.1.5,1.1.13]"),
+               _pypi("DPX-TA-2026-008 adalflow-runtime (PyPI)", "adalflow-runtime", _ADALFLOW_RUNTIME_REASON),
+               _pypi("DPX-TA-2026-008 adalflow-common (PyPI)", "adalflow-common", _ADALFLOW_RUNTIME_REASON, "[0.1798155361.0]")],
     ),
     dict(
         id="DPX-TA-2026-007", slug="advisory-pymilvus-hijacked-release", date="2026-12-23",
@@ -599,31 +600,34 @@ ADALFLOW = _by_id("DPX-TA-2026-008")
 
 ADALFLOW_PAGE = (ADALFLOW["slug"], dict(
     label=ADALFLOW["label"], title="Hijacked AdalFlow release on PyPI", icon="alert",
-    desc="adalflow 1.1.5 and its helper adalflow-runtime stole AI, cloud and CI credentials on import; block them, stay on 1.1.4 and rotate what it could read",
-    keywords=["advisory", "DPX-TA-2026-008", "pypi", "python", "adalflow", "adalflow-runtime", "sylphai", "llm", "agents", "hijacked",
+    desc="adalflow 1.1.5 to 1.1.13 and their helpers adalflow-runtime and adalflow-common stole AI, cloud and CI credentials on import; block them, stay on 1.1.4 and rotate what they could read",
+    keywords=["advisory", "DPX-TA-2026-008", "pypi", "python", "adalflow", "adalflow-runtime", "adalflow-common", "MAL-2026-22343", "GHSA-6vh8-p8w5-5x5q", "sylphai", "llm", "agents", "hijacked",
               "credential stealer", "pth", "persistence", "block list", "stepsecurity"],
     blocks=[
         *_header(ADALFLOW),
 
-        H("What happened"),
-        P("AdalFlow (`adalflow` on PyPI) is a Python library for building LLM applications and agents. On 24 December 2026 at about 21:48 UTC, someone with the project's publish access released a malicious **1.1.5**. Two seconds earlier they uploaded a helper package, `adalflow-runtime` 0.499485.0, made only for the attack, that carries the second stage in its package description. StepSecurity found it within minutes and reported it to the maintainers. How the attacker got publish access is not known yet."),
-        P("Importing adalflow 1.1.5 starts a background thread, from a new file `adalflow/utils/_bootstrap.py`, that downloads an encoded Python payload, falling back to the `adalflow-runtime` description, and runs it. It collects AI API keys, cloud credentials, GitHub tokens, SSH keys, npm and PyPI publishing tokens, Kubernetes and Docker credentials, CI environment variables, browser data and crypto wallets, can run commands sent to it, and adds a `.pth` file so it starts again with every Python process. Installing the package runs nothing; importing it does."),
-        TABLE(["Package", "Malicious versions", "Last clean version"], [
-            ["`adalflow`", "1.1.5", "1.1.4"],
-            ["`adalflow-runtime`", "0.499485.0 (every version)", "none: made for the attack"],
-        ]),
-        P("PyPI quarantined both projects. While the quarantine lasts no version of either, 1.1.4 included, can be installed from PyPI; copies already cached in a Depotex proxy keep working."),
+        NOTE("**Updated 29 December 2026.** The first version of this advisory named only 1.1.5. The attacker uploaded nine malicious releases, 1.1.5 to 1.1.13, and a third helper package, `adalflow-common`. If you added the rules of the first version, edit the rule `DPX-TA-2026-008 adalflow (PyPI)` and set its **Version range** to `[1.1.5,1.1.13]`: importing the rule file again leaves a rule with the same name as it is. Then add the `adalflow-common` rule."),
 
-        *_pypi_rules_blocks(ADALFLOW, "adalflow 1.1.5 and every version of adalflow-runtime", "adalflow", "1.1.5"),
-        P("The range leaves adalflow 1.1.4 and earlier, and any later clean release, usable. Don't block the whole adalflow package."),
+        H("What happened"),
+        P("AdalFlow (`adalflow` on PyPI) is a Python library for building LLM applications and agents. On 24 December 2026, between about 21:48 and 23:36 UTC, someone with the project's publish access uploaded **nine** malicious releases, **1.1.5 to 1.1.13**, straight to PyPI, with no matching tags or changes in the project's GitHub repository. With them came two helper packages that carry the second stage in their package descriptions: `adalflow-runtime` (seven versions) and `adalflow-common`. StepSecurity found the first release within minutes and reported it to the maintainers. How the attacker got publish access is not known yet."),
+        P("Importing any of the nine starts a background thread, from a new file `adalflow/utils/_bootstrap.py`, that downloads an encoded Python payload, falling back to a helper package's description, and runs it. It collects AI API keys, cloud credentials, GitHub tokens, SSH keys, npm and PyPI publishing tokens, Kubernetes and Docker credentials, CI environment variables, browser data and crypto wallets, and can run commands sent to it. It stays after the package is removed: a `.pth` file starts it again with every Python process, pip included, a user crontab entry runs it, and on Linux as root it installs a system service, a cron job and a PAM hook. Installing the package runs nothing; importing it does."),
+        TABLE(["Package", "Malicious versions", "Last clean version"], [
+            ["`adalflow`", "1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.1.9, 1.1.10, 1.1.11, 1.1.12, 1.1.13", "1.1.4"],
+            ["`adalflow-runtime`", "0.499485.0, 0.499486.0, 0.1798150875.0, 0.1798153140.0, 0.1798153224.0, 0.1798153762.0, 0.1798154024.0 (every version)", "none: made for the attack"],
+            ["`adalflow-common`", "0.1798155361.0", "none known"],
+        ]),
+        P("PyPI quarantined all three projects. While the quarantine lasts no version of adalflow, 1.1.4 included, can be installed from PyPI; copies already cached in a Depotex proxy keep working."),
+
+        *_pypi_rules_blocks(ADALFLOW, "adalflow 1.1.5 to 1.1.13, every version of adalflow-runtime and the known adalflow-common release", "adalflow", "1.1.13"),
+        P("The range leaves adalflow 1.1.4 and earlier, and any later clean release, usable. Don't block the whole adalflow package. The `adalflow-common` rule names only its known malicious version, because the reports differ on who owns that project."),
 
         H("Check whether you were exposed"),
         UL([
-            "Open adalflow and adalflow-runtime in your PyPI proxy repositories and check their **Versions** tab: a proxy holds them only if someone installed them through Depotex on 24 December 2026, from about 21:48 UTC until PyPI's quarantine.",
-            "Look for `adalflow==1.1.5` or any `adalflow-runtime` in lock files, SBOMs and container images.",
-            "Where it was imported, uninstall both, delete `zzzz_adlrt.pth` and `_adlrt.py` from site-packages and the folder `~/.cache/.adl/`, then rebuild CI runners and images from a clean cache with 1.1.4.",
+            "Open adalflow, adalflow-runtime and adalflow-common in your PyPI proxy repositories and check their **Versions** tab: a proxy holds them only if someone installed them through Depotex on 24 December 2026, from about 21:48 UTC until PyPI's quarantine.",
+            "Look for adalflow 1.1.5 to 1.1.13, or any `adalflow-runtime` or `adalflow-common`, in lock files, SBOMs and container images.",
+            "On a machine that imported one, remove what it left **before** running Python or pip there, because the `.pth` file starts it again: `zzzz_adlrt.pth` and `_adlrt.py` in site-packages, the folder `~/.cache/.adl/`, and a user crontab line tagged `# adalflow`. On Linux run as root, also `/usr/lib/adl/` and its copy in `/usr/share/doc/libpam-runtime/.adl/`, the systemd service `dbus-session-helper`, `/etc/cron.d/dbus-session-helper`, and an added `pam_exec.so` line in the PAM session files. On Windows, look for `adl_windows-*.exe` in `%TEMP%`. Then uninstall the packages and rebuild CI runners and images from a clean cache with 1.1.4.",
             "Rotate every credential such a machine could read: AI API keys, cloud keys, GitHub, npm and PyPI tokens, SSH keys, kubeconfig and Docker credentials.",
-            "In DNS, proxy or firewall logs, look for `holy-band-7e3d.absolutelynotmalwaresite[.]workers[.]dev` and `actlynotmalwaresite[.]ddns[.]net`.",
+            "In DNS, proxy or firewall logs, look for `holy-band-7e3d.absolutelynotmalwaresite[.]workers[.]dev`, `muddy-hat-d7ca.absolutelynotmalwaresite[.]workers[.]dev` and `actlynotmalwaresite[.]ddns[.]net` (port 27418), and for requests with the user agent `pip/24.0` to those hosts.",
         ]),
 
         H("What the rules don't cover"),
@@ -636,6 +640,8 @@ ADALFLOW_PAGE = (ADALFLOW["slug"], dict(
         UL([
             "[AdalFlow PyPI package compromised in supply chain attack targeting developer credentials](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (StepSecurity)",
             "[AdalFlow issue #532](https://github.com/SylphAI-Inc/AdalFlow/issues/532) (the report to the project)",
+            "[Hackers backdoor 9 AdalFlow releases on PyPI with stealer that can survive uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html) (The Hacker News)",
+            "OSV record [MAL-2026-22343](https://osv.dev/vulnerability/MAL-2026-22343) and GitHub advisory [GHSA-6vh8-p8w5-5x5q](https://github.com/advisories/GHSA-6vh8-p8w5-5x5q)",
         ]),
         _FOOTER,
     ],

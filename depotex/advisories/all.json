@@ -3,7 +3,7 @@
   "advisories": [
     {
       "id": "DPX-TA-2026-008",
-      "title": "Hijacked AdalFlow 1.1.5 on PyPI steals AI, cloud and CI credentials on import",
+      "title": "Hijacked AdalFlow 1.1.5 to 1.1.13 on PyPI steal AI, cloud and CI credentials on import",
       "url": "https://docs.vectored.dev/depotex/docs/advisory-adalflow-hijacked-release.html"
     },
     {
@@ -52,7 +52,7 @@
       "namespacePattern": "",
       "namePattern": "adalflow",
       "versionPattern": "",
-      "versionRange": "[1.1.5]",
+      "versionRange": "[1.1.5,1.1.13]",
       "reason": "DPX-TA-2026-008: hijacked adalflow release (credential stealer). Use 1.1.4. See https://docs.vectored.dev/depotex/docs/advisory-adalflow-hijacked-release.html",
       "exact": false
     },
@@ -66,6 +66,19 @@
       "namePattern": "adalflow-runtime",
       "versionPattern": "",
       "versionRange": "",
+      "reason": "DPX-TA-2026-008: malicious PyPI package carrying the hijacked adalflow's second stage. See https://docs.vectored.dev/depotex/docs/advisory-adalflow-hijacked-release.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-008 adalflow-common (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "adalflow-common",
+      "versionPattern": "",
+      "versionRange": "[0.1798155361.0]",
       "reason": "DPX-TA-2026-008: malicious PyPI package carrying the hijacked adalflow's second stage. See https://docs.vectored.dev/depotex/docs/advisory-adalflow-hijacked-release.html",
       "exact": false
     },

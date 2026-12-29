@@ -47,7 +47,7 @@ def nav_entry(pages, groups, key, label, home_label, docs_home, guide):
         out.append({"title": "More", "items": rest})
     return {
         "key": key, "label": label, "blurb": "Self-hosted team wiki" if guide == "user" else "Install, configure and run the Wiki",
-        "dir": "wiki", "icon": "favicon.svg", "cta": docs_home, "ctaLabel": "Get started" if guide == "user" else "Open the admin guide",
+        "dir": "wiki", "icon": "wiki/assets/icon.svg", "cta": docs_home, "ctaLabel": "Get started" if guide == "user" else "Open the admin guide",
         "homeLabel": home_label, "docsHome": docs_home, "soon": 1,
         "count": sum(1 for g in out for i in g["items"] if not i.get("x")), "groups": out,
     }
