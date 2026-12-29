@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-413 screenshots. Save each one into `planner/assets/` using the
+414 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -157,6 +157,8 @@ realistic but fictional names and figures rather than real people's data.
       The status menu on a work item's page: each move with the status it leads to, and a box to find one
 - [x] `item-page-workflow.png`
       The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
+- [x] `item-page-children.png`
+      Child items on a work item's page: each with its key as a link, its summary, status and assignee
 - [x] `item-page-changes.png`
       Activity on a work item's page: a comment as a card, status moves in their colours, a new assignee, a changed priority and a description compared word by word
 - [x] `item-page-phone.png`
