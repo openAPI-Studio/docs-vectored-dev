@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Notifications", "The **Notifications** page has new filters: **What happened** lists each kind of notification by name with how many you have, and **Warnings only** keeps what needs attention. The counts cover every notification, and the filters stay in place while the list scrolls. Every kind of notification has a name, instead of one filter for each work item."),
+    ("2026-12-29", "Notifications", "Fixed: a notification about a change Agile Planner made by itself no longer starts with an empty name, and one about an item that lost its assignee says so instead of \"assigned\"."),
     ("2026-12-29", "Email", "Fixed: **Settings → Email** no longer shows an old **Last problem**, such as a refused password, after email works again. The problem goes as soon as a message is sent after it."),
     ("2026-12-29", "Chat apps", "Fixed: a Slack or Teams app no longer shows **Problems** and its last error after messages go out again."),
     ("2026-12-29", "Development tools", "Fixed: a connection no longer shows its last error once deliveries and history reads work again."),
