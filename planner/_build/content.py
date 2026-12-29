@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Work items", "**AI spend** has a new place and look: right under the details of a work item, and on the panel's **Overview** tab instead of **Time**. It shows the cost first, how much of the token estimate is used and the last sessions, and you change the estimate in place. **Details** has every model and session. See [AI spend on a work item](docs/time-tracking.html#ai-spend-on-a-work-item)."),
     ("2026-12-29", "Work items", "The **Development** section of a work item is easier to read: it says first where the work is (**Merged and live**, **A check failed**), then what each pull request waits for, what failed and where it is live. **Details** has a card for each pull request. See [An item's development](docs/development.html#an-item-s-development)."),
     ("2026-12-29", "Development tools", "Fixed: a build that had already finished could stay **Running** on a work item."),
     ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),

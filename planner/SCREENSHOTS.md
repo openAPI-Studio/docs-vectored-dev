@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-412 screenshots. Save each one into `planner/assets/` using the
+413 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -1041,8 +1041,10 @@ realistic but fictional names and figures rather than real people's data.
       The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice
 - [ ] `time-tab.png`
       A story's Time tab: time spent against the estimate, the sums below it and the worklog list
-- [ ] `time-spend-tab.png`
-      The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs
+- [x] `item-ai-spend.png`
+      AI spend on a work item: $4.42, 62% of the 2M estimate used, the last three sessions, and what four child items spent
+- [x] `item-ai-spend-details.png`
+      Details of an item's AI spend: the total, tokens and cost for each model, the sessions, and the sum with child items
 - [ ] `timesheet.png`
       The Timesheet page: a week of work items and days with totals
 - [ ] `settings-time-tracking.png`
