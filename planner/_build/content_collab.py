@@ -82,6 +82,8 @@ COLLAB = [
             P("Open your profile settings → **Planner notifications**, or the link at the bottom of any Agile Planner email. For each kind of change (item created, assigned, status changed, new comment, field changed, work logged, you are mentioned, other changes) choose **In the app**, **Email** or both. A **Chat** column appears only once a [chat app](chat-apps.html) is set up, with your linked **Chat accounts** below."),
             P("Choose whether to hear about changes you make yourself (off by default), and whether to get one email a day instead of one shortly after each change. Emails are gathered for a minute, so several changes arrive in one email."),
             SHOT("notifications-preferences.png", "Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest"),
+            P("An email says in its title how many changes there are and on which items, then lists each item with who did what, comments included. Choose an item's key to open it."),
+            SHOT("notifications-email.png", "A daily digest email: six changes on two work items, with who did what and the comments"),
             H("The notifications page"),
             P("**View all notifications** in the bell's panel lists every notification you have. It opens on **Unread**."),
             SHOT("notifications-page.png", "Notifications: the views, what happened and Warnings only on the left, and every notification with its actions"),
