@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-411 screenshots. Save each one into `planner/assets/` using the
+416 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -157,6 +157,8 @@ realistic but fictional names and figures rather than real people's data.
       The status menu on a work item's page: each move with the status it leads to, and a box to find one
 - [x] `item-page-workflow.png`
       The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
+- [x] `item-page-children.png`
+      Child items on a work item's page: each with its key as a link, its summary, status and assignee
 - [x] `item-page-changes.png`
       Activity on a work item's page: a comment as a card, status moves in their colours, a new assignee, a changed priority and a description compared word by word
 - [x] `item-page-phone.png`
@@ -403,6 +405,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `table-view-board.png`
       The Plan tab as a table: rows grouped by person, each group with its count, how much is done and its points
+- [x] `table-view-load-more.png`
+      The bar under a long table: Load 50 more, with 100 of 150 items loaded
 - [x] `table-view-options.png`
       View options: the columns to show, the parent switch, Save as a view and Export CSV
 - [x] `table-view-edit.png`
@@ -571,6 +575,8 @@ realistic but fictional names and figures rather than real people's data.
       The Ask Kee panel showing Earlier chats: three chats with when each was last used, and the New chat button in the header
 - [ ] `kee-proposal.png`
       A proposal card: a comment Kee proposes, with Apply and Discard
+- [x] `item-description-kee.png`
+      The editor of a description after a rewrite: Rewrite with Kee in the toolbar, and Back to my text below
 - [ ] `kee-setup-card.png`
       A card for a workflow change: before and after, what it does, and Apply
 - [ ] `kee-setup-settings.png`
@@ -750,8 +756,10 @@ realistic but fictional names and figures rather than real people's data.
       A connection's repositories, three chosen
 - [ ] `space-settings-repositories.png`
       Space setup → Repositories with two repositories
-- [ ] `item-development.png`
-      A work item's Development tab with a pull request, a branch and a failed build
+- [x] `item-development.png`
+      The Development section of a work item: merged and live, with two pull requests and where each is live
+- [x] `item-development-details.png`
+      The Development details of a work item: a card for each pull request with its deployments, checks, review and commits
 - [ ] `item-development-create-branch.png`
       The Create a branch dialog with the proposed name, the repository and the git command
 - [ ] `item-development-create-pr.png`
@@ -760,8 +768,8 @@ realistic but fictional names and figures rather than real people's data.
       Space setup → Repositories: Development workflow with three rules on, smart commits, the branch template and status checks
 - [ ] `space-settings-development-base-branches.png`
       Space setup → Repositories: Development workflow with the Other base branches field
-- [ ] `item-development-rules-log.png`
-      An item's Development tab with the Workflow rules log: a rule done and one skipped with its reason
+- [x] `item-development-rules-log.png`
+      The Workflow rules log of an item: a rule done and one skipped with its reason
 - [ ] `automation-development-group.png`
       The automation builder with the Development group's triggers open
 
@@ -1039,8 +1047,10 @@ realistic but fictional names and figures rather than real people's data.
       The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice
 - [ ] `time-tab.png`
       A story's Time tab: time spent against the estimate, the sums below it and the worklog list
-- [ ] `time-spend-tab.png`
-      The AI spend part of an item's Time tab: tokens against the token estimate, cost, tokens by model and the token logs
+- [x] `item-ai-spend.png`
+      AI spend on a work item: $4.42, 62% of the 2M estimate used, the last three sessions, and what four child items spent
+- [x] `item-ai-spend-details.png`
+      Details of an item's AI spend: the total, tokens and cost for each model, the sessions, and the sum with child items
 - [ ] `timesheet.png`
       The Timesheet page: a week of work items and days with totals
 - [ ] `settings-time-tracking.png`

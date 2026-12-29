@@ -22,7 +22,7 @@ EMAIL = [
             ]),
 
             H("Setting up email"),
-            P("At the top of the page, **Delivery** shows whether email is on and how it goes out, how many messages are waiting, and how many were sent or failed in the last 24 hours, with the last problem when there was one. Beside the form, **Send a test email** tries the settings on the screen and **What recipients see** shows the sender, reply-to address, server and links a message will have."),
+            P("At the top of the page, **Delivery** shows whether email is on and how it goes out, how many messages are waiting, and how many were sent or failed in the last 24 hours, and the last problem while it still stands: once a message goes out after it, it is no longer shown. Beside the form, **Send a test email** tries the settings on the screen and **What recipients see** shows the sender, reply-to address, server and links a message will have."),
             SHOT("email-settings.png", "Settings → Application → Email: delivery status, provider, server and security, with the test email and recipient preview beside them"),
             STEPS([
                 "Open Settings → Application → Email|",

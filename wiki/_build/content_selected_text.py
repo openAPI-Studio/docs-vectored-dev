@@ -41,19 +41,19 @@ SELECTED_TEXT = [
             NOTE("Accepting only changes text within one paragraph. Text that holds a mention, a date or another block is changed by hand."),
 
             H("Create a work item"),
-            P("With a [linked Agile Planner](agile-planner.html) and your account connected, the selected text becomes a work item. You need the right to create items in Agile Planner, not the right to edit the page."),
+            P("With a [linked Planner](agile-planner.html) and your account connected, the selected text becomes a work item. You need the right to create items in Planner, not the right to edit the page."),
             STEPS([
                 ("Select the text on the page.", "page.text"),
                 "Choose **Work item** in the bar, or right-click the text and choose **Work item in Planner**.",
                 "Check the title, the **Planner space** and the **Type**. The description quotes the text and links back to it.",
                 "Select **Create**.",
-            ], howto="work-item-from-selected-text", task="Create an Agile Planner work item from selected text"),
+            ], howto="work-item-from-selected-text", task="Create a Planner work item from selected text"),
             SHOT("selected-text-work-item.png", "New work item from the selected text"),
-            P("The item shows as a small mark beside the text for readers who may open it in Agile Planner. The page itself doesn't change, and no new version is made."),
+            P("The item shows as a small mark beside the text for readers who may open it in Planner. The page itself doesn't change, and no new version is made."),
             SHOT("selected-text-mark.png", "PAY-1001 beside the text it was made from"),
             UL([
                 "Select several rows of a list or table and the menu offers an item for each. Untick the ones you don't want, change titles and types, and put them all under one item. Up to 50 at a time.",
-                "**Put it under** takes the key of an existing item. It shows when Agile Planner is on this release or later; on a link made before it, an administrator chooses **Update access** in Agile Planner (**Settings → Applications**).",
+                "**Put it under** takes the key of an existing item. It shows when Planner is on this release or later; on a link made before it, an administrator chooses **Update access** in Planner (**Settings → Applications**).",
             ]),
 
             H("Create a page with this title"),

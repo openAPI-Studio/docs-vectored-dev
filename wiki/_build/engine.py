@@ -335,7 +335,7 @@ def doc_page(slug, p, pages):
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-{HEAD.format(title=p["title"] + suffix, desc=p["desc"], favicon="../../favicon.svg", up="../../")}
+{HEAD.format(title=p["title"] + suffix, desc=p["desc"], favicon="../assets/icon.svg", up="../../")}
   <meta name="dx-guide" content="{p.get("guide", "user")}">{feed_link(p)}{hash_forward(p)}
 </head>
 <body>
@@ -388,7 +388,7 @@ def landing(pages, intro_blocks):
     body = body.replace('src="../assets/', 'src="assets/')
     head = HEAD.format(title="Wiki: self-hosted team wiki | Vectored",
                        desc="Wiki: a self-hosted team wiki with spaces, live editing, Q&A, calendars and analytics, on one server or a cluster. From Vectored",
-                       favicon="../favicon.svg", up="../")
+                       favicon="assets/icon.svg", up="../")
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
