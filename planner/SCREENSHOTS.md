@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-410 screenshots. Save each one into `planner/assets/` using the
+411 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -403,6 +403,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `table-view-board.png`
       The Plan tab as a table: rows grouped by person, each group with its count, how much is done and its points
+- [x] `table-view-load-more.png`
+      The bar under a long table: Load 50 more, with 100 of 150 items loaded
 - [x] `table-view-options.png`
       View options: the columns to show, the parent switch, Save as a view and Export CSV
 - [x] `table-view-edit.png`

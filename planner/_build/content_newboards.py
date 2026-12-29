@@ -51,7 +51,7 @@ SPRINT_BOARD = [
             ]),
             SHOT("sprint-board-lanes.png", "The Lanes switch open, and lanes by feature with the No feature lane at the bottom"),
             H("Filters"),
-            P("**Filter cards** narrows the cards by text, and the **Type**, **Person**, **Priority** and **Label** dropdowns by one value each. They narrow the cards the board has loaded (the first 200 of a column, and more after **Load more cards**)."),
+            P("**Filter cards** narrows the cards by text, and the **Type**, **Person**, **Priority** and **Label** dropdowns by one value each. They narrow the cards the board has loaded (the first 200 of a column, and more after a click on **60 more**, or however many are left, at the end of the column)."),
             P("Quick filters are one click each: the board's own, in its order, then **Blocked**, **Added after start** and **Moved since yesterday**. \"Yesterday\" is the working day before today in your time zone, so on Monday it looks back to Friday. The board's admins can add **Mine**, **Past target**, **Unassigned** and **Bugs only**, and filters of their own ([Filters](board-settings.html#filters))."),
             P("The lanes and quick filters you pick stay in your browser. On a board with **Remember each person's filters** switched on they are kept with your account instead, so they follow you to another browser. The text filter and the dropdowns are not remembered."),
             H("Cards"),
