@@ -280,7 +280,7 @@ USER_C = [
             H("What readers see"),
             P("Point at a link to a page for a short preview: its space, title, the start of its text and who changed it last. Click to open the page."),
             SHOT("links-page-preview.png", "Pointing at a page link shows the page's space, title and last change"),
-            P("Click a Planner item for its details in a small window: type, status, assignee, priority, due date and last change. **Open in Planner** opens the item and **Copy link** copies its address. Hold **Ctrl** (⌘ on a Mac) while you click to go straight to the item."),
+            P("Click a Planner item for its details in a small window: type, status, assignee, priority, due date and last change. The type and the priority have the same icons as in Planner. **Open in Planner** opens the item and **Copy link** copies its address. Hold **Ctrl** (⌘ on a Mac) while you click to go straight to the item."),
             SHOT("links-planner-popup.png", "Clicking a work item: its details, Open in Planner and Copy link"),
             P("The same links in other places:"),
             SHOT("links-comment.png", "A comment written in the plain box, with a page link and a work item"),
