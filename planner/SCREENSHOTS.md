@@ -150,7 +150,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
-      A work item on its own page: the description, child items and links in the wide column, the fields and time at the side
+      A work item on its own page: the work type, parent and first fields above the description, child items below it, the other fields and time at the side
 - [x] `item-page-tree.png`
       The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
 - [x] `item-page-status.png`
@@ -158,11 +158,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page-workflow.png`
       The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
 - [x] `item-page-children.png`
-      Child items on a work item's page: each with its key as a link, its summary, status and assignee
+      Child items on a work item's page: each with its key as a link, its work type, summary, status and assignee
 - [x] `item-page-changes.png`
       Activity on a work item's page: a comment as a card, status moves in their colours, a new assignee, a changed priority and a description compared word by word
 - [x] `item-page-phone.png`
-      A work item's page on a phone: the status, the description and the fields in one column
+      A work item's page on a phone: the status, the work type, parent and first fields, then the description, in one column
 - [x] `item-create.png`
       The New work item dialog with its Fields menu
 - [x] `item-move-asks.png`
