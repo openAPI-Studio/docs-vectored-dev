@@ -117,7 +117,7 @@ REFERENCE = [
                 ["`automations:manage`", "Manage the space's [automations](automation.html) (Pro)", A],
                 ["`automations:run`", "Run automations by hand (Pro)", CON],
                 ["`kee:use`", "Ask [Kee](kee.html) about the space (Pro)", CON],
-                ["`development:view`", "See an item's [Development](development.html#an-item-s-development-tab) tab: branches, commits, pull requests, builds and deployments (shown once a provider is connected)", CON],
+                ["`development:view`", "See an item's [Development](development.html#an-item-s-development) tab: branches, commits, pull requests, builds and deployments (shown once a provider is connected)", CON],
                 ["`development:create_branch`, `development:create_pr`", "[Create branches and pull requests](development.html#create-a-branch-or-a-pull-request) from an item, when your own provider account can push to the repository", MAN],
                 ["`calendar:manage_events`", "Add, change and delete the space's [calendar](calendar.html) events", MAN],
                 ["`templates:manage`", "Manage the space's [item templates](item-templates.html); change and stop other people's recurring series", MAN],

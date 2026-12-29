@@ -907,6 +907,9 @@ window.VC_NEW = {
   "planner/docs/dependency-sync.html": {
    "risks-and-risk-response": "2026-12-22"
   },
+  "planner/docs/development.html": {
+   "an-item-s-development": "2026-12-29"
+  },
   "planner/docs/events.html": {
    "ai-agents": "2026-12-14",
    "automation": "2026-12-14",
@@ -1113,6 +1116,9 @@ window.VC_NEW = {
   },
   "planner/docs/test-rounds.html": {
    "copy-a-round": "2026-12-27"
+  },
+  "planner/docs/time-tracking.html": {
+   "ai-spend-on-a-work-item": "2026-12-29"
   },
   "planner/docs/wiki-integration.html": {
    "dashboards-on-wiki-pages": "2026-12-23",

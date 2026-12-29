@@ -23,7 +23,7 @@ CHAT = [
             ], howto="install-a-chat-app", task="Install the Slack or Microsoft Teams app"),
             SHOT("chat-settings.png", "Planner configuration → Chat apps with a Slack app, its request URL and health, and the channel subscriptions"),
             SHOT("chat-install.png", "The Install a chat app dialog for Slack"),
-            P("The credential is stored encrypted and never shown again; **Replace credential** changes it (it must belong to the same workspace or bot). Each app shows its refused requests, messages that failed and the provider's last error. **Pause** stops it until **Resume**. **Remove** removes the app with its linked chat accounts and channel subscriptions, and drops the messages waiting to be sent."),
+            P("The credential is stored encrypted and never shown again; **Replace credential** changes it (it must belong to the same workspace or bot). Each app shows its refused requests, messages that failed and the provider's last error, until a message goes out again. **Pause** stops it until **Resume**. **Remove** removes the app with its linked chat accounts and channel subscriptions, and drops the messages waiting to be sent."),
             P("A Slack workspace or a Teams bot can be installed once per installation. Requests that don't carry the provider's valid signature are refused. The Teams app accepts messages only from Microsoft Teams itself: messages from the same bot's other channels, such as Direct Line or Web Chat, are refused, because there the client names the sender itself."),
             H("Link your chat account"),
             STEPS([
