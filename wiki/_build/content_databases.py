@@ -171,11 +171,11 @@ DATABASES = [
                 ["**Link**", "A web or email address"],
                 ["**Files**", "Pictures and documents"],
             ]),
-            H("Fields from the wiki and Agile Planner"),
+            H("Fields from the wiki and Planner"),
             TABLE(["Field", "Holds"], [
                 ["**Page**", "Pages of the wiki, with their live titles"],
                 ["**Page details**", "The status, labels, last change or author of the page in a **Page** field"],
-                ["**Work item**", "Work items of [Agile Planner](agile-planner.html), with their live status"],
+                ["**Work item**", "Work items of [Planner](agile-planner.html), with their live status"],
                 ["**Link to a database**", "Entries of this or another database. See below"],
             ]),
             P("Each reader sees only the titles they may see. A page or an entry they can't open shows as one they can't see, without its name."),

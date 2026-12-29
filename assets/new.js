@@ -1271,15 +1271,18 @@ window.VC_NEW = {
    "new-blocks-during-an-upgrade": "2026-11-21"
   },
   "wiki/docs/agile-planner.html": {
-   "agile-planner-dates-on-your-calendars": "2026-12-19",
+   "a-space-s-work-page": "2026-12-29",
+   "choose-a-space-s-planner-spaces": "2026-12-29",
    "mention-or-show-a-team": "2026-12-23",
-   "open-agile-planner": "2026-12-24",
+   "open-planner": "2026-12-29",
+   "planner-dates-on-your-calendars": "2026-12-29",
    "put-a-form-on-a-page": "2026-12-23",
    "show-a-dashboard": "2026-12-23",
    "show-dependencies": "2026-12-23",
    "show-goals": "2026-12-23",
+   "type-an-item-s-key": "2026-12-29",
    "use-a-saved-filter": "2026-12-23",
-   "your-pages-in-agile-planner": "2026-12-25"
+   "your-pages-in-planner": "2026-12-29"
   },
   "wiki/docs/analytics.html": {
    "tidy-a-space": "2026-12-03"
@@ -1318,6 +1321,9 @@ window.VC_NEW = {
   },
   "wiki/docs/covers.html": {
    "cover-width": "2026-12-23"
+  },
+  "wiki/docs/database-fields.html": {
+   "fields-from-the-wiki-and-planner": "2026-12-29"
   },
   "wiki/docs/drafts-and-publishing.html": {
    "unpublished-changes": "2026-12-23"
