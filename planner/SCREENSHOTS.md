@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-417 screenshots. Save each one into `planner/assets/` using the
+418 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -1026,17 +1026,19 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Notifications
 
-- [ ] `notifications-preferences.png`
-      Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest
+- [x] `notifications-preferences.png`
+      Planner notification preferences: when emails arrive, and the kinds of change by In the app and Email
 - [x] `notifications-email.png`
       A daily digest email: six changes on two work items, with who did what and the comments
 - [x] `notifications-page.png`
       Notifications: the views, what happened and Warnings only on the left, and every notification with its actions
 
-## Notification schemes
+## Notification settings
 
-- [ ] `settings-notification-schemes.png`
-      Planner configuration → Notification schemes with the change-by-recipient grid
+- [x] `settings-notification-schemes.png`
+      Planner configuration → Notifications, the Schemes tab with the change-by-recipient grid
+- [x] `settings-email-timing.png`
+      Planner configuration → Notifications, the Email timing tab: the wait, the kinds that don't wait, what people start with, and the example
 
 ## Attachment settings
 

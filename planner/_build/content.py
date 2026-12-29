@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Notifications", "Administrators choose when notification emails go: how long changes are gathered into one email (1 minute to 1 hour), which kinds go out without waiting, and whether people start with one email a day. **Planner configuration → Notification schemes** is now **Notifications**, with the tabs **Schemes** and **Email timing**. Mentions no longer wait for other changes. Your own notification settings say how long changes are gathered. See [Email timing](notification-schemes.html#email-timing)."),
     ("2026-12-29", "AI agents", "**Where it came from**, on an item an AI agent created, is easier to read: it says first whether a person asked for it or an agent found or suggested it, then shows the request in its own box and who answers for the agent. See [New work without an item](agents.html#new-work-without-an-item)."),
     ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, clear buttons, and a line saying why you get it. Notification emails show who did what beside each item, and emails now also follow dark mode and fit phones. The subjects of approval, system health and log alert emails changed, so check mail rules that look for the old ones. See [Notifications](notifications.html#your-preferences)."),
     ("2026-12-29", "Notifications", "The **Notifications** page has new filters: **What happened** lists each kind of notification by name with how many you have, and **Warnings only** keeps what needs attention. The counts cover every notification, and the filters stay in place while the list scrolls. Every kind of notification has a name, instead of one filter for each work item."),
@@ -433,7 +434,7 @@ GETTING_STARTED = [
                 ["**Planner configuration → Link types**", "Kinds of links between items, and the linked Wiki"],
                 ["**Planner configuration → Configuration health**", "Limits and integrity checks"],
                 ["**Boards**, **Timesheet** (from My work)", "Boards and backlogs, the time you logged this week"],
-                ["**Planner configuration → Notification schemes**, **Attachments**, **Time tracking**, **Roles**", "Who is told about what, file limits, time and AI cost settings, team roles"],
+                ["**Planner configuration → Notifications**, **Attachments**, **Time tracking**, **Roles**", "Who is told about what and when emails go, file limits, time and AI cost settings, team roles"],
                 ["**Planner configuration → Dashboard limits**, **Orphaned content**", "Dashboard limits; what happens to content whose owner left"],
                 ["**My work → Calendar**", "Your calendar. See [Calendars](calendar.html)"],
                 ["**Planner configuration → Global automations**, **AI apps**, **CSV and Jira import**", "Automation settings and global automations; people's AI apps; imports from CSV and Jira"],

@@ -474,7 +474,7 @@ AI = [
                 ["`manage_work_types`", "The levels of the hierarchy, and work type schemes"],
                 ["`manage_link_types`", "The ways items can be linked, and whether people are asked why when they add a dependency"],
                 ["`manage_schemes`", "Makes or deletes a notification scheme or a permission scheme"],
-                ["`manage_settings`", "General settings: attachments, dashboard limits, time tracking, official teams, space categories"],
+                ["`manage_settings`", "General settings: attachments, email timing, dashboard limits, time tracking, official teams, space categories"],
                 ["`get_planner_settings`", "Reads those settings, or a space's link to the Wiki (**Planner setup** toolset)"],
                 ["`set_space_settings`", "The board a space opens with, and the Wiki spaces it follows"],
             ]),
