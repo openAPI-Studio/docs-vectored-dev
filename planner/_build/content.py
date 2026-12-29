@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Dashboards", "**Dashboards** in the left navigation opens the dashboard you had open last in this browser, instead of always the first of your own. Until you open one, or when it was deleted or is no longer shared with you, it opens the default dashboard an administrator set, or **My overview**. See [Dashboards](docs/dashboards.html)."),
     ("2026-12-29", "Work items", "On a work item's full page a plain line replaces the row of section links under the title. The work type, parent, priority, components, fix and affected releases and labels now stand above the description, **Details** ends with when the item was created, by whom, and when it last changed, and child items show their work type. See [The item page](work-items.html#the-item-page)."),
     ("2026-12-29", "Notifications", "Administrators choose when notification emails go: how long changes are gathered into one email (1 minute to 1 hour), which kinds go out without waiting, and whether people start with one email a day. **Planner configuration → Notification schemes** is now **Notifications**, with the tabs **Schemes** and **Email timing**. Mentions no longer wait for other changes. Your own notification settings say how long changes are gathered. See [Email timing](notification-schemes.html#email-timing)."),
     ("2026-12-29", "AI agents", "**Where it came from**, on an item an AI agent created, is easier to read: it says first whether a person asked for it or an agent found or suggested it, then shows the request in its own box and who answers for the agent. See [New work without an item](agents.html#new-work-without-an-item)."),
@@ -420,7 +421,7 @@ GETTING_STARTED = [
             ]),
             H("Where things are"),
             TABLE(["Screen", "What it is for"], [
-                ["**Dashboards**", "Where Agile Planner opens: your home dashboard, or **My overview**; **All dashboards** lists your dashboards and wallboards. See [Getting around](getting-around.html)"],
+                ["**Dashboards**", "Where Agile Planner opens: the dashboard you had open last, or **My overview** until you open one; **All dashboards** lists your dashboards and wallboards. See [Getting around](getting-around.html)"],
                 ["**My work**", "What is assigned to you, your timesheet, calendar, the boards and your favourite saved searches"],
                 ["**All work items**", "Search and filter every work item you can open. See [Search and saved filters](search-and-filters.html)"],
                 ["**Teams**", "Your teams, and your organization's"],
