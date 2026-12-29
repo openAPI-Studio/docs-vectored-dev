@@ -1043,7 +1043,8 @@ CONFIG_ENCRYPTION_KEY=... ./wiki-server --restore-file /backups/wiki-20261011T02
             P("**Your own alerts**"),
             TABLE(["Method", "Endpoint", "Description"], [
                 ["GET", "`/api/alerts?status=`", "Your alerts (paginated): your inbox, or `status=unread` or `status=cleared`"],
-                ["GET", "`/api/alerts/counts`", "How many are unread, in your inbox and cleared"],
+                ["GET", "`/api/alerts?kind=&warnings=`", "Narrow the list: `kind=wiki_comment` keeps one kind (the part of the category before the first colon; repeat it for several, up to 50), `warnings=true` keeps warnings and critical alerts"],
+                ["GET", "`/api/alerts/counts`", "How many are unread, in your inbox and cleared; with `?by=kind`, also for each kind, warnings counted apart"],
                 ["POST", "`/api/alerts/{id}/read`", "Mark an alert read"],
                 ["POST", "`/api/alerts/{id}/unread`", "Mark an alert unread"],
                 ["POST", "`/api/alerts/{id}/restore`", "Put a cleared alert back in your inbox"],

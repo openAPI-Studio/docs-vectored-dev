@@ -1002,6 +1002,9 @@ window.VC_NEW = {
   "planner/docs/notification-schemes.html": {
    "step-by-step": "2026-12-27"
   },
+  "planner/docs/notifications.html": {
+   "the-notifications-page": "2026-12-29"
+  },
   "planner/docs/orphaned-content.html": {
    "step-by-step": "2026-12-27"
   },
