@@ -22,6 +22,7 @@ PLANNING = [
             P("Drag an item to any place in its sprint or the backlog, or straight to a place in another section: a line shows where it will land, and **Undo** puts it back. With the keyboard, use **Move up**, **Move down**, **Move to top** and **Move to bottom** in the row's menu, or press Alt+Up or Alt+Down on a focused row to move it to the section above or below. Ordering needs **Rank backlog** in the item's space."),
             H("A row's menu"),
             P("Right-click a row, choose its **…** button, or press Shift+F10 on a focused row: **Move to top**, **Move up**, **Move down** and **Move to bottom** of its section, **Move to sprint**, **Move to backlog**, **Set release**, **Assign to**, **Priority**, **Team estimation**, **Block…**, **Delete**, and **Open** and **Copy link**. Entries you may not use are left out, and each change offers **Undo**. **Move to bottom** goes below every item of the backlog, also those not loaded yet."),
+            P("A sprint or a backlog with more than 200 items loads 200 at a time. The bar at its end says how many are loaded and brings the next ones."),
             SHOT("plan-row-menu.png", "A row's menu on the Plan tab"),
             SHOT("sprints-plan-view-options.png", "The Plan tab's View options with swimlanes by assignee"),
             H("Planning a sprint"),

@@ -595,7 +595,7 @@ REFERENCE = [
                 ["`GET /api/planner/boards/{uid}/columns/{column}`", "Board viewers", "The next 200 cards of a column (`cursor`)"],
                 ["`POST /api/planner/boards/{uid}/cards`", "Board viewers", "Look up to 200 keys; answers the cards and those gone"],
                 ["`POST /api/planner/boards/{uid}/moves`", "`items:transition` (and `backlog:rank` to rank)", "`item`, `version` (required), `column`, `half`, `transition`, `fields`, `before` or `after` (another card) or `place` (`top` or `bottom` of the column), `checklist`; may answer `choices`; warnings `wip_over`, `lane_wip_over`, `person_wip_over`"],
-                ["`GET /api/planner/boards/{uid}/backlog`; `POST …/backlog/cards`", "Board viewers", "The ranked backlog (`cursor`, `parent`, `quick`); look up keys in it"],
+                ["`GET /api/planner/boards/{uid}/backlog`; `POST …/backlog/cards`", "Board viewers", "The ranked backlog (`cursor`, `parent`, `quick`), or one open sprint's items page by page (`sprint`); look up keys in it"],
                 ["`GET /api/planner/boards/{uid}/live`", "Board viewers", "Server-Sent Events: `ready`, `cards`, `reload`, `board`, `estimation`, and `links` and `deps` with the keys of items whose dependencies changed that you can see; at most 20 open per person and server"],
                 ["`GET`, `POST /api/planner/boards/{uid}/estimation-rounds`", "Board viewers to list; `estimation:run` to start", "Open estimation rounds; start one (`item`, `kind`: `people` or `tokens`)"],
                 ["`PUT …/estimation-rounds/{round}/vote`; `POST …/estimation-rounds/{round}/reveal`, `…/close`", "`estimation:run`", "Vote (`value`), reveal, close; closing with `result` and the item's `version` saves the estimate on the item"],
