@@ -84,6 +84,17 @@ COLLAB = [
             SHOT("notifications-preferences.png", "Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest"),
             P("An email says in its title how many changes there are and on which items, then lists each item with who did what, comments included. Choose an item's key to open it."),
             SHOT("notifications-email.png", "A daily digest email: six changes on two work items, with who did what and the comments"),
+            H("The notifications page"),
+            P("**View all notifications** in the bell's panel lists every notification you have. It opens on **Unread**."),
+            SHOT("notifications-page.png", "Notifications: the views, what happened and Warnings only on the left, and every notification with its actions"),
+            UL([
+                "**Inbox**: Unread, All or Cleared, with how many each holds.",
+                "**What happened** has one line for each kind of notification you have, with how many: Assignments, Mentions, Comments, Status changes, New items, Field changes, Logged work, Dependencies, Approvals, SLAs, Status updates, Stand-ups, Calendar reminders, Automations, AI budgets and so on. **Everything** shows them all.",
+                "**Warnings only** keeps what needs attention, such as an automation that paused or a filter that stopped working.",
+                "The filters stay in place while the list scrolls. On a phone they are a row above the list.",
+                "Tick several to mark them read or clear them together. A cleared notification stays under **Cleared**, where you can restore it.",
+            ]),
+            P("When Agile Planner makes a change by itself, the notification says what happened without a name, such as \"MOB-38 is no longer assigned to anyone\"."),
             H("Notices from time tracking"),
             UL([
                 "**Work logged**: when someone logs time on an item, the people its notification scheme names for that change are told (its watchers by default), but not the person who logged it, unless they chose to hear about their own changes.",
