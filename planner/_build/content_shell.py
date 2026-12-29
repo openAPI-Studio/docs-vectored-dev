@@ -97,7 +97,7 @@ SHELL = [
                 "In **Space setup** and **Administration**, choose a group's name to fold it, and type in **Find a page** to go to a page by its name.",
                 "Opening the main navigation (the button at the top left) minimizes the open menu while you use it.",
                 "The importer's review table uses the whole width: the menus are icons there.",
-                "On a phone, a bar under the header names the space and the page. Choose it to open the menu; **Space setup** at the bottom goes one menu further, and the row at the top goes back.",
+                "On a phone, a bar under the header says where you are. Its **»** button slides the menu in from the side; **Space setup** at the bottom goes one menu further, and the link at the top goes back.",
             ]),
             H("Administration"),
             P("**Administration**, at the bottom of the left navigation, opens in two menus. Each entry shows only to people who hold its permission."),

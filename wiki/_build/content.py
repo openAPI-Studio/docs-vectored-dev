@@ -30,6 +30,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),
+    ("2026-12-29", "Dashboards and databases", "Fixed: the percentages beside a pie or donut chart no longer run over the edge of a narrow card."),
     ("2026-12-28", "Planner", "Type a Planner item's key, like PAY-12, and the page [shows the item](agile-planner.html#type-an-item-s-key) with its status, on older pages too. Space admins can [choose the Planner spaces](agile-planner.html#choose-a-space-s-planner-spaces) a space works with, which gives the space a [Work page](agile-planner.html#a-space-s-work-page) with its current sprint and open items. Needs the Wiki and Planner on this release or later."),
     ("2026-12-28", "Planner", "Agile Planner is now called **Planner** on the Wiki's screens: in the sidebar, on the dashboard, in databases and when you add an application. The product and your links with it are the same."),
     ("2026-12-28", "Pages", "New: the eye above a page shows how many people watch it. Choose it to see who they are; people who may edit pages in the space, or manage its settings, can also add and remove others. See [Who watches a page](profile-and-notifications.html#who-watches-a-page)."),
