@@ -210,8 +210,8 @@ USER_A = [
             SHOT("profile-and-notifications-theme.png", "Profile settings → Preferences: the three themes and the language"),
 
             H("Watching a page"),
-            P("**Watch** (the eye in the bar above a page) sends you an alert each time a new version of it is published. The eye stays shaded while you watch the page; choose it again to stop watching. You watch a page automatically when you create it or publish a version of it; once you stop watching, the Wiki doesn't sign you up again."),
-            SHOT("profile-and-notifications-watch.png", "The eye in the bar above a page, shaded because you watch it"),
+            P("**Watch** (the eye in the bar above a page) sends you an alert each time a new version of it is published. The number beside the eye is how many people watch the page, and the eye is crossed out while you don't. Choose it and use **Watch this page** to start or stop. You watch a page automatically when you create it or publish a version of it; once you stop watching, the Wiki doesn't sign you up again."),
+            SHOT("profile-and-notifications-watch.png", "The panel behind the eye: your own switch, who watches the page, and adding someone"),
             UL([
                 "A version published as a **Minor change** doesn't alert watchers.",
                 "You aren't alerted about your own publish.",
@@ -219,6 +219,14 @@ USER_A = [
                 "You are only alerted while you can still read the page and your account is active.",
                 "If a publish also mentions you, you get the mention alert for it, not the watchers' alert as well.",
             ]),
+            H("Who watches a page"),
+            P("The panel behind the eye also lists everyone who watches the page. People who may edit pages in the space, or manage its settings, can change the list for others:"),
+            UL([
+                "**Add someone** finds people of your organization by name. Only people who can read the page are offered, so someone a [page lock](page-locks.html) keeps out can't be added.",
+                "The **✕** beside a name removes that person. Publishing the page later doesn't sign them up again, but they can watch it again themselves.",
+                "Nobody is alerted that they were added or removed.",
+            ]),
+            P("Everyone else sees the list and changes only their own watching. The list and the number need permission to see the space's people (`profiles:view`); without it you see only your own switch. Databases have the same panel."),
             NOTE("Watching a whole space or a label isn't available yet: watch the pages you care about."),
 
             H("Mentions"),
@@ -238,7 +246,7 @@ USER_A = [
                 "A summary below says what you'll receive. Changes wait in a bar at the bottom until you **Save preferences** or **Discard** them.",
             ]),
             SHOT("profile-and-notifications-preferences.png", "Profile settings → Notifications: opt-out, muted and forced categories"),
-            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Invitations, reminders and reviews also come by email (choose which under **Calendar and reviews**); email delivery of other page alerts isn't available yet. To stop alerts about one page, choose the eye above it (**Stop watching**)."),
+            NOTE("The Wiki's alerts arrive in the bell and on the notifications page. Invitations, reminders and reviews also come by email (choose which under **Calendar and reviews**); email delivery of other page alerts isn't available yet. To stop alerts about one page, choose the eye above it and turn **Watch this page** off."),
         ])),
 
     # ------------------------------------------------------------------
@@ -286,7 +294,7 @@ USER_A = [
                 "Clearing only hides the alert for you. A cleared alert shows **Undo** for a moment.",
                 "**Preferences** opens your notification preferences; **Load more** shows older alerts.",
             ]),
-            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, choose the eye above the page (**Stop watching**)."),
+            NOTE("**Category** lists kinds of alert by name (Watched pages, Comments, Mentions in pages, Review requests, Answers…), each covering every page or question of that kind. To stop alerts about one page, choose the eye above the page and turn **Watch this page** off."),
         ])),
 
     # ------------------------------------------------------------------
@@ -630,8 +638,8 @@ USER_A = [
             P("Open a page from the space's page tree, a link or [search](search.html). Readers see the page's last published version: its title, the byline under it, the content, and at the bottom \"Was this page helpful?\", links to the **Previous** and **Next** page and [comments](comments.html)."),
             P("The byline shows the picture and name of the person who changed the page last, and under them when it last changed, how long it takes to read and its version (a link to [Page history](page-history-and-versions.html) once it has more than one). Its [labels](labels-and-feedback.html) follow as chips; choose one to see every page with it. **Summarise with Kee** sits at the right of the byline while [Kee](kee.html) is on for you, and on its own row on a phone. A page that isn't published shows editors its status (Draft, In review…)."),
             SHOT("pages-reading-view.png", "A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels"),
-            P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status when it isn't published, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it stays shaded while you watch the page and sends you alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **⋯** holds the rest (**Download** as a Word document or PDF, see [Import and export](import-and-export.html), **Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
-            SHOT("pages-reading-bar.png", "The bar above a page: the path, the eye shaded while watching, ⋯ and Edit"),
+            P("The bar above the page shows where it is (a long path folds its middle into **…**, which shows the rest), then the page's tools as small buttons. Editors see its status when it isn't published, and a page under a lock shows a lock: point at it for who locked it, choose it for who may read or edit. The eye is **Watch**: it shows how many people watch the page, who they are, and lets you get alerts when it changes ([Profile and notifications](profile-and-notifications.html)). **⋯** holds the rest (**Download** as a Word document or PDF, see [Import and export](import-and-export.html), **Copy**, **Page history**, **Show in tree** and more) and **Edit** (or **E**) opens the editor."),
+            SHOT("pages-reading-bar.png", "The bar above a page: the path, the eye with the number of watchers, ⋯ and Edit"),
             P("The page's text sits in a column centred on the screen. **On this page** lists the page's sections once it has two or more headings and marks the one you are reading. Where the screen has room beside the column, it stays in view in the right margin, with **Comments** and **Back to top** under it. On a smaller screen, or a page set to Medium or Full width, it is a menu in the bar above the page. On a phone it folds under the byline. Jumping to a section stops just below the bar, so the heading is never hidden."),
             SHOT("pages-reading-outline.png", "A published page on a large screen: the centred column, the cover above it and On this page in the right margin"),
             SHOT("pages-reading-outline-menu.png", "On this page as a menu in the bar above the page, on a laptop screen"),
