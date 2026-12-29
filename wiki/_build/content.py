@@ -30,6 +30,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
     ("2026-12-29", "Planner", "The window of a Planner item shows the [icons of its type and priority](links-and-dates.html#what-readers-see), as Planner does, and the priority by its name in your language. Item lists use Planner's type icons too. Needs Planner on this release or later for the priority."),
+    ("2026-12-29", "Notifications", "The **Notifications** page has new filters: **What happened** lists each kind of notification by name with how many you have, and **Warnings only** keeps what needs attention. The counts cover every notification, and the filters stay in place while the list scrolls."),
     ("2026-12-29", "Email", "Fixed: **Settings → Email** no longer shows an old **Last problem**, such as a refused password, after email works again. The problem goes as soon as a message is sent after it."),
     ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),
     ("2026-12-29", "Dashboards and databases", "Fixed: the percentages beside a pie or donut chart no longer run over the edge of a narrow card."),
