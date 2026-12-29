@@ -302,6 +302,7 @@ REFERENCE = [
             H("Configuration"),
             TABLE(["Event", "When", "Before (can refuse)", "After"], [
                 ["`notification_scheme.create`, `.update`, `.delete`", "A notification scheme is created, changed or deleted", "Yes", "Yes"],
+                ["`planner.email_timing.update`", "The [email timing](notification-schemes.html#email-timing) changes: the wait, the kinds that don't wait, or what people start with", "Yes", "Yes"],
                 ["`planner.attachment_settings.update`", "The largest file or the blocked extensions change", "Yes", "Yes"],
                 ["`planner.time_settings.update`, `planner.ai_prices.update`", "The time settings or the AI price table change", "Yes", "Yes"],
             ]),
@@ -612,6 +613,7 @@ REFERENCE = [
                 ["`GET`, `PUT`, `DELETE …/watching`; `GET`, `POST …/watchers`; `DELETE …/watchers/{user}`", "Signed in; `items:watchers` for others", "Watch, and manage watchers"],
                 ["`GET`, `PUT`, `DELETE …/votes`; `GET …/voters`", "`items:vote` to vote", "Votes"],
                 ["`GET`, `POST /api/planner/notification-schemes`; `GET`, `PUT`, `DELETE …/{id}`", "`planner_config:manage`", "Notification schemes"],
+                ["`GET`, `PUT /api/planner/email-timing`", "`planner_config:manage`", "How long changes are gathered into one email (`wait_minutes`: 1, 5, 15 or 60), the kinds that don't wait (`without_waiting`) and whether people start with one email a day (`daily_default`)"],
                 ["`GET`, `PUT /api/planner/attachment-settings`", "`planner_config:manage`", "Largest file and blocked extensions"],
                 ["`GET`, `PUT /api/planner/me/notifications`", "Signed in", "Your notification preferences; `offered` lists the channels shown (`in_app`, `email`, and `chat` once a chat app is set up)"],
             ]),

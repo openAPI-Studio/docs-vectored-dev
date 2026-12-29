@@ -42,18 +42,22 @@
       <p class="text-muted mb-4">Agile Planner tells you about changes to work items in the app (the bell) and by email. You are told only about items you can see; if an item becomes restricted before an email goes out, it is left out. Who is told about which change is set per space by its <a href="notification-schemes.html" class="text-cta hover:underline">notification scheme</a>.</p>
       <h2 id="your-preferences" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Your preferences</h2>
       <p class="text-muted mb-4">Open your profile settings → <strong class="text-text">Planner notifications</strong>, or the link at the bottom of any Agile Planner email. For each kind of change (item created, assigned, status changed, new comment, field changed, work logged, you are mentioned, other changes) choose <strong class="text-text">In the app</strong>, <strong class="text-text">Email</strong> or both. A <strong class="text-text">Chat</strong> column appears only once a <a href="chat-apps.html" class="text-cta hover:underline">chat app</a> is set up, with your linked <strong class="text-text">Chat accounts</strong> below.</p>
-      <p class="text-muted mb-4">Choose whether to hear about changes you make yourself (off by default), and whether to get one email a day instead of one shortly after each change. Emails are gathered for a minute, so several changes arrive in one email.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Tell me about changes I make myself</strong> is off by default.</p>
+      <h2 id="when-emails-arrive" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. When emails arrive</h2>
+      <p class="text-muted mb-4">Under <strong class="text-text">When emails arrive</strong>, choose how your emails come. Your administrator picks what everyone starts with, marked <strong class="text-text">Default</strong>; once you save your own settings, your choice counts.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Choice</th><th>What you get</th></tr></thead><tbody><tr><td><strong class="text-text">Soon after a change</strong></td><td>Changes are gathered for a while, then sent together in one email. The wait starts at the first change, and the page says how long it is. Kinds marked <strong class="text-text">Without waiting</strong> go out within a minute: mentions, unless your administrator chose others</td></tr><tr><td><strong class="text-text">One email a day</strong></td><td>Everything from the day together, mentions too. Nothing goes out sooner</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Approval requests and reminders are emails of their own and always go at once. Administrators set the wait in the <a href="notification-schemes.html#email-timing" class="text-cta hover:underline">email timing</a>.</p>
       <figure class="shot mb-6">
-        <img src="../assets/notifications-preferences.png" alt="Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest" loading="lazy"
+        <img src="../assets/notifications-preferences.png" alt="Planner notification preferences: when emails arrive, and the kinds of change by In the app and Email" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">notifications-preferences.png</p>
-          <p class="text-xs text-muted max-w-md">Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest</p>
+          <p class="text-xs text-muted max-w-md">Planner notification preferences: when emails arrive, and the kinds of change by In the app and Email</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Planner notification preferences: when emails arrive, and the kinds of change by In the app and Email</figcaption>
       </figure>
       <p class="text-muted mb-4">An email says in its title how many changes there are and on which items, then lists each item with who did what, comments included. Choose an item's key to open it.</p>
       <figure class="shot mb-6">
@@ -68,7 +72,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A daily digest email: six changes on two work items, with who did what and the comments</figcaption>
       </figure>
-      <h2 id="the-notifications-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. The notifications page</h2>
+      <h2 id="the-notifications-page" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The notifications page</h2>
       <p class="text-muted mb-4"><strong class="text-text">View all notifications</strong> in the bell's panel lists every notification you have. It opens on <strong class="text-text">Unread</strong>.</p>
       <figure class="shot mb-6">
         <img src="../assets/notifications-page.png" alt="Notifications: the views, what happened and Warnings only on the left, and every notification with its actions" loading="lazy"
@@ -84,10 +88,10 @@
       </figure>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Inbox</strong>: Unread, All or Cleared, with how many each holds.</li><li><strong class="text-text">What happened</strong> has one line for each kind of notification you have, with how many: Assignments, Mentions, Comments, Status changes, New items, Field changes, Logged work, Dependencies, Approvals, SLAs, Status updates, Stand-ups, Calendar reminders, Automations, AI budgets and so on. <strong class="text-text">Everything</strong> shows them all.</li><li><strong class="text-text">Warnings only</strong> keeps what needs attention, such as an automation that paused or a filter that stopped working.</li><li>The filters stay in place while the list scrolls. On a phone they are a row above the list.</li><li>Tick several to mark them read or clear them together. A cleared notification stays under <strong class="text-text">Cleared</strong>, where you can restore it.</li></ul>
       <p class="text-muted mb-4">When Agile Planner makes a change by itself, the notification says what happened without a name, such as "MOB-38 is no longer assigned to anyone".</p>
-      <h2 id="notices-from-time-tracking" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Notices from time tracking</h2>
+      <h2 id="notices-from-time-tracking" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Notices from time tracking</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Work logged</strong>: when someone logs time on an item, the people its notification scheme names for that change are told (its watchers by default), but not the person who logged it, unless they chose to hear about their own changes.</li><li><strong class="text-text">Over budget</strong>: when an item's AI tokens pass its token budget, its assignee is told, and when the assignee is an AI agent, the agent's owner too, also when the agent logged the tokens itself. See <a href="time-tracking.html#token-estimates-and-budgets" class="text-cta hover:underline">Time tracking</a>.</li></ul>
       <p class="text-muted mb-4">Each change tells each person once, even when a server restarts while it is being delivered.</p>
-      <h2 id="when-an-email-can-t-be-sent" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. When an email can't be sent</h2>
+      <h2 id="when-an-email-can-t-be-sent" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. When an email can't be sent</h2>
       <p class="text-muted mb-4">When one person's email fails, Agile Planner tries that person again later, waiting longer each time (up to an hour), while everyone else's emails go out. An email is never sent twice for the same change. The job <span class="font-mono text-sm break-words">planner-notify-batch</span> is reported failing only when every email of a run fails.</p>
       </article>
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notification schemes — Agile Planner Docs</title>
-  <meta name="description" content="Which change to a work item tells whom, per space">
+  <title>Notification settings — Agile Planner Docs</title>
+  <meta name="description" content="Which change to a work item tells whom, per space, and when the emails about it go">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
     var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
@@ -33,32 +33,53 @@
       <div data-vc="printhead"></div>
       <div data-vc="crumbs"></div>
       <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
-      <h1 class="vc-h1">Notification schemes</h1>
-      <p class="vc-lede">Which change to a work item tells whom, per space</p>
+      <h1 class="vc-h1">Notification settings</h1>
+      <p class="vc-lede">Which change to a work item tells whom, per space, and when the emails about it go</p>
       <div data-vc="meta"></div>
       <div data-vc="contents"></div>
 
       <article class="vc-doc">
-      <p class="text-muted mb-4"><strong class="text-text">Planner configuration → Notification schemes</strong> (global permission <strong class="text-text">Manage Planner configuration</strong>, <span class="font-mono text-sm break-words">planner_config:manage</span>; AI agent accounts can't change schemes). A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under <a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>; new spaces use the built-in <strong class="text-text">Default</strong> scheme.</p>
+      <p class="text-muted mb-4"><strong class="text-text">Planner configuration → Notifications</strong> has two tabs: <strong class="text-text">Schemes</strong> and <strong class="text-text">Email timing</strong>. Both need the global permission <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>); AI agent accounts can't change them.</p>
+      <h2 id="schemes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Schemes</h2>
+      <p class="text-muted mb-4">A scheme says which change to an item tells whom. Each space uses one scheme, picked in its settings under <a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>; new spaces use the built-in <strong class="text-text">Default</strong> scheme.</p>
       <p class="text-muted mb-4">For each change (item created, assigned, status changed, new comment, field changed, work logged) tick <strong class="text-text">Reporter</strong>, <strong class="text-text">Assignee</strong>, <strong class="text-text">Creator</strong> or <strong class="text-text">Watchers</strong>, and add space roles, groups or people fields.</p>
       <p class="text-muted mb-4">The built-in <strong class="text-text">Default</strong> scheme tells the reporter, the assignee and the watchers about every change except plain field changes, which tell only the watchers. An installation upgraded from an earlier version gets this only if nobody had changed its Default scheme; an edited one is kept as it is.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>People are told only about items they can see, and their own <a href="notifications.html#your-preferences" class="text-cta hover:underline">preferences</a> decide the channel.</li><li>Mentions always tell the person mentioned.</li><li>The built-in scheme can't be deleted. A scheme spaces use can't be deleted until they pick another.</li></ul>
       <figure class="shot mb-6">
-        <img src="../assets/settings-notification-schemes.png" alt="Planner configuration → Notification schemes with the change-by-recipient grid" loading="lazy"
+        <img src="../assets/settings-notification-schemes.png" alt="Planner configuration → Notifications, the Schemes tab with the change-by-recipient grid" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">settings-notification-schemes.png</p>
-          <p class="text-xs text-muted max-w-md">Planner configuration → Notification schemes with the change-by-recipient grid</p>
+          <p class="text-xs text-muted max-w-md">Planner configuration → Notifications, the Schemes tab with the change-by-recipient grid</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Planner configuration → Notification schemes with the change-by-recipient grid</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Planner configuration → Notifications, the Schemes tab with the change-by-recipient grid</figcaption>
       </figure>
-      <h2 id="step-by-step" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Step by step</h2>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Notification schemes</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Notification schemes</strong>.</li><li class="pl-2"><span class="text-text font-medium">Pick a scheme</span> &mdash; Choose the scheme your spaces use. <strong class="text-text">New scheme</strong> starts a new one.</li><li class="pl-2"><span class="text-text font-medium">Tick who is told</span> &mdash; For each kind of change, tick the people: the assignee, the reporter, the people watching and so on. Each person can still turn a kind off for themselves.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Every space on the scheme follows it from now on.</li></ol>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Events</h2>
-      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">notification_scheme.create</span>, <span class="font-mono text-sm break-words">notification_scheme.update</span> and <span class="font-mono text-sm break-words">notification_scheme.delete</span>, before (a policy can refuse) and after. See <a href="events.html#configuration" class="text-cta hover:underline">Events</a>.</p>
+      <h2 id="choose-who-is-told" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Choose who is told</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Notifications</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Notifications</strong>. It opens on <strong class="text-text">Schemes</strong>.</li><li class="pl-2"><span class="text-text font-medium">Pick a scheme</span> &mdash; Choose the scheme your spaces use. <strong class="text-text">New scheme</strong> starts a new one.</li><li class="pl-2"><span class="text-text font-medium">Tick who is told</span> &mdash; For each kind of change, tick the people: the assignee, the reporter, the people watching and so on. Each person can still turn a kind off for themselves.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Every space on the scheme follows it from now on.</li></ol>
+      <h2 id="email-timing" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Email timing</h2>
+      <p class="text-muted mb-4">Agile Planner gathers changes to work items, so that a busy morning doesn't fill someone's inbox. The <strong class="text-text">Email timing</strong> tab sets how, for the whole installation.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Gather changes for</strong></td><td>1 minute (as shipped), 5 minutes, 15 minutes or 1 hour. The wait starts at the first change; everything that follows in that time joins the same email</td></tr><tr><td><strong class="text-text">Send without waiting</strong></td><td>The kinds of change that go out within a minute instead. As shipped, only <strong class="text-text">You are mentioned</strong>. The other changes keep gathering</td></tr><tr><td><strong class="text-text">What people start with</strong></td><td><strong class="text-text">Gathered emails</strong> or <strong class="text-text">One email a day</strong>, for everyone who never saved their own <a href="notifications.html#when-emails-arrive" class="text-cta hover:underline">notification settings</a>. A person's own choice always wins</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">With these settings</strong>, beside them, shows the emails one person would get on a busy morning, and follows your changes before you save.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/settings-email-timing.png" alt="Planner configuration → Notifications, the Email timing tab: the wait, the kinds that don&#x27;t wait, what people start with, and the example" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">settings-email-timing.png</p>
+          <p class="text-xs text-muted max-w-md">Planner configuration → Notifications, the Email timing tab: the wait, the kinds that don't wait, what people start with, and the example</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Planner configuration → Notifications, the Email timing tab: the wait, the kinds that don't wait, what people start with, and the example</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Every server follows a change within a minute, also for emails already waiting.</li><li>People on one email a day get everything in it, whatever <strong class="text-text">Send without waiting</strong> says.</li><li>Approval requests and reminders are emails of their own and always go at once.</li><li>An item is checked again just before the email goes, so a longer wait never tells someone about an item they can no longer see.</li></ul>
+      <h2 id="change-when-emails-go" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Change when emails go</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Notifications</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Notifications</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Email timing</span> &mdash; Choose the <strong class="text-text">Email timing</strong> tab.</li><li class="pl-2"><span class="text-text font-medium">Choose the wait</span> &mdash; Under <strong class="text-text">Gather changes for</strong>, choose 1 minute, 5 minutes, 15 minutes or 1 hour.</li><li class="pl-2"><span class="text-text font-medium">Choose what doesn't wait</span> &mdash; Under <strong class="text-text">Send without waiting</strong>, tick the kinds that should go out at once, such as mentions.</li><li class="pl-2"><span class="text-text font-medium">Choose the start</span> &mdash; Under <strong class="text-text">What people start with</strong>, choose <strong class="text-text">Gathered emails</strong> or <strong class="text-text">One email a day</strong>.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Every server follows it within a minute.</li></ol>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Events</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">notification_scheme.create</span>, <span class="font-mono text-sm break-words">notification_scheme.update</span> and <span class="font-mono text-sm break-words">notification_scheme.delete</span> for schemes, and <span class="font-mono text-sm break-words">planner.email_timing.update</span> for the email timing, before (a policy can refuse) and after. See <a href="events.html#configuration" class="text-cta hover:underline">Events</a>.</p>
       </article>
 
       <div data-vc="pagefoot"></div>
