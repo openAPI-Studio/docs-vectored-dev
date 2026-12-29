@@ -11,8 +11,9 @@ PRODUCTIVITY = [
             P("The **Plan**, **Sprint** and **Flow** tabs of a space can show their items as a table instead of a board. Pick **Table** above the board, or press `g t` (`g b` goes back to the board). Agile Planner remembers your choice for each space and tab in this browser. The table is for people who are signed in; public readers see the board."),
             SHOT("table-view-board.png", "The Plan tab as a table: rows grouped by person, each group with its count, how much is done and its points"),
             H("Rows and groups"),
+            SHOT("table-view-load-more.png", "The bar under a long table: Load 50 more, with 100 of 150 items loaded"),
             UL([
-                "The table shows the items the board shows, limited to the items you may see, in spaces where you hold **Search** (`search:use`). **Load more** brings the next page of rows.",
+                "The table shows the items the board shows, limited to the items you may see, in spaces where you hold **Search** (`search:use`). A long table loads 100 rows at a time: the bar under it says how many are loaded, and a click on it brings the next ones. When every row is here it says so, such as \"All 150 items loaded\".",
                 "**Group** groups the rows by assignee, status, priority or sprint, or not at all. A group's heading shows how many items it holds, how many are done and their total; click it to fold the group away. A board's table opens grouped by assignee.",
                 "**Estimate** is what the board estimates with: story points, the original estimate or tokens. A board that only counts items has no such column.",
                 "**Blocked** and **Unestimated** show how many items are blocked or have no estimate; click one to see only those. The faces in the space's header show one person's items, as on the Plan tab and the boards.",

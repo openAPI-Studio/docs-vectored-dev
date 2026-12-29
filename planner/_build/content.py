@@ -44,6 +44,12 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),
+    ("2026-12-29", "Phones", "The menu of a space and of **Administration** opens like the Wiki's on a phone: the **»** button at the top left slides it in from the side, and the bar beside it says where you are."),
+    ("2026-12-29", "Work items", "Fixed on phones: at the top of a work item's page, its key and its parent's key no longer overlap."),
+    ("2026-12-29", "Dashboards", "Fixed: the percentages beside a donut chart no longer run over the edge of a narrow card."),
+    ("2026-12-29", "Work items", "**Load more** has a new look on the **Plan** tab, the table, **All work items** and the boards' columns. Under a list it says how many items are loaded, and that all of them are once nothing is left."),
+    ("2026-12-29", "Sprints", "Fixed: a sprint with more than 200 items showed only the first 200 on the **Plan** tab, with no way to load the rest."),
     ("2026-12-28", "Checklists", "AI agents can add checklist lines and tick them, as far as their role in the space goes. They had been refused whatever their role. Update the Planner Checklists plugin to 1.1.1."),
     ("2026-12-28", "Wiki integration", "**Choose Wiki spaces** shows each Wiki space with its own icon, description and who can read it, grouped by the Wiki's categories. Search also looks in descriptions, **Filter** narrows the list to public, internal or private spaces and your starred ones, and **Show only these** lists the ones you chose. The linked Wiki needs this update too. See [The Docs tab](wiki-integration.html#the-docs-tab)."),
     ("2026-12-28", "Dashboards", "Fixed: a dashboard whose filter bar offers a colour group said that its filters aren't valid, and its filter bar didn't load."),
