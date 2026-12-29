@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Email", "Fixed: **Settings → Email** no longer shows an old **Last problem**, such as a refused password, after email works again. The problem goes as soon as a message is sent after it."),
     ("2026-12-29", "Phones", "Fixed on phones: the icon in the top bar keeps its shape. The name beside it gives up its room first, and is left out where only a letter or two would fit."),
     ("2026-12-28", "Vulnerabilities", "Fixed: Debian and Ubuntu packages are checked against OSV's current advisories. Before, Depotex read per-release files OSV stopped updating in October 2024, so newer advisories were missing and some fixed ones were still reported. The next check after upgrading downloads them again."),
     ("2026-12-28", "Vulnerabilities", "Fixed: packages an SBOM lists without a version (a placeholder such as `UNKNOWN`, common for packages bundled inside Next.js) are shown as not covered with the reason \"no version\". Before, they were matched as version 0 and reported with advisories that don't apply to them."),
