@@ -351,6 +351,17 @@ USER_A = [
             ], howto="add-a-space-member", task="Add a person or a group to a space, or change their role"),
             P("Only the space's admins can add members or change roles. Only the space's members, and people allowed to view profiles, can see who has a role in it."),
 
+            H("Add people from the Spaces menu"),
+            P("You don't have to open the space's settings to add someone. Every space in the **Spaces** menu on the left has a **⋯** menu, and its admins find **Add people** there. You also need to be allowed to view profiles, as on the Members page."),
+            SHOT("spaces-add-people.png", "Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get"),
+            STEPS([
+                "Point at **Spaces** on the left, then at the space, and select **⋯ → Add people**. It opens in the middle of the page. On a phone, open the menu and tap **⋯** beside the space; it opens at the bottom of the screen.",
+                "Type a name, an email address or a group's name, and pick from the list. **Enter** takes the marked one. Repeat for everyone who gets the same role.",
+                "Choose the role: **Viewer**, **Commenter**, **Editor** or **Admin**. The line under it says what the role can do.",
+                "Select **Add**. It takes effect at once.",
+            ], howto="add-people-from-the-spaces-menu", task="Add people or groups to a space quickly, from its menu in the Spaces list, without opening its settings"),
+            P("Someone who already has a role shows as **Already Viewer** (or their role) and can't be picked, so nobody's role is changed by mistake. Change or remove roles under **All members**, which opens the Members page. If someone couldn't be added, they stay in the field and **Try again** repeats only them. People aren't told that they were added."),
+
             H("Who can open a space"),
             P("Who can open a space comes from two things: its **visibility** and its **members**. A private space is open to its members only. An internal space is also open, for reading, to everyone signed in from its organization, and a public space to everyone signed in (and to visitors while anonymous access is on). Wiki administrators can open every space."),
             STEPS([
