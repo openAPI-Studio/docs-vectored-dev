@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-498 screenshots. Save each one into `wiki/assets/` using the
+499 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -433,6 +433,8 @@ realistic but fictional names and figures rather than real people's data.
       A selected Planner card with its bar: status, assignee, estimate and Open
 - [ ] `whiteboard-planner-add.png`
       Add from Planner: a sprint chosen as the source, the items found, and the layout
+- [ ] `whiteboard-planner-story-map.png`
+      Planner cards as a story map: parents across the top, a row for each sprint
 - [ ] `whiteboard-planner-notes.png`
       Create work items: three notes with their summaries, the Planner space and the type
 - [ ] `whiteboard-planner-dependencies.png`
