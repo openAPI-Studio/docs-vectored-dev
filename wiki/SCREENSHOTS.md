@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-494 screenshots. Save each one into `wiki/assets/` using the
+495 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -445,6 +445,8 @@ realistic but fictional names and figures rather than real people's data.
       The Estimate together dialog after the picks are shown: three people's sizes and the agreed size ready to save
 - [ ] `whiteboard-planner-retro.png`
       A retrospective board whose bar says two of three action items are done and one is still open from last time
+- [ ] `whiteboard-import.png`
+      The Import dialog with Diagram text chosen, a short flowchart pasted in, Choose a file and Add to the whiteboard
 - [ ] `whiteboard-block.png`
       A page with a whiteboard block: the board's picture and a link to open it
 - [ ] `whiteboard-read-view.png`

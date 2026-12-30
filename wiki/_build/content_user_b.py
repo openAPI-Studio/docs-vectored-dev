@@ -924,6 +924,16 @@ USER_B = [
             NOTE("This needs a link that allows running retrospectives: a Planner administrator chooses **Update access** for the linked wiki after the update, and people connect to Planner again."),
             SHOT("whiteboard-planner-retro.png", "A retrospective board whose bar says two of three action items are done and one is still open from last time"),
 
+            H("Importing and copying as a picture"),
+            P("**Import** in the whiteboard's ⋯ menu brings a diagram or a list onto the whiteboard as ordinary items: you can move them, restyle them and join them like anything you drew yourself. It needs edit access. Everything is read in your browser, and one undo takes the whole import away."),
+            SHOT("whiteboard-import.png", "The Import dialog with Diagram text chosen, a short flowchart pasted in, Choose a file and Add to the whiteboard"),
+            TABLE(["What", "How", "What you get"], [
+                ["**Diagram text**", "Paste a flowchart written as Mermaid text (it starts with `flowchart` or `graph`), or choose a `.mmd` or text file.", "A shape for each box, in the shape the text asks for (box, rounded box, diamond, circle, cylinder), laid out top to bottom or left to right, and a line for each arrow with its label. Dashed arrows stay dashed. Colours and groups are not kept."],
+                ["**draw.io file**", "Choose a `.drawio` or `.xml` file, or paste its contents.", "The first page: every shape in its place, with its size and text, and every line that joins two shapes, with its label. Colours and pictures are not kept."],
+                ["**CSV**", "Paste rows or choose a `.csv` file. Commas, semicolons and tabs all work.", "**A table** (up to 30 rows and 30 columns), or **Notes**: one note per row, its cells on lines of their own. Tick **The first row holds the column names** to leave that row out of the notes."],
+            ]),
+            P("The new items are added in the middle of what you are looking at and stay selected, so you can drag them to their place at once. A file can be up to 2 MB, an import up to 500 shapes, and a CSV up to 200 notes."),
+            P("To take a part of the whiteboard somewhere else, select the items, open **⋯** on the bar above them and choose **Copy as picture**. A PNG of the selection is put on your clipboard, ready to paste into a wiki page, a chat or a slide. Where the browser can't copy pictures, the PNG is downloaded instead. Notes hidden from you in private mode are not in the picture."),
             H("Templates and copies"),
             P("**Save as template** (⋯ menu, space admins) makes a whiteboard template of the space: new whiteboards can start from it under **This space's templates**. **Duplicate** makes a copy beside the board, with its images. Images aren't part of a template."),
 
