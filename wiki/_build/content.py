@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "File cards: a whiteboard now takes any file, not only images. A video or a sound plays from its card, a PDF opens in a new tab, and every file can be downloaded; see [File cards](whiteboards.html#file-cards)."),
     ("2026-12-30", "Whiteboards", "Import onto a whiteboard: a flowchart written as Mermaid text, a draw.io file, or a CSV as a table or as notes, all as ordinary items you can edit. **Copy as picture** puts a PNG of the selected items on your clipboard; see [Importing and copying as a picture](whiteboards.html#importing-and-copying-as-a-picture)."),
     ("2026-12-30", "Whiteboards", "Sessions on a whiteboard: one person can lead (only they run the timer, voting, private mode and Follow me), names on notes can be hidden for everyone, voted-on notes can be sorted by their votes, a session summary can be saved to the history, and each person can switch on a sound for the end of the timer; see [Leading a session](whiteboards.html#leading-a-session)."),
     ("2026-12-30", "Whiteboards", "Present a whiteboard frame by frame: each frame fills the screen, everyone on the board follows, with a laser pointer, the timer, a count of who follows and cheers that fly up on every screen; see [Presenting](whiteboards.html#presenting)."),
