@@ -245,7 +245,53 @@
       </figure>
       <h2 id="days-off" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Days off</h2>
       <p class="text-muted mb-4">The layer <strong class="text-text">Weekends and days off</strong> shades Saturdays and Sundays and the days your organization's <a href="calendar.html" class="text-cta hover:underline">calendar</a> marks as days nobody works, such as public holidays.</p>
-      <h2 id="change-several-rows-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Change several rows at once</h2>
+      <h2 id="what-if-plans" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. What-if plans</h2>
+      <p class="text-muted mb-4">With a <strong class="text-text">Pro</strong> licence a timeline has <strong class="text-text">what-if plans</strong>: copies of the timeline where you move dates freely to see what would happen. No work item changes until you apply a plan. The plans are tabs above the view line, beside <strong class="text-text">Live plan</strong>, which is the timeline everyone works from.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/timeline-what-if.png" alt="A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">timeline-what-if.png</p>
+          <p class="text-xs text-muted max-w-md">A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">New what-if plan</strong>, give it a name and choose <strong class="text-text">Create plan</strong>. It opens at once.</span></li><li class="pl-2"><span class="text-text font-medium">Move bars, stretch them or change dates in the dates dialog, as on the live plan. A thin bar under each moved bar shows where the item is on the live plan.</span></li><li class="pl-2"><span class="text-text font-medium">Dependency lines, warnings, the longest chain and <strong class="text-text">Capacity and load</strong> follow the plan's dates, so you see what a move breaks or fixes.</span></li><li class="pl-2"><span class="text-text font-medium">Choose <strong class="text-text">Live plan</strong> to go back. The plan keeps its changes.</span></li></ol>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>A plan holds only the dates you changed in it. Everything else follows the live plan as it changes.</li><li>A plan changes dates only. Sprints, releases, assignees and dependencies are the live plan's. Moving a bar in a plan pushes nothing else: what waits for it shows off track, and you move it yourself.</li><li>You need to be able to schedule items in one of the timeline's spaces to make a plan. A timeline holds up to 20 plans, and a plan up to 2,000 changes.</li><li>The page's address names the plan that is open, so a link opens on it for people who may see it.</li></ul>
+      <p class="text-muted mb-4"><strong class="text-text">See changes</strong> lists what the plan changes: each item with its dates on the live plan and in the plan, and how many days it moved. <strong class="text-text">Take back</strong> removes one change from the plan.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/timeline-what-if-changes.png" alt="The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">timeline-what-if-changes.png</p>
+          <p class="text-xs text-muted max-w-md">The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Compare</strong> puts the plan beside the live plan, and beside up to two more plans you tick: the last end date, how many items moved later or earlier, how many dependencies are off track, in how many weeks someone has too much, and the items whose dates differ.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/timeline-what-if-compare.png" alt="Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">timeline-what-if-compare.png</p>
+          <p class="text-xs text-muted max-w-md">Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ</figcaption>
+      </figure>
+      <p class="text-muted mb-4">To bring a plan into the live plan, open <strong class="text-text">See changes</strong>, tick the changes you want and choose <strong class="text-text">Apply</strong>.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each change is saved as if you had moved the item by hand: with your permissions, its own history entry and its own events. A change to an item you may not schedule can't be ticked.</li><li>A change whose item got other dates on the live plan after the plan moved it says so and starts unticked. Tick it to apply it anyway.</li><li>A change that could not be saved stays in the plan, and a message says how many stayed.</li><li><strong class="text-text">Undo</strong> in the message puts the items back on their earlier dates and the changes back into the plan. The person who applied, or someone who manages the board, can undo for 24 hours. An item changed again since stays as it is.</li><li>Once every change is applied the plan is kept to look at and can't be changed. Delete it when you no longer need it.</li></ul>
+      <p class="text-muted mb-4">A plan is yours alone until you share it. <strong class="text-text">Name and sharing</strong> offers <strong class="text-text">Only me</strong>, everyone who can open the timeline <strong class="text-text">to look</strong>, or everyone who can plan on it <strong class="text-text">to change</strong>. Others see only the work items they may see anyway; changes to items they can't see are counted, not shown. The maker and people who manage the board can rename, share and delete a plan. Deleting a plan changes no work item.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">AI agent accounts can make and change what-if plans. They can never apply one: a person does that.</p></div>
+      <h2 id="change-several-rows-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Change several rows at once</h2>
       <p class="text-muted mb-4">With a <strong class="text-text">Pro</strong> licence, choose <strong class="text-text">Change several rows</strong> in the <strong class="text-text">⋯</strong> menu and tick the rows. <strong class="text-text">Earlier</strong> and <strong class="text-text">Later</strong> move them by the number of days you type; <strong class="text-text">Set dates</strong> gives all of them the same start and end. Up to 100 rows at a time.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each row is changed as if you had moved it by hand: with your permissions, its own history entry and its own events.</li><li>A row that could not be changed stays ticked, and a message says how many stayed: someone else changed it meanwhile, it has no dates of its own to move, or you may not schedule it.</li><li><strong class="text-text">Done</strong> leaves the mode.</li></ul>
       <figure class="shot mb-6">
@@ -260,9 +306,9 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Two rows ticked, with the line that moves them by a number of days or sets their dates</figcaption>
       </figure>
-      <h2 id="share-a-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Share a view</h2>
+      <h2 id="share-a-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. Share a view</h2>
       <p class="text-muted mb-4">On the Timeline tab your view is part of the page's address: the zoom, the grouping, the lines, the layers and the quick filters. Choose <strong class="text-text">Copy link to this view</strong> in the <strong class="text-text">⋯</strong> menu, or copy the address, to send someone the timeline as you see it. It opens that way for them, with the items they may see. The address never holds an item's name or values.</p>
-      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. Settings</h2>
+      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. Settings</h2>
       <p class="text-muted mb-4">Board admins (<strong class="text-text">Change and delete boards</strong>) open <strong class="text-text">Timeline settings</strong> in the <strong class="text-text">⋯</strong> menu to choose the date fields bars run between (<strong class="text-text">Bars start at</strong>, <strong class="text-text">Bars end at</strong>: Start date and End date, or custom date fields), the grouping, the default zoom and the <a href="timeline-lines.html#line-settings" class="text-cta hover:underline">dependency line settings</a>. On a timeline over several spaces, <strong class="text-text">Date fields per space</strong> lets a space that plans with other date fields draw its bars between those: choose the two fields for that space, or leave <strong class="text-text">As above</strong>. Moving a bar of that space changes its own two fields. The board's name, query, sharing and quick filters are in the board's settings, as for other boards. Saving raises <span class="font-mono text-sm break-words">board.planning.update</span>, which a policy can refuse.</p>
       <figure class="shot mb-6">
         <img src="../assets/planning-board-settings.png" alt="The Timeline settings dialog" loading="lazy"
@@ -288,13 +334,13 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields</figcaption>
       </figure>
-      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. Export</h2>
+      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. Export</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Export CSV</strong>, in the <strong class="text-text">⋯</strong> menu, saves every row you can see, in tree order, with its dates, the bar drawn, where its dates come from and its warnings, then three dependency columns: <span class="font-mono text-sm break-words">predecessors</span>, <span class="font-mono text-sm break-words">dependency_health</span> and <span class="font-mono text-sm break-words">dependency_slack</span>. It needs <strong class="text-text">Export search results</strong> (<span class="font-mono text-sm break-words">search:export</span>) in each of the board's spaces.</li><li><strong class="text-text">Export PNG</strong> saves a picture of the rows open now, with their dependency lines, under the same permission. A very large board is cut to the image's largest size, and the board tells you so.</li><li><strong class="text-text">Export PDF</strong> saves the same picture as a one-page PDF, for printing or sending.</li></ul>
-      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. Keyboard and screen readers</h2>
+      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">21. Keyboard and screen readers</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Bars and lines are buttons a screen reader names with the item, its dates and its warnings, or the dependency in words with its health.</li><li>On a focused bar: Left and Right move it, Shift with them changes the end, Alt the start, <strong class="text-text">D</strong> adds a dependency, <strong class="text-text">F</strong> shows only its chain, <strong class="text-text">[</strong> and <strong class="text-text">]</strong> go along the chain, Enter opens the item.</li><li>On a focused line: Enter or Space opens its popover, Delete removes it after you confirm. Escape clears a highlighted chain.</li></ul>
-      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">21. Calendar layout</h2>
+      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">22. Calendar layout</h2>
       <p class="text-muted mb-4">Switch <strong class="text-text">Layout</strong> to <strong class="text-text">Calendar</strong> to see the space's <a href="calendar.html" class="text-cta hover:underline">calendar</a> in the same tab.</p>
-      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">22. Licence</h2>
+      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">23. Licence</h2>
       <p class="text-muted mb-4">Planning boards are in Standard, with one baseline, markers, progress on parents and the PDF export. A planning board over several spaces, up to 20 baselines, the longest chain, capacity and load, and changing several rows at once need Pro.</p>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Planning cycles are not drawn on the axis yet.</p></div>
       </article>

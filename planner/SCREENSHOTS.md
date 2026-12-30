@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-459 screenshots. Save each one into `planner/assets/` using the
+462 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -463,6 +463,12 @@ realistic but fictional names and figures rather than real people's data.
       The longest chain to an item, listed above the drawing with its spare days
 - [x] `timeline-capacity.png`
       The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week
+- [x] `timeline-what-if.png`
+      A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan
+- [x] `timeline-what-if-changes.png`
+      The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
+- [x] `timeline-what-if-compare.png`
+      Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ
 - [x] `timeline-several-rows.png`
       Two rows ticked, with the line that moves them by a number of days or sets their dates
 - [ ] `planning-board-settings.png`
