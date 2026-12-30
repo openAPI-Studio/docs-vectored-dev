@@ -44,6 +44,12 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Tests", "Fixed: **Create tests with Kee** and **Suggest conditions** always failed. Update the Planner Tests plugin to 1.10.1 for this and the fixes below."),
+    ("2026-12-30", "Tests", "Fixed: a fixed bug kept asking for a retest when its test was run again in a copy of the round. Bugs already waiting for this reason are settled by the update."),
+    ("2026-12-30", "Tests", "Fixed: a bug raised at a step of a test with data rows showed on every row. It now shows on the row it was raised at."),
+    ("2026-12-30", "Tests", "Fixed: the tables of rounds and environments in the built-in Word reports left out skipped tests."),
+    ("2026-12-30", "Tests", "Fixed: **Conditions from the description** missed lines typed with a dash that the editor didn't turn into a list, and **Name who approves** in a closing report now opens the list of people."),
+    ("2026-12-30", "Dashboards", "Fixed: charts of plugins' gadgets were cut off. New ones start larger, small ones scroll, and each of the Tests gadgets says what it shows when you choose it. The address of a plugin's page in a space where the plugin is off says so instead of loading forever."),
     ("2026-12-30", "Tests", "Rate how [risky](test-risks.html) a story is and test what matters first: tests by risk in a round and in the run window, the risks of a release with how far each is tested, and who went ahead with one and why. Off in every space until somebody switches it on. Update the Planner Tests plugin to 1.10.0."),
     ("2026-12-30", "Tests", "Test a story by its [conditions](test-risks.html#conditions): take what must be true from the description, link tests to each line, and see in **Coverage** which conditions no test shows. Off until switched on."),
     ("2026-12-30", "Tests", "Write in a plan what you test, how and when it is done, and end it with a [closing report](test-closing.html) that fills itself in and that the people you name approve. An approved report can't be changed. Off until switched on."),
