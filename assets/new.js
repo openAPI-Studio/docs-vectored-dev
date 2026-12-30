@@ -1063,6 +1063,7 @@ window.VC_NEW = {
    "ceremonies-and-calendars": "2026-12-14",
    "chat-apps": "2026-12-14",
    "collaboration": "2026-12-06",
+   "create-a-work-item-with-its-fields": "2026-12-30",
    "dashboards": "2026-12-06",
    "dependencies": "2026-12-21",
    "development-tools": "2026-12-14",
