@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "Reactions on any item (six marks, one of each per person, with counts), table columns you can make wider or narrower by dragging the line between them, and lines you can bend by dragging their middle; see [Reactions](whiteboards.html#reactions) and [Shapes, lines and tables](whiteboards.html#shapes-lines-and-tables)."),
     ("2026-12-30", "Whiteboards", "Text in notes, shapes and text items can be formatted: bold, italic, underline, strikethrough, bulleted and numbered lists, and links, from a small bar above the text or with the usual shortcuts; see [Formatting text](whiteboards.html#formatting-text)."),
     ("2026-12-30", "Whiteboards", "An icon library on the whiteboard: about 2,000 icons to search by name in the shapes panel and place as items that take a colour, a line width and a size; see [Shapes, lines and tables](whiteboards.html#shapes-lines-and-tables)."),
     ("2026-12-30", "Whiteboards", "The eraser removes only the part of a stroke it passes over (hold Alt for the whole stroke), the pen can draw dashed and dotted strokes and a straight line with Shift, and Alt with a drag selects with a free-form line; see [Whiteboards](whiteboards.html)."),
