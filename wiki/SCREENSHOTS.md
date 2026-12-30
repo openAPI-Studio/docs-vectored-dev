@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-491 screenshots. Save each one into `wiki/assets/` using the
+492 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -411,6 +411,8 @@ realistic but fictional names and figures rather than real people's data.
       The new whiteboard form: name, space, location, and the canvas types to start from
 - [ ] `whiteboard-reactions.png`
       Three notes on a whiteboard with reaction counts under them, and the row of six marks under the selected note
+- [ ] `whiteboard-finding-your-way.png`
+      A large whiteboard with the frames list open on the side, the find bar at the top showing 2 of 5, and the map in the corner with the part on screen outlined
 - [ ] `whiteboard-facilitation.png`
       A retrospective being facilitated: the timer and voting in the bar, vote buttons on the notes, a note hidden until revealed, and the Facilitate panel
 - [ ] `whiteboard-history.png`
