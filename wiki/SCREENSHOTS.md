@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-488 screenshots. Save each one into `wiki/assets/` using the
+489 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -415,6 +415,8 @@ realistic but fictional names and figures rather than real people's data.
       A flowchart with its history open: a named version and an automatic one
 - [ ] `whiteboard-shapes-lines-tables.png`
       Flowchart and software shapes, lines with different styles and ends, and two tables on a whiteboard
+- [ ] `whiteboard-icons.png`
+      The shapes panel with the icon search showing icons for cloud, and three icons placed on the board in different colours and sizes
 - [ ] `whiteboard-planner-cards.png`
       A whiteboard with Planner cards laid out by status: each card shows the key, type, summary, status, estimate and assignee
 - [ ] `whiteboard-planner-card-bar.png`

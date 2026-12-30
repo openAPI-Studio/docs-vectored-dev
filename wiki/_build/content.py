@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "An icon library on the whiteboard: about 2,000 icons to search by name in the shapes panel and place as items that take a colour, a line width and a size; see [Shapes, lines and tables](whiteboards.html#shapes-lines-and-tables)."),
     ("2026-12-30", "Whiteboards", "The eraser removes only the part of a stroke it passes over (hold Alt for the whole stroke), the pen can draw dashed and dotted strokes and a straight line with Shift, and Alt with a drag selects with a free-form line; see [Whiteboards](whiteboards.html)."),
     ("2026-12-30", "Whiteboards", "A sprint in Planner can open a new planning or retrospective whiteboard here, with the sprint's items already on it as cards in a frame that follows the sprint; see [Sprint frames](whiteboards.html#sprint-frames)."),
     ("2026-12-30", "Whiteboards", "**Planner → Sprint** on a whiteboard also offers each board's backlog. Its frame works with the [sprint frames](whiteboards.html#sprint-frames): drag a card in to take the item out of its sprint, or out into a sprint to plan it."),

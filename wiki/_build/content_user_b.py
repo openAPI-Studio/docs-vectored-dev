@@ -773,6 +773,8 @@ USER_B = [
             SHOT("whiteboard-shapes-lines-tables.png", "Flowchart and software shapes, lines with different styles and ends, and two tables on a whiteboard"),
             P("Select a line for **Line** in its bar: the route, **Line style** (solid, dashed, dotted), **Line width** (thin to heavy), and what is at its **Start** and **End**: nothing, an arrow, an open arrow, a dot, a diamond or a bar. **Opacity** in the bar makes any item see-through (100%, 75%, 50%, 25%)."),
             P("The panel also has **Lanes**: pick how many and **Add as columns** or **Add as rows**. Each lane is a frame with a name, so what you drop in a lane belongs to it, and the lanes move together until you ungroup them. **Stamps** puts a mark such as 👍, ✅ or ❓ on the board, to move onto a note or a card."),
+            P("**Icons.** Under the stamps, the panel has the product's icon set, about 2,000 icons. Type a name in **Find an icon** (for example *calendar*, *arrow* or *cloud*) and click an icon to put it in the middle of the view, in the pen's colour. An icon is an item like any other: move, resize, turn, group and copy it, change its colour, and choose **Thin** to **Heavy** for its line in the bar above it. Pictures and exports of the board show icons too."),
+            SHOT("whiteboard-icons.png", "The shapes panel with the icon search showing icons for cloud, and three icons placed on the board in different colours and sizes"),
             H("Tables"),
             P("**Table** in the toolbar puts a table of three by three cells in the middle of the view. Double-click a cell to write in it: **Tab** goes to the next cell, **Enter** to the cell below, **Escape** finishes. Two people can write in different cells at the same time."),
             UL([
