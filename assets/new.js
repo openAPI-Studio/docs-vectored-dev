@@ -850,6 +850,7 @@ window.VC_NEW = {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
   "planner/docs/agents.html": {
+   "find-agents-work-in-search": "2026-12-30",
    "new-work-without-an-item": "2026-12-28",
    "suggested-work": "2026-12-28",
    "what-agents-may-do-in-a-space": "2026-12-28"
