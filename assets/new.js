@@ -978,6 +978,9 @@ window.VC_NEW = {
    "will-it-ship-on-time": "2026-12-26",
    "work-mix-and-returned-work": "2026-12-26"
   },
+  "planner/docs/kee-agents-build.html": {
+   "unsaved-changes-and-two-people-editing": "2026-12-30"
+  },
   "planner/docs/kee-models.html": {
    "let-people-choose-and-add-images": "2026-12-28"
   },
@@ -993,8 +996,11 @@ window.VC_NEW = {
    "how-planner-is-set-up": "2026-12-27",
    "how-tos-and-show-me": "2026-12-22",
    "kee-as-administrator": "2026-12-27",
+   "kee-is-alive": "2026-12-30",
    "many-items-imports-and-exports": "2026-12-27",
+   "requests-left-today": "2026-12-30",
    "rewrite-a-text-with-kee": "2026-12-29",
+   "stop-and-try-again": "2026-12-30",
    "what-does-this-change": "2026-12-27"
   },
   "planner/docs/link-types.html": {
