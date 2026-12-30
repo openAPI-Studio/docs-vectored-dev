@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-447 screenshots. Save each one into `planner/assets/` using the
+448 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -692,6 +692,8 @@ realistic but fictional names and figures rather than real people's data.
       The Create items from this page dialog
 - [ ] `planner-wiki-publish.png`
       The Publish a page dialog
+- [ ] `plan-sprint-whiteboard-menu.png`
+      A sprint on the plan screen with its Whiteboard menu open: Open planning whiteboard and Start a retrospective whiteboard
 - [ ] `planner-wiki-card-badge.png`
       A board card with its Wiki page count
 

@@ -129,6 +129,16 @@ WIKI = [
             H("Publish reports and meeting notes"),
             P("In the Docs tab, **⋯ → Publish to the Wiki…** writes a page into a mapped Wiki space: release notes, a sprint report, sprint review, retrospective, cycle objectives, cycle review, planning, review, retrospective or cycle planning meeting notes, or a status page. Choose a **Wiki template** if you like. Publishing the same page again replaces its text, so it stays one page. Publishing needs **Link items** and raises `planner.wiki.doc.publish`, which a policy can refuse."),
             SHOT("planner-wiki-publish.png", "The Publish a page dialog"),
+            H("Whiteboards for a sprint"),
+            P("While a space has a Wiki space (the first one chosen in the [Docs tab](#the-docs-tab)), each sprint on the plan screen of a board of that space has a **Whiteboard** menu:"),
+            UL([
+                "**Open planning whiteboard** for planning the sprint together: drag cards between the sprint's frame and the backlog's, and size items as a team.",
+                "**Start a retrospective whiteboard** for looking back: it starts on the Wiki's retrospective canvas, and notes can become the retrospective's action items.",
+            ]),
+            P("Either opens the Wiki's new whiteboard form in a new tab, with the Wiki space and a name filled in. The Wiki makes the whiteboard as you, so you need to be able to add pages to that Wiki space, and whiteboards need the Wiki's Enterprise licence. Once it is created, the sprint's items are on it as cards in a frame that follows the sprint. What the cards and frames can do is described in the Wiki's [Whiteboards](../../wiki/docs/whiteboards.html#sprint-frames) page."),
+            P("The menu is not shown on a board that holds several spaces, or while the space has no Wiki space."),
+            SHOT("plan-sprint-whiteboard-menu.png", "A sprint on the plan screen with its Whiteboard menu open: Open planning whiteboard and Start a retrospective whiteboard"),
+
             H("Search and queries"),
             UL([
                 "PQL: `key in wikiPages()` finds items with a connected page; `key in wikiPagesIn(\"DOC\")` those with a page in a given Wiki space; `key in wikiPagesUpdated(\"-7d\")` those whose pages changed since.",
