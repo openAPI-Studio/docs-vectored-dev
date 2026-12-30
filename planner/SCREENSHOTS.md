@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-418 screenshots. Save each one into `planner/assets/` using the
+417 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -172,12 +172,10 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Link types
 
-- [ ] `settings-link-types.png`
-      The link types list with a built-in dependency type and the edit dialog
-- [ ] `deps-link-type-default-timing.png`
-      The edit dialog of a dependency link type with Default timing
-- [ ] `link-types-wiki.png`
-      The Wiki address on the Link types page
+- [x] `settings-link-types.png`
+      The Link types page: dependencies, other links and the Wiki address
+- [x] `deps-link-type-default-timing.png`
+      The edit dialog of a dependency, with which item waits and the default timing
 
 ## Configuration health
 
@@ -485,8 +483,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `deps-needs-answer.png`
       The List filtered on Needs your answer, with Confirm and Decline in What you can do
-- [ ] `deps-agreement-setting.png`
-      Planner configuration → Link types: Agreement between teams
+- [x] `deps-agreement-setting.png`
+      Planner configuration → Link types: Ask the other team to confirm
 
 ## Outside parties
 

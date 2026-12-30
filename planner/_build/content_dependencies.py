@@ -397,13 +397,13 @@ AGREEMENT = [
             H("Needs your answer"),
             P("The dependency board's summary line says \"2 need your answer\": dependencies asked for and not answered, not done, where you may link items in the space of the item waited on. Choose it to open the List with the **Needs your answer** filter."),
             H("The setting"),
-            P("Administrators with **Manage Planner configuration** choose, in **Planner configuration → Link types** under **Agreement between teams**, **Asking to confirm**:"),
+            P("Administrators with **Manage Planner configuration** choose, in **Planner configuration → Link types** under **Dependencies**, **Ask the other team to confirm**:"),
             TABLE(["Choice", "What it means"], [
                 ["**When the person adding it chooses to**", "The default. People tick \"Ask to confirm\" when they add such a dependency, or ask later from its row"],
-                ["**Always, for every dependency between teams or spaces**", "Every dependency between two teams or two spaces is asked for when it is added. The dialog says so instead of showing the tick. Dependencies added before stay as they are"],
+                ["**Always, between teams or spaces**", "Every dependency between two teams or two spaces is asked for when it is added. The dialog says so instead of showing the tick. Dependencies added before stay as they are"],
                 ["**Never**", "Nobody can ask. Dependencies already asked for can still be confirmed or declined"],
             ]),
-            SHOT("deps-agreement-setting.png", "Planner configuration → Link types: Agreement between teams"),
+            SHOT("deps-agreement-setting.png", "Planner configuration → Link types: Ask the other team to confirm"),
             H("Who is told"),
             TABLE(["Who", "Hears when"], [
                 ["The giving side", "It was asked to confirm"],
