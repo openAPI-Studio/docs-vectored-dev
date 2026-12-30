@@ -55,10 +55,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `spaces-list.png`
       Spaces: starred spaces as cards, category chips, and each space's icon, labels and role
-- [ ] `spaces-members.png`
-      Members: each member's kind and role, with the role comparison open
 - [ ] `spaces-add-people.png`
       Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get
+- [ ] `spaces-members.png`
+      Members: each member's kind and role, with the role comparison open
 - [ ] `spaces-members-check-access.png`
       Check access: a viewer through the Support group can't read a page under a view lock
 - [ ] `spaces-new.png`
