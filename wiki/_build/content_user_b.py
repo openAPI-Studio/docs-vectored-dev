@@ -691,7 +691,7 @@ USER_B = [
             P("People who edit a space make whiteboards. Choose **Create → Whiteboard** in the header, or **New whiteboard** on a space's overview, then:"),
             STEPS([
                 "Give it a **Name** and pick the **Space**, and under **Location** where it goes: the top level of the space or under a published page. Nothing goes under a whiteboard.",
-                "Under **Start from**, pick a canvas type, or one of **This space's templates**.",
+                "Under **Start from**, pick a canvas type, a ready-made layout from the **Library** (see [Template library](#template-library)), or one of **This space's templates**.",
                 "Optionally pick the **Background** (dots, grid or plain) and the **Canvas size** (endless, a 16:9 slide or A4). A slide or A4 board shows the page's edges, and **Zoom to fit** fits them.",
                 "Tick **Hide notes until revealed** when people should write without seeing each other's notes first (a retrospective, a silent brainstorm). See [Private mode](#private-mode).",
                 "Choose **Create whiteboard**. It is live at once: there is no draft and nothing to publish.",
@@ -924,6 +924,23 @@ USER_B = [
             NOTE("This needs a link that allows running retrospectives: a Planner administrator chooses **Update access** for the linked wiki after the update, and people connect to Planner again."),
             SHOT("whiteboard-planner-retro.png", "A retrospective board whose bar says two of three action items are done and one is still open from last time"),
 
+            H("Template library"),
+            P("The library holds 33 ready-made layouts. Each is built from ordinary items (frames, notes, shapes, lines, tables), so everything in it can be moved, renamed, restyled or deleted, and its words are in your language."),
+            SHOT("whiteboard-template-library.png", "The template library: the search field, the groups, and cards with a small picture of each layout"),
+            TABLE(["Group", "Layouts"], [
+                ["**Retrospectives**", "Start, stop, continue · Mad, sad, glad · Liked, learned, lacked, longed for · Sailboat · Incident review"],
+                ["**Strategy**", "Strengths and threats · Four-box grid (effort and impact) · Urgent and important · Stakeholder map · Pros and cons · One-page business plan"],
+                ["**Design and research**", "Customer journey · Empathy map · Persona · Wireframe: web page · Wireframe: phone screen · User flow · Service blueprint"],
+                ["**Planning**", "Now, next, later · Weekly plan · Meeting agenda · Decision log · Who does what · Risk list · Project kickoff · Milestones"],
+                ["**Engineering**", "System diagram · Decision tree · Team chart · Five whys"],
+                ["**Workshops**", "Know, wonder, learned · Parking lot · Idea rounds"],
+            ]),
+            P("There are two ways to use one:"),
+            UL([
+                "**For a new whiteboard**: in the new whiteboard form, choose **Library** under **Start from**, pick a layout and create the whiteboard. It opens with the layout on it.",
+                "**On a whiteboard you have open**: choose **Template library** in the whiteboard's ⋯ menu, pick a layout and choose **Add to the whiteboard**. It is added in the middle of what you are looking at, selected, and one undo takes it away. It needs edit access.",
+            ]),
+            P("Narrow the list with the groups, or type part of a name in **Find a template**. The library is the same in every space; a layout of your own is saved with **Save as template** (see [Templates and copies](#templates-and-copies))."),
             H("File cards"),
             P("A whiteboard takes more than pictures. Choose **Image or file** in the toolbar, or drop files on the board: a video, a sound, a PDF or any other file becomes a card that shows the file's name and what it is. It needs edit access. The file is kept with the whiteboard, like its images."),
             SHOT("whiteboard-file-cards.png", "A video card, a PDF card and a spreadsheet card on a whiteboard, with the video card selected and Play and Download at the top right"),
