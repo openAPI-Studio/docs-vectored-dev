@@ -44,6 +44,7 @@ PLANNER = [
                 ["`planner.window.open {screen, args?}` (API 4)", "Opens your `planner.space.window` page in a new browser tab, after a click"],
                 ["`planner.files.add {item, name, file}`, `.get {file}`, `.open {file}`, `.remove {file}` (API 4)", "Add, read, open and remove your plugin's files on a work item, as the viewer (`files:items`). `file` is a `Blob` when adding and the file's id otherwise; three transfers at once"],
                 ["`planner.files.save {name, file}` (API 4)", "Saves a file your screen made to the person's computer: csv, txt, md, json, xml, png, pdf, xlsx or docx; with API 8 also feature, and a `.zip` that holds only files of these kinds"],
+                ["`planner.link.copy {screen, args?}` (API 11)", "Copies the address of one of your `planner.space.tab` screens, after a click, so the person can send it. `args` as for `planner.screen.open`. Whoever opens it needs access to the space"],
                 ["`planner.page.print {height}` (API 4)", "Prints a `planner.space.window` page as tall as its content"],
             ]),
             H("Drafts written by Kee"),
@@ -59,6 +60,7 @@ PLANNER = [
             CODE("var out struct {\n\tItems []struct {\n\t\tUID, Key, Summary, Status string\n\t\tCanEdit                   bool\n\t} `json:\"items\"`\n}\nerr := guest.CallProduct(\"items.get\", map[string]any{\"items\": []string{\"WEB-12\"}}, &out)"),
             TABLE(["Call", "Permission", "What it does"], [
                 ["`items.get`, `items.keys`, `items.gone`, `items.fields`, `items.search`", "`items:read`", "Facts of up to 200 items by key or `uid`, the keys of up to 1,000 `uid`s, a PQL search of one space (a filter only: the space is always yours to name in `space`, and `ORDER BY` is refused). Facts hold the space's `timeZone`: what day it is there decides whether something is overdue. In background work, `items.gone` says which items and spaces were deleted for good, so you can drop what you kept about them. `items.fields` reads the filled-in custom fields of one type on an item, as the person sees them. Keep the `uid`: a key changes when an item moves"],
+                ["`items.text` (API 11)", "`items:read`", "An item's description as the person sees it: `text` with Markdown's marks for headings, lists and links, `cut` when it was longer than 30,000 characters, and the item's `version`. Works only while a person asks, not in background work"],
                 ["`space.config`", "`items:read`", "A space's work types, statuses, priorities and link types. `pack` marks those your configuration pack brought (API 4). In a delivery bound to a space, leave the space out to get that one"],
                 ["`spaces.list` (API 10)", "`items:read`", "The spaces, up to 2,000: `id`, `key`, `name`, `archived`, whether one of your parts is `on` there and whether the plugin is `allowed`. Only for people who configure the Planner"],
                 ["`spaces.allow` (API 10)", "`items:write`", "Chooses the spaces that may use your plugin: `{every: true}` or `{spaces: [ids]}`. Only for people who configure the Planner"],

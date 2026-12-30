@@ -1,6 +1,6 @@
 {
-  "pluginApi": 10,
-  "sdkVersion": "1.10.0",
+  "pluginApi": 11,
+  "sdkVersion": "1.11.0",
   "sdkModule": "vectored.dev/plugin-sdk/go",
   "sdkPackage": "@vectored/plugin-sdk",
   "permissions": [
