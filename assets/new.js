@@ -1000,6 +1000,7 @@ window.VC_NEW = {
   "planner/docs/link-types.html": {
    "agreement-between-teams": "2026-12-21",
    "default-timing": "2026-12-21",
+   "editing-a-link-type": "2026-12-30",
    "step-by-step": "2026-12-27"
   },
   "planner/docs/notification-schemes.html": {
