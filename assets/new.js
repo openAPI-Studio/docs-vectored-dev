@@ -1023,6 +1023,12 @@ window.VC_NEW = {
   "planner/docs/orphaned-content.html": {
    "step-by-step": "2026-12-27"
   },
+  "planner/docs/permission-schemes.html": {
+   "change-what-a-role-can-do": "2026-12-30",
+   "compare-the-roles": "2026-12-30",
+   "give-a-scheme-to-spaces": "2026-12-30",
+   "permissions-from-plugins": "2026-12-30"
+  },
   "planner/docs/permissions.html": {
    "api-token-scopes": "2026-12-14",
    "kee-studio": "2026-12-20"
