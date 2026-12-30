@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "[Estimate together](whiteboards.html#estimate-together): a Planner card in a sprint's frame can be sized by the team in a round where everyone picks in private, all picks are shown at once and the agreed size is saved to the item."),
     ("2026-12-30", "Whiteboards", "[Retrospectives that end in work](whiteboards.html#retrospectives-that-end-in-work): selected notes become action items of a retrospective in Planner, and the board then shows how many are done and what is still open from last time."),
     ("2026-12-30", "Whiteboards", "[Sprint frames](whiteboards.html#sprint-frames): a Planner card dropped into the frame of a sprint moves its item to that sprint at once, with **Undo**, and the frame shows the story points on its cards against the sprint's capacity. A Planner administrator chooses **Update access** for the linked wiki first."),
     ("2026-12-30", "Whiteboards", "[Lines as dependencies](whiteboards.html#lines-as-dependencies): a line between two Planner cards can be saved in Planner as a dependency, saved lines show the dependency's health in colour, and the dependencies Planner already holds between cards can be drawn."),

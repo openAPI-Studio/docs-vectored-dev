@@ -844,6 +844,17 @@ USER_B = [
             NOTE("Sprint frames need a link that allows planning sprints. After the update that brings this, a Planner administrator chooses **Update access** for the linked wiki once more, and people connect to Planner again."),
             SHOT("whiteboard-planner-sprint-frames.png", "Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped"),
 
+            H("Estimate together"),
+            P("Select a Planner card that sits in a sprint's frame and choose **Estimate together** to size it as a team, with the sizes and rules of that sprint's board in Planner."),
+            STEPS([
+                "One person chooses **Start a round**. Everyone else on the board sees that the item is being estimated and chooses **Join**.",
+                "Each person picks a size. The dialog shows who has picked, never what, until someone chooses **Show the picks**.",
+                "All picks are shown at once. The size most people picked is suggested: choose the size you agree on and **Save to the item**, or **End without saving**.",
+            ]),
+            P("The saved size is the item's story points in Planner, and the card and the frame's capacity bar show it at once. The picks are kept by Planner, not by the wiki or the board, so nobody can read another person's pick early. Planner decides who may take part and who may save a size."),
+            NOTE("This needs a link that allows team estimation: a Planner administrator chooses **Update access** for the linked wiki after the update, and people connect to Planner again."),
+            SHOT("whiteboard-planner-estimate.png", "The Estimate together dialog after the picks are shown: three people's sizes and the agreed size ready to save"),
+
             H("Retrospectives that end in work"),
             P("Run the retrospective on a whiteboard, then turn what the team agreed on into action items of the sprint's retrospective in Planner."),
             STEPS([
