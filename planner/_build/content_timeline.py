@@ -128,11 +128,11 @@ TIMELINE = [
             P("With a **Pro** licence a timeline has **what-if plans**: copies of the timeline where you move dates freely to see what would happen. No work item changes until you apply a plan. The plans are tabs above the view line, beside **Live plan**, which is the timeline everyone works from."),
             SHOT("timeline-what-if.png", "A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan"),
             STEPS([
-                "Choose **New what-if plan**, give it a name and choose **Create plan**. It opens at once.",
+                ("Choose **New what-if plan**, give it a name and choose **Create plan**. It opens at once.", "timeline.new-plan"),
                 "Move bars, stretch them or change dates in the dates dialog, as on the live plan. A thin bar under each moved bar shows where the item is on the live plan.",
                 "Dependency lines, warnings, the longest chain and **Capacity and load** follow the plan's dates, so you see what a move breaks or fixes.",
-                "Choose **Live plan** to go back. The plan keeps its changes.",
-            ]),
+                ("Choose **Live plan** to go back. The plan keeps its changes.", "timeline.live"),
+            ], howto="try-dates-in-a-what-if-plan", task="Try other dates in a what-if plan on the Timeline"),
             UL([
                 "A plan holds only the dates you changed in it. Everything else follows the live plan as it changes.",
                 "A plan changes dates only. Sprints, releases, assignees and dependencies are the live plan's. Moving a bar in a plan pushes nothing else: what waits for it shows off track, and you move it yourself.",
@@ -165,6 +165,22 @@ TIMELINE = [
                 "**Nobody has more items at once than**: an item waits until its assignee has room. Work that stays where it is takes room too.",
             ]),
             P("Items are placed in the backlog's order, at most 500 at a time. A message says how many were placed and how many could not be. The new plan opens: look at it, move what you like, [compare](#what-if-plans) it with the live plan and apply what you want."),
+            H("Ask Kee what if"),
+            P("Where [Kee](kee.html) is on, **What if…** beside the plan tabs takes a question in your own words and hands it to **Ask Kee** in the top bar. Kee tries the answer in a what-if plan, so no work item changes."),
+            SHOT("timeline-ask-kee.png", "The What if box under the plan tabs, with a question typed and the Ask Kee button"),
+            STEPS([
+                ("Choose **What if…**.", "timeline.what-if"),
+                "Type the question, such as \"What if the payments work starts three weeks later?\" or \"Find dates that make the Spring release\", and choose **Ask Kee**. The Ask Kee panel opens with your question.",
+                "On the live plan Kee makes a new what-if plan; with a plan open it changes that plan. Its answer says what moved and what that does, with a link that opens the plan.",
+                ("Choose **See changes** to read each change.", "timeline.changes"),
+                ("Choose **Compare** to put the plan beside the live plan.", "timeline.compare"),
+            ], howto="ask-kee-what-if", task="Ask Kee a \"what if\" question about the Timeline"),
+            UL([
+                "Kee knows which timeline and which plan you have open, so \"move this plan's design work a week later\" works without naming them. It sees and changes only what you may.",
+                "Inside a what-if plan Kee writes at once, without a card to approve, because nothing there touches the work. Making a plan, changing it and **Schedule for me** all work this way.",
+                "Applying a plan stays your decision. Ask Kee to apply it and you get a card that says how many items get new dates and how many stay; nothing is written until you choose **Apply** on it. You can also apply in **See changes**, change by change.",
+                "The same question works in Ask Kee anywhere in the space: name the timeline in it.",
+            ]),
             H("Change several rows at once"),
             P("With a **Pro** licence, choose **Change several rows** in the **⋯** menu and tick the rows. **Earlier** and **Later** move them by the number of days you type; **Set dates** gives all of them the same start and end. Up to 100 rows at a time."),
             UL([

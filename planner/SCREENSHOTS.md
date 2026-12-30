@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-463 screenshots. Save each one into `planner/assets/` using the
+464 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -471,6 +471,8 @@ realistic but fictional names and figures rather than real people's data.
       Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ
 - [x] `timeline-schedule.png`
       The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules
+- [ ] `timeline-ask-kee.png`
+      The What if box under the plan tabs, with a question typed and the Ask Kee button
 - [x] `timeline-several-rows.png`
       Two rows ticked, with the line that moves them by a number of days or sets their dates
 - [ ] `planning-board-settings.png`
