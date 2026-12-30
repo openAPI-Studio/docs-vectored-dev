@@ -355,7 +355,7 @@ USER_A = [
             P("You don't have to open the space's settings to add someone. Every space in the **Spaces** menu on the left has a **⋯** menu, and its admins find **Add people** there. You also need to be allowed to view profiles, as on the Members page."),
             SHOT("spaces-add-people.png", "Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get"),
             STEPS([
-                "Point at **Spaces** on the left, then at the space, and select **⋯ → Add people**. On a phone, open the menu and tap **⋯** beside the space.",
+                "Point at **Spaces** on the left, then at the space, and select **⋯ → Add people**. It opens in the middle of the page. On a phone, open the menu and tap **⋯** beside the space; it opens at the bottom of the screen.",
                 "Type a name, an email address or a group's name, and pick from the list. **Enter** takes the marked one. Repeat for everyone who gets the same role.",
                 "Choose the role: **Viewer**, **Commenter**, **Editor** or **Admin**. The line under it says what the role can do.",
                 "Select **Add**. It takes effect at once.",
