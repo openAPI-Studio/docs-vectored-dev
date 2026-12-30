@@ -339,28 +339,29 @@ USER_A = [
                 ["Delete the space", "No", "No", "No", "Yes"],
             ]),
 
+            H("Add people from the Spaces menu"),
+            P("The quickest way to add someone to a space, whether a user, several people or a group, and give them a role. You don't have to open the space or its settings: every space in the **Spaces** menu on the left has a **⋯** menu, and its admins find **Add people** there. You also need to be allowed to view profiles, as on the Members page."),
+            SHOT("spaces-add-people.png", "Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get"),
+            STEPS([
+                ("Point at **Spaces** on the left, then at the space, and select its **⋯**. On a phone, open the menu first and tap **⋯** beside the space.", "spaces-menu.actions"),
+                ("Select **Add people**. It opens in the middle of the page, or at the bottom of a phone's screen.", "spaces-menu.add-people"),
+                ("Type a name, an email address or a group's name, and pick from the list. **Enter** takes the marked one. Repeat for everyone who gets the same role.", "spaces-menu.people"),
+                ("Choose the role: **Viewer**, **Commenter**, **Editor** or **Admin**. The line under it says what the role can do.", "spaces-menu.role"),
+                ("Select **Add**. It takes effect at once.", "spaces-menu.add"),
+            ], howto="add-people-from-the-spaces-menu", task="Add a person, a user, a member, several people or a group to a space with a role: the quickest way, from any screen"),
+            P("Someone who already has a role shows as **Already Viewer** (or their role) and can't be picked, so nobody's role is changed by mistake. Change or remove roles under **All members**, which opens the Members page. If someone couldn't be added, they stay in the field and **Try again** repeats only them. People aren't told that they were added."),
+
             H("Members"),
-            P("The **Members** tab lists the people, service accounts and groups with a role in the space. **Compare roles** shows the table above. Filter by kind (People, Groups, Service accounts) or by name."),
+            P("The **Members** tab lists the people, service accounts and groups with a role in the space. **Compare roles** shows the table above. Filter by kind (People, Groups, Service accounts) or by name. Change roles and remove members here. To add someone, [Add people](#add-people-from-the-spaces-menu) in the Spaces menu is quicker."),
             SHOT("spaces-members.png", "Members: each member's kind and role, with the role comparison open"),
             STEPS([
                 ("Open the space and select **Space settings** in its sidebar.", "space-rail.settings"),
                 ("Select **Members** under **People & access** in the settings list.", "space-tabs.members"),
-                ("Under **Add member**, search for a person, service account or group and pick it from the list.", "space-members.search"),
+                ("To add someone from here, search under **Add member** for a person, service account or group and pick it from the list.", "space-members.search"),
                 ("Pick a **Role** and select **Add**. It takes effect at once.", "space-members.add"),
                 "To change a role, pick another one next to the member. To take a member out, **Remove** and confirm. Roles they have through a group stay.",
-            ], howto="add-a-space-member", task="Add a person or a group to a space, or change their role"),
+            ], howto="add-a-space-member", task="Change the role of a member of a space, remove a member, or add one on the space's Members settings page"),
             P("Only the space's admins can add members or change roles. Only the space's members, and people allowed to view profiles, can see who has a role in it."),
-
-            H("Add people from the Spaces menu"),
-            P("You don't have to open the space's settings to add someone. Every space in the **Spaces** menu on the left has a **⋯** menu, and its admins find **Add people** there. You also need to be allowed to view profiles, as on the Members page."),
-            SHOT("spaces-add-people.png", "Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get"),
-            STEPS([
-                "Point at **Spaces** on the left, then at the space, and select **⋯ → Add people**. It opens in the middle of the page. On a phone, open the menu and tap **⋯** beside the space; it opens at the bottom of the screen.",
-                "Type a name, an email address or a group's name, and pick from the list. **Enter** takes the marked one. Repeat for everyone who gets the same role.",
-                "Choose the role: **Viewer**, **Commenter**, **Editor** or **Admin**. The line under it says what the role can do.",
-                "Select **Add**. It takes effect at once.",
-            ], howto="add-people-from-the-spaces-menu", task="Add people or groups to a space quickly, from its menu in the Spaces list, without opening its settings"),
-            P("Someone who already has a role shows as **Already Viewer** (or their role) and can't be picked, so nobody's role is changed by mistake. Change or remove roles under **All members**, which opens the Members page. If someone couldn't be added, they stay in the field and **Try again** repeats only them. People aren't told that they were added."),
 
             H("Who can open a space"),
             P("Who can open a space comes from two things: its **visibility** and its **members**. A private space is open to its members only. An internal space is also open, for reading, to everyone signed in from its organization, and a public space to everyone signed in (and to visitors while anonymous access is on). Wiki administrators can open every space."),
