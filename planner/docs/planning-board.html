@@ -214,7 +214,7 @@
       <h2 id="progress-on-parents" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">12. Progress on parents</h2>
       <p class="text-muted mb-4">A bar of an item with children carries a green strip: the share of the items below it, on this timeline and visible to you, that are done. Switch it off with <strong class="text-text">Progress on parents</strong> in <strong class="text-text">Layers</strong>.</p>
       <h2 id="the-longest-chain" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">13. The longest chain</h2>
-      <p class="text-muted mb-4">With a <strong class="text-text">Pro</strong> licence, switch on <strong class="text-text">Longest chain</strong> in <strong class="text-text">Layers</strong> and choose a bar. A note above the drawing lists the chain of dependencies that decides when that item can finish, from its first item to the one you chose, with the days to spare between each two and the least of them for the whole chain. *No days to spare* means any slip on the chain moves the item. The chain stops at an item that is not on the timeline or has no dates.</p>
+      <p class="text-muted mb-4">With a <strong class="text-text">Pro</strong> licence, switch on <strong class="text-text">Longest chain</strong> in <strong class="text-text">Layers</strong> and choose a bar. A note above the drawing lists the chain of dependencies that decides when that item can finish, from its first item to the one you chose, with the days to spare between each two and the least of them for the whole chain. Spare days are working days: weekends and the days off in your organization's calendar are not counted. *No days to spare* means any slip on the chain moves the item. The chain stops at an item that is not on the timeline or has no dates.</p>
       <figure class="shot mb-6">
         <img src="../assets/timeline-longest-chain.png" alt="The longest chain to an item, listed above the drawing with its spare days" loading="lazy"
              class="rounded-lg border border-border"
@@ -227,7 +227,25 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The longest chain to an item, listed above the drawing with its spare days</figcaption>
       </figure>
-      <h2 id="change-several-rows-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Change several rows at once</h2>
+      <h2 id="capacity-and-load" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">14. Capacity and load</h2>
+      <p class="text-muted mb-4">With a <strong class="text-text">Pro</strong> licence, switch on <strong class="text-text">Capacity and load</strong> in <strong class="text-text">Layers</strong>. A panel opens under the drawing with two parts.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Sprints.</strong> Each sprint of the timeline shows what is planned in it against its capacity, in the board's unit: *30 of 24 points*. A sprint with more planned than it can hold is outlined in red and says by how much. The line below says where the capacity comes from: the capacity entered for the sprint, or, where none was entered, what the last three finished sprints completed on average.</li><li><strong class="text-text">Load per person.</strong> A table of people by weeks, twelve weeks at a time, counts the open items each person has in each week. An item counts in every week its dates touch; done items are left out. A week with more items than the number in <strong class="text-text">Too many at once: more than</strong> is marked with <strong class="text-text">!</strong>, and a week the person is away for with <strong class="text-text">away</strong>. Change the number to suit your team; it is your own setting. The arrows move four weeks, and <strong class="text-text">This week</strong> comes back.</li></ul>
+      <p class="text-muted mb-4">Items with dates and nobody on them are counted in a line below the table. You see only items you may see, so two people can read different numbers.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/timeline-capacity.png" alt="The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">timeline-capacity.png</p>
+          <p class="text-xs text-muted max-w-md">The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week</figcaption>
+      </figure>
+      <h2 id="days-off" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Days off</h2>
+      <p class="text-muted mb-4">The layer <strong class="text-text">Weekends and days off</strong> shades Saturdays and Sundays and the days your organization's <a href="calendar.html" class="text-cta hover:underline">calendar</a> marks as days nobody works, such as public holidays.</p>
+      <h2 id="change-several-rows-at-once" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Change several rows at once</h2>
       <p class="text-muted mb-4">With a <strong class="text-text">Pro</strong> licence, choose <strong class="text-text">Change several rows</strong> in the <strong class="text-text">⋯</strong> menu and tick the rows. <strong class="text-text">Earlier</strong> and <strong class="text-text">Later</strong> move them by the number of days you type; <strong class="text-text">Set dates</strong> gives all of them the same start and end. Up to 100 rows at a time.</p>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each row is changed as if you had moved it by hand: with your permissions, its own history entry and its own events.</li><li>A row that could not be changed stays ticked, and a message says how many stayed: someone else changed it meanwhile, it has no dates of its own to move, or you may not schedule it.</li><li><strong class="text-text">Done</strong> leaves the mode.</li></ul>
       <figure class="shot mb-6">
@@ -242,10 +260,10 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Two rows ticked, with the line that moves them by a number of days or sets their dates</figcaption>
       </figure>
-      <h2 id="share-a-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">15. Share a view</h2>
+      <h2 id="share-a-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Share a view</h2>
       <p class="text-muted mb-4">On the Timeline tab your view is part of the page's address: the zoom, the grouping, the lines, the layers and the quick filters. Choose <strong class="text-text">Copy link to this view</strong> in the <strong class="text-text">⋯</strong> menu, or copy the address, to send someone the timeline as you see it. It opens that way for them, with the items they may see. The address never holds an item's name or values.</p>
-      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">16. Settings</h2>
-      <p class="text-muted mb-4">Board admins (<strong class="text-text">Change and delete boards</strong>) open <strong class="text-text">Timeline settings</strong> in the <strong class="text-text">⋯</strong> menu to choose the date fields bars run between (<strong class="text-text">Bars start at</strong>, <strong class="text-text">Bars end at</strong>: Start date and End date, or custom date fields), the grouping, the default zoom and the <a href="timeline-lines.html#line-settings" class="text-cta hover:underline">dependency line settings</a>. The board's name, query, sharing and quick filters are in the board's settings, as for other boards. Saving raises <span class="font-mono text-sm break-words">board.planning.update</span>, which a policy can refuse.</p>
+      <h2 id="settings" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. Settings</h2>
+      <p class="text-muted mb-4">Board admins (<strong class="text-text">Change and delete boards</strong>) open <strong class="text-text">Timeline settings</strong> in the <strong class="text-text">⋯</strong> menu to choose the date fields bars run between (<strong class="text-text">Bars start at</strong>, <strong class="text-text">Bars end at</strong>: Start date and End date, or custom date fields), the grouping, the default zoom and the <a href="timeline-lines.html#line-settings" class="text-cta hover:underline">dependency line settings</a>. On a timeline over several spaces, <strong class="text-text">Date fields per space</strong> lets a space that plans with other date fields draw its bars between those: choose the two fields for that space, or leave <strong class="text-text">As above</strong>. Moving a bar of that space changes its own two fields. The board's name, query, sharing and quick filters are in the board's settings, as for other boards. Saving raises <span class="font-mono text-sm break-words">board.planning.update</span>, which a policy can refuse.</p>
       <figure class="shot mb-6">
         <img src="../assets/planning-board-settings.png" alt="The Timeline settings dialog" loading="lazy"
              class="rounded-lg border border-border"
@@ -258,14 +276,26 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Timeline settings dialog</figcaption>
       </figure>
-      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">17. Export</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/timeline-space-fields.png" alt="Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">timeline-space-fields.png</p>
+          <p class="text-xs text-muted max-w-md">Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields</figcaption>
+      </figure>
+      <h2 id="export" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. Export</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Export CSV</strong>, in the <strong class="text-text">⋯</strong> menu, saves every row you can see, in tree order, with its dates, the bar drawn, where its dates come from and its warnings, then three dependency columns: <span class="font-mono text-sm break-words">predecessors</span>, <span class="font-mono text-sm break-words">dependency_health</span> and <span class="font-mono text-sm break-words">dependency_slack</span>. It needs <strong class="text-text">Export search results</strong> (<span class="font-mono text-sm break-words">search:export</span>) in each of the board's spaces.</li><li><strong class="text-text">Export PNG</strong> saves a picture of the rows open now, with their dependency lines, under the same permission. A very large board is cut to the image's largest size, and the board tells you so.</li><li><strong class="text-text">Export PDF</strong> saves the same picture as a one-page PDF, for printing or sending.</li></ul>
-      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">18. Keyboard and screen readers</h2>
+      <h2 id="keyboard-and-screen-readers" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. Keyboard and screen readers</h2>
       <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Bars and lines are buttons a screen reader names with the item, its dates and its warnings, or the dependency in words with its health.</li><li>On a focused bar: Left and Right move it, Shift with them changes the end, Alt the start, <strong class="text-text">D</strong> adds a dependency, <strong class="text-text">F</strong> shows only its chain, <strong class="text-text">[</strong> and <strong class="text-text">]</strong> go along the chain, Enter opens the item.</li><li>On a focused line: Enter or Space opens its popover, Delete removes it after you confirm. Escape clears a highlighted chain.</li></ul>
-      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">19. Calendar layout</h2>
+      <h2 id="calendar-layout" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">21. Calendar layout</h2>
       <p class="text-muted mb-4">Switch <strong class="text-text">Layout</strong> to <strong class="text-text">Calendar</strong> to see the space's <a href="calendar.html" class="text-cta hover:underline">calendar</a> in the same tab.</p>
-      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">20. Licence</h2>
-      <p class="text-muted mb-4">Planning boards are in Standard, with one baseline, markers, progress on parents and the PDF export. A planning board over several spaces, up to 20 baselines, the longest chain and changing several rows at once need Pro.</p>
+      <h2 id="licence" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">22. Licence</h2>
+      <p class="text-muted mb-4">Planning boards are in Standard, with one baseline, markers, progress on parents and the PDF export. A planning board over several spaces, up to 20 baselines, the longest chain, capacity and load, and changing several rows at once need Pro.</p>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Planning cycles are not drawn on the axis yet.</p></div>
       </article>
 

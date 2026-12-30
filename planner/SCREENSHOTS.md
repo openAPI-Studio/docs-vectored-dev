@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-457 screenshots. Save each one into `planner/assets/` using the
+459 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -461,10 +461,14 @@ realistic but fictional names and figures rather than real people's data.
       The Markers dialog with two markers
 - [x] `timeline-longest-chain.png`
       The longest chain to an item, listed above the drawing with its spare days
+- [x] `timeline-capacity.png`
+      The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week
 - [x] `timeline-several-rows.png`
       Two rows ticked, with the line that moves them by a number of days or sets their dates
 - [ ] `planning-board-settings.png`
       The Timeline settings dialog
+- [x] `timeline-space-fields.png`
+      Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields
 
 ## Dependencies
 

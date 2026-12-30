@@ -395,6 +395,7 @@ AI = [
                 ["`move_plan_dates`", "Moves the dates of an item on a planning board"],
                 ["`list_baselines`", "A timeline's [baselines](planning-board.html#baselines) and [markers](planning-board.html#markers), and for one baseline the dates each item had then"],
                 ["`get_longest_chain`", "The [chain of dependencies](planning-board.html#the-longest-chain) that decides when an item can finish, with its spare days. Needs Pro"],
+                ["`get_timeline_capacity`", "A timeline's sprints against their [capacity](planning-board.html#capacity-and-load), the open items each person has per week with the weeks that are too full, and the days nobody works. Needs Pro"],
                 ["`save_baseline`, `delete_baseline`", "Saves the timeline's dates as a baseline, or removes one for good"],
                 ["`add_marker`", "Names a day on a timeline, or removes a marker"],
                 ["`shift_plan_dates`", "Moves several rows by a number of days, or gives them the same dates, and says which rows stayed and why. Needs Pro"],
