@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-29", "Dashboards", "**Dashboards** in the left navigation opens the dashboard you had open last in this browser, instead of always the first of your own. Until you open one, or when it was deleted or is no longer shared with you, it opens the default dashboard an administrator set, or **My overview**. See [Dashboards](docs/dashboards.html)."),
     ("2026-12-29", "Work items", "**Planner configuration → Link types** is easier to read: dependencies and other links stand in two tables that show how a link reads from each item and which item waits for the other. Types are edited in a dialog, new links of a type can be stopped from its menu, and a change that affects links people already made says how many before you save. See [Link types](link-types.html)."),
     ("2026-12-29", "Kee", "Kee is alive in Agile Planner as it is in the Wiki: it follows your pointer and typing on the **Ask Kee** button and in the panel, shows a sign for what it is doing (looking, writing, ready, asking back, waiting for you), and celebrates a completed sprint and a released release. Drawn in your browser only; it uses none of your Kee requests. See [Kee is alive](kee.html#kee-is-alive)."),
     ("2026-12-29", "Kee", "Ask Kee shows each step while it works, with what it searched for and how many it found, then folds them into one line with the time and the AI model. Stopping an answer, or one that fails, keeps the question and what Kee wrote and proposed, with **Try again**, also in Earlier chats. New: **Copy the answer**, the requests you have left today under the question box, and a chip that names the screen you ask about. Esc in the panel stops an answer. See [Asking Kee](kee.html#asking-kee) and [Stop and Try again](kee.html#stop-and-try-again)."),
@@ -427,7 +428,7 @@ GETTING_STARTED = [
             ]),
             H("Where things are"),
             TABLE(["Screen", "What it is for"], [
-                ["**Dashboards**", "Where Agile Planner opens: your home dashboard, or **My overview**; **All dashboards** lists your dashboards and wallboards. See [Getting around](getting-around.html)"],
+                ["**Dashboards**", "Where Agile Planner opens: the dashboard you had open last, or **My overview** until you open one; **All dashboards** lists your dashboards and wallboards. See [Getting around](getting-around.html)"],
                 ["**My work**", "What is assigned to you, your timesheet, calendar, the boards and your favourite saved searches"],
                 ["**All work items**", "Search and filter every work item you can open. See [Search and saved filters](search-and-filters.html)"],
                 ["**Teams**", "Your teams, and your organization's"],

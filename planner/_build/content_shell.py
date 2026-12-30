@@ -12,7 +12,7 @@ SHELL = [
         blocks=[
             P("After you sign in, with a password or single sign-on, and after the setup wizard, Agile Planner opens on **Dashboards**. Search is in the top bar. The left navigation has:"),
             TABLE(["Entry", "What it opens"], [
-                ["**Dashboards**", "Your home dashboard, or [My overview](#my-overview) while you have none"],
+                ["**Dashboards**", "The dashboard you had open last, or [My overview](#my-overview) until you open one"],
                 ["**My work**", "[Your own overview](#my-work): what is assigned to you, your timesheet and calendar"],
                 ["**All work items**", "Every work item you can open, in every space, to [search and filter](search-and-filters.html)"],
                 ["**Teams**", "Your teams, and your organization's"],
