@@ -73,7 +73,7 @@ TIMELINE = [
             UL([
                 "**Today** scrolls to today. The zoom is a stepper: **−** shows more time, **+** less, through **Days**, **Weeks**, **Months** and **Quarters**. **Fit all** picks the zoom at which everything drawn fits and opens at its first day.",
                 "Quick filters sit under the fields and work as on other boards.",
-                "The **⋯** menu holds **Export CSV**, **Export PNG**, **Timeline settings** and **Keys and linking**.",
+                "The **⋯** menu holds **Copy link to this view**, **Export CSV**, **Export PNG**, **Timeline settings** and **Keys and linking**.",
                 "The fields about the drawing are on wider screens, where the time axis is. On a phone each row shows its dates under its summary.",
             ]),
             SHOT("timeline-layers.png", "The view line with the Layers menu open: dependency lines, Show done, Sprints and releases, Weekends, When work really happened"),
@@ -91,7 +91,7 @@ TIMELINE = [
             ]),
             SHOT("timeline-worked.png", "Outlined bars for items without planned dates, drawn from their history"),
             H("Share a view"),
-            P("On the Timeline tab your view is part of the page's address: the zoom, the grouping, the lines, the layers and the quick filters. Copy the address to send someone the timeline as you see it. It opens that way for them, with the items they may see. The address never holds an item's name or values."),
+            P("On the Timeline tab your view is part of the page's address: the zoom, the grouping, the lines, the layers and the quick filters. Choose **Copy link to this view** in the **⋯** menu, or copy the address, to send someone the timeline as you see it. It opens that way for them, with the items they may see. The address never holds an item's name or values."),
             H("Settings"),
             P("Board admins (**Change and delete boards**) open **Timeline settings** in the **⋯** menu to choose the date fields bars run between (**Bars start at**, **Bars end at**: Start date and End date, or custom date fields), the grouping, the default zoom and the [dependency line settings](timeline-lines.html#line-settings). The board's name, query, sharing and quick filters are in the board's settings, as for other boards. Saving raises `board.planning.update`, which a policy can refuse."),
             SHOT("planning-board-settings.png", "The Timeline settings dialog"),
