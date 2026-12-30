@@ -1437,6 +1437,7 @@ window.VC_NEW = {
    "pin-a-kee-agent": "2026-12-14"
   },
   "wiki/docs/spaces.html": {
+   "add-people-from-the-spaces-menu": "2026-12-30",
    "archive-or-delete": "2026-12-02",
    "check-why-someone-can-see-a-page": "2026-12-03",
    "details": "2026-12-02",
