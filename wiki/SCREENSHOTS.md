@@ -206,6 +206,8 @@ realistic but fictional names and figures rather than real people's data.
       A published page at full width on a large screen
 - [ ] `editor-heading-numbers.png`
       A page with numbered headings and a numbered table of contents
+- [ ] `editor-table-fits.png`
+      A table on a Narrow page: the titles of Planner items wrap inside their boxes
 
 ## Blocks and macros
 
@@ -601,10 +603,8 @@ realistic but fictional names and figures rather than real people's data.
       A whiteboard with a page card and a work item card; the selected item's details are open
 - [ ] `links-date-picker.png`
       The picker with Date and time chosen: December 2026, a time of day, and Today, Tomorrow and Next week
-- [ ] `links-written-date.png`
-      A reader clicking a date that was written as text: its day in the calendar
 - [ ] `links-date-reader.png`
-      A reader clicking a date and time: the day in the calendar and the reader's own time
+      Dates on a published page: plain words in the text
 - [ ] `links-phone.png`
       On a phone: a work item's details, and the date and time picker
 

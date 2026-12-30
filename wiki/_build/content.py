@@ -29,6 +29,8 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Pages", "[Tables fit the page](editor.html#tables), on Narrow pages too: long text and code wrap, and a Planner item or page link keeps its box and wraps its title inside it. Pages already published change by themselves."),
+    ("2026-12-30", "Pages", "[Dates on published pages](links-and-dates.html#dates-and-times), and in comments, Q&A and event descriptions, are now plain text in the same font and size as the words around them, without the calendar symbol. The calendar opens only in the editor."),
     ("2026-12-30", "Kee", "Ask Kee how to add someone to a space and it now starts with the quick way, [Add people](spaces.html#add-people-from-the-spaces-menu) in the space's **⋯** menu. **Show me** highlights each step there."),
     ("2026-12-30", "Sign-in", "Fixed: an authenticator app set up for the Wiki now names the entry **Wiki** (or your installation's own app name) instead of Depotex, so entries of several products can be told apart. Entries made before keep their name; rename them in the app. See [Two-step verification](two-step-verification.html#set-it-up)."),
     ("2026-12-30", "Spaces", "New: space admins can [add people and groups with a role](spaces.html#add-people-from-the-spaces-menu) straight from the **⋯** menu of a space in the **Spaces** menu, several at a time."),

@@ -199,7 +199,7 @@ USER_C = [
             P("Every item of a **Checklist** is a task. A task can name who does it and when it is due, and a **Task report** block lists tasks from many pages: the open tasks of a project, or each reader's own."),
 
             H("Dates"),
-            P("A date is a day written as a small chip that every reader sees in their own language and date format. Insert one with **/date**, **Insert → Date and time**, or by typing `//` at the start of a line or after a space; click it later to change it. It can carry a time too: see [Dates and times](links-and-dates.html#dates-and-times)."),
+            P("A date is a day that every reader sees in their own language and date format, as plain words in the text. Insert one with **/date**, **Insert → Date and time**, or by typing `//` at the start of a line or after a space; click it later in the editor to change it. It can carry a time too: see [Dates and times](links-and-dates.html#dates-and-times)."),
             SHOT("links-date-picker.png", "The date and time picker, with Today, Tomorrow and Next week"),
             P("Dates can be from 1900 to 2200. In a page downloaded as Word or PDF, a date is written in the language of the person downloading it."),
 
@@ -250,7 +250,7 @@ USER_C = [
                 ["Pages, blog posts and templates", "Yes, with **[[** to search", "Yes"],
                 ["Page comments, written with **Formatting**", "Yes, with **[[** to search", "Yes"],
                 ["Q&A questions and answers", "Yes, with **[[** to search", "Yes"],
-                ["The plain comment box, Q&A comments, whiteboard comments and the description of a calendar event", "Yes: paste the address", "Dates written as text"],
+                ["The plain comment box, Q&A comments, whiteboard comments and the description of a calendar event", "Yes: paste the address", "Type them as text"],
                 ["Whiteboards", "As cards", "Type them as text"],
             ]),
 
@@ -311,11 +311,9 @@ USER_C = [
                 "A **time** alone is shown as it was written, with no time zone.",
                 "Dates can be from 1900 to 2200.",
             ]),
-            P("Dates you wrote as text are dates too, on pages that are already published as well: `2026-12-15`, `15 Dec 2026`, `December 15, 2026`, `15-Dec-2026` or `15.12.2026`, with English or German month names. The words stay as you wrote them. Readers click one to see the calendar; in the editor, clicking one opens the picker to choose another day."),
-            SHOT("links-written-date.png", "A reader clicking a date that was written as text: its day in the calendar"),
-            P("A date such as `03/04/2026` stays plain text, because it is a different day in different countries. So does a date without its year, in code or in the words of a link."),
-            P("Readers can click a date to see its day in a calendar, and for a moment also their own time and the time where it was written. Looking never changes the page."),
-            SHOT("links-date-reader.png", "A reader clicking a date and time: the day in the calendar and the reader's own time"),
+            P("On a published page a date or time is plain text, in the same font and size as the words around it. There is nothing to click: the calendar is only in the editor."),
+            SHOT("links-date-reader.png", "Dates on a published page: plain words in the text"),
+            P("A date you typed as text stays exactly as you wrote it. In the editor you can click it to pick another day from the calendar, when it is written as `2026-12-15`, `15 Dec 2026`, `December 15, 2026`, `15-Dec-2026` or `15.12.2026`, with English or German month names. A date such as `03/04/2026` can't be picked this way, because it is a different day in different countries. Nor can a date without its year, in code or in the words of a link."),
             P("In a [task](tasks.html), the first date picked from the calendar is its due date; a date written as text is not. With a time, the task shows as overdue from that moment; task reports and alerts go by the day."),
 
             H("On a phone"),
