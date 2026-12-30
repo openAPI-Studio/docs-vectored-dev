@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "Sessions on a whiteboard: one person can lead (only they run the timer, voting, private mode and Follow me), names on notes can be hidden for everyone, voted-on notes can be sorted by their votes, a session summary can be saved to the history, and each person can switch on a sound for the end of the timer; see [Leading a session](whiteboards.html#leading-a-session)."),
     ("2026-12-30", "Whiteboards", "Present a whiteboard frame by frame: each frame fills the screen, everyone on the board follows, with a laser pointer, the timer, a count of who follows and cheers that fly up on every screen; see [Presenting](whiteboards.html#presenting)."),
     ("2026-12-30", "Whiteboards", "Finding your way on a large whiteboard: find on the board with Ctrl+F, a map of the whole board to click in, and a list of the frames with small pictures that you can rename and reorder; see [Finding your way](whiteboards.html#finding-your-way)."),
     ("2026-12-30", "Whiteboards", "Reactions on any item (six marks, one of each per person, with counts), table columns you can make wider or narrower by dragging the line between them, and lines you can bend by dragging their middle; see [Reactions](whiteboards.html#reactions) and [Shapes, lines and tables](whiteboards.html#shapes-lines-and-tables)."),
