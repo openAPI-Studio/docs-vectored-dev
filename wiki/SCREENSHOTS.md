@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-483 screenshots. Save each one into `wiki/assets/` using the
+487 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -206,6 +206,14 @@ realistic but fictional names and figures rather than real people's data.
       A published page at full width on a large screen
 - [ ] `editor-heading-numbers.png`
       A page with numbered headings and a numbered table of contents
+- [ ] `editor-table-width.png`
+      The Table width menu: Fit to page and Keep my column widths
+- [ ] `editor-table-wide.png`
+      A table with many columns: Open wide above it, the first column stays in place
+- [ ] `editor-table-blocks.png`
+      A database, a calendar and a diagram in the cells of a table on a Narrow page
+- [ ] `editor-table-phone.png`
+      A six-column table on a phone, a card for each row
 - [ ] `editor-table-fits.png`
       A table on a Narrow page: the titles of Planner items wrap inside their boxes
 

@@ -1308,7 +1308,15 @@ USER_A = [
 
             H("Tables"),
             P("**Insert table** adds a table with a header row. With the cursor in it, the **Table** tools add a row below or a column after, delete rows, columns or the table, turn the header row on or off, and merge or split cells. For sums and other calculations use a **Spreadsheet table**; see [Blocks and macros](macros.html#spreadsheet-tables)."),
-            P("A table fits the width of the page, on **Narrow** pages too. Long text wraps, a [live link](links-and-dates.html) or Planner item keeps its box and wraps its title inside it, and code wraps. Only a table with more columns than there is room for, or with wider columns you set yourself, scrolls sideways."),
+            P("A table fits the width of the page, on **Narrow** pages too. Long text wraps, a [live link](links-and-dates.html) or Planner item keeps its box and wraps its title inside it, and code wraps."),
+            P("**Table width** in the Table tools says what happens to columns you drag. **Fit to page** (the default) keeps each column's share of the page's width. **Keep my column widths** draws them exactly as dragged, and a table wider than the page scrolls sideways. A spreadsheet table always keeps its widths."),
+            SHOT("editor-table-width.png", "The Table width menu: Fit to page and Keep my column widths"),
+            P("From eight columns, the text is a little smaller, except on **Full width** pages. When the columns still don't fit, the table scrolls sideways with its first column in place, and readers can choose **Open wide** to see it over the whole window."),
+            SHOT("editor-table-wide.png", "A table with many columns: Open wide above it, the first column stays in place"),
+            P("**Blocks in a cell** take the width of their column. Lists of Planner items and reports stack under one another, a database shows its first entries as a list, a calendar shows what is coming up, a form shows a button that opens it, and a dashboard shows its first figures. Diagrams are drawn smaller; **Open large** shows a diagram, dashboard, HTML block or plugin block over the whole window."),
+            SHOT("editor-table-blocks.png", "A database, a calendar and a diagram in the cells of a table on a Narrow page"),
+            P("On a phone, a table with four or more columns and a header row is drawn as one card for each row: the first cell is the card's title, and each other value stands beside its column's name. A table with merged cells or without a header row scrolls sideways instead."),
+            SHOT("editor-table-phone.png", "A six-column table on a phone, a card for each row"),
             SHOT("editor-table-fits.png", "A table on a Narrow page: the titles of Planner items wrap inside their boxes"),
 
             H("Images and videos"),
