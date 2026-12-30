@@ -148,7 +148,7 @@ TIMELINE_LINES = [
             SHOT("deps-timeline-lines.png", "A planning board with dependency lines: a red line in conflict, an amber dashed one at risk, faint healthy lines and a stub to another space"),
             P("Lines are drawn on screens 768 px wide and up. On a phone, each tree row carries a badge such as \"2 in, 1 out\" instead."),
             H("Which lines are drawn"),
-            P("The **Lines** control in the toolbar chooses:"),
+            P("Under **Layers** in the view line, **Dependency lines** chooses:"),
             UL([
                 "**All**: every dependency of the rows in view.",
                 "**Off track**: only dependencies in conflict or at risk.",
@@ -215,7 +215,7 @@ TIMELINE_LINES = [
             H("Flagged bars"),
             P("A bar whose item is flagged (blocked) shows a small flag, and its name says \"Flagged\"."),
             H("Line settings"),
-            P("Board admins open **Planning board settings** and set, under **Dependency lines**:"),
+            P("Board admins open **Timeline settings** (in the timeline's **⋯** menu) and set, under **Dependency lines**:"),
             TABLE(["Setting", "What it does"], [
                 ["**Lines shown at first**", "**Automatic**, **All**, **Off track** or **Selected**, for people who haven't chosen on this board. Automatic draws all lines, or only those off track on a crowded board"],
                 ["**Tight below (days of slack)**", "A dependency with less slack than this is at risk. 0 to 30; 0 never warns. 2 until set"],
@@ -223,7 +223,7 @@ TIMELINE_LINES = [
                 ["**Show lines of finished dependencies**", "Whether done lines show at first"],
             ]),
             P("The last two apply to this board only: its lines, its warnings and its CSV export. The [dependency board](dependency-board.html) and search use the standard rule, so a line can read at risk on a timeline and healthy in the List."),
-            SHOT("deps-timeline-line-settings.png", "Planning board settings: the Dependency lines section"),
+            SHOT("deps-timeline-line-settings.png", "Timeline settings: the Dependency lines section"),
             H("Row warnings"),
             P("A row's red dependency warning follows the same rule as the lines: the row warns when one of its dependencies is in conflict because of the order of the dates. It clears once the item waited on is done. Two bars taken only from the same sprint are shown at risk instead of with a warning."),
             H("Export"),

@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Timeline", "The Timeline has a new view line: **Grouped by** for your own view, a **Layers** menu (dependency lines, sprints and releases, weekends), the zoom as a stepper, **Fit all**, and the exports and settings in one menu. **Without dates** lists the items that can't be drawn yet, **When work really happened** draws them from their history, and the view is kept in the page's address so a link opens on it. What was called a planning board in the app is now called a timeline. See [Timeline](planning-board.html#the-view-line)."),
     ("2026-12-30", "API", "Fixed: a priority sent by its name (`High`) was saved as that text instead of the option. The [REST API](rest-api.html#create-a-work-item-with-its-fields) page now shows how to create a work item with its fields, with an example value for each field type."),
     ("2026-12-30", "Plugins", "Fixed: the switch that turns a whole plugin on in a space switched its parts one by one, so a plugin with many parts took a while, and a refusal could leave it half on. All its parts now change together, or none do."),
     ("2026-12-30", "Dashboards", "Fixed: in charts of plugins' gadgets, names didn't stand under their bars and could overlap."),

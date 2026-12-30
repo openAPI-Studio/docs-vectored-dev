@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-448 screenshots. Save each one into `planner/assets/` using the
+452 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -435,18 +435,26 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `item-templates-menu.png`
       New from template in the table view
 
-## Planning board
+## Timeline
 
-- [ ] `planning-board-overview.png`
-      The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
+- [x] `planning-board-overview.png`
+      The Timeline tab: the view line, the tree, bars on the weeks axis, sprint bands and a dependency line
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
       The dates dialog of a row
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
+- [x] `timeline-layers.png`
+      The view line with the Layers menu open: dependency lines, Show done, Sprints and releases, Weekends, When work really happened
+- [x] `timeline-without-dates.png`
+      The Without dates list with Set dates on each item
+- [x] `timeline-blank.png`
+      A timeline none of whose items has dates, with the two ways on
+- [x] `timeline-worked.png`
+      Outlined bars for items without planned dates, drawn from their history
 - [ ] `planning-board-settings.png`
-      The planning board settings dialog
+      The Timeline settings dialog
 
 ## Dependencies
 
@@ -475,7 +483,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `deps-timeline-focus.png`
       Focus mode: only the rows of one chain, with the strip and Show all rows
 - [ ] `deps-timeline-line-settings.png`
-      Planning board settings: the Dependency lines section
+      Timeline settings: the Dependency lines section
 
 ## Dependency board
 

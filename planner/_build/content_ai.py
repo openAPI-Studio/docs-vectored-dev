@@ -391,7 +391,7 @@ AI = [
                 ["`create_calendar_event`, `update_calendar_event`, `delete_calendar_event`", "Adds, changes or deletes an event people made. Sprints and releases are changed as such, not as events"],
                 ["`list_time_off`, `set_time_off`", "Your own days off; adds one or takes it back. Nobody sets someone else's"],
                 ["`set_reminder`", "Reminds you of an event or takes the reminder back. With Kee inside Agile Planner only"],
-                ["`get_plan`", "A [planning board](planning-board.html) as text: its rows with their dates, what waits for what, and the sprints and releases of that time"],
+                ["`get_plan`", "A [timeline](planning-board.html) as text: its rows with their dates, what waits for what, the sprints and releases of that time, and how many items have no dates. It can group the rows another way for the answer, list the items without dates, and add when work on each row really happened"],
                 ["`move_plan_dates`", "Moves the dates of an item on a planning board"],
             ]),
             H("Retros, reviews and story maps"),
