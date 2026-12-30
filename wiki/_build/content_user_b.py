@@ -833,6 +833,17 @@ USER_B = [
             P("Lag, a note and the other details of a dependency are edited in Planner. A line to anything that isn't a Planner card is only a line."),
             SHOT("whiteboard-planner-dependencies.png", "Four Planner cards joined by lines in the colours of their dependencies: on track, in conflict and at risk"),
 
+            H("Sprint frames"),
+            P("A frame you add from a sprint with **Keep in step** is that sprint's frame. Put two or three side by side, with the backlog beside them, and plan by dragging."),
+            UL([
+                "**Drag to move.** Drop a Planner card into a sprint's frame and its item moves to that sprint in Planner at once. A message confirms it with **Undo**, which moves the item back to the sprint it came from, or to the backlog, and the card back to its place.",
+                "**Capacity.** The frame's bar adds up the story points on its cards. When the sprint has a capacity in points in Planner, the bar shows the points against it and turns red with the amount it is over.",
+                "**When Planner says no.** If Planner refuses the move, for example because you may not plan sprints on that board, the card goes back where it was and the message says why.",
+            ]),
+            P("Only a card you drop yourself moves its item. Cards that **Refresh** places, and cards other people move, change nothing in Planner on your behalf. Dragging a card out of a sprint's frame onto the empty board leaves the item in its sprint."),
+            NOTE("Sprint frames need a link that allows planning sprints. After the update that brings this, a Planner administrator chooses **Update access** for the linked wiki once more, and people connect to Planner again."),
+            SHOT("whiteboard-planner-sprint-frames.png", "Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped"),
+
             H("Templates and copies"),
             P("**Save as template** (⋯ menu, space admins) makes a whiteboard template of the space: new whiteboards can start from it under **This space's templates**. **Duplicate** makes a copy beside the board, with its images. Images aren't part of a template."),
 

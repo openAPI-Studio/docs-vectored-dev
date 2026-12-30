@@ -222,9 +222,26 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">Four Planner cards joined by lines in the colours of their dependencies: on track, in conflict and at risk</figcaption>
       </figure>
-      <h2 id="templates-and-copies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">21. Templates and copies</h2>
+      <h2 id="sprint-frames" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">21. Sprint frames</h2>
+      <p class="text-muted mb-4">A frame you add from a sprint with <strong class="text-text">Keep in step</strong> is that sprint's frame. Put two or three side by side, with the backlog beside them, and plan by dragging.</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Drag to move.</strong> Drop a Planner card into a sprint's frame and its item moves to that sprint in Planner at once. A message confirms it with <strong class="text-text">Undo</strong>, which moves the item back to the sprint it came from, or to the backlog, and the card back to its place.</li><li><strong class="text-text">Capacity.</strong> The frame's bar adds up the story points on its cards. When the sprint has a capacity in points in Planner, the bar shows the points against it and turns red with the amount it is over.</li><li><strong class="text-text">When Planner says no.</strong> If Planner refuses the move, for example because you may not plan sprints on that board, the card goes back where it was and the message says why.</li></ul>
+      <p class="text-muted mb-4">Only a card you drop yourself moves its item. Cards that <strong class="text-text">Refresh</strong> places, and cards other people move, change nothing in Planner on your behalf. Dragging a card out of a sprint's frame onto the empty board leaves the item in its sprint.</p>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">Sprint frames need a link that allows planning sprints. After the update that brings this, a Planner administrator chooses <strong class="text-text">Update access</strong> for the linked wiki once more, and people connect to Planner again.</p></div>
+      <figure class="shot mb-6">
+        <img src="../assets/whiteboard-planner-sprint-frames.png" alt="Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">whiteboard-planner-sprint-frames.png</p>
+          <p class="text-xs text-muted max-w-md">Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped</figcaption>
+      </figure>
+      <h2 id="templates-and-copies" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">22. Templates and copies</h2>
       <p class="text-muted mb-4"><strong class="text-text">Save as template</strong> (⋯ menu, space admins) makes a whiteboard template of the space: new whiteboards can start from it under <strong class="text-text">This space's templates</strong>. <strong class="text-text">Duplicate</strong> makes a copy beside the board, with its images. Images aren't part of a template.</p>
-      <h2 id="the-whiteboard-block" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">22. The whiteboard block</h2>
+      <h2 id="the-whiteboard-block" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">23. The whiteboard block</h2>
       <p class="text-muted mb-4">Show a whiteboard inside a page: in the <a href="editor.html" class="text-cta hover:underline">editor</a>, type <strong class="text-text">/whiteboard</strong>, pick a whiteboard of the space and its height, and optionally a frame. Readers see the board's latest picture and <strong class="text-text">Open the whiteboard</strong>. A reader who may not see the board, or a board that was deleted, shows nothing.</p>
       <figure class="shot mb-6">
         <img src="../assets/whiteboard-block.png" alt="A page with a whiteboard block: the board&#x27;s picture and a link to open it" loading="lazy"
@@ -238,7 +255,7 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">A page with a whiteboard block: the board's picture and a link to open it</figcaption>
       </figure>
-      <h2 id="read-only-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">23. Read-only view</h2>
+      <h2 id="read-only-view" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">24. Read-only view</h2>
       <p class="text-muted mb-4">Viewers and guests see a read-only view: the board as last saved, with pan, zoom, the items list, comments (for those who may comment), history and downloads. It refreshes every 30 seconds while open. Visitors of a public space who aren't signed in see the board, its picture and its comments, but not its history or downloads; signing in shows those.</p>
       <figure class="shot mb-6">
         <img src="../assets/whiteboard-read-view.png" alt="The read-only view of a whiteboard" loading="lazy"
@@ -252,11 +269,11 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The read-only view of a whiteboard</figcaption>
       </figure>
-      <h2 id="the-items-list-and-keyboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">24. The items list and keyboard</h2>
+      <h2 id="the-items-list-and-keyboard" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">25. The items list and keyboard</h2>
       <p class="text-muted mb-4">The list button in the zoom bar opens <strong class="text-text">Items on this whiteboard</strong>: everything on the board in reading order, frame by frame and row by row, with what each item is, who made a note and where its arrows go. <strong class="text-text">Find an item</strong> searches it. Choose an item to go to it. With a keyboard, the arrow keys move from item to item and select it on the board, and <strong class="text-text">Enter</strong> writes in it.</p>
       <div class="tbl-wrap"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>V H P M S E N R L T F C K</td><td>Pick a tool (see <a href="#tools" class="text-cta hover:underline">Tools</a>)</td></tr><tr><td>Space (held)</td><td>Hand, while held</td></tr><tr><td>Arrows (Shift for further)</td><td>Move the selected items</td></tr><tr><td>Enter or F2</td><td>Write in the selected item</td></tr><tr><td>Delete</td><td>Delete the selected items</td></tr><tr><td>Ctrl+Z, Ctrl+Shift+Z</td><td>Undo and redo your own changes</td></tr><tr><td>Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+D</td><td>Select all, copy, paste, duplicate</td></tr><tr><td>Ctrl+G (Shift to ungroup), Ctrl+Shift+L</td><td>Group, lock</td></tr><tr><td>] and [ (Ctrl for front or back)</td><td>Stacking order</td></tr><tr><td>Enter, Tab on a mind map</td><td>Add a sibling, a child</td></tr></tbody></table></div>
       <p class="text-muted mb-4">Screen readers announce when someone else changes or removes the item you have selected. On a Mac, use Cmd instead of Ctrl.</p>
-      <h2 id="on-a-phone" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">25. On a phone</h2>
+      <h2 id="on-a-phone" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">26. On a phone</h2>
       <p class="text-muted mb-4">On a phone the toolbar keeps <strong class="text-text">Select</strong>, <strong class="text-text">Hand</strong>, <strong class="text-text">Pen</strong>, <strong class="text-text">Sticky note</strong>, <strong class="text-text">Shape</strong>, <strong class="text-text">Text</strong> and undo at the bottom, and the header's comments, history and facilitation move into the ⋯ menu. Pinch to zoom and drag with two fingers to move around; view, pan, add and edit notes and draw with your finger. The items list opens as a sheet from the bottom, and the item you pick shows above it.</p>
       <figure class="shot mb-6">
         <img src="../assets/mobile-whiteboard.png" alt="A whiteboard on a phone: the seven tools at the bottom and the zoom bar" loading="lazy"
@@ -282,9 +299,9 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The items list as a bottom sheet on a phone, with the picked note shown above it</figcaption>
       </figure>
-      <h2 id="who-can-do-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">26. Who can do what</h2>
+      <h2 id="who-can-do-what" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">27. Who can do what</h2>
       <div class="tbl-wrap"><table><thead><tr><th>You are</th><th>View</th><th>Comment</th><th>Draw and facilitate</th><th>Make, save as template, delete</th></tr></thead><tbody><tr><td>Viewer (and guests)</td><td>Read-only view, history and downloads</td><td>No</td><td>No</td><td>No</td></tr><tr><td>Public visitor, not signed in</td><td>Read-only view, without history or downloads</td><td>No</td><td>No</td><td>No</td></tr><tr><td>Commenter</td><td>Read-only view</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Editor</td><td>Live</td><td>Yes</td><td>Yes</td><td>Make and delete; templates need a space admin</td></tr><tr><td>Admin</td><td>Live</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
-      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">27. Limits</h2>
+      <h2 id="limits" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">28. Limits</h2>
       <div class="tbl-wrap"><table><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody><tr><td>Items on a whiteboard</td><td>20,000</td></tr><tr><td>Images on a whiteboard</td><td>500</td></tr><tr><td>Text in one item</td><td>2,000 characters</td></tr><tr><td>People on a whiteboard at once</td><td>50 on each server, 3 connections each</td></tr><tr><td>Automatic versions</td><td>Kept 30 days, at most 200 per board; named versions are kept</td></tr><tr><td>Votes each in a round</td><td>20</td></tr><tr><td>A timer</td><td>Up to 4 hours</td></tr></tbody></table></div>
       <p class="text-muted mb-4">A whiteboard that reaches its item or image limit, or grows too large to read, stops taking changes and says why. It keeps showing the board as it was last read. An editor can reset it from <strong class="text-text">History</strong>: to one of its versions, or with <strong class="text-text">Reset the board to how it was last shown</strong> when there is none to pick. A board that can still be read is kept as a version first. Notes hidden by private mode come back blank after a reset to how the board was last shown.</p>
       <p class="text-muted mb-4">A whiteboard too complex to download (thousands of large shapes or long texts) answers <strong class="text-text">This whiteboard is too complex to export</strong>: download one of its frames instead. Its picture in pages and lists is still drawn, as far as it goes. Drawing pictures on request is limited per person (about 30 a minute) and per server, so a very busy server may ask you to try again in a moment.</p>
