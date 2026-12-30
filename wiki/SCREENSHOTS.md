@@ -456,7 +456,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `whiteboard-read-view.png`
       The read-only view of a whiteboard
 - [ ] `mobile-whiteboard.png`
-      A whiteboard on a phone: the seven tools at the bottom and the zoom bar
+      A whiteboard on a phone: the tools at the bottom and the zoom bar
 - [ ] `mobile-whiteboard-items.png`
       The items list as a bottom sheet on a phone, with the picked note shown above it
 
@@ -571,7 +571,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `mobile-calendar.png`
       My calendar on a phone: the calendars as chips, the month with dots, and the selected day's events listed below
 - [ ] `mobile-whiteboard.png`
-      A whiteboard on a phone: the seven tools at the bottom and the zoom bar
+      A whiteboard on a phone: the tools at the bottom and the zoom bar
 - [ ] `phone-gallery.png`
       A gallery on a phone: two columns of images
 - [ ] `phone-task-report.png`

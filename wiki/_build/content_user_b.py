@@ -990,8 +990,8 @@ USER_B = [
             P("Screen readers announce when someone else changes or removes the item you have selected. On a Mac, use Cmd instead of Ctrl."),
 
             H("On a phone"),
-            P("On a phone the toolbar keeps **Select**, **Hand**, **Pen**, **Sticky note**, **Shape**, **Text** and undo at the bottom, and the header's comments, history and facilitation move into the ⋯ menu. Pinch to zoom and drag with two fingers to move around; view, pan, add and edit notes and draw with your finger. The items list opens as a sheet from the bottom, and the item you pick shows above it."),
-            SHOT("mobile-whiteboard.png", "A whiteboard on a phone: the seven tools at the bottom and the zoom bar"),
+            P("On a phone the toolbar keeps **Select**, **Hand**, **Pen**, **Sticky note**, **Shape**, **Text**, **More tools** and undo at the bottom. **More tools** (⋯ at the end of the row) opens a sheet with the rest: highlighter, smart shape, eraser, line, frame, comment, laser, **Image or file**, **Page link**, **Table** and redo. The header's buttons move into its ⋯ menu: items, frames, find, comments, history, **Planner**, **Present**, facilitation, the template library and import. A selected Planner card shows one button with its key and status; tap it to change the status, assignee and estimate in a sheet from the bottom. Pinch to zoom and drag with two fingers to move around; view, pan, add and edit notes and draw with your finger. The items list opens as a sheet from the bottom, and the item you pick shows above it."),
+            SHOT("mobile-whiteboard.png", "A whiteboard on a phone: the tools at the bottom and the zoom bar"),
             SHOT("mobile-whiteboard-items.png", "The items list as a bottom sheet on a phone, with the picked note shown above it"),
 
             H("Who can do what"),
@@ -1755,7 +1755,7 @@ USER_B = [
             SHOT("mobile-calendar.png", "My calendar on a phone: the calendars as chips, the month with dots, and the selected day's events listed below"),
             H("Whiteboards"),
             P("On a phone a [whiteboard](whiteboards.html) keeps seven tools at the bottom (select, hand, pen, sticky note, shape, text and undo), and comments, history and facilitation are in the ⋯ menu. Pinch to zoom, add and edit notes and draw with your finger. **Items on this whiteboard** opens as a sheet from the bottom."),
-            SHOT("mobile-whiteboard.png", "A whiteboard on a phone: the seven tools at the bottom and the zoom bar"),
+            SHOT("mobile-whiteboard.png", "A whiteboard on a phone: the tools at the bottom and the zoom bar"),
             H("Galleries and task reports"),
             P("A [gallery](files-and-attachments.html#gallery) shows two columns on a phone; tap an image to see it full screen and swipe to the next one. A [task report](tasks.html#task-report) fits the phone's width too, each task with its due date, assignee and page."),
             SHOT("phone-gallery.png", "A gallery on a phone: two columns of images"),
