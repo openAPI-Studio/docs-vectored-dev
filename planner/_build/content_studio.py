@@ -145,7 +145,7 @@ STUDIO = [
                 "A test is not use: it doesn't add to the Kee agent's [usage numbers](kee-agents-share.html#usage) and doesn't put it under **Recently used**.",
                 "Nothing is changed in **Try it**, and Kee never proposes changes there, even when the Kee agent has change actions. While it has one, a line under **Try it** says so; in Ask Kee the same Kee agent proposes its changes and the person applies them.",
                 "\"Today\" and \"this week\" mean your own day and week in a test, as in Ask Kee.",
-                "**Stop** ends an answer you don't want to wait for; **Start over** clears the conversation.",
+                "**Stop** (or **Esc**, also from the question box) ends an answer you don't want to wait for; **Start over** clears the conversation.",
                 "On a phone or a narrow window, **Show** switches between the settings and the test conversation.",
             ]),
             H("Draft, published and versions"),
