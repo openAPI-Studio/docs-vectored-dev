@@ -401,6 +401,7 @@ AI = [
                 ["`add_marker`", "Names a day on a timeline, or removes a marker"],
                 ["`shift_plan_dates`", "Moves several rows by a number of days, or gives them the same dates, and says which rows stayed and why. Needs Pro"],
                 ["`create_what_if_plan`", "Makes a what-if plan on a timeline. No work item changes. Needs Pro"],
+                ["`schedule_timeline`", "[Schedule for me](planning-board.html#schedule-for-me): proposes dates for a timeline's open items by the rules you name and keeps them as a new what-if plan. No work item changes. Needs Pro"],
                 ["`change_what_if_plan`", "Moves items inside a what-if plan by days or to given dates, takes changes back, renames the plan or shares it. No work item changes: applying a plan is done by a person on the Timeline. Needs Pro"],
                 ["`delete_what_if_plan`", "Deletes a what-if plan with its changes for good. No work item changes. Needs Pro"],
             ]),

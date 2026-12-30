@@ -153,6 +153,18 @@ TIMELINE = [
             ]),
             P("A plan is yours alone until you share it. **Name and sharing** offers **Only me**, everyone who can open the timeline **to look**, or everyone who can plan on it **to change**. Others see only the work items they may see anyway; changes to items they can't see are counted, not shown. The maker and people who manage the board can rename, share and delete a plan. Deleting a plan changes no work item."),
             NOTE("AI agent accounts can make and change what-if plans. They can never apply one: a person does that."),
+            H("Schedule for me"),
+            P("With a **Pro** licence, **Schedule for me** proposes dates for the open items that have none. It is beside the plan tabs, and on the card of a timeline without any dates. The proposal is always a new [what-if plan](#what-if-plans): no work item changes until you apply it."),
+            SHOT("timeline-schedule.png", "The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules"),
+            UL([
+                "**Nothing starts before**: the first day anything may start. Today, unless you choose another day.",
+                "**Days for an item without dates**: how long each item is, 1 to 60 days. An item that has dates keeps its length.",
+                "**What to place**: the open items without dates, or also items that have dates and are not started. Items in progress, done items and parents stay where they are.",
+                "**An item starts after what it waits for**: dependencies are kept, with their gap. Items that wait for each other in a loop are not placed.",
+                "**Working days only**: nothing starts or ends on a weekend or a day off, and lengths count working days.",
+                "**Nobody has more items at once than**: an item waits until its assignee has room. Work that stays where it is takes room too.",
+            ]),
+            P("Items are placed in the backlog's order, at most 500 at a time. A message says how many were placed and how many could not be. The new plan opens: look at it, move what you like, [compare](#what-if-plans) it with the live plan and apply what you want."),
             H("Change several rows at once"),
             P("With a **Pro** licence, choose **Change several rows** in the **⋯** menu and tick the rows. **Earlier** and **Later** move them by the number of days you type; **Set dates** gives all of them the same start and end. Up to 100 rows at a time."),
             UL([
