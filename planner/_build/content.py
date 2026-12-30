@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Work items", "**New work item** has a new look: fields are filled in the way they are on an item, in two columns, and the description has the full editor. Groups, work items, releases, checklists and custom sprint fields can now be filled in there too, and **Create** marks the required fields that are still empty. See [Creating a work item](work-items.html#creating-a-work-item)."),
     ("2026-12-30", "Tests", "Rate how [risky](test-risks.html) a story is and test what matters first: tests by risk in a round and in the run window, the risks of a release with how far each is tested, and who went ahead with one and why. Off in every space until somebody switches it on. Update the Planner Tests plugin to 1.10.0."),
     ("2026-12-30", "Tests", "Test a story by its [conditions](test-risks.html#conditions): take what must be true from the description, link tests to each line, and see in **Coverage** which conditions no test shows. Off until switched on."),
     ("2026-12-30", "Tests", "Write in a plan what you test, how and when it is done, and end it with a [closing report](test-closing.html) that fills itself in and that the people you name approve. An approved report can't be changed. Off until switched on."),

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-445 screenshots. Save each one into `planner/assets/` using the
+447 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -176,7 +176,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page-phone.png`
       A work item's page on a phone: the status, the work type, parent and first fields, then the description, in one column
 - [x] `item-create.png`
-      The New work item dialog with its Fields menu
+      New work item: the summary, the description with its editor, and the fields in two columns, with the people to choose as Assignee open
+- [x] `item-create-required.png`
+      Two required fields marked in red after Create, and how many there are to fill in beside the button
+- [x] `item-create-phone.png`
+      New work item on a phone: components open from the bottom of the screen
 - [x] `item-move-asks.png`
       Moving an item to Done: a required root cause and resolution, and an optional comment
 - [x] `item-locked.png`
@@ -453,7 +457,7 @@ realistic but fictional names and figures rather than real people's data.
       The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links
 - [ ] `deps-dependency-dialog.png`
       The dependency dialog: the relation, the item picker, the four timing sentences, lead or lag, Warn only or Push dates, and the note
-- [ ] `deps-create-waits-for.png`
+- [x] `deps-create-waits-for.png`
       New work item with the Waits for row
 
 ## Timeline lines
