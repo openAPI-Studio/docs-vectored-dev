@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Tests", "Every run of your pipeline's automated tests can become a round of its own: what newly fails, what still fails, what is unsteady and what was fixed, with one bug for all tests that fail for the same reason. See results by folder of the code, compare runs, put them beside the tests people run for a release, and follow them in the report **Code tests over time**. One test in the library can stand for a whole folder. Old rounds are cleaned up by themselves, or kept. A space admin switches it on under **Space setup → Tests**, after the Planner Tests plugin was updated to 1.9.0. See [Rounds for your code's tests](test-code-rounds.html)."),
     ("2026-12-30", "Tests", "Fixed: a results file with thousands of tests, some of them in it more than once, could stop part way and finish only at a later try. Update the Planner Tests plugin to 1.8.3."),
     ("2026-12-30", "System check", "Fixed: **Planner data integrity** no longer counts stored copies of a space's configuration that are older than the configuration. Planner replaces those by itself. The warning goes after the next check, which runs every week or when an administrator starts one."),
     ("2026-12-30", "System check", "Fixed: the hourly database check no longer leaves an error about `planner_status_migrations` in the database's log."),
