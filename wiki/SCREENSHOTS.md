@@ -412,9 +412,9 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `whiteboard-reactions.png`
       Three notes on a whiteboard with reaction counts under them, and the row of six marks under the selected note
 - [ ] `whiteboard-finding-your-way.png`
-      A large whiteboard with the frames list open on the side, the find bar at the top showing 2 of 5, and the map in the corner with the part on screen outlined
+      A whiteboard with the frames list open on the side and the find bar at the top showing 2 of 4, with the frame it found selected
 - [ ] `whiteboard-presenting.png`
-      A frame shown as a slide with the presentation bar under it: previous and next, the frame's name and 2 of 7, the laser pointer, the time left, 4 people follow, the six cheers and End
+      A frame shown as a slide with the presentation bar under it: previous and next, the frame's name and 2 of 9, the laser pointer, how many people follow, the six cheers and End
 - [ ] `whiteboard-facilitation.png`
       A retrospective being facilitated: the timer and voting in the bar, vote buttons on the notes, a note hidden until revealed, and the Facilitate panel
 - [ ] `whiteboard-session.png`
@@ -424,7 +424,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `whiteboard-shapes-lines-tables.png`
       Flowchart and software shapes, lines with different styles and ends, and two tables on a whiteboard
 - [ ] `whiteboard-icons.png`
-      The shapes panel with the icon search showing icons for cloud, and three icons placed on the board in different colours and sizes
+      The shapes panel with the icon search showing icons for cloud, and three icons placed on the board
 - [ ] `whiteboard-text-formatting.png`
       A note being written with the formatting bar above it, beside notes with bold words, a bulleted list, a struck-out line and a link
 - [ ] `whiteboard-planner-cards.png`
@@ -450,7 +450,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `whiteboard-template-library.png`
       The template library: the search field, the groups, and cards with a small picture of each layout
 - [ ] `whiteboard-file-cards.png`
-      A video card, a PDF card and a spreadsheet card on a whiteboard, with the video card selected and Play and Download at the top right
+      A video card, a PDF card and a CSV file card on a whiteboard, with the video card selected and Play and Download at the top right
 - [ ] `whiteboard-kee.png`
       Kee beside a whiteboard: the four things it can do, and a proposed grouping with Apply and Discard
 - [ ] `whiteboard-import.png`

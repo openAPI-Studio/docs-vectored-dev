@@ -747,7 +747,7 @@ USER_B = [
             ]),
             H("Finding your way"),
             P("Three tools help on a large whiteboard. Their buttons sit beside the zoom buttons at the bottom of the board; on a phone, **Frames** and **Find on this whiteboard** are in the ⋯ menu."),
-            SHOT("whiteboard-finding-your-way.png", "A large whiteboard with the frames list open on the side, the find bar at the top showing 2 of 5, and the map in the corner with the part on screen outlined"),
+            SHOT("whiteboard-finding-your-way.png", "A whiteboard with the frames list open on the side and the find bar at the top showing 2 of 4, with the frame it found selected"),
             UL([
                 "**Find on this whiteboard** (Ctrl+F, or ⌘F on a Mac): type words, then press Enter for the next item that holds them and Shift+Enter for the one before. The item is selected and brought into view, and the bar shows which find you are on, such as *2 of 5*. Capitals and accents don't matter. Notes, shapes, text, frame names, table cells, icons by their name and cards by their title are found; a note someone still keeps hidden is not. Escape closes the bar.",
                 "**Map of the whiteboard**: a small picture of everything on the board, with the part on your screen outlined. Click or drag in it to look somewhere else; with the map focused, the arrow keys move the view. It hides while a side panel is open and is not shown on a phone.",
@@ -756,7 +756,7 @@ USER_B = [
             P("With edit access you can also tidy the frames from the list: the pencil renames a frame in place (Enter saves, Escape leaves it), and a frame moves by dragging it, with its up and down buttons, or with Alt and the arrow keys. The order is kept for everyone on the board. Until someone reorders, frames are listed in reading order: left to right, then down."),
             H("Presenting"),
             P("**Present** in the header (in the ⋯ menu on a phone) shows the whiteboard frame by frame, like slides. It needs edit access. The frames are shown in the order of the **Frames** list, starting with the selected frame, or with the first one when nothing is selected. Each frame fills the screen, the drawing tools step aside, and everyone on the whiteboard is asked to follow you, so they see what you see. Anyone can stop following and look around on their own."),
-            SHOT("whiteboard-presenting.png", "A frame shown as a slide with the presentation bar under it: previous and next, the frame's name and 2 of 7, the laser pointer, the time left, 4 people follow, the six cheers and End"),
+            SHOT("whiteboard-presenting.png", "A frame shown as a slide with the presentation bar under it: previous and next, the frame's name and 2 of 9, the laser pointer, how many people follow, the six cheers and End"),
             P("The bar at the bottom has what you need while you talk:"),
             UL([
                 "**Previous frame** and **Next frame**, with the frame's name and its place, such as *Risks · 2 of 7*. The arrow keys, Page Up, Page Down and Space turn the slides too.",
@@ -813,7 +813,7 @@ USER_B = [
             P("Select a line for **Line** in its bar: the route, **Line style** (solid, dashed, dotted), **Line width** (thin to heavy), and what is at its **Start** and **End**: nothing, an arrow, an open arrow, a dot, a diamond or a bar. **Opacity** in the bar makes any item see-through (100%, 75%, 50%, 25%)."),
             P("The panel also has **Lanes**: pick how many and **Add as columns** or **Add as rows**. Each lane is a frame with a name, so what you drop in a lane belongs to it, and the lanes move together until you ungroup them. **Stamps** puts a mark such as 👍, ✅ or ❓ on the board, to move onto a note or a card."),
             P("**Icons.** Under the stamps, the panel has the product's icon set, about 2,000 icons. Type a name in **Find an icon** (for example *calendar*, *arrow* or *cloud*) and click an icon to put it in the middle of the view, in the pen's colour. An icon is an item like any other: move, resize, turn, group and copy it, change its colour, and choose **Thin** to **Heavy** for its line in the bar above it. Pictures and exports of the board show icons too."),
-            SHOT("whiteboard-icons.png", "The shapes panel with the icon search showing icons for cloud, and three icons placed on the board in different colours and sizes"),
+            SHOT("whiteboard-icons.png", "The shapes panel with the icon search showing icons for cloud, and three icons placed on the board"),
             H("Formatting text"),
             P("Text in a note, a shape or a text item can be formatted. While you write, a small bar above the text has **Bold**, **Italic**, **Underline**, **Strikethrough**, **Bulleted list**, **Numbered list** and **Link**. Select the words and press a button, or use **Ctrl+B**, **Ctrl+I**, **Ctrl+U** and **Ctrl+Shift+X** (Cmd on a Mac). Pressing the button again takes the formatting off."),
             SHOT("whiteboard-text-formatting.png", "A note being written with the formatting bar above it, beside notes with bold words, a bulleted list, a struck-out line and a link"),
@@ -948,12 +948,12 @@ USER_B = [
             P("There are two ways to use one:"),
             UL([
                 "**For a new whiteboard**: in the new whiteboard form, choose **Library** under **Start from**, pick a layout and create the whiteboard. It opens with the layout on it.",
-                "**On a whiteboard you have open**: choose **Template library** in the whiteboard's ⋯ menu, pick a layout and choose **Add to the whiteboard**. It is added in the middle of what you are looking at, selected, and one undo takes it away. It needs edit access.",
+                "**On a whiteboard you have open**: choose **Template library** in the whiteboard's ⋯ menu, pick a layout and choose **Add to the whiteboard**. It is added in the middle of what you are looking at, or beside everything on the board when something is already there, so it never lands on top of other items. The view moves to it, it is selected, and one undo takes it away. It needs edit access.",
             ]),
             P("Narrow the list with the groups, or type part of a name in **Find a template**. The library is the same in every space; a layout of your own is saved with **Save as template** (see [Templates and copies](#templates-and-copies))."),
             H("File cards"),
             P("A whiteboard takes more than pictures. Choose **Image or file** in the toolbar, or drop files on the board: a video, a sound, a PDF or any other file becomes a card that shows the file's name and what it is. It needs edit access. The file is kept with the whiteboard, like its images."),
-            SHOT("whiteboard-file-cards.png", "A video card, a PDF card and a spreadsheet card on a whiteboard, with the video card selected and Play and Download at the top right"),
+            SHOT("whiteboard-file-cards.png", "A video card, a PDF card and a CSV file card on a whiteboard, with the video card selected and Play and Download at the top right"),
             P("Select a card (or click it in the read-only view) for what it offers, at the top right of the board:"),
             UL([
                 "**Play**, for a video or a sound: it plays right there, over the board, for you alone. **Close the player** puts it away.",
@@ -968,7 +968,7 @@ USER_B = [
             TABLE(["Choose", "What Kee does", "When you apply it"], [
                 ["**Group**", "Sorts the sticky notes into themes and names each group. Type how to group if you want (\"by cause, in at most five groups\"). It needs at least three notes.", "The notes move into a column per group, each under its name, below what is already on the whiteboard. Nothing is deleted or resized, locked notes stay where they are, and one undo puts everything back."],
                 ["**Summarise**", "Sums up what the whiteboard says: the themes, what was decided and what is still open.", "**Add as a note** puts the summary on the whiteboard as a sticky note. **Copy** takes it elsewhere."],
-                ["**Draw**", "Drafts a flowchart from your words, and from the selected items when there are any.", "The flowchart is added as shapes and lines you can edit, in the middle of your screen, as one undo step."],
+                ["**Draw**", "Drafts a flowchart from your words, and from the selected items when there are any.", "The flowchart is added as shapes and lines you can edit, in the middle of your screen or beside what is already on the board, as one undo step."],
                 ["**Ask**", "Answers a question from what is written on the whiteboard, and says so when the whiteboard does not answer it.", "**Add as a note**, or **Copy**."],
             ]),
             UL([
@@ -986,7 +986,7 @@ USER_B = [
                 ["**draw.io file**", "Choose a `.drawio` or `.xml` file, or paste its contents.", "The first page: every shape in its place, with its size and text, and every line that joins two shapes, with its label. Colours and pictures are not kept."],
                 ["**CSV**", "Paste rows or choose a `.csv` file. Commas, semicolons and tabs all work.", "**A table** (up to 30 rows and 30 columns), or **Notes**: one note per row, its cells on lines of their own. Tick **The first row holds the column names** to leave that row out of the notes."],
             ]),
-            P("The new items are added in the middle of what you are looking at and stay selected, so you can drag them to their place at once. A file can be up to 2 MB, an import up to 500 shapes, and a CSV up to 200 notes."),
+            P("The new items are added in the middle of what you are looking at, or beside everything on the board when something is already there. The view moves to them and they stay selected, so you can drag them to their place at once. A file can be up to 2 MB, an import up to 500 shapes, and a CSV up to 200 notes."),
             P("To take a part of the whiteboard somewhere else, select the items, open **⋯** on the bar above them and choose **Copy as picture**. A PNG of the selection is put on your clipboard, ready to paste into a wiki page, a chat or a slide. Where the browser can't copy pictures, the PNG is downloaded instead. Notes hidden from you in private mode are not in the picture."),
             H("Templates and copies"),
             P("**Save as template** (⋯ menu, space admins) makes a whiteboard template of the space: new whiteboards can start from it under **This space's templates**. **Duplicate** makes a copy beside the board, with its images. Images aren't part of a template."),
