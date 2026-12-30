@@ -34,6 +34,7 @@ TWO_STEP = [
                 "Enter the 6-digit code the app shows|Choose **Turn on**. Nothing changes at sign-in until this code is accepted.",
                 "Save your recovery codes|Ten codes are shown once. Copy, download or print them and keep them away from your phone, then choose **I saved them**.",
             ]),
+            P("In the app the entry is named **Depotex** with your email address, or the app name your administrators set under **Settings → Appearance**. Which icon the app shows is the app's own choice: most pick one from the name, or show a letter."),
             SHOT("two-step-setup.png", "Setting up an authenticator app: the QR code, the key to type by hand, and the first code"),
             P("Your other sessions are signed out when you turn it on, and you get an email saying it was turned on. From then on, after your password, the sign-in page asks for the code."),
             SHOT("login-two-step.png", "The second step of signing in: the 6-digit code, or a recovery code instead"),
