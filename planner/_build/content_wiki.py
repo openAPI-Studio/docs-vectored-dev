@@ -48,6 +48,7 @@ WIKI = [
             ]),
             P("Connecting and disconnecting pages needs **Link items** (`items:link`) in the item's space. Board cards show how many Wiki pages an item has."),
             SHOT("planner-wiki-pages-panel.png", "An item's Wiki pages section with a readable page, a restricted page and the address field"),
+            P("A connected whiteboard or database of the Wiki says so beside its title (**Whiteboard**, **Database**). People make work items from the sticky notes of a [whiteboard](../../wiki/docs/whiteboards.html#planner-on-a-whiteboard), and each such item names its whiteboard here. On a whiteboard, items show as cards, and people who may change an item here can move it through its workflow, assign it and set its story points from the card: the same checks apply as on the item itself, and the change is in the item's history under their name. This needs **Update access** on the link (above)."),
             H("Create a page for an item"),
             STEPS([
                 "Start|In the item's **Wiki pages** section, choose **Create page**.",

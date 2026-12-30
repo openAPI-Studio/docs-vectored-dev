@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-478 screenshots. Save each one into `wiki/assets/` using the
+482 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -413,6 +413,14 @@ realistic but fictional names and figures rather than real people's data.
       A retrospective being facilitated: the timer and voting in the bar, vote buttons on the notes, a note hidden until revealed, and the Facilitate panel
 - [ ] `whiteboard-history.png`
       A flowchart with its history open: a named version and an automatic one
+- [ ] `whiteboard-planner-cards.png`
+      A whiteboard with Planner cards laid out by status: each card shows the key, type, summary, status, estimate and assignee
+- [ ] `whiteboard-planner-card-bar.png`
+      A selected Planner card with its bar: status, assignee, estimate and Open
+- [ ] `whiteboard-planner-add.png`
+      Add from Planner: a sprint chosen as the source, the items found, and the layout
+- [ ] `whiteboard-planner-notes.png`
+      Create work items: three notes with their summaries, the Planner space and the type
 - [ ] `whiteboard-block.png`
       A page with a whiteboard block: the board's picture and a link to open it
 - [ ] `whiteboard-read-view.png`
