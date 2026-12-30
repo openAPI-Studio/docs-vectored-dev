@@ -129,7 +129,7 @@ LINKS_TAB = [
             H("Who can change links"),
             P("Adding, editing and removing links, and asking, confirming and declining, need **Link items** (`items:link`) in the item's space. Public readers and items in the trash can't be changed. AI agent accounts can add and edit dependencies, but can't confirm, promise or decline one."),
             H("Waits for when creating an item"),
-            P("**New work item** has an optional **Waits for** row when you may link items in the space. Pick the item the new one waits for, and a dependency is added once the item is made. If the link can't be added, the item is still created and a message says why."),
+            P("**New work item** has an optional **Waits for** row when you may link items in the space. Choose **Add** in it and pick the item the new one waits for, and a dependency is added once the item is made. If the link can't be added, the item is still created and a message says why."),
             SHOT("deps-create-waits-for.png", "New work item with the Waits for row"),
             H("Block a card and add a dependency"),
             P("On a board, the **Block** dialog has **Also add a dependency: pick the item this one waits for next**. Tick it, block the card, and the dependency dialog opens on the card. See [Blocking work](blocking-work.html)."),

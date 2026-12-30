@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Work items", "**New work item** has a new look: fields are filled in the way they are on an item, in two columns, and the description has the full editor. Groups, work items, releases, checklists and custom sprint fields can now be filled in there too, and **Create** marks the required fields that are still empty. See [Creating a work item](work-items.html#creating-a-work-item)."),
     ("2026-12-30", "Tests", "Fixed: **Create tests with Kee** and **Suggest conditions** always failed. Update the Planner Tests plugin to 1.10.1 for this and the fixes below."),
     ("2026-12-30", "Tests", "Fixed: a fixed bug kept asking for a retest when its test was run again in a copy of the round. Bugs already waiting for this reason are settled by the update."),
     ("2026-12-30", "Tests", "Fixed: a bug raised at a step of a test with data rows showed on every row. It now shows on the row it was raised at."),
