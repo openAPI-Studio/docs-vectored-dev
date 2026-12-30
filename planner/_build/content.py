@@ -44,9 +44,11 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "API", "Fixed: a priority sent by its name (`High`) was saved as that text instead of the option. The [REST API](rest-api.html#create-a-work-item-with-its-fields) page now shows how to create a work item with its fields, with an example value for each field type."),
     ("2026-12-30", "Plugins", "Fixed: the switch that turns a whole plugin on in a space switched its parts one by one, so a plugin with many parts took a while, and a refusal could leave it half on. All its parts now change together, or none do."),
     ("2026-12-30", "Dashboards", "Fixed: in charts of plugins' gadgets, names didn't stand under their bars and could overlap."),
     ("2026-12-30", "Kee", "Fixed: asked how to require a bug for every failed test, or which stories have no tests, Kee didn't find the steps in these docs."),
+    ("2026-12-30", "Work items", "**New work item** offers every field of the space and work type, not only those the field layout puts on the create screen: **Show more fields** brings them into the form, and **Fields** lists them all to switch on or off. Your choice is remembered. See [Creating a work item](work-items.html#creating-a-work-item)."),
     ("2026-12-30", "Work items", "**New work item** has a new look: fields are filled in the way they are on an item, in two columns, and the description has the full editor. Groups, work items, releases, checklists and custom sprint fields can now be filled in there too, and **Create** marks the required fields that are still empty. See [Creating a work item](work-items.html#creating-a-work-item)."),
     ("2026-12-30", "Tests", "Fixed: **Create tests with Kee** and **Suggest conditions** always failed. Update the Planner Tests plugin to 1.10.1 for this and the fixes below."),
     ("2026-12-30", "Tests", "Fixed: a fixed bug kept asking for a retest when its test was run again in a copy of the round. Bugs already waiting for this reason are settled by the update."),
