@@ -1100,6 +1100,7 @@ window.VC_NEW = {
    "add-people-from-the-spaces-menu": "2026-12-30",
    "all-spaces": "2026-12-15",
    "archive-and-delete": "2026-12-15",
+   "check-what-a-person-can-do": "2026-12-30",
    "choosing-a-template": "2026-12-06",
    "details": "2026-12-15",
    "features": "2026-12-06",
