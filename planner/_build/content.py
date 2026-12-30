@@ -44,6 +44,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Spaces", "**Members and roles** and **Who can** in Space setup are redesigned. Members can be filtered by kind and name, **Check access** says what someone can do and why, and **Compare roles** puts the roles side by side. **Who can** uses plain words and answers by action, by person or for all roles, plugin permissions included. See [Members](spaces.html#members)."),
+    ("2026-12-30", "Spaces", "Fixed: **Who can** listed AI agents for things agents can never do, such as managing members."),
     ("2026-12-30", "Tests", "Fixed: a results file with thousands of tests, some of them in it more than once, could stop part way and finish only at a later try. Update the Planner Tests plugin to 1.8.3."),
     ("2026-12-30", "System check", "Fixed: **Planner data integrity** no longer counts stored copies of a space's configuration that are older than the configuration. Planner replaces those by itself. The warning goes after the next check, which runs every week or when an administrator starts one."),
     ("2026-12-30", "System check", "Fixed: the hourly database check no longer leaves an error about `planner_status_migrations` in the database's log."),

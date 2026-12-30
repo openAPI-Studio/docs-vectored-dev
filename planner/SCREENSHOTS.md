@@ -49,10 +49,10 @@ realistic but fictional names and figures rather than real people's data.
       Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
 - [x] `spaces-add-people.png`
       Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get
-- [ ] `space-members.png`
-      The members list with role pickers and the find box
-- [ ] `space-who-can.png`
-      Who can do this? for space:browse
+- [x] `space-members.png`
+      Members and roles: adding a member, Check access and the list with everyone's role
+- [x] `space-who-can.png`
+      Who can, by action: the roles and members that can edit work items
 
 ## Space roles & permission schemes
 
