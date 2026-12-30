@@ -1307,6 +1307,8 @@ USER_A = [
 
             H("Tables"),
             P("**Insert table** adds a table with a header row. With the cursor in it, the **Table** tools add a row below or a column after, delete rows, columns or the table, turn the header row on or off, and merge or split cells. For sums and other calculations use a **Spreadsheet table**; see [Blocks and macros](macros.html#spreadsheet-tables)."),
+            P("A table fits the width of the page, on **Narrow** pages too. Long text wraps, a [live link](links-and-dates.html) or Planner item keeps its box and wraps its title inside it, and code wraps. Only a table with more columns than there is room for, or with wider columns you set yourself, scrolls sideways."),
+            SHOT("editor-table-fits.png", "A table on a Narrow page: the titles of Planner items wrap inside their boxes"),
 
             H("Images and videos"),
             P("**Insert image**, or paste or drop an image onto the page. **Image settings** sets the **Alternative text** (describe the image for people who can't see it), a **Caption**, the **Width** (a quarter, half, three quarters or full width) and the **Position**. With **Figure numbers** turned on in the side panel, captioned images are numbered Figure 1, Figure 2… in reading order."),
