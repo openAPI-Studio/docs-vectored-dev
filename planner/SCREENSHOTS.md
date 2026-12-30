@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-427 screenshots. Save each one into `planner/assets/` using the
+428 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -58,10 +58,12 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `settings-space-roles.png`
       Planner configuration → Space roles
-- [ ] `settings-permission-schemes.png`
-      The list of permission schemes with how many spaces use each
-- [ ] `settings-permission-scheme-grid.png`
-      The permission grid with the copy role controls
+- [x] `settings-permission-schemes.png`
+      The permission schemes, with the spaces that use each and how it differs from the default
+- [x] `settings-permission-scheme-role.png`
+      A permission scheme with one role chosen: what it can do, area by area
+- [x] `settings-permission-scheme-compare.png`
+      Compare roles: every role side by side, with one change not saved yet
 
 ## Fields
 
