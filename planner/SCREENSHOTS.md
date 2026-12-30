@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-422 screenshots. Save each one into `planner/assets/` using the
+434 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -47,19 +47,23 @@ realistic but fictional names and figures rather than real people's data.
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
       Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
-- [ ] `space-members.png`
-      The members list with role pickers and the find box
-- [ ] `space-who-can.png`
-      Who can do this? for space:browse
+- [x] `spaces-add-people.png`
+      Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get
+- [x] `space-members.png`
+      Members and roles: adding a member, Check access and the list with everyone's role
+- [x] `space-who-can.png`
+      Who can, by action: the roles and members that can edit work items
 
 ## Space roles & permission schemes
 
 - [ ] `settings-space-roles.png`
       Planner configuration → Space roles
-- [ ] `settings-permission-schemes.png`
-      The list of permission schemes with how many spaces use each
-- [ ] `settings-permission-scheme-grid.png`
-      The permission grid with the copy role controls
+- [x] `settings-permission-schemes.png`
+      The permission schemes, with the spaces that use each and how it differs from the default
+- [x] `settings-permission-scheme-role.png`
+      A permission scheme with one role chosen: what it can do, area by area
+- [x] `settings-permission-scheme-compare.png`
+      Compare roles: every role side by side, with one change not saved yet
 
 ## Fields
 
@@ -147,6 +151,14 @@ realistic but fictional names and figures rather than real people's data.
       A work item open in a panel over a Kanban board
 - [x] `item-panel-activity.png`
       The Activity tab of the panel: comments as cards, status moves in their colours, and a new assignee and priority
+- [x] `item-field-line.png`
+      Story points typed in their own row, with a tick to save and a cross to cancel
+- [x] `item-field-labels.png`
+      The labels of an item open on top of the page: the chosen labels, labels in use in the space to tick, and Done
+- [x] `item-field-checklist.png`
+      A Definition of Done checklist open for editing: lines with a box to tick, and a line to add another
+- [x] `item-field-phone.png`
+      Labels open from the bottom of the screen on a phone
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
@@ -879,6 +891,21 @@ realistic but fictional names and figures rather than real people's data.
       A test of the code beside its build: why it failed, its last output and its last builds
 - [x] `tests-automated-test.png`
       The page of an automated test: its code, what it checks and its last results
+
+## Rounds for your code's tests
+
+- [x] `tests-code-round.png`
+      A run of the code's tests: how many failed, backend and frontend, and what needs people
+- [x] `tests-code-cause.png`
+      One error with the runs it was in, the tests that fail with it and where it started
+- [x] `tests-code-areas.png`
+      The folders of the code with their failures, the worst opened
+- [x] `tests-code-mixed.png`
+      A release's round with the tests by hand, the run of the code, the checks and the bugs of both
+- [x] `tests-code-over.png`
+      The report with the failures of each run, where tests fail most, the slowest tests and how long failures stay open
+- [x] `tests-code-settings.png`
+      The settings of rounds for the code: branches, messages and what happens to old rounds
 
 ## Tests: API and AI agents
 

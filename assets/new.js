@@ -326,6 +326,7 @@ window.VC_NEW = {
   "planner/docs/test-administration.html": "2026-12-27",
   "planner/docs/test-api.html": "2026-12-24",
   "planner/docs/test-automation.html": "2026-12-24",
+  "planner/docs/test-code-rounds.html": "2026-12-30",
   "planner/docs/test-library.html": "2026-12-24",
   "planner/docs/test-reports.html": "2026-12-24",
   "planner/docs/test-rounds.html": "2026-12-24",
@@ -850,6 +851,7 @@ window.VC_NEW = {
    "5-what-framelog-deliberately-cannot-capture": "2026-11-11"
   },
   "planner/docs/agents.html": {
+   "find-agents-work-in-search": "2026-12-30",
    "new-work-without-an-item": "2026-12-28",
    "suggested-work": "2026-12-28",
    "what-agents-may-do-in-a-space": "2026-12-28"
@@ -1022,6 +1024,12 @@ window.VC_NEW = {
   "planner/docs/orphaned-content.html": {
    "step-by-step": "2026-12-27"
   },
+  "planner/docs/permission-schemes.html": {
+   "change-what-a-role-can-do": "2026-12-30",
+   "compare-the-roles": "2026-12-30",
+   "give-a-scheme-to-spaces": "2026-12-30",
+   "permissions-from-plugins": "2026-12-30"
+  },
   "planner/docs/permissions.html": {
    "api-token-scopes": "2026-12-14",
    "kee-studio": "2026-12-20"
@@ -1089,8 +1097,10 @@ window.VC_NEW = {
    "step-by-step": "2026-12-27"
   },
   "planner/docs/spaces.html": {
+   "add-people-from-the-spaces-menu": "2026-12-30",
    "all-spaces": "2026-12-15",
    "archive-and-delete": "2026-12-15",
+   "check-what-a-person-can-do": "2026-12-30",
    "choosing-a-template": "2026-12-06",
    "details": "2026-12-15",
    "features": "2026-12-06",
@@ -1148,6 +1158,7 @@ window.VC_NEW = {
    "when-a-page-changes-in-the-wiki": "2026-12-25"
   },
   "planner/docs/work-items.html": {
+   "changing-a-field": "2026-12-30",
    "changing-the-status-on-the-page": "2026-12-24",
    "child-items-on-the-page": "2026-12-24",
    "creating-a-work-item": "2026-12-06",

@@ -187,8 +187,8 @@ IMPORTS = [
             STEPS([
                 ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu.", "space-tabs.settings"),
                 ("Open Who can|Choose **People → Who can** in the menu.", "space-settings-menu.who-can"),
-                ("See who holds it|Pick `items:import` (Import work items): the roles, members and groups that hold it in the space are listed.", "who-can.import-permission"),
-                "Give it|Give the person one of those roles under **People → Members and roles**. To give the permission to another role, someone who holds **Manage Planner roles** ticks **Import work items** for that role in the space's [permission scheme](permission-schemes.html#edit-the-grid).",
+                ("See who holds it|Under **By action**, choose **Import work items**: the roles, members and groups that can do it in the space are listed.", "who-can.import-permission"),
+                "Give it|Give the person one of those roles under **People → Members and roles**. To give the permission to another role, someone who holds **Manage Planner roles** ticks **Import work items** for that role in the space's [permission scheme](permission-schemes.html#change-what-a-role-can-do).",
             ], howto="let-someone-import", task="Give a role the Import work items permission"),
             H("Ask Kee"),
             P("Ask [Kee](kee.html) \"how do I import a CSV?\" or \"why did 6 rows fail?\": it answers from these pages, with the steps that fit what you may do, and **Show me** points at each control on the screen in turn. Kee never imports for you and never changes an import's rows."),

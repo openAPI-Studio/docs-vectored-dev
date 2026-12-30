@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rounds for your code's tests — Agile Planner Docs</title>
+  <meta name="description" content="A round for every run of your automated tests: what newly fails, one bug for each cause, results by folder, and how it goes over time">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Rounds for your code's tests</h1>
+      <p class="vc-lede">A round for every run of your automated tests: what newly fails, one bug for each cause, results by folder, and how it goes over time</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A codebase can hold thousands of automated tests, and nobody wants a page in the library for each. With rounds for your code, every run of your pipeline becomes one round. It says what fails now that passed before, puts tests that fail for the same reason together, and shows each folder of the code. No test of the library is needed for that.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-code-round.png" alt="A run of the code&#x27;s tests: how many failed, backend and frontend, and what needs people" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-code-round.png</p>
+          <p class="text-xs text-muted max-w-md">A run of the code's tests: how many failed, backend and frontend, and what needs people</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A run of the code's tests: how many failed, backend and frontend, and what needs people</figcaption>
+      </figure>
+      <h2 id="switch-it-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Switch it on</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Space setup</span> &mdash; Open the space and choose <strong class="text-text">Space setup</strong> at the bottom of its menu. This needs <strong class="text-text">Set up testing</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Choose <strong class="text-text">Tests</strong> under <strong class="text-text">Connections</strong>.</li><li class="pl-2"><span class="text-text font-medium">Switch it on</span> &mdash; Under <strong class="text-text">Rounds for your code</strong> switch on <strong class="text-text">Make a round for every run</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose the branches</span> &mdash; Name the branches that get rounds, such as <span class="font-mono text-sm break-words">main, release/*</span>. Leave it empty for every branch. Other branches keep only their builds, under <strong class="text-text">Automated</strong>.</li><li class="pl-2"><span class="text-text font-medium">Choose what happens to old rounds</span> &mdash; Under <strong class="text-text">When a round gets old</strong> choose <strong class="text-text">Clean up automatically</strong> or <strong class="text-text">Keep every round</strong>.</li></ol>
+      <p class="text-muted mb-4">It is off in every space until somebody switches it on, and starts with the next results. The pipeline sends them <a href="test-automation.html#connect-a-pipeline" class="text-cta hover:underline">as before</a>. Everything it sends with the same <strong class="text-text">X-Test-Build</strong> goes into one round, however many files there are, and a file sent again brings the round up to date. Two headers help:</p>
+      <pre class="bg-bg border border-border rounded-xl p-4 mb-6 overflow-x-auto"><code class="font-mono text-xs text-muted">curl -sf -X POST &quot;$PLANNER_URL/api/inbound/planner-tests/results&quot; \
+  -H &quot;Authorization: Bearer $PLANNER_TOKEN&quot; \
+  -H &quot;X-Test-Pipeline: Full test run&quot; \
+  -H &quot;X-Test-Part: Backend&quot; \
+  -H &quot;X-Test-Build: $BUILD_NUMBER&quot; \
+  -H &quot;X-Test-Branch: $BRANCH&quot; \
+  --data-binary @backend.xml</code></pre>
+      <div class="tbl-wrap"><table><thead><tr><th>Header</th><th>What it does</th></tr></thead><tbody><tr><td><span class="font-mono text-sm break-words">X-Test-Pipeline</span></td><td>Which runs belong together. Runs of one pipeline are compared with each other and listed in one group. Without it, the token's name</td></tr><tr><td><span class="font-mono text-sm break-words">X-Test-Part</span></td><td>What this file is about, such as Backend or Frontend. The round shows each part by itself. Without it, the environment</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A round of your code is not a work item. It has no key, fills no list or board and never counts in velocity, however often your pipeline runs.</p>
+      <h2 id="what-needs-you" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What needs you</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Open the space and choose <strong class="text-text">Tests</strong> in its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Rounds</span> &mdash; Choose the tab <strong class="text-text">Rounds</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open a run</span> &mdash; Under <strong class="text-text">From your code</strong> choose a run of your pipeline.</li><li class="pl-2"><span class="text-text font-medium">Read what newly fails</span> &mdash; The first list holds what passed in the run before. Tests that fail with the same error are one line.</li><li class="pl-2"><span class="text-text font-medium">Raise a bug</span> &mdash; Choose <strong class="text-text">New bug</strong> on the line, or <strong class="text-text">Link a bug</strong> when there is one already. It stands for all tests of the line.</li></ol>
+      <div class="tbl-wrap"><table><thead><tr><th>Group</th><th>What is in it</th></tr></thead><tbody><tr><td><strong class="text-text">Newly failing</strong></td><td>Passed when they last ran, fail now</td></tr><tr><td><strong class="text-text">Still failing</strong></td><td>Failed before this run too, with since when, and their bug</td></tr><tr><td><strong class="text-text">Unsteady</strong></td><td>Pass and fail in turns, or were <a href="test-automation.html#unsteady-tests" class="text-cta hover:underline">set aside</a>. They never count as newly failing</td></tr><tr><td><strong class="text-text">Fixed</strong></td><td>Failed before, pass now. Bugs that can be closed are named</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">A run is compared with the runs before it on the same branch. A test that wasn't in the last run is looked up further back, up to 20 runs, so a run of the backend only doesn't hide what the frontend had. The first run of a new branch is compared with the newest run of the pipeline.</p>
+      <p class="text-muted mb-4">The bug stays with its error: when the same error shows in a later run, the bug is there already.</p>
+      <h2 id="one-cause" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. One cause</h2>
+      <p class="text-muted mb-4">Click an error to see all of it: the message, the end of what the test wrote, how many tests failed with it in each of the last runs, the run it first failed in and the last one that passed, its folders, and the stories it touches through tests of the library.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-code-cause.png" alt="One error with the runs it was in, the tests that fail with it and where it started" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-code-cause.png</p>
+          <p class="text-xs text-muted max-w-md">One error with the runs it was in, the tests that fail with it and where it started</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">One error with the runs it was in, the tests that fail with it and where it started</figcaption>
+      </figure>
+      <h2 id="by-area" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. By area</h2>
+      <p class="text-muted mb-4"><strong class="text-text">By area</strong> shows the folders and files of your code with how many tests they hold, how many failed, how many of those are new, and how long they took. What fails comes first, and folders without failures are folded into one line. <strong class="text-text">All tests</strong> lists every test, to filter by result or part or to search by name.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-code-areas.png" alt="The folders of the code with their failures, the worst opened" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-code-areas.png</p>
+          <p class="text-xs text-muted max-w-md">The folders of the code with their failures, the worst opened</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The folders of the code with their failures, the worst opened</figcaption>
+      </figure>
+      <h2 id="one-test-for-a-folder" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. One test for a folder</h2>
+      <p class="text-muted mb-4">A test in the library is worth having when a story should be covered by the code's tests. One test can stand for a whole folder or file:</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Open the space and choose <strong class="text-text">Tests</strong> in its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Rounds</span> &mdash; Choose the tab <strong class="text-text">Rounds</strong>.</li><li class="pl-2"><span class="text-text font-medium">Find the folder</span> &mdash; Open a run of your code and choose <strong class="text-text">By area</strong>.</li><li class="pl-2"><span class="text-text font-medium">Make the test</span> &mdash; Choose <strong class="text-text">Make a test</strong> in the folder's row. Name it, and choose the story it checks if there is one.</li></ol>
+      <p class="text-muted mb-4">It fails when any of its tests fails and shows which ones. With <strong class="text-text">New tests in this folder join by themselves</strong> the story stays covered while the code grows. Tests that are linked to a test of their own stay with it. There is no test for a whole run: it would say nothing the round doesn't say already.</p>
+      <h2 id="beside-the-tests-people-run" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Beside the tests people run</h2>
+      <p class="text-muted mb-4">A round of tests by hand can look at the code as well. Open the round, choose <strong class="text-text">Choose the runs</strong> or <strong class="text-text">Change</strong> under <strong class="text-text">From your code</strong> and pick a pipeline and branch. The round then opens on both: what was tested by hand, the newest run of the code, the checks of the release and the open bugs of both sides. A newer run takes the older one's place until the round is finished; from then on it keeps the run it had. A pipeline that names the round with <strong class="text-text">X-Test-Round</strong> does the same by itself.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-code-mixed.png" alt="A release&#x27;s round with the tests by hand, the run of the code, the checks and the bugs of both" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-code-mixed.png</p>
+          <p class="text-xs text-muted max-w-md">A release's round with the tests by hand, the run of the code, the checks and the bugs of both</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A release's round with the tests by hand, the run of the code, the checks and the bugs of both</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Two <a href="test-reports.html#is-the-release-tested" class="text-cta hover:underline">release checks</a> come with it: <strong class="text-text">Nothing newly failing in the code</strong> and <strong class="text-text">Every failure in the code has a bug</strong>. They count only where a round of the release looks at the code.</p>
+      <h2 id="over-time" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Over time</h2>
+      <p class="text-muted mb-4">The report <strong class="text-text">Code tests over time</strong> shows the failures from run to run, the folders where tests fail most, the slowest tests and how long failures stay open. Choose the pipeline, branch, part and how many runs. The dashboard gadget <strong class="text-text">Tests of the code, run by run</strong> shows the same chart.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-code-over.png" alt="The report with the failures of each run, where tests fail most, the slowest tests and how long failures stay open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-code-over.png</p>
+          <p class="text-xs text-muted max-w-md">The report with the failures of each run, where tests fail most, the slowest tests and how long failures stay open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The report with the failures of each run, where tests fail most, the slowest tests and how long failures stay open</figcaption>
+      </figure>
+      <h2 id="hear-about-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Hear about it</h2>
+      <p class="text-muted mb-4">Choose <strong class="text-text">Watch</strong> beside a pipeline to get a notification when something newly fails: one for each run, a few minutes after its last file, with how many tests and causes. Unsteady tests never cause one. A space admin can switch these messages off for the space. An <a href="automation.html" class="text-cta hover:underline">automation rule</a> can start on the same moment, to post in a chat for example.</p>
+      <h2 id="old-rounds" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Old rounds</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td><strong class="text-text">Clean up automatically</strong></td><td>How every space starts. Rounds go after 90 days, or the days you choose, and earlier once the space has more than 500 builds</td></tr><tr><td><strong class="text-text">Always keep rounds of these branches</strong></td><td>For example <span class="font-mono text-sm break-words">release/*</span>, for what you released</td></tr><tr><td><strong class="text-text">Keep every round</strong></td><td>Nothing goes by itself. Delete a round by hand from its menu</td></tr></tbody></table></div>
+      <p class="text-muted mb-4"><strong class="text-text">Keep this round</strong> on a round's page keeps that one, whatever the setting. Bugs always stay. The settings say how much room the rounds take, and what keeping all of them would add in a month.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-code-settings.png" alt="The settings of rounds for the code: branches, messages and what happens to old rounds" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-code-settings.png</p>
+          <p class="text-xs text-muted max-w-md">The settings of rounds for the code: branches, messages and what happens to old rounds</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The settings of rounds for the code: branches, messages and what happens to old rounds</figcaption>
+      </figure>
+      <h2 id="through-the-api" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Through the API</h2>
+      <p class="text-muted mb-4"><span class="font-mono text-sm break-words">GET code-runs</span> lists the runs of your code and <span class="font-mono text-sm break-words">GET code-runs/{run}</span> answers one with its causes, for scripts and AI agents. See <a href="test-api.html#the-rest-api" class="text-cta hover:underline">Tests through the API</a>.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
