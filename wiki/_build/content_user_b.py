@@ -844,6 +844,18 @@ USER_B = [
             NOTE("Sprint frames need a link that allows planning sprints. After the update that brings this, a Planner administrator chooses **Update access** for the linked wiki once more, and people connect to Planner again."),
             SHOT("whiteboard-planner-sprint-frames.png", "Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped"),
 
+            H("Retrospectives that end in work"),
+            P("Run the retrospective on a whiteboard, then turn what the team agreed on into action items of the sprint's retrospective in Planner."),
+            STEPS([
+                "Start the retrospective in Planner, so there is an open one to add to.",
+                "On the board, select the notes that should become work and choose **Make Planner items**.",
+                "Under **Make them**, choose **Action items of a retrospective**, pick the Planner space and the retrospective, and create them.",
+            ]),
+            P("Each note becomes an action item of that retrospective, and a card for it takes the note's place. The board is now tied to the retrospective: while nothing is selected, a bar shows its name, how many of its action items are done and how many from last time are still open. **Show on the board** adds a frame with the action items that have no card yet, last time's open ones included, so the next session can start by looking at them."),
+            P("**Untie** ends the tie for everyone on the board and changes nothing in Planner. Planner decides who may make action items; a closed retrospective takes no more, and the dialog says so. The retrospective's own cards and votes in Planner are not shown on the board."),
+            NOTE("This needs a link that allows running retrospectives: a Planner administrator chooses **Update access** for the linked wiki after the update, and people connect to Planner again."),
+            SHOT("whiteboard-planner-retro.png", "A retrospective board whose bar says two of three action items are done and one is still open from last time"),
+
             H("Templates and copies"),
             P("**Save as template** (⋯ menu, space admins) makes a whiteboard template of the space: new whiteboards can start from it under **This space's templates**. **Duplicate** makes a copy beside the board, with its images. Images aren't part of a template."),
 

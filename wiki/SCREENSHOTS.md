@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-485 screenshots. Save each one into `wiki/assets/` using the
+486 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -427,6 +427,8 @@ realistic but fictional names and figures rather than real people's data.
       Four Planner cards joined by lines in the colours of their dependencies: on track, in conflict and at risk
 - [ ] `whiteboard-planner-sprint-frames.png`
       Two sprint frames side by side, one within its capacity and one over it, with a message offering Undo after a card was dropped
+- [ ] `whiteboard-planner-retro.png`
+      A retrospective board whose bar says two of three action items are done and one is still open from last time
 - [ ] `whiteboard-block.png`
       A page with a whiteboard block: the board's picture and a link to open it
 - [ ] `whiteboard-read-view.png`
