@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "Kee on the whiteboard: **Ask Kee** in a whiteboard's ⋯ menu groups sticky notes by theme, summarises the board, drafts a flowchart as editable shapes, or answers a question about the board. Kee only proposes; nothing changes until you apply it. See [Kee on the whiteboard](whiteboards.html#kee-on-the-whiteboard)."),
     ("2026-12-30", "Whiteboards", "On a phone, **More tools** at the end of the toolbar opens every tool the row has no room for, and a Planner card's status, assignee and estimate open in a sheet from the bottom; see [On a phone](whiteboards.html#on-a-phone)."),
     ("2026-12-30", "Whiteboards", "A template library with 33 ready-made layouts: retrospectives, strategy grids, a customer journey, wireframes, a system diagram, planning tables and more. Start a new whiteboard from one, or add one to an open whiteboard from its ⋯ menu; see [Template library](whiteboards.html#template-library)."),
     ("2026-12-30", "Whiteboards", "File cards: a whiteboard now takes any file, not only images. A video or a sound plays from its card, a PDF opens in a new tab, and every file can be downloaded; see [File cards](whiteboards.html#file-cards)."),

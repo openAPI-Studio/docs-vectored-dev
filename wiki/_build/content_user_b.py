@@ -952,6 +952,22 @@ USER_B = [
             ]),
             P("A card can be moved, resized, grouped, joined with lines and put in a frame like any other item, and **Find on the board** finds it by its file's name. The files follow the same rules as files on pages: the largest size and the blocked file types your administrators set under **Attachments**. A whiteboard holds up to 500 images and files together. A copy of the whiteboard takes its files along; a template made from it leaves them out, like images."),
             NOTE("Everyone who can open the whiteboard can open its files. Cards for wiki pages, other whiteboards and Planner items are **Link cards**: they show the current title and are added with **Link card** or by pasting an address."),
+            H("Kee on the whiteboard"),
+            P("Kee can help on a whiteboard. Choose **Ask Kee** in the whiteboard's ⋯ menu to open it beside the board. It is there when your organization has set up Kee with its writing help, you may use Kee, and the space has not turned Kee off. Kee only proposes: nothing on the whiteboard changes until you apply it."),
+            SHOT("whiteboard-kee.png", "Kee beside a whiteboard: the four things it can do, and a proposed grouping with Apply and Discard"),
+            TABLE(["Choose", "What Kee does", "When you apply it"], [
+                ["**Group**", "Sorts the sticky notes into themes and names each group. Type how to group if you want (\"by cause, in at most five groups\"). It needs at least three notes.", "The notes move into a column per group, each under its name, below what is already on the whiteboard. Nothing is deleted or resized, locked notes stay where they are, and one undo puts everything back."],
+                ["**Summarise**", "Sums up what the whiteboard says: the themes, what was decided and what is still open.", "**Add as a note** puts the summary on the whiteboard as a sticky note. **Copy** takes it elsewhere."],
+                ["**Draw**", "Drafts a flowchart from your words, and from the selected items when there are any.", "The flowchart is added as shapes and lines you can edit, in the middle of your screen, as one undo step."],
+                ["**Ask**", "Answers a question from what is written on the whiteboard, and says so when the whiteboard does not answer it.", "**Add as a note**, or **Copy**."],
+            ]),
+            UL([
+                "Kee reads the selected items, or the whole whiteboard when nothing is selected: the text of notes, shapes, text, tables, frame titles and cards, up to 300 items. The line under the box says how many.",
+                "Kee is sent only what you are shown. While private mode hides other people's notes from you, they are not sent.",
+                "People who can read a whiteboard but not draw on it get **Summarise** and **Ask**, and the answer stays in the panel.",
+                "Each request counts toward your daily Kee requests, like the writing help in the page editor.",
+            ]),
+
             H("Importing and copying as a picture"),
             P("**Import** in the whiteboard's ⋯ menu brings a diagram or a list onto the whiteboard as ordinary items: you can move them, restyle them and join them like anything you drew yourself. It needs edit access. Everything is read in your browser, and one undo takes the whole import away."),
             SHOT("whiteboard-import.png", "The Import dialog with Diagram text chosen, a short flowchart pasted in, Choose a file and Add to the whiteboard"),

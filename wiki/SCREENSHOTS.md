@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-497 screenshots. Save each one into `wiki/assets/` using the
+498 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -449,6 +449,8 @@ realistic but fictional names and figures rather than real people's data.
       The template library: the search field, the groups, and cards with a small picture of each layout
 - [ ] `whiteboard-file-cards.png`
       A video card, a PDF card and a spreadsheet card on a whiteboard, with the video card selected and Play and Download at the top right
+- [ ] `whiteboard-kee.png`
+      Kee beside a whiteboard: the four things it can do, and a proposed grouping with Apply and Discard
 - [ ] `whiteboard-import.png`
       The Import dialog with Diagram text chosen, a short flowchart pasted in, Choose a file and Add to the whiteboard
 - [ ] `whiteboard-block.png`
