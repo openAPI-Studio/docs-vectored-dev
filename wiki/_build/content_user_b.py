@@ -775,6 +775,16 @@ USER_B = [
             P("The panel also has **Lanes**: pick how many and **Add as columns** or **Add as rows**. Each lane is a frame with a name, so what you drop in a lane belongs to it, and the lanes move together until you ungroup them. **Stamps** puts a mark such as 👍, ✅ or ❓ on the board, to move onto a note or a card."),
             P("**Icons.** Under the stamps, the panel has the product's icon set, about 2,000 icons. Type a name in **Find an icon** (for example *calendar*, *arrow* or *cloud*) and click an icon to put it in the middle of the view, in the pen's colour. An icon is an item like any other: move, resize, turn, group and copy it, change its colour, and choose **Thin** to **Heavy** for its line in the bar above it. Pictures and exports of the board show icons too."),
             SHOT("whiteboard-icons.png", "The shapes panel with the icon search showing icons for cloud, and three icons placed on the board in different colours and sizes"),
+            H("Formatting text"),
+            P("Text in a note, a shape or a text item can be formatted. While you write, a small bar above the text has **Bold**, **Italic**, **Underline**, **Strikethrough**, **Bulleted list**, **Numbered list** and **Link**. Select the words and press a button, or use **Ctrl+B**, **Ctrl+I**, **Ctrl+U** and **Ctrl+Shift+X** (Cmd on a Mac). Pressing the button again takes the formatting off."),
+            SHOT("whiteboard-text-formatting.png", "A note being written with the formatting bar above it, beside notes with bold words, a bulleted list, a struck-out line and a link"),
+            UL([
+                "The formatting is written as marks round the words, which show while you write and turn into the look when you finish: `**bold**`, `*italic*`, `__underline__`, `~~strikethrough~~`. You can type the marks yourself.",
+                "A line that starts with `- ` is a bullet and one that starts with `1. ` is numbered. **Enter** in a list starts the next item; **Enter** on an empty item ends the list.",
+                "**Link** makes the selected words a link and waits for the address after `https://`. Only web addresses (http and https) become links. Select the item to see its links at the top of the board; each opens in a new tab. In the read-only view the words themselves are the link.",
+                "Marks without their other half, or with a space just inside them, stay as you typed them, so `5 * 3 * 2` is not italic.",
+            ]),
+            NOTE("Pictures of the board (PNG, PDF, the preview in a page) and search show the words without the marks and without the bold or italic look. Text in tables, frame names and labels on lines is not formatted."),
             H("Tables"),
             P("**Table** in the toolbar puts a table of three by three cells in the middle of the view. Double-click a cell to write in it: **Tab** goes to the next cell, **Enter** to the cell below, **Escape** finishes. Two people can write in different cells at the same time."),
             UL([
