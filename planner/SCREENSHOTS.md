@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-448 screenshots. Save each one into `planner/assets/` using the
+449 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -177,6 +177,8 @@ realistic but fictional names and figures rather than real people's data.
       A work item's page on a phone: the status, the work type, parent and first fields, then the description, in one column
 - [x] `item-create.png`
       New work item: the summary, the description with its editor, and the fields in two columns, with the people to choose as Assignee open
+- [x] `item-create-more.png`
+      Every field of the work type in the form after Show more fields, grouped in the layout's sections
 - [x] `item-create-required.png`
       Two required fields marked in red after Create, and how many there are to fill in beside the button
 - [x] `item-create-phone.png`
