@@ -116,10 +116,10 @@ realistic but fictional names and figures rather than real people's data.
       A published page as a reader sees it: the byline with picture, name, when it changed, read time, version and labels
 - [ ] `pages-reading-bar.png`
       The bar above a page: the path, the eye with the number of watchers, ⋯ and Edit
-- [ ] `pages-reading-outline.png`
-      A published page on a large screen: the centred column, the cover above it and On this page in the right margin
 - [ ] `pages-reading-outline-menu.png`
-      On this page as a menu in the bar above the page, on a laptop screen
+      On this page open in the bar above the page, with the pin at its top right
+- [ ] `pages-reading-outline.png`
+      On this page pinned beside the page, with the button that unpins it
 - [ ] `pages-reading-end.png`
       The end of a page: Was this page helpful?, the Previous and Next links and a comment
 - [ ] `pages-move.png`
