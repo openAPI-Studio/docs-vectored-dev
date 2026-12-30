@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-452 screenshots. Save each one into `planner/assets/` using the
+457 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -446,13 +446,23 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
 - [x] `timeline-layers.png`
-      The view line with the Layers menu open: dependency lines, Show done, Sprints and releases, Weekends, When work really happened
+      The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with
 - [x] `timeline-without-dates.png`
       The Without dates list with Set dates on each item
 - [x] `timeline-blank.png`
       A timeline none of whose items has dates, with the two ways on
 - [x] `timeline-worked.png`
       Outlined bars for items without planned dates, drawn from their history
+- [x] `timeline-baseline.png`
+      A baseline shown: thin grey bars under the bars mark where each item was when the baseline was saved
+- [x] `timeline-baselines.png`
+      The Baselines dialog with two saved baselines
+- [x] `timeline-markers.png`
+      The Markers dialog with two markers
+- [x] `timeline-longest-chain.png`
+      The longest chain to an item, listed above the drawing with its spare days
+- [x] `timeline-several-rows.png`
+      Two rows ticked, with the line that moves them by a number of days or sets their dates
 - [ ] `planning-board-settings.png`
       The Timeline settings dialog
 
