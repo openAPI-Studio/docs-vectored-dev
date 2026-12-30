@@ -29,6 +29,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Whiteboards", "Present a whiteboard frame by frame: each frame fills the screen, everyone on the board follows, with a laser pointer, the timer, a count of who follows and cheers that fly up on every screen; see [Presenting](whiteboards.html#presenting)."),
     ("2026-12-30", "Whiteboards", "Finding your way on a large whiteboard: find on the board with Ctrl+F, a map of the whole board to click in, and a list of the frames with small pictures that you can rename and reorder; see [Finding your way](whiteboards.html#finding-your-way)."),
     ("2026-12-30", "Whiteboards", "Reactions on any item (six marks, one of each per person, with counts), table columns you can make wider or narrower by dragging the line between them, and lines you can bend by dragging their middle; see [Reactions](whiteboards.html#reactions) and [Shapes, lines and tables](whiteboards.html#shapes-lines-and-tables)."),
     ("2026-12-30", "Whiteboards", "Text in notes, shapes and text items can be formatted: bold, italic, underline, strikethrough, bulleted and numbered lists, and links, from a small bar above the text or with the usual shortcuts; see [Formatting text](whiteboards.html#formatting-text)."),
