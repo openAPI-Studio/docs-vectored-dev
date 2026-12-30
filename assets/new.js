@@ -1148,6 +1148,7 @@ window.VC_NEW = {
    "when-a-page-changes-in-the-wiki": "2026-12-25"
   },
   "planner/docs/work-items.html": {
+   "changing-a-field": "2026-12-30",
    "changing-the-status-on-the-page": "2026-12-24",
    "child-items-on-the-page": "2026-12-24",
    "creating-a-work-item": "2026-12-06",
