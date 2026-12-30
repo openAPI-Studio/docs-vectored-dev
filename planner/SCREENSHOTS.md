@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-426 screenshots. Save each one into `planner/assets/` using the
+427 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -47,6 +47,8 @@ realistic but fictional names and figures rather than real people's data.
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
       Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
+- [x] `spaces-add-people.png`
+      Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get
 - [ ] `space-members.png`
       The members list with role pickers and the find box
 - [ ] `space-who-can.png`

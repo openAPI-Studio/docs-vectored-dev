@@ -66,7 +66,7 @@ SHELL = [
                 "**View all spaces** opens the full list.",
             ]),
             P("Each row shows the space's [image](spaces.html#space-image) and name; point at it to see the key. The space you are in is in bold. Archived spaces never show under Starred or Recent. Until you star or open a space, the panel says **Star a space or open one and it shows here**."),
-            P("A row's **⋯** menu (shown when you point at the row, and always on touch screens) offers **Create item** (opens **New item** in that space; for people who may create items there, not in archived spaces), **Star space** or **Unstar space** (signed in), and **Space setup** (for people with **space:settings**). On a phone it opens as a sheet from the bottom."),
+            P("A row's **⋯** menu (shown when you point at the row, and always on touch screens) offers **Create item** (opens **New item** in that space; for people who may create items there, not in archived spaces), **Add people** (gives people and groups a role in that space; for people with **space:members**, see [Add people from the Spaces menu](spaces.html#add-people-from-the-spaces-menu)), **Star space** or **Unstar space** (signed in), and **Space setup** (for people with **space:settings**). On a phone it opens as a sheet from the bottom."),
             SHOT("shell-spaces-panel.png", "The Spaces panel: Find a space, Starred and Recent with space images, and a row's menu with Create item, Unstar space and Space setup"),
             H("Searching from the top bar"),
             P("The search box in the top bar finds work items, spaces and saved filters as you type. **Search all work items** opens [All work items](search-and-filters.html) with your words."),

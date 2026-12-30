@@ -176,6 +176,17 @@ SPACES = [
             ]),
             P("AI agent accounts can't switch the work type or security scheme. Every switch raises `space.update`, naming the kind; a workflow scheme switch also raises `workflow_scheme.assign`. The same switches are in the [REST API](rest-api.html#spaces)."),
             SHOT("space-settings-schemes.png", "Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space"),
+            H("Add people from the Spaces menu"),
+            P("The quickest way to give someone a role in a space, without opening the space or its settings. Every space in the **Spaces** panel on the left has a **⋯** menu, and members with **space:members** find **Add people** there."),
+            SHOT("spaces-add-people.png", "Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get"),
+            STEPS([
+                "Open the menu|Point at the space in the **Spaces** panel and choose its **⋯**. On a phone, open the menu first and tap **⋯** beside the space.",
+                "Choose Add people|It opens in the middle of the page, or at the bottom of a phone's screen.",
+                "Find them|Type a name and pick from the list. **Enter** takes the marked one. Repeat for everyone who gets the same role.",
+                "Choose the role|**Contributor** is chosen to start with. The line under it says what the role can usually do; the space's [permission scheme](permission-schemes.html) decides. Roles your administrators added are in the list too.",
+                "Add them|Choose **Add**. It takes effect at once.",
+            ]),
+            P("Someone who already has a role shows as **Already Viewer** (or their role) and can't be picked, so nobody's role changes by mistake. Change or remove roles under **All members**, which opens [Members and roles](#members). If someone couldn't be added, they stay in the field with the reason, and **Try again** repeats only them."),
             H("Members"),
             P("A space's members are on **People → Members and roles** in its settings. Members are people, service accounts and groups, each with one space role: **Viewer**, **Contributor**, **Manager**, **Admin**, or a role your administrators added. What each role may do is set by the space's [permission scheme](permission-schemes.html)."),
             UL([
