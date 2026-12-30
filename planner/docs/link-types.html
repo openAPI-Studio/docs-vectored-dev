@@ -40,54 +40,47 @@
 
       <article class="vc-doc">
       <p class="text-muted mb-4"><strong class="text-text">Planner configuration → Link types</strong> lists the kinds of links people add between work items. You need the global permission <strong class="text-text">Manage Planner configuration</strong> (<span class="font-mono text-sm break-words">planner_config:manage</span>); AI agent accounts can't change link types, whatever their roles.</p>
+      <p class="text-muted mb-4">The page calls the two items of a link <strong class="text-text">A</strong> and <strong class="text-text">B</strong>: A is the item someone adds the link on, B the item they link to. The types stand in two tables:</p>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li><strong class="text-text">Dependencies</strong>: one item waits for the other. <strong class="text-text">How it reads</strong> shows the words on each item ("A blocks B", "B is blocked by A") and <strong class="text-text">What waits</strong> says which item waits and for what ("B starts after A closes").</li><li><strong class="text-text">Other links</strong> connect two items and change no plans. <strong class="text-text">On item A</strong> and <strong class="text-text">On item B</strong> show the words on each item.</li></ul>
       <figure class="shot mb-6">
-        <img src="../assets/settings-link-types.png" alt="The link types list with a built-in dependency type and the edit dialog" loading="lazy"
+        <img src="../assets/settings-link-types.png" alt="The Link types page: dependencies, other links and the Wiki address" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">settings-link-types.png</p>
-          <p class="text-xs text-muted max-w-md">The link types list with a built-in dependency type and the edit dialog</p>
+          <p class="text-xs text-muted max-w-md">The Link types page: dependencies, other links and the Wiki address</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The link types list with a built-in dependency type and the edit dialog</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The Link types page: dependencies, other links and the Wiki address</figcaption>
       </figure>
-      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Built in: depends on, blocks, relates to, duplicates, clones, causes. You can rename and disable them.</li><li>A type has a name, an outward label ("blocks") and an inward label ("is blocked by").</li><li>Mark a type as a dependency and choose which item waits: the one that makes the link, or the one linked to.</li><li>A disabled type keeps its links but can't be used for new ones.</li></ul>
-      <h2 id="default-timing" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Default timing</h2>
-      <p class="text-muted mb-4">A dependency type has a <strong class="text-text">Default timing</strong>: "What a new link of this type means when nobody picks a timing. Links that exist keep theirs." Pick one of the four <a href="dependencies.html#kinds-of-dependency" class="text-cta hover:underline">kinds</a>: start after finish (the default), start after start, finish after finish or finish after start. Links imported from Jira take their type's default timing too.</p>
+      <p class="text-muted mb-4">Built in: depends on, blocks, relates to, duplicates, clones, causes. You can rename them, stop new links of them, or delete them. <strong class="text-text">Links</strong> counts how many links use a type. The menu at the end of a row holds <strong class="text-text">Edit</strong>, <strong class="text-text">Stop new links</strong> (or <strong class="text-text">Allow new links</strong>) and <strong class="text-text">Delete</strong>. A type marked <strong class="text-text">No new links</strong> keeps its links but can't be used for new ones.</p>
+      <h2 id="editing-a-link-type" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Editing a link type</h2>
+      <p class="text-muted mb-4">Select a type's name to edit it. <strong class="text-text">How it reads</strong> takes the words shown on item A and on item B; tick <strong class="text-text">Reads the same from both items</strong> for a type such as "relates to". <strong class="text-text">Does one item wait for the other?</strong> makes the type a dependency and says which item waits.</p>
       <figure class="shot mb-6">
-        <img src="../assets/deps-link-type-default-timing.png" alt="The edit dialog of a dependency link type with Default timing" loading="lazy"
+        <img src="../assets/deps-link-type-default-timing.png" alt="The edit dialog of a dependency, with which item waits and the default timing" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">deps-link-type-default-timing.png</p>
-          <p class="text-xs text-muted max-w-md">The edit dialog of a dependency link type with Default timing</p>
+          <p class="text-xs text-muted max-w-md">The edit dialog of a dependency, with which item waits and the default timing</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The edit dialog of a dependency link type with Default timing</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The edit dialog of a dependency, with which item waits and the default timing</figcaption>
       </figure>
-      <h2 id="agreement-between-teams" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Agreement between teams</h2>
-      <p class="text-muted mb-4">This section chooses whether a dependency between two teams or two spaces can be, or must be, asked for: <strong class="text-text">When the person adding it chooses to</strong>, <strong class="text-text">Always, for every dependency between teams or spaces</strong>, or <strong class="text-text">Never</strong>. See <a href="dependency-agreement.html#the-setting" class="text-cta hover:underline">Agreement between teams</a>.</p>
-      <h2 id="deleting-a-link-type" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Deleting a link type</h2>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 mb-6"><p class="text-sm text-amber-200/90">A change to which item waits applies at once to every link of the type. The dialog says how many links become dependencies, stop being dependencies or turn round before you save.</p></div>
+      <h2 id="default-timing" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Default timing</h2>
+      <p class="text-muted mb-4">A dependency has a <strong class="text-text">Default timing</strong>, used when nobody picks a timing. Links that exist keep theirs. Pick one of the four <a href="dependencies.html#kinds-of-dependency" class="text-cta hover:underline">kinds</a>: one item starts after the other closes (the default), starts after it starts, finishes after it finishes or finishes after it starts. Links imported from Jira take their type's default timing too.</p>
+      <h2 id="agreement-between-teams" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Agreement between teams</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Ask the other team to confirm</strong>, under the dependencies, chooses whether a dependency between two teams or two spaces can be, or must be, asked for: <strong class="text-text">When the person adding it chooses to</strong>, <strong class="text-text">Always, between teams or spaces</strong>, or <strong class="text-text">Never</strong>. See <a href="dependency-agreement.html#the-setting" class="text-cta hover:underline">Agreement between teams</a>.</p>
+      <h2 id="deleting-a-link-type" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Deleting a link type</h2>
       <p class="text-muted mb-4">Deleting a type that has links asks where they go: to another type, or deleted with it. The deletion runs in the background: the type shows <strong class="text-text">Being deleted</strong>, takes no new links, and its links move to the type you chose (or are deleted). Each item's history records the change. Deleting a type that another deletion is moving links to waits until that one finishes.</p>
-      <h2 id="wiki-links" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Wiki links</h2>
-      <p class="text-muted mb-4">The <strong class="text-text">Wiki links</strong> section holds the address of the linked Wiki. Until it is set, people can add web links only; once it is set, Wiki page links must point into that Wiki. Changing it needs <strong class="text-text">Manage Planner configuration</strong>; AI agent accounts can't change it, and a policy can refuse a change (<span class="font-mono text-sm break-words">planner.item_settings.update</span>).</p>
-      <figure class="shot mb-6">
-        <img src="../assets/link-types-wiki.png" alt="The Wiki address on the Link types page" loading="lazy"
-             class="rounded-lg border border-border"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
-          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">link-types-wiki.png</p>
-          <p class="text-xs text-muted max-w-md">The Wiki address on the Link types page</p>
-        </div>
-        <figcaption class="text-xs text-muted mt-2">The Wiki address on the Link types page</figcaption>
-      </figure>
-      <h2 id="step-by-step" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Step by step</h2>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Link types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Link types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Select New link type</span> &mdash; Or the pencil next to one.</li><li class="pl-2"><span class="text-text font-medium">Word it both ways</span> &mdash; <strong class="text-text">Outward label</strong> is how the item that makes the link reads it, such as *blocks*; <strong class="text-text">Inward label</strong> is how the other item reads it, such as *is blocked by*.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; People can pick it on work items at once.</li></ol>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Events</h2>
+      <h2 id="wiki-links" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Wiki links</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Links to Wiki pages</strong> holds the address of the linked Wiki; select <strong class="text-text">Change</strong> (or <strong class="text-text">Add address</strong>) to edit it. Until it is set, people can add web links only; once it is set, Wiki page links must point into that Wiki. Changing it needs <strong class="text-text">Manage Planner configuration</strong>; AI agent accounts can't change it, and a policy can refuse a change (<span class="font-mono text-sm break-words">planner.item_settings.update</span>).</p>
+      <h2 id="step-by-step" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Step by step</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Link types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Link types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Select New link type</span> &mdash; Or select a type's name to edit it.</li><li class="pl-2"><span class="text-text font-medium">Word it both ways</span> &mdash; Under <strong class="text-text">How it reads</strong>, say how item A reads the link, such as *blocks*, and how item B reads it, such as *is blocked by*.</li><li class="pl-2"><span class="text-text font-medium">Say whether one item waits</span> &mdash; Choose <strong class="text-text">No, it only connects them</strong>, or which item waits for the other. If one waits, pick its <strong class="text-text">Default timing</strong>.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; People can pick it on work items at once.</li></ol>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Events</h2>
       <p class="text-muted mb-4"><span class="font-mono text-sm break-words">link_type.create</span>, <span class="font-mono text-sm break-words">link_type.update</span> and <span class="font-mono text-sm break-words">link_type.delete</span>, before and after; <span class="font-mono text-sm break-words">link_type.delete</span> finishes when the background deletion is done. See <a href="events.html#work-items" class="text-cta hover:underline">Events</a>.</p>
       </article>
 
