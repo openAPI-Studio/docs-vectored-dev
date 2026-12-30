@@ -1089,6 +1089,7 @@ window.VC_NEW = {
    "step-by-step": "2026-12-27"
   },
   "planner/docs/spaces.html": {
+   "add-people-from-the-spaces-menu": "2026-12-30",
    "all-spaces": "2026-12-15",
    "archive-and-delete": "2026-12-15",
    "choosing-a-template": "2026-12-06",
