@@ -34,6 +34,8 @@ SEARCH_TAB = [
                 ["Sprint scope", "`sprint in previousSprint()`, `key in addedAfterSprintStart(\"Sprint 12\")`, and the same way `removedAfterSprintStart`, `completedInSprint`, `incompleteInSprint` and `carriedOver`"],
                 ["Releases", "`fix_version in overdueVersions()`, `fix_version in archivedVersions()`"],
                 ["People and spaces", "`assignee in membersOf(\"developers\")`, `assignee in membersOfRole(\"Developer\")`, `assignee in inactiveUsers()`, `space in mySpaces()`"],
+                ["Work AI agents created, by where it came from", "`origin = asked_by_a_person`, `origin = found_by_an_agent`, `origin = suggested_by_an_agent`. See [Find agents' work in search](agents.html#find-agents-work-in-search)"],
+                ["Any AI agent, without naming each one", "`reporter in agents()`, `assignee in agents()`"],
                 ["What a saved filter finds, narrowed further", "`filter = \"My open bugs\" AND priority = High`"],
             ]),
             P("A function that takes a query between its brackets runs it as you: it only follows items you can open, and it stops at 10,000 items. A filter you can't open counts as unknown. Counts of links include links to items you can't open; the items themselves are never shown."),
