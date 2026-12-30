@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-417 screenshots. Save each one into `planner/assets/` using the
+422 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -565,6 +565,10 @@ realistic but fictional names and figures rather than real people's data.
       The Ask Kee panel on an item, with an answer and its sources: two work items and a Wiki page
 - [x] `kee-question-box.png`
       The Ask Kee panel on an item: three suggested questions, and the question box with the picture button, where Kee looks and the AI model
+- [ ] `kee-stopped-answer.png`
+      A stopped answer in Ask Kee: the question, the text Kee had written, the note Stopped and Try again
+- [ ] `kee-alive-signs.png`
+      The Ask Kee button and the panel's header while Kee writes an answer: Kee with the pen sign, and the steps under Kee is looking…
 - [x] `kee-choose-space.png`
       The list under the question box: All spaces, the space of this page and other spaces, with a search field
 - [x] `kee-add-image.png`
@@ -589,6 +593,10 @@ realistic but fictional names and figures rather than real people's data.
       All work items with a sentence and the query Kee wrote from it
 - [x] `kee-how-to-show-me.png`
       Ask Kee answering how to import a CSV: the steps, Show me, and the docs page the answer came from
+- [ ] `kee-show-me-which-space.png`
+      Show me started on the dashboard: the card asking Which space? with recent and starred spaces and a search
+- [ ] `kee-show-me-go-to.png`
+      Show me started away from the page: the card saying where the next steps lead, with the button Go to Space setup › Members, in the space PAY
 - [ ] `space-settings-kee.png`
       Space setup: the Kee section with its switch
 
@@ -627,6 +635,8 @@ realistic but fictional names and figures rather than real people's data.
       The Try it panel: a question, the Kee agent's answer with its sources and the steps it took, and the note Not saved, counts towards your limit
 - [ ] `kee-studio-versions.png`
       Version history of a Kee agent: version 3 restored from version 1, version 2 with changed instructions and knowledge, version 1 first published, each with Restore
+- [ ] `kee-studio-changed.png`
+      The builder after someone else saved first: the note that your changes weren't saved, with Reload
 
 ## Share and manage Kee agents
 
