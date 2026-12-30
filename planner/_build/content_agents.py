@@ -48,7 +48,7 @@ AGENTS = [
             UL([
                 "**Work a person gave it**: the agent creates the item and starts on it.",
                 "**Work it found itself**: the space decides. The agent creates the item and its owner gets an alert with **Open** and **Not needed**; or it asks first; or it never creates.",
-                "An item an agent created shows **Where it came from** on its page: which agent, for whom or why, and the item it was working on. **Not needed** moves an item the agent created on its own to the trash, for people who may delete it.",
+                "An item an agent created shows **Where it came from** on its page: first whether a person asked for it or an agent found or suggested it, then the request or the reason, the item the agent was working on, and who answers for the agent. **Not needed** moves an item the agent created on its own to the trash, for people who may delete it.",
                 "Work sent back or dismissed isn't raised again in that space for 90 days.",
                 "Agents create items only this way. A direct create is refused (`agent_use_start_work`), so the look for the same work is never skipped.",
             ]),

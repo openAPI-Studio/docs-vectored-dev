@@ -150,7 +150,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `work-items-date-picker.png`
       The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear
 - [x] `item-page.png`
-      A work item on its own page: the description, child items and links in the wide column, the fields and time at the side
+      A work item on its own page: the work type, parent and first fields above the description, child items below it, the other fields and time at the side
 - [x] `item-page-tree.png`
       The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
 - [x] `item-page-status.png`
@@ -158,11 +158,11 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page-workflow.png`
       The workflow of a story over its page: where the item is, the moves its reader can make now in blue, and what the selected move asks for
 - [x] `item-page-children.png`
-      Child items on a work item's page: each with its key as a link, its summary, status and assignee
+      Child items on a work item's page: each with its key as a link, its work type, summary, status and assignee
 - [x] `item-page-changes.png`
       Activity on a work item's page: a comment as a card, status moves in their colours, a new assignee, a changed priority and a description compared word by word
 - [x] `item-page-phone.png`
-      A work item's page on a phone: the status, the description and the fields in one column
+      A work item's page on a phone: the status, the work type, parent and first fields, then the description, in one column
 - [x] `item-create.png`
       The New work item dialog with its Fields menu
 - [x] `item-move-asks.png`
@@ -172,12 +172,10 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Link types
 
-- [ ] `settings-link-types.png`
-      The link types list with a built-in dependency type and the edit dialog
-- [ ] `deps-link-type-default-timing.png`
-      The edit dialog of a dependency link type with Default timing
-- [ ] `link-types-wiki.png`
-      The Wiki address on the Link types page
+- [x] `settings-link-types.png`
+      The Link types page: dependencies, other links and the Wiki address
+- [x] `deps-link-type-default-timing.png`
+      The edit dialog of a dependency, with which item waits and the default timing
 
 ## Configuration health
 
@@ -485,8 +483,8 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `deps-needs-answer.png`
       The List filtered on Needs your answer, with Confirm and Decline in What you can do
-- [ ] `deps-agreement-setting.png`
-      Planner configuration → Link types: Agreement between teams
+- [x] `deps-agreement-setting.png`
+      Planner configuration → Link types: Ask the other team to confirm
 
 ## Outside parties
 
@@ -1026,17 +1024,19 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Notifications
 
-- [ ] `notifications-preferences.png`
-      Planner notification preferences: kinds of change by In the app and Email, own changes and the daily digest
+- [x] `notifications-preferences.png`
+      Planner notification preferences: when emails arrive, and the kinds of change by In the app and Email
 - [x] `notifications-email.png`
       A daily digest email: six changes on two work items, with who did what and the comments
 - [x] `notifications-page.png`
       Notifications: the views, what happened and Warnings only on the left, and every notification with its actions
 
-## Notification schemes
+## Notification settings
 
-- [ ] `settings-notification-schemes.png`
-      Planner configuration → Notification schemes with the change-by-recipient grid
+- [x] `settings-notification-schemes.png`
+      Planner configuration → Notifications, the Schemes tab with the change-by-recipient grid
+- [x] `settings-email-timing.png`
+      Planner configuration → Notifications, the Email timing tab: the wait, the kinds that don't wait, what people start with, and the example
 
 ## Attachment settings
 

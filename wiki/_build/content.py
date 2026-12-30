@@ -30,6 +30,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Spaces", "New: space admins can [add people and groups with a role](spaces.html#add-people-from-the-spaces-menu) straight from the **⋯** menu of a space in the **Spaces** menu, several at a time."),
     ("2026-12-29", "Planner", "The window of a Planner item shows the [icons of its type and priority](links-and-dates.html#what-readers-see), as Planner does, and the priority by its name in your language. Item lists use Planner's type icons too. Needs Planner on this release or later for the priority."),
     ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, one clear button, and a line saying why you get it. An event's email shows its day as a calendar leaf. Emails now also follow dark mode and fit phones. The subjects of the system health and log alert emails changed, so check mail rules that look for the old ones. See [What the emails look like](email.html#what-the-emails-look-like)."),
     ("2026-12-29", "Notifications", "The **Notifications** page has new filters: **What happened** lists each kind of notification by name with how many you have, and **Warnings only** keeps what needs attention. The counts cover every notification, and the filters stay in place while the list scrolls."),
