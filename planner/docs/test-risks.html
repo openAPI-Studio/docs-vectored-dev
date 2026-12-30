@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risks and conditions — Agile Planner Docs</title>
+  <meta name="description" content="Test what matters first: rate how risky a story is, test a story by what must be true, and see before a release what is still open">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Risks and conditions</h1>
+      <p class="vc-lede">Test what matters first: rate how risky a story is, test a story by what must be true, and see before a release what is still open</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">There is rarely time to test everything. <strong class="text-text">Risks</strong> say what to test first, and <strong class="text-text">conditions</strong> say what has to be shown before a story counts as tested. Each is switched on by itself, in each space.</p>
+      <h2 id="switch-them-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Switch them on</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Space setup</span> &mdash; Open the space and choose <strong class="text-text">Space setup</strong> at the bottom of its menu. This needs <strong class="text-text">Set up testing</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Choose <strong class="text-text">Tests</strong> under <strong class="text-text">Connections</strong>.</li><li class="pl-2"><span class="text-text font-medium">Switch on risks</span> &mdash; Under <strong class="text-text">Risks</strong> switch on <strong class="text-text">Rate risks</strong>. Choose who may go ahead with a risk that isn't tested, and which work types have one.</li><li class="pl-2"><span class="text-text font-medium">Switch on conditions</span> &mdash; Under <strong class="text-text">Conditions</strong> switch on <strong class="text-text">Tests by condition</strong>. Leave <strong class="text-text">Suggest new conditions when a description changes</strong> on to be told of new lines.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-set-risks.png" alt="The settings for risks in Space setup → Tests" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-set-risks.png</p>
+          <p class="text-xs text-muted max-w-md">The settings for risks in Space setup → Tests</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The settings for risks in Space setup → Tests</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Switching one off again hides it everywhere and keeps what was written.</p>
+      <h2 id="rate-a-risk" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Rate a risk</h2>
+      <p class="text-muted mb-4">A risk has two answers: how likely it is that this breaks, and how much damage that does. Together they make it <strong class="text-text">High</strong>, <strong class="text-text">Medium</strong> or <strong class="text-text">Low</strong>.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the story</span> &mdash; Open the work item and go to its <strong class="text-text">Tests</strong> section.</li><li class="pl-2"><span class="text-text font-medium">Rate it</span> &mdash; Choose <strong class="text-text">Rate the risk</strong> beside <strong class="text-text">Risk</strong>.</li><li class="pl-2"><span class="text-text font-medium">Answer both</span> &mdash; Click the field where how likely it is meets how much damage it does. Say why, if you like, and choose <strong class="text-text">Save</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-risk-rate.png" alt="Rating a risk: how likely it is, and how much damage it does" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-risk-rate.png</p>
+          <p class="text-xs text-muted max-w-md">Rating a risk: how likely it is, and how much damage it does</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Rating a risk: how likely it is, and how much damage it does</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Who rated it and when is kept with it. Rating needs <strong class="text-text">Write tests</strong>.</p>
+      <h2 id="the-risks-of-a-plan" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The risks of a plan</h2>
+      <p class="text-muted mb-4">A plan for a release has a tab <strong class="text-text">Risks</strong>. The work items of the release bring their risk with them. Add risks that are about no work item too, such as a provider that changes its interface, and say which tests cover them.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-risks.png" alt="The risks of a plan, how far they are tested and which are still open" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-risks.png</p>
+          <p class="text-xs text-muted max-w-md">The risks of a plan, how far they are tested and which are still open</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The risks of a plan, how far they are tested and which are still open</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Open the space and choose <strong class="text-text">Tests</strong> in its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Plans</span> &mdash; Choose the tab <strong class="text-text">Plans</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the plan</span> &mdash; Choose its name, then the tab <strong class="text-text">Risks</strong>.</li><li class="pl-2"><span class="text-text font-medium">Rate what is missing</span> &mdash; <strong class="text-text">Rate</strong> at the top names how many work items of the release have no risk yet.</li><li class="pl-2"><span class="text-text font-medium">Add one of the plan's own</span> &mdash; Choose <strong class="text-text">Add a risk</strong>, say what could go wrong and answer both questions.</li></ol>
+      <div class="tbl-wrap"><table><thead><tr><th>A risk is</th><th>When</th></tr></thead><tbody><tr><td>Tested</td><td>All its tests passed. For a work item those are the tests that check it</td></tr><tr><td>Still open</td><td>A test failed, is blocked or wasn't run, or there is none</td></tr><tr><td>Went ahead</td><td>Somebody decided that the release may go out with it</td></tr></tbody></table></div>
+      <h2 id="high-risk-first" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. High risk first</h2>
+      <p class="text-muted mb-4">In a round's board choose <strong class="text-text">Risk</strong> under <strong class="text-text">Columns</strong> to see its tests by risk. When the round is nearly over, a line above the table says how many tests with a high risk are left and about how long they take. In the run window, <strong class="text-text">High risk first</strong> puts your tests in that order; it is on until you switch it off.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-round-risk.png" alt="A round&#x27;s board with its tests by risk" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-round-risk.png</p>
+          <p class="text-xs text-muted max-w-md">A round's board with its tests by risk</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A round's board with its tests by risk</figcaption>
+      </figure>
+      <h2 id="before-a-release" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Before a release</h2>
+      <p class="text-muted mb-4">The release's page gets the check <strong class="text-text">Every high risk is tested</strong>, and lists the high risks that are left. When it is fine to release with one of them, the people your space names choose <strong class="text-text">Go ahead anyway</strong> and write why. Their name, the date and the reason stay with the risk and are in the closing report.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-risk-ahead.png" alt="Going ahead with a risk that isn&#x27;t tested, with the reason" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-risk-ahead.png</p>
+          <p class="text-xs text-muted max-w-md">Going ahead with a risk that isn't tested, with the reason</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Going ahead with a risk that isn't tested, with the reason</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the release</span> &mdash; Open the space's <strong class="text-text">Releases</strong> and choose the release. Its tests are on that page.</li><li class="pl-2"><span class="text-text font-medium">Go ahead</span> &mdash; Choose <strong class="text-text">Go ahead anyway</strong> beside the risk.</li><li class="pl-2"><span class="text-text font-medium">Say why</span> &mdash; Write why it is fine. Leave <strong class="text-text">Look at it again before the next release</strong> ticked to have it open again there. Then choose <strong class="text-text">Go ahead</strong>.</li></ol>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Those are the leads of the release's plans, or everyone who plans tests, as the space chose. While none of the plans has a lead, everyone who plans tests may.</li><li>When somebody rates the risk higher afterwards, it is open again.</li><li>Kee, AI agents and the API can rate risks. None of them can go ahead with one.</li></ul>
+      <h2 id="conditions" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Conditions</h2>
+      <p class="text-muted mb-4">Conditions are the things that must be true for a story to be done, a line each, such as "The money is back within 5 working days". The story's <strong class="text-text">Tests</strong> section then groups its tests by condition and says how many are fulfilled. A condition is fulfilled when its tests passed.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-conditions.png" alt="A story&#x27;s tests grouped by its conditions, one of three fulfilled" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-conditions.png</p>
+          <p class="text-xs text-muted max-w-md">A story's tests grouped by its conditions, one of three fulfilled</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A story's tests grouped by its conditions, one of three fulfilled</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the story</span> &mdash; Open the work item and go to its <strong class="text-text">Tests</strong> section.</li><li class="pl-2"><span class="text-text font-medium">Take them from the description</span> &mdash; Choose <strong class="text-text">Look at them</strong> or <strong class="text-text">Compare</strong> in the line above the tests. It is there when the description has a list.</li><li class="pl-2"><span class="text-text font-medium">Choose the lines</span> &mdash; Untick what isn't a condition and change words where needed. Then take them.</li><li class="pl-2"><span class="text-text font-medium">Or write one</span> &mdash; Choose <strong class="text-text">Add a condition</strong>.</li><li class="pl-2"><span class="text-text font-medium">Show it with a test</span> &mdash; Choose <strong class="text-text">+</strong> on the condition to link a test or write a new one.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-conditions-take.png" alt="Taking conditions from the description of a story" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-conditions-take.png</p>
+          <p class="text-xs text-muted max-w-md">Taking conditions from the description of a story</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Taking conditions from the description of a story</figcaption>
+      </figure>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Lines are looked for under a heading such as <strong class="text-text">Done when</strong> or <strong class="text-text">Acceptance criteria</strong>, and without one in every list of the description. Questions aren't ticked.</li><li>When the description changes later, the section says how many lines are new or gone. Nothing is added or taken away before a person looks at it.</li><li>Without a list in the description, <a href="kee.html" class="text-cta hover:underline">Kee</a> can suggest conditions. They are saved only when you take them. <strong class="text-text">Write it with Kee</strong> drafts the test for one condition.</li><li>A test can show several conditions. A test linked to a condition checks the story too. Tests linked to the story only stand under <strong class="text-text">Tests without a condition</strong>.</li></ul>
+      <h2 id="coverage-by-condition" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Coverage by condition</h2>
+      <p class="text-muted mb-4">With conditions on, a story is <strong class="text-text">Passed</strong> only once every condition has a test that passed. One condition without a test keeps it open, even when all its tests are green. A story without conditions counts as a whole, as before.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-coverage-conditions.png" alt="Coverage counting conditions, with the risk of each story" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-coverage-conditions.png</p>
+          <p class="text-xs text-muted max-w-md">Coverage counting conditions, with the risk of each story</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Coverage counting conditions, with the risk of each story</figcaption>
+      </figure>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

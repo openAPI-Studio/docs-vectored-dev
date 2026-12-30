@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan sections and closing report — Agile Planner Docs</title>
+  <meta name="description" content="Write down what a plan tests, how and when it is done, and end it with a report that fills itself in and that people approve">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h1 class="vc-h1">Plan sections and closing report</h1>
+      <p class="vc-lede">Write down what a plan tests, how and when it is done, and end it with a report that fills itself in and that people approve</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">A plan holds suites and rounds. With <strong class="text-text">sections</strong> it also says in words what you test, how, who does what and when testing is done. At its end a <strong class="text-text">closing report</strong> says how it went, and the people the plan names approve it.</p>
+      <h2 id="switch-it-on" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Switch it on</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Space setup</span> &mdash; Open the space and choose <strong class="text-text">Space setup</strong> at the bottom of its menu. This needs <strong class="text-text">Set up testing</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Choose <strong class="text-text">Tests</strong> under <strong class="text-text">Connections</strong>.</li><li class="pl-2"><span class="text-text font-medium">Switch on sections</span> &mdash; Under <strong class="text-text">Plan and closing report</strong> switch on <strong class="text-text">Sections in a plan</strong>. Choose what a new plan starts with.</li><li class="pl-2"><span class="text-text font-medium">Choose how a plan ends</span> &mdash; Leave <strong class="text-text">Closing report</strong> on, and switch on <strong class="text-text">A release waits for its approval</strong> if a release may not count as ready before.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-set-plan.png" alt="The settings for plan sections and the closing report" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-set-plan.png</p>
+          <p class="text-xs text-muted max-w-md">The settings for plan sections and the closing report</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The settings for plan sections and the closing report</figcaption>
+      </figure>
+      <h2 id="what-a-plan-says" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. What a plan says</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Open the space and choose <strong class="text-text">Tests</strong> in its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Plans</span> &mdash; Choose the tab <strong class="text-text">Plans</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the plan</span> &mdash; Choose its name, then the tab <strong class="text-text">The plan</strong>.</li><li class="pl-2"><span class="text-text font-medium">Begin</span> &mdash; Choose <strong class="text-text">Start with the usual sections</strong>, or <strong class="text-text">Copy from another plan</strong>.</li><li class="pl-2"><span class="text-text font-medium">Write</span> &mdash; Choose the pencil on a section.</li><li class="pl-2"><span class="text-text font-medium">Name who approves</span> &mdash; Under <strong class="text-text">Who does what</strong>, change <strong class="text-text">Approves the end</strong>.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-plan-sections.png" alt="The sections of a plan, with who does what and when" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-plan-sections.png</p>
+          <p class="text-xs text-muted max-w-md">The sections of a plan, with who does what and when</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The sections of a plan, with who does what and when</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table><thead><tr><th>Section</th><th>What goes in</th></tr></thead><tbody><tr><td>What we test, What we leave out</td><td>The parts of the product this plan is about, and what you don't test this time and why</td></tr><tr><td>How we test</td><td>By hand or in the code, on which environments, in how many rounds</td></tr><tr><td>Ready to start when</td><td>A list to tick. Who ticked a line and when is kept; a line whose words change has to be ticked again</td></tr><tr><td>Done when</td><td>How you know that testing is over. The checks of the release count too</td></tr><tr><td>What could change the plan</td><td>What would make you test more, less or later</td></tr><tr><td>Test data and environments, How we stay in touch</td><td>Not there from the start. Add them when you need them</td></tr><tr><td>Who does what, When</td><td>Filled in from the plan and its rounds</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">Every section can be left out, and <strong class="text-text">Add a section</strong> also makes one of your own. <strong class="text-text">Print or save as PDF</strong> prints the whole plan without its empty sections. Changing sections needs <strong class="text-text">Plan tests</strong>.</p>
+      <h2 id="the-closing-report" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The closing report</h2>
+      <p class="text-muted mb-4">The tab <strong class="text-text">Closing report</strong> of a plan fills itself in: tests by hand that passed, what newly fails in the code, bugs fixed, and where the space uses them the conditions fulfilled and risks tested. It lists what went differently from the plan and which risks are left. You add what only people can say: a summary, why things went differently, what you learned and what you keep.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/tests-closing.png" alt="A closing report with its figures, what went differently, the risks left and who approved it" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">tests-closing.png</p>
+          <p class="text-xs text-muted max-w-md">A closing report with its figures, what went differently, the risks left and who approved it</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">A closing report with its figures, what went differently, the risks left and who approved it</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Open the space and choose <strong class="text-text">Tests</strong> in its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Plans</span> &mdash; Choose the tab <strong class="text-text">Plans</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the report</span> &mdash; Choose the plan's name, then the tab <strong class="text-text">Closing report</strong>.</li><li class="pl-2"><span class="text-text font-medium">Write what is missing</span> &mdash; Choose the pencil beside <strong class="text-text">In short</strong> and the other parts.</li><li class="pl-2"><span class="text-text font-medium">Ask for approval</span> &mdash; Choose <strong class="text-text">Ask for approval</strong>. The people the plan names get a message.</li></ol>
+      <h2 id="approve-it" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Approve it</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Tests</span> &mdash; Open the space and choose <strong class="text-text">Tests</strong> in its menu.</li><li class="pl-2"><span class="text-text font-medium">Open Plans</span> &mdash; Choose the tab <strong class="text-text">Plans</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the report</span> &mdash; Choose the plan named in the message, then the tab <strong class="text-text">Closing report</strong>.</li><li class="pl-2"><span class="text-text font-medium">Approve</span> &mdash; Choose <strong class="text-text">Approve</strong>. A remark is optional.</li><li class="pl-2"><span class="text-text font-medium">Or ask for changes</span> &mdash; Choose <strong class="text-text">Ask for changes</strong> and say what should change.</li></ol>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>From the moment you ask, that version stays as it is: its text and its figures never change again.</li><li>A later change makes a new version, and everybody is asked again. Earlier versions with their answers stay under <strong class="text-text">Versions</strong>.</li><li>Only the people named can answer, each for themselves. Kee, AI agents and the API can read the report but never approve it.</li><li>With <strong class="text-text">A release waits for its approval</strong>, the release's page has the check <strong class="text-text">The closing report is approved</strong>. It is fulfilled when everyone asked has approved the newest report of every plan of the release. With <strong class="text-text">Hold a release back until these checks are fulfilled</strong>, the release can't go out before.</li><li>A plan with an approved report can be archived but not deleted.</li></ul>
+      <p class="text-muted mb-4">Take the report with you with <strong class="text-text">Print or save as PDF</strong>, as a <strong class="text-text">Word file</strong> from <a href="test-reports.html#your-own-word-or-excel-file" class="text-cta hover:underline">your own template</a>, or with <strong class="text-text">Copy the link</strong> for people in the space.</p>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

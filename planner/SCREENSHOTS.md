@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-434 screenshots. Save each one into `planner/assets/` using the
+445 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -878,6 +878,34 @@ realistic but fictional names and figures rather than real people's data.
       The run window: the list of tests, the steps with their marks, and what the test is about
 - [x] `tests-bug.png`
       A new bug from a failed step, filled in from the test
+
+## Risks and conditions
+
+- [x] `tests-set-risks.png`
+      The settings for risks in Space setup → Tests
+- [x] `tests-risk-rate.png`
+      Rating a risk: how likely it is, and how much damage it does
+- [x] `tests-risks.png`
+      The risks of a plan, how far they are tested and which are still open
+- [x] `tests-round-risk.png`
+      A round's board with its tests by risk
+- [x] `tests-risk-ahead.png`
+      Going ahead with a risk that isn't tested, with the reason
+- [x] `tests-conditions.png`
+      A story's tests grouped by its conditions, one of three fulfilled
+- [x] `tests-conditions-take.png`
+      Taking conditions from the description of a story
+- [x] `tests-coverage-conditions.png`
+      Coverage counting conditions, with the risk of each story
+
+## Plan sections and closing report
+
+- [x] `tests-set-plan.png`
+      The settings for plan sections and the closing report
+- [x] `tests-plan-sections.png`
+      The sections of a plan, with who does what and when
+- [x] `tests-closing.png`
+      A closing report with its figures, what went differently, the risks left and who approved it
 
 ## Results from build pipelines
 
