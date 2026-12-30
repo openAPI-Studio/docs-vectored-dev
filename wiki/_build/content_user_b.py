@@ -835,6 +835,8 @@ USER_B = [
 
             H("Sprint frames"),
             P("A frame you add from a sprint with **Keep in step** is that sprint's frame. Put two or three side by side, with the backlog beside them, and plan by dragging."),
+            P("**The backlog.** Under **Planner → Sprint**, the list starts with the backlog of each board, marked **Backlog**. Add it with **Keep in step** like a sprint. Dropping a card into the backlog's frame takes the item out of its sprint; dragging a card from it into a sprint's frame plans it. The backlog has no capacity, so its bar shows only the points on its cards."),
+            P("For lanes by person, choose **Rows by assignee** when you add a sprint: each person gets a row with their cards."),
             UL([
                 "**Drag to move.** Drop a Planner card into a sprint's frame and its item moves to that sprint in Planner at once. A message confirms it with **Undo**, which moves the item back to the sprint it came from, or to the backlog, and the card back to its place.",
                 "**Capacity.** The frame's bar adds up the story points on its cards. When the sprint has a capacity in points in Planner, the bar shows the points against it and turns red with the amount it is over.",
