@@ -32,7 +32,7 @@ OFFERED = [
                 "The `extends:points` permission and `requires: {pluginApi: 2}` are needed, and an administrator approves the permission with the plugin's other permissions. The approval screen lists every point you extend.",
                 "Installing fails when a point doesn't exist in this installation (`plugin_unknown_extension_point`); activation also fails when the product refuses your declaration (`plugin_extension_invalid`, with the problem). An upgrade that extends a new point, or draws a screen in a new frame point, needs approval again.",
                 "If the product changes a point later so that your declaration no longer fits, the product leaves that declaration out (the plugin's health lists it) until you ship a version that fits.",
-                "At most 100 declarations, 16 KiB of config each; a point may allow fewer per plugin.",
+                "At most 200 declarations, 16 KiB of config each; a point may allow fewer per plugin.",
             ]),
             H("Answer calls (backend points)"),
             CODE("func init() {\n\tguest.Extend(\"planner.card.badge\", \"risk\", func(c guest.ExtensionCall) guest.ExtensionResult {\n\t\t// c.Input: what the product sends; c.Config: your declaration's config\n\t\t// c.Scope: the space or board; c.Viewer: the person (0: none)\n\t\t// c.AccessGeneration: changes when that person's access changes; key any cache by it\n\t\treturn guest.Extended(map[string]any{\"text\": \"High\"})\n\t})\n}"),

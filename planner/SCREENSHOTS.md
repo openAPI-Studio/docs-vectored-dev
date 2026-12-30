@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-428 screenshots. Save each one into `planner/assets/` using the
+434 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -891,6 +891,21 @@ realistic but fictional names and figures rather than real people's data.
       A test of the code beside its build: why it failed, its last output and its last builds
 - [x] `tests-automated-test.png`
       The page of an automated test: its code, what it checks and its last results
+
+## Rounds for your code's tests
+
+- [x] `tests-code-round.png`
+      A run of the code's tests: how many failed, backend and frontend, and what needs people
+- [x] `tests-code-cause.png`
+      One error with the runs it was in, the tests that fail with it and where it started
+- [x] `tests-code-areas.png`
+      The folders of the code with their failures, the worst opened
+- [x] `tests-code-mixed.png`
+      A release's round with the tests by hand, the run of the code, the checks and the bugs of both
+- [x] `tests-code-over.png`
+      The report with the failures of each run, where tests fail most, the slowest tests and how long failures stay open
+- [x] `tests-code-settings.png`
+      The settings of rounds for the code: branches, messages and what happens to old rounds
 
 ## Tests: API and AI agents
 
