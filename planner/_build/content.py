@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-30", "Wiki integration", "On a whiteboard of a linked Wiki, a line drawn between two work items can be saved as a [dependency](../../wiki/docs/whiteboards.html#lines-as-dependencies), and the dependencies between the items on the board show there with their health. Both happen as the person, with their own permissions."),
     ("2026-12-30", "Wiki integration", "A linked Wiki can show work items as cards on its whiteboards and, for people who may, move an item, assign it and set its story points from there. It needs **Update access** on the link, after which people connect their account once more. A whiteboard or database connected to an item says what it is in **Wiki pages**. See [Documents in the Wiki](wiki-integration.html#an-items-wiki-pages)."),
     ("2026-12-30", "Kee", "Fixed: asked how to require a bug for every failed test, or which stories have no tests, Kee didn't find the steps in these docs."),
     ("2026-12-30", "Work items", "**New work item** has a new look: fields are filled in the way they are on an item, in two columns, and the description has the full editor. Groups, work items, releases, checklists and custom sprint fields can now be filled in there too, and **Create** marks the required fields that are still empty. See [Creating a work item](work-items.html#creating-a-work-item)."),

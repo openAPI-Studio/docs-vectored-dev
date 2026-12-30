@@ -817,6 +817,22 @@ USER_B = [
             SHOT("whiteboard-planner-notes.png", "Create work items: three notes with their summaries, the Planner space and the type"),
             NOTE("Changing an item from a card needs a link that allows it. After the update that brings this, a Planner administrator chooses **Update access** for the linked wiki in Planner (**Settings → Applications → Linked instances**), and each person connects their account once more. Until then cards show items, and their bar says what is needed."),
 
+            H("Lines as dependencies"),
+            P("Draw a line from one Planner card to another and the board can save it in Planner as a dependency: the item at the line's end waits for the item at its start."),
+            STEPS([
+                "Draw a line between two cards of the same Planner and select it.",
+                "In the bar, pick the kind of dependency (the kinds your Planner uses, such as **Blocks**) and the timing: **Finish to start** unless you choose another.",
+                "Choose **Save as a dependency**. The line takes the colour of the dependency's health and Planner shows the dependency on both items.",
+            ]),
+            UL([
+                "**Health colours.** A saved line is green when the dependency is on track, amber when it is at risk, red in a conflict, and grey when it is done or has no dates yet. Select the line to read it in words. The colours are for the live board; the read view and exports draw the line as it was drawn.",
+                "**Dependencies Planner already has.** When items on the board depend on each other in Planner and no line shows it, the board offers **Draw dependencies from Planner** while nothing is selected.",
+                "**Removing one.** Select a saved line and choose **Remove in Planner**; the board asks first, then removes the dependency and the line. If you delete a saved line, the board asks whether the dependency goes too. **Keep** leaves it in Planner.",
+                "**Each person sees their own.** The board stores the line only. Whether it is a dependency is read from Planner as you, so a dependency between items you can't see stays a plain line for you.",
+            ]),
+            P("Lag, a note and the other details of a dependency are edited in Planner. A line to anything that isn't a Planner card is only a line."),
+            SHOT("whiteboard-planner-dependencies.png", "Four Planner cards joined by lines in the colours of their dependencies: on track, in conflict and at risk"),
+
             H("Templates and copies"),
             P("**Save as template** (⋯ menu, space admins) makes a whiteboard template of the space: new whiteboards can start from it under **This space's templates**. **Duplicate** makes a copy beside the board, with its images. Images aren't part of a template."),
 
