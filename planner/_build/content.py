@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Timeline", "A bar you move or that is pushed now starts on a working day and keeps its working days; timeline settings can go back to counting every day. Moving an item with children asks whether its children with dates of their own move with it. Timeline settings can also choose one unit (points, hours or items) for the capacity strip."),
     ("2026-12-31", "Timeline", "In a space with several timelines, the timeline's name is now the list to switch between them. The top line shows the plan's health and when its last status update was posted."),
     ("2026-12-31", "Timeline", "On wide screens the list of items without dates is a panel beside the timeline, and an item can be dragged from it onto the drawing. **Layers** lets you leave out the **Status**, **Assignee** or **End date** column. Timeline settings can say what a moved bar does with the items that must wait for it: ask, move them along, or leave them."),
     ("2026-12-31", "Timeline", "What each sprint holds is now a strip under the drawing, in line with the sprints. **Compare** opens as a full page and shows, for each release, the day its work ends in each plan. **Baselines** is also in the **What if** menu."),

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-466 screenshots. Save each one into `planner/assets/` using the
+467 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -443,6 +443,8 @@ realistic but fictional names and figures rather than real people's data.
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
       The dates dialog of a row
+- [x] `timeline-move-children.png`
+      Moving an item with children: the question lists the children that would move with it, each with its dates now and after
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
 - [x] `timeline-layers.png`
