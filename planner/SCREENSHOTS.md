@@ -438,7 +438,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Timeline
 
 - [x] `timeline-main.png`
-      The Timeline tab: the timeline's name with the plans beside it, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
+      The Timeline tab: the timeline's name as a list of the space's timelines with the plans beside it, the plan's health and last update, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
