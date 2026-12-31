@@ -69,7 +69,7 @@ TESTS = [
                 ("Add a result of your own|Under **Results** choose **Add a result**, name it and say which of the four it counts as. Choose **Save**.", on("results-add")),
                 ("Set the rules|Tick the **Rules for running tests** that should hold, such as a bug for every failed test. Each tick is saved at once.", on("rules")),
                 ("Choose the release checks|Tick what must be true under **Before a release goes out**, and **Hold a release back until these checks are fulfilled** if a release may not go out before.", on("release-checks")),
-            ], howto="set-test-rules", task="Change the results, rules and release checks of testing in a space"),
+            ], howto="set-test-rules", task="Require a bug for every failed test, and change the other rules, results and release checks of a space"),
             TABLE(["Setting", "What it does"], [
                 ["**Environments**", "What a round can run on. One you take out stays on old results"],
                 ["**Results**", "Passed, Failed, Blocked and Skipped are always there. Add your own, such as **Passed with remarks**, and choose which of the four each counts as in totals and reports. With **Also for steps** testers can give it to a single step too"],
@@ -681,7 +681,7 @@ TESTS = [
                 tab("coverage", "Coverage"),
                 ("Look closer|Choose the arrow beside a work item to see its tests, their results and the bugs.", on("cover-trail")),
                 ("Add a missing test|Choose **New test** beside the work item. The test is linked to it from the start.", on("cover-test")),
-            ], howto="find-what-is-not-tested", task="See what is tested, and add a test where one is missing"),
+            ], howto="find-what-is-not-tested", task="See which stories have no tests, and add a test where one is missing"),
             TABLE(["State", "When"], [
                 ["Passed", "Every test passed on every environment it ran on"],
                 ["Failing", "At least one newest result failed"],

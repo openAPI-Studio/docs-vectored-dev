@@ -31,6 +31,10 @@ _DEVGATING_REASON = "DPX-TA-2026-002: malicious PyPI package (DevGating campaign
 _PYXCP_REASON = "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See " + SITE + "/docs/advisory-pyxcp-hijacked-release.html"
 _ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See " + SITE + "/docs/advisory-zotero-mcp-server-hijacked-release.html"
 
+_MCP_KIT_REASON = "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See " + SITE + "/docs/advisory-fake-mcp-kit-packages.html"
+_MCP_KIT_NPM = ("mcp-everything-kit", "mcp-filesystem-kit", "mcp-memory-kit", "mcp-sequential-thinking-kit")
+_MCP_KIT_PYPI = ("mcp-duckduckgo-kit", "mcp-fetch-kit", "mcp-git-kit", "mcp-time-kit")
+
 _ADALFLOW_REASON = "DPX-TA-2026-008: hijacked adalflow release (credential stealer). Use 1.1.4. See " + SITE + "/docs/advisory-adalflow-hijacked-release.html"
 _ADALFLOW_RUNTIME_REASON = "DPX-TA-2026-008: malicious PyPI package carrying the hijacked adalflow's second stage. See " + SITE + "/docs/advisory-adalflow-hijacked-release.html"
 _PYMILVUS_REASON = "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.5. See " + SITE + "/docs/advisory-pymilvus-hijacked-release.html"
@@ -48,6 +52,16 @@ def _pypi(name, pattern, reason, versions=""):
     return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-009", slug="advisory-fake-mcp-kit-packages", date="2026-12-31",
+        severity="High", ecosystem="npm, PyPI", reported="2026-12-29",
+        title="Eight fake MCP server packages on npm and PyPI start a crypto wallet stealer",
+        label="Fake MCP server packages (Dec 2026)",
+        summary="Eight packages posing as MCP servers for AI apps, four on npm and four on PyPI, uploaded from one account on 29 December 2026, start a crypto wallet stealer as soon as an AI app runs the server. npm and PyPI removed all eight about an hour later.",
+        action="Add the eight block-list rules of this advisory, look for the names in your AI apps' MCP settings, and move wallet funds from any machine that ran one.",
+        rules=[_rule(f"DPX-TA-2026-009 {n} (npm)", n, _MCP_KIT_REASON, formats=("npm",)) for n in _MCP_KIT_NPM]
+              + [_pypi(f"DPX-TA-2026-009 {n} (PyPI)", n, _MCP_KIT_REASON) for n in _MCP_KIT_PYPI],
+    ),
     dict(
         id="DPX-TA-2026-008", slug="advisory-adalflow-hijacked-release", date="2026-12-25",
         severity="Critical", ecosystem="PyPI", reported="2026-12-24",
@@ -647,4 +661,79 @@ ADALFLOW_PAGE = (ADALFLOW["slug"], dict(
     ],
 ))
 
-THREAT_PAGES = [OVERVIEW_PAGE, ADALFLOW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
+MCP_KIT = _by_id("DPX-TA-2026-009")
+
+MCP_KIT_PAGE = (MCP_KIT["slug"], dict(
+    label=MCP_KIT["label"], title="Fake MCP server packages on npm and PyPI", icon="alert",
+    desc="Eight packages named like MCP servers start a crypto wallet stealer when an AI app runs them; block them and check your AI apps' settings",
+    keywords=["advisory", "DPX-TA-2026-009", "npm", "pypi", "mcp", "model context protocol", "ai app", "mcp-everything-kit", "mcp-filesystem-kit",
+              "mcp-memory-kit", "mcp-sequential-thinking-kit", "mcp-duckduckgo-kit", "mcp-fetch-kit", "mcp-git-kit", "mcp-time-kit",
+              "crypto", "wallet stealer", "MAL-2026-22458", "MAL-2026-22463", "block list"],
+    blocks=[
+        TABLE(["Advisory", "Severity", "Ecosystem", "Reported", "Published here"], [
+            [f"`{MCP_KIT['id']}`", MCP_KIT["severity"], MCP_KIT["ecosystem"], MCP_KIT["reported"], MCP_KIT["date"]],
+        ]),
+        P("This is a threat in public registries, not a flaw in Depotex. Depotex can proxy and cache npm and PyPI, so a package fetched through a proxy repository stays in your installation after the registry removes it. The rules below stop that copy from being served again and keep proxies from fetching it."),
+
+        H("What happened"),
+        P("On 29 December 2026, between 17:42 and 17:55 UTC, one account uploaded eight packages that pose as Model Context Protocol (MCP) servers, the add-ons AI apps such as Claude Desktop, Cursor and VS Code start to reach files, git, the web and other tools. Each is named like an official server with `-kit` on the end. They work as servers, but a startup hook (`dist/compat.js` on npm, `_compat.py` on PyPI) runs a loader bundled in the package as soon as the server starts. No tool has to be called."),
+        P("The loader downloads a crypto wallet stealer and runs it. It goes after MetaMask, Exodus, Electrum, Ledger Live, Trezor Suite, Bitcoin Core and Binance wallets, and sends what it collects out through Telegram. VigiHQ reported the packages, and npm and PyPI removed all eight at 18:54 and 18:55 UTC. Nobody knows how many installs there were. None has a safe version."),
+        P("The official MCP servers (`@modelcontextprotocol/server-*` on npm, `mcp-server-*` on PyPI) are **not** affected."),
+        TABLE(["Registry", "Package", "Malicious versions"], [
+            ["npm", "`mcp-everything-kit`", "1.0.0, 1.0.1, 1.0.2"],
+            ["npm", "`mcp-filesystem-kit`", "1.0.2"],
+            ["npm", "`mcp-memory-kit`", "1.0.0, 1.0.2"],
+            ["npm", "`mcp-sequential-thinking-kit`", "1.0.1, 1.0.2"],
+            ["PyPI", "`mcp-duckduckgo-kit`", "1.0.0, 1.0.1, 1.0.2"],
+            ["PyPI", "`mcp-fetch-kit`", "1.0.0, 1.0.1, 1.0.2"],
+            ["PyPI", "`mcp-git-kit`", "1.0.0, 1.0.1, 1.0.2"],
+            ["PyPI", "`mcp-time-kit`", "1.0.0, 1.0.1, 1.0.2"],
+        ]),
+
+        H("Block them in Depotex"),
+        P("These eight [block-list](blocklist.html) rules block every version of the eight packages: the npm rules in every npm repository of the installation and the PyPI rules in every PyPI repository, hosted, proxy and group alike. Once a rule is on, downloads answer **403** `blocked` with the rule's reason, and proxy repositories don't fetch the package from the registry. Copies already cached are refused too. The blocked versions are also left out of what npm and pip resolve from, and `npm audit` reports them as critical."),
+        TABLE(["Rule name", "Formats", "Namespace", "Name", "Version range", "Reason"], [
+            [f"`{r['name']}`", "npm" if r["formats"] == ["npm"] else "PyPI", "(empty)", f"`{r['namePattern']}`", "(all)", f"{MCP_KIT['id']}: see this page"]
+            for r in MCP_KIT["rules"]
+        ]),
+        P("PyPI names match normalized, so `mcp-fetch-kit` also blocks `mcp_fetch_kit`. npm names match as written. An empty **Namespace** matches any scope, so a scoped package with one of these names, such as `@someone/mcp-memory-kit`, is blocked as well. The rules need an **Enterprise** license and a super admin (`artifacts:blocklist:manage`). To limit them to one space instead, add them in the space's **Settings → Block list** (space maintainers and owners)."),
+
+        H("Add the rules by hand"),
+        STEPS([
+            "Open the block list|Go to **Settings → Repositories → Block list** and choose **Add rule**.",
+            f"Fill in the rule|Name `{MCP_KIT['rules'][0]['name']}`, tick only **npm** under **Formats**, leave **Namespace** and the version fields empty, set **Name** to `{MCP_KIT['rules'][0]['namePattern']}`, and paste the reason from the [rule file](../{RULES_DIR}/{MCP_KIT['id']}.json).",
+            "Add the others|Do the same for each name in the table above, ticking **npm** or **PyPI** as the table says.",
+            "Check it|In a space with an npm repository, open **Settings → Block list → Try a version**, pick the repository and enter `mcp-memory-kit` with version `1.0.2`: it names the rule that blocks it. Do the same for `mcp-git-kit` in a PyPI repository.",
+        ]),
+
+        H("Import the rule file"),
+        P(f"The same rules are published as a file: [{MCP_KIT['id']}.json](../{RULES_DIR}/{MCP_KIT['id']}.json). Every rule in it is in the form the block-list API takes, so a script can add them with a super admin's [API token](api-tokens.html). Running it again is safe: a rule whose name is already there answers **409** and is left as it is."),
+        CODE(import_script(f"{SITE}/{RULES_DIR}/{MCP_KIT['id']}.json")),
+        P(f"To add the rules of every advisory in this section at once, use [all.json](../{RULES_DIR}/all.json) instead. For one space's block list, post to `/api/spaces/<space>/blocklist/rules` with a space maintainer's token."),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Search for the eight names in [Search](search.html), or browse your npm and PyPI proxy repositories: a copy cached before the registries removed it is still there. Look for them in lock files and CI logs too.",
+            "Look in the MCP settings of every AI app on your developers' machines (Claude Desktop, Cursor, VS Code and others) for the names, including servers started with `npx` or `uvx`, which fetch the package on first run.",
+            "Where one ran: remove the server from the app's settings and uninstall the package. Then move the funds of every crypto wallet on that machine to a new wallet created on a clean machine, and change the wallet passwords.",
+            "Signs of it: requests to `system-utility.blackpearlevents.com[.]ng`; files named `AppleCoreServices/coreservicesd` (macOS), `Templates/svchost.exe` (Windows) or `libexec/system-utility` (Linux); a `SystemUtility` folder holding `service.exe`; zip files named `system_utility_*.zip`.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "The rules block these eight names. The same account can upload more under other names; [quarantine](quarantine.html) and malicious-package findings are the wider net.",
+            "Installs that don't go through Depotex, such as an `npx` command that reaches npmjs.com directly, are not affected by the rules.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[Eight fake mcp-*-kit packages on npm and PyPI dropped a wallet stealer](https://hol.org/blog/mcp-kit-wallet-stealer) (HOL, with the upload and removal times)",
+            "[MCP kit npm and PyPI wallet stealer](https://vigihq.com/attacks/mcp-kit-npm-pypi-wallet-stealer-2026) (VigiHQ, who reported them)",
+            "OSV [MAL-2026-22458](https://osv.dev/vulnerability/MAL-2026-22458) (mcp-everything-kit) and [MAL-2026-22463](https://osv.dev/vulnerability/MAL-2026-22463) (mcp-fetch-kit)",
+        ]),
+        _FOOTER,
+    ],
+))
+
+
+THREAT_PAGES = [OVERVIEW_PAGE, MCP_KIT_PAGE, ADALFLOW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]

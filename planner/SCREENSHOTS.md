@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-447 screenshots. Save each one into `planner/assets/` using the
+469 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -164,7 +164,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page.png`
       A work item on its own page: the work type, parent and first fields above the description, child items below it, the other fields and time at the side
 - [x] `item-page-tree.png`
-      The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
+      The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon, summary and status, and a box to find one
 - [x] `item-page-status.png`
       The status menu on a work item's page: each move with the status it leads to, and a box to find one
 - [x] `item-page-workflow.png`
@@ -177,6 +177,8 @@ realistic but fictional names and figures rather than real people's data.
       A work item's page on a phone: the status, the work type, parent and first fields, then the description, in one column
 - [x] `item-create.png`
       New work item: the summary, the description with its editor, and the fields in two columns, with the people to choose as Assignee open
+- [x] `item-create-more.png`
+      Every field of the work type in the form after Show more fields, grouped in the layout's sections
 - [x] `item-create-required.png`
       Two required fields marked in red after Create, and how many there are to fill in beside the button
 - [x] `item-create-phone.png`
@@ -433,18 +435,58 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `item-templates-menu.png`
       New from template in the table view
 
-## Planning board
+## Timeline
 
-- [ ] `planning-board-overview.png`
-      The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
+- [x] `timeline-main.png`
+      The Timeline tab: the timeline's name as a list of the space's timelines with the plans beside it, the plan's health and last update, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
       The dates dialog of a row
+- [x] `timeline-move-children.png`
+      Moving an item with children: the question lists the children that would move with it, each with its dates now and after
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
-- [ ] `planning-board-settings.png`
-      The planning board settings dialog
+- [x] `timeline-phone.png`
+      The Timeline on a phone, on the live plan and in a what-if plan: the plans, a button for the fields, and the work by month with small bars
+- [x] `timeline-layers.png`
+      The view line with the Layers menu open: dependency lines, Show done, the columns beside the work, the parts of the drawing and the baseline to compare with
+- [x] `timeline-without-dates.png`
+      The Without dates panel beside the timeline, with Set dates on each item
+- [x] `timeline-blank.png`
+      A timeline none of whose items has dates, with the two ways on
+- [x] `timeline-worked.png`
+      Outlined bars for items without planned dates, drawn from their history
+- [x] `timeline-baseline.png`
+      A baseline shown: thin grey bars under the bars mark where each item was when the baseline was saved
+- [x] `timeline-baselines.png`
+      The Baselines dialog with two saved baselines
+- [x] `timeline-markers.png`
+      The Markers dialog with two markers
+- [x] `timeline-longest-chain.png`
+      The longest chain to an item, listed above the drawing with its spare days
+- [x] `timeline-capacity.png`
+      The capacity strip under the drawing: each sprint with what is planned of what it can hold, one of them over
+- [x] `timeline-what-if.png`
+      A what-if plan open: the dark line that says nothing changes yet, moved bars with a dashed edge and the days they moved, hatched bars where the live plan has them, and What changes beside the timeline
+- [x] `timeline-what-if-item.png`
+      The dialog of a row inside a what-if plan: dates, then Assignee, Sprint and Releases, and the note that only the plan changes
+- [x] `timeline-what-if-changes.png`
+      The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
+- [x] `timeline-what-if-compare.png`
+      Compare plans: the live plan and a what-if plan side by side, each release, the work in it, sprints over capacity, people with too much and dependencies in words, and the items whose dates differ drawn below
+- [x] `timeline-schedule.png`
+      The Schedule for me dialog: what to place, the six things Planner works from as switches, and the first day, length and name
+- [x] `timeline-ask-kee.png`
+      The What if box under the plan tabs, with a question typed and the Ask Kee button
+- [x] `timeline-several-rows.png`
+      Two rows ticked, with the line that moves them by a number of days or sets their dates
+- [x] `timeline-saved-views.png`
+      The Saved views dialog: two views, one marked Shared, and the box to save the view on screen under a name
+- [x] `planning-board-settings.png`
+      The Timeline settings dialog: its sections, the spaces, the date fields of a bar and the three fallbacks
+- [x] `timeline-space-fields.png`
+      Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields
 
 ## Dependencies
 
@@ -473,7 +515,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `deps-timeline-focus.png`
       Focus mode: only the rows of one chain, with the strip and Show all rows
 - [ ] `deps-timeline-line-settings.png`
-      Planning board settings: the Dependency lines section
+      Timeline settings: the Dependency lines section
 
 ## Dependency board
 
@@ -692,6 +734,8 @@ realistic but fictional names and figures rather than real people's data.
       The Create items from this page dialog
 - [ ] `planner-wiki-publish.png`
       The Publish a page dialog
+- [ ] `plan-sprint-whiteboard-menu.png`
+      A sprint on the plan screen with its Whiteboard menu open: Open planning whiteboard and Start a retrospective whiteboard
 - [ ] `planner-wiki-card-badge.png`
       A board card with its Wiki page count
 

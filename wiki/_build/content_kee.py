@@ -178,7 +178,7 @@ KEE_USER = [
             UL([
                 "Not part of the page: they aren't in exports, search, versions or the page history, and nobody edits them.",
                 "Not made in the background: only when a reader asks, and only for published pages (not drafts).",
-                "Not available for whiteboards, or in a space where Kee is off.",
+                "Not available for whiteboards (a whiteboard has its own summary: see [Kee on the whiteboard](whiteboards.html#kee-on-the-whiteboard)), or in a space where Kee is off.",
             ]),
             P("A summary someone else already made doesn't count against your daily limit. Making a new one counts as one request (a very long page read in parts is still one request)."),
         ])),
