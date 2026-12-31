@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Timeline", "A what-if plan can now also give an item to someone else and put it in another sprint or release, from the row's dialog inside the plan. Capacity, load, Compare and Review and apply count these changes, and applying a plan saves them with the dates. Kee can make them too. See [What-if plans](planning-board.html#what-if-plans)."),
     ("2026-12-31", "Work items", "**Tree** on a work item's page is easier to read: summaries are no longer cut off, lines show what is under what, statuses line up, and parents stay in view with how many of their items are done. A box at the top finds an item by its key or words. See [Where the item is](work-items.html#where-the-item-is)."),
     ("2026-12-31", "Timeline", "A bar you move or that is pushed now starts on a working day and keeps its working days; timeline settings can go back to counting every day. Moving an item with children asks whether its children with dates of their own move with it. Timeline settings can also choose one unit (points, hours or items) for the capacity strip."),
     ("2026-12-31", "Timeline", "In a space with several timelines, the timeline's name is now the list to switch between them. The top line shows the plan's health and when its last status update was posted."),
