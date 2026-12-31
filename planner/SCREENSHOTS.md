@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-470 screenshots. Save each one into `planner/assets/` using the
+469 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -83,16 +83,14 @@ realistic but fictional names and figures rather than real people's data.
       Choosing a colour and an icon for a priority in Priority's default context
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
-- [ ] `fields-layout-rules.png`
-      A field's rules in the layout editor: require Root cause when Resolution is Fixed
+- [x] `fields-layout.png`
+      Field layouts tab: the Default scheme, its work types, and the fields of a story with their Create, View, Edit and Required ticks
+- [x] `fields-layout-save.png`
+      Saving a change to a story's fields: for Story only or for all types that share them
+- [x] `fields-layout-rules.png`
+      A field opened on the Field layouts tab: its section, key field, public readers, and a rule that requires Root cause when Priority is Highest
 - [ ] `fields-rollup-settings.png`
       The settings of a roll-up field: sum of Story points over everything below
-- [ ] `fields-layout-default.png`
-      The Default field layout: everyday fields, no token fields, Security level not on Create
-- [ ] `fields-layout.png`
-      Field layouts tab, editing a layout: sections, fields and their Create, View, Edit, Required and Public readers ticks
-- [ ] `fields-schemes.png`
-      Layout schemes tab: a scheme with a layout for bugs and one for other work types
 - [ ] `fields-trash.png`
       Trash tab: a field with the days left and Restore
 
@@ -100,12 +98,12 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `work-types-hierarchy.png`
       The Hierarchy tab with the five built-in levels and the work types on each
-- [x] `work-types-fields.png`
-      The Story work type's page: its fields, with one added and the choice of which types to change
 - [x] `work-types-list.png`
-      The Work types tab: each type with its level, its number of fields and Edit
-- [ ] `work-types-dialog.png`
+      The Work types tab: each type with its level and Edit, and the link to Field layouts
+- [x] `work-types-dialog.png`
       Adding a work type: name, level and icon
+- [x] `work-types-added.png`
+      After adding a work type: the message with Choose its fields
 - [ ] `work-types-schemes.png`
       The Schemes tab with the Default scheme and a copy
 
