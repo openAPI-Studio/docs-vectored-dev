@@ -10,7 +10,7 @@ SPACES = [
         blocks=[
             H("Overview"),
             P("A space holds repositories and decides who can use them. Each space has its own members and roles, a visibility, and a list of package formats its repositories may use. Find your spaces under **Spaces** in the sidebar. Tabs show **All spaces**, **Yours** (where you hold a role) and **Needs attention** (storage at or past its quota's warning level, or a version in quarantine), each with how many it holds. Search by name or key, narrow to one visibility, and order by **Recently active** (the default: the space where a version was last stored or changed comes first) or **Name**. Show them as a table (the default) or as tiles (switch with the buttons beside the search; your browser remembers the choice). Every tile is the same height. It shows who can see the space, its key and your role; its name and description; how many repositories and members it has; its formats with how many repositories use each (hover one for its name and count; without signing in, only the formats), as named chips while they fit on two lines and as a grid of icons when there are more; and, along the bottom, when it last changed, how many versions are in quarantine, and the storage used against the quota (amber from the quota's warning level, 80% unless a super admin changed it, red when full). The table lists the same figures and, on **All spaces**, puts your spaces first and the others below. Spaces are available on every license tier, with no limit on how many."),
-            SHOT("spaces-list.png", "Spaces as tiles: who can see each space, your role, its formats with how many repositories use each, and its last change, quarantined versions and storage"),
+            SHOT("spaces-list.png", "Spaces as tiles: each space's icon, who can see it, your role, its formats with how many repositories use each, and its last change, quarantined versions and storage"),
             SHOT("spaces-space.png", "A space's overview: figures, recently published versions, what needs attention, formats and upstreams"),
 
             H("List spaces from the API"),
@@ -26,11 +26,24 @@ SPACES = [
             STEPS([
                 "Name|What people see, for example *Platform team*. You can change it later.",
                 "Key|Filled in from the name; edit it if you like. The key appears in artifact addresses, so it can only use lowercase letters, digits and single hyphens (2–40 characters), must be unique, and **can't be changed later**. `new`, `api`, `v2`, `admin`, `settings`, `search` and `static` are reserved.",
+                "Icon|A new space starts with one of the built-in line images. **Change icon** picks another one or initials (see [Space icons](#space-icons)).",
                 "Description|Optional.",
                 "Visibility|**Private** (members only) or **Internal** (see below).",
                 "Formats|The package formats repositories in this space may use, for example Maven and npm.",
             ]),
-            SHOT("spaces-create.png", "New space: name, key, description, visibility and formats"),
+            SHOT("spaces-create.png", "New space: icon, name, key, description, visibility and formats"),
+
+            H("Space icons"),
+            P("Every space has an icon beside its name in the tiles, the table and at the top of its own pages. Owners (and super admins) change it under the space's **Settings → General → Change icon**; it is saved as soon as you choose **Use this icon**. Spaces made before icons existed were each given one of the line images."),
+            TABLE(["Kind", "What it is"], [
+                ["Gallery", "24 built-in images in two styles: **Lines** (fine lines on a dark ground) and **Forms** (solid shapes on a light one). **Surprise me** picks one for you."],
+                ["Initials", "One or two letters, or an emoji, on a colour. Left empty, they come from the space's name."],
+                ["Upload", "Your own PNG, JPEG or WebP, up to 2 MB and 6000 pixels a side. It is cropped to a square from the middle. Available once the space exists."],
+            ]),
+            SHOT("spaces-icon.png", "Change icon: the gallery with its Lines and Forms images, and a preview"),
+            P("An uploaded icon is seen by the same people as the space: a private space's icon needs the same access as the space."),
+            P("From the API: send `icon` with `kind` (`initials` or `gallery`), `value` and `color` when creating or changing a space, or upload an image as the request body:"),
+            CODE('curl -X PUT -H "Authorization: Bearer $DEPOTEX_TOKEN" --data-binary @logo.png \\\n  https://depotex.example.com/api/spaces/platform/icon'),
 
             H("Visibility"),
             TABLE(["Visibility", "Who can see the space and download from it", "Who can publish"], [
@@ -268,7 +281,7 @@ curl -T billing-api-2.4.1.jar -H "Authorization: Bearer $DEPOTEX_TOKEN" -H "X-De
 
             H("Change or delete a space"),
             P("A space's **Settings** shows one section at a time, picked from the menu on the left: **General**; the rules (**Upload rules**, **Quarantine rules**, **Block list**, **Cleanup**); **Content selectors**; for super admins **Storage quota** and **Upstreams**; and **Delete space**. You see the sections your role allows, and each saves on its own."),
-            P("Owners (and super admins) change the space's name, description, visibility and formats under **General**. Removing a format doesn't change existing repositories."),
+            P("Owners (and super admins) change the space's icon, name, description, visibility and formats under **General**. Removing a format doesn't change existing repositories."),
             P("**Delete space** removes the space and everyone's roles in it, once it has no repositories. Type the space's key to confirm. This can't be undone."),
 
             H("Permissions"),
@@ -285,7 +298,7 @@ curl -T billing-api-2.4.1.jar -H "Authorization: Bearer $DEPOTEX_TOKEN" -H "X-De
                 ["`spaces:quarantine:manage`", "Maintainer", "The space's Quarantine tab: quarantining and releasing versions, and its quarantine rules (Enterprise)"],
                 ["`spaces:blocklist:manage`", "Maintainer", "The space's [block list](blocklist.html) (Enterprise)"],
                 ["`spaces:members:write`", "Owner", "Managing members and roles"],
-                ["`spaces:settings:write`", "Owner", "Changing name, description, visibility and formats"],
+                ["`spaces:settings:write`", "Owner", "Changing icon, name, description, visibility and formats"],
                 ["`spaces:delete`", "Owner", "Deleting the space"],
             ]),
             P("Repository permissions, from space roles or repository roles and path access:"),
