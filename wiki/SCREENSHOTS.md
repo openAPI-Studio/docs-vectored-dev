@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-509 screenshots. Save each one into `wiki/assets/` using the
+514 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -407,6 +407,14 @@ realistic but fictional names and figures rather than real people's data.
 
 - [ ] `whiteboard-live.png`
       A whiteboard with two other people on it: their cursors with names, a note one of them selected, the toolbar and the zoom bar
+- [ ] `whiteboard-reading.png`
+      A whiteboard open to read beside the space's page tree, with Comment, comments, History, full screen, the menu and Edit in the bar
+- [ ] `whiteboard-editing.png`
+      The same whiteboard being edited: the toolbar on the left, the Editing mark beside the name and Close at the end of the header
+- [ ] `whiteboard-full-screen.png`
+      A whiteboard read in full screen: its name and Read only at the start, Edit and Exit full screen at the end
+- [ ] `whiteboard-join.png`
+      A whiteboard being read while a vote runs: the bar says a session is running and offers Join
 - [ ] `whiteboard-new.png`
       The new whiteboard form: name, space, location, and the canvas types to start from
 - [ ] `whiteboard-reactions.png`
@@ -461,8 +469,10 @@ realistic but fictional names and figures rather than real people's data.
       A page with a whiteboard block: the board's picture and a link to open it
 - [ ] `whiteboard-read-view.png`
       The read-only view of a whiteboard
+- [ ] `mobile-whiteboard-reading.png`
+      A whiteboard open to read on a phone, with comments, the menu and Edit at the top
 - [ ] `mobile-whiteboard.png`
-      A whiteboard on a phone: the tools at the bottom and the zoom bar
+      A whiteboard being edited on a phone: Close at the top, the tools at the bottom and the zoom bar
 - [ ] `mobile-whiteboard-items.png`
       The items list as a bottom sheet on a phone, with the picked note shown above it
 
@@ -577,7 +587,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `mobile-calendar.png`
       My calendar on a phone: the calendars as chips, the month with dots, and the selected day's events listed below
 - [ ] `mobile-whiteboard.png`
-      A whiteboard on a phone: the tools at the bottom and the zoom bar
+      A whiteboard being edited on a phone: Close at the top, the tools at the bottom and the zoom bar
 - [ ] `phone-gallery.png`
       A gallery on a phone: two columns of images
 - [ ] `phone-task-report.png`

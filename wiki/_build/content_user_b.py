@@ -687,6 +687,24 @@ USER_B = [
             SHOT("whiteboard-live.png", "A whiteboard with two other people on it: their cursors with names, a note one of them selected, the toolbar and the zoom bar"),
             NOTE("Whiteboards need an **Enterprise** licence ([Licensing](licensing.html)). Without one, the Create menu and the space don't offer them, and opening one says what it needs. Whiteboards made while the licence covered them stay in the page tree."),
 
+            H("Reading and editing"),
+            P("A whiteboard opens to read, like a page: the space's menu and page tree stay beside it, and nothing on it can be moved or changed by accident. Drag to move around, zoom, find, open cards' links, comment, and look at its history. If you may edit, you see other people's changes and pointers as they happen."),
+            SHOT("whiteboard-reading.png", "A whiteboard open to read beside the space's page tree, with Comment, comments, History, full screen, the menu and Edit in the bar"),
+            STEPS([
+                "Choose **Edit** at the end of the bar (or press **E**) to draw. The whiteboard takes the whole width, with the toolbar and an **Editing** mark beside its name.",
+                "Draw, write and move things. Everything is saved as you go.",
+                "Choose **Close** at the end of the header to go back to reading, at the same place and zoom.",
+            ]),
+            SHOT("whiteboard-editing.png", "The same whiteboard being edited: the toolbar on the left, the Editing mark beside the name and Close at the end of the header"),
+            UL([
+                "**Full screen** (the two arrows in the bar) gives the whole window to the whiteboard, still to read. **Exit full screen** or **Esc** goes back.",
+                "A whiteboard you just made, or duplicated, opens ready to edit.",
+                "People who may not edit have no **Edit** button; see [Read-only view](#read-only-view).",
+                "While someone runs a session (a vote, hidden notes, or **Follow me**), a bar over the whiteboard offers **Join** to those who may edit. It opens the editor, so you can vote and add notes.",
+            ]),
+            SHOT("whiteboard-full-screen.png", "A whiteboard read in full screen: its name and Read only at the start, Edit and Exit full screen at the end"),
+            SHOT("whiteboard-join.png", "A whiteboard being read while a vote runs: the bar says a session is running and offers Join"),
+
             H("Making a whiteboard"),
             P("People who edit a space make whiteboards. Choose **Create → Whiteboard** in the header, or **New whiteboard** on a space's overview, then:"),
             STEPS([
@@ -709,7 +727,7 @@ USER_B = [
             P("The board's starting text is in the language of the person who made it. Everything on it can be changed after."),
 
             H("Tools"),
-            P("The toolbar is on the left (at the bottom on a phone). Each tool has a key, shown in its tooltip:"),
+            P("While you edit, the toolbar is on the left (at the bottom on a phone). Each tool has a key, shown in its tooltip:"),
             TABLE(["Tool", "Key", "What it does"], [
                 ["**Select**", "V", "Select, move, resize and turn items; drag on empty canvas to select several with a box, or hold Alt and drag to draw round them"],
                 ["**Hand**", "H, or hold Space", "Move around the board"],
@@ -794,7 +812,7 @@ USER_B = [
             P("A board made with **Hide notes until revealed** starts in private mode, with its starting notes visible. Hidden notes are also hidden in the read-only view, thumbnails, downloads and search."),
             NOTE("Private mode is for focus, not secrecy: a hidden note's text reaches the browsers of everyone who can draw on the board."),
             H("Bring everyone here"),
-            P("**Follow me** makes everyone on the board follow your view, so they see what you show. Each person stops following when they move on their own; **Stop leading** ends it for all."),
+            P("**Follow me** makes everyone on the board follow your view, so they see what you show; people who are reading follow too, and can **Join** to take part. Each person stops following when they move on their own; **Stop leading** ends it for all."),
 
             H("Mind maps"),
             P("On a mind map, select a node and press **Enter** to add a sibling or **Tab** to add a child, joined by a line. The map lays itself out: children on the side their branch is on, without overlaps, the centre where it was. Each addition is one undo step."),
@@ -1025,8 +1043,10 @@ USER_B = [
             P("Screen readers announce when someone else changes or removes the item you have selected. On a Mac, use Cmd instead of Ctrl."),
 
             H("On a phone"),
-            P("On a phone the toolbar keeps **Select**, **Hand**, **Pen**, **Sticky note**, **Shape**, **Text**, **More tools** and undo at the bottom. **More tools** (⋯ at the end of the row) opens a sheet with the rest: highlighter, smart shape, eraser, line, frame, comment, laser, **Image or file**, **Page link**, **Table** and redo. The header's buttons move into its ⋯ menu: items, frames, find, comments, history, **Planner**, **Present**, facilitation, the template library and import. A selected Planner card shows one button with its key and status; tap it to change the status, assignee and estimate in a sheet from the bottom. Pinch to zoom and drag with two fingers to move around; view, pan, add and edit notes and draw with your finger. The items list opens as a sheet from the bottom, and the item you pick shows above it."),
-            SHOT("mobile-whiteboard.png", "A whiteboard on a phone: the tools at the bottom and the zoom bar"),
+            P("On a phone a whiteboard opens to read too: **Edit** is at the top, and **Close** takes its place while you edit."),
+            SHOT("mobile-whiteboard-reading.png", "A whiteboard open to read on a phone, with comments, the menu and Edit at the top"),
+            P("While you edit, the toolbar keeps **Select**, **Hand**, **Pen**, **Sticky note**, **Shape**, **Text**, **More tools** and undo at the bottom. **More tools** (⋯ at the end of the row) opens a sheet with the rest: highlighter, smart shape, eraser, line, frame, comment, laser, **Image or file**, **Page link**, **Table** and redo. The header's buttons move into its ⋯ menu: items, frames, find, comments, history, **Planner**, **Present**, facilitation, the template library and import. A selected Planner card shows one button with its key and status; tap it to change the status, assignee and estimate in a sheet from the bottom. Pinch to zoom and drag with two fingers to move around; view, pan, add and edit notes and draw with your finger. The items list opens as a sheet from the bottom, and the item you pick shows above it."),
+            SHOT("mobile-whiteboard.png", "A whiteboard being edited on a phone: Close at the top, the tools at the bottom and the zoom bar"),
             SHOT("mobile-whiteboard-items.png", "The items list as a bottom sheet on a phone, with the picked note shown above it"),
 
             H("Who can do what"),
@@ -1034,8 +1054,8 @@ USER_B = [
                 ["Viewer (and guests)", "Read-only view, history and downloads", "No", "No", "No"],
                 ["Public visitor, not signed in", "Read-only view, without history or downloads", "No", "No", "No"],
                 ["Commenter", "Read-only view", "Yes", "No", "No"],
-                ["Editor", "Live", "Yes", "Yes", "Make and delete; templates need a space admin"],
-                ["Admin", "Live", "Yes", "Yes", "Yes"],
+                ["Editor", "Live, to read until they choose Edit", "Yes", "Yes", "Make and delete; templates need a space admin"],
+                ["Admin", "Live, to read until they choose Edit", "Yes", "Yes", "Yes"],
             ]),
 
             H("Limits"),
@@ -1789,8 +1809,8 @@ USER_B = [
             P("On a phone the calendars become chips above the calendar, the month view marks each day's entries with dots, and the whole day is the button: tap it to see that day's entries under the calendar. **List** shows the next 30 days. A long press does what a right-click does on a computer, and every action on an event is in its details, which open as a sheet from the bottom. See [Calendar events](calendar-events.html#keyboard-and-touch). Q&A works in full: ask, answer, vote and comment."),
             SHOT("mobile-calendar.png", "My calendar on a phone: the calendars as chips, the month with dots, and the selected day's events listed below"),
             H("Whiteboards"),
-            P("On a phone a [whiteboard](whiteboards.html) keeps seven tools at the bottom (select, hand, pen, sticky note, shape, text and undo), and comments, history and facilitation are in the ⋯ menu. Pinch to zoom, add and edit notes and draw with your finger. **Items on this whiteboard** opens as a sheet from the bottom."),
-            SHOT("mobile-whiteboard.png", "A whiteboard on a phone: the tools at the bottom and the zoom bar"),
+            P("On a phone a [whiteboard](whiteboards.html) opens to read; while you edit it keeps seven tools at the bottom (select, hand, pen, sticky note, shape, text and undo), and comments, history and facilitation are in the ⋯ menu. Pinch to zoom, add and edit notes and draw with your finger. **Items on this whiteboard** opens as a sheet from the bottom."),
+            SHOT("mobile-whiteboard.png", "A whiteboard being edited on a phone: Close at the top, the tools at the bottom and the zoom bar"),
             H("Galleries and task reports"),
             P("A [gallery](files-and-attachments.html#gallery) shows two columns on a phone; tap an image to see it full screen and swipe to the next one. A [task report](tasks.html#task-report) fits the phone's width too, each task with its due date, assignee and page."),
             SHOT("phone-gallery.png", "A gallery on a phone: two columns of images"),

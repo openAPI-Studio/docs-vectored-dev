@@ -79,7 +79,7 @@ EVENTS = [
                 ["`group.member.add`", "before, after", "yes · policies", "An administrator adds users to a group"],
                 ["`group.member.remove`", "before, after", "yes · policies", "An administrator removes a member added by hand"],
                 ["`space.create`", "before, after", "yes · policies", "A super admin creates a space (policies can, for example, forbid internal spaces or limit formats); the payload carries the storage quota asked for, absent when the installation default applies"],
-                ["`space.update`", "before, after", "yes · policies", "A space's name, description, visibility or formats change (`previous_visibility` shows the old visibility)"],
+                ["`space.update`", "before, after", "yes · policies", "A space's name, description, icon, visibility or formats change (`previous_visibility` shows the old visibility)"],
                 ["`space.delete`", "before, after", "yes · policies", "A space is deleted, with everyone's roles in it"],
                 ["`upstream.create`, `upstream.update`, `upstream.delete`", "before, after", "yes", "A super admin adds, changes or removes an upstream registry (never with its credentials)"],
                 ["`space.upstreams.update`", "before, after", "yes", "The upstreams a space may proxy change (new and previous lists)"],

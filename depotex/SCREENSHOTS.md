@@ -1,6 +1,6 @@
 # Depotex docs — screenshots needed
 
-249 screenshots. Save each one into `depotex/assets/` using the
+250 screenshots. Save each one into `depotex/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -73,11 +73,13 @@ realistic but fictional names and figures rather than real people's data.
 ## Spaces
 
 - [ ] `spaces-list.png`
-      Spaces as tiles: who can see each space, your role, its formats with how many repositories use each, and its last change, quarantined versions and storage
+      Spaces as tiles: each space's icon, who can see it, your role, its formats with how many repositories use each, and its last change, quarantined versions and storage
 - [ ] `spaces-space.png`
       A space's overview: figures, recently published versions, what needs attention, formats and upstreams
 - [ ] `spaces-create.png`
-      New space: name, key, description, visibility and formats
+      New space: icon, name, key, description, visibility and formats
+- [ ] `spaces-icon.png`
+      Change icon: the gallery with its Lines and Forms images, and a preview
 - [ ] `spaces-repositories.png`
       A space's Repositories tab: hosted, proxy and group repositories with their format, size and last upload
 - [ ] `repository-page.png`

@@ -1,0 +1,116 @@
+{
+  "kind": "depotex.blocklist.rules/v1",
+  "advisories": [
+    {
+      "id": "DPX-TA-2026-009",
+      "title": "Eight fake MCP server packages on npm and PyPI start a crypto wallet stealer",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html"
+    }
+  ],
+  "rules": [
+    {
+      "name": "DPX-TA-2026-009 mcp-everything-kit (npm)",
+      "enabled": true,
+      "formats": [
+        "npm"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-everything-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-filesystem-kit (npm)",
+      "enabled": true,
+      "formats": [
+        "npm"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-filesystem-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-memory-kit (npm)",
+      "enabled": true,
+      "formats": [
+        "npm"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-memory-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-sequential-thinking-kit (npm)",
+      "enabled": true,
+      "formats": [
+        "npm"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-sequential-thinking-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-duckduckgo-kit (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-duckduckgo-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-fetch-kit (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-fetch-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-git-kit (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-git-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-009 mcp-time-kit (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-time-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See https://docs.vectored.dev/depotex/docs/advisory-fake-mcp-kit-packages.html",
+      "exact": false
+    }
+  ]
+}
