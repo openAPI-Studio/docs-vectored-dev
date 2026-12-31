@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-470 screenshots. Save each one into `planner/assets/` using the
+472 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -98,14 +98,18 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Work types & hierarchy
 
-- [ ] `work-types-hierarchy.png`
-      The Hierarchy tab with the five built-in levels and the work types on each
+- [x] `work-types-hierarchy.png`
+      The Hierarchy tab: tasks can sit under stories and features, and the example shows both
+- [x] `work-types-level.png`
+      The Task level with Feature unticked: 142 items keep their parent
+- [x] `work-types-new-level.png`
+      Adding an Initiative level above Epic
+- [x] `work-types-dialog.png`
+      Adding Test case on the Story level, with the schemes that offer it
+- [x] `work-types-added.png`
+      Test case beside Story, with Choose its fields
 - [x] `work-types-list.png`
       The Work types tab: each type with its level and Edit, and the link to Field layouts
-- [x] `work-types-dialog.png`
-      Adding a work type: name, level and icon
-- [x] `work-types-added.png`
-      After adding a work type: the message with Choose its fields
 - [ ] `work-types-schemes.png`
       The Schemes tab with the Default scheme and a copy
 
