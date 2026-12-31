@@ -164,7 +164,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `item-page.png`
       A work item on its own page: the work type, parent and first fields above the description, child items below it, the other fields and time at the side
 - [x] `item-page-tree.png`
-      The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon and status
+      The tree on a work item's page: two parents, the items beside this one and its child items, each with its icon, summary and status, and a box to find one
 - [x] `item-page-status.png`
       The status menu on a work item's page: each move with the status it leads to, and a box to find one
 - [x] `item-page-workflow.png`
