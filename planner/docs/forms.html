@@ -123,7 +123,33 @@
         <figcaption class="text-xs text-muted mt-2">A public form with its banner</figcaption>
       </figure>
       <h2 id="my-requests" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. My requests</h2>
-      <p class="text-muted mb-4"><strong class="text-text">My requests</strong> (on <strong class="text-text">My work</strong> once you have sent one, or after sending) lists what you sent with a form or by email: the reference, the space and where each request is now. Nothing else of the item is shown unless you may open it.</p>
+      <p class="text-muted mb-4"><strong class="text-text">My requests</strong> (on <strong class="text-text">My work</strong> once you have sent one, or after sending) lists what you sent with a form or by email. Each request shows its space, its status, when the status last changed and when you sent it. <strong class="text-text">Open</strong> and <strong class="text-text">Finished</strong> list the two apart, with how many there are of each.</p>
+      <p class="text-muted mb-4">A request whose item you may open shows the item's key, and its title opens the item. For the others the page says <strong class="text-text">Only the team can open it</strong>: you still see where the request stands, but nothing else of the item.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/my-requests.png" alt="My requests: the open requests with their status and last change" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">my-requests.png</p>
+          <p class="text-xs text-muted max-w-md">My requests: the open requests with their status and last change</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">My requests: the open requests with their status and last change</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Until you have sent something, the page says what it is for.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/my-requests-empty.png" alt="My requests before the first request" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">my-requests-empty.png</p>
+          <p class="text-xs text-muted max-w-md">My requests before the first request</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">My requests before the first request</figcaption>
+      </figure>
       <h2 id="public-forms-and-the-request-portal-pro" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Public forms and the request portal (Pro)</h2>
       <p class="text-muted mb-4">A public form works for anyone with its link, while anonymous access is on for the installation (<strong class="text-text">System and access → Security</strong>). Each sending is checked with a CAPTCHA and limited to about 10 an hour per address (one IPv6 network counts as one address) and 300 an hour per form, on every server of a cluster. Senders see only their reference and the form's message, never the item.</p>
       <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">The email address on a public form is what the sender typed; nobody has checked that it is theirs. Your public comments on the item are mailed to it, so keep private details in internal notes. The item says when an address isn't verified.</p></div>

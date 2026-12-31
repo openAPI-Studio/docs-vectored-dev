@@ -988,7 +988,7 @@ REFERENCE = [
                 ["`GET /api/planner/forms/{uid}/fill`; `POST …/{uid}/submissions`", "Who the form is for; an API token needs `items:create`", "Fill and send (JSON, or multipart with up to 5 files; `retry_key`)"],
                 ["`GET`, `PUT /api/planner/spaces/{key}/intake`", "`forms:manage`; Pro for the portal and address", "The request portal and email address"],
                 ["`GET /api/planner/items/{key}/intake`", "`space:browse`", "How an item came in"],
-                ["`GET /api/planner/intake/requests`", "Signed in", "My requests"],
+                ["`GET /api/planner/intake/requests`", "Signed in", "My requests, with how many are open and finished; `?state=open` or `finished` for one of the two"],
                 ["`GET`, `PUT /api/planner/settings/intake`", "`planner_config:manage`; Pro", "Email intake settings (the delivery secret is answered once)"],
                 ["`GET /api/planner/public/forms/{token}`, `POST …/{token}/submissions`; `GET /api/planner/public/portals/{token}`; `GET …/public/forms/{token}/banner`", "None (anonymous access on); Pro", "Public forms and the portal, with a CAPTCHA; a form's uploaded banner"],
                 ["`POST /api/planner/intake/email`", "The delivery secret as a bearer token", "Where your mail service delivers raw messages (`recipient`)"],

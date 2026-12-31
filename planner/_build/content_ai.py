@@ -485,7 +485,7 @@ AI = [
             TABLE(["Tool", "What it does"], [
                 ["`list_forms`, `get_form`", "The [forms](forms.html) you may send in a space; one with its questions. How a form is set up is shown by Kee inside Agile Planner only"],
                 ["`submit_form`", "Sends a form with the answers, as you"],
-                ["`list_my_requests`", "What you sent through forms, and where it stands"],
+                ["`list_my_requests`", "What you sent through forms, where it stands and since when; all, the open or the finished ones"],
             ]),
             P("Making and changing forms, and their public links, stay with people. AI agents can't send forms."),
             H("Templates and recurring work"),
