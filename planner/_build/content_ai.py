@@ -177,12 +177,12 @@ AI = [
             H("Dependencies"),
             P("Kee can explain why a dependency is in conflict, find risky chains, propose the fewest date moves that clear conflicts, turn meeting notes into dependencies, and raise risks, all as proposals you apply. See [Kee and dependencies](dependency-kee.html)."),
             H("Turning Kee off in a space"),
-            P("A space admin (**Change space settings**) can turn Kee off for one space in Space setup, under **Kee → Assistant** (**Kee may read this space**). While it's off, Kee, Kee steps of [automations](automation.html) and people's [AI apps](ai-apps.html) read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises `kee.space.update`, which a policy can refuse."),
-            SHOT("space-settings-kee.png", "Space setup: the Kee section with its switch"),
+            P("A space admin (**Change space settings**) can turn Kee off for one space under **Space setup → Features**, with **Let Kee read this space**. While it's off, Kee, Kee steps of [automations](automation.html) and people's [AI apps](ai-apps.html) read nothing in the space and propose nothing there, whoever asks. Nothing else changes. Turning it on or off raises `kee.space.update`, which a policy can refuse."),
+            SHOT("space-settings-kee.png", "Space setup → Features: Let Kee read this space"),
             STEPS([
                 ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu.", "space-tabs.settings"),
-                ("Open Assistant|Choose **Kee → Assistant** in the menu.", "space-settings-menu.assistant"),
-                ("Untick or tick the box|While it is off, Kee and people's AI apps read nothing in the space, whoever asks.", "setup-assistant.switch"),
+                ("Open Features|Choose **General → Features** in the menu.", "space-settings-menu.features"),
+                ("Press Let Kee read this space|While it is off, Kee and people's AI apps read nothing in the space, whoever asks.", "setup-features.kee"),
             ], howto="keep-kee-out-of-a-space", task="Keep Kee out of a space, or let it in"),
             H("Events"),
             UL([

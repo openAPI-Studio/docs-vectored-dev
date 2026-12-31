@@ -14,7 +14,7 @@ FLOW = [
             P("Flow metrics show how work moves through a board: how much gets done, how long it takes, what is getting old, and when the rest is likely to be done. They are rebuilt from each item's history, so they are exact after the fact. Once a space turns them on, you find them in its **Insights** tab, on its Kanban board, and as dashboard gadgets."),
             H("Turn flow metrics on"),
             P("Flow metrics are off in every space until someone turns them on: **Space setup → Features → Flow metrics** in the space (needs **space:settings**). While they are off, its boards show no flow figures and no ages against a target, Insights lists none of the reports [below](#the-flow-reports) but Deployments, and no forecast is worked out for it."),
-            SHOT("space-settings-features-flow-metrics.png", "Space setup → Features with the Flow metrics switch on"),
+            SHOT("space-settings-features-flow-metrics.png", "Space setup → Features: the Flow metrics switch"),
             P("Multi-team flow metrics need both [multi-team planning](multi-team-planning.html#turn-multi-team-planning-on-in-a-space) and Flow metrics turned on in the space. DORA metrics don't depend on this switch: they are listed once the space has a repository."),
             P("Like every report, they need **View reports** in the space and count only the items you can see, so two people can see different numbers. Figures can lag a change on the board by up to a minute."),
             H("The flow reports"),
