@@ -52,7 +52,7 @@ DEVTOOLS = [
                 ("Save|Branches, commits and pull requests that name an item's key show on the item.", "setup-development.save"),
             ], howto="choose-a-spaces-repositories", task="Choose which repositories a space uses"),
             H("An item's development"),
-            P("Put a work item's key in a branch name, a commit message or a pull request title (`feature/PAY-142-retry`, \"PAY-142 Retry failed payments\") and it shows on the item: in the **Development** section of its page, and on the **Development** tab of the side panel. Both show in spaces with a repository, and on items that already have development."),
+            P("Put a work item's key in a branch name, a commit message or a pull request title (`feature/PAY-142-retry`, \"PAY-142 Retry failed payments\") and it shows on the item: in the **Development** section, on its page and in the side panel. It shows in spaces with a repository, and on items that already have development."),
             P("The section starts with where the work is, in a few words: **Waiting for review**, **A check failed**, **Merged and live**. Below, each pull request has its own block: its repository, number and state, the environments it runs on, the checks that failed or still run, and its review. The three latest pull requests show first; **Show more** opens the rest."),
             SHOT("item-development.png", "The Development section of a work item: merged and live, with two pull requests and where each is live"),
             P("**Details** opens everything, a card for each pull request:"),

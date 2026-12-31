@@ -1116,7 +1116,7 @@ REFERENCE = [
                 ["[Table view](table-view.html), saved views, [item templates and recurring items](item-templates.html)", "✓", "✓", "✓"],
                 ["[Planning boards](planning-board.html) (the Timeline tab) over one space", "✓", "✓", "✓"],
                 ["Planning boards over more than one space", "", "✓", "✓"],
-                ["[Dependencies](dependencies.html): kinds, lag, soft and hard, the [Links tab](item-links.html), [timeline lines](timeline-lines.html), the [dependency board](dependency-board.html) of a space, board or sprint, [agreement](dependency-agreement.html), [outside parties](outside-dependencies.html), [Sync mode and impediments](dependency-sync.html), the dependency query functions and workflow rules, gadgets over one space", "✓", "✓", "✓"],
+                ["[Dependencies](dependencies.html): kinds, lag, soft and hard, the [links of an item](item-links.html), [timeline lines](timeline-lines.html), the [dependency board](dependency-board.html) of a space, board or sprint, [agreement](dependency-agreement.html), [outside parties](outside-dependencies.html), [Sync mode and impediments](dependency-sync.html), the dependency query functions and workflow rules, gadgets over one space", "✓", "✓", "✓"],
                 ["The cross-space Dependencies page, dependency gadgets over more than one space", "", "✓", "✓"],
                 ["[Dependency triggers and steps in automation](dependency-automation.html), [Kee and dependencies](dependency-kee.html)", "", "✓", "✓"],
                 ["[Strings on the program board](program-board-strings.html)", "", "", "✓"],

@@ -10,7 +10,7 @@ COLLAB = [
                   "file", "upload", "version", "image", "exif", "location", "watch", "watcher", "vote"],
         blocks=[
             P("Every work item has a conversation, its files, the people watching it and its votes. Everything here follows the item: if you can't see an item (its space or its [security level](security-levels.html)), you can't see its comments or files, aren't told about it and can't be mentioned on it."),
-            NOTE("Open a [work item](work-items.html#opening-a-work-item): its attachments are on the **Overview** tab, its comments on **Activity**, and **Watch** and **Vote** in its header. The [REST API](rest-api.html#collaboration) follows the same rules."),
+            NOTE("Open a [work item](work-items.html#opening-a-work-item): its files and its **Activity** with the comments are sections of it, and the watchers and **Vote** are at its top. The [REST API](rest-api.html#collaboration) follows the same rules."),
             H("Comments"),
             P("Write in the comment box under the item and choose **Send**. Format text, add links, code and lists, and paste or drop images (up to 20 MB each). Reply under a comment to keep a conversation together, and resolve it when it's done (**Reopen** brings it back). Filter the list by **All**, **Open** or **Resolved**."),
             P("Type **@** to mention someone. They get a notification. You can mention only people who can see the item; Agile Planner refuses a mention of anyone else so the item isn't revealed to them. AI agent accounts can be mentioned too, on items their agent settings let them see."),
