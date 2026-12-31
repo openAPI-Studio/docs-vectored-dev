@@ -1503,6 +1503,7 @@ window.VC_NEW = {
    "planner-on-a-whiteboard": "2026-12-31",
    "presenting": "2026-12-31",
    "reactions": "2026-12-31",
+   "reading-and-editing": "2026-12-31",
    "retrospectives-that-end-in-work": "2026-12-31",
    "shapes-lines-and-tables": "2026-12-31",
    "sprint-frames": "2026-12-31",
