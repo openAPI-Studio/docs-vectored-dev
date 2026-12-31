@@ -1050,13 +1050,15 @@ window.VC_NEW = {
    "items-without-dates": "2026-12-31",
    "markers": "2026-12-31",
    "progress-on-parents": "2026-12-31",
+   "saved-views": "2026-12-31",
    "schedule-for-me": "2026-12-31",
    "share-a-view": "2026-12-31",
    "the-longest-chain": "2026-12-31",
    "the-view-line": "2026-12-31",
    "turn-on-the-timeline": "2026-12-24",
    "what-if-plans": "2026-12-31",
-   "when-work-really-happened": "2026-12-31"
+   "when-work-really-happened": "2026-12-31",
+   "working-days-and-an-item-s-children": "2026-12-31"
   },
   "planner/docs/plugins.html": {
    "plugins-that-need-enterprise": "2026-12-24",
