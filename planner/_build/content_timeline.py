@@ -81,7 +81,7 @@ TIMELINE = [
             ]),
             SHOT("timeline-layers.png", "The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with"),
             H("Items without dates"),
-            P("An item with no start, end or due date and no sprint has nowhere to be drawn. **Without dates** in the view line counts these items and opens their list. Choose an item to open it, or **Set dates** to give it a start and an end; it then appears on the timeline. **Set dates** is greyed out where you may not change an item's dates. A parent in the list may still show a bar that spans its children."),
+            P("An item with no start, end or due date and no sprint has nowhere to be drawn. **Without dates** in the view line counts these items and opens their list. Choose an item to open it, or **Set dates** to give it a start and an end; it then appears on the timeline. **Set dates** is greyed out where you may not change an item's dates. A parent in the list may still show a bar that spans its children. A long list has a box to find an item by key or words. On a phone, each row of the timeline has a small bar that shows where its dates lie between the first and the last day planned."),
             SHOT("timeline-without-dates.png", "The Without dates list with Set dates on each item"),
             P("When no item at all has dates, the timeline says so above the rows and offers two ways on: **Show when work really happened** and **Give items dates**."),
             SHOT("timeline-blank.png", "A timeline none of whose items has dates, with the two ways on"),
@@ -131,6 +131,7 @@ TIMELINE = [
             P("With a **Pro** licence a timeline has **what-if plans**: copies of the timeline where you move dates freely to see what would happen. No work item changes until you apply a plan. The plans sit beside the timeline's name, next to **Live plan**, which is the timeline everyone works from."),
             SHOT("timeline-what-if.png", "A what-if plan open: the dark line that says nothing changes yet, moved bars with a dashed edge and the days they moved, hatched bars where the live plan has them, and What changes beside the timeline"),
             STEPS([
+                ("Choose **What if** beside the plans.", "timeline.what-if"),
                 ("Choose **New what-if plan**, give it a name and choose **Create plan**. It opens at once.", "timeline.new-plan"),
                 "Move bars, stretch them or change dates in the dates dialog, as on the live plan. A moved bar has a dashed edge and says how many days it moved; a hatched bar shows where the item is on the live plan.",
                 "Dependency lines, warnings, the longest chain and **Capacity and load** follow the plan's dates, so you see what a move breaks or fixes.",
@@ -145,7 +146,7 @@ TIMELINE = [
             P("While a plan is open, **What changes** sits beside the timeline (under it on a narrow screen). It says in words what the plan does against the live plan: when the last work ends and how many days later or earlier that is, in how many weeks someone has too much, and how many dependencies are off track. Below that is each change with its old and new dates and an **Undo** that takes it out of the plan. With Kee, **Ask Kee: what if…** at the bottom hands a question about this plan to Ask Kee."),
             P("**Review and apply** lists what the plan changes: each item with its dates on the live plan and in the plan, and how many days it moved. **Take back** removes one change from the plan."),
             SHOT("timeline-what-if-changes.png", "The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked"),
-            P("**Compare** puts the plan beside the live plan, and beside up to two more plans you tick: the last end date, how many items moved later or earlier, how many dependencies are off track, in how many weeks someone has too much, and the items whose dates differ."),
+            P("**Compare** puts the plan beside the live plan, and beside up to two more plans you tick: the last end date, how many items moved later or earlier, how many dependencies are off track, in how many weeks someone has too much, and the items whose dates differ. Under each plan, **Open** shows it on the timeline and **Review and apply** opens the plan you came from for applying. Where Kee is on, **Ask Kee** hands it the plans to say which is the smaller change."),
             SHOT("timeline-what-if-compare.png", "Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ"),
             P("To bring a plan into the live plan, open **Review and apply**, tick the changes you want and choose **Apply**."),
             UL([
@@ -158,7 +159,7 @@ TIMELINE = [
             P("A plan is yours alone until you share it. **Name and sharing** offers **Only me**, everyone who can open the timeline **to look**, or everyone who can plan on it **to change**. Others see only the work items they may see anyway; changes to items they can't see are counted, not shown. The maker and people who manage the board can rename, share and delete a plan. Deleting a plan changes no work item."),
             NOTE("AI agent accounts can make and change what-if plans. They can never apply one: a person does that."),
             H("Schedule for me"),
-            P("With a **Pro** licence, **Schedule for me** proposes dates for the open items that have none. It is beside the plan tabs, and on the card of a timeline without any dates. The proposal is always a new [what-if plan](#what-if-plans): no work item changes until you apply it."),
+            P("With a **Pro** licence, **Schedule for me** proposes dates for the open items that have none. It is in the **What if** menu beside the plans, on the card of a timeline without any dates, and as **Schedule these for me** under the list of [items without dates](#items-without-dates). The proposal is always a new [what-if plan](#what-if-plans): no work item changes until you apply it."),
             SHOT("timeline-schedule.png", "The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules"),
             UL([
                 "**Nothing starts before**: the first day anything may start. Today, unless you choose another day.",
@@ -170,10 +171,10 @@ TIMELINE = [
             ]),
             P("Items are placed in the backlog's order, at most 500 at a time. A message says how many were placed and how many could not be. The new plan opens: look at it, move what you like, [compare](#what-if-plans) it with the live plan and apply what you want."),
             H("Ask Kee what if"),
-            P("Where [Kee](kee.html) is on, **What if…** beside the plan tabs takes a question in your own words and hands it to **Ask Kee** in the top bar. Kee tries the answer in a what-if plan, so no work item changes."),
+            P("Where [Kee](kee.html) is on, **What if** beside the plans has **Ask Kee a what-if question**, which takes a question in your own words and hands it to **Ask Kee** in the top bar. Kee tries the answer in a what-if plan, so no work item changes."),
             SHOT("timeline-ask-kee.png", "The What if box under the plan tabs, with a question typed and the Ask Kee button"),
             STEPS([
-                ("Choose **What if…**.", "timeline.what-if"),
+                ("Choose **What if**, then **Ask Kee a what-if question**.", "timeline.what-if"),
                 "Type the question, such as \"What if the payments work starts three weeks later?\" or \"Find dates that make the Spring release\", and choose **Ask Kee**. The Ask Kee panel opens with your question.",
                 "On the live plan Kee makes a new what-if plan; with a plan open it changes that plan. Its answer says what moved and what that does, with a link that opens the plan.",
                 ("Read each change under **What changes**, or choose **Review and apply**.", "timeline.changes"),
