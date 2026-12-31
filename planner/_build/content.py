@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
     ("2026-12-31", "Timeline", "The Timeline shows releases as named flags that turn red when a what-if plan misses them, and says which release slips and which sprint is over. **Compare** answers in words and can be shared as a link. **Schedule for me** also works from team capacity, release dates and rank. Settings can say what draws an item without dates, where capacity comes from and who can make what-if plans. Kee can show a timeline another way and put your view back, and the phone list is shorter. See [Timeline](planning-board.html)."),
     ("2026-12-31", "Timeline", "Fixed: in a what-if plan a parent kept its live dates, the labels of the weeks could cover the row list's headings, and the overview map covered the capacity strip."),
     ("2026-12-31", "Timeline", "A what-if plan can now also give an item to someone else and put it in another sprint or release, from the row's dialog inside the plan. Capacity, load, Compare and Review and apply count these changes, and applying a plan saves them with the dates. Kee can make them too. See [What-if plans](planning-board.html#what-if-plans)."),
