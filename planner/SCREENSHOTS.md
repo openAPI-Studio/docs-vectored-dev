@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-465 screenshots. Save each one into `planner/assets/` using the
+466 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -475,6 +475,8 @@ realistic but fictional names and figures rather than real people's data.
       The What if box under the plan tabs, with a question typed and the Ask Kee button
 - [x] `timeline-several-rows.png`
       Two rows ticked, with the line that moves them by a number of days or sets their dates
+- [x] `timeline-saved-views.png`
+      The Saved views dialog: two views, one marked Shared, and the box to save the view on screen under a name
 - [ ] `planning-board-settings.png`
       The Timeline settings dialog
 - [x] `timeline-space-fields.png`
