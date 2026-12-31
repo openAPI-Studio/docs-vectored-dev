@@ -952,6 +952,7 @@ window.VC_NEW = {
   "planner/docs/fields.html": {
    "a-priority-s-colour-and-icon": "2026-12-25",
    "formulas-and-roll-ups": "2026-12-20",
+   "layout-schemes": "2027-01-01",
    "rules-that-show-hide-or-require-a-field": "2026-12-20",
    "team-fields": "2026-12-23",
    "the-default-layout": "2026-12-06"
