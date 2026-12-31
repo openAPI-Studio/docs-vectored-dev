@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-467 screenshots. Save each one into `planner/assets/` using the
+468 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -467,6 +467,8 @@ realistic but fictional names and figures rather than real people's data.
       The capacity strip under the drawing: each sprint with what is planned of what it can hold, one of them over
 - [x] `timeline-what-if.png`
       A what-if plan open: the dark line that says nothing changes yet, moved bars with a dashed edge and the days they moved, hatched bars where the live plan has them, and What changes beside the timeline
+- [x] `timeline-what-if-item.png`
+      The dialog of a row inside a what-if plan: dates, then Assignee, Sprint and Releases, and the note that only the plan changes
 - [x] `timeline-what-if-changes.png`
       The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
 - [x] `timeline-what-if-compare.png`
