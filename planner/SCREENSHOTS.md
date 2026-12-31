@@ -462,13 +462,13 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `timeline-longest-chain.png`
       The longest chain to an item, listed above the drawing with its spare days
 - [x] `timeline-capacity.png`
-      The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week
+      The capacity strip under the drawing: each sprint with what is planned of what it can hold, one of them over
 - [x] `timeline-what-if.png`
       A what-if plan open: the dark line that says nothing changes yet, moved bars with a dashed edge and the days they moved, hatched bars where the live plan has them, and What changes beside the timeline
 - [x] `timeline-what-if-changes.png`
       The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
 - [x] `timeline-what-if-compare.png`
-      Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ
+      Compare plans: the live plan and a what-if plan side by side, a row for each release with the day its work ends, and the items whose dates differ
 - [x] `timeline-schedule.png`
       The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules
 - [x] `timeline-ask-kee.png`
