@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Spaces", "Fixed: **Members and roles** in Space setup left a large part of a wide screen empty. It now uses the full width, like **Who can**."),
     ("2026-12-31", "Forms", "**My requests** has a new look: open and finished requests are apart, each with its item's key instead of a long code, its status and when that last changed. Requests whose item you can't open say so, and the page explains itself while it is empty. See [My requests](forms.html#my-requests)."),
     ("2026-12-31", "Navigation", "**Boards**, the list of every board you can open, can now be pinned in the left navigation, and is one of the pins everyone starts with. If you changed your pins before, it is added once at the end; remove it if you don't need it. See [Pins](getting-around.html#pins)."),
     ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
