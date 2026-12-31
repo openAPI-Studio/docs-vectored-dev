@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Timeline", "On wide screens the list of items without dates is a panel beside the timeline, and an item can be dragged from it onto the drawing. **Layers** lets you leave out the **Status**, **Assignee** or **End date** column. Timeline settings can say what a moved bar does with the items that must wait for it: ask, move them along, or leave them."),
     ("2026-12-31", "Timeline", "What each sprint holds is now a strip under the drawing, in line with the sprints. **Compare** opens as a full page and shows, for each release, the day its work ends in each plan. **Baselines** is also in the **What if** menu."),
     ("2026-12-31", "Timeline", "**Saved views** keep the way you look at a timeline under a name, for you or for everyone who can open it. The view line has **Rows** and **Colour**, Layers are switches, and a line under the drawing names the colours. On a phone the rows are a list by month. **Compare** draws where the plans differ, the settings are in sections, and Kee's answer has buttons to open, compare and review the plan."),
     ("2026-12-31", "Timeline", "Erasing a person's data now also deletes their saved timeline views and the what-if plans only they could open, and a download of personal data lists the views and plans they made."),

@@ -446,9 +446,9 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
 - [x] `timeline-layers.png`
-      The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with
+      The view line with the Layers menu open: dependency lines, Show done, the columns beside the work, the parts of the drawing and the baseline to compare with
 - [x] `timeline-without-dates.png`
-      The Without dates list with Set dates on each item
+      The Without dates panel beside the timeline, with Set dates on each item
 - [x] `timeline-blank.png`
       A timeline none of whose items has dates, with the two ways on
 - [x] `timeline-worked.png`

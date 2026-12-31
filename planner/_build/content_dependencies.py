@@ -222,6 +222,7 @@ TIMELINE_LINES = [
                 ["**Tight below (days of slack)**", "A dependency with less slack than this is at risk. 0 to 30; 0 never warns. 2 until set"],
                 ["**Two items planned only in the same sprint**", "**At risk** or **Fine**"],
                 ["**Show lines of finished dependencies**", "Whether done lines show at first"],
+                ["**When a bar moves, items that must wait for it**", "**Ask each time** (until set): the timeline shows what would move and you choose. **Move them along**: they move without a question, and the message has **Undo**. **Leave them where they are**: only the bar you move changes, and what waits for it may show off track"],
             ]),
             P("The last two apply to this board only: its lines, its warnings and its CSV export. The [dependency board](dependency-board.html) and search use the standard rule, so a line can read at risk on a timeline and healthy in the List."),
             SHOT("deps-timeline-line-settings.png", "Timeline settings: the Dependency lines section"),
