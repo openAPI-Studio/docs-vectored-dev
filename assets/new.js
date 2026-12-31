@@ -654,6 +654,7 @@ window.VC_NEW = {
    "re-check-with-the-upstream": "2026-11-02",
    "rebuild-metadata": "2026-11-02",
    "revision-rules": "2026-11-09",
+   "space-icons": "2026-12-31",
    "tags": "2026-11-02",
    "trash": "2026-11-02",
    "what-is-checked": "2026-10-26"
