@@ -136,7 +136,7 @@ SPACES = [
             H("Features"),
             P("Each space chooses what it uses under **Space setup → Features** (needs **space:settings**). A new space is plain: **Time tracking** and **Security levels** are on; **AI token tracking**, **Voting**, **Internal notes** and **Flow metrics** are off until the space turns them on. A feature that is off is left out of the space, for everyone: its fields, tabs and buttons aren't shown, not even locked. Values entered while it was on are kept, and show again when it is switched back on."),
             TABLE(["Feature", "When on", "New spaces"], [
-                ["Time tracking", "Estimates, time spent, and the Time tab of work items", "On"],
+                ["Time tracking", "Estimates, time spent, and the Time section of work items", "On"],
                 ["AI token tracking", "Token estimates and the AI spend of work done by agents. Offered only while the installation [tracks AI agent tokens](time-tracking.html#track-ai-agent-tokens)", "Off"],
                 ["Security levels", "Restrict who can see a work item by its [level](security-levels.html)", "On"],
                 ["Voting", "People vote for the work items they want", "Off"],
