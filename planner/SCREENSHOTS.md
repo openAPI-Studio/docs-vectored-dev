@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-465 screenshots. Save each one into `planner/assets/` using the
+467 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -437,18 +437,20 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Timeline
 
-- [x] `planning-board-overview.png`
-      The Timeline tab: the view line, the tree, bars on the weeks axis, sprint bands and a dependency line
+- [x] `timeline-main.png`
+      The Timeline tab: the timeline's name as a list of the space's timelines with the plans beside it, the plan's health and last update, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
       The dates dialog of a row
+- [x] `timeline-move-children.png`
+      Moving an item with children: the question lists the children that would move with it, each with its dates now and after
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
 - [x] `timeline-layers.png`
-      The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with
+      The view line with the Layers menu open: dependency lines, Show done, the columns beside the work, the parts of the drawing and the baseline to compare with
 - [x] `timeline-without-dates.png`
-      The Without dates list with Set dates on each item
+      The Without dates panel beside the timeline, with Set dates on each item
 - [x] `timeline-blank.png`
       A timeline none of whose items has dates, with the two ways on
 - [x] `timeline-worked.png`
@@ -462,19 +464,21 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `timeline-longest-chain.png`
       The longest chain to an item, listed above the drawing with its spare days
 - [x] `timeline-capacity.png`
-      The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week
+      The capacity strip under the drawing: each sprint with what is planned of what it can hold, one of them over
 - [x] `timeline-what-if.png`
-      A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan
+      A what-if plan open: the dark line that says nothing changes yet, moved bars with a dashed edge and the days they moved, hatched bars where the live plan has them, and What changes beside the timeline
 - [x] `timeline-what-if-changes.png`
       The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
 - [x] `timeline-what-if-compare.png`
-      Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ
+      Compare plans: the live plan and a what-if plan side by side, a row for each release with the day its work ends, and the items whose dates differ
 - [x] `timeline-schedule.png`
       The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules
 - [x] `timeline-ask-kee.png`
       The What if box under the plan tabs, with a question typed and the Ask Kee button
 - [x] `timeline-several-rows.png`
       Two rows ticked, with the line that moves them by a number of days or sets their dates
+- [x] `timeline-saved-views.png`
+      The Saved views dialog: two views, one marked Shared, and the box to save the view on screen under a name
 - [ ] `planning-board-settings.png`
       The Timeline settings dialog
 - [x] `timeline-space-fields.png`
