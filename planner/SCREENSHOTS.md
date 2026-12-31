@@ -11,7 +11,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Getting around
 
 - [x] `main-menu.png`
-      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside a dashboard
+      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside the list of boards
 - [x] `pins-add.png`
       Pin to your menu: finding something to pin, with the ones already pinned marked
 - [x] `pins-arrange.png`
