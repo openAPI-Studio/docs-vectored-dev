@@ -530,7 +530,7 @@ REFERENCE = [
                 ["`PUT`, `DELETE /api/planner/field-contexts/{id}`", "`planner_config:manage`", "Replace or delete a context"],
                 ["`POST /api/planner/field-contexts/{id}/options`, `PATCH …/options/{option}`", "`planner_config:manage`", "Add, rename, move, disable or enable options"],
                 ["`GET`, `POST /api/planner/field-layouts`; `GET`, `PUT`, `DELETE …/{id}`", "`planner_config:manage`", "Field layouts"],
-                ["`GET`, `POST /api/planner/field-layout-schemes`; `PUT`, `DELETE …/{id}`", "`planner_config:manage`", "Field layout schemes"],
+                ["`GET`, `POST /api/planner/field-layout-schemes`; `PUT`, `DELETE …/{id}`", "`planner_config:manage`", "Field layout schemes. The list says how many spaces use each (`spaces`) and names the first few (`used_by`)"],
                 ["`PUT /api/planner/field-limits/{key}`", "`planner_config:manage`", "Change a limit"],
                 ["`GET /api/planner/spaces/{key}/fields?type=…`", "`space:browse`", "A space and work type's fields with options and defaults, in layout order; answers 304 to `If-None-Match`"],
             ]),
