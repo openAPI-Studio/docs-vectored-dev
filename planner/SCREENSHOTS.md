@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-449 screenshots. Save each one into `planner/assets/` using the
+465 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -435,18 +435,50 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `item-templates-menu.png`
       New from template in the table view
 
-## Planning board
+## Timeline
 
-- [ ] `planning-board-overview.png`
-      The Timeline tab: the tree, bars on the weeks axis, a sprint band, a dependency line and a red warning
+- [x] `planning-board-overview.png`
+      The Timeline tab: the view line, the tree, bars on the weeks axis, sprint bands and a dependency line
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
       The dates dialog of a row
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
+- [x] `timeline-layers.png`
+      The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with
+- [x] `timeline-without-dates.png`
+      The Without dates list with Set dates on each item
+- [x] `timeline-blank.png`
+      A timeline none of whose items has dates, with the two ways on
+- [x] `timeline-worked.png`
+      Outlined bars for items without planned dates, drawn from their history
+- [x] `timeline-baseline.png`
+      A baseline shown: thin grey bars under the bars mark where each item was when the baseline was saved
+- [x] `timeline-baselines.png`
+      The Baselines dialog with two saved baselines
+- [x] `timeline-markers.png`
+      The Markers dialog with two markers
+- [x] `timeline-longest-chain.png`
+      The longest chain to an item, listed above the drawing with its spare days
+- [x] `timeline-capacity.png`
+      The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week
+- [x] `timeline-what-if.png`
+      A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan
+- [x] `timeline-what-if-changes.png`
+      The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
+- [x] `timeline-what-if-compare.png`
+      Compare plans: the live plan and two what-if plans side by side, with the items whose dates differ
+- [x] `timeline-schedule.png`
+      The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules
+- [x] `timeline-ask-kee.png`
+      The What if box under the plan tabs, with a question typed and the Ask Kee button
+- [x] `timeline-several-rows.png`
+      Two rows ticked, with the line that moves them by a number of days or sets their dates
 - [ ] `planning-board-settings.png`
-      The planning board settings dialog
+      The Timeline settings dialog
+- [x] `timeline-space-fields.png`
+      Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields
 
 ## Dependencies
 
@@ -475,7 +507,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `deps-timeline-focus.png`
       Focus mode: only the rows of one chain, with the strip and Show all rows
 - [ ] `deps-timeline-line-settings.png`
-      Planning board settings: the Dependency lines section
+      Timeline settings: the Dependency lines section
 
 ## Dependency board
 
