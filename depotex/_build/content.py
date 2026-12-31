@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
     ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, one clear button, and a line saying why you get it. Emails now also follow dark mode and fit phones. The subjects of the system health and log alert emails changed, so check mail rules that look for the old ones. See [What the emails look like](email.html#what-the-emails-look-like)."),
     ("2026-12-29", "Notifications", "The **Notifications** page has new filters: **What happened** lists each kind of notification by name with how many you have, and **Warnings only** keeps what needs attention. The counts cover every notification, and the filters stay in place while the list scrolls."),
     ("2026-12-29", "Email", "Fixed: **Settings → Email** no longer shows an old **Last problem**, such as a refused password, after email works again. The problem goes as soon as a message is sent after it."),
