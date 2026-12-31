@@ -961,7 +961,8 @@ window.VC_NEW = {
   },
   "planner/docs/forms.html": {
    "edit-a-form": "2026-12-25",
-   "give-a-form-a-banner": "2026-12-25"
+   "give-a-form-a-banner": "2026-12-25",
+   "turn-forms-on-or-off": "2026-12-31"
   },
   "planner/docs/getting-around.html": {
    "administration": "2026-12-22",

@@ -14,8 +14,7 @@ BOARDS = [
             H("A space's default board"),
             P("Each space has a default board: the one its Sprint tab (Scrum and multi-team spaces) or Flow tab (Kanban, Scrumban and Blank spaces) shows. Agile Planner makes it from the space's [template](spaces.html#choosing-a-template), named after the space (\"WEB board\"; \"Board WEB\" in German) and shared with the space, so a team can start at once: create items in the space, then move them across the board."),
             SHOT("space-default-board.png", "A Scrum space's Sprint tab showing its default board"),
-            P("To show another board, open **Space setup**, choose **How work runs → Default board**, pick a board, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only boards you can open are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
-            SHOT("space-settings-default-board.png", "Space setup, Default board"),
+            P("To show another board, open **Space setup → Details**, pick one under **Default board**, and choose **Save**. You need **space:settings**; AI agent accounts can't change it. The board must include the space, and only Scrum and Kanban boards that are shared are offered. Setting up a space never replaces a default board an admin picked. If the default board is deleted, the tab shows the space's first board instead. Orphaned-content cleanup never removes a space's default board."),
             H("Creating a board"),
             STEPS([
                 "Start|Above a space's board, choose the board's name, then **Create board**. Or open **Boards** under **My work** and choose **Create board** there.",
@@ -80,9 +79,9 @@ BOARDS = [
             H("Step by step"),
             STEPS([
                 ("Open Space setup|Open the space and choose **Space setup** at the bottom of its menu.", "space-tabs.settings"),
-                ("Open Default board|Choose **How work runs → Default board** in the menu.", "space-settings-menu.default-board"),
-                ("Pick the board|It is one of the space's boards.", "setup-default-board.board"),
-                ("Save|Everyone in the space sees that board on the tab.", "setup-default-board.save"),
+                ("Open Details|Choose **General → Details** in the menu.", "space-settings-menu.details"),
+                ("Pick the board|Choose it under **Default board**. It is one of the space's shared boards.", "setup-details.board"),
+                ("Save|Everyone in the space sees that board on the tab.", "setup-details.save"),
             ], howto="choose-a-spaces-main-board", task="Choose which board opens on a space’s Sprint or Flow tab"),
         ])),
 ]

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-469 screenshots. Save each one into `planner/assets/` using the
+470 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -38,11 +38,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-setting-up.png`
       The Sprint tab while the space is set up
 - [x] `space-settings-details.png`
-      Space setup: its menu in groups (General, People, How work runs, Intake, Connections, Danger zone) beside the Details page, and the space's menu as icons
+      Space setup: its menu in groups (General, People, How work runs, Connections and import, Danger zone) beside the Details page, and the space's menu as icons
 - [ ] `space-image-picker.png`
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
       Planner configuration → Space categories with a count of spaces per category
+- [x] `space-settings-danger.png`
+      Space setup → Archive or delete
 - [x] `space-settings-features.png`
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
@@ -202,8 +204,6 @@ realistic but fictional names and figures rather than real people's data.
       The boards list with a Scrum and a Kanban board
 - [ ] `space-default-board.png`
       A Scrum space's Sprint tab showing its default board
-- [ ] `space-settings-default-board.png`
-      Space setup, Default board
 - [x] `boards-menu.png`
       The board menu, with a search across spaces, Create board and All boards
 - [ ] `boards-board.png`
@@ -651,8 +651,8 @@ realistic but fictional names and figures rather than real people's data.
       Show me started on the dashboard: the card asking Which space? with recent and starred spaces and a search
 - [ ] `kee-show-me-go-to.png`
       Show me started away from the page: the card saying where the next steps lead, with the button Go to Space setup › Members, in the space PAY
-- [ ] `space-settings-kee.png`
-      Space setup: the Kee section with its switch
+- [x] `space-settings-kee.png`
+      Space setup → Features: Let Kee read this space
 
 ## Choose a model for Kee
 
@@ -792,6 +792,8 @@ realistic but fictional names and figures rather than real people's data.
       My requests: the open requests with their status and last change
 - [x] `my-requests-empty.png`
       My requests before the first request
+- [x] `forms-other-ways.png`
+      The Forms page: the request portal and the email address
 - [x] `portal.png`
       A space's request portal
 - [ ] `settings-email-intake.png`
@@ -1022,8 +1024,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Flow metrics & forecasts
 
-- [ ] `space-settings-features-flow-metrics.png`
-      Space setup → Features with the Flow metrics switch on
+- [x] `space-settings-features-flow-metrics.png`
+      Space setup → Features: the Flow metrics switch
 - [x] `flow-throughput.png`
       Throughput: items finished each week, with the average
 - [x] `flow-aging.png`
@@ -1037,8 +1039,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Multi-team planning
 
-- [ ] `space-settings-multi-team.png`
-      Space setup → Features with the multi-team planning list set to Program
+- [x] `space-settings-multi-team.png`
+      Space setup → Features with multi-team planning on and set to Program
 - [ ] `multi-team-program-setup.png`
       The Program tab's Set up the program form
 - [ ] `multi-team-program-tab.png`

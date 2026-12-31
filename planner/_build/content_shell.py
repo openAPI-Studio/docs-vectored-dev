@@ -83,7 +83,7 @@ SHELL = [
                 ["**Portfolio**", "The space's [portfolio](portfolios.html)", "Spaces set to Portfolio or All levels (Enterprise), for signed-in members"],
                 ["**Insights**", "[Reports](insights.html) and [flow metrics](flow-metrics.html) on the space's boards", "Everyone with **View reports** in the space"],
                 ["**Dashboards**", "The space's [dashboards](dashboards.html)", "Signed-in people who browse the space beyond its public part"],
-                ["**Forms**", "The space's [forms](forms.html#the-forms-tab)", "Spaces with a form"],
+                ["**Forms**", "The space's [forms](forms.html#the-forms-tab)", "Spaces with a form, or with **Forms** switched on ([Turn Forms on or off](forms.html#turn-forms-on-or-off))"],
                 ["**Agents**", "The [AI agents](agents.html#the-agent-queue) in the space and the items they hold", "Spaces an agent joined (Pro)"],
                 ["**Automations**", "The space's [automations](automation.html) and their run log", "People who manage automations (Pro)"],
                 ["A plugin's page", "What the [plugin](plugins.html) shows", "Spaces that turned the plugin on (Pro)"],
