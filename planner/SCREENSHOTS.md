@@ -437,8 +437,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Timeline
 
-- [x] `planning-board-overview.png`
-      The Timeline tab: the view line, the tree, bars on the weeks axis, sprint bands and a dependency line
+- [x] `timeline-main.png`
+      The Timeline tab: the timeline's name with the plans beside it, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`
@@ -464,7 +464,7 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `timeline-capacity.png`
       The Capacity and load panel: three sprints against their capacity, one of them over, and the items each person has per week
 - [x] `timeline-what-if.png`
-      A what-if plan open: the tabs with the live plan and two plans, the line that says nothing changes yet, and thin bars showing where three moved items are on the live plan
+      A what-if plan open: the dark line that says nothing changes yet, moved bars with a dashed edge and the days they moved, hatched bars where the live plan has them, and What changes beside the timeline
 - [x] `timeline-what-if-changes.png`
       The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
 - [x] `timeline-what-if-compare.png`
