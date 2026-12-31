@@ -1,5 +1,5 @@
 """Dependencies: the richer dependency link, how a dependency stands, the
-Links tab, lines on the timeline, the dependency board, strings on the
+Links section, lines on the timeline, the dependency board, strings on the
 program board, agreement between teams, outside parties, Sync mode and
 impediments, and dependencies in search, automation and Kee."""
 from engine import H, P, UL, OL, TABLE, NOTE, STEPS, SHOT
@@ -12,14 +12,14 @@ OVERVIEW = [
                   "start after start", "finish after finish", "finish after start", "lag", "lead", "soft", "hard",
                   "health", "conflict", "at risk", "healthy", "not scheduled", "slack", "tight", "loop", "cycle"],
         blocks=[
-            P("A dependency is a link between two work items where one waits for the other. The item that waits can't start or finish until the item it waits for has got far enough. Agile Planner reads every dependency the same way on every screen: the item's [Links tab](item-links.html), the [timeline](timeline-lines.html), the [dependency board](dependency-board.html), board cards and the [program board](program-board-strings.html)."),
+            P("A dependency is a link between two work items where one waits for the other. The item that waits can't start or finish until the item it waits for has got far enough. Agile Planner reads every dependency the same way on every screen: the item's [Links section](item-links.html), the [timeline](timeline-lines.html), the [dependency board](dependency-board.html), board cards and the [program board](program-board-strings.html)."),
             P("A link is a dependency when its [link type](link-types.html) is marked as one, such as **depends on** or **blocks**. The link type also says which of the two items waits. Other links (relates to, duplicates) are never dependencies."),
             SHOT("deps-line-legend.png", "The legend of dependency lines: each state with its colour, dash and mark"),
             H("Words used on these pages"),
             UL([
                 "The **item waited on** gives something. On a list it is the **Waited on** column.",
                 "The **item that waits** needs it. On a list it is the **Waits** column.",
-                "**Waits for** and **Needed by** are the two sections of an item's Links tab: what this item waits for, and what waits for this item.",
+                "**Waits for** and **Needed by** are two kinds of row in an item's Links section: what this item waits for, and what waits for this item.",
             ]),
             H("Kinds of dependency"),
             P("A dependency's kind, shown as **Timing**, says which moment of the item waited on lets the other item move on. The kind is written as a sentence wherever it is shown:"),
@@ -65,7 +65,7 @@ OVERVIEW = [
             P("A dependency on an item you can't see is never named. You see that it exists, as \"An item you can't see\" or a lock with a count, and nothing else: no key, title, space, dates or health. Counts, filters and exports never reveal anything about it. Two people can see different numbers on the same screen."),
             H("Where to go next"),
             UL([
-                "[The Links tab](item-links.html): add, edit and agree on an item's dependencies.",
+                "[An item's links](item-links.html): add, edit and agree on an item's dependencies.",
                 "[Timeline lines](timeline-lines.html): see and draw dependencies on the planning board.",
                 "[Dependency board](dependency-board.html): every dependency of a space, a board or a sprint, as a list, a matrix, a grid, a graph and analytics.",
                 "[Agreement between teams](dependency-agreement.html), [Outside parties](outside-dependencies.html), [Sync mode and impediments](dependency-sync.html).",
@@ -76,34 +76,34 @@ OVERVIEW = [
 
 LINKS_TAB = [
     ("item-links", dict(
-        label="Links tab", title="The Links tab of a work item", icon="link",
+        label="Links on an item", title="The links of a work item", icon="link",
         desc="An item's dependencies, other links, web links and Wiki pages; add and edit a dependency, ask, confirm or decline it",
-        keywords=["links tab", "waits for", "needed by", "add link", "dependency dialog", "timing", "lead or lag",
+        keywords=["links section", "links tab", "waits for", "needed by", "add link", "dependency dialog", "timing", "lead or lag",
                   "push dates", "warn only", "ask to confirm", "confirm", "decline", "take back", "show chain",
                   "item picker", "web links", "create item waits for"],
         blocks=[
-            P("Open a work item and choose the **Links** tab to see everything it is linked to. It is read when you open it."),
-            SHOT("deps-links-tab.png", "The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links"),
-            H("What the tab shows"),
-            TABLE(["Section", "What is in it"], [
-                ["**Waits for**", "The items this item waits for. Empty: \"This item waits for nothing.\""],
-                ["**Needed by**", "The items that wait for this item. Empty: \"Nothing waits for this item.\""],
+            P("The **Links** section of a work item lists everything it is linked to, on its own page and in the panel alike. An item without links has a **Link** button beside **Add** instead."),
+            SHOT("deps-links-section.png", "The Links section: an item this one waits for that is at risk, one that needs it, a related item and a web link"),
+            H("What the section shows"),
+            TABLE(["Row", "What it is"], [
+                ["**Waits for**", "An item this item waits for"],
+                ["**Needed by**", "An item that waits for this item"],
+                ["Other links", "A link that is no dependency, named by its words (relates to, duplicates)"],
+                ["**Web link**", "An address on the web"],
                 ["**Outside the planner**", "What this item waits for from a vendor or another company. See [Outside parties](outside-dependencies.html)"],
-                ["Other links", "Links that are no dependency (relates to, duplicates), grouped by their words"],
-                ["**Web links**", "Addresses on the web, which you can add and remove here"],
-                ["**Wiki pages**", "Wiki pages linked to the item, when it has any. The Wiki panel stays on the Overview tab"],
             ]),
-            P("Each dependency row shows:"),
+            P("Each row names the item and its status. Wiki pages have a section of their own."),
+            P("A dependency also shows, where there is something to say:"),
             UL([
-                "its health with a mark and a word, and its slack (\"At risk · 1 day of slack\");",
-                "the timing as a sentence, with any lead or lag;",
+                "its health with a mark and a word, such as **At risk**;",
+                "the timing as a sentence, unless it is the usual one (one finishes, then the other starts), with any lead or lag;",
                 "the two days compared: \"arrives 12 Mar, needed 11 Mar\";",
                 "the agreement (**Confirmed**, **Asked to confirm** or **Declined**), the promised day (\"promised for 14 Mar\"), **Hard** for a hard dependency, the reason for a decline and the note.",
             ]),
             P("An item you can't see reads \"An item you can't see\", with no key, link or health. **Show chain** opens the item's chain on the [dependency board's Graph](dependency-board.html#graph)."),
             H("Add a dependency"),
             STEPS([
-                "Open the dialog|On the Links tab, choose **Add link**.",
+                "Open the dialog|In the Links section, choose **Add**, then **Work item**.",
                 "Pick the relation|Choose how the two items relate, such as \"blocks\" or \"is blocked by\". Every link type you can use is offered in both directions.",
                 "Pick the other item|Under **Item**, search by key or words. The picker searches every space you can see; while nothing is typed it shows the items changed lately. Type a whole key such as PAY-12 to find it at once. The chips narrow to this space and your starred and recent spaces.",
                 "Choose the timing|For a dependency type, pick one of the four sentences under **Timing**. It starts on the link type's default timing.",
@@ -115,12 +115,12 @@ LINKS_TAB = [
             P("If the new link closes a loop, a message says \"This link closes a loop: these items now wait for each other.\" The link is added, and the dependency is shown as a conflict until the loop is broken."),
             H("Edit or remove a dependency"),
             UL([
-                "**Edit** on a dependency row opens the same dialog. Only what you change is saved. From the giving side you can also set **Promised for**.",
+                "**Edit** in the menu at the end of a dependency's row opens the same dialog. Only what you change is saved. From the giving side you can also set **Promised for**.",
                 "**Remove** asks first: \"The link … is removed from both items.\"",
-                "If someone changed the link meanwhile, the tab reads it again and asks you to try once more.",
+                "If someone changed the link meanwhile, the section reads it again and asks you to try once more.",
             ]),
             H("Ask, confirm and decline"),
-            P("Where teams agree on dependencies, the row offers the next step:"),
+            P("Where teams agree on dependencies, the menu at the end of the row offers the next step:"),
             UL([
                 "**Ask to confirm** on the side that waits, while nobody was asked.",
                 "**Confirm** and **Decline** on the giving side. **Take back** withdraws a confirmation. Decline takes an optional reason, which the side that waits sees.",
@@ -315,7 +315,7 @@ BOARD = [
                 "**Loop**: items that wait on each other in a circle, with a badge and a warning that names them.",
                 "Dependencies on items you can't see, as a lock with a count.",
             ]),
-            P("Pick an item to see its chain: everything it waits for and everything that waits for it, up to 50 steps each way and 300 items. **Show all open dependencies** goes back. **Show chain** on an item's Links tab, and the dependency line of a Sprint or Kanban board card, open the Graph on that item's chain."),
+            P("Pick an item to see its chain: everything it waits for and everything that waits for it, up to 50 steps each way and 300 items. **Show all open dependencies** goes back. **Show chain** on an item's Links section, and the dependency line of a Sprint or Kanban board card, open the Graph on that item's chain."),
             UL([
                 "A graph holds 300 items. With more, it draws those that stand worst first and says so; pick an item, or use the List, for the rest.",
                 "**Show as: Table** shows the same dependencies as a table, for a screen reader or a narrow screen.",
@@ -398,7 +398,7 @@ AGREEMENT = [
             P("The side that waits asks:"),
             UL([
                 "when adding it, by ticking **Ask the other side to confirm** in the [dependency dialog](item-links.html#add-a-dependency);",
-                "later, with **Ask to confirm** on the dependency's row in the Links tab, the List, the timeline's line popover or Sync mode.",
+                "later, with **Ask to confirm** on the dependency's row in the Links section, the List, the timeline's line popover or Sync mode.",
             ]),
             P("Asking is offered for a dependency that crosses a team (two different first values of the Team field) or a space, while asking isn't switched off."),
             H("Confirm or decline"),
@@ -435,10 +435,10 @@ OUTSIDE = [
                   "promised for", "delivered", "dropped", "contact", "outside the planner"],
         blocks=[
             P("Not everything an item waits for is in Agile Planner. A record of an outside party says what an item waits for from a vendor, another company, or a team that keeps its work elsewhere, by when, and what was promised."),
-            SHOT("deps-outside-section.png", "Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered"),
+            SHOT("deps-outside-section.png", "Outside the planner in the Links section: a record with its health, days, contact and Mark delivered"),
             H("Add a record"),
             STEPS([
-                "Open the dialog|On an item's [Links tab](item-links.html), under **Outside the planner**, choose **Add a dependency on an outside party**.",
+                "Open the dialog|On an item's [Links section](item-links.html), choose **Add**, then **Something outside Planner**.",
                 "Who and what|**Who is waited on** (\"A vendor, another company, or a team that keeps its work elsewhere.\") and **What for** are needed.",
                 "The days|**Needed by** and, once there is a promise, **Promised for**.",
                 "The rest|**State**, **Contact there**, **Where it is tracked** (an address starting with http or https), a **Note**, and **I follow this up**.",
@@ -453,7 +453,7 @@ OUTSIDE = [
             P("**Mark delivered** on a record closes it. **Edit** changes only what you change; **Remove** asks first."),
             H("Where records show"),
             UL([
-                "the item's Links tab, under **Outside the planner**;",
+                "the item's Links section, under **Outside the planner**;",
                 "the dependency board's List, under the table, and its summary line (\"2 outside the planner, 1 late\");",
                 "the timeline, as a dotted stub with a building on the bar that waits;",
                 "[Sync mode and impediments](dependency-sync.html), when one is in conflict;",
@@ -529,7 +529,7 @@ SYNC = [
             H("Escalate"),
             P("Take an impediment to the **Team**, **Program**, **Program group** or **Management** with the escalation select on its row. **Escalation** filters the list by level; **For management review** keeps what was taken to management, ready for **Save as CSV**. Escalating needs **Link items** in the item's space. AI agent accounts can't escalate. Each escalation raises `dependency.escalate`, which a policy can refuse."),
             H("Risks and risk response"),
-            P("**Raise a risk** (on the Links tab, the List, the timeline's line popover and Sync mode) asks **What could go wrong** and makes a Risk item tied to the dependency, in the space of the item that waits. In a cycle, the risk is added to the cycle's risk list. A dependency holds at most 20 risks, each with its risk response as a chip: **Resolved**, **Owned**, **Accepted**, **Mitigated** or **No response yet**. A tie shows only to people who see the dependency whole and the risk item."),
+            P("**Raise a risk** (on the Links section, the List, the timeline's line popover and Sync mode) asks **What could go wrong** and makes a Risk item tied to the dependency, in the space of the item that waits. In a cycle, the risk is added to the cycle's risk list. A dependency holds at most 20 risks, each with its risk response as a chip: **Resolved**, **Owned**, **Accepted**, **Mitigated** or **No response yet**. A tie shows only to people who see the dependency whole and the risk item."),
             SHOT("deps-raise-risk.png", "Raise a risk: What could go wrong, tied to the dependency"),
             H("Sprint planning warning"),
             P("When you start a sprint, the **Start sprint** dialog warns \"3 items wait on work nobody has agreed to.\" with **Go through them**, which opens Sync mode on that sprint."),

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-472 screenshots. Save each one into `planner/assets/` using the
+471 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -151,8 +151,6 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `item-sheet.png`
       A work item open in a panel over a Kanban board
-- [x] `item-panel-activity.png`
-      The Activity tab of the panel: comments as cards, status moves in their colours, and a new assignee and priority
 - [x] `item-field-line.png`
       Story points typed in their own row, with a tick to save and a cross to cancel
 - [x] `item-field-labels.png`
@@ -493,10 +491,10 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `deps-line-legend.png`
       The legend of dependency lines: each state with its colour, dash and mark
 
-## Links tab
+## Links on an item
 
-- [ ] `deps-links-tab.png`
-      The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links
+- [x] `deps-links-section.png`
+      The Links section: an item this one waits for that is at risk, one that needs it, a related item and a web link
 - [ ] `deps-dependency-dialog.png`
       The dependency dialog: the relation, the item picker, the four timing sentences, lead or lag, Warn only or Push dates, and the note
 - [x] `deps-create-waits-for.png`
@@ -547,7 +545,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Outside parties
 
 - [ ] `deps-outside-section.png`
-      Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered
+      Outside the planner in the Links section: a record with its health, days, contact and Mark delivered
 - [ ] `deps-outside-dialog.png`
       The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked
 
@@ -1167,7 +1165,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `time-log-work.png`
       The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice
 - [ ] `time-tab.png`
-      A story's Time tab: time spent against the estimate, the sums below it and the worklog list
+      A story's Time section: time spent against the estimate, the sums below it and the worklog list
 - [x] `item-ai-spend.png`
       AI spend on a work item: $4.42, 62% of the 2M estimate used, the last three sessions, and what four child items spent
 - [x] `item-ai-spend-details.png`

@@ -987,6 +987,9 @@ window.VC_NEW = {
    "will-it-ship-on-time": "2026-12-26",
    "work-mix-and-returned-work": "2026-12-26"
   },
+  "planner/docs/item-links.html": {
+   "what-the-section-shows": "2026-12-31"
+  },
   "planner/docs/kee-agents-build.html": {
    "unsaved-changes-and-two-people-editing": "2026-12-30"
   },
@@ -1170,7 +1173,8 @@ window.VC_NEW = {
    "copy-a-round": "2026-12-27"
   },
   "planner/docs/time-tracking.html": {
-   "ai-spend-on-a-work-item": "2026-12-29"
+   "ai-spend-on-a-work-item": "2026-12-29",
+   "the-time-section": "2026-12-31"
   },
   "planner/docs/wiki-integration.html": {
    "dashboards-on-wiki-pages": "2026-12-23",

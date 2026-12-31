@@ -141,7 +141,7 @@ SPACES = [
             TABLE(["Feature", "When on", "New spaces"], [
                 ["Timeline", "The **Timeline** page in the space's menu, with a planning board to show. See [Turn on the Timeline](planning-board.html#turn-on-the-timeline)", "Off, until the space has a planning board"],
                 ["Forms", "The **Forms** page in the space's menu. While it is off, the space's forms, request portal and email address take no requests; replies to earlier requests still reach their items. See [Turn Forms on or off](forms.html#turn-forms-on-or-off)", "Off, until the space has a form"],
-                ["Time tracking", "Estimates, time spent, and the Time tab of work items", "On"],
+                ["Time tracking", "Estimates, time spent, and the Time section of work items", "On"],
                 ["AI token tracking", "Token estimates and the AI spend of work done by agents. Offered only while the installation [tracks AI agent tokens](time-tracking.html#track-ai-agent-tokens)", "Off"],
                 ["Security levels", "Restrict who can see a work item by its [level](security-levels.html)", "On"],
                 ["Voting", "People vote for the work items they want", "Off"],
