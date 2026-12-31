@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-469 screenshots. Save each one into `planner/assets/` using the
+471 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -792,6 +792,10 @@ realistic but fictional names and figures rather than real people's data.
       A space's Forms tab: a public form, one that needs taking over and one that is off
 - [x] `forms-fill-public.png`
       A public form with its banner
+- [x] `my-requests.png`
+      My requests: the open requests with their status and last change
+- [x] `my-requests-empty.png`
+      My requests before the first request
 - [x] `portal.png`
       A space's request portal
 - [ ] `settings-email-intake.png`
