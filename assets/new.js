@@ -1063,6 +1063,7 @@ window.VC_NEW = {
    "ceremonies-and-calendars": "2026-12-14",
    "chat-apps": "2026-12-14",
    "collaboration": "2026-12-06",
+   "create-a-work-item-with-its-fields": "2026-12-30",
    "dashboards": "2026-12-06",
    "dependencies": "2026-12-21",
    "development-tools": "2026-12-14",
@@ -1157,7 +1158,8 @@ window.VC_NEW = {
    "goals-on-wiki-pages": "2026-12-23",
    "read-a-page": "2026-12-25",
    "teams-on-wiki-pages": "2026-12-23",
-   "when-a-page-changes-in-the-wiki": "2026-12-25"
+   "when-a-page-changes-in-the-wiki": "2026-12-25",
+   "whiteboards-for-a-sprint": "2026-12-31"
   },
   "planner/docs/work-items.html": {
    "changing-a-field": "2026-12-30",
@@ -1463,6 +1465,30 @@ window.VC_NEW = {
    "find-a-setting": "2026-12-02",
    "look-feel": "2026-12-02",
    "who-can-open-a-space": "2026-12-01"
+  },
+  "wiki/docs/whiteboards.html": {
+   "add-from-planner": "2026-12-31",
+   "estimate-together": "2026-12-31",
+   "file-cards": "2026-12-31",
+   "finding-your-way": "2026-12-31",
+   "formatting-text": "2026-12-31",
+   "frames-that-follow-a-query": "2026-12-31",
+   "goal-and-team-cards": "2026-12-31",
+   "importing-and-copying-as-a-picture": "2026-12-31",
+   "kee-on-the-whiteboard": "2026-12-31",
+   "leading-a-session": "2026-12-31",
+   "lines-as-dependencies": "2026-12-31",
+   "planner-cards": "2026-12-31",
+   "planner-on-a-whiteboard": "2026-12-31",
+   "presenting": "2026-12-31",
+   "reactions": "2026-12-31",
+   "retrospectives-that-end-in-work": "2026-12-31",
+   "shapes-lines-and-tables": "2026-12-31",
+   "sprint-frames": "2026-12-31",
+   "story-map-roadmap-and-cycle-planning": "2026-12-31",
+   "tables": "2026-12-31",
+   "template-library": "2026-12-31",
+   "turn-notes-into-work-items": "2026-12-31"
   }
  }
 };
