@@ -818,7 +818,7 @@ USER_B = [
             P("On a mind map, select a node and press **Enter** to add a sibling or **Tab** to add a child, joined by a line. The map lays itself out: children on the side their branch is on, without overlaps, the centre where it was. Each addition is one undo step."),
 
             H("Comments"),
-            P("People who may comment pin a comment with the **Comment** tool (C) to a place or an item; a pin on an item moves with it. **Comments** in the header lists the board's threads; **Show on the whiteboard** goes to one. Readers who may comment pin comments on the read-only view too. See [Comments](comments.html)."),
+            P("People who may comment pin a comment to a place or an item: choose **Comment** (C), then click the whiteboard where it goes (**Cancel** or **Esc** stops); a pin on an item moves with it. **Comments** in the header lists the board's threads; **Show on the whiteboard** goes to one. Readers who may comment pin comments on the read-only view too. See [Comments](comments.html)."),
 
             H("Versions and history"),
             P("**History** in the header opens the versions on the side of the board. The board keeps a version on its own each time people stop changing it for a while (kept 30 days), and you can **Name the board as it is now** or name an automatic version; named versions are kept until deleted. Choose a version to see it, then **Restore this version** to put its items back as a new change everyone sees, or download it."),
