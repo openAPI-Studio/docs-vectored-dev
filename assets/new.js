@@ -911,6 +911,9 @@ window.VC_NEW = {
    "sending-a-dashboard-by-email": "2026-12-23",
    "using-a-dashboard": "2026-12-23"
   },
+  "planner/docs/dependency-board.html": {
+   "dependencies-and-the-timeline": "2026-12-31"
+  },
   "planner/docs/dependency-sync.html": {
    "risks-and-risk-response": "2026-12-22"
   },
@@ -1037,7 +1040,21 @@ window.VC_NEW = {
    "kee-studio": "2026-12-20"
   },
   "planner/docs/planning-board.html": {
-   "turn-on-the-timeline": "2026-12-24"
+   "ask-kee-what-if": "2026-12-31",
+   "baselines": "2026-12-31",
+   "capacity-and-load": "2026-12-31",
+   "change-several-rows-at-once": "2026-12-31",
+   "days-off": "2026-12-31",
+   "items-without-dates": "2026-12-31",
+   "markers": "2026-12-31",
+   "progress-on-parents": "2026-12-31",
+   "schedule-for-me": "2026-12-31",
+   "share-a-view": "2026-12-31",
+   "the-longest-chain": "2026-12-31",
+   "the-view-line": "2026-12-31",
+   "turn-on-the-timeline": "2026-12-24",
+   "what-if-plans": "2026-12-31",
+   "when-work-really-happened": "2026-12-31"
   },
   "planner/docs/plugins.html": {
    "plugins-that-need-enterprise": "2026-12-24",
