@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2026-12-31", "Navigation", "**Boards**, the list of every board you can open, can now be pinned in the left navigation, and is one of the pins everyone starts with. If you changed your pins before, it is added once at the end; remove it if you don't need it. See [Pins](getting-around.html#pins)."),
     ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
     ("2026-12-31", "Timeline", "The Timeline shows releases as named flags that turn red when a what-if plan misses them, and says which release slips and which sprint is over. **Compare** answers in words and can be shared as a link. **Schedule for me** also works from team capacity, release dates and rank. Settings can say what draws an item without dates, where capacity comes from and who can make what-if plans. Kee can show a timeline another way and put your view back, and the phone list is shorter. See [Timeline](planning-board.html)."),
     ("2026-12-31", "Timeline", "Fixed: in a what-if plan a parent kept its live dates, the labels of the weeks could cover the row list's headings, and the overview map covered the capacity strip."),
@@ -497,7 +498,7 @@ GETTING_STARTED = [
                 ["**Planner configuration → Statuses**, **Workflows**, **Workflow schemes**", "How work items move"],
                 ["**Planner configuration → Link types**", "Kinds of links between items, and the linked Wiki"],
                 ["**Planner configuration → Configuration health**", "Limits and integrity checks"],
-                ["**Boards**, **Timesheet** (from My work)", "Boards and backlogs, the time you logged this week"],
+                ["**Boards** (under **Pinned**, and in My work), **Timesheet** (from My work)", "Boards and backlogs, the time you logged this week"],
                 ["**Planner configuration → Notifications**, **Attachments**, **Time tracking**, **Roles**", "Who is told about what and when emails go, file limits, time and AI cost settings, team roles"],
                 ["**Planner configuration → Dashboard limits**, **Orphaned content**", "Dashboard limits; what happens to content whose owner left"],
                 ["**My work → Calendar**", "Your calendar. See [Calendars](calendar.html)"],
