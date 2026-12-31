@@ -216,7 +216,7 @@ TIMELINE_LINES = [
             H("Flagged bars"),
             P("A bar whose item is flagged (blocked) shows a small flag, and its name says \"Flagged\"."),
             H("Line settings"),
-            P("Board admins open **Timeline settings** (in the timeline's **⋯** menu) and set, under **Dependency lines**:"),
+            P("Board admins open **Timeline settings** (the gear button at the top) and set, under **Scheduling rules**:"),
             TABLE(["Setting", "What it does"], [
                 ["**Lines shown at first**", "**Automatic**, **All**, **Off track** or **Selected**, for people who haven't chosen on this board. Automatic draws all lines, or only those off track on a crowded board"],
                 ["**Tight below (days of slack)**", "A dependency with less slack than this is at risk. 0 to 30; 0 never warns. 2 until set"],

@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-468 screenshots. Save each one into `planner/assets/` using the
+469 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -447,6 +447,8 @@ realistic but fictional names and figures rather than real people's data.
       Moving an item with children: the question lists the children that would move with it, each with its dates now and after
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
+- [x] `timeline-phone.png`
+      The Timeline on a phone, on the live plan and in a what-if plan: the plans, a button for the fields, and the work by month with small bars
 - [x] `timeline-layers.png`
       The view line with the Layers menu open: dependency lines, Show done, the columns beside the work, the parts of the drawing and the baseline to compare with
 - [x] `timeline-without-dates.png`
@@ -472,17 +474,17 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `timeline-what-if-changes.png`
       The changes of a plan: three items with their dates on the live plan and in the plan, one of them changed on the live plan meanwhile and not ticked
 - [x] `timeline-what-if-compare.png`
-      Compare plans: the live plan and a what-if plan side by side, a row for each release with the day its work ends, and the items whose dates differ
+      Compare plans: the live plan and a what-if plan side by side, each release, the work in it, sprints over capacity, people with too much and dependencies in words, and the items whose dates differ drawn below
 - [x] `timeline-schedule.png`
-      The Schedule for me dialog: the first day, the days for an item without dates, what to place, and the three rules
+      The Schedule for me dialog: what to place, the six things Planner works from as switches, and the first day, length and name
 - [x] `timeline-ask-kee.png`
       The What if box under the plan tabs, with a question typed and the Ask Kee button
 - [x] `timeline-several-rows.png`
       Two rows ticked, with the line that moves them by a number of days or sets their dates
 - [x] `timeline-saved-views.png`
       The Saved views dialog: two views, one marked Shared, and the box to save the view on screen under a name
-- [ ] `planning-board-settings.png`
-      The Timeline settings dialog
+- [x] `planning-board-settings.png`
+      The Timeline settings dialog: its sections, the spaces, the date fields of a bar and the three fallbacks
 - [x] `timeline-space-fields.png`
       Timeline settings of a timeline over two spaces: one space draws its bars between its own two date fields
 
