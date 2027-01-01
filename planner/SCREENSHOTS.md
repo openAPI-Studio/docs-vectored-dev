@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-472 screenshots. Save each one into `planner/assets/` using the
+477 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -48,7 +48,13 @@ realistic but fictional names and figures rather than real people's data.
 - [x] `space-settings-features.png`
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
-      Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
+      Space setup → Schemes: the six schemes of a space, each with what it is for, its name and what it holds
+- [x] `space-settings-schemes-workflow.png`
+      The Workflows scheme opened: the map of a workflow, and its moves with who can make them
+- [x] `space-settings-schemes-replace.png`
+      The Replace dialog for workflows: the schemes to choose from and what changes in the space
+- [x] `space-settings-schemes-edit.png`
+      Edit scheme: for every space that uses it, or as a copy for this space
 - [x] `spaces-add-people.png`
       Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get
 - [x] `space-members.png`
@@ -828,8 +834,10 @@ realistic but fictional names and figures rather than real people's data.
       The webhook address and secret, shown once
 - [ ] `development-repositories.png`
       A connection's repositories, three chosen
-- [ ] `space-settings-repositories.png`
-      Space setup → Repositories with two repositories
+- [x] `space-settings-repositories.png`
+      Space setup → Repositories: three linked repositories, one of them not updating with the reason, above the rules that move items
+- [x] `space-settings-repositories-link.png`
+      The Link repositories dialog with a search field and one repository ticked
 - [x] `item-development.png`
       The Development section of a work item: merged and live, with two pull requests and where each is live
 - [x] `item-development-details.png`
@@ -838,10 +846,12 @@ realistic but fictional names and figures rather than real people's data.
       The Create a branch dialog with the proposed name, the repository and the git command
 - [ ] `item-development-create-pr.png`
       The Open a pull request dialog with the branch, title and description
-- [ ] `space-settings-development-workflow.png`
-      Space setup → Repositories: Development workflow with three rules on, smart commits, the branch template and status checks
-- [ ] `space-settings-development-base-branches.png`
-      Space setup → Repositories: Development workflow with the Other base branches field
+- [x] `space-settings-development-rules.png`
+      Move items as the code moves: seven rules, three of them on with the status each one moves items to
+- [x] `space-settings-development-branches.png`
+      Branches and commits: the name for new branches with an example, the branches work may start from, and commands in commit messages
+- [x] `space-settings-development-checks.png`
+      On pull requests: both checks with their switches, and how they look on GitHub
 - [x] `item-development-rules-log.png`
       The Workflow rules log of an item: a rule done and one skipped with its reason
 - [ ] `automation-development-group.png`
