@@ -44,7 +44,7 @@ TIMELINE = [
                 "the earliest start and latest end of the items below it on the board (its children, their children and so on),",
                 "its due date alone, shown as a diamond (a milestone).",
             ]),
-            P("A board admin can switch the sprint or the children off in the settings, so that only an item's own dates draw a bar. Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning everything below it, so an Epic's bar covers its stories' sub-tasks too. Only items you can see count. The due date is marked on every row."),
+            P("A board admin can switch the sprint or the children off in the settings, so that only an item's own dates draw a bar. Bars drawn from a fallback are lighter. A parent also shows a thin summary bar spanning everything below it, so an Epic's bar covers its stories' sub-tasks too. Only items you can see count. A short orange line in a row marks the item's due date, also where the item has no bar: hover it to read the date. A bar that runs past the line ends after the item is due."),
             STEPS([
                 "Drag|Drag a bar to move it; drag its start or end edge to change one date.",
                 "Or type the dates|Choose the calendar button on a row (**Change the dates of …**) and enter **Start** and **End**; leave one empty to clear it.",
@@ -88,7 +88,7 @@ TIMELINE = [
                 "**Find work** narrows the rows that are open on the page to those whose key or name holds your words, with the rows they sit under. It asks nothing of the server, so a row under a parent you haven't opened is not found.",
                 "Quick filters sit under the fields and work as on other boards.",
                 "The **⋯** menu holds **Baselines**, **Markers**, **Change several rows**, **Export CSV**, **Export PNG**, **Export PDF** and **Keys and linking**. An entry you have no permission or licence for is left out.",
-                "Under the drawing a line names the bar colours and the three kinds of dependency line, with a link to **Keys and linking**.",
+                "Under the drawing a line names the bar colours, the due date line and the three kinds of dependency line, with a link to **Keys and linking**.",
                 "The fields about the drawing are on wider screens, where the time axis is. On a phone the rows are a list by the month they start in, each with the first three fields you chose and a small bar; under the list, a button opens the items not placed and **Today** scrolls to the work that runs now. A month's heading names its releases, or the sprint that runs now with what it holds. **Find, group and views** opens the fields, and the **…** button of a row its dates and dependencies. In a what-if plan the line at the top says what gets worse, moved rows say by how many days, and the buttons under the list are **Compare** and **Review and apply**.",
             ]),
             SHOT("timeline-phone.png", "The Timeline on a phone: the work by month with small bars, a row opened to show its other fields, and a what-if plan"),
