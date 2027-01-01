@@ -18,7 +18,7 @@
       "namePattern": "pymilvus",
       "versionPattern": "",
       "versionRange": "[3.0.6]",
-      "reason": "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.5. See https://docs.vectored.dev/depotex/docs/advisory-pymilvus-hijacked-release.html",
+      "reason": "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.7 or 3.0.5. See https://docs.vectored.dev/depotex/docs/advisory-pymilvus-hijacked-release.html",
       "exact": false
     }
   ]

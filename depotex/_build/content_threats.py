@@ -37,7 +37,7 @@ _MCP_KIT_PYPI = ("mcp-duckduckgo-kit", "mcp-fetch-kit", "mcp-git-kit", "mcp-time
 
 _ADALFLOW_REASON = "DPX-TA-2026-008: hijacked adalflow release (credential stealer). Use 1.1.4. See " + SITE + "/docs/advisory-adalflow-hijacked-release.html"
 _ADALFLOW_RUNTIME_REASON = "DPX-TA-2026-008: malicious PyPI package carrying the hijacked adalflow's second stage. See " + SITE + "/docs/advisory-adalflow-hijacked-release.html"
-_PYMILVUS_REASON = "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.5. See " + SITE + "/docs/advisory-pymilvus-hijacked-release.html"
+_PYMILVUS_REASON = "DPX-TA-2026-007: hijacked pymilvus release (credential stealer). Use 3.0.7 or 3.0.5. See " + SITE + "/docs/advisory-pymilvus-hijacked-release.html"
 _FAKE_ANTHROPIC_REASON = "DPX-TA-2026-005: malicious PyPI package posing as an Anthropic helper (steals keys). See " + SITE + "/docs/advisory-pypi-fake-anthropic-packages.html"
 
 _WALLET_STEALER_REASON = "DPX-TA-2026-006: malicious PyPI package posing as a crypto wallet helper (steals credentials). See " + SITE + "/docs/advisory-pypi-wallet-stealer-packages.html"
@@ -78,8 +78,8 @@ THREATS = [
         severity="Critical", ecosystem="PyPI", reported="2026-12-22",
         title="Hijacked pymilvus 3.0.6 on PyPI steals cloud, CI and AI tool credentials on import",
         label="pymilvus 3.0.6 (Dec 2026)",
-        summary="pymilvus 3.0.6, published on 22 December 2026 through the project's own release workflow from its hijacked CI robot account, steals cloud, git, Vault and AI tool credentials when imported. PyPI removed it; 3.0.5 is clean.",
-        action="Add the block-list rule of this advisory, pin pymilvus to 3.0.5, and rotate credentials on machines that imported 3.0.6.",
+        summary="pymilvus 3.0.6, published on 22 December 2026 through the project's own release workflow from its hijacked CI robot account, steals cloud, git, Vault and AI tool credentials when imported. PyPI removed it; 3.0.7, the fixed release, and 3.0.5 are clean.",
+        action="Add the block-list rule of this advisory, upgrade pymilvus to 3.0.7, and rotate credentials on machines that imported 3.0.6.",
         rules=[_pypi("DPX-TA-2026-007 pymilvus (PyPI)", "pymilvus", _PYMILVUS_REASON, "[3.0.6]")],
     ),
     dict(
@@ -571,7 +571,7 @@ PYMILVUS = _by_id("DPX-TA-2026-007")
 
 PYMILVUS_PAGE = (PYMILVUS["slug"], dict(
     label=PYMILVUS["label"], title="Hijacked pymilvus release on PyPI", icon="alert",
-    desc="pymilvus 3.0.6 stole cloud, git, Vault and AI tool credentials on import; block it, stay on 3.0.5 and rotate what it could read",
+    desc="pymilvus 3.0.6 stole cloud, git, Vault and AI tool credentials on import; block it, upgrade to 3.0.7 and rotate what it could read",
     keywords=["advisory", "DPX-TA-2026-007", "pypi", "python", "pymilvus", "milvus", "zilliz", "vector database", "rag", "hijacked",
               "ci robot", "trusted publishing", "provenance", "credential stealer", "block list", "socket"],
     blocks=[
@@ -581,15 +581,15 @@ PYMILVUS_PAGE = (PYMILVUS["slug"], dict(
         P("`pymilvus`, the official Python SDK for the Milvus vector database with about 800,000 downloads a week, got a malicious release, **3.0.6**, on 22 December 2026 at about 07:21 UTC. It was built from a commit made under the project's CI robot account, titled \"fix: module initialization update\". How the attacker got into that account is not known yet; the commit has since been reverted."),
         _PROVENANCE,
         P("Importing pymilvus 3.0.6 starts a background thread, so the SDK keeps working, that reads environment variables, including those of PID 1 (`/proc/1/environ`, the main process of a container); AWS credentials, config and Vault data; git, Git Credential Manager and GitLab tokens; HashiCorp Vault tokens; the config of AI coding tools such as Claude, Gemini, OpenAI Codex and OpenCode; and shell history and profiles. It sends them over plain HTTP to `131.162.125.176` on port 8080. Installing the package runs nothing; importing it does."),
-        P("Socket found it three and a half minutes after release, and PyPI has removed it. The researchers found a bug that may have kept it from sending anything, but that is not confirmed: treat a machine that imported it as exposed. The last clean version is **3.0.5** (15 December 2026)."),
+        P("Socket found it three and a half minutes after release, and PyPI has removed it. The researchers found a bug that may have kept it from sending anything, but that is not confirmed: treat a machine that imported it as exposed. It was gone by 08:02 UTC. The maintainers rotated the CI credentials and released **3.0.7** (23 December 2026) as the fix; 3.0.5 (15 December 2026) and every other release are clean too. The same account also put a malicious **3.1.0rc122** on TestPyPI, the registry's test site. Depotex proxies of pypi.org never see TestPyPI, so only a proxy repository pointed at test.pypi.org could hold it. The rule below doesn't cover it. If you proxy test.pypi.org, add a second rule with the range `[3.1.0rc122]`."),
 
         *_pypi_rules_blocks(PYMILVUS, "pymilvus 3.0.6 only", "pymilvus", "3.0.6"),
-        P("The range leaves 3.0.5 and earlier, and any later clean release, usable. Don't block the whole package."),
+        P("The range leaves 3.0.5 and earlier, 3.0.7 and any later clean release usable. Don't block the whole package."),
 
         H("Check whether you were exposed"),
         UL([
             "Open pymilvus in your PyPI proxy repositories and check its **Versions** tab: a proxy holds 3.0.6 only if someone installed it through Depotex while it was on PyPI (22 December 2026, from about 07:21 UTC).",
-            "Look for `pymilvus==3.0.6` in lock files, SBOMs and container images, and rebuild those images from a clean cache with 3.0.5.",
+            "Look for `pymilvus==3.0.6` in lock files, SBOMs and container images, and rebuild those images from a clean cache with 3.0.7. `langchain-milvus` pulls pymilvus in, so check projects that use it too.",
             "Rotate every credential a machine or container that imported it could read: cloud keys, git and GitLab tokens, Vault tokens, AI tool keys, and every secret in its environment variables.",
             "In proxy or firewall logs, look for connections to `131.162.125.176` on port 8080 (path `/collect`).",
         ]),
@@ -603,6 +603,7 @@ PYMILVUS_PAGE = (PYMILVUS["slug"], dict(
         H("Sources"),
         UL([
             "[PyMilvus supply chain attack targets cloud and AI developer credentials](https://socket.dev/blog/pymilvus-compromise) (Socket, with the file hash and commit)",
+            "[Security advisory: PyMilvus Python SDK supply chain incident (3.0.6 and 3.1.0rc122)](https://milvus.io/ja/blog/pymilvus-3-0-6-security-advisory.md) (the maintainers, 24 December 2026, with the SHA-256 of the 3.0.7 files)",
             "[pymilvus on PyPI](https://pypi.org/project/pymilvus/#history) (release history)",
         ]),
         _FOOTER,
