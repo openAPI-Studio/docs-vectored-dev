@@ -920,7 +920,10 @@ window.VC_NEW = {
    "risks-and-risk-response": "2026-12-22"
   },
   "planner/docs/development.html": {
-   "an-item-s-development": "2026-12-29"
+   "an-item-s-development": "2026-12-29",
+   "checks-on-pull-requests": "2027-01-01",
+   "commands-in-commit-messages": "2027-01-01",
+   "move-items-as-the-code-moves": "2027-01-01"
   },
   "planner/docs/events.html": {
    "ai-agents": "2026-12-14",
@@ -1132,7 +1135,9 @@ window.VC_NEW = {
    "check-what-a-person-can-do": "2026-12-30",
    "choosing-a-template": "2026-12-06",
    "details": "2026-12-15",
+   "edit-a-scheme": "2027-01-01",
    "features": "2026-12-06",
+   "replace-a-scheme": "2027-01-01",
    "setting-up-your-space": "2026-12-06",
    "space-categories": "2026-12-15",
    "space-image": "2026-12-15",
