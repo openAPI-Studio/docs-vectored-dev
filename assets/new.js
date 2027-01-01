@@ -1054,6 +1054,7 @@ window.VC_NEW = {
    "baselines": "2026-12-31",
    "capacity-and-load": "2026-12-31",
    "change-several-rows-at-once": "2026-12-31",
+   "columns-beside-the-work": "2027-01-01",
    "days-off": "2026-12-31",
    "items-without-dates": "2026-12-31",
    "markers": "2026-12-31",
