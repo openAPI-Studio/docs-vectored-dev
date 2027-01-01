@@ -104,7 +104,8 @@ AI = [
             ]),
             TABLE(["What Kee reads", "Who can ask"], [
                 ["Spaces and boards; statuses, work types and levels, the list of fields, and what each role holds by default", "Everyone, for the spaces they can see"],
-                ["A space's schemes and who holds a permission in it", "People with **Change space settings** there"],
+                ["What is in the [schemes a space uses](spaces.html#schemes)", "Everyone with a role in the space"],
+                ["Who holds a permission in a space, and which other schemes it could use", "People with **Change space settings** there"],
                 ["Workflows with their rules, one field's setup, field layouts, security levels, notification schemes, configuration health, and which spaces share what across the installation", "Planner administrators (**Manage Planner configuration**)"],
                 ["What each role holds in a permission scheme", "People who manage space roles"],
             ]),
