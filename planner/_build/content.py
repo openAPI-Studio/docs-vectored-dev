@@ -44,6 +44,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-01", "Timeline", "**Columns** in the view line shows any built-in or custom field beside the work, up to 20, in the order you choose. The names stay in place while the columns and the drawing scroll on their own, a handle shares the room between them, and **Show** gives the whole width to one of them. On a phone, tap a row for its other fields. See [Columns beside the work](planning-board.html#columns-beside-the-work)."),
     ("2027-01-01", "Timeline", "Fixed: the assignee column showed only initials. It now shows the person's profile picture, and initials for someone without one."),
     ("2027-01-01", "Spaces", "**Schemes** in Space setup has a new look, and everyone with a role in the space can open it. Each of the six schemes says what it is for, and opens to show everything in it. Space admins replace one after seeing what changes. Administrators edit one for every space, or make a copy for this space. See [Schemes](spaces.html#schemes)."),
     ("2027-01-01", "Development tools", "**Repositories** in Space setup has a new look. It lists only the repositories linked to the space, says when one stopped updating and why, and saves every change at once, with **Undo**. Each rule that moves items now lets you choose the status. See [A space's repositories](development.html#a-space-s-repositories)."),

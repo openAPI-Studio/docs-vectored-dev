@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-477 screenshots. Save each one into `planner/assets/` using the
+479 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -454,9 +454,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
 - [x] `timeline-phone.png`
-      The Timeline on a phone, on the live plan and in a what-if plan: the plans, a button for the fields, and the work by month with small bars
+      The Timeline on a phone: the work by month with small bars, a row opened to show its other fields, and a what-if plan
 - [x] `timeline-layers.png`
-      The view line with the Layers menu open: dependency lines, Show done, the columns beside the work, the parts of the drawing and the baseline to compare with
+      The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with
+- [x] `timeline-columns-picker.png`
+      The Columns box: on the left the built-in and custom fields to tick, each with its kind, on the right the chosen ones in order with buttons to move and remove them
+- [x] `timeline-columns.png`
+      Eight columns beside the drawing, scrolled sideways: the names stay in place, a button counts the column still out of view, and the row under the pointer is lit across the whole timeline
 - [x] `timeline-without-dates.png`
       The Without dates panel beside the timeline, with Set dates on each item
 - [x] `timeline-blank.png`
