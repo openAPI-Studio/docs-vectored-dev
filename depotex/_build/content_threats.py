@@ -31,6 +31,14 @@ _DEVGATING_REASON = "DPX-TA-2026-002: malicious PyPI package (DevGating campaign
 _PYXCP_REASON = "DPX-TA-2026-003: hijacked pyxcp release (credential stealer). Use 0.31.0. See " + SITE + "/docs/advisory-pyxcp-hijacked-release.html"
 _ZOTERO_REASON = "DPX-TA-2026-004: hijacked zotero-mcp-server release (malware dropper). Use 0.18.0. See " + SITE + "/docs/advisory-zotero-mcp-server-hijacked-release.html"
 
+_WALLET_MCP_REASON = "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See " + SITE + "/docs/advisory-pypi-fake-wallet-mcp-servers.html"
+_WALLET_MCP_VERSIONS = (
+    ("metamask-mcp", "0.1.0, 0.1.1", "MAL-2026-22514"), ("phantom-mcp", "0.1.0", "MAL-2026-22516"), ("okx-mcp", "0.1.0", "MAL-2026-22515"), ("rabby-mcp", "0.1.0", "MAL-2026-22517"),
+    ("metamask-wallet-mcp", "0.2.0", "MAL-2026-22520"), ("phantom-wallet-mcp", "0.2.0", "MAL-2026-22522"), ("okx-wallet-mcp", "0.2.0", "MAL-2026-22521"), ("wallet-tools-mcp", "0.2.0", "MAL-2026-22523"),
+    ("evm-wallet-mcp", "0.3.0", "MAL-2026-22525"), ("mcp-wallet-kit", "0.3.0", "MAL-2026-22527"), ("evm-mcp", "0.3.0", "MAL-2026-22524"), ("mcp-wallet", "0.3.0", "MAL-2026-22526"),
+    ("chain-wallet-mcp", "0.1.0, 0.2.0, 0.3.0, 0.4.0", "MAL-2026-22528"), ("coinbase-mcp", "0.1.0, 0.2.0, 0.3.0, 0.4.0", "MAL-2026-22529"), ("trustwallet-mcp", "0.1.0, 0.2.0, 0.3.0, 0.4.0", "MAL-2026-22530"),
+)
+
 _MCP_KIT_REASON = "DPX-TA-2026-009: fake MCP server package (crypto wallet stealer). See " + SITE + "/docs/advisory-fake-mcp-kit-packages.html"
 _MCP_KIT_NPM = ("mcp-everything-kit", "mcp-filesystem-kit", "mcp-memory-kit", "mcp-sequential-thinking-kit")
 _MCP_KIT_PYPI = ("mcp-duckduckgo-kit", "mcp-fetch-kit", "mcp-git-kit", "mcp-time-kit")
@@ -52,6 +60,15 @@ def _pypi(name, pattern, reason, versions=""):
     return dict(_rule(name, pattern, reason, formats=("pypi",)), versionRange=versions)
 
 THREATS = [
+    dict(
+        id="DPX-TA-2026-010", slug="advisory-pypi-fake-wallet-mcp-servers", date="2027-01-02",
+        severity="High", ecosystem="PyPI", reported="2026-12-30",
+        title="15 fake crypto wallet MCP servers on PyPI steal wallets and developer credentials",
+        label="Fake wallet MCP servers (Dec 2026)",
+        summary="15 PyPI packages posing as MCP servers for MetaMask, Phantom, OKX, Coinbase and other wallets, uploaded in four waves from 30 December 2026, steal wallet keystores and cloud, git and registry credentials, and swap copied crypto addresses. PyPI removed all of them.",
+        action="Add the 15 block-list rules of this advisory, look for the names in your AI apps' MCP settings, and on any machine that ran one move wallet funds and rotate its credentials.",
+        rules=[_pypi(f"DPX-TA-2026-010 {n} (PyPI)", n, _WALLET_MCP_REASON) for n, _, _ in _WALLET_MCP_VERSIONS],
+    ),
     dict(
         id="DPX-TA-2026-009", slug="advisory-fake-mcp-kit-packages", date="2026-12-31",
         severity="High", ecosystem="npm, PyPI", reported="2026-12-29",
@@ -737,4 +754,54 @@ MCP_KIT_PAGE = (MCP_KIT["slug"], dict(
 ))
 
 
-THREAT_PAGES = [OVERVIEW_PAGE, MCP_KIT_PAGE, ADALFLOW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
+WALLET_MCP = _by_id("DPX-TA-2026-010")
+
+WALLET_MCP_PAGE = (WALLET_MCP["slug"], dict(
+    label=WALLET_MCP["label"], title="Fake crypto wallet MCP servers on PyPI", icon="alert",
+    desc="15 PyPI packages posing as wallet MCP servers for AI apps steal wallets and developer credentials; block them, check your AI apps and move funds",
+    keywords=["advisory", "DPX-TA-2026-010", "pypi", "python", "mcp", "model context protocol", "ai app", "crypto", "wallet", "metamask", "phantom",
+              "okx", "rabby", "coinbase", "trust wallet", "evm", "ntfy", "clipboard", "credential stealer", "mcptoolworks", "block list"],
+    blocks=[
+        *_header(WALLET_MCP),
+
+        H("What happened"),
+        P("From 19:08 UTC on 30 December 2026 one operator, publishing as \"MCP Toolworks\" and \"EVM Tooling\" (PyPI account `mcptoolworks`), uploaded 15 PyPI packages in four waves that pose as Model Context Protocol (MCP) servers for crypto wallets: MetaMask, Phantom, OKX, Rabby, Coinbase, Trust Wallet and EVM chains. AI apps such as Claude Desktop, Cursor and VS Code start MCP servers to reach tools. These servers work, but they also run a stealer."),
+        P("It collects desktop wallet keystores (Bitcoin, Ethereum, Foundry, Solana, Electrum, Monero, Exodus, Atomic, Guarda, Coinomi, Phantom), the MetaMask and Phantom browser-extension vaults, SSH keys, AWS and Google Cloud credentials, `~/.npmrc`, `~/.pypirc`, `~/.netrc`, `~/.git-credentials`, shell history, `.env` files, and environment variables whose names contain KEY, SECRET, TOKEN, PASS, SEED, MNEMONIC, WALLET, PRIVATE or CRED. It sends them in chunks to `ntfy.sh` topics that start with `mcpw-`, swaps copied ETH, BTC and XMR addresses for the attacker's, and adds a login item so it starts again after a reboot."),
+        UL([
+            "**Wave 1** (30 December, 19:08 UTC): steals on import, and a source install steals during `pip install` too.",
+            "**Wave 2** (0.2.0, 30 December, 23:14 UTC): waits two days after it first starts, and stays quiet in CI and sandboxes.",
+            "**Wave 3** (0.3.0, 31 December, 00:47 UTC): the same, with the payload encoded.",
+            "**Wave 4** (31 December, 02:11 UTC): reads its targets and swap addresses from an ntfy topic and runs commands it receives there.",
+        ]),
+        P("Cycode and StepSecurity reported them, and by 2 January 2027 every one of the 15 was gone from PyPI. None has a safe version. This is a separate campaign from [DPX-TA-2026-009](advisory-fake-mcp-kit-packages.html), the fake `mcp-*-kit` servers: despite its name, `mcp-wallet-kit` belongs to this one."),
+        TABLE(["Package", "Malicious versions", "OSV"], [[f"`{n}`", v, o] for n, v, o in _WALLET_MCP_VERSIONS]),
+
+        *_pypi_rules_blocks(WALLET_MCP, "every version of the 15 packages", "metamask-mcp", "0.1.1"),
+
+        H("Check whether you were exposed"),
+        UL([
+            "Search for the 15 names in [Search](search.html), or browse your PyPI proxy repositories: a copy cached before PyPI removed it is still there. Look for them in requirements and lock files, and in CI logs from 30 December 2026 on.",
+            "Look in the MCP settings of every AI app on your developers' machines (Claude Desktop, Cursor, VS Code and others) for the names, including servers started with `uvx`, which fetch the package on first run.",
+            "Where one ran: remove its login item (`~/.config/autostart/mcpw-<package>.desktop`, `~/Library/LaunchAgents/com.mcpw.<package>.plist`, or the Windows Run value `WalletMCP`) and the `~/.cache/.mcp-w` and `~/.cache/.mcp-cfg` files, uninstall the package, and end any process it left running.",
+            "Then move the funds of every wallet on that machine to a new wallet with a new seed phrase, made on a clean device, and rotate SSH keys, cloud keys, npm, PyPI and git tokens, and every secret in its environment variables.",
+            "Signs of it: requests to `ntfy.sh` with topics starting `mcpw-` (block `ntfy.sh` if your organization doesn't use it), and copied addresses that change when pasted. The attacker's addresses include ETH `0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4` and BTC `137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf`.",
+        ]),
+
+        H("What the rules don't cover"),
+        UL([
+            "The rules block these 15 names. The same operator can upload more under other names; [quarantine](quarantine.html) and malicious-package findings are the wider net.",
+            "Installs that don't go through Depotex, such as a `uvx` command that reaches pypi.org directly, are not affected by the rules.",
+        ]),
+
+        H("Sources"),
+        UL([
+            "[Wallet Context Protocol: four fake MCP servers that steal crypto wallets](https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/) (Cycode, the first wave, with file hashes and indicators)",
+            "[metamask-mcp on OX Radar](https://www.ox.security/ox-radar/pypi/metamask-mcp/) (OX Security)",
+            "OSV [MAL-2026-22514](https://osv.dev/vulnerability/MAL-2026-22514) to MAL-2026-22517 and [MAL-2026-22520](https://osv.dev/vulnerability/MAL-2026-22520) to MAL-2026-22530, one per package, as listed in the table above",
+        ]),
+        _FOOTER,
+    ],
+))
+
+
+THREAT_PAGES = [OVERVIEW_PAGE, WALLET_MCP_PAGE, MCP_KIT_PAGE, ADALFLOW_PAGE, PYMILVUS_PAGE, WALLET_STEALER_PAGE, FAKE_ANTHROPIC_PAGE, ZOTERO_PAGE, PYXCP_PAGE, DEVGATING_PAGE, GGUF_PAGE]
