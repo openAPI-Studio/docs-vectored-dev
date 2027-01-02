@@ -57,6 +57,8 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Search", "People and groups with Japanese or Chinese names are found by any part of the name."),
+    ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
     ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
     ("2026-12-31", "Spaces", "Spaces have icons: 24 built-in images, initials, or an image you upload, shown in the tiles, the table and on the space's pages. Existing spaces each get a built-in image; owners change it under **Settings → General**. See [Space icons](spaces.html#space-icons)."),
     ("2026-12-29", "Email", "New look for every email: a dark band with the icon and a title that says what it is about, one clear button, and a line saying why you get it. Emails now also follow dark mode and fit phones. The subjects of the system health and log alert emails changed, so check mail rules that look for the old ones. See [What the emails look like](email.html#what-the-emails-look-like)."),

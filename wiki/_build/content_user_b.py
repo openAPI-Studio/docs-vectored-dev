@@ -501,7 +501,7 @@ USER_B = [
             UL([
                 "The file holds the published version you are looking at, never the draft: heading and figure numbers, tables of contents, lists, tables, code, boxes, images with captions, and the content of blocks that show other pages you may read.",
                 "PNG, JPEG and GIF images are included; other images and videos become a note or a link.",
-                "The Word file shows every language. The PDF draws Latin, Greek and Cyrillic text; other scripts and emoji don't show there yet, so use Word for them. Pages are A4.",
+                "The Word file shows every language. The PDF draws Latin, Greek, Cyrillic and Japanese text; other scripts and emoji don't show there yet, so use Word for them. Pages are A4.",
                 "A very large page can take too long to turn into a file; try again later or download a smaller page. When many people export at once, the Wiki asks you to try again in a moment.",
                 "A [blog post](blogs.html)'s file starts with its title, its date and authors, and its cover image.",
                 "File blocks print as a line with the file's name, kind and size, linked to the file; an attachments list as the files you may see (up to 100); a gallery as its images one under another (up to 24). A PDF shown in the page isn't drawn, only its line.",

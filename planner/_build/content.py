@@ -44,6 +44,9 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in the search box, in PQL (`summary ~ \"ログイン\"`) and in saved filters. Before, only the start of a sentence was found. The index is built again by itself after the update."),
+    ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
+    ("2027-01-02", "Dates", "Date boxes also read dates with the year first and dates as Japanese writes them: `2027/1/15`, `1月15日`, `2027年1月15日`."),
     ("2027-01-01", "Timeline", "The orange line that marks an item's due date now says so: hover it to read the date, and the key under the drawing names it."),
     ("2027-01-01", "Timeline", "**Columns** in the view line shows any built-in or custom field beside the work, up to 20, in the order you choose. The names stay in place while the columns and the drawing scroll on their own, a handle shares the room between them, and **Show** gives the whole width to one of them. On a phone, tap a row for its other fields. See [Columns beside the work](planning-board.html#columns-beside-the-work)."),
     ("2027-01-01", "Timeline", "Fixed: the assignee column showed only initials. It now shows the person's profile picture, and initials for someone without one."),

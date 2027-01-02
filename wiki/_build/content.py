@@ -29,6 +29,9 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in pages, comments, files, calendars, whiteboards and questions, and are marked in the results. Before, only the start of a sentence was found. The index is built again by itself after the update."),
+    ("2027-01-02", "Export", "PDF files show Japanese text, in pages and whiteboards. Before, each character came out as a question mark."),
+    ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
     ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
     ("2026-12-31", "Whiteboards", "Choosing **Comment** on a whiteboard now says to click where the comment goes, with **Cancel** beside it, and a comment quotes a note's words without their formatting marks. See [Comments](whiteboards.html#comments)."),
     ("2026-12-31", "Whiteboards", "A whiteboard now opens to read, with the space's page tree beside it: **Edit** starts drawing and the new **Close** goes back, at the same place and zoom. Reading also has a full screen, and a **Join** button while someone runs a session. See [Reading and editing](whiteboards.html#reading-and-editing)."),

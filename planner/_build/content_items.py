@@ -88,7 +88,7 @@ ITEMS = [
             P("Every date in Agile Planner opens the same calendar: item fields, New work item, sprints, releases, goals, forms and filters."),
             SHOT("work-items-date-picker.png", "The calendar open on an item's due date: a box to type a date, quick picks, the month with the sprint's days shaded, and Clear"),
             UL([
-                "**Type a date**, such as `22 Dec`, `+3d`, `+2w` or `fri`, and press Enter. A date without a year is the nearest one.",
+                "**Type a date**, such as `22 Dec`, `2026/12/22`, `12月22日`, `+3d`, `+2w` or `fri`, and press Enter. A date without a year is the nearest one.",
                 "**Quick picks:** Today, Tomorrow, End of sprint and Next Monday. End of sprint shows when the item's sprint, or the space's running sprint, has an end date; that sprint's days are shaded in the month.",
                 "**Pick a day** in the month. The arrow keys move by day and week, Page Up and Page Down by month. The week starts on the day usual for your language.",
                 "In the item panel a picked day is saved at once. A date with a time is saved with **Done**.",
