@@ -678,7 +678,7 @@ REFERENCE = [
                 ["`GET`, `POST …/comments`; `PATCH`, `DELETE …/comments/{id}`; `POST …/comments/{id}/resolve`", "`space:browse` to read; `comments:*` to write", "Comments and replies: text or rich content, mentions, restriction to a role or group"],
                 ["`PUT`, `DELETE …/comments/{id}/reactions/{reaction}`", "`comments:add`", "Add or take back a reaction"],
                 ["`POST …/comment-images`; `GET …/comment-images/{id}`", "`comments:add` to upload", "Images for a comment being written (up to 20 MB)"],
-                ["`GET …/mentions?q=`", "`comments:add`", "People who can be mentioned on the item"],
+                ["`GET …/mentions?q=`", "`comments:add`", "People who can be mentioned on the item: `id`, `name` and, when you hold `profiles:view`, `avatar_url` of those with a picture"],
                 ["`GET`, `POST …/attachments`; `GET`, `PATCH`, `DELETE …/attachments/{id}`; `GET`, `POST …/attachments/{id}/versions`", "`space:browse` to read; `attachments:*` to change", "Multipart upload (field `file`), download, rename, delete, versions"],
                 ["`GET`, `PUT`, `DELETE …/watching`; `GET`, `POST …/watchers`; `DELETE …/watchers/{user}`", "Signed in; `items:watchers` for others", "Watch, and manage watchers"],
                 ["`GET`, `PUT`, `DELETE …/votes`; `GET …/voters`", "`items:vote` to vote", "Votes"],
