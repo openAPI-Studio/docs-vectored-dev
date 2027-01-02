@@ -295,9 +295,9 @@ USER_B = [
             H("Overview"),
             P("Everyone who edits a page works on the same draft at the same time. Changes appear for the others as you type, each person's cursor shows with their name, "
               "and nothing anyone writes overwrites someone else's work: changes made at the same moment are merged."),
-            SHOT("editing-together-presence.png", "Two people in one page: the other person's cursor with their name, and Editing now in Page details"),
+            SHOT("editing-together-presence.png", "Two people in one page: both faces at the top of the editor, and the other person's cursor with their name"),
             UL([
-                "The faces at the top of the editor, and **Editing now** in Page details, show who else has the page open.",
+                "The faces at the top of the editor show who has the page open: you first, then the others, each with their profile picture, or their initials when they have none. Point at the faces to read the names.",
                 "Undo takes back your own changes, not other people's.",
                 "Restoring a version or a draft snapshot changes the draft for everyone, as one change.",
             ]),
@@ -748,8 +748,9 @@ USER_B = [
             P("The ⋯ menu holds **Canvas** (background, size and snap to grid, for everyone), **Save as template**, **Duplicate** and the downloads."),
 
             H("Working together"),
+            SHOT("whiteboard-people.png", "The faces of the people on a whiteboard, with their profile pictures or initials, and how many are here"),
             UL([
-                "Everyone on the board sees each other's cursors with their names and what they are doing (drawing, typing, moving), their selections, and strokes and moves as they happen. The faces in the header show who is here.",
+                "Everyone on the board sees each other's cursors with their names and what they are doing (drawing, typing, moving), their selections, and strokes and moves as they happen. The faces in the header show who is here, with each person's profile picture, or their initials when they have none.",
                 "Click someone's face to **follow** them: your view moves with theirs until you move on your own.",
                 "Changes are saved as you make them (**Live · saved**). If the connection drops, keep the tab open: your changes go out when it is back. After two minutes offline the board turns read-only until it reconnects, and nothing you changed is lost.",
                 "Up to 50 people can be on one whiteboard at a time on each server.",
