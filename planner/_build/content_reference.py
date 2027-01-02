@@ -723,6 +723,11 @@ REFERENCE = [
                 ["`GET /api/planner/spaces/{key}/search-index`", "`space:settings` (not AI agent accounts)", "Which engine answers, whether it is degraded, whether the space's index is out of step, whether changes wait, how many items the engine refused, and the running or last rebuild"],
                 ["`POST /api/planner/spaces/{key}/search-index/reindex`", "`space:settings` (not AI agent accounts)", "Queue a rebuild (or return the one queued): 202; `429 reindex_too_soon` with `retry_after_seconds` within a minute of the last"],
             ]),
+            H("The welcome"),
+            TABLE(["Method and path", "Permission", "What it does"], [
+                ["`GET /api/planner/me/welcome`", "Signed in", "Whether you have seen the [welcome](first-sign-in.html): `seen`. Always true for AI agents"],
+                ["`PUT /api/planner/me/welcome`", "Signed in", "Note that you have seen the welcome, so it isn't shown again"],
+            ]),
             H("Pins"),
             P("Your own pins in the left navigation. Every answer holds only what the caller may open; nobody can read or change another person's pins."),
             TABLE(["Method and path", "Permission", "What it does"], [

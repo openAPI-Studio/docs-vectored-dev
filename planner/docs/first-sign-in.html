@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your first sign-in and the tour — Agile Planner Docs</title>
+  <meta name="description" content="The welcome for new people: a picture, a language and a first space, then a short tour you can take again from Help">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+    var light=t?t==='light':window.matchMedia('(prefers-color-scheme:light)').matches;
+    var d=document.documentElement;d.dataset.theme=light?'light':'dark';
+    d.classList.toggle('dark',!light);d.classList.toggle('light',light);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <meta name="dx-guide" content="user">
+</head>
+<body>
+
+<div id="vc-header"></div>
+<script src="../../assets/nav.js"></script>
+<script src="../assets/nav-local.js"></script>
+<script src="../../assets/header.js"></script>
+  <style>.dx-bar{background:rgba(245,158,11,.1);border-bottom:1px solid rgba(245,158,11,.28);padding:8px 16px;text-align:center;font-size:14px;font-weight:500;color:#FBBF24}html[data-theme="light"] .dx-bar{background:rgba(245,158,11,.12);border-bottom-color:rgba(180,83,9,.3);color:#B45309}.dx-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}</style>
+  <div class="dx-bar">Coming soon. Agile Planner is in active development, so features and these docs may still change. Early adopters: <a href="/support.html?tool=planner&amp;type=access">contact us for access</a>.</div>
+
+<div class="vc-shell">
+  <aside class="vc-side" data-noprint="1"></aside>
+
+  <main class="vc-main">
+    <div class="vc-col">
+      <div data-vc="printhead"></div>
+      <div data-vc="crumbs"></div>
+      <div class="page-icon-chip w-11 h-11 rounded-xl bg-cta/10 border border-cta/20 text-cta flex items-center justify-center"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91 0z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/></svg></div>
+      <h1 class="vc-h1">Your first sign-in and the tour</h1>
+      <p class="vc-lede">The welcome for new people: a picture, a language and a first space, then a short tour you can take again from Help</p>
+      <div data-vc="meta"></div>
+      <div data-vc="contents"></div>
+
+      <article class="vc-doc">
+      <p class="text-muted mb-4">The first time you sign in to Agile Planner, a welcome helps you choose a picture, a language and a space. A short tour of the main controls follows. You can skip any part of it.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/welcome-start.png" alt="The welcome, with Get started and Go straight to Planner" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">welcome-start.png</p>
+          <p class="text-xs text-muted max-w-md">The welcome, with Get started and Go straight to Planner</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The welcome, with Get started and Go straight to Planner</figcaption>
+      </figure>
+      <h2 id="set-up-your-account" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. Set up your account</h2>
+      <p class="text-muted mb-4">Choose <strong class="text-text">Get started</strong>. Each choice is saved as you make it, and <strong class="text-text">Back</strong> returns to the step before.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Choose your picture</span> &mdash; Pick one of the pictures, or <strong class="text-text">Upload a photo</strong> (JPEG, PNG or WebP, up to 2 MB). <strong class="text-text">Use my initials</strong> removes the picture.</li><li class="pl-2"><span class="text-text font-medium">Choose your language</span> &mdash; The welcome changes to it at once. You can change it later in your profile.</li><li class="pl-2"><span class="text-text font-medium">Create or open a space</span> &mdash; What you can do here depends on your permissions. See <a href="#your-first-space" class="text-cta hover:underline">Your first space</a>.</li></ol>
+      <p class="text-muted mb-4"><strong class="text-text">Skip for now</strong> leaves a step out. To leave the whole welcome, choose <strong class="text-text">Go straight to Planner</strong> on the first screen.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/welcome-picture.png" alt="Choosing a picture, with Upload a photo and Use my initials under the pictures" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">welcome-picture.png</p>
+          <p class="text-xs text-muted max-w-md">Choosing a picture, with Upload a photo and Use my initials under the pictures</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Choosing a picture, with Upload a photo and Use my initials under the pictures</figcaption>
+      </figure>
+      <h2 id="your-first-space" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Your first space</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>You</th><th>What the step offers</th></tr></thead><tbody><tr><td>Can create spaces (the <strong class="text-text">Create Planner spaces</strong> <a href="permissions.html#global-permissions" class="text-cta hover:underline">permission</a>)</td><td><strong class="text-text">Create a space</strong>, or <strong class="text-text">Open a space</strong> when there are spaces you can already see</td></tr><tr><td>Can't create spaces</td><td>The spaces you can already see, each with <strong class="text-text">Open</strong></td></tr><tr><td>Can't create spaces, and there are none you can see</td><td><strong class="text-text">No spaces to open yet</strong>. Ask an administrator to add you to one</td></tr></tbody></table></div>
+      <p class="text-muted mb-4">To create a space, type a name. Planner suggests a key and an image, and you can change both. Then choose the <strong class="text-text">Scrum</strong>, <strong class="text-text">Kanban</strong> or <strong class="text-text">Blank</strong> template. The space is private: only people you add can see it. You can change that, and everything else about it, in <a href="spaces.html#space-setup" class="text-cta hover:underline">Space setup</a>. For more templates, use <a href="spaces.html#create-a-space" class="text-cta hover:underline">Create space</a> later.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/welcome-space.png" alt="Creating a first space: its image, name, key and template" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">welcome-space.png</p>
+          <p class="text-xs text-muted max-w-md">Creating a first space: its image, name, key and template</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Creating a first space: its image, name, key and template</figcaption>
+      </figure>
+      <p class="text-muted mb-4">In the list of spaces, each one says <strong class="text-text">You can add work items</strong> or <strong class="text-text">You can look around</strong>. Opening a space only takes you to it. It doesn't add you as a member, and private spaces you aren't in don't show.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/welcome-open-space.png" alt="Opening a space you can already see, with what you can do in each" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">welcome-open-space.png</p>
+          <p class="text-xs text-muted max-w-md">Opening a space you can already see, with what you can do in each</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Opening a space you can already see, with what you can do in each</figcaption>
+      </figure>
+      <h2 id="the-tour" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. The tour</h2>
+      <p class="text-muted mb-4">The tour points at the real controls, one at a time:</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Stop</th><th>What it shows</th></tr></thead><tbody><tr><td><strong class="text-text">Create</strong></td><td>Where to create work items from any page. <strong class="text-text">Create an item</strong> opens the form, and the tour waits until you close it</td></tr><tr><td>Your space</td><td>How to go to another space. Without a space open, a later stop shows the Spaces list instead</td></tr><tr><td><strong class="text-text">Dashboards</strong></td><td>Where your work and what is due are shown</td></tr><tr><td><strong class="text-text">My work</strong></td><td>Your open items, and what is due today and this week</td></tr><tr><td><strong class="text-text">Pinned</strong></td><td>Where to keep what you use most. <strong class="text-text">Pin something</strong> lets you add a <a href="getting-around.html#pins" class="text-cta hover:underline">pin</a> right away</td></tr><tr><td>Search</td><td>How to find a work item, a space or a saved filter</td></tr><tr><td><strong class="text-text">Ask Kee</strong></td><td>Where to ask <a href="kee.html" class="text-cta hover:underline">Kee</a> a question. Only where Kee is on</td></tr></tbody></table></div>
+      <figure class="shot mb-6">
+        <img src="../assets/welcome-tour.png" alt="The tour at Pinned, with the rest of the page in shade" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">welcome-tour.png</p>
+          <p class="text-xs text-muted max-w-md">The tour at Pinned, with the rest of the page in shade</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The tour at Pinned, with the rest of the page in shade</figcaption>
+      </figure>
+      <p class="text-muted mb-4"><strong class="text-text">Next</strong> goes to the next stop. To end the tour, choose <strong class="text-text">✕</strong> or press Escape.</p>
+      <h2 id="take-the-tour-again" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Take the tour again</h2>
+      <p class="text-muted mb-4">Open <strong class="text-text">Help</strong> (the question mark in the top bar) and choose <strong class="text-text">Take the tour</strong>. You can do this as often as you like.</p>
+      <h2 id="who-sees-the-welcome" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Who sees the welcome</h2>
+      <ul class="text-muted mb-4 space-y-2 list-disc pl-6"><li>Each new person sees it once. After you finish or skip it, it doesn't come back in another browser or on another device.</li><li>If you close the window before the end, the welcome opens again the next time.</li><li>People who had signed in before Agile Planner had the welcome don't see it. They can take the tour from <strong class="text-text">Help</strong>.</li><li>If you followed a link to a page, such as a work item, and choose <strong class="text-text">Go straight to Planner</strong>, you stay on that page and the tour doesn't start.</li><li>Visitors who aren't signed in and AI agents never see it.</li></ul>
+      <div class="rounded-xl border border-border bg-surface/90 p-4 mb-6"><p class="text-sm text-muted">For administrators: the welcome can't be turned off or reworded. It gives nobody access to a space they couldn't already see.</p></div>
+      </article>
+
+      <div data-vc="pagefoot"></div>
+    </div>
+  </main>
+
+  <aside class="vc-rail" data-noprint="1"></aside>
+</div>
+
+<div id="vc-footer"></div>
+<script src="../../assets/footer.js"></script>
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

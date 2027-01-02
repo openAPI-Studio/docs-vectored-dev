@@ -7,6 +7,7 @@ run `python3 planner/_build/build.py`.
 """
 from engine import H, P, UL, TABLE, NOTE, STEPS
 from content_spaces import SPACES
+from content_welcome import WELCOME
 from content_config import CONFIG
 from content_workflows import WORKFLOWS
 from content_items import ITEMS
@@ -44,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "First sign-in", "New people now get a welcome the first time they sign in: they choose a picture, a language and a first space, then take a short tour. Every step can be skipped. Everyone else can take the tour with **Help → Take the tour**. See [Your first sign-in](first-sign-in.html)."),
     ("2027-01-01", "Timeline", "The orange line that marks an item's due date now says so: hover it to read the date, and the key under the drawing names it."),
     ("2027-01-01", "Timeline", "**Columns** in the view line shows any built-in or custom field beside the work, up to 20, in the order you choose. The names stay in place while the columns and the drawing scroll on their own, a handle shares the room between them, and **Show** gives the whole width to one of them. On a phone, tap a row for its other fields. See [Columns beside the work](planning-board.html#columns-beside-the-work)."),
     ("2027-01-01", "Timeline", "Fixed: the assignee column showed only initials. It now shows the person's profile picture, and initials for someone without one."),
@@ -542,7 +544,7 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
+PAGES = (GETTING_STARTED + WELCOME + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
          + AGENTS + PLUGINS + CHECKLISTS + TESTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)
