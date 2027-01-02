@@ -416,7 +416,7 @@ STANDUP = [
             UL([
                 "The host moves the turns and can **Skip** someone, **Pause** the timer, **Shuffle who comes next**, **Hand over to** someone else or **Call it off**. If the host's connection is gone, somebody else can **Take over**.",
                 "**To ask** offers a question for each problem, such as \"What does PAY-12 need to go on?\". Planner makes these itself, without Kee.",
-                "Where [Kee](kee.html) is on in every space of the board, the host can show **Kee's brief**: a few sentences on what to talk about, written once for everyone (Pro).",
+                "Where [Kee](kee.html) is on in every space of the board, the host can show **Kee's brief**: a few sentences on what to talk about, written once for everyone (Pro), in [the space's language](#the-language-of-the-brief-and-the-summary).",
                 "No audio or video is recorded.",
             ]),
             H("What becomes of a note"),
@@ -429,6 +429,8 @@ STANDUP = [
                 ["**Talk about later**", "It is listed in the wrap-up for the talk after the stand-up"],
             ]),
             P("Only accepted notes count; the rest is deleted when you save. The changes are made as the person who saves, with that person's permissions. What Planner refuses is listed with the reason, and the rest is done. **Have Kee sort the notes and sum up** suggests what each note is and writes the summary; you still accept and save."),
+            H("The language of the brief and the summary"),
+            P("Everyone in a stand-up reads the same text, so Kee writes the brief and the summary in the space's language, not in that of the host. Someone who may change the space's settings sets it under **Space setup → General → Details → Language**. It is English until it is changed, also when the items are written in another language. A board of several spaces uses the language of its first space."),
             SHOT("standup-wrap-up.png", "The wrap-up: changes to items with a switch each, follow-ups and the summary"),
             P("The summary goes to the [chat channels](chat.html) that follow the board with **standups**, unless you tick **Don't post the summary to Slack or Teams**. A stand-up nobody ended is closed by itself, and what was accepted is kept."),
             H("What a turn shows"),

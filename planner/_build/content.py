@@ -45,6 +45,10 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Kee", "Kee answers in the language you chose for Agile Planner, unless you ask in another one. Kee's stand-up briefs and summaries are in the space's language, which is English until someone changes it. See [The language Kee answers in](kee.html#the-language-kee-answers-in)."),
+    ("2027-01-02", "Search", "Work items are found with or without the accents in their words: `reunion` finds Réunion. The index is built again by itself after the update. See [Search](search-and-filters.html#search-with-pickers-or-a-query)."),
+    ("2027-01-02", "Chat apps", "The Slack and Teams apps write in the language you chose for Agile Planner. Before, their messages were always in English. See [Notifications in chat](chat-apps.html#notifications-in-chat)."),
+    ("2027-01-02", "Languages", "Texts made on the server follow the language you chose for Agile Planner; before, some followed the browser's. Update the Checklists plugin to 1.1.3 and the Tests plugin to 1.10.3 with this."),
     ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),
     ("2027-01-02", "Comments", "The list that opens when you type **@** shows each person's profile picture. Before, it showed the first letter of their name."),
     ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in the search box, in PQL (`summary ~ \"ログイン\"`) and in saved filters. Before, only the start of a sentence was found. The index is built again by itself after the update."),
