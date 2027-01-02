@@ -1020,6 +1020,7 @@ window.VC_NEW = {
    "requests-left-today": "2026-12-30",
    "rewrite-a-text-with-kee": "2026-12-29",
    "stop-and-try-again": "2026-12-30",
+   "the-language-kee-answers-in": "2027-01-02",
    "what-does-this-change": "2026-12-27"
   },
   "planner/docs/link-types.html": {
@@ -1164,6 +1165,7 @@ window.VC_NEW = {
    "look-through-on-your-own": "2026-12-27",
    "open-the-stand-up": "2026-12-27",
    "past-stand-ups": "2026-12-27",
+   "the-language-of-the-brief-and-the-summary": "2027-01-02",
    "what-becomes-of-a-note": "2026-12-27",
    "written-check-ins": "2026-12-27"
   },
