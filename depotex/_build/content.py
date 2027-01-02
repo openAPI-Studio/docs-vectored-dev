@@ -57,6 +57,7 @@ PLACEHOLDER = NOTE("Placeholder page. Full documentation lands before the public
 # Releases after the initial one, newest first: (date, feature, one-sentence change).
 # Only changes people using or running Depotex notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),
     ("2027-01-02", "Search", "People and groups with Japanese or Chinese names are found by any part of the name."),
     ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
     ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
