@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-484 screenshots. Save each one into `planner/assets/` using the
+486 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -925,6 +925,10 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `tests-library.png`
       The Tests tab with the library: folders on the left, tests with their version and last result
+- [x] `tests-own-page.png`
+      The Test section on a test's own page: its precondition, its steps, what it checks and its last results
+- [x] `tests-own-round.png`
+      A test round's own page: how far it is, the tests that need attention and its bugs
 - [x] `tests-settings.png`
       Space setup → Tests with environments, results, causes and rules
 

@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Tests", "A test, shared steps or a round opened as a work item shows all of it under the description: preconditions, steps, what it checks and its results, or how far the round is. Before, it was one line with a link. An administrator updates the plugin to 1.11.0. To get the shorter list of fields too, apply **Testing work types** again in the space. See [A test on its own work item page](tests.html#a-test-on-its-own-work-item-page)."),
     ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),
     ("2027-01-02", "Comments", "The list that opens when you type **@** shows each person's profile picture. Before, it showed the first letter of their name."),
     ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in the search box, in PQL (`summary ~ \"ログイン\"`) and in saved filters. Before, only the start of a sentence was found. The index is built again by itself after the update."),
