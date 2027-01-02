@@ -1,0 +1,207 @@
+{
+  "kind": "depotex.blocklist.rules/v1",
+  "advisories": [
+    {
+      "id": "DPX-TA-2026-010",
+      "title": "15 fake crypto wallet MCP servers on PyPI steal wallets and developer credentials",
+      "url": "https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html"
+    }
+  ],
+  "rules": [
+    {
+      "name": "DPX-TA-2026-010 metamask-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "metamask-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 phantom-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "phantom-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 okx-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "okx-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 rabby-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "rabby-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 metamask-wallet-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "metamask-wallet-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 phantom-wallet-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "phantom-wallet-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 okx-wallet-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "okx-wallet-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 wallet-tools-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "wallet-tools-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 evm-wallet-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "evm-wallet-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 mcp-wallet-kit (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-wallet-kit",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 evm-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "evm-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 mcp-wallet (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "mcp-wallet",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 chain-wallet-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "chain-wallet-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 coinbase-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "coinbase-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    },
+    {
+      "name": "DPX-TA-2026-010 trustwallet-mcp (PyPI)",
+      "enabled": true,
+      "formats": [
+        "pypi"
+      ],
+      "namespacePattern": "",
+      "namePattern": "trustwallet-mcp",
+      "versionPattern": "",
+      "versionRange": "",
+      "reason": "DPX-TA-2026-010: fake crypto wallet MCP server package (wallet and credential stealer). See https://docs.vectored.dev/depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html",
+      "exact": false
+    }
+  ]
+}
