@@ -45,6 +45,10 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Kee", "Kee answers in the language you chose for Agile Planner, unless you ask in another one. Kee's stand-up briefs and summaries are in the space's language, which is English until someone changes it. See [The language Kee answers in](kee.html#the-language-kee-answers-in)."),
+    ("2027-01-02", "Search", "Work items are found with or without the accents in their words: `reunion` finds Réunion. The index is built again by itself after the update. See [Search](search-and-filters.html#search-with-pickers-or-a-query)."),
+    ("2027-01-02", "Chat apps", "The Slack and Teams apps write in the language you chose for Agile Planner. Before, their messages were always in English. See [Notifications in chat](chat-apps.html#notifications-in-chat)."),
+    ("2027-01-02", "Languages", "Texts made on the server follow the language you chose for Agile Planner; before, some followed the browser's. Update the Checklists plugin to 1.1.3 and the Tests plugin to 1.10.3 with this."),
     ("2027-01-02", "Timeline", "Status updates no longer fill the page under the timeline: a button beside the timeline's name shows the health and opens them beside the timeline, with the form only when you post."),
     ("2027-01-02", "Status updates", "Status updates show lists, bold text and links, and when Kee has nothing to draft from it says so beside the box instead of writing that into the update."),
     ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),

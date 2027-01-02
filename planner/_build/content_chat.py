@@ -37,6 +37,7 @@ CHAT = [
             H("Notifications in chat"),
             P("Once an app is installed, your notification preferences get a **Chat** column: tick it for the kinds of change you want in chat. Approval requests go to chat when **Other changes** is ticked there. A notice about an item comes as a card with buttons: **Assign to me**, its workflow steps and **Comment**; an approval request has **Approve** and **Decline**."),
             SHOT("notifications-prefs-chat.png", "Notification preferences with the Chat column and the Chat accounts list"),
+            P("The app writes to you in the language you chose for Agile Planner. What it posts to a channel is in the language of the person who set up the subscription. Until you link your account the app answers in English, and a reason Agile Planner gives for refusing something can still be in English. Commands are typed the same in every language."),
             H("Commands"),
             P("In Slack, use the `/planner` command; in Teams, write to `@Agile Planner`. Answers come only to you."),
             TABLE(["Command", "What it does"], [

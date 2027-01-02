@@ -82,7 +82,7 @@ SPACES = [
                 ["**Lead**", "One of the space's people, or **No lead**. The lead shows in the space's header and in All spaces"],
                 ["**Category**", "One of the installation's [space categories](#space-categories), or **None**. People who can change the installation's settings also get **Manage categories**"],
                 ["**Time zone**", "For due dates, sprint starts and schedules; a searchable list of time zones"],
-                ["**Language**", "The default language of the space's content"],
+                ["**Language**", "The default language of the space's content. Kee writes [stand-up briefs and summaries](standup.html#the-language-of-the-brief-and-the-summary) in it"],
             ]),
             P("The bar at the bottom says **You have unsaved changes** once you change something; **Discard** puts everything back. **Save** saves all of it together: when one part is refused, nothing is changed and the page says why. The space's header and the Spaces panel follow at once."),
             NOTE("An archived space is read-only: its details can't change, and Details says so. Restore it under **Danger zone → Archive or delete** first."),
