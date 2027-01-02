@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Tests", "A test, shared steps or a round opened as a work item shows all of it under the description: preconditions, steps, what it checks and its results, or how far the round is. Before, it was one line with a link. An administrator updates the plugin to 1.11.0. To get the shorter list of fields too, apply **Testing work types** again in the space. See [A test on its own work item page](tests.html#a-test-on-its-own-work-item-page)."),
     ("2027-01-02", "Kee", "Kee answers in the language you chose for Agile Planner, unless you ask in another one. Kee's stand-up briefs and summaries are in the space's language, which is English until someone changes it. See [The language Kee answers in](kee.html#the-language-kee-answers-in)."),
     ("2027-01-02", "Search", "Work items are found with or without the accents in their words: `reunion` finds Réunion. The index is built again by itself after the update. See [Search](search-and-filters.html#search-with-pickers-or-a-query)."),
     ("2027-01-02", "Chat apps", "The Slack and Teams apps write in the language you chose for Agile Planner. Before, their messages were always in English. See [Notifications in chat](chat-apps.html#notifications-in-chat)."),

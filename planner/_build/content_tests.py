@@ -49,6 +49,23 @@ TESTS = [
             ]),
             P("Every page has a button above its title that leads back to where you came from, such as **Library** or **Rounds**, with the list as you left it. Opened from a link, it leads to the list the page belongs to. A story opened from Tests has the same button, and its **Tests** section has **Open in Tests**."),
             P("Read on in [Writing tests](test-library.html), [Running tests](test-rounds.html), [Results from build pipelines](test-automation.html), [Rounds for your code's tests](test-code-rounds.html), [Risks and conditions](test-risks.html), [Plan sections and closing report](test-closing.html), [Coverage and test reports](test-reports.html) and [Tests through the API and AI agents](test-api.html)."),
+            H("A test on its own work item page"),
+            P("Open a test from a search, a link or a notification, and its work item page shows all of it under the description: what must be true first, every step with what should happen, what the test checks and its last results. Nothing has to be opened first. The side panel and a phone show the same."),
+            SHOT("tests-own-page.png", "The Test section on a test's own page: its precondition, its steps, what it checks and its last results"),
+            TABLE(["Page", "What it shows", "What you can do there"], [
+                ["**Test case**", "Kind, version, environments and folder, the preconditions, the steps with their data rows, what it checks with the last result and the [risk](test-risks.html), and its last results", "Run it, mark a draft ready, link what it checks, edit its steps in Tests"],
+                ["**Test case** of the kind Automated", "The test of your code first, with its last builds, then what it checks", "Open its builds"],
+                ["**Shared steps**", "The steps, and the tests that use them. Those with an older version come first", "Edit the steps, open a test"],
+                ["**Test round**", "How far it is, its plan, build and environments, the tests that need attention with the highest risk first, and its bugs", "Run your next test, look at the failed ones, the ones left or your own, open the board"],
+            ]),
+            SHOT("tests-own-round.png", "A test round's own page: how far it is, the tests that need attention and its bugs"),
+            UL([
+                "While a new version is being written, the page shows the ready one, which is the one rounds use, and says that another is on its way.",
+                "You see only the work items you may open, and only the buttons your permissions allow.",
+                "The work item opens at once and the section follows. If Tests can't answer, the section says so and **Try again** asks once more. Nothing is lost.",
+                "Turned off, Tests leaves an ordinary work item behind. Steps and results are kept and are there again when it is turned on.",
+            ]),
+            P("The three types also show fewer fields: only the ones a test, shared steps or a round needs. A space that used Tests before keeps its fields until a space admin opens **Space setup → Space plugins** and applies **Testing work types** again."),
             H("Turn it on"),
             STEPS([
                 "Install the plugin|An administrator opens **Administration → System and access → Plugins**, chooses **Browse built-in plugins**, installs **Planner Tests** and approves its permissions.",
