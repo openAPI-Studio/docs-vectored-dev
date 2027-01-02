@@ -117,6 +117,7 @@ window.VC_NEW = {
   "depotex/docs/advisory-pymilvus-hijacked-release.html": "2026-12-23",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
+  "depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html": "2027-01-02",
   "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
   "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
   "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
@@ -279,6 +280,7 @@ window.VC_NEW = {
   "planner/docs/development.html": "2026-12-14",
   "planner/docs/events.html": "2026-12-04",
   "planner/docs/fields.html": "2026-12-04",
+  "planner/docs/first-sign-in.html": "2027-01-02",
   "planner/docs/flow-metrics.html": "2026-12-14",
   "planner/docs/forms.html": "2026-12-14",
   "planner/docs/getting-around.html": "2026-12-06",
@@ -920,7 +922,10 @@ window.VC_NEW = {
    "risks-and-risk-response": "2026-12-22"
   },
   "planner/docs/development.html": {
-   "an-item-s-development": "2026-12-29"
+   "an-item-s-development": "2026-12-29",
+   "checks-on-pull-requests": "2027-01-01",
+   "commands-in-commit-messages": "2027-01-01",
+   "move-items-as-the-code-moves": "2027-01-01"
   },
   "planner/docs/events.html": {
    "ai-agents": "2026-12-14",
@@ -952,6 +957,7 @@ window.VC_NEW = {
   "planner/docs/fields.html": {
    "a-priority-s-colour-and-icon": "2026-12-25",
    "formulas-and-roll-ups": "2026-12-20",
+   "layout-schemes": "2027-01-01",
    "rules-that-show-hide-or-require-a-field": "2026-12-20",
    "team-fields": "2026-12-23",
    "the-default-layout": "2026-12-06"
@@ -961,7 +967,8 @@ window.VC_NEW = {
   },
   "planner/docs/forms.html": {
    "edit-a-form": "2026-12-25",
-   "give-a-form-a-banner": "2026-12-25"
+   "give-a-form-a-banner": "2026-12-25",
+   "turn-forms-on-or-off": "2026-12-31"
   },
   "planner/docs/getting-around.html": {
    "administration": "2026-12-22",
@@ -986,6 +993,9 @@ window.VC_NEW = {
    "where-work-waits": "2026-12-26",
    "will-it-ship-on-time": "2026-12-26",
    "work-mix-and-returned-work": "2026-12-26"
+  },
+  "planner/docs/item-links.html": {
+   "what-the-section-shows": "2026-12-31"
   },
   "planner/docs/kee-agents-build.html": {
    "unsaved-changes-and-two-people-editing": "2026-12-30"
@@ -1046,6 +1056,7 @@ window.VC_NEW = {
    "baselines": "2026-12-31",
    "capacity-and-load": "2026-12-31",
    "change-several-rows-at-once": "2026-12-31",
+   "columns-beside-the-work": "2027-01-01",
    "days-off": "2026-12-31",
    "items-without-dates": "2026-12-31",
    "markers": "2026-12-31",
@@ -1107,6 +1118,7 @@ window.VC_NEW = {
    "sprints-releases-and-components": "2026-12-06",
    "table-view-templates-recurring-items-and-undo": "2026-12-06",
    "teams": "2026-12-06",
+   "the-welcome": "2027-01-02",
    "time-tracking": "2026-12-06",
    "wiki-integration": "2026-12-14"
   },
@@ -1127,7 +1139,9 @@ window.VC_NEW = {
    "check-what-a-person-can-do": "2026-12-30",
    "choosing-a-template": "2026-12-06",
    "details": "2026-12-15",
+   "edit-a-scheme": "2027-01-01",
    "features": "2026-12-06",
+   "replace-a-scheme": "2027-01-01",
    "setting-up-your-space": "2026-12-06",
    "space-categories": "2026-12-15",
    "space-image": "2026-12-15",
@@ -1170,7 +1184,8 @@ window.VC_NEW = {
    "copy-a-round": "2026-12-27"
   },
   "planner/docs/time-tracking.html": {
-   "ai-spend-on-a-work-item": "2026-12-29"
+   "ai-spend-on-a-work-item": "2026-12-29",
+   "the-time-section": "2026-12-31"
   },
   "planner/docs/wiki-integration.html": {
    "dashboards-on-wiki-pages": "2026-12-23",
@@ -1198,6 +1213,7 @@ window.VC_NEW = {
    "where-the-item-is": "2026-12-24"
   },
   "planner/docs/work-types.html": {
+   "change-what-a-level-sits-under": "2027-01-01",
    "edit-a-work-type-and-its-fields": "2026-12-23",
    "work-types-kept-off-planning": "2026-12-24"
   },

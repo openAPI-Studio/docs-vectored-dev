@@ -7,6 +7,7 @@ run `python3 planner/_build/build.py`.
 """
 from engine import H, P, UL, TABLE, NOTE, STEPS
 from content_spaces import SPACES
+from content_welcome import WELCOME
 from content_config import CONFIG
 from content_workflows import WORKFLOWS
 from content_items import ITEMS
@@ -44,6 +45,24 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in the search box, in PQL (`summary ~ \"ログイン\"`) and in saved filters. Before, only the start of a sentence was found. The index is built again by itself after the update."),
+    ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
+    ("2027-01-02", "Dates", "Date boxes also read dates with the year first and dates as Japanese writes them: `2027/1/15`, `1月15日`, `2027年1月15日`."),
+    ("2027-01-02", "First sign-in", "New people now get a welcome the first time they sign in: they choose a picture, a language and a first space, then take a short tour. Every step can be skipped. Everyone else can take the tour with **Help → Take the tour**. See [Your first sign-in](first-sign-in.html)."),
+    ("2027-01-01", "Timeline", "The orange line that marks an item's due date now says so: hover it to read the date, and the key under the drawing names it."),
+    ("2027-01-01", "Timeline", "**Columns** in the view line shows any built-in or custom field beside the work, up to 20, in the order you choose. The names stay in place while the columns and the drawing scroll on their own, a handle shares the room between them, and **Show** gives the whole width to one of them. On a phone, tap a row for its other fields. See [Columns beside the work](planning-board.html#columns-beside-the-work)."),
+    ("2027-01-01", "Timeline", "Fixed: the assignee column showed only initials. It now shows the person's profile picture, and initials for someone without one."),
+    ("2027-01-01", "Spaces", "**Schemes** in Space setup has a new look, and everyone with a role in the space can open it. Each of the six schemes says what it is for, and opens to show everything in it. Space admins replace one after seeing what changes. Administrators edit one for every space, or make a copy for this space. See [Schemes](spaces.html#schemes)."),
+    ("2027-01-01", "Development tools", "**Repositories** in Space setup has a new look. It lists only the repositories linked to the space, says when one stopped updating and why, and saves every change at once, with **Undo**. Each rule that moves items now lets you choose the status. See [A space's repositories](development.html#a-space-s-repositories)."),
+    ("2026-12-31", "Work types", "The **Hierarchy** tab has a new look. Lines show everything a level can sit under, also when that is more than one level, and an example shows how items nest. Before you change a level, the panel counts the items that keep their parent. **Add work type** on a level adds a type there, and you choose the schemes that offer it in the same step. See [The hierarchy](work-types.html#the-hierarchy)."),
+    ("2026-12-31", "Fields", "The fields of every work type are now chosen in one place: **Planner configuration → Fields → Field layouts**. Pick a layout scheme and a work type, then set where each field shows, its section and its rules, and save for that type only or for all that share its fields. The page names the spaces a scheme reaches. **Work types** only creates the types and links here, and the **Layout schemes** tab is part of this one. See [Field layouts](fields.html#field-layouts-and-layout-schemes)."),
+    ("2026-12-31", "Spaces", "Fixed: pages of Space setup, such as **Details**, **Features**, **Schemes** and **Repositories**, left a large part of a wide screen empty. They now use the full width. Update the Planner Tests plugin to 1.10.2 for its page there."),
+    ("2026-12-31", "Spaces", "Space setup is shorter. **Details** has a new look, holds the default board, and saves everything together. **Features** groups its switches and has new ones for **Timeline** and **Forms**, plus **Let Kee read this space**. **Archive or delete** is one page. See [Space setup](spaces.html#space-setup)."),
+    ("2026-12-31", "Forms", "Changed: the request portal and the email address are on the space's **Forms** page, no longer in Space setup. Forms can be switched off in a space: its forms, portal and email address then take no requests. See [Turn Forms on or off](forms.html#turn-forms-on-or-off)."),
+    ("2026-12-31", "Work items", "A work item opened in the side panel now looks the same as on its own page and shows the same: the priority, components, releases and labels also while they are empty, who created it and when, its child items, the tree, its watchers and the menu of actions. The panel's tabs are gone, and an item you choose in the panel opens in the panel. See [Opening a work item](work-items.html#opening-a-work-item)."),
+    ("2026-12-31", "Spaces", "Fixed: **Members and roles** in Space setup left a large part of a wide screen empty. It now uses the full width, like **Who can**."),
+    ("2026-12-31", "Forms", "**My requests** has a new look: open and finished requests are apart, each with its item's key instead of a long code, its status and when that last changed. Requests whose item you can't open say so, and the page explains itself while it is empty. See [My requests](forms.html#my-requests)."),
+    ("2026-12-31", "Navigation", "**Boards**, the list of every board you can open, can now be pinned in the left navigation, and is one of the pins everyone starts with. If you changed your pins before, it is added once at the end; remove it if you don't need it. See [Pins](getting-around.html#pins)."),
     ("2026-12-31", "Sign-in", "The sign-in page opens with the cursor in the **Email or username** box, and Tab now goes from it to **Password** and then to **Sign in**. **Remember me**, the show-password button and **Forgot password?** come after **Sign in**."),
     ("2026-12-31", "Timeline", "The Timeline shows releases as named flags that turn red when a what-if plan misses them, and says which release slips and which sprint is over. **Compare** answers in words and can be shared as a link. **Schedule for me** also works from team capacity, release dates and rank. Settings can say what draws an item without dates, where capacity comes from and who can make what-if plans. Kee can show a timeline another way and put your view back, and the phone list is shorter. See [Timeline](planning-board.html)."),
     ("2026-12-31", "Timeline", "Fixed: in a what-if plan a parent kept its live dates, the labels of the weeks could cover the row list's headings, and the overview map covered the capacity strip."),
@@ -364,7 +383,7 @@ CHANGELOG = [
     ("2026-12-14", "Multi-team planning", "Program groups (Enterprise): large features, the program group board, requirements with compliance evidence that an item needs before it can be done, traceability, and before and after cycle planning with the program group demo. See [program groups](program-groups.html)."),
     ("2026-12-14", "Multi-team planning", "Portfolios (Enterprise): a **Portfolio** tab with the portfolio Kanban of epics (go / no-go and cost approval), value stream budgets and limits, priorities and OKRs, the roadmap, portfolio sync, participatory budgeting, health checks (All levels) and the enterprise view. See [Portfolios](portfolios.html)."),
     ("2026-12-14", "Flow metrics", "For spaces that turn them on: throughput, cycle time scatter, aging work in progress and sprint health on the Insights tab, a flow strip on Kanban boards and flow gadgets; with Pro, Monte Carlo forecasts, active time and DORA metrics; with Enterprise, multi-team flow metrics. See [Flow metrics and forecasts](flow-metrics.html)."),
-    ("2026-12-14", "Development tools", "Workflow rules that move items when branches, pull requests, builds and deployments happen, smart commits, status checks on pull requests and a development account, all off until a space turns them on; **Create branch** and **Create pull request** on an item's Development tab; and a Development group in automation (Pro). See [Development tools](development.html#development-workflow)."),
+    ("2026-12-14", "Development tools", "Workflow rules that move items when branches, pull requests, builds and deployments happen, smart commits, status checks on pull requests and a development account, all off until a space turns them on; **Create branch** and **Create pull request** on an item's Development tab; and a Development group in automation (Pro). See [Development tools](development.html#move-items-as-the-code-moves)."),
     ("2026-12-14", "Chat apps", "Slack and Microsoft Teams apps (Pro): people link their chat account, get notifications with actions, use `/planner` commands, preview item links, create items from messages and subscribe channels to changes. The link page names the chat account before you confirm. See [Chat apps](chat-apps.html)."),
     ("2026-12-13", "SLAs and approvals", "Agile Planner tracks how long items spend in each status; SLAs with working hours and breach alerts (Pro); and approval rules that make a transition wait for approvers, with requests listed on My work. See [SLAs and approvals](service-levels.html)."),
     ("2026-12-13", "Forms", "Spaces take requests through forms, listed on a Forms tab, with **My requests** for senders; with Pro also through public forms with a CAPTCHA, a request portal and email to a space, with replies to the sender by email. See [Forms and requests](forms.html)."),
@@ -477,7 +496,7 @@ GETTING_STARTED = [
                 "Shape the configuration|Add the [fields](fields.html) your teams need, [work types](work-types.html), [statuses](statuses.html) and [workflows](workflows.html). The built-in ones work out of the box.",
                 "Create a space|In the **Spaces** panel, choose **View all spaces**, then **Create space**, and pick a template. The space opens with its default board. See [Spaces](spaces.html#create-a-space).",
                 "Add members|In **Space setup**, under **People → Members and roles**, add people, service accounts and groups with a space role.",
-                "Pick its schemes|In **Space setup**, under **How work runs → Schemes**, choose the work type, workflow, field layout, security and permission schemes it uses. See [Spaces](spaces.html#schemes).",
+                "Pick its schemes|In **Space setup**, under **How work runs → Schemes**, **Replace** the work type, workflow, field layout, security and permission schemes it uses. See [Spaces](spaces.html#schemes).",
                 "Turn on what it needs|Under **Features**, turn on AI token tracking, voting or internal notes if the space uses them; they are off until you do. See [Spaces](spaces.html#features).",
                 "Protect sensitive work|If some items must stay private, set up [security levels](security-levels.html).",
             ]),
@@ -497,7 +516,7 @@ GETTING_STARTED = [
                 ["**Planner configuration → Statuses**, **Workflows**, **Workflow schemes**", "How work items move"],
                 ["**Planner configuration → Link types**", "Kinds of links between items, and the linked Wiki"],
                 ["**Planner configuration → Configuration health**", "Limits and integrity checks"],
-                ["**Boards**, **Timesheet** (from My work)", "Boards and backlogs, the time you logged this week"],
+                ["**Boards** (under **Pinned**, and in My work), **Timesheet** (from My work)", "Boards and backlogs, the time you logged this week"],
                 ["**Planner configuration → Notifications**, **Attachments**, **Time tracking**, **Roles**", "Who is told about what and when emails go, file limits, time and AI cost settings, team roles"],
                 ["**Planner configuration → Dashboard limits**, **Orphaned content**", "Dashboard limits; what happens to content whose owner left"],
                 ["**My work → Calendar**", "Your calendar. See [Calendars](calendar.html)"],
@@ -505,7 +524,7 @@ GETTING_STARTED = [
                 ["**System and access → Applications**", "Links with the Wiki and other installations. See [Wiki integration](wiki-integration.html#link-with-the-wiki)"],
                 ["**Goals** (under **Pinned**)", "Goals, key results and status updates. See [Goals and status updates](goals.html)"],
                 ["**Planner configuration → Git providers**, **Email intake**, **Agent policies**", "Git and CI/CD providers; mail into spaces; AI agents, their policies and wake hosts. See [Development tools](development.html), [Forms and requests](forms.html#set-up-email-intake-administrators-pro), [AI agents](agents.html)"],
-                ["**Space setup**, at the bottom of a space's menu", "The space's [details, image and category](spaces.html#details), features, members, schemes, default board, [SLAs and approvals](service-levels.html) (**Service levels**), [forms](forms.html) (**Request portal**), [repositories](development.html#a-space-s-repositories) (**Repositories**), [plugins](plugins.html) (**Space plugins**), Kee, and archiving and deleting. See [Space setup](spaces.html#space-setup)"],
+                ["**Space setup**, at the bottom of a space's menu", "The space's [details, image and category](spaces.html#details), features, members, schemes, [SLAs and approvals](service-levels.html) (**Service levels**), [repositories](development.html#a-space-s-repositories) (**Repositories**), [plugins](plugins.html) (**Space plugins**), and archiving and deleting. See [Space setup](spaces.html#space-setup)"],
                 ["**Dependencies** in a space's menu; **Dependencies** under **Pinned**", "The [dependency board](dependency-board.html) of a space, and across spaces"],
                 ["**Planner configuration → Space categories**", "The categories that group the spaces list. See [Space categories](spaces.html#space-categories)"],
                 ["**Program** and **Portfolio** in a space's menu; **Portfolios** (`/portfolios`)", "[Multi-team planning](multi-team-planning.html), [program groups](program-groups.html), [portfolios](portfolios.html) and the enterprise view"],
@@ -528,7 +547,7 @@ CHANGELOG_PAGE = [
         ])),
 ]
 
-PAGES = (GETTING_STARTED + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
+PAGES = (GETTING_STARTED + WELCOME + SHELL + SPACES + CONFIG + WORKFLOWS + ITEMS + BOARDS + NEW_BOARDS + PLANNING + DASHBOARDS + SEARCH_TAB
          + PRODUCTIVITY + TIMELINE + DEPENDENCIES + CEREMONIES + AUTOMATION + AI + STUDIO + WIKI + IMPORTS + SLAS + INTAKE + GOALS + DEVTOOLS
          + AGENTS + PLUGINS + CHECKLISTS + TESTS + FLOW + SAFE + CHAT + TWO_STEP + COLLAB + TIME + CLEANUP + REFERENCE
          + CHANGELOG_PAGE)

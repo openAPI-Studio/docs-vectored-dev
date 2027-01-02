@@ -44,70 +44,97 @@
       <h2 id="the-hierarchy" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">1. The hierarchy</h2>
       <p class="text-muted mb-4">Every installation starts with five levels, from the top:</p>
       <div class="tbl-wrap"><table><thead><tr><th>Level</th><th>Work types on it</th><th>Parent can be</th></tr></thead><tbody><tr><td>Epic</td><td>Epic</td><td>Nothing: the top of the hierarchy</td></tr><tr><td>Feature</td><td>Feature</td><td>Epic</td></tr><tr><td>Story</td><td>Story</td><td>Feature</td></tr><tr><td>Task</td><td>Task, Bug, Incident</td><td>Story</td></tr><tr><td>Sub-task</td><td>Sub-task</td><td>Task, Bug or Incident, always in the same space</td></tr></tbody></table></div>
-      <p class="text-muted mb-4">An item's parent must sit on a level its own level allows. On the <strong class="text-text">Hierarchy</strong> tab you can allow more than one level, for example let tasks hang straight off features as well as stories. You can also say whether items on a level may have children in other spaces; sub-tasks always stay in their parent's space.</p>
+      <p class="text-muted mb-4">An item's parent must sit on a level its own level allows. The <strong class="text-text">Hierarchy</strong> tab draws the levels with the biggest work on top, and a line for everything that can sit under something else. A level can sit under more than one: when tasks may hang off stories and features, a line runs past Story from Feature to Task, and the example beside the levels shows a task in both places.</p>
       <figure class="shot mb-6">
-        <img src="../assets/work-types-hierarchy.png" alt="The Hierarchy tab with the five built-in levels and the work types on each" loading="lazy"
+        <img src="../assets/work-types-hierarchy.png" alt="The Hierarchy tab: tasks can sit under stories and features, and the example shows both" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">work-types-hierarchy.png</p>
-          <p class="text-xs text-muted max-w-md">The Hierarchy tab with the five built-in levels and the work types on each</p>
+          <p class="text-xs text-muted max-w-md">The Hierarchy tab: tasks can sit under stories and features, and the example shows both</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">The Hierarchy tab with the five built-in levels and the work types on each</figcaption>
+        <figcaption class="text-xs text-muted mt-2">The Hierarchy tab: tasks can sit under stories and features, and the example shows both</figcaption>
       </figure>
-      <h2 id="levels-of-your-own-pro" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Levels of your own (Pro)</h2>
-      <p class="text-muted mb-4">With a Pro licence you can add levels, for example <strong class="text-text">Initiative</strong> above Epic, or <strong class="text-text">Large feature</strong> between Feature and Epic. A new level goes directly above the level you choose, and the level below can then have items of the new level as parents. An installation has at most 10 levels.</p>
+      <h2 id="change-what-a-level-sits-under" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">2. Change what a level sits under</h2>
+      <p class="text-muted mb-4">Choose a level to rename it, to choose the levels its items can sit under, and to say whether the parent can be in another space. Sub-tasks always stay in their parent's space.</p>
+      <p class="text-muted mb-4">Items you already have are never unlinked. When you untick a level, the panel counts the items that sit there now. They keep their parent and still count in its totals; only new items, and items you move, follow the new rule. <strong class="text-text">See these items</strong> opens them in search.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/work-types-level.png" alt="The Task level with Feature unticked: 142 items keep their parent" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">work-types-level.png</p>
+          <p class="text-xs text-muted max-w-md">The Task level with Feature unticked: 142 items keep their parent</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Task level with Feature unticked: 142 items keep their parent</figcaption>
+      </figure>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Work types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Work types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the Hierarchy tab</span> &mdash; It shows the levels from the top down, with the work types on each.</li><li class="pl-2"><span class="text-text font-medium">Choose the level</span> &mdash; Its settings open beside the levels, or over them on a phone.</li><li class="pl-2"><span class="text-text font-medium">Tick what it can sit under</span> &mdash; Under <strong class="text-text">Its items can sit under</strong>, tick one or more of the levels above it. The lines and the example change as you do.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; If items sit where new ones no longer can, read the count first.</li></ol>
+      <h2 id="levels-of-your-own-pro" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Levels of your own (Pro)</h2>
+      <p class="text-muted mb-4">With a Pro licence you can add levels, for example <strong class="text-text">Initiative</strong> above Epic, or <strong class="text-text">Large feature</strong> between Epic and Feature. The level below can then have items of the new level as parents. A level can't be moved later, and an installation has at most 10 levels.</p>
       <p class="text-muted mb-4">You can delete a level you added once no work type sits on it; the levels below it take over its parents. The five built-in levels can be renamed but not deleted.</p>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Work types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Work types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the Hierarchy tab</span> &mdash; It shows the levels from the top down, with the work types on each.</li><li class="pl-2"><span class="text-text font-medium">Select Add level</span> &mdash; Needs a Pro licence.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Enter its name, and translations if you want them.</li><li class="pl-2"><span class="text-text font-medium">Place it</span> &mdash; Choose the level to place it above, and whether its items can have children in other spaces.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Select <strong class="text-text">Save</strong>.</li></ol>
-      <h2 id="work-types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">3. Work types</h2>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Work types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Work types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the Hierarchy tab</span> &mdash; It shows the levels from the top down, with the work types on each.</li><li class="pl-2"><span class="text-text font-medium">Select Add a level here</span> &mdash; In the place the new level should have: at the top, or between two levels down to Story. Needs a Pro licence.</li><li class="pl-2"><span class="text-text font-medium">Name it</span> &mdash; Enter its name, and translations if you want them. The new level already shows in its place.</li><li class="pl-2"><span class="text-text font-medium">Choose its parents</span> &mdash; Tick the levels its items can sit under, and whether the parent can be in another space. A level at the top has no parent.</li><li class="pl-2"><span class="text-text font-medium">Select Add level</span> &mdash; The level is empty at first.</li><li class="pl-2"><span class="text-text font-medium">Add its work types</span> &mdash; Select <strong class="text-text">Add work type</strong> on the new level. Until it has one, no item can sit there.</li></ol>
+      <figure class="shot mb-6">
+        <img src="../assets/work-types-new-level.png" alt="Adding an Initiative level above Epic" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">work-types-new-level.png</p>
+          <p class="text-xs text-muted max-w-md">Adding an Initiative level above Epic</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Adding an Initiative level above Epic</figcaption>
+      </figure>
+      <h2 id="work-types" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Work types</h2>
       <p class="text-muted mb-4">Each work type has a name and an optional description (both translatable), an icon and a level. Work types show everywhere as outline icons in the text colour; a colour set on a type before is kept but no longer drawn. The level is fixed once the type is created. An installation has at most 200 work types.</p>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Work types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Work types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Select Add work type</span> &mdash; On the <strong class="text-text">Work types</strong> tab.</li><li class="pl-2"><span class="text-text font-medium">Describe it</span> &mdash; Enter a name, choose its level and an icon. The level can't be changed later.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; The type exists, but no space offers it yet.</li><li class="pl-2"><span class="text-text font-medium">Offer it</span> &mdash; On the <strong class="text-text">Schemes</strong> tab, add the type to the work type scheme of the spaces that should have it.</li></ol>
-      <h2 id="edit-a-work-type-and-its-fields" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">4. Edit a work type and its fields</h2>
-      <p class="text-muted mb-4">Select <strong class="text-text">Edit</strong> beside a work type to open its page. <strong class="text-text">Edit name and icon</strong> changes how the type looks; the list below is the fields people see and fill in on it.</p>
-      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open the work type</span> &mdash; In <strong class="text-text">Planner configuration → Work types</strong>, select <strong class="text-text">Edit</strong>, or the number of fields.</li><li class="pl-2"><span class="text-text font-medium">Change its fields</span> &mdash; Select <strong class="text-text">Add a field</strong>, drag fields or use the arrows to order them, tick <strong class="text-text">On create</strong>, <strong class="text-text">On item</strong> and <strong class="text-text">Required</strong>, or take a field off with ×.</li><li class="pl-2"><span class="text-text font-medium">Choose which types change</span> &mdash; When the type shares its field layout with others, choose this type only (it gets a layout of its own) or every type that shares it.</li><li class="pl-2"><span class="text-text font-medium">Save</span> &mdash; Select <strong class="text-text">Save</strong>.</li></ol>
-      <p class="text-muted mb-4">Taking a field off a work type keeps the values already on items. Sections, key fields and rules are still set in the <a href="fields.html#field-layouts-and-layout-schemes" class="text-cta hover:underline">field layout</a>. If you have several layout schemes, choose at the top which one you are changing.</p>
+      <ol class="text-muted mb-4 space-y-3 list-decimal pl-6 marker:text-cta marker:font-semibold"><li class="pl-2"><span class="text-text font-medium">Open Work types</span> &mdash; Open <strong class="text-text">Administration</strong>, then <strong class="text-text">Planner configuration → Work types</strong>.</li><li class="pl-2"><span class="text-text font-medium">Open the Hierarchy tab</span> &mdash; You can also select <strong class="text-text">Add work type</strong> on the <strong class="text-text">Work types</strong> tab and choose the level yourself.</li><li class="pl-2"><span class="text-text font-medium">Select Add work type on its level</span> &mdash; For a <strong class="text-text">Test case</strong> beside <strong class="text-text">Story</strong>, use the button on the Story level.</li><li class="pl-2"><span class="text-text font-medium">Describe it</span> &mdash; Enter a name and choose an icon. The level is filled in, with what the type can sit under and what can sit under it. It can't be changed later.</li><li class="pl-2"><span class="text-text font-medium">Choose who gets it</span> &mdash; Under <strong class="text-text">People can create it in</strong>, tick the work type schemes that should offer it. Each shows the spaces that use it. The Default scheme is ticked.</li><li class="pl-2"><span class="text-text font-medium">Select Add</span> &mdash; The type shows on its level, and in the spaces of the schemes you ticked.</li><li class="pl-2"><span class="text-text font-medium">Choose its fields</span> &mdash; Select <strong class="text-text">Choose its fields</strong> in the message that appears. It opens the type on the <a href="fields.html#field-layouts-and-layout-schemes" class="text-cta hover:underline">Field layouts</a> tab, where it starts with the fields its layout scheme gives new work types.</li></ol>
       <figure class="shot mb-6">
-        <img src="../assets/work-types-fields.png" alt="The Story work type&#x27;s page: its fields, with one added and the choice of which types to change" loading="lazy"
-             class="rounded-lg border border-border"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
-          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">work-types-fields.png</p>
-          <p class="text-xs text-muted max-w-md">The Story work type's page: its fields, with one added and the choice of which types to change</p>
-        </div>
-        <figcaption class="text-xs text-muted mt-2">The Story work type's page: its fields, with one added and the choice of which types to change</figcaption>
-      </figure>
-      <p class="text-muted mb-4">A work type you added can be deleted while no scheme offers it and no item uses it. The built-in types can be edited but not deleted.</p>
-      <h2 id="work-types-kept-off-planning" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Work types kept off planning</h2>
-      <p class="text-muted mb-4">Some work isn't planned in sprints: test cases, for example. When you add or edit a work type, turn on <strong class="text-text">Keep off Plan, boards and planning reports</strong>, and its items stay off Plan, boards and planning reports such as velocity, burndown and flow. They still show in lists, search, links, dashboards that search for them, and My work.</p>
-      <figure class="shot mb-6">
-        <img src="../assets/work-types-list.png" alt="The Work types tab: each type with its level, its number of fields and Edit" loading="lazy"
-             class="rounded-lg border border-border"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
-          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <p class="text-sm text-muted">Screenshot needed</p>
-          <p class="font-mono text-xs text-cta break-all">work-types-list.png</p>
-          <p class="text-xs text-muted max-w-md">The Work types tab: each type with its level, its number of fields and Edit</p>
-        </div>
-        <figcaption class="text-xs text-muted mt-2">The Work types tab: each type with its level, its number of fields and Edit</figcaption>
-      </figure>
-      <figure class="shot mb-6">
-        <img src="../assets/work-types-dialog.png" alt="Adding a work type: name, level and icon" loading="lazy"
+        <img src="../assets/work-types-dialog.png" alt="Adding Test case on the Story level, with the schemes that offer it" loading="lazy"
              class="rounded-lg border border-border"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
           <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           <p class="text-sm text-muted">Screenshot needed</p>
           <p class="font-mono text-xs text-cta break-all">work-types-dialog.png</p>
-          <p class="text-xs text-muted max-w-md">Adding a work type: name, level and icon</p>
+          <p class="text-xs text-muted max-w-md">Adding Test case on the Story level, with the schemes that offer it</p>
         </div>
-        <figcaption class="text-xs text-muted mt-2">Adding a work type: name, level and icon</figcaption>
+        <figcaption class="text-xs text-muted mt-2">Adding Test case on the Story level, with the schemes that offer it</figcaption>
       </figure>
-      <h2 id="work-type-schemes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Work type schemes</h2>
+      <figure class="shot mb-6">
+        <img src="../assets/work-types-added.png" alt="Test case beside Story, with Choose its fields" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">work-types-added.png</p>
+          <p class="text-xs text-muted max-w-md">Test case beside Story, with Choose its fields</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">Test case beside Story, with Choose its fields</figcaption>
+      </figure>
+      <p class="text-muted mb-4">Left every scheme unticked? The type exists, but no space offers it until you add it to a scheme on the <strong class="text-text">Schemes</strong> tab.</p>
+      <h2 id="edit-a-work-type-and-its-fields" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">5. Edit a work type and its fields</h2>
+      <p class="text-muted mb-4"><strong class="text-text">Edit</strong> beside a work type changes its name, description and icon. The fields people see and fill in on it are chosen under <strong class="text-text">Planner configuration → Fields → Field layouts</strong>: see <a href="fields.html#field-layouts-and-layout-schemes" class="text-cta hover:underline">Field layouts and layout schemes</a>.</p>
+      <p class="text-muted mb-4">A work type you added can be deleted while no scheme offers it and no item uses it. The built-in types can be edited but not deleted.</p>
+      <h2 id="work-types-kept-off-planning" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">6. Work types kept off planning</h2>
+      <p class="text-muted mb-4">Some work isn't planned in sprints: test cases, for example. When you add or edit a work type, turn on <strong class="text-text">Keep off Plan, boards and planning reports</strong>, and its items stay off Plan, boards and planning reports such as velocity, burndown and flow. They still show in lists, search, links, dashboards that search for them, and My work.</p>
+      <figure class="shot mb-6">
+        <img src="../assets/work-types-list.png" alt="The Work types tab: each type with its level and Edit, and the link to Field layouts" loading="lazy"
+             class="rounded-lg border border-border"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none" class="flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface/50 px-6 py-10">
+          <svg class="w-7 h-7 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <p class="text-sm text-muted">Screenshot needed</p>
+          <p class="font-mono text-xs text-cta break-all">work-types-list.png</p>
+          <p class="text-xs text-muted max-w-md">The Work types tab: each type with its level and Edit, and the link to Field layouts</p>
+        </div>
+        <figcaption class="text-xs text-muted mt-2">The Work types tab: each type with its level and Edit, and the link to Field layouts</figcaption>
+      </figure>
+      <h2 id="work-type-schemes" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Work type schemes</h2>
       <p class="text-muted mb-4">A work type scheme is the set of work types a space offers, with the type new items start as. New spaces use the <strong class="text-text">Default</strong> scheme, which offers all seven built-in types with Story first; a space picks another in its settings (<a href="spaces.html#schemes" class="text-cta hover:underline">Schemes</a>), as long as every type its items carry stays in the new scheme. Copy a scheme to start a new one from it.</p>
       <p class="text-muted mb-4">A scheme a space uses can't be deleted; the Default scheme can't be deleted at all. If a scheme is deleted while a space is being switched onto it, one of the two is refused: the delete as "in use", or the switch as an unknown scheme.</p>
       <figure class="shot mb-6">
@@ -122,11 +149,11 @@
         </div>
         <figcaption class="text-xs text-muted mt-2">The Schemes tab with the Default scheme and a copy</figcaption>
       </figure>
-      <h2 id="names-in-other-languages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">7. Names in other languages</h2>
+      <h2 id="names-in-other-languages" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Names in other languages</h2>
       <p class="text-muted mb-4">Names and descriptions have a default text and an optional text per language. People who use Agile Planner in another language see that language's text, or the default when there is none.</p>
-      <h2 id="plugins-and-configuration-packs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">8. Plugins and configuration packs</h2>
+      <h2 id="plugins-and-configuration-packs" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Plugins and configuration packs</h2>
       <p class="text-muted mb-4">A configuration pack can add its own work types and add them to existing schemes. Installing the pack again adds nothing twice.</p>
-      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">9. Events</h2>
+      <h2 id="events" class="text-2xl font-semibold mt-10 mb-4 scroll-mt-28">10. Events</h2>
       <p class="text-muted mb-4">Changes to work types, levels and schemes raise <span class="font-mono text-sm break-words">work_type.change</span>, <span class="font-mono text-sm break-words">hierarchy_level.change</span> and <span class="font-mono text-sm break-words">work_type_scheme.change</span>, before and after the change. Policies can block a change before it happens; automation and plugins can react after it. Every change is also in the audit log. See <a href="events.html#work-types-and-hierarchy" class="text-cta hover:underline">Events</a>.</p>
       </article>
 

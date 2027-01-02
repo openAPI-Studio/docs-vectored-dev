@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-469 screenshots. Save each one into `planner/assets/` using the
+484 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -8,10 +8,23 @@ Guidance: capture the app at a comfortable browser width (about 1440px), use
 the light theme unless the shot is specifically about dark mode, and use
 realistic but fictional names and figures rather than real people's data.
 
+## Your first sign-in
+
+- [x] `welcome-start.png`
+      The welcome, with Get started and Go straight to Planner
+- [x] `welcome-picture.png`
+      Choosing a picture, with Upload a photo and Use my initials under the pictures
+- [x] `welcome-space.png`
+      Creating a first space: its image, name, key and template
+- [x] `welcome-open-space.png`
+      Opening a space you can already see, with what you can do in each
+- [x] `welcome-tour.png`
+      The tour at Pinned, with the rest of the page in shade
+
 ## Getting around
 
 - [x] `main-menu.png`
-      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside a dashboard
+      The left navigation with Dashboards, My work, All work items, Teams, Pinned and Spaces, beside the list of boards
 - [x] `pins-add.png`
       Pin to your menu: finding something to pin, with the ones already pinned marked
 - [x] `pins-arrange.png`
@@ -38,15 +51,23 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `space-setting-up.png`
       The Sprint tab while the space is set up
 - [x] `space-settings-details.png`
-      Space setup: its menu in groups (General, People, How work runs, Intake, Connections, Danger zone) beside the Details page, and the space's menu as icons
+      Space setup: its menu in groups (General, People, How work runs, Connections and import, Danger zone) beside the Details page, and the space's menu as icons
 - [ ] `space-image-picker.png`
       The Space icon dialog: Gallery, Initials and Upload, with the preview
 - [ ] `settings-space-categories.png`
       Planner configuration → Space categories with a count of spaces per category
+- [x] `space-settings-danger.png`
+      Space setup → Archive or delete
 - [x] `space-settings-features.png`
       Space setup → Features in a plain space
 - [x] `space-settings-schemes.png`
-      Space setup, Schemes: the work type, workflow, field layout, security and permission scheme of the space
+      Space setup → Schemes: the six schemes of a space, each with what it is for, its name and what it holds
+- [x] `space-settings-schemes-workflow.png`
+      The Workflows scheme opened: the map of a workflow, and its moves with who can make them
+- [x] `space-settings-schemes-replace.png`
+      The Replace dialog for workflows: the schemes to choose from and what changes in the space
+- [x] `space-settings-schemes-edit.png`
+      Edit scheme: for every space that uses it, or as a copy for this space
 - [x] `spaces-add-people.png`
       Add people, opened from a space's ⋯ menu: two people and a group chosen, with the role they get
 - [x] `space-members.png`
@@ -83,29 +104,31 @@ realistic but fictional names and figures rather than real people's data.
       Choosing a colour and an icon for a priority in Priority's default context
 - [ ] `fields-contexts.png`
       The Contexts dialog of a dropdown field: the default context and a context for one space, each with its options
-- [ ] `fields-layout-rules.png`
-      A field's rules in the layout editor: require Root cause when Resolution is Fixed
+- [x] `fields-layout.png`
+      Field layouts tab: the Default scheme, its work types, and the fields of a story with their Create, View, Edit and Required ticks
+- [x] `fields-layout-save.png`
+      Saving a change to a story's fields: for Story only or for all types that share them
+- [x] `fields-layout-rules.png`
+      A field opened on the Field layouts tab: its section, key field, public readers, and a rule that requires Root cause when Priority is Highest
 - [ ] `fields-rollup-settings.png`
       The settings of a roll-up field: sum of Story points over everything below
-- [ ] `fields-layout-default.png`
-      The Default field layout: everyday fields, no token fields, Security level not on Create
-- [ ] `fields-layout.png`
-      Field layouts tab, editing a layout: sections, fields and their Create, View, Edit, Required and Public readers ticks
-- [ ] `fields-schemes.png`
-      Layout schemes tab: a scheme with a layout for bugs and one for other work types
 - [ ] `fields-trash.png`
       Trash tab: a field with the days left and Restore
 
 ## Work types & hierarchy
 
-- [ ] `work-types-hierarchy.png`
-      The Hierarchy tab with the five built-in levels and the work types on each
-- [x] `work-types-fields.png`
-      The Story work type's page: its fields, with one added and the choice of which types to change
+- [x] `work-types-hierarchy.png`
+      The Hierarchy tab: tasks can sit under stories and features, and the example shows both
+- [x] `work-types-level.png`
+      The Task level with Feature unticked: 142 items keep their parent
+- [x] `work-types-new-level.png`
+      Adding an Initiative level above Epic
+- [x] `work-types-dialog.png`
+      Adding Test case on the Story level, with the schemes that offer it
+- [x] `work-types-added.png`
+      Test case beside Story, with Choose its fields
 - [x] `work-types-list.png`
-      The Work types tab: each type with its level, its number of fields and Edit
-- [ ] `work-types-dialog.png`
-      Adding a work type: name, level and icon
+      The Work types tab: each type with its level and Edit, and the link to Field layouts
 - [ ] `work-types-schemes.png`
       The Schemes tab with the Default scheme and a copy
 
@@ -149,8 +172,6 @@ realistic but fictional names and figures rather than real people's data.
 
 - [x] `item-sheet.png`
       A work item open in a panel over a Kanban board
-- [x] `item-panel-activity.png`
-      The Activity tab of the panel: comments as cards, status moves in their colours, and a new assignee and priority
 - [x] `item-field-line.png`
       Story points typed in their own row, with a tick to save and a cross to cancel
 - [x] `item-field-labels.png`
@@ -206,8 +227,6 @@ realistic but fictional names and figures rather than real people's data.
       The boards list with a Scrum and a Kanban board
 - [ ] `space-default-board.png`
       A Scrum space's Sprint tab showing its default board
-- [ ] `space-settings-default-board.png`
-      Space setup, Default board
 - [x] `boards-menu.png`
       The board menu, with a search across spaces, Create board and All boards
 - [ ] `boards-board.png`
@@ -448,9 +467,13 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `planning-board-dependency.png`
       Dragging a dependency from one bar to another, and the type picker
 - [x] `timeline-phone.png`
-      The Timeline on a phone, on the live plan and in a what-if plan: the plans, a button for the fields, and the work by month with small bars
+      The Timeline on a phone: the work by month with small bars, a row opened to show its other fields, and a what-if plan
 - [x] `timeline-layers.png`
-      The view line with the Layers menu open: dependency lines, Show done, the columns beside the work, the parts of the drawing and the baseline to compare with
+      The view line with the Layers menu open: dependency lines, Show done, the parts of the drawing and the baseline to compare with
+- [x] `timeline-columns-picker.png`
+      The Columns box: on the left the built-in and custom fields to tick, each with its kind, on the right the chosen ones in order with buttons to move and remove them
+- [x] `timeline-columns.png`
+      Eight columns beside the drawing, scrolled sideways: the names stay in place, a button counts the column still out of view, and the row under the pointer is lit across the whole timeline
 - [x] `timeline-without-dates.png`
       The Without dates panel beside the timeline, with Set dates on each item
 - [x] `timeline-blank.png`
@@ -493,10 +516,10 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `deps-line-legend.png`
       The legend of dependency lines: each state with its colour, dash and mark
 
-## Links tab
+## Links on an item
 
-- [ ] `deps-links-tab.png`
-      The Links tab: Waits for with a dependency in conflict, Needed by, Outside the planner, other links and Web links
+- [x] `deps-links-section.png`
+      The Links section: an item this one waits for that is at risk, one that needs it, a related item and a web link
 - [ ] `deps-dependency-dialog.png`
       The dependency dialog: the relation, the item picker, the four timing sentences, lead or lag, Warn only or Push dates, and the note
 - [x] `deps-create-waits-for.png`
@@ -547,7 +570,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Outside parties
 
 - [ ] `deps-outside-section.png`
-      Outside the planner on a Links tab: a record with its health, days, contact and Mark delivered
+      Outside the planner in the Links section: a record with its health, days, contact and Mark delivered
 - [ ] `deps-outside-dialog.png`
       The dialog: Who is waited on, What for, Needed by, Promised for, State, Contact there and Where it is tracked
 
@@ -655,8 +678,8 @@ realistic but fictional names and figures rather than real people's data.
       Show me started on the dashboard: the card asking Which space? with recent and starred spaces and a search
 - [ ] `kee-show-me-go-to.png`
       Show me started away from the page: the card saying where the next steps lead, with the button Go to Space setup › Members, in the space PAY
-- [ ] `space-settings-kee.png`
-      Space setup: the Kee section with its switch
+- [x] `space-settings-kee.png`
+      Space setup → Features: Let Kee read this space
 
 ## Choose a model for Kee
 
@@ -792,6 +815,12 @@ realistic but fictional names and figures rather than real people's data.
       A space's Forms tab: a public form, one that needs taking over and one that is off
 - [x] `forms-fill-public.png`
       A public form with its banner
+- [x] `my-requests.png`
+      My requests: the open requests with their status and last change
+- [x] `my-requests-empty.png`
+      My requests before the first request
+- [x] `forms-other-ways.png`
+      The Forms page: the request portal and the email address
 - [x] `portal.png`
       A space's request portal
 - [ ] `settings-email-intake.png`
@@ -822,8 +851,10 @@ realistic but fictional names and figures rather than real people's data.
       The webhook address and secret, shown once
 - [ ] `development-repositories.png`
       A connection's repositories, three chosen
-- [ ] `space-settings-repositories.png`
-      Space setup → Repositories with two repositories
+- [x] `space-settings-repositories.png`
+      Space setup → Repositories: three linked repositories, one of them not updating with the reason, above the rules that move items
+- [x] `space-settings-repositories-link.png`
+      The Link repositories dialog with a search field and one repository ticked
 - [x] `item-development.png`
       The Development section of a work item: merged and live, with two pull requests and where each is live
 - [x] `item-development-details.png`
@@ -832,10 +863,12 @@ realistic but fictional names and figures rather than real people's data.
       The Create a branch dialog with the proposed name, the repository and the git command
 - [ ] `item-development-create-pr.png`
       The Open a pull request dialog with the branch, title and description
-- [ ] `space-settings-development-workflow.png`
-      Space setup → Repositories: Development workflow with three rules on, smart commits, the branch template and status checks
-- [ ] `space-settings-development-base-branches.png`
-      Space setup → Repositories: Development workflow with the Other base branches field
+- [x] `space-settings-development-rules.png`
+      Move items as the code moves: seven rules, three of them on with the status each one moves items to
+- [x] `space-settings-development-branches.png`
+      Branches and commits: the name for new branches with an example, the branches work may start from, and commands in commit messages
+- [x] `space-settings-development-checks.png`
+      On pull requests: both checks with their switches, and how they look on GitHub
 - [x] `item-development-rules-log.png`
       The Workflow rules log of an item: a rule done and one skipped with its reason
 - [ ] `automation-development-group.png`
@@ -1022,8 +1055,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Flow metrics & forecasts
 
-- [ ] `space-settings-features-flow-metrics.png`
-      Space setup → Features with the Flow metrics switch on
+- [x] `space-settings-features-flow-metrics.png`
+      Space setup → Features: the Flow metrics switch
 - [x] `flow-throughput.png`
       Throughput: items finished each week, with the average
 - [x] `flow-aging.png`
@@ -1037,8 +1070,8 @@ realistic but fictional names and figures rather than real people's data.
 
 ## Multi-team planning
 
-- [ ] `space-settings-multi-team.png`
-      Space setup → Features with the multi-team planning list set to Program
+- [x] `space-settings-multi-team.png`
+      Space setup → Features with multi-team planning on and set to Program
 - [ ] `multi-team-program-setup.png`
       The Program tab's Set up the program form
 - [ ] `multi-team-program-tab.png`
@@ -1161,7 +1194,7 @@ realistic but fictional names and figures rather than real people's data.
 - [ ] `time-log-work.png`
       The Log work dialog with 1h 30m typed, the start time and the remaining-estimate choice
 - [ ] `time-tab.png`
-      A story's Time tab: time spent against the estimate, the sums below it and the worklog list
+      A story's Time section: time spent against the estimate, the sums below it and the worklog list
 - [x] `item-ai-spend.png`
       AI spend on a work item: $4.42, 62% of the 2M estimate used, the last three sessions, and what four child items spent
 - [x] `item-ai-spend-details.png`
