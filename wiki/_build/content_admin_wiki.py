@@ -1442,7 +1442,7 @@ admin:
                 ["Tasks can't be ticked from a task report, and blog posts' tasks aren't in reports", "Open the task's page"],
                 ["A link card's text isn't refreshed after it is saved; previews read UTF-8 pages only", "Change the card and fill it in again, or type the text"],
                 ["Videos are played as uploaded: no transcoding", "Upload MP4 (H.264) or WebM that browsers play"],
-                ["PDF export draws Latin, Greek and Cyrillic text only", "Export to Word for other scripts"],
+                ["PDF export draws Latin, Greek, Cyrillic and Japanese text only", "Export to Word for other scripts"],
                 ["A scheduled publish runs up to a minute late, and any edit after scheduling cancels it", "Schedule again after editing"],
                 ["Review-by reminders go only to whoever set the date, as an in-app alert", "—"],
                 ["Tablets get the compact desktop sizes of controls", "—"],
