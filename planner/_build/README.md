@@ -19,6 +19,7 @@ with one guide: every page is in `docs/`.
 | `build.py` | The sidebar groups; builds the pages and writes `planner/assets/nav-local.js` |
 | `index.py` | The docs index for Kee (below) |
 | `content.py` | The overview intro, Getting started, the changelog, and the list of every page |
+| `content_welcome.py` | Your first sign-in: the welcome and the tour |
 | `content_spaces.py` | Spaces, space roles and permission schemes |
 | `content_config.py` | Fields and field layouts, work types and the hierarchy |
 | `content_workflows.py` | Statuses, workflows, workflow schemes |
