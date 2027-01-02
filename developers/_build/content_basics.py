@@ -410,7 +410,7 @@ BASICS = [
             CODE("<button data-guide=\"new-report\">New report</button>"),
             UL([
                 "Names are lower-case words with hyphens, up to 64 characters. The first element with the name that is drawn is the one; while a dialog is open, only what is in it counts.",
-                "There is nothing to call. With `requires.pluginApi: 9`, the SDK (1.11.0) finds the control, brings it into view, tells the product where it is and says when the person used it. The product draws the ring around it.",
+                "There is nothing to call. With `requires.pluginApi: 9`, the SDK (1.12.0) finds the control, brings it into view, tells the product where it is and says when the person used it. The product draws the ring around it.",
                 "The product learns only the control's place and that it was used, never what is in your page.",
                 "A guide's steps name your controls as `plugin-page.new-report`. Today guides come from the product's own documentation, so this is for plugins that ship with a product.",
             ]),
