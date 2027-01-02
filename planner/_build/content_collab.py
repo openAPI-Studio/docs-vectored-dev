@@ -13,7 +13,7 @@ COLLAB = [
             NOTE("Open a [work item](work-items.html#opening-a-work-item): its files and its **Activity** with the comments are sections of it, and the watchers and **Vote** are at its top. The [REST API](rest-api.html#collaboration) follows the same rules."),
             H("Comments"),
             P("Write in the comment box under the item and choose **Send**. Format text, add links, code and lists, and paste or drop images (up to 20 MB each). Reply under a comment to keep a conversation together, and resolve it when it's done (**Reopen** brings it back). Filter the list by **All**, **Open** or **Resolved**."),
-            P("Type **@** to mention someone. They get a notification. You can mention only people who can see the item; Agile Planner refuses a mention of anyone else so the item isn't revealed to them. AI agent accounts can be mentioned too, on items their agent settings let them see."),
+            P("Type **@** to mention someone: the list shows people's names with their profile pictures (initials for people without one). They get a notification. You can mention only people who can see the item; Agile Planner refuses a mention of anyone else so the item isn't revealed to them. AI agent accounts can be mentioned too, on items their agent settings let them see."),
             P("Edit or delete your own comments. People with **Edit all comments** or **Delete all comments** can change anyone's; the comment keeps its author. Deleting a thread's first comment deletes its replies."),
             SHOT("items-comments.png", "An item's comments: a thread with a reply, reactions, an internal note badge and the comment box"),
             H("Links and dates in text"),
