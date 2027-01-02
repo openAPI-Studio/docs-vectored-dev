@@ -280,6 +280,7 @@ window.VC_NEW = {
   "planner/docs/development.html": "2026-12-14",
   "planner/docs/events.html": "2026-12-04",
   "planner/docs/fields.html": "2026-12-04",
+  "planner/docs/first-sign-in.html": "2027-01-02",
   "planner/docs/flow-metrics.html": "2026-12-14",
   "planner/docs/forms.html": "2026-12-14",
   "planner/docs/getting-around.html": "2026-12-06",
@@ -1117,6 +1118,7 @@ window.VC_NEW = {
    "sprints-releases-and-components": "2026-12-06",
    "table-view-templates-recurring-items-and-undo": "2026-12-06",
    "teams": "2026-12-06",
+   "the-welcome": "2027-01-02",
    "time-tracking": "2026-12-06",
    "wiki-integration": "2026-12-14"
   },
