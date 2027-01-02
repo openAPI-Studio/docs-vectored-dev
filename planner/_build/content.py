@@ -45,6 +45,7 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),
     ("2027-01-02", "Comments", "The list that opens when you type **@** shows each person's profile picture. Before, it showed the first letter of their name."),
     ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in the search box, in PQL (`summary ~ \"ログイン\"`) and in saved filters. Before, only the start of a sentence was found. The index is built again by itself after the update."),
     ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
