@@ -117,6 +117,7 @@ window.VC_NEW = {
   "depotex/docs/advisory-pymilvus-hijacked-release.html": "2026-12-23",
   "depotex/docs/advisory-pypi-devgating-malware.html": "2026-12-14",
   "depotex/docs/advisory-pypi-fake-anthropic-packages.html": "2026-12-14",
+  "depotex/docs/advisory-pypi-fake-wallet-mcp-servers.html": "2027-01-02",
   "depotex/docs/advisory-pypi-wallet-stealer-packages.html": "2026-12-20",
   "depotex/docs/advisory-pyxcp-hijacked-release.html": "2026-12-14",
   "depotex/docs/advisory-zotero-mcp-server-hijacked-release.html": "2026-12-14",
