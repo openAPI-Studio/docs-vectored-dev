@@ -6,7 +6,7 @@ AI = [
         label="Kee in Planner", title="Kee in Agile Planner", icon="help",
         desc="Ask Kee about your work: answers with their sources, changes as proposals you apply, words to queries, and a Kee switch per space",
         keywords=["kee", "ai", "assistant", "ask kee", "proposal", "apply", "discard", "words to pql", "write the query",
-                  "natural language", "wiki", "sources", "turn kee off", "space settings", "kee:use", "show me", "how-to", "walkthrough"],
+                  "natural language", "wiki", "sources", "turn kee off", "space settings", "kee:use", "show me", "how-to", "walkthrough", "language", "answer in German"],
         blocks=[
             P("Kee is the assistant built into Agile Planner. Ask it about your work in your own words: what's open in a sprint, what changed on an item, what a linked Wiki page says. Kee reads only what you can see, answers with the items and pages it used, and proposes changes that you apply yourself."),
             P("Kee needs a **Pro** licence and AI set up by an administrator in **System and access → Kee**: a model, Kee switched on, and the AI permission to use it for you. In a space, you also need **Use Kee** (`kee:use`, Contributors and up by default). When any of this is missing, Kee isn't shown at all. AI agent accounts never use Kee. Administrators find help with the model in [Choose a model for Kee](kee-models.html)."),
@@ -20,6 +20,8 @@ AI = [
             ]),
             P("Kee knows where you opened it: on an item it starts from that item (**About PAY-42**), in a space it asks about that space, and elsewhere it looks across the spaces you can see. Within a chat Kee remembers the earlier questions and answers, so a follow-up such as \"and which of those are late?\" works. Kee knows today's date and time in your own time zone, so \"due this week\" or \"what changed today\" mean your week and your day."),
             P("On a page Kee knows by name, such as a page of Space setup or Planner configuration, or a space's automations, a chip over the question box says **On this screen** and the page's name: Kee answers with that page in mind. Choose the × on the chip to ask without it."),
+            H("The language Kee answers in"),
+            P("Kee answers in the language you chose for Agile Planner in your profile, also when your question is only an item key or a few words. Ask in another language, or ask for one (\"answer in English\"), and Kee uses that instead. If you never chose a language, Kee goes by the language of your question. Names and titles of items and pages stay as they are written."),
             NOTE("Kee never reads an item you can't see, an item behind a security level you're not in, or anything in a space that turned Kee off. Two people asking the same question can get different answers."),
             P("A new chat starts with a few **suggested questions** that suit the page you are on: the item, the sprint, the stand-up, the settings page, the space, or your own work. A phone shows two of them. Choose one to ask it."),
             SHOT("kee-question-box.png", "The Ask Kee panel on an item: three suggested questions, and the question box with the picture button, where Kee looks and the AI model"),
