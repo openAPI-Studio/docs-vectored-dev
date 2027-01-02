@@ -1064,6 +1064,7 @@ window.VC_NEW = {
    "saved-views": "2026-12-31",
    "schedule-for-me": "2026-12-31",
    "share-a-view": "2026-12-31",
+   "status-updates": "2027-01-02",
    "the-longest-chain": "2026-12-31",
    "the-view-line": "2026-12-31",
    "turn-on-the-timeline": "2026-12-24",
