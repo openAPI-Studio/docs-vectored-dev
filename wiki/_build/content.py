@@ -30,6 +30,7 @@ from content_space_exports import SPACE_EXPORTS_USER, SPACE_EXPORTS_ADMIN
 # Only changes people using or running the Wiki notice; nothing internal.
 CHANGELOG = [
     ("2027-01-02", "Editing together", "The faces of the people editing a page with you show their profile pictures; before, only your own did. Whiteboards show the pictures of the people on them too. See [Editing together](editing-together.html)."),
+    ("2027-01-02", "Mentions", "The list that opens when you type **@** shows each person's profile picture, on pages, in comments and in Q&A. The lists for choosing a person (watchers, sending a page, a person field) show it too. Before, they showed letters of the name."),
     ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in pages, comments, files, calendars, whiteboards and questions, and are marked in the results. Before, only the start of a sentence was found. The index is built again by itself after the update."),
     ("2027-01-02", "Export", "PDF files show Japanese text, in pages and whiteboards. Before, each character came out as a question mark."),
     ("2027-01-02", "Typing", "Fixed for Japanese, Chinese and Korean: the Enter that chooses a word while you type no longer saves, sends or picks something, and Escape and the arrow keys stay with the word too. This holds for every box."),
