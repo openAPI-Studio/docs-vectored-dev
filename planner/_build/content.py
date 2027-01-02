@@ -50,6 +50,7 @@ CHANGELOG = [
     ("2027-01-02", "Chat apps", "The Slack and Teams apps write in the language you chose for Agile Planner. Before, their messages were always in English. See [Notifications in chat](chat-apps.html#notifications-in-chat)."),
     ("2027-01-02", "Languages", "Texts made on the server follow the language you chose for Agile Planner; before, some followed the browser's. Update the Checklists plugin to 1.1.3 and the Tests plugin to 1.10.3 with this."),
     ("2027-01-02", "Timeline", "Status updates no longer fill the page under the timeline: a button beside the timeline's name shows the health and opens them beside the timeline, with the form only when you post."),
+    ("2027-01-02", "Status updates", "**Draft with Kee** reads the work itself, such as the items on a timeline, before it writes. Before, it often said that nothing had changed."),
     ("2027-01-02", "Status updates", "Status updates show lists, bold text and links, and when Kee has nothing to draft from it says so beside the box instead of writing that into the update."),
     ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),
     ("2027-01-02", "Comments", "The list that opens when you type **@** shows each person's profile picture. Before, it showed the first letter of their name."),
