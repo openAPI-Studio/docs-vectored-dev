@@ -1,6 +1,6 @@
 # Wiki docs — screenshots needed
 
-514 screenshots. Save each one into `wiki/assets/` using the
+515 screenshots. Save each one into `wiki/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -338,7 +338,7 @@ realistic but fictional names and figures rather than real people's data.
 ## Editing together
 
 - [ ] `editing-together-presence.png`
-      Two people in one page: the other person's cursor with their name, and Editing now in Page details
+      Two people in one page: both faces at the top of the editor, and the other person's cursor with their name
 
 ## Copies &amp; templates
 
@@ -417,6 +417,8 @@ realistic but fictional names and figures rather than real people's data.
       A whiteboard being read while a vote runs: the bar says a session is running and offers Join
 - [ ] `whiteboard-new.png`
       The new whiteboard form: name, space, location, and the canvas types to start from
+- [ ] `whiteboard-people.png`
+      The faces of the people on a whiteboard, with their profile pictures or initials, and how many are here
 - [ ] `whiteboard-reactions.png`
       Three notes on a whiteboard with reaction counts under them, and the row of six marks under the selected note
 - [ ] `whiteboard-finding-your-way.png`
