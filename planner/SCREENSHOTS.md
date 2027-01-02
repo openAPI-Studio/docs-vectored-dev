@@ -1,6 +1,6 @@
 # Agile Planner docs — screenshots needed
 
-484 screenshots. Save each one into `planner/assets/` using the
+485 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
@@ -457,7 +457,9 @@ realistic but fictional names and figures rather than real people's data.
 ## Timeline
 
 - [x] `timeline-main.png`
-      The Timeline tab: the timeline's name as a list of the space's timelines with the plans beside it, the plan's health and last update, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
+      The Timeline tab: the timeline's name as a list of the space's timelines with the plan's health and last update and the plans beside it, Share and settings, the view line, the row list with status, assignee and end date, and bars coloured by status on the weeks axis
+- [x] `timeline-status.png`
+      The status updates open beside the timeline: the button with the health beside the timeline's name, Post update, and the earlier updates with their text and author
 - [x] `boards-create-planning.png`
       The Create board dialog with Planning selected
 - [ ] `planning-board-dates-dialog.png`

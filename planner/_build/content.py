@@ -45,6 +45,8 @@ from content_twostep import TWO_STEP
 # Changes, newest first: (date, feature, one-sentence change). Only changes
 # people using or running Agile Planner notice; nothing internal.
 CHANGELOG = [
+    ("2027-01-02", "Timeline", "Status updates no longer fill the page under the timeline: a button beside the timeline's name shows the health and opens them beside the timeline, with the form only when you post."),
+    ("2027-01-02", "Status updates", "Status updates show lists, bold text and links, and when Kee has nothing to draft from it says so beside the box instead of writing that into the update."),
     ("2027-01-02", "Search", "People and groups are found with or without the accents in their names: `jose` finds José, and `müller` finds Muller too."),
     ("2027-01-02", "Comments", "The list that opens when you type **@** shows each person's profile picture. Before, it showed the first letter of their name."),
     ("2027-01-02", "Search", "Words are found inside Japanese and Chinese sentences, in the search box, in PQL (`summary ~ \"ログイン\"`) and in saved filters. Before, only the start of a sentence was found. The index is built again by itself after the update."),
