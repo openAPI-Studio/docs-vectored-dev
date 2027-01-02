@@ -1,12 +1,25 @@
 # Agile Planner docs — screenshots needed
 
-479 screenshots. Save each one into `planner/assets/` using the
+484 screenshots. Save each one into `planner/assets/` using the
 exact filename below. The docs pick them up automatically on the next build —
 until then each slot renders a dashed placeholder naming the file it wants.
 
 Guidance: capture the app at a comfortable browser width (about 1440px), use
 the light theme unless the shot is specifically about dark mode, and use
 realistic but fictional names and figures rather than real people's data.
+
+## Your first sign-in
+
+- [x] `welcome-start.png`
+      The welcome, with Get started and Go straight to Planner
+- [x] `welcome-picture.png`
+      Choosing a picture, with Upload a photo and Use my initials under the pictures
+- [x] `welcome-space.png`
+      Creating a first space: its image, name, key and template
+- [x] `welcome-open-space.png`
+      Opening a space you can already see, with what you can do in each
+- [x] `welcome-tour.png`
+      The tour at Pinned, with the rest of the page in shade
 
 ## Getting around
 

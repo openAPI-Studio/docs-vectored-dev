@@ -10,7 +10,7 @@ SHELL = [
                   "star a space", "spaces panel", "space image", "menu", "administration", "settings", "planner configuration", "system and access",
                   "space setup", "minimize menu", "find a page"],
         blocks=[
-            P("After you sign in, with a password or single sign-on, and after the setup wizard, Agile Planner opens on **Dashboards**. Search is in the top bar. The left navigation has:"),
+            P("After you sign in, with a password or single sign-on, and after the setup wizard, Agile Planner opens on **Dashboards**. The very first time, a [welcome and a tour](first-sign-in.html) come before it. Search is in the top bar. The left navigation has:"),
             TABLE(["Entry", "What it opens"], [
                 ["**Dashboards**", "The dashboard you had open last, or [My overview](#my-overview) until you open one"],
                 ["**My work**", "[Your own overview](#my-work): what is assigned to you, your timesheet and calendar"],
